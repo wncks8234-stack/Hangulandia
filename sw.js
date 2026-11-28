@@ -1,11 +1,20 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='b4d49c2b6d';const APP='20261128.1430-65692f8';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='648f1aa329';const APP='20261128.1437-aa3c22d';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const PACKS=["assets-1.bin", "assets-2.bin", "assets-3.bin", "assets-4.bin"];
-/* app 20261128.1430-65692f8 */const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Clases.dc.html','Carta.dc.html','Nivel.dc.html','install.js','shell.js','hl-core.js','tour.js'].map(x=>B+x);
+/* app 20261128.1437-aa3c22d */const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Clases.dc.html','Carta.dc.html','Nivel.dc.html','install.js','shell.js','hl-core.js','tour.js'].map(x=>B+x);
 async function unpack(){const c=await caches.open(CACHE);/* pictures unchanged since last time: keep them, no re-download */if(await c.match('/_blob/__packs_ok__'))return;const idx=await (await fetch(B+'packs/index.json?v='+V,{cache:'no-store'})).json();
+ /* reuse pictures already saved by an older version; download only the new ones */
+ const olds=[];for(const k of await caches.keys()){if(k!==CACHE&&k.indexOf('hl-assets-')===0)olds.push(await caches.open(k));}
+ const old=async(key)=>{for(const o of olds){const r=await o.match(key);if(r)return r;}return null;};
  let done=0;const total=idx.packs.length;
- await Promise.all(idx.packs.map(async(pk)=>{const buf=await (await fetch(B+'packs/'+pk.file+'?v='+V,{cache:'no-store'})).arrayBuffer();
-  for(const e of pk.items){const body=buf.slice(e.o,e.o+e.n);await c.put(B+'_blob/'+e.id,new Response(body,{headers:{'content-type':e.t,'content-length':String(e.n),'cache-control':'public, max-age=31536000'}}));}
+ const put=(e,body)=>c.put(B+'_blob/'+e.id,new Response(body,{headers:{'content-type':e.t,'content-length':String(e.n),'cache-control':'public, max-age=31536000'}}));
+ await Promise.all(idx.packs.map(async(pk)=>{const miss=[];let missB=0,allB=0;
+  for(const e of pk.items){allB+=e.n;const r=olds.length?await old(B+'_blob/'+e.id):null;if(r)await c.put(B+'_blob/'+e.id,r);else{miss.push(e);missB+=e.n;}}
+  if(miss.length){const url=B+'packs/'+pk.file+'?v='+V;let full=null;
+   if(missB<allB*0.6){for(const e of miss){if(full){await put(e,full.slice(e.o,e.o+e.n));continue;}
+     const r=await fetch(url,{cache:'no-store',headers:{Range:'bytes='+e.o+'-'+(e.o+e.n-1)}});
+     if(r.status===206){await put(e,await r.arrayBuffer());}else{full=await r.arrayBuffer();await put(e,full.slice(e.o,e.o+e.n));}}}
+   else{full=await (await fetch(url,{cache:'no-store'})).arrayBuffer();for(const e of miss)await put(e,full.slice(e.o,e.o+e.n));}}
   done++;const cl=await self.clients.matchAll({includeUncontrolled:true});cl.forEach(x=>x.postMessage({hl:'progress',done,total}));}));await c.put('/_blob/__packs_ok__',new Response('1'));}
 self.addEventListener('install',e=>{e.waitUntil((async()=>{await unpack();const p=await caches.open(PAGES);await p.addAll(SHELL.map(u=>new Request(u,{cache:'no-store'})));self.skipWaiting();})());});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES)await caches.delete(k);await self.clients.claim();})());});
