@@ -75,7 +75,7 @@ BOTS['ym'] = dict(
       next=['open', 'contact']),
     dict(id='carrot', q=('당근이 안 들어와요', 'No recibo zanahorias'), kw=['당근','zanahoria','안 들어','안들어','안 받','monedas','carrot'],
       a=[T('게임마다 당근 받는 방법이 달라요.', 'Cada juego da zanahorias de forma distinta.'),
-         ROWS('당근 규칙', 'Reglas de zanahorias', [('퀴즈 텃밭', 'Huerto de quiz', '', 'Domina un huerto (50 aciertos): 30 zanahorias.'), ('한글 만들기', 'Arma en coreano', '', 'Por reto: Semilla 1, Brote 2, Pétalo 3, +1 por cada etapa abierta. Todas bien: +1. Si fallas, repasa y cobra.'), ('단어장', 'Vocabulario', '', 'Cada página de 10 palabras: 1 zanahoria.'), ('한글 쓰기', 'Escribir hangul', '', 'Cada capítulo terminado: 2 zanahorias.'), ('마스터한 단계', 'Etapa dominada', '', 'Se repasa sin zanahorias.'), ('광고', 'Anuncios', '', 'Solo en la app de Android: hasta 20 más.')]),
+         ROWS('당근 규칙', 'Reglas de zanahorias', [('퀴즈 텃밭', 'Huerto de quiz', '', 'Domina una clase del Huerto de quiz (20 · 30 · 30 aciertos): 5 zanahorias.'), ('한글 만들기', 'Arma en coreano', '', 'Por reto: Semilla 1, Brote 2, Pétalo 3, +1 por cada etapa abierta. Todas bien: +1. Si fallas, repasa y cobra.'), ('단어장', 'Vocabulario', '', 'Cada página de 10 palabras: 1 zanahoria.'), ('한글 쓰기', 'Escribir hangul', '', 'Cada capítulo terminado: 2 zanahorias.'), ('마스터한 단계', 'Etapa dominada', '', 'Se repasa sin zanahorias.'), ('광고', 'Anuncios', '', 'Solo en la app de Android: hasta 20 más.')]),
          TIP('하루는 한국 시간 자정에 새로 시작돼요.', 'El día se reinicia a medianoche, hora de Corea.')],
       next=['save', 'contact']),
     dict(id='save', q=('진도가 사라졌어요', 'Perdí mi progreso'), kw=['진도','기록','사라','초기화','없어졌','기기','폰 바','progreso','perdí','borró','otro teléfono','celular nuevo'],
