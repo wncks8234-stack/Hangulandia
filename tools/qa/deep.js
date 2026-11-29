@@ -16,7 +16,7 @@ await click(es?/Tienda/:/가게/);await chk('shop');for(const t of (es?[/Adornos
 await click(es?/Siguiente/:/다음/);await chk('shop_next');await click(es?/Colección/:/컬렉션|모음/);await chk('shop_coll');
 // QUIZ
 await go('Quiz');await chk('quiz');await click(es?/Ver tareas/:/과제/);await chk('quiz_tasks');
-await go('Quiz');await click(es?/Quiz de Tosuni/:/토순이 퀴즈/,3500);await chk('quiz_menu');await click(es?/Brote/:/새싹/);await chk('quiz_menu_ss');await click(es?/etapa 1/i:/1단계/);await chk('quiz_play');
+await go('Quiz');await click(es?/Huerto de quiz/:/퀴즈 텃밭/,3500);await chk('quiz_menu');await click(es?/Brote/:/새싹/);await chk('quiz_menu_ss');await click(es?/etapa 1/i:/1단계/);await chk('quiz_play');
 await click(/instrucciones|설명/);await chk('quiz_help');await click(/Cerrar|닫기|Entendido|알겠/);
 await go('Quiz');await click(es?/Arma en coreano/:/한국어 만들기/,3500);await chk('sent_menu');await click(es?/Pétalo/:/꽃잎/);await chk('sent_menu_ge');await click(es?/usa 1 reto/:/도전/);await chk('sent_confirm');await click(/^Empezar$|^시작$/,1500);await chk('sent_play');
 await go('Quiz');await click(es?/Vocabulario/:/단어장/,3500);await chk('voc_menu');await click(es?/Ver tarjetas/:/카드 보기|카드/);await chk('voc_card');
