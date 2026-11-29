@@ -325,7 +325,7 @@ BOTS['to'] = dict(
       next=['train', 'plant']),
     dict(id='carrot', q=('당근은 어디에 써?', '¿Para qué son las zanahorias?'), kw=['당근','zanahoria','가게','상점','tienda','comprar'],
       a=[T('당근으로 토순이 가게에서 꾸미기 아이템을 살 수 있어. 식물에게 영양제를 줄 때도 써!', 'Con zanahorias compras cosas en la Tienda de Tosuni. ¡También sirven para darle abono a tu planta!'),
-         TIP('퀴즈 텃밭에서 한 단계를 마스터하면 30개를 한 번에 받아!', '¡Si dominas una etapa en el Huerto de quiz, ganas 30 de una vez!'),
+         TIP('퀴즈 텃밭에서 한 차시를 마스터하면 보너스 5개를 받아!', '¡Si dominas una clase en el Huerto de quiz, ganas 5 de premio!'),
          LINK('tab:Main.dc.html', '홈 열기', 'Abrir Inicio')],
       next=['plant', 'train']),
     dict(id='plant', q=('식물은 어떻게 키워?', '¿Cómo crece mi planta?'), kw=['식물','물','영양제','씨앗','키우','planta','regar','abono','crecer'],
