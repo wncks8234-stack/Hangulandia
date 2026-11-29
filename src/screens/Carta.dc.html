@@ -461,7 +461,7 @@ W.__hlKB = { show: show, hide: hide };
 tkBot(tk) { return (tk === 'LH' || tk === 'SS') ? 'so' : 'da'; }
 botTk(b) { return b === 'so' ? ['SS'] : (b === 'da' ? ['GE'] : []); }
 tpBooks() { return { LH: [['cons', 'vow', 'make'], ['dcons', 'cvow', 'make2'], ['bat', 'gyeop', 'brule'], ['sim4', 'sign4', 'word4']], SS: [['ss1a', 'ss1b', 'ss1c'], ['ss2a', 'ss2b', 'ss2c'], ['ss3a', 'ss3b', 'ss3c'], ['ss4a', 'ss4b', 'ss4c'], ['ss5a', 'ss5b', 'ss5c'], ['ss6a', 'ss6b', 'ss6c'], ['ss7a', 'ss7b', 'ss7c'], ['ss8a', 'ss8b', 'ss8c']], GE: [['ge1a', 'ge1b', 'ge1c'], ['ge2a', 'ge2b', 'ge2c'], ['ge3a', 'ge3b', 'ge3c'], ['ge4a', 'ge4b', 'ge4c'], ['ge5a', 'ge5b', 'ge5c'], ['ge6a', 'ge6b', 'ge6c'], ['ge7a', 'ge7b', 'ge7c'], ['ge8a', 'ge8b', 'ge8c']] }; }
-kwGroups(tk) { return ({ LH: [['struct', 'vowels', 'cons', 'order', 'confuse'], ['aspir', 'double', 'comp'], ['batchim', 'link'], ['keyboard']], SS: [['ieyo', 'eunneun', 'particles'], ['place', 'eulreul'], ['num', 'present'], ['conj', 'connect'], ['honor'], ['num'], ['past', 'future'], []], GE: [['particles', 'eunneun'], ['conj', 'present'], ['adnom', 'num'], ['pos', 'comp'], ['connect'], ['prog', 'causpass'], ['honor'], ['neg']] })[tk] || []; }
+kwGroups(tk) { return ({ LH: [['struct', 'vowels', 'cons', 'order', 'confuse'], ['aspir', 'double', 'comp'], ['batchim', 'link'], ['keyboard']], SS: [['ieyo', 'eunneun', 'particles'], ['place', 'eulreul'], ['num', 'present'], ['conj', 'connect'], ['honor'], ['num'], ['past', 'future'], ['present']], GE: [['particles', 'eunneun'], ['conj', 'present'], ['adnom', 'num'], ['pos', 'comp'], ['connect'], ['prog', 'causpass'], ['honor'], ['neg']] })[tk] || []; }
 tpOkT(tk, n) { try { const ls = window.localStorage; if (ls.getItem('yoolmi-hw-' + tk + '-w' + n) === '1' || ls.getItem('yoolmi-grad-' + tk) === '1') return true; const B = (this.tpBooks()[tk] || [])[n - 1]; return !!B && B.every((k) => ls.getItem('yoolmi-book-' + k) === '1'); } catch (e) { return false; } }
 tpDoneT(tk, n) { try { return window.localStorage.getItem('yoolmi-topic-' + tk + '-' + n) === 'done'; } catch (e) { return false; } }
 noteNewB(b) { const out = []; const A = this.tpSets(); try { const ls = window.localStorage; this.botTk(b).forEach((tk) => (A[tk] || []).forEach((T, i) => { if (T && this.tpOkT(tk, i + 1) && ls.getItem('yoolmi-note-' + tk + '-' + (i + 1)) !== 'read') out.push([tk, i + 1]); })); } catch (e) {} return out; }
@@ -541,7 +541,11 @@ tpSets() { const X = (ko, es, kr, rom, m, tk, te) => ({ say: [{ k: 't', ko: ko, 
  X("둘을 같이 말해 봐요.", "Ahora dilos juntos.", "주말에 쉬었어요. 다음 주말에는 여행할 거예요.", "ju-mal-e swi-eo-sseo-yo. da-eum ju-mal-e-neun yeo-haeng-hal geo-ye-yo", "Descansé el fin de semana. El próximo fin de semana viajaré.", "", "")
 ], end: ["어제와 내일 이야기, 정말 잘했어요!\n이제 새싹 레벨이 거의 끝나가요.", "¡Muy bien con el ayer y el mañana!\nYa casi terminas Brote."] },
 
-null
+{ t: ["한국에 가고 싶어요", "Mis sueños"], note: ["새싹 8단계, 마지막까지 왔어요!\n오늘은 나의 꿈을 이야기해 봐요.", "¡Llegaste a la última etapa de Brote!\nHoy cuéntame tus sueños."], steps: [
+ X("먼저 가족을 한 사람 소개해요.", "Primero presenta a alguien de tu familia.", "우리 엄마예요.", "u-ri eom-ma-ye-yo", "Es mi mamá.", "나의 → 내, 저의 → 제", "나의 → 내, 저의 → 제"),
+ X("잘하는 일을 말해요.", "Di algo que haces bien.", "저는 요리를 잘해요.", "jeo-neun yo-ri-reul jal-hae-yo", "Cocino bien.", "요리할 수 있어요.", "Sé cocinar."),
+ X("마지막으로 하고 싶은 일을 말해요.", "Por último, di algo que quieres hacer.", "한국에 가고 싶어요.", "han-gu-ge ga-go si-peo-yo", "Quiero ir a Corea.", "부산에서 바다를 보고 싶어요.", "Quiero ver el mar en Busan.")
+], end: ["새싹 레벨을 모두 마쳤어요. 정말 멋져요!\n꽃잎 레벨에서 또 만나요.", "¡Terminaste todo Brote! ¡Increíble!\nNos vemos en Pétalo."] }
 ], GE: [
 { t: ["조사로 문장 만들기", "Partículas"], note: ["꽃잎 1단계를 마쳤네요!\n조사를 넣어서 같이 말해 볼래요?", "¡Terminaste la etapa 1 de Pétalo!\n¿Decimos frases con partículas?"], steps: [
  X("주어에는 「은/는」이나 「이/가」를 붙여요.", "Al sujeto se le agrega «은/는» o «이/가».", "저는 학생이에요.", "jeo-neun hak-saeng-i-e-yo", "Soy estudiante.", "받침이 없으면 「는」, 있으면 「은」", "Sin batchim: 는. Con batchim: 은."),
