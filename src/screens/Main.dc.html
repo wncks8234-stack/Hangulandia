@@ -538,11 +538,11 @@ try { const NW = cls === 'LH' ? 4 : 8; const qs = this.questState(cls, NW); cons
  if (ls.getItem('yoolmi-grad-' + cls) === '1' || qs.q >= NW) return farmRec(T('모든 미션 완료', 'Todas las misiones hechas'));
  if (wDoneNow) return farmRec(T('이번 주 물 주기 완료', 'Ya regaste esta semana'));
  const n = qs.q + 1; const head = T('미션 ' + n, 'Misión ' + n); const C = []; const M = (this.msMissions(cls)[n - 1] || []).filter((m) => !m.ok); const fm = farm(); { const SN = { book: ['책', 'libros'], quiz: ['퀴즈', 'quiz'], sent: ['카페', 'café'], vocab: ['단어', 'palabras'], feed: ['영양제', 'abono'] }; const it = M.map((m) => (SN[m.k] ? SN[m.k][ko ? 0 : 1] : (ko ? m.ko : m.es)) + ' ' + Math.min(m.c, m.t) + '/' + m.t); if (it.length) LST = head + ' : ' + it.join(' · '); }
- const bk = M.find((m) => m.k === 'book'); if (bk) { const r = bk.t - bk.c; return out(T('책 읽으면 돼!', '¡Solo lee!'), T(head + ' · 그림책 ' + r + '권 더 읽기', head + ' · Lee ' + r + (r > 1 ? ' libros más' : ' libro más')), 'Mapa.dc.html', null, '/_blob/a474d46bb26f07b8a12373b713ea4743'); }
+ const bk = M.find((m) => m.k === 'book'); if (bk) { const r = bk.t - bk.c; return out(T('책 읽으면 돼!', '¡Solo lee!'), head + ' · ' + (ko ? bk.pk : bk.pe), 'Mapa.dc.html', null, '/_blob/a474d46bb26f07b8a12373b713ea4743'); }
  M.forEach((m) => { const r = m.t - m.c; const sub = head + ' · ' + (ko ? m.pk : m.pe);
-  if (m.k === 'quiz') C.push({ e: Math.ceil(r / 5), o: 1, t: T('퀴즈 풀면 돼!', '¡Solo haz el quiz!'), s: T(head + ' · 퀴즈 ' + r + '문제 더 맞히기', head + ' · Acierta ' + r + ' más en el quiz'), h: 'Quiz.dc.html', g: 'quiz', ic: 'media/qf-field.webp?v=1' });
-  else if (m.k === 'sent') C.push({ e: r, o: 2, t: T('카페에서 만들면 돼!', '¡Solo cocina en el café!'), s: T(head + ' · ' + m.rn[0] + '(' + (m.df === 'H' ? '어려움' : '쉬움') + ') ' + r + '번 더 만들기', head + ' · ' + m.rn[1] + ' (' + (m.df === 'H' ? 'difícil' : 'fácil') + ') ' + r + (r > 1 ? ' veces' : ' vez') + ' más'), h: 'Quiz.dc.html', g: 'sent', ic: 'media/vc-1.webp?v=20' });
-  else if (m.k === 'vocab') C.push({ e: Math.ceil(r / 10), o: 3, t: T('단어 외우면 돼!', '¡Solo aprende palabras!'), s: T(head + ' · 단어 ' + r + '개 더 외우기', head + ' · ' + r + ' palabras más'), h: 'Quiz.dc.html', g: 'vocab', ic: '/_blob/1f01e786d77343f2bf8561d241429a21' }); });
+  if (m.k === 'quiz') C.push({ e: Math.ceil(r / 5), o: 1, t: T('퀴즈 풀면 돼!', '¡Solo haz el quiz!'), s: sub, h: 'Quiz.dc.html', g: 'quiz', ic: 'media/qf-field.webp?v=1' });
+  else if (m.k === 'sent') C.push({ e: r, o: 2, t: T('카페에서 만들면 돼!', '¡Solo cocina en el café!'), s: sub, h: 'Quiz.dc.html', g: 'sent', ic: 'media/vc-1.webp?v=20' });
+  else if (m.k === 'vocab') C.push({ e: Math.ceil(r / 10), o: 3, t: T('단어 외우면 돼!', '¡Solo aprende palabras!'), s: sub, h: 'Quiz.dc.html', g: 'vocab', ic: '/_blob/1f01e786d77343f2bf8561d241429a21' }); });
  if (!C.length) return out(T('미션 보면 돼!', '¡Solo mira las misiones!'), head, '#', 'sheet');
  C.sort((a, b) => a.e - b.e || a.o - b.o); const b = C[0]; return out(b.t, b.s, b.h, b.g, b.ic);
 } catch (e) { return out(T('미션 보면 돼!', '¡Solo mira las misiones!'), '', '#', 'sheet'); } }
