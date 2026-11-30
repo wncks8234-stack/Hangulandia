@@ -47,7 +47,7 @@
     sam1: '오른쪽 아래 ≡ 메뉴를 눌러요', sam2: '‘페이지 추가’(또는 ‘현재 페이지 추가’)를 눌러요', sam3: '‘홈 화면’을 고르면 끝!', chrome: '크롬으로 열어 설치하기',
     done: '설치가 시작됐어요! 홈 화면의 토순이 아이콘으로 열어 주세요.'
   }, TE = {
-    title: 'Instala 한글 나라 como app',
+    title: 'Instala Hangulandia como app',
     sub: 'Tendrás el ícono de Tosuni en tu pantalla de inicio y se abrirá a pantalla completa.',
     btn: 'Instalar app', later: 'Ahora no',
     ios1: 'Toca el botón Compartir abajo', ios2: 'Toca “Agregar a inicio”', ios3: 'Toca “Agregar” arriba a la derecha. ¡Listo!',
