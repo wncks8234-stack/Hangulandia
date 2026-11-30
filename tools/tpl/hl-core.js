@@ -88,6 +88,7 @@
             deleteAccount: function () { return AUTH.deleteAccount().then(function () { return { ok: true }; }, function (e) { report('delete: ' + (e && e.message), name); return { ok: false }; }); },
             logout: function () { AUTH.signOut(); },
             memberCode: function () { return AUTH.memberCode(); },
+            account: function () { var u = AUTH.user(); if (!u) return null; var m = u.user_metadata || {}; return { email: u.email || '', name: m.full_name || m.name || '', pic: m.avatar_url || m.picture || '' }; },
             meet: function (cls) { return AUTH.meet(cls); }
           };
         } catch (e) {}
