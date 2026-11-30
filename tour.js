@@ -126,7 +126,7 @@
     set: function (v) { try { W.localStorage.setItem(FK, v); } catch (e) {} },
     /* onboarding finished or skipped: everything it covered counts as seen */
     done: function () { try { var ls = W.localStorage; ['main', 'map', 'quiz', 'tip-water', 'chat-to'].forEach(function (k) { ls.setItem('yoolmi-tour-' + k, 'done'); }); ls.removeItem(FK); } catch (e) {} },
-    TOTAL: 13
+    TOTAL: 5
   };
   W.HLTour = { run: run, lang: lang, flow: flow };
 })();
