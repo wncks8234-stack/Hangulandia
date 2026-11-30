@@ -167,7 +167,7 @@ noZoom(document);
       pl.style.cssText = 'position:absolute;left:28px;top:974px;width:664px;height:250px;background:url(media/story-plank.webp?v=1) 0 0/100% 100% no-repeat;border-radius:18px';
       var tx = document.createElement('div');
       tx.style.cssText = 'position:absolute;left:52px;right:52px;top:20px;bottom:20px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;word-break:keep-all;opacity:0;transition:opacity .3s ease;text-shadow:1px 1px 0 rgba(70,32,8,.75)' +
-        (es ? ";font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:30px;line-height:1.4;color:#FFEAD0" : ";font-family:'Yoolmi Hand','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.45;color:#FFDCB6");
+        (es ? ";font-family:Yoolmi Hand,Fredoka,Noto Sans KR,sans-serif;font-weight:500;font-size:30px;line-height:1.4;color:#FFEAD0" : ";font-family:'Yoolmi Hand','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.45;color:#FFDCB6");
       var wh = document.createElement('div'); wh.style.cssText = 'position:absolute;inset:-1px;border-radius:18px;background:#fff;opacity:0';
       pl.appendChild(tx); pl.appendChild(wh); box.appendChild(pl);
       var lay = function(){ if (!box.isConnected) return; var W = ov ? ov.clientWidth : innerWidth, H = ov ? ov.clientHeight : innerHeight; var sc = Math.min(W / 720, H / 1280); box.style.transform = 'translate(' + ((W - 720 * sc) / 2) + 'px,' + ((H - 1280 * sc) / 2) + 'px) scale(' + sc + ')'; };
