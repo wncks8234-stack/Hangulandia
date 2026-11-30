@@ -94,7 +94,7 @@ noZoom(document);
     var music = true;
     if (music) { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
     ov = document.createElement('div');
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de 한글 나라' : '한글 나라 이야기');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글 나라 이야기');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center';
     vid = document.createElement('video');
     vid.src = 'media/intro3-sfx.mp4?v=2'; vid.poster = 'media/intro2-poster.jpg';
@@ -222,7 +222,7 @@ noZoom(document);
 
 
   /* study reminder while the app is open or in the background (needs notification permission) */
-  (function(){ function due(){ try { if (LS.getItem('yoolmi-rm-on') !== '1') return; if (!W.Notification || Notification.permission !== 'granted') return; var t = String(LS.getItem('yoolmi-rm-t') || '19').split(':'); var h = +t[0], m = +(t[1] || 0); var d = new Date(); var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (LS.getItem('yoolmi-rm-last') === day) return; var now = d.getHours() * 60 + d.getMinutes(), at = h * 60 + m; if (now < at || now > at + 30) return; LS.setItem('yoolmi-rm-last', day); var es = LS.getItem('yoolmi-lang') === 'es'; var ti = es ? '¡Hora de estudiar coreano!' : '한국어 공부할 시간이에요!', bo = es ? 'Tosuni te espera en 한글 나라.' : '토순이가 한글 나라에서 기다리고 있어요.'; navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification(ti, { body: bo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'hl-study' }); else new Notification(ti, { body: bo }); }) : new Notification(ti, { body: bo }); } catch(e){} } setInterval(due, 30000); setTimeout(due, 4000); })();
+  (function(){ function due(){ try { if (LS.getItem('yoolmi-rm-on') !== '1') return; if (!W.Notification || Notification.permission !== 'granted') return; var t = String(LS.getItem('yoolmi-rm-t') || '19').split(':'); var h = +t[0], m = +(t[1] || 0); var d = new Date(); var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (LS.getItem('yoolmi-rm-last') === day) return; var now = d.getHours() * 60 + d.getMinutes(), at = h * 60 + m; if (now < at || now > at + 30) return; LS.setItem('yoolmi-rm-last', day); var es = LS.getItem('yoolmi-lang') === 'es'; var ti = es ? '¡Hora de estudiar coreano!' : '한국어 공부할 시간이에요!', bo = es ? 'Tosuni te espera en Hangulandia.' : '토순이가 한글 나라에서 기다리고 있어요.'; navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification(ti, { body: bo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'hl-study' }); else new Notification(ti, { body: bo }); }) : new Notification(ti, { body: bo }); } catch(e){} } setInterval(due, 30000); setTimeout(due, 4000); })();
   /* frame management */
   var f = document.getElementById('hl-f');
   W.__hlShow = function(src){
