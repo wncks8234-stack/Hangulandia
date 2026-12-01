@@ -1,7 +1,7 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='9373617d35';const APP='20261201.1535-aed3b74';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='d338b3ed0a';const APP='20261201.1540-7f599ec';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const PACKS=["assets-1.bin", "assets-2.bin", "assets-3.bin", "assets-4.bin"];
-/* app 20261201.1535-aed3b74 */const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Clases.dc.html','Carta.dc.html','Nivel.dc.html','install.js','shell.js','hl-core.js','tour.js'].map(x=>B+x);
+/* app 20261201.1540-7f599ec */const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Clases.dc.html','Carta.dc.html','Nivel.dc.html','install.js','shell.js','hl-core.js','tour.js'].map(x=>B+x);
 async function unpack(){const c=await caches.open(CACHE);/* pictures unchanged since last time: keep them, no re-download */if(await c.match('/_blob/__packs_ok__'))return;const idx=await (await fetch(B+'packs/index.json?v='+V,{cache:'no-store'})).json();
  /* reuse pictures already saved by an older version; download only the new ones */
  const olds=[];for(const k of await caches.keys()){if(k!==CACHE&&k.indexOf('hl-assets-')===0)olds.push(await caches.open(k));}
