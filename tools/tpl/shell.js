@@ -297,6 +297,8 @@ noZoom(document);
     var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
     var bs = [].slice.call(d.querySelectorAll('button,a,[role=button]')).filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').trim(); return HL_BK.test(l) && !b.closest('nav') && hlVis(b); });
     if (bs.length) { var bb = bs[bs.length - 1]; setTimeout(function(){ bb.click(); }, 30); return true; }
+    var dm = [].slice.call(d.querySelectorAll('[data-hl-back]')).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).pop();
+    if (dm) { setTimeout(function(){ dm.click(); }, 30); return true; }
     var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
     if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; try { w.location.replace('Main.dc.html'); } catch(e){} return 'nav'; }
     return false;
