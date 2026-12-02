@@ -11,7 +11,7 @@ import argparse, json, os, re, shutil, subprocess, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools')
 W = os.path.join(ROOT, '.build')
-SCREENS = ['Main', 'Mapa', 'Quiz', 'Clases', 'Carta', 'Nivel']
+SCREENS = ['Main', 'Mapa', 'Quiz', 'Carta', 'Nivel']
 BLOCK = ('<meta name="viewport" content="width=390, viewport-fit=cover"><meta name="theme-color" content="#C3DFD8">'
          '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
          '<meta name="apple-mobile-web-app-title" content="한글 나라"><link rel="manifest" href="/manifest.webmanifest">'

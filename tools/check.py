@@ -3,7 +3,7 @@
 import argparse, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '.build', 'out')
-SCREENS = ['Main', 'Mapa', 'Quiz', 'Clases', 'Carta', 'Nivel']
+SCREENS = ['Main', 'Mapa', 'Quiz', 'Carta', 'Nivel']
 BUDGET_KB = 2500
 ap = argparse.ArgumentParser(); ap.add_argument('--channel', default='test'); a = ap.parse_args()
 bad = []
