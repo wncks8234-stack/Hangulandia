@@ -102,7 +102,7 @@
 
   /* ---------- 4) login + server sync ---------- */
   var sb = null, user = null, pendingReload = false, lastSent = '', pushing = false, timer = 0;
-  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v))/;
+  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now))/;  /* per-device keys: never uploaded, never wiped by a server state */
   function snapshot() {
     var o = {};
     for (var i = 0; i < LS.length; i++) {
