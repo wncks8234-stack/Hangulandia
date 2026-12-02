@@ -23,8 +23,11 @@ noZoom(document);
   var bgmVol = function(){ try { return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
   var sfxVol = function(){ try { return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
   var duckOn = false, sfxG = null;
-  function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1)); }
-  function bgmRamp(sec){ if (!P || !ac) return; try { var g = P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(bgmTarget(), ac.currentTime + sec); } catch(e){} }
+  function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1) * (SC.cur !== 'main' ? 0 : 1)); }
+  var SC = { cur: 'main', bufs: {}, P: null };
+  function scTarget(){ return Math.max(0.0001, bgmVol() * 0.9 * (duckOn ? 0.28 : 1)); }
+  function scRamp(sec){ if (!SC.P || !ac) return; try { var g = SC.P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(scTarget(), ac.currentTime + sec); } catch(e){} }
+  function bgmRamp(sec){ scRamp(sec); if (!P || !ac) return; try { var g = P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(bgmTarget(), ac.currentTime + sec); } catch(e){} }
   function sfxOut(c){ if (!sfxG) { sfxG = c.createGain(); sfxG.connect(c.destination); } try { sfxG.gain.value = sfxVol(); } catch(e){} return sfxG; }
   W.__hlDuck = function(on){ on = !!on; if (on === duckOn) return; duckOn = on; bgmRamp(on ? 0.2 : 0.7); };
   setInterval(function(){ try { var fw = document.getElementById('hl-f'); var sp = !!(W.speechSynthesis && W.speechSynthesis.speaking); try { if (fw && fw.contentWindow && fw.contentWindow.speechSynthesis && fw.contentWindow.speechSynthesis.speaking) sp = true; } catch(e){} W.__hlDuck(sp); } catch(e){} }, 180);
@@ -62,15 +65,21 @@ noZoom(document);
       s.start(0, lp.ls + off);
       P = { src: s, g: g, t0: c.currentTime, off: off };
       clearInterval(saveT); saveT = setInterval(function(){ save(true); }, 1000);
+      if (SC.cur !== 'main' && !SC.P) scPlay(SC.cur);
     }).catch(function(){ start._busy = false; });
   }
   function stop(){
-    ariStop();
+    ariStop(); scStop();
     if (!P) return;
     save(false); clearInterval(saveT); saveT = null;
     var s = P.src, g = P.g; P = null;
     try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5); s.stop(ac.currentTime + 0.55); } catch(e){ try { s.stop(); } catch(e2){} }
   }
+  /* ---- scene music: a second loop that replaces the main track inside a game (quiz farm / cafe = calm, word explore = explore) ---- */
+  function scLoad(n){ if (SC.bufs[n]) return Promise.resolve(SC.bufs[n]); var c = ctx(); if (!c) return Promise.reject(new Error('noac')); return fetch('media/bgm-' + n + '.m4a').then(function(r){ if (!r.ok) throw new Error('scene ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ try { var pp = c.decodeAudioData(ab, res, rej); if (pp && pp.catch) pp.catch(function(){}); } catch(e){ rej(e); } }); }).then(function(b){ var d = b.getChannelData(0), a = 0, e = d.length - 1; while (a < e && Math.abs(d[a]) < 2e-4) a++; while (e > a && Math.abs(d[e]) < 2e-4) e--; SC.bufs[n] = { buf: b, ls: a / b.sampleRate, le: (e + 1) / b.sampleRate }; return SC.bufs[n]; }); }
+  function scStop(){ if (!SC.P) return; var s = SC.P.src, g = SC.P.g; SC.P = null; try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5); s.stop(ac.currentTime + 0.55); } catch(e){ try { s.stop(); } catch(e2){} } }
+  function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || SC.P || !isOn()) return; var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(scTarget(), c.currentTime + 0.9); g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls); SC.P = { src: s, g: g }; }).catch(function(){ if (SC.cur === n) { SC.cur = 'main'; bgmRamp(0.6); } }); }
+  W.__hlScene = function(n){ n = (n === 'calm' || n === 'explore') ? n : 'main'; if (n === SC.cur) return; SC.cur = n; scStop(); bgmRamp(0.6); if (n !== 'main') scPlay(n); };
   function gesture(){ var c = ctx(); try { if (c && c.state === 'suspended') c.resume(); } catch(e){} if (isOn() && !P && !(ari && !ari.paused) && !ov) start(); }
 
   /* ---- intro video (full screen) + Arirang that keeps going after the video ---- */
@@ -282,7 +291,7 @@ noZoom(document);
     f.src = src;
     f.style.display = 'block';
   };
-  f.addEventListener('load', function(){
+  f.addEventListener('load', function(){ try { W.__hlScene('main'); } catch(e){}
     try {
       var l = f.contentWindow.location, d = f.contentDocument;
       var name = l.pathname.split('/').pop();
