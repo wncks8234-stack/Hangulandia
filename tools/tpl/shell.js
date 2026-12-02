@@ -285,6 +285,34 @@ noZoom(document);
 
   /* study reminder while the app is open or in the background (needs notification permission) */
   (function(){ function due(){ try { if (LS.getItem('yoolmi-rm-on') !== '1') return; if (!W.Notification || Notification.permission !== 'granted') return; var t = String(LS.getItem('yoolmi-rm-t') || '19').split(':'); var h = +t[0], m = +(t[1] || 0); var d = new Date(); var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (LS.getItem('yoolmi-rm-last') === day) return; var now = d.getHours() * 60 + d.getMinutes(), at = h * 60 + m; if (now < at || now > at + 30) return; LS.setItem('yoolmi-rm-last', day); var es = LS.getItem('yoolmi-lang') === 'es'; var ti = es ? '¡Hora de estudiar coreano!' : '한국어 공부할 시간이에요!', bo = es ? 'Tosuni te espera en Hangulandia.' : '토순이가 한글 나라에서 기다리고 있어요.'; navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification(ti, { body: bo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'hl-study' }); else new Notification(ti, { body: bo }); }) : new Notification(ti, { body: bo }); } catch(e){} } setInterval(due, 30000); setTimeout(due, 4000); })();
+  /* back gesture / back button: close what is open, then go home, then ask once before leaving */
+  var hlArmed = false, hlBye = 0;
+  function hlArm(){ if (hlArmed) return; try { history.pushState({ hlTrap: 1 }, '', location.href); hlArmed = true; } catch(e){} }
+  document.addEventListener('pointerdown', hlArm, true);
+  function hlVis(e){ var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; var v = e.ownerDocument.defaultView; if (r.bottom < 0 || r.top > v.innerHeight || r.right < 0 || r.left > v.innerWidth) return false; var x = Math.min(v.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(v.innerHeight - 1, Math.max(0, r.top + r.height / 2)); var t = e.ownerDocument.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e)); }
+  var HL_BK = /^(닫기|뒤로|홈으로|홈으로 나가기|채팅 목록으로|단계 선택으로|.+ 닫기|Cerrar.*|Atrás|Volver.*|Salir al inicio|일시정지|Pausa|Pausar|그만하기|Salir)$/;
+  function hlBack(){
+    var d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
+    if (!d || f.style.display === 'none') return false;
+    var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
+    var bs = [].slice.call(d.querySelectorAll('button,a,[role=button]')).filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').trim(); return HL_BK.test(l) && !b.closest('nav') && hlVis(b); });
+    if (bs.length) { var bb = bs[bs.length - 1]; setTimeout(function(){ bb.click(); }, 30); return true; }
+    var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
+    if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; try { w.location.replace('Main.dc.html'); } catch(e){} return 'nav'; }
+    return false;
+  }
+  function hlToast(){ var es = LS.getItem('yoolmi-lang') === 'es'; var t = document.getElementById('hl-bye'); if (!t) { t = document.createElement('div'); t.id = 'hl-bye'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:86vw;padding:10px 18px;border-radius:999px;background:rgba(63,49,41,.9);color:#FFFBF3;font:700 14px/1.3 "Yoolmi Hand","Fredoka","Noto Sans KR",sans-serif;text-align:center;pointer-events:none;transition:opacity .3s'; document.body.appendChild(t); } t.textContent = es ? 'Desliza atrás otra vez para salir' : '한 번 더 뒤로 가면 앱을 닫아요'; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2000); }
+  /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
+  var hlNav = null, hlLoadArm = false;
+  W.__hlGo = function(u){ if (hlArmed && !hlNav) { hlNav = u; history.back(); setTimeout(function(){ if (hlNav === u) { hlNav = null; try { f.contentWindow.location.replace(u); } catch(e){} } }, 700); return; } try { f.contentWindow.location.replace(u); } catch(e){ location.href = u; } };
+  W.addEventListener('popstate', function(){
+    if (hlNav) { var u = hlNav; hlNav = null; hlArmed = false; hlLoadArm = true; try { f.contentWindow.location.replace(u); } catch(e){} return; }
+    if (!hlArmed) return; hlArmed = false;
+    if (document.getElementById('hl-sp')) { history.back(); return; }
+    var hb = hlBack(); if (hb === 'nav') return; if (hb) { hlArm(); return; }
+    if (Date.now() - hlBye < 2200) { history.back(); return; }
+    hlBye = Date.now(); hlToast(); hlArm();
+  });
   /* frame management */
   var f = document.getElementById('hl-f');
   W.__hlShow = function(src){
@@ -292,6 +320,7 @@ noZoom(document);
     f.style.display = 'block';
   };
   f.addEventListener('load', function(){ try { W.__hlScene('main'); } catch(e){}
+    if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
     try {
       var l = f.contentWindow.location, d = f.contentDocument;
       var name = l.pathname.split('/').pop();
@@ -304,6 +333,14 @@ noZoom(document);
       /* links that leave the site open at the top level instead of inside the frame */
       d.addEventListener('pointerdown', tap, true);
       d.addEventListener('pointerdown', gesture, true);
+      d.addEventListener('pointerdown', hlArm, true);
+      /* links between screens replace the page so back never walks through old screens */
+      d.addEventListener('click', function(ev){
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a || ev.defaultPrevented) return;
+        var t = (a.getAttribute('target') || '').toLowerCase(); if (t && t !== '_self') return;
+        var u; try { u = new URL(a.getAttribute('href'), l.href); } catch(e){ return; }
+        if (u.origin === location.origin && /\.dc\.html$/.test(u.pathname)) { ev.preventDefault(); W.__hlGo(u.href); }
+      });
       noZoom(d);
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
