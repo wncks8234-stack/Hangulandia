@@ -18,6 +18,16 @@ noZoom(document);
   var W = window, LS = W.localStorage;
   var isOn = function(){ try { return LS.getItem('yoolmi-bgm') !== '0'; } catch(e){ return true; } };
   var ac = null, buf = null, P = null, loading = null;
+  /* volume: three steps each for music and effects; music ducks while a Korean voice is speaking */
+  var VOLB = { '1': 0.16, '2': 0.35, '3': 0.6 }, VOLS = { '1': 0.45, '2': 1, '3': 1.7 };
+  var bgmVol = function(){ try { return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
+  var sfxVol = function(){ try { return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
+  var duckOn = false, sfxG = null;
+  function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1)); }
+  function bgmRamp(sec){ if (!P || !ac) return; try { var g = P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(bgmTarget(), ac.currentTime + sec); } catch(e){} }
+  function sfxOut(c){ if (!sfxG) { sfxG = c.createGain(); sfxG.connect(c.destination); } try { sfxG.gain.value = sfxVol(); } catch(e){} return sfxG; }
+  W.__hlDuck = function(on){ on = !!on; if (on === duckOn) return; duckOn = on; bgmRamp(on ? 0.2 : 0.7); };
+  setInterval(function(){ try { var fw = document.getElementById('hl-f'); var sp = !!(W.speechSynthesis && W.speechSynthesis.speaking); try { if (fw && fw.contentWindow && fw.contentWindow.speechSynthesis && fw.contentWindow.speechSynthesis.speaking) sp = true; } catch(e){} W.__hlDuck(sp); } catch(e){} }, 180);
   function ctx(){ if (!ac) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null; ac = new AC(); } return ac; }
   function load(){
     if (buf) return Promise.resolve(buf);
@@ -47,7 +57,7 @@ noZoom(document);
       start._busy = false;
       if (P || !isOn()) return;
       var L = lp.le - lp.ls; var off = ((savedPos() % L) + L) % L;
-      var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.35, c.currentTime + 1.2); g.connect(c.destination);
+      var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(bgmTarget(), c.currentTime + 1.2); g.connect(c.destination);
       var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g);
       s.start(0, lp.ls + off);
       P = { src: s, g: g, t0: c.currentTime, off: off };
@@ -221,7 +231,8 @@ noZoom(document);
   W.__hlBgm = { start: start, stop: stop, gesture: gesture, isOn: isOn, playing: function(){ return !!P || !!(ari && !ari.paused); } };
   W.addEventListener('pagehide', function(){ save(!!P); });
   document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else if (isOn()) { ac.resume(); if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
-  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') stop(); else start(); } });
+  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') stop(); else start(); } if (e && e.key === 'yoolmi-bgm-vol') bgmRamp(0.3); });
+  W.__hlVol = function(){ bgmRamp(0.3); };
   document.addEventListener('pointerdown', gesture);
   /* tap sound (synthesised "tok" droplet), follows the music switch */
   var sfxOn = function(){ try { return LS.getItem('yoolmi-sfx') !== '0'; } catch(e){ return true; } };
@@ -235,7 +246,7 @@ noZoom(document);
       if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || el.closest('[data-nosfx]')) return;
       var now = Date.now(); if (now - tapLast < 45) return; tapLast = now;
       var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} }
-      if (!tapBuf) tapBuf = tapMake(c); var s = c.createBufferSource(); s.buffer = tapBuf; s.connect(c.destination); s.start();
+      if (!tapBuf) tapBuf = tapMake(c); var s = c.createBufferSource(); s.buffer = tapBuf; s.connect(sfxOut(c)); s.start();
     } catch(e){}
   }
   W.__hlTap = tap;
@@ -246,7 +257,16 @@ noZoom(document);
       for (i = 0; i < n; i++) { t = i / sr; var v = 0; for (var q = 0; q < 3; q++) { var u = t - NT[q][0]; if (u < 0) continue; var f = NT[q][1], e = Math.min(1, u / 0.003) * Math.exp(-u / NT[q][2]); v += e * (Math.sin(2 * Math.PI * f * u) + 0.3 * Math.sin(2 * Math.PI * f * 4 * u) + 0.12 * Math.sin(2 * Math.PI * f * 2.76 * u)); } x[i] = v; }
     } else { var ph = 0; for (i = 0; i < n; i++) { t = i / sr; var f2 = 420 - 170 * Math.min(1, t / 0.32); ph += 2 * Math.PI * f2 / sr; x[i] = t < 0.32 ? Math.sin(ph) * Math.min(1, t / 0.01) * Math.exp(-t / 0.14) * (1 + 0.25 * Math.sin(2 * Math.PI * 14 * t)) : 0; } }
     for (i = 0; i < n; i++) if (Math.abs(x[i]) > pk) pk = Math.abs(x[i]); for (i = 0; i < n; i++) x[i] = x[i] / pk * 0.5; return b; }
-  W.__hlSfx = function(k){ try { if (!sfxOn()) return; var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} } k = k === 'ok' ? 'ok' : 'no'; if (!fxBuf[k]) fxBuf[k] = fxMake(c, k); var s = c.createBufferSource(); s.buffer = fxBuf[k]; s.connect(c.destination); s.start(c.currentTime + 0.03); } catch(e){} };
+  /* extra sounds: win = finish fanfare, coin = carrot gained, pop = card found, swish = entering a place */
+  function fxMake2(c, k){ var sr = c.sampleRate, d = { win: 1.5, coin: 0.36, pop: 0.16, swish: 0.34 }[k], n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), pk = 0, i, t, ph = 0, lp = 0;
+    var NT = k === 'win' ? [[0, 523.25, .16], [.12, 659.25, .16], [.24, 783.99, .16], [.38, 1046.5, .5], [.38, 1318.5, .5]] : [[0, 1975.5, .05], [.07, 2637, .14]];
+    for (i = 0; i < n; i++) { t = i / sr; var v = 0;
+      if (k === 'win' || k === 'coin') { for (var q = 0; q < NT.length; q++) { var u = t - NT[q][0]; if (u < 0) continue; var f = NT[q][1], e = Math.min(1, u / 0.003) * Math.exp(-u / NT[q][2]); v += e * (Math.sin(2 * Math.PI * f * u) + (k === 'win' ? 0.3 * Math.sin(2 * Math.PI * f * 4 * u) + 0.12 * Math.sin(2 * Math.PI * f * 2.76 * u) : 0.2 * Math.sin(2 * Math.PI * f * 2 * u))); } }
+      else if (k === 'pop') { var f2 = 480 + 520 * Math.pow(Math.min(1, t / 0.1), 0.7); ph += 2 * Math.PI * f2 / sr; v = Math.sin(ph) * Math.min(1, t / 0.004) * Math.exp(-t / 0.045); }
+      else { var w = Math.random() * 2 - 1; var a = 0.04 + 0.3 * Math.sin(Math.PI * Math.min(1, t / d)); lp += a * (w - lp); v = lp * Math.pow(Math.sin(Math.PI * Math.min(1, t / d)), 1.5); }
+      x[i] = v; if (Math.abs(v) > pk) pk = Math.abs(v); }
+    var lv = { win: 0.5, coin: 0.32, pop: 0.38, swish: 0.3 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
+  W.__hlSfx = function(k){ try { if (!sfxOn()) return; var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} } var ex = k === 'win' || k === 'coin' || k === 'pop' || k === 'swish'; if (!ex) k = k === 'ok' ? 'ok' : 'no'; if (!fxBuf[k]) fxBuf[k] = ex ? fxMake2(c, k) : fxMake(c, k); var s = c.createBufferSource(); s.buffer = fxBuf[k]; s.connect(sfxOut(c)); s.start(c.currentTime + 0.03); } catch(e){} };
   document.addEventListener('pointerdown', tap, true);
   /* warm up the decode early so the first screen starts quickly */
   /* but never while the loading screen animates: decoding the music blocks the page for a moment */
