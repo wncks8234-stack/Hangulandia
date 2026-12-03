@@ -5,7 +5,10 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261202.0955-b4a27e9', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": false} };
+  var HL = W.HL = { ver: '20261203.0124-cbc12f9', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
+  try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
+  try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
   /* public app settings (app_config, readable without sign-in), cached for an hour */
   HL.config = function (key) {
     var c = HL.cfg; if (!c || !c.supabaseUrl || !c.anonKey || !W.fetch) return Promise.resolve(null);
@@ -102,7 +105,7 @@
 
   /* ---------- 4) login + server sync ---------- */
   var sb = null, user = null, pendingReload = false, lastSent = '', pushing = false, timer = 0;
-  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v))/;
+  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-))/;  /* per-device keys: never uploaded, never wiped by a server state */
   function snapshot() {
     var o = {};
     for (var i = 0; i < LS.length; i++) {

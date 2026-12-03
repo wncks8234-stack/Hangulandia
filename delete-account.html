@@ -36,7 +36,7 @@ label{display:flex;gap:8px;align-items:flex-start;margin-top:10px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 (function(){
-  var C={"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": false}, $=function(i){return document.getElementById(i)}, msg=$('msg');
+  var C={"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true}, $=function(i){return document.getElementById(i)}, msg=$('msg');
   if(!C.supabaseUrl||!C.anonKey||!window.supabase){msg.textContent='지금은 앱에서만 삭제할 수 있어요 · Por ahora, elimina tu cuenta desde la app.';$('out').hidden=true;return;}
   var sb=supabase.createClient(C.supabaseUrl,C.anonKey,{auth:{flowType:'pkce',storageKey:'hl-auth-web'}});
   var back=location.origin+location.pathname;

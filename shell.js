@@ -23,8 +23,11 @@ noZoom(document);
   var bgmVol = function(){ try { return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
   var sfxVol = function(){ try { return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
   var duckOn = false, sfxG = null;
-  function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1)); }
-  function bgmRamp(sec){ if (!P || !ac) return; try { var g = P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(bgmTarget(), ac.currentTime + sec); } catch(e){} }
+  function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1) * (SC.cur !== 'main' ? 0 : 1)); }
+  var SC = { cur: 'main', bufs: {}, P: null };
+  function scTarget(){ return Math.max(0.0001, bgmVol() * 0.9 * (duckOn ? 0.28 : 1)); }
+  function scRamp(sec){ if (!SC.P || !ac) return; try { var g = SC.P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(scTarget(), ac.currentTime + sec); } catch(e){} }
+  function bgmRamp(sec){ scRamp(sec); if (!P || !ac) return; try { var g = P.g.gain; g.cancelScheduledValues(ac.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime); g.exponentialRampToValueAtTime(bgmTarget(), ac.currentTime + sec); } catch(e){} }
   function sfxOut(c){ if (!sfxG) { sfxG = c.createGain(); sfxG.connect(c.destination); } try { sfxG.gain.value = sfxVol(); } catch(e){} return sfxG; }
   W.__hlDuck = function(on){ on = !!on; if (on === duckOn) return; duckOn = on; bgmRamp(on ? 0.2 : 0.7); };
   setInterval(function(){ try { var fw = document.getElementById('hl-f'); var sp = !!(W.speechSynthesis && W.speechSynthesis.speaking); try { if (fw && fw.contentWindow && fw.contentWindow.speechSynthesis && fw.contentWindow.speechSynthesis.speaking) sp = true; } catch(e){} W.__hlDuck(sp); } catch(e){} }, 180);
@@ -62,15 +65,21 @@ noZoom(document);
       s.start(0, lp.ls + off);
       P = { src: s, g: g, t0: c.currentTime, off: off };
       clearInterval(saveT); saveT = setInterval(function(){ save(true); }, 1000);
+      if (SC.cur !== 'main' && !SC.P) scPlay(SC.cur);
     }).catch(function(){ start._busy = false; });
   }
   function stop(){
-    ariStop();
+    ariStop(); scStop();
     if (!P) return;
     save(false); clearInterval(saveT); saveT = null;
     var s = P.src, g = P.g; P = null;
     try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5); s.stop(ac.currentTime + 0.55); } catch(e){ try { s.stop(); } catch(e2){} }
   }
+  /* ---- scene music: a second loop that replaces the main track inside a game (quiz farm / cafe = calm, word explore = explore) ---- */
+  function scLoad(n){ if (SC.bufs[n]) return Promise.resolve(SC.bufs[n]); var c = ctx(); if (!c) return Promise.reject(new Error('noac')); return fetch('media/bgm-' + n + '.m4a').then(function(r){ if (!r.ok) throw new Error('scene ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ try { var pp = c.decodeAudioData(ab, res, rej); if (pp && pp.catch) pp.catch(function(){}); } catch(e){ rej(e); } }); }).then(function(b){ var d = b.getChannelData(0), a = 0, e = d.length - 1; while (a < e && Math.abs(d[a]) < 2e-4) a++; while (e > a && Math.abs(d[e]) < 2e-4) e--; SC.bufs[n] = { buf: b, ls: a / b.sampleRate, le: (e + 1) / b.sampleRate }; return SC.bufs[n]; }); }
+  function scStop(){ if (!SC.P) return; var s = SC.P.src, g = SC.P.g; SC.P = null; try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5); s.stop(ac.currentTime + 0.55); } catch(e){ try { s.stop(); } catch(e2){} } }
+  function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || SC.P || !isOn()) return; var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(scTarget(), c.currentTime + 0.9); g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls); SC.P = { src: s, g: g }; }).catch(function(){ if (SC.cur === n) { SC.cur = 'main'; bgmRamp(0.6); } }); }
+  W.__hlScene = function(n){ n = (n === 'calm' || n === 'explore') ? n : 'main'; if (n === SC.cur) return; SC.cur = n; scStop(); bgmRamp(0.6); if (n !== 'main') scPlay(n); };
   function gesture(){ var c = ctx(); try { if (c && c.state === 'suspended') c.resume(); } catch(e){} if (isOn() && !P && !(ari && !ari.paused) && !ov) start(); }
 
   /* ---- intro video (full screen) + Arirang that keeps going after the video ---- */
@@ -169,7 +178,7 @@ noZoom(document);
     /* story subtitles: the video has Korean + Spanish burned into its wooden plank; cover that plank with a clean one
        and show only the chosen language, timed to the video (cues: work/story/cues.json) */
     (function(){
-      var CU = [[1.1, 6.3, "아주 먼 옛날, 세종대왕이 백성을\n위해 새 글자를 만들었어요", "Hace mucho tiempo, el rey Sejong\ncreó nuevas letras para su pueblo."], [7.5, 13.2, "자음과 모음이 만나 글자가\n되고, 글자가 모여 말이 되었어요", "Las consonantes y vocales formaron\nsílabas, y las sílabas, palabras."], [14.4, 20.1, "시간이 흘러 바쁜 요즘, 사람들은\n글자를 대충 쓰기 시작했어요", "Pasó el tiempo y, con la prisa de hoy,\nla gente empezó a escribir sin cuidado."], [21.3, 27.0, "틀린 말이 쌓여 균열이 생기고,\n한글 나라에 불이 났어요", "Los errores abrieron grietas\ny Hangulandia empezó a arder."], [28.2, 33.9, "글자들은 흩어지고, 나라는 잿빛이 되었어요", "Las letras se perdieron y todo quedó gris."], [35.1, 41.4, "토순이는 도움을 구하러 비행기를\n타고 한국의 대학교로 날아갔어요", "Tosuni voló en avión a una\nuniversidad de Corea a buscar ayuda."], [42.6, 48.4, "율미: 걱정 마! 바른 한글을\n배우면 틈을 막을 수 있어", "Yoolmi: ¡Tranquilo! Con el coreano\ncorrecto cerramos las grietas."], [49.6, 55.9, "세계 곳곳의 친구들이 바른 한글을\n배우자, 빛이 하나둘 모였어요", "Amigos de todo el mundo aprendieron el\ncoreano correcto, y sus luces se unieron."], [57.0, 63.4, "모인 빛은 실이 되어, 갈라진\n틈을 한 땀 한 땀 꿰맸어요", "La luz se hizo hilo y cosió las\ngrietas, puntada a puntada."], [64.6, 75.8, "바른 한글로 한글 나라를 함께 되살려 줘!", "¡Ayúdanos a revivir Hangulandia\ncon el coreano correcto!"]];
+      var CU = [[1.1, 6.3, "아주 먼 옛날, 세종대왕이 백성을\n위해 새 글자를 만들었어요", "Hace mucho tiempo, el rey Sejong\ncreó nuevas letras para su pueblo."], [7.5, 13.2, "자음과 모음이 만나 글자가\n되고, 글자가 모여 말이 되었어요", "Las consonantes y vocales formaron\nsílabas, y las sílabas, palabras."], [14.4, 20.1, "시간이 흘러 바쁜 요즘, 사람들은\n글자를 대충 쓰기 시작했어요", "Pasó el tiempo y, con la prisa de hoy,\nla gente empezó a escribir sin cuidado."], [21.3, 27.0, "틀린 말이 쌓여 균열이 생기고,\n한글 나라에 불이 났어요", "Los errores abrieron grietas\ny Hangulandia empezó a arder."], [28.2, 33.9, "글자들은 흩어지고, 나라는 잿빛이 되었어요", "Las letras se perdieron y todo quedó gris."], [35.1, 41.4, "토순이는 도움을 구하러 비행기를\n타고 한국의 대학교로 날아갔어요", "Tosuni voló en avión a una\nuniversidad de Corea a buscar ayuda."], [42.6, 48.4, "율미: 걱정 마! 바른 한글을\n배우면 틈을 막을 수 있어", "Yoolmi: ¡Tranquilo! Con el coreano\ncorrecto cerramos las grietas."], [49.6, 55.9, "세계 곳곳의 친구들이 바른 한글을\n배우자, 빛이 하나둘 모였어요", "Amigos de todo el mundo aprendieron el\ncoreano correcto, y sus luces se unieron."], [57.0, 63.4, "모인 빛은 실이 되어, 갈라진\n틈을 한 땀 한 땀 꿰맸어요", "La luz se hizo hilo y cosió las\ngrietas, puntada a puntada."], [64.6, 75.8, "바른 한글로 한글 나라를 함께 되살려 주세요!", "¡Ayúdanos a revivir Hangulandia\ncon el coreano correcto!"]];
       if (!document.getElementById('hl-sub-ff')) { var ff = document.createElement('style'); ff.id = 'hl-sub-ff'; ff.textContent = "@font-face{font-family:'Yoolmi Hand';src:url('_blob/fdf719355f79415321576ee0daa9ad2c') format('truetype');font-display:swap;size-adjust:110%}"; document.head.appendChild(ff); }
       var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.className = 'hl-sub';
       box.style.cssText = 'position:absolute;z-index:2;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;pointer-events:none';
@@ -276,13 +285,44 @@ noZoom(document);
 
   /* study reminder while the app is open or in the background (needs notification permission) */
   (function(){ function due(){ try { if (LS.getItem('yoolmi-rm-on') !== '1') return; if (!W.Notification || Notification.permission !== 'granted') return; var t = String(LS.getItem('yoolmi-rm-t') || '19').split(':'); var h = +t[0], m = +(t[1] || 0); var d = new Date(); var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (LS.getItem('yoolmi-rm-last') === day) return; var now = d.getHours() * 60 + d.getMinutes(), at = h * 60 + m; if (now < at || now > at + 30) return; LS.setItem('yoolmi-rm-last', day); var es = LS.getItem('yoolmi-lang') === 'es'; var ti = es ? '¡Hora de estudiar coreano!' : '한국어 공부할 시간이에요!', bo = es ? 'Tosuni te espera en Hangulandia.' : '토순이가 한글 나라에서 기다리고 있어요.'; navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification(ti, { body: bo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'hl-study' }); else new Notification(ti, { body: bo }); }) : new Notification(ti, { body: bo }); } catch(e){} } setInterval(due, 30000); setTimeout(due, 4000); })();
+  /* back gesture / back button: close what is open, then go home, then ask once before leaving */
+  var hlArmed = false, hlBye = 0;
+  function hlArm(){ if (hlArmed) return; try { history.pushState({ hlTrap: 1 }, '', location.href); hlArmed = true; } catch(e){} }
+  document.addEventListener('pointerdown', hlArm, true);
+  function hlVis(e){ var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; var v = e.ownerDocument.defaultView; if (r.bottom < 0 || r.top > v.innerHeight || r.right < 0 || r.left > v.innerWidth) return false; var x = Math.min(v.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(v.innerHeight - 1, Math.max(0, r.top + r.height / 2)); var t = e.ownerDocument.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e)); }
+  var HL_BK = /^(닫기|뒤로|홈으로|홈으로 나가기|채팅 목록으로|단계 선택으로|.+ 닫기|Cerrar.*|Atrás|Volver.*|Salir al inicio|일시정지|Pausa|Pausar|그만하기|Salir)$/;
+  function hlBack(){
+    var d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
+    if (!d || f.style.display === 'none') return false;
+    var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
+    var bs = [].slice.call(d.querySelectorAll('button,a,[role=button]')).filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').trim(); return HL_BK.test(l) && !b.closest('nav') && hlVis(b); });
+    if (bs.length) { var bb = bs[bs.length - 1]; setTimeout(function(){ bb.click(); }, 30); return true; }
+    var dm = [].slice.call(d.querySelectorAll('[data-hl-back]')).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).pop();
+    if (dm) { setTimeout(function(){ dm.click(); }, 30); return true; }
+    var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
+    if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; try { w.location.replace('Main.dc.html'); } catch(e){} return 'nav'; }
+    return false;
+  }
+  function hlToast(){ var es = LS.getItem('yoolmi-lang') === 'es'; var t = document.getElementById('hl-bye'); if (!t) { t = document.createElement('div'); t.id = 'hl-bye'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:86vw;padding:10px 18px;border-radius:999px;background:rgba(63,49,41,.9);color:#FFFBF3;font:700 14px/1.3 "Yoolmi Hand","Fredoka","Noto Sans KR",sans-serif;text-align:center;pointer-events:none;transition:opacity .3s'; document.body.appendChild(t); } t.textContent = es ? 'Desliza atrás otra vez para salir' : '한 번 더 뒤로 가면 앱을 닫아요'; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2000); }
+  /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
+  var hlNav = null, hlLoadArm = false;
+  W.__hlGo = function(u){ if (hlArmed && !hlNav) { hlNav = u; history.back(); setTimeout(function(){ if (hlNav === u) { hlNav = null; try { f.contentWindow.location.replace(u); } catch(e){} } }, 700); return; } try { f.contentWindow.location.replace(u); } catch(e){ location.href = u; } };
+  W.addEventListener('popstate', function(){
+    if (hlNav) { var u = hlNav; hlNav = null; hlArmed = false; hlLoadArm = true; try { f.contentWindow.location.replace(u); } catch(e){} return; }
+    if (!hlArmed) return; hlArmed = false;
+    if (document.getElementById('hl-sp')) { history.back(); return; }
+    var hb = hlBack(); if (hb === 'nav') return; if (hb) { hlArm(); return; }
+    if (Date.now() - hlBye < 2200) { history.back(); return; }
+    hlBye = Date.now(); hlToast(); hlArm();
+  });
   /* frame management */
   var f = document.getElementById('hl-f');
   W.__hlShow = function(src){
     f.src = src;
     f.style.display = 'block';
   };
-  f.addEventListener('load', function(){
+  f.addEventListener('load', function(){ try { W.__hlScene('main'); } catch(e){}
+    if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
     try {
       var l = f.contentWindow.location, d = f.contentDocument;
       var name = l.pathname.split('/').pop();
@@ -295,6 +335,14 @@ noZoom(document);
       /* links that leave the site open at the top level instead of inside the frame */
       d.addEventListener('pointerdown', tap, true);
       d.addEventListener('pointerdown', gesture, true);
+      d.addEventListener('pointerdown', hlArm, true);
+      /* links between screens replace the page so back never walks through old screens */
+      d.addEventListener('click', function(ev){
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a || ev.defaultPrevented) return;
+        var t = (a.getAttribute('target') || '').toLowerCase(); if (t && t !== '_self') return;
+        var u; try { u = new URL(a.getAttribute('href'), l.href); } catch(e){ return; }
+        if (u.origin === location.origin && /\.dc\.html$/.test(u.pathname)) { ev.preventDefault(); W.__hlGo(u.href); }
+      });
       noZoom(d);
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
