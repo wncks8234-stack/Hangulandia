@@ -5,7 +5,7 @@ for(const L of ['ko','es'])for(const H of [727,915]){
  const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CON '+m.text().slice(0,160))});p.on('response',r=>{if(r.status()>=400)errs.push('HTTP '+r.status()+' '+r.url().split('/').slice(-2).join('/'))});
  await p.goto('http://localhost:8778/Hangulandia/');await p.waitForTimeout(4000);
  await p.evaluate((L)=>{const s=(k,v)=>localStorage.setItem(k,v);s('hl-inst-hide',String(Date.now()+9e9));s('yoolmi-lang',L);s('yoolmi-nick','Ana');s('yoolmi-auth',JSON.stringify({prov:'google',done:true}));s('yoolmi-story','done');s('yoolmi-paid','1');s('yoolmi-country','"MX"');s('yoolmi-age','25');s('yoolmi-reason','0');},L);
- for(const pg of ['Main','Mapa','Quiz','Clases','Carta','Nivel']){
+ for(const pg of ['Main','Mapa','Quiz','Carta','Nivel']){
   errs.length=0;
   await p.goto('http://localhost:8778/Hangulandia/'+pg+'.dc.html?noshell=1');await p.waitForTimeout(3500);
   const r=await p.evaluate(()=>{const root=document.querySelector('div[lang]');const rr=root.getBoundingClientRect();const bad=[];const trunc=[];

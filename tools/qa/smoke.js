@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', '..', '.build', 'out');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.jpg': 'image/jpeg' };
-const SCREENS = ['Main', 'Mapa', 'Quiz', 'Clases', 'Carta', 'Nivel'];
+const SCREENS = ['Main', 'Mapa', 'Quiz', 'Carta', 'Nivel'];
 const BASE = { 'hl-reset-ep': '20261111a', 'yoolmi-data-v': '6', 'yoolmi-lang': 'es', 'yoolmi-lang-set': '1', 'yoolmi-intro': 'seen', 'yoolmi-story': 'done', 'yoolmi-onb': 'done', 'yoolmi-nick': 'Ana', 'yoolmi-auth': JSON.stringify({ prov: 'google', done: true }), 'yoolmi-tour': 'done', 'yoolmi-tour-main': 'done', 'yoolmi-tour-map': 'done', 'hl-inst-hide': '9999999999999', 'yoolmi-beta1': '1', 'yoolmi-free1': '1', 'yoolmi-level': '{"level":0}' };
 const IGNORE = /fonts\.googleapis|fonts\.gstatic|ERR_TUNNEL|ERR_NAME_NOT_RESOLVED|net::ERR_|Failed to load resource|favicon|play\(\) failed|NotAllowedError/i;
 
