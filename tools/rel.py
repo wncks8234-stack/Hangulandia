@@ -8,8 +8,8 @@ for f in glob.glob(O+'*.dc.html'):
     s=s.replace('/_blob/','_blob/')
     s=s.replace('<meta name="viewport" content="width=390, viewport-fit=cover">',open('tpl/head.html').read().strip(),1)
     s=s.replace('width:390px;height:844px;','width:390px;height:var(--app-h,844px);',1)
-    s=s.replace('html,body{background:#C3DFD8}body{display:flex;justify-content:center}','html,body{background:#C3DFD8;margin:0;overflow:hidden;height:100%}body{display:flex;justify-content:center;align-items:flex-start}',1)
-    s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#C3DFD8!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style>',1)
+    s=s.replace('html,body{background:#000}body{display:flex;justify-content:center}','html,body{background:#000;margin:0;overflow:hidden;height:100%}body{display:flex;justify-content:center;align-items:flex-start}',1)
+    s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#000!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style>',1)
     s=s.replace('<script src="support.js"></script>','<script src="support.js"></script><script src="install.js" defer></script>',1)
     open(f,'w').write(s)
 s=open(O+'index.html').read()
@@ -52,7 +52,7 @@ s=s.replace('<meta name="viewport" content="width=device-width,initial-scale=1,v
 a="const go=()=>location.replace(safe);"
 assert a in s
 s=s.replace(a,"const sp=new URLSearchParams(location.search);sp.delete('next');const rest=(sp.toString()?'?'+sp.toString():'')+location.hash;const go=()=>setTimeout(()=>window.__hlShow(safe+rest),window.__hlQK?0:2300);")
-s=s.replace('</body>','<iframe id="hl-f" title="한글 나라" allow="autoplay; clipboard-write; web-share; fullscreen" style="position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#C3DFD8"></iframe><script src="shell.js"></script><script src="install.js" defer></script></body>',1)
+s=s.replace('</body>','<iframe id="hl-f" title="한글 나라" allow="autoplay; clipboard-write; web-share; fullscreen" style="position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#000"></iframe><script src="shell.js"></script><script src="install.js" defer></script></body>',1)
 # shell script must exist before the boot script calls __hlShow
 i=s.find('<script>\n(async()=>{'); assert i>0
 j=s.find('</script>',i)+len('</script>')

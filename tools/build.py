@@ -12,11 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools')
 W = os.path.join(ROOT, '.build')
 SCREENS = ['Main', 'Mapa', 'Quiz', 'Carta', 'Nivel']
-BLOCK = ('<meta name="viewport" content="width=390, viewport-fit=cover"><meta name="theme-color" content="#C3DFD8">'
+BLOCK = ('<meta name="viewport" content="width=390, viewport-fit=cover"><meta name="theme-color" content="#000000">'
          '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
          '<meta name="apple-mobile-web-app-title" content="한글 나라"><link rel="manifest" href="/manifest.webmanifest">'
          '<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">'
-         '<style>html,body{background:#C3DFD8}body{display:flex;justify-content:center}img,svg{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>'
+         '<style>html,body{background:#000}body{display:flex;justify-content:center}img,svg{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>'
          '<script>document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&!t.closest("input,textarea,[contenteditable]"))e.preventDefault();},true);</script>')
 
 
