@@ -122,9 +122,21 @@
     Object.keys(state || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && typeof state[k] === 'string') LS.setItem(k, state[k]); });
     LS.setItem('yoolmi-data-v', String(LATEST));
   }
+  /* class from the student's enrollment (LH/SS/GE): the app opens at that level by itself (owner 2026-12-05) */
+  function applyClass(r) {
+    try {
+      var LV = { LH: 0, SS: 1, GE: 2 }, best = -1;
+      (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && LV[e['class']] != null) best = Math.max(best, LV[e['class']]); });
+      if (best < 0) return;
+      var cur = null; try { cur = JSON.parse(LS.getItem('yoolmi-level') || 'null'); } catch (x) {}
+      if (!cur || !(cur.level >= best)) LS.setItem('yoolmi-level', JSON.stringify({ level: best, place: Math.max(best, (cur && cur.place) || 0) }));
+      LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
+    } catch (e) {}
+  }
   function applyAuthority(r) {
     if (typeof r.carrots === 'number') LS.setItem('yoolmi-coins', String(r.carrots));
     if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    applyClass(r);
   }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }
   function reloadFrame() { var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
@@ -143,7 +155,7 @@
         changed = true;
       }
       if (r.state) applyAuthority(r);
-      else if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');  // first sync: upload this device's carrots, server decides
+      else { if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); applyClass(r); }  // first sync: upload this device's carrots, server decides
       LS.setItem('hl-sync-uid', user.id);
       if (serverAt) LS.setItem('hl-sync-at', String(serverAt));
       lastSent = r.state ? JSON.stringify(snapshot()) : '';
