@@ -121,7 +121,7 @@ noZoom(document);
     vid.style.cssText = 'position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent';
     /* plain black bars above and below the 9:16 video; the status bar goes black too and comes back when the intro closes */
     (function(o){ var tc = document.querySelector('meta[name=theme-color]'), tc0 = tc ? tc.getAttribute('content') : null; if (tc) tc.setAttribute('content', '#000000'); var iv = setInterval(function(){ if (!o.isConnected) { clearInterval(iv); if (tc && tc0) tc.setAttribute('content', tc0); } }, 300); })(ov);
-    var PRE = Math.max(0, +opt.pre || 0);
+    var PRE = 0; /* no 'turn the sound on' screen before the video (owner 2026-12-05) */
     if (opt.soft) { ov.setAttribute('data-soft', '1'); ov.style.background = PRE ? '#000' : '#FCF6E8'; ov.style.transition = PRE ? 'opacity 1.8s cubic-bezier(.45,0,.25,1)' : 'opacity .8s ease, background-color 1.6s ease'; vid.removeAttribute('poster'); vid.style.background = 'transparent'; vid.style.opacity = '0'; vid.style.transition = PRE ? 'opacity 1.4s ease' : 'opacity .7s ease'; var shown = false; vid.addEventListener('playing', function(){ if (shown) return; shown = true; vid.style.opacity = '1'; setTimeout(function(){ if (ov) ov.style.background = '#000'; }, 1800); }); }
     var x = document.createElement('button');
     x.type = 'button'; x.setAttribute('aria-label', es ? 'Cerrar' : '닫기');
@@ -133,10 +133,10 @@ noZoom(document);
     if (opt.closable === false) {
       sk = document.createElement('button'); sk.type = 'button';
       sk.textContent = es ? 'Saltar' : '건너뛰기';
-      sk.style.cssText = 'position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1.6px solid rgba(255,255,255,.85);background:rgba(30,20,14,.5);color:#fff;font:700 14px/1 system-ui,sans-serif;letter-spacing:.02em;display:none;align-items:center;gap:6px;opacity:0;transition:opacity .4s ease;cursor:pointer;z-index:3';
+      sk.style.cssText = 'position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:rgba(30,20,14,.55);color:#fff;font:700 16px/1 Yoolmi Hand,system-ui,sans-serif;letter-spacing:.02em;display:none;align-items:center;gap:6px;opacity:0;transition:opacity .4s ease;cursor:pointer;z-index:3';
       sk.innerHTML = (es ? 'Saltar' : '건너뛰기') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
       sk.addEventListener('click', function(e){ e.stopPropagation(); introClose(); });
-      if (tries >= 1) { sk.style.display = 'flex'; setTimeout(function(){ sk.style.opacity = '1'; }, 1200); }
+      var skOn = function(){ if (sk.style.display !== 'none') return; sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); }; if (tries >= 1) skOn(); vid.addEventListener('timeupdate', function(){ if ((vid.currentTime || 0) >= 5) skOn(); });
     }
     onDone = opt.onDone || null;
     var snd = document.createElement('button'); snd.type = 'button';
@@ -223,7 +223,7 @@ noZoom(document);
     var unlocked = false; try { unlocked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch(e){}
     var kick = function(){ if (!ov) return; if (!unlocked && opt.auto) { muteStart(); } else { var pr = vid.play(); if (pr && pr.catch) pr.catch(muteStart); } };
     if (PRE) setTimeout(kick, PRE); else kick();
-    ov.addEventListener('click', function(){ if (sk && sk.style.display === 'none' && (vid.currentTime || 0) >= 15) { var nw = Date.now(); taps = nw - lastTap < 2500 ? taps + 1 : 1; lastTap = nw; if (taps >= 2) { sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); } } if (vid.paused && !held) { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
+    ov.addEventListener('click', function(){ if (vid.paused && !held) { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
   }
   W.__hlIntro = { play: introPlay, close: introClose, playing: function(){ return !!(ari && !ari.paused); } };
   /* first launch as an installed app: show the intro video once */
