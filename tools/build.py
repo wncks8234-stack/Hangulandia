@@ -16,7 +16,7 @@ BLOCK = ('<meta name="viewport" content="width=390, viewport-fit=cover"><meta na
          '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
          '<meta name="apple-mobile-web-app-title" content="한글 나라"><link rel="manifest" href="/manifest.webmanifest">'
          '<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">'
-         '<style>*{-webkit-tap-highlight-color:transparent}html,body{background:#000}body{display:flex;justify-content:center}img,svg{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>'
+         '<style>*{-webkit-tap-highlight-color:transparent}nav>a svg,nav>a img,nav>button:not([data-tour=water]) svg{width:25px!important;height:25px!important}nav>a,nav>button:not([data-tour=water]){font-size:14.4px!important;gap:1px!important}html,body{background:#000}body{display:flex;justify-content:center}img,svg{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>'
          '<script>document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&!t.closest("input,textarea,[contenteditable]"))e.preventDefault();},true);</script>')
 
 
