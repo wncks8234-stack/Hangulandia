@@ -408,5 +408,5 @@ noZoom(document);
     var m = J('yoolmi-tsn-msg') || {}; C.bb.querySelector('.t').textContent = m.t || ''; C.bb.querySelector('.s').textContent = m.s || ''; C.bb.style.visibility = m.t ? '' : 'hidden';
     C.dot.style.display = /오늘 몫 끝|Listo por hoy/.test(m.t || '') ? 'none' : '';
     if (!C.drag) { var g = geo(C.cd); C.w.style.top = Math.round(g.a + (g.b - g.a) * tNow()) + 'px'; } };
-  setInterval(render, 400); fr.addEventListener('load', function(){ cur = null; setTimeout(render, 80); });
+  setInterval(render, 400); fr.addEventListener('load', function(){ cur = null; try { fr.contentWindow.addEventListener('pagehide', function(){ try { LS.setItem('yoolmi-tsn-open', '0'); } catch(e){} }); } catch(e){} setTimeout(render, 80); }); /* owner 2026-12-06: moving to another screen folds the scroll */
 } catch(e){} })();
