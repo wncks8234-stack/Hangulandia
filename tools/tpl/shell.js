@@ -362,50 +362,50 @@ noZoom(document);
   setTimeout(chk, 4000);
 } catch(e){} })();
 
-/* Tosuni scroll on Map, Village (farm and cafe screens, not inside games): same position and open/closed state as on home (owner 2026-12-05) */
+/* Tosuni scroll on Map, Village (farm and cafe screens, not inside games): same size, position and open/closed state as on home. Drawn inside the screen page so it gets the same scaling as home (owner 2026-12-05) */
 (function tsnBoot(){ var W = window; try {
   var D = document, LS = W.localStorage, fr = D.getElementById('hl-f'); if (!fr || !D.body) { setTimeout(tsnBoot, 200); return; }
-  var st = D.createElement('style');
-  st.textContent = "@font-face{font-family:'Yoolmi Hand';src:url('_blob/fdf719355f79415321576ee0daa9ad2c') format('truetype');font-display:swap;size-adjust:110%}"
-   + "#hl-tsn{position:fixed;left:0;z-index:40;display:none;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top .25s ease}#hl-tsn.drag{transition:none}"
+  var CSS = "#hl-tsn{position:fixed;left:2px;z-index:40;display:none;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top .25s ease}#hl-tsn.drag{transition:none}"
    + "#hl-tsn .h{position:relative;flex:none;width:66px;height:70px;border:0;background:transparent;padding:0;cursor:pointer;-webkit-touch-callout:none;touch-action:none;outline:none}"
    + "#hl-tsn .tos{position:absolute;left:50%;bottom:0;width:62px;height:auto;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .38s cubic-bezier(.34,1.5,.6,1),opacity .25s ease}"
-   + "#hl-tsn .bk{position:absolute;left:0;bottom:9px;width:62px;height:52px;box-sizing:border-box;border-radius:0 26px 26px 0;border:2px solid #8A766B;border-left:0;background:#FFFBF3;box-shadow:0 3px 0 rgba(94,58,39,.18);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;transition:transform .42s cubic-bezier(.34,1.3,.6,1) .18s,opacity .2s ease .18s}#hl-tsn .bk img{width:44px;height:auto;display:block}"
+   + "#hl-tsn .bk{position:absolute;left:0;bottom:9px;width:62px;height:52px;box-sizing:border-box;border-radius:0 26px 26px 0;border:2px solid #8A766B;border-left:0;background:#FFFBF3;box-shadow:0 3px 0 rgba(94,58,39,.18);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;transform:translateX(-6px);transition:transform .42s cubic-bezier(.34,1.3,.6,1) .18s,opacity .2s ease .18s}#hl-tsn .bk img{width:44px;height:auto;display:block}"
    + "#hl-tsn .dot{position:absolute;right:4px;top:2px;width:11px;height:11px;border-radius:50%;background:#F2A65A;border:1.6px solid #fff}"
    + "#hl-tsn .b{display:flex;align-items:center;gap:8px;max-width:min(230px,calc(100vw - 170px));padding:8px 8px 8px 12px;border-radius:18px;border:2px solid #8A766B;background:#FFFBF3;box-shadow:0 3px 0 rgba(94,58,39,.15);color:#3F3129;text-align:left;transform-origin:0 50%;transition:transform .3s cubic-bezier(.34,1.4,.6,1),opacity .2s ease;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}"
    + "#hl-tsn .b .t{display:block;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hl-tsn .b .s{display:block;margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.3;color:#9C7A2A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}"
    + "#hl-tsn .ar{flex:none;width:26px;height:26px;border-radius:50%;background:#FFD39A;border:1.6px solid #8A766B;box-sizing:border-box;display:flex;align-items:center;justify-content:center}"
    + "#hl-tsn.on .bk{transform:translateX(-80px);opacity:0;pointer-events:none;transition-delay:0s}#hl-tsn.off .tos{transform:translateX(calc(-50% - 30px)) scale(.3) translateY(30px);opacity:0}#hl-tsn.off .b{transform:scaleX(0) scaleY(.85);opacity:0;pointer-events:none}"
    + "#hl-tsn.on .tos{animation:hlTsBr 3.6s ease-in-out infinite}@keyframes hlTsBr{0%,100%{scale:1 1}50%{scale:1.015 1.035}}";
-  D.head.appendChild(st);
-  var w = D.createElement('div'); w.id = 'hl-tsn'; w.className = 'off';
-  w.innerHTML = '<button type="button" class="h" aria-label="Tosuni"><img class="tos" src="media/tos-f1.webp?v=1" alt=""><span class="bk"><img src="media/tsn-scroll.webp?v=1" alt=""><i class="dot"></i></span></button><button type="button" class="b"><span style="flex:1;min-width:0;display:block"><span class="t"></span><span class="s"></span></span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#3F3129" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
-  D.body.appendChild(w);
-  var hb = w.querySelector('.h'), bb = w.querySelector('.b'), dot = w.querySelector('.dot');
+  var HTML = '<button type="button" class="h" aria-label="Tosuni"><img class="tos" src="media/tos-f1.webp?v=1" alt=""><span class="bk"><img src="media/tsn-scroll.webp?v=1" alt=""><i class="dot"></i></span></button><button type="button" class="b"><span style="flex:1;min-width:0;display:block"><span class="t"></span><span class="s"></span></span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#3F3129" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
   var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
-  var geo = function(){ var g = J('yoolmi-tsn-geo'); var H = W.innerHeight; if (!g || !(g.b > g.a)) g = { a: 150, b: H - 160 }; g.b = Math.min(g.b, H - 140); return g; };
   var tNow = function(){ var t = parseFloat(LS.getItem('yoolmi-tsn-y')); return isNaN(t) ? 0.4 : Math.max(0, Math.min(1, t)); };
-  var drag = null, noClick = 0;
-  var place = function(){ if (drag) return; var g = geo(); w.style.top = Math.round(g.a + (g.b - g.a) * tNow()) + 'px'; };
+  var cur = null; /* { cd, w, hb, bb, dot, drag, noClick } */
+  var geo = function(cd){ var g = J('yoolmi-tsn-geo'); var H = cd.documentElement.clientHeight || 700; if (!g || !(g.b > g.a)) g = { a: 150, b: H - 160 }; return { a: g.a, b: Math.min(g.b, H - 120) }; };
+  var mount = function(){ var cw, cd; try { cw = fr.contentWindow; cd = cw.document; } catch(e){ return null; } if (!cd || !cd.body) return null; if (cur && cur.cd === cd && cd.getElementById('hl-tsn')) return cur;
+    var st = cd.createElement('style'); st.textContent = CSS; cd.head.appendChild(st);
+    var w = cd.createElement('div'); w.id = 'hl-tsn'; w.className = 'off'; w.innerHTML = HTML; cd.body.appendChild(w);
+    var C = { cd: cd, cw: cw, w: w, hb: w.querySelector('.h'), bb: w.querySelector('.b'), dot: w.querySelector('.dot'), drag: null, noClick: 0 };
+    C.hb.addEventListener('click', function(){ if (Date.now() - C.noClick < 400) return; var open = LS.getItem('yoolmi-tsn-open') !== '0'; LS.setItem('yoolmi-tsn-open', open ? '0' : '1'); try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){} render(); });
+    C.bb.addEventListener('click', function(){ var m = J('yoolmi-tsn-msg') || {}; try { (W.__hlGo || function(u){ fr.contentWindow.location.replace(u); })(m.h || 'Main.dc.html'); } catch(e){} });
+    var tm = 0;
+    C.hb.addEventListener('pointerdown', function(ev){ if (LS.getItem('yoolmi-tsn-open') !== '0') return; var t0 = parseFloat(w.style.top) || 0; C.drag = { y0: ev.clientY, top0: t0, top: t0, goal: t0, go: false }; tm = setTimeout(function(){ if (!C.drag) return; C.drag.go = true; w.classList.add('drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch(e){} }, 420); });
+    cd.addEventListener('pointermove', function(ev){ var g0 = C.drag; if (!g0) return; if (!g0.go) { if (Math.abs(ev.clientY - g0.y0) > 10) { clearTimeout(tm); C.drag = null; } return; } ev.preventDefault(); var g = geo(cd); g0.goal = Math.max(g.a, Math.min(g.b, g0.top0 + ev.clientY - g0.y0)); if (!g0.raf) { var step = function(){ if (!C.drag || !C.drag.go) return; g0.top += (g0.goal - g0.top) * 0.18; if (Math.abs(g0.goal - g0.top) < 0.4) g0.top = g0.goal; w.style.top = g0.top + 'px'; g0.raf = cw.requestAnimationFrame(step); }; g0.raf = cw.requestAnimationFrame(step); } }, { passive: false });
+    var up = function(){ clearTimeout(tm); var g0 = C.drag; if (g0 && g0.raf) cw.cancelAnimationFrame(g0.raf); if (g0 && g0.go) { var g = geo(cd); LS.setItem('yoolmi-tsn-y', Math.max(0, Math.min(1, (g0.goal - g.a) / (g.b - g.a))).toFixed(3)); C.noClick = Date.now(); } C.drag = null; w.classList.remove('drag'); render(); };
+    cd.addEventListener('pointerup', up); cd.addEventListener('pointercancel', up);
+    cur = C; return C; };
   var eligible = function(){ try {
     var cw = fr.contentWindow, cd = cw.document, p = cw.location.pathname;
     if (!/Mapa\.dc\.html|Quiz\.dc\.html/.test(p)) return false;
     if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
+    if (/[?&]diary=1/.test(cw.location.search)) return false;
     if (cd.getElementById('hl-tour')) return false;
-    var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].offsetParent !== null || ms[i].getClientRects().length) return false; }
+    var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].getClientRects().length) return false; }
     if (D.getElementById('hl-sp') || D.getElementById('hl-story')) return false;
     if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return false;
     return true; } catch(e) { return false; } };
-  var render = function(){ var on = eligible(); w.style.display = on ? 'flex' : 'none'; if (!on) return;
-    var open = LS.getItem('yoolmi-tsn-open') !== '0'; w.className = (open ? 'on' : 'off') + (drag && drag.go ? ' drag' : '');
-    var m = J('yoolmi-tsn-msg') || {}; bb.querySelector('.t').textContent = m.t || ''; bb.querySelector('.s').textContent = m.s || ''; bb.style.visibility = m.t ? '' : 'hidden';
-    dot.style.display = /오늘 몫 끝|Listo por hoy/.test(m.t || '') ? 'none' : ''; place(); };
-  setInterval(render, 400); fr.addEventListener('load', function(){ setTimeout(render, 60); });
-  hb.addEventListener('click', function(){ if (Date.now() - noClick < 400) return; var open = LS.getItem('yoolmi-tsn-open') !== '0'; LS.setItem('yoolmi-tsn-open', open ? '0' : '1'); try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){} render(); });
-  bb.addEventListener('click', function(){ var m = J('yoolmi-tsn-msg') || {}; try { (W.__hlGo || function(u){ fr.contentWindow.location.replace(u); })(m.h || 'Main.dc.html'); } catch(e){} });
-  var tm = 0;
-  hb.addEventListener('pointerdown', function(ev){ if (LS.getItem('yoolmi-tsn-open') !== '0') return; var r = w.getBoundingClientRect(); drag = { y0: ev.clientY, top0: r.top, top: r.top, goal: r.top, go: false }; tm = setTimeout(function(){ if (!drag) return; drag.go = true; w.classList.add('drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch(e){} }, 420); });
-  D.addEventListener('pointermove', function(ev){ if (!drag) return; if (!drag.go) { if (Math.abs(ev.clientY - drag.y0) > 10) { clearTimeout(tm); drag = null; } return; } ev.preventDefault(); var g = geo(); drag.goal = Math.max(g.a, Math.min(g.b, drag.top0 + ev.clientY - drag.y0)); if (!drag.raf) { var step = function(){ if (!drag || !drag.go) return; drag.top += (drag.goal - drag.top) * 0.18; if (Math.abs(drag.goal - drag.top) < 0.4) drag.top = drag.goal; w.style.top = drag.top + 'px'; drag.raf = requestAnimationFrame(step); }; drag.raf = requestAnimationFrame(step); } }, { passive: false });
-  var up = function(){ clearTimeout(tm); if (drag && drag.raf) cancelAnimationFrame(drag.raf); if (drag && drag.go) { var g = geo(); var t = (drag.goal - g.a) / (g.b - g.a); LS.setItem('yoolmi-tsn-y', Math.max(0, Math.min(1, t)).toFixed(3)); noClick = Date.now(); } drag = null; w.classList.remove('drag'); place(); };
-  D.addEventListener('pointerup', up); D.addEventListener('pointercancel', up);
+  var render = function(){ var on = eligible(); if (!on) { if (cur && cur.w && cur.w.isConnected) cur.w.style.display = 'none'; return; } var C = mount(); if (!C) return;
+    var open = LS.getItem('yoolmi-tsn-open') !== '0'; C.w.style.display = 'flex'; C.w.className = (open ? 'on' : 'off') + (C.drag && C.drag.go ? ' drag' : '');
+    var m = J('yoolmi-tsn-msg') || {}; C.bb.querySelector('.t').textContent = m.t || ''; C.bb.querySelector('.s').textContent = m.s || ''; C.bb.style.visibility = m.t ? '' : 'hidden';
+    C.dot.style.display = /오늘 몫 끝|Listo por hoy/.test(m.t || '') ? 'none' : '';
+    if (!C.drag) { var g = geo(C.cd); C.w.style.top = Math.round(g.a + (g.b - g.a) * tNow()) + 'px'; } };
+  setInterval(render, 400); fr.addEventListener('load', function(){ cur = null; setTimeout(render, 80); });
 } catch(e){} })();
