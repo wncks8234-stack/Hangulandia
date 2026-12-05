@@ -328,7 +328,7 @@ noZoom(document);
       var name = l.pathname.split('/').pop();
       if (/\.dc\.html$/.test(name)) {
         var q = l.search.replace(/^\?/, '');
-        history.replaceState(null, '', './?next=' + encodeURIComponent(name) + (q ? '&' + q : '') + l.hash);
+        history.replaceState(null, '', './'); /* opening the app always starts at home, not the last screen (owner 2026-12-05) */
       }
       if (d && d.title) document.title = d.title;
       var w = document.querySelector('.w'); if (w) w.style.display = 'none';
