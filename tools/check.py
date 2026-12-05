@@ -22,6 +22,14 @@ for n in SCREENS:
     need(os.path.getsize(p) // 1024 < BUDGET_KB, n + ': over size budget %d KB' % BUDGET_KB)
     need("ls.getItem('yoolmi-data-v') !== '6'" not in s, n + ': legacy data wipe would delete data on version bump')
     need(not re.search(r'service_role|sb_secret_', s), n + ': server secret in client file')
+    # every screen's logic must parse; a syntax error silently leaves the screen without its logic
+    import subprocess, tempfile
+    for k, m in enumerate(re.finditer(r'<script(?![^>]*src=)[^>]*>(.*?)</script>', s, flags=re.S)):
+        js = m.group(1)
+        if 'class Component' not in js: continue
+        with tempfile.NamedTemporaryFile('w', suffix='.mjs', delete=False) as tf: tf.write(js)
+        r = subprocess.run(['node', '--check', tf.name], capture_output=True, text=True); os.unlink(tf.name)
+        need(r.returncode == 0, n + ': logic has a syntax error: ' + (r.stderr.strip().splitlines() or [''])[-1][:160])
 for f in os.listdir(OUT):
     if f.endswith(('.html', '.js', '.json')):
         t = open(os.path.join(OUT, f), errors='ignore').read()
