@@ -6,6 +6,7 @@
 
 Output goes to .build/out/. Nothing outside .build/ is written.
 """
+import re
 import argparse, json, os, re, shutil, subprocess, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,6 +47,9 @@ def main():
         if s.count('<script src="./support.js"></script>') != 1:
             sys.exit('screen %s: expected exactly one support.js tag' % n)
         s = s.replace('<script src="./support.js"></script>', '<script src="/support.js"></script>' + BLOCK, 1)
+        if n != 'Main':
+            # screens are scaled with CSS zoom; vw/vh would be scaled twice, so use the page's own unscaled size (set in head.html)
+            s = re.sub(r'(?<![\w.#$-])(\d+(?:\.\d+)?)v([wh])\b', lambda m: 'calc(var(--v%s,1v%s)*%s)' % (m.group(2), m.group(2), m.group(1)), s)
         open(os.path.join(W, 'site', n + '.dc.html'), 'w').write(s)
     os.symlink(os.path.join(ROOT, 'assets', 'opt'), os.path.join(W, 'opt'))
     os.symlink(os.path.join(ROOT, 'assets', 'media'), os.path.join(W, 'media'))
