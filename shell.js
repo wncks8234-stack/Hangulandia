@@ -267,15 +267,16 @@ noZoom(document);
     } else { var ph = 0; for (i = 0; i < n; i++) { t = i / sr; var f2 = 420 - 170 * Math.min(1, t / 0.32); ph += 2 * Math.PI * f2 / sr; x[i] = t < 0.32 ? Math.sin(ph) * Math.min(1, t / 0.01) * Math.exp(-t / 0.14) * (1 + 0.25 * Math.sin(2 * Math.PI * 14 * t)) : 0; } }
     for (i = 0; i < n; i++) if (Math.abs(x[i]) > pk) pk = Math.abs(x[i]); for (i = 0; i < n; i++) x[i] = x[i] / pk * 0.5; return b; }
   /* extra sounds: win = finish fanfare, coin = carrot gained, pop = card found, swish = entering a place */
-  function fxMake2(c, k){ var sr = c.sampleRate, d = { win: 1.5, coin: 0.36, pop: 0.16, swish: 0.34 }[k], n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), pk = 0, i, t, ph = 0, lp = 0;
+  function fxMake2(c, k){ var sr = c.sampleRate, d = { win: 1.5, coin: 0.36, pop: 0.16, swish: 0.34, paper: 0.95 }[k], n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), pk = 0, i, t, ph = 0, lp = 0, pk2 = 0;
     var NT = k === 'win' ? [[0, 523.25, .16], [.12, 659.25, .16], [.24, 783.99, .16], [.38, 1046.5, .5], [.38, 1318.5, .5]] : [[0, 1975.5, .05], [.07, 2637, .14]];
     for (i = 0; i < n; i++) { t = i / sr; var v = 0;
       if (k === 'win' || k === 'coin') { for (var q = 0; q < NT.length; q++) { var u = t - NT[q][0]; if (u < 0) continue; var f = NT[q][1], e = Math.min(1, u / 0.003) * Math.exp(-u / NT[q][2]); v += e * (Math.sin(2 * Math.PI * f * u) + (k === 'win' ? 0.3 * Math.sin(2 * Math.PI * f * 4 * u) + 0.12 * Math.sin(2 * Math.PI * f * 2.76 * u) : 0.2 * Math.sin(2 * Math.PI * f * 2 * u))); } }
       else if (k === 'pop') { var f2 = 480 + 520 * Math.pow(Math.min(1, t / 0.1), 0.7); ph += 2 * Math.PI * f2 / sr; v = Math.sin(ph) * Math.min(1, t / 0.004) * Math.exp(-t / 0.045); }
+      else if (k === 'paper') { /* page turn made from noise: soft rustle with small crackles, then a low flap as the page lands */ var w0 = Math.random() * 2 - 1; lp += 0.08 * (w0 - lp); var hp = w0 - lp; var e1 = t < 0.62 ? Math.pow(Math.sin(Math.PI * t / 0.62), 2) : 0; if (Math.random() < 0.006 * e1) pk2 = 1; pk2 *= 0.93; var e2 = t > 0.55 ? Math.exp(-(t - 0.55) / 0.07) * Math.min(1, (t - 0.55) / 0.01) : 0; ph += 0.05 * (w0 - ph); v = hp * e1 * 0.55 + (Math.random() * 2 - 1) * pk2 * 0.5 * e1 + ph * e2 * 3.2; }
       else { var w = Math.random() * 2 - 1; var a = 0.04 + 0.3 * Math.sin(Math.PI * Math.min(1, t / d)); lp += a * (w - lp); v = lp * Math.pow(Math.sin(Math.PI * Math.min(1, t / d)), 1.5); }
       x[i] = v; if (Math.abs(v) > pk) pk = Math.abs(v); }
-    var lv = { win: 0.5, coin: 0.32, pop: 0.38, swish: 0.3 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
-  W.__hlSfx = function(k){ try { if (!sfxOn()) return; var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} } var ex = k === 'win' || k === 'coin' || k === 'pop' || k === 'swish'; if (!ex) k = k === 'ok' ? 'ok' : 'no'; if (!fxBuf[k]) fxBuf[k] = ex ? fxMake2(c, k) : fxMake(c, k); var s = c.createBufferSource(); s.buffer = fxBuf[k]; s.connect(sfxOut(c)); s.start(c.currentTime + 0.03); } catch(e){} };
+    var lv = { win: 0.5, coin: 0.32, pop: 0.38, swish: 0.3, paper: 0.34 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
+  W.__hlSfx = function(k){ try { if (!sfxOn()) return; var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} } var ex = k === 'win' || k === 'coin' || k === 'pop' || k === 'swish' || k === 'paper'; if (!ex) k = k === 'ok' ? 'ok' : 'no'; if (!fxBuf[k]) fxBuf[k] = ex ? fxMake2(c, k) : fxMake(c, k); var s = c.createBufferSource(); s.buffer = fxBuf[k]; s.connect(sfxOut(c)); s.start(c.currentTime + 0.03); } catch(e){} };
   document.addEventListener('pointerdown', tap, true);
   /* warm up the decode early so the first screen starts quickly */
   /* but never while the loading screen animates: decoding the music blocks the page for a moment */
