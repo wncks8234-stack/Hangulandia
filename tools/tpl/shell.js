@@ -450,7 +450,7 @@ noZoom(document);
     var up = function(){ clearTimeout(tm); var g0 = C.drag; if (g0 && g0.raf) cw.cancelAnimationFrame(g0.raf); if (g0 && g0.go) { var g = geo(cd); LS.setItem('yoolmi-tsn-y', Math.max(0, Math.min(1, (g0.goal - g.a) / (g.b - g.a))).toFixed(3)); C.noClick = Date.now(); } C.drag = null; w.classList.remove('drag'); render(); };
     cd.addEventListener('pointerup', up); cd.addEventListener('pointercancel', up);
     cur = C; cd.__hlTsnC = C; return C; };
-  var eligible = function(){ try {
+  var eligible = function(){ return false; /* 마을·맵의 토순이 두루마리는 없앴어요 (2026-12-06) */ try {
     var cw = FR().contentWindow, cd = cw.document, p = cw.location.pathname;
     if (!/Mapa\.dc\.html|Quiz\.dc\.html/.test(p)) return false;
     if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
