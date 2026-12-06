@@ -444,7 +444,7 @@ const HT = window.HLTour; if (!HT) { this.tourMark('main'); return; } const OF =
 if (OF === 'home2') { HT.run([{ t: null, p: 'cheer', h: ['한글 나라를 부탁해', 'Cuento contigo'], k: '바르고 고운 한글을 배워서\n[[한글 나라를 회복시켜 주세요!]]', e: '¡Aprende un hangul correcto y bonito\ny [[recupera Hangulandia]]!', btn: ['시작하기', '¡Empezar!'] }], { single: true, base: TOT - 1, total: TOT, onEnd: () => { HT.flow.done(); this.tourMark('main'); this.forceUpdate(); setTimeout(() => { try { this.tosIntoCard(); } catch (e) {} }, 200); } }); return; }
 if (OF) return;
 HT.run([
-{ t: q('[data-tour="lvl"]'), p: 'hi', h: ['내 레벨', 'Tu nivel'], k: '여기가 지금 배우는 [[레벨]]이에요.\n레벨 안내와 설정도 여기서 볼 수 있어요.', e: 'Aquí ves tu [[nivel]].\nTambién la guía de niveles y los ajustes.' },
+{ t: q('[data-tour="lvl"]'), p: 'hi', h: ['내 레벨과 계정', 'Tu nivel y cuenta'], k: '여기가 지금 배우는 [[레벨]]이에요.\n레벨 안내와 설정도 여기서 볼 수 있어요.', e: 'Aquí ves tu [[nivel]].\nTambién la guía de niveles y los ajustes.' },
 { t: q('[data-tour="plant"]'), p: 'cheer', h: ['첫 씨앗', 'Tu primera semilla'], k: '짠! [[첫 씨앗]]을 심었어요.\n공부한 만큼 쑥쑥 자랄 거예요.', e: '¡Listo! Planté tu [[primera semilla]].\nCrecerá tanto como estudies.' },
 { t: q('a.hm-rc'), p: 'tilt', h: ['오늘 할 일', 'Tu misión'], k: '오늘 할 [[미션]]은 제가 알려 드릴게요.\n이 카드를 누르면 바로 시작해요!', e: 'Yo te digo tu [[misión]] de hoy.\n¡Toca esta tarjeta y empieza!' },
 { t: q('[data-tour="water"]'), p: 'hi', h: ['물 주기', 'Regar'], k: '미션을 끝내면 [[물]]을 받아요.\n여기서 물을 주면 식물이 자라요!', e: 'Al terminar la misión ganas [[agua]].\n¡Riega aquí y tu planta crecerá!' },

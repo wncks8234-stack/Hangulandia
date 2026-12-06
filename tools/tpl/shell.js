@@ -340,7 +340,7 @@ noZoom(document);
     try { W.__hlTsnRender && W.__hlTsnRender(); } catch(e){} }
   function show(u){ var U = abs(u); if (!U) return; var k = keyOf(U); want = k; var cur = F(), fr = frames[k];
     if (fr && !fr.isConnected) { delete frames[k]; fr = null; }
-    if (fr && fr.__ready && sameDoc(fr, U)) { touch(k); swapTo(fr); return; }
+    if (fr && fr.__ready && sameDoc(fr, U) && k !== 'misc') { touch(k); swapTo(fr); return; }
     if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }
     touch(k); if (!fr.__ready && fr.__href === U.href) return; fr.__ready = false; fr.__href = U.href;
     try { fr.contentWindow.location.replace(U.href); } catch(e){ fr.src = U.href; } }
