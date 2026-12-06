@@ -332,7 +332,7 @@ noZoom(document);
     fr.addEventListener('load', function(){ onLoad(fr); }); try { W.__hlOnNewFrame && W.__hlOnNewFrame(fr); } catch(e){} return fr; }
   function swapTo(fr){ var cur = F(); if (fr === cur) { afterShow(fr); return; }
     if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; setHidden(cur, true); }
-    fr.id = 'hl-f'; fr.style.display = 'block'; setHidden(fr, false); afterShow(fr); }
+    fr.id = 'hl-f'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); }
   function afterShow(fr){ try { W.__hlScene('main'); } catch(e){}
     if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
     try { var d = fr.contentDocument; if (d && d.title) document.title = d.title; } catch(e){}
@@ -397,6 +397,8 @@ noZoom(document);
       var l = fr.contentWindow.location, d = fr.contentDocument;
       var name = l.pathname.split('/').pop();
       if (!/\.dc\.html$/.test(name)) return;
+      /* the page sized itself while loading; let it measure again now that it is laid out (fixes a 390px page on 320px phones) */
+      if (fr.style.display !== 'none') { try { fr.contentWindow.dispatchEvent(new fr.contentWindow.Event('resize')); } catch(e){} }
       /* the page may have moved itself to another screen: file it under its real key */
       var k = keyOf(new URL(l.href)); if (fr.__key !== k) { if (fr.__key && frames[fr.__key] === fr) delete frames[fr.__key]; var other = frames[k]; if (other && other !== fr) { try { if (other !== F()) other.remove(); } catch(e){} } frames[k] = fr; fr.__key = k; touch(k); }
       fr.__ready = true;
