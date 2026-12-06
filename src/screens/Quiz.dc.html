@@ -1478,7 +1478,8 @@ var CSS='.vfp{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit
 +'.vfp .sg img{width:24px;height:24px;object-fit:contain}@keyframes vfPu{50%{transform:scale(1.06)}}'
 +'.vfp .lm:active,.vfp .sg:active{transform:translate(-50%,-100%) scale(.96)}'
 +'.vfp .bk{position:absolute;left:10px;bottom:18px;z-index:6;background:rgba(255,251,243,.94);border:1.8px solid #8A766B;border-radius:999px;min-height:36px;padding:4px 13px 4px 9px;font:700 13.5px '+FN+';color:#3F3129;cursor:pointer;transition:opacity .3s}'
-+'.vfp .tos{position:absolute;right:0;bottom:0;width:min(30%,112px);height:auto;z-index:5;transform-origin:50% 100%;cursor:pointer}'
++'.vfp .tsy{position:absolute;right:10px;bottom:calc(min(30%,112px) * 1.38 + 6px);max-width:min(72%,260px);z-index:6;background:#FFFBF3;border:2px solid #8A766B;border-radius:16px 16px 4px 16px;padding:7px 12px;font:700 14px/1.35 '+FN+';color:#3F3129;box-shadow:0 3px 0 rgba(94,58,39,.15);word-break:keep-all}.vfp .tsy.in{animation:vfSy .25s ease-out}@keyframes vfSy{from{opacity:0;transform:translateY(6px) scale(.96)}}'
++'.vfp .tsb{position:absolute;right:0;bottom:0;width:min(30%,112px);z-index:5;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.vfp .tsb:active{transform:none}.vfp .tos{display:block;width:100%;height:auto;transform-origin:50% 100%}.vfp .tsb.go .tos{animation:vfHop .32s ease-in-out 3}'
 +'.vfp.mv .tos{animation:vfHop .3s ease-in-out infinite}@keyframes vfHop{50%{transform:translateY(-7px)}}'
 +'.vfp .mc{position:absolute;left:10px;right:min(31%,116px);bottom:12px;z-index:6;background:rgba(255,251,243,.96);border:2px solid #8A766B;border-radius:18px;padding:8px 12px 8px 10px;display:flex;align-items:center;gap:10px;font:inherit;color:#3F3129;text-align:left;cursor:pointer;transition:opacity .3s,transform .3s;box-shadow:0 3px 0 rgba(94,58,39,.15)}'
 +'.vfp .mc svg{flex:none}.vfp .mc .tx{flex:1;min-width:0;display:flex;flex-direction:column}.vfp .mc b{font:700 17px '+FN+';line-height:1.15}.vfp .mc small{font:700 11.5px '+FN+';color:#7A6A5E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vfp .mc .ar{font:700 22px Fredoka,sans-serif;color:#C0742A}'
@@ -1541,7 +1542,7 @@ function dat(m){try{return JSON.parse(m.getAttribute('data-fp')||'null')}catch(e
 function zoneGo(c){var b=D.querySelector('.vw-zgo[data-c="'+c+'"]');if(b)b.click()}
 function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAttribute('data-fp');
  var ko=F.ko,Z=F.z,cur=+(g('yoolmi-vw-zone')||-1);if(!(cur>=0&&cur<Z.length))cur=F.mi||0;
- m.innerHTML='<div class="vfp"><div class="sc"><div class="pts" aria-hidden="true"></div><button type="button" class="lm" data-g="1"><span></span><b class="lmt"></b></button><button type="button" class="lm" data-g="2"><span></span><b class="lmt"></b></button><button type="button" class="sg"><i aria-hidden="true"></i><span><img alt="" aria-hidden="true"><em style="font-style:normal"></em></span></button></div><button type="button" class="bk" hidden></button><img class="tos" src="media/tos-explore.webp?v=1" alt="" aria-hidden="true"><div class="fl"></div></div>';
+ m.innerHTML='<div class="vfp"><div class="sc"><div class="pts" aria-hidden="true"></div><button type="button" class="lm" data-g="1"><span></span><b class="lmt"></b></button><button type="button" class="lm" data-g="2"><span></span><b class="lmt"></b></button><button type="button" class="sg"><i aria-hidden="true"></i><span><img alt="" aria-hidden="true"><em style="font-style:normal"></em></span></button></div><button type="button" class="bk" hidden></button><span class="tsy" role="status" hidden></span><button type="button" class="tsb"><img class="tos" src="media/tos-explore.webp?v=1" alt="" aria-hidden="true" draggable="false"></button><div class="fl"></div></div>';
  var R=m.firstChild,S=R.querySelector('.sc'),q=function(x){return R.querySelector(x)},busy=false;
  function build(i){var t=TH[i],z=Z[i];S.style.backgroundColor=t.bg;S.style.backgroundImage='url('+t.img+')';
   var p='';if(!RM)for(var k=0;k<14;k++){var x=Math.random()*100,dl=-Math.random()*8,du=6+Math.random()*6;
@@ -1567,7 +1568,14 @@ function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAt
  R.querySelectorAll('.lm').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-g'))})});
  q('.bk').addEventListener('click',function(){go(cur-1)});
  q('.sg').addEventListener('click',function(){if(!busy)zoneGo(Z[cur].c)});
- var om=function(){if(!busy)openMap(m,cur,function(i){setTimeout(function(){go(i)},300)})};q('.tos').addEventListener('click',om);W.__vfOpen=om;try{new ResizeObserver(function(){lay()}).observe(R)}catch(e){W.addEventListener('resize',lay)}
+ var om=function(){if(!busy)openMap(m,cur,function(i){setTimeout(function(){go(i)},300)})};var tsb=q('.tsb');tsb.setAttribute('aria-label',ko?'오늘 할 일 골라 주기':'¿Qué hago hoy?');tsb.addEventListener('click',function(){if(busy||tsb.__t)return;guide(tsb)});W.__vfOpen=om;try{new ResizeObserver(function(){lay()}).observe(R)}catch(e){W.addEventListener('resize',lay)}
+ function say(t){var o=q('.tsy');o.textContent=t;o.hidden=false;o.classList.remove('in');void o.offsetWidth;o.classList.add('in');clearTimeout(o.__h);o.__h=setTimeout(function(){o.hidden=true},2600)}
+ function guide(b){var host=m.closest('.vw')||D,cs=[].slice.call(host.querySelectorAll('.vw-bagw .vw-bag')),best=null,bp=-1;
+  cs.forEach(function(c){var rg=c.querySelector('.vw-rg');if(!rg)return;var mt=/(\d+)%/.exec(rg.getAttribute('style')||''),p=mt?+mt[1]:0;if(p>=100)p=-1;if(p>bp){bp=p;best=c}});
+  if(!best)best=cs.filter(function(c){return c.querySelector('.vw-rg')})[0]||null;
+  var nm=best&&best.querySelector('.vw-bn')?best.querySelector('.vw-bn').textContent:'',full=best&&!(bp>=0);
+  var t=best?(full?(ko?'‘'+nm+'’ 퀴즈가 열려 있어요. 지금 풀어 볼까요?':'El quiz de «'+nm+'» está abierto. ¡Vamos!'):(ko?'오늘은 ‘'+nm+'’부터 해 볼까요? 출발!':'Hoy empezamos con «'+nm+'». ¡Vamos!')):(ko?'배낭이 비어 있어요. 먼저 묶음을 골라 볼까요?':'Tu mochila está vacía. ¿Elegimos un grupo?');
+  say(t);sfx('pop');b.classList.add('go');b.__t=setTimeout(function(){b.classList.remove('go');b.__t=0;if(best)best.click();else zoneGo(Z[cur].c)},1600)}
  m.__upd=function(){var F2=dat(m);if(F2&&F2.z){F=F2;Z=F2.z;ko=F2.ko;build(cur)}};
  build(cur)}
 function openMap(m,cur,goTo){if(W.__vfClose){W.__vfClose();return}var F=dat(m);if(!F)return;var ko=F.ko,Z=F.z;css();sfx('paper');
