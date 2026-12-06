@@ -293,7 +293,7 @@ noZoom(document);
   function hlVis(e){ var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; var v = e.ownerDocument.defaultView; if (r.bottom < 0 || r.top > v.innerHeight || r.right < 0 || r.left > v.innerWidth) return false; var x = Math.min(v.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(v.innerHeight - 1, Math.max(0, r.top + r.height / 2)); var t = e.ownerDocument.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e)); }
   var HL_BK = /^(닫기|뒤로|홈으로|홈으로 나가기|채팅 목록으로|단계 선택으로|.+ 닫기|Cerrar.*|Atrás|Volver.*|Salir al inicio|일시정지|Pausa|Pausar|그만하기|Salir)$/;
   function hlBack(){
-    var d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
+    var f = F(), d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
     if (!d || f.style.display === 'none') return false;
     var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
     var bs = [].slice.call(d.querySelectorAll('button,a,[role=button]')).filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').trim(); return HL_BK.test(l) && !b.closest('nav') && hlVis(b); });
@@ -301,15 +301,66 @@ noZoom(document);
     var dm = [].slice.call(d.querySelectorAll('[data-hl-back]')).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).pop();
     if (dm) { setTimeout(function(){ dm.click(); }, 30); return true; }
     var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
-    if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; try { w.location.replace('Main.dc.html'); } catch(e){} return 'nav'; }
+    if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; show('Main.dc.html'); return 'nav'; }
     return false;
   }
   function hlToast(){ var es = LS.getItem('yoolmi-lang') === 'es'; var t = document.getElementById('hl-bye'); if (!t) { t = document.createElement('div'); t.id = 'hl-bye'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:86vw;padding:10px 18px;border-radius:999px;background:rgba(63,49,41,.9);color:#FFFBF3;font:700 14px/1.3 "Yoolmi Hand","Fredoka","Noto Sans KR",sans-serif;text-align:center;pointer-events:none;transition:opacity .3s'; document.body.appendChild(t); } t.textContent = es ? 'Desliza atrás otra vez para salir' : '한 번 더 뒤로 가면 앱을 닫아요'; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2000); }
   /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
   var hlNav = null, hlLoadArm = false;
-  W.__hlGo = function(u){ if (hlArmed && !hlNav) { hlNav = u; history.back(); setTimeout(function(){ if (hlNav === u) { hlNav = null; try { f.contentWindow.location.replace(u); } catch(e){} } }, 700); return; } try { f.contentWindow.location.replace(u); } catch(e){ location.href = u; } };
+  /* Screen pool (owner 2026-12-06: switching tabs must not stutter). The main tabs stay loaded in their own
+     frames; switching shows the kept frame at once. A screen that is not loaded yet loads behind the current
+     one and swaps in only when ready, so there is never a blank or half-drawn screen. The visible frame always
+     carries id "hl-f". */
+  var POOL = { 'Main.dc.html': 1, 'Mapa.dc.html': 1, 'Quiz.dc.html': 1, 'Carta.dc.html': 1 }, MAXKEEP = 5;
+  var frames = {}, lru = [], want = null;
+  function F(){ return document.getElementById('hl-f'); }
+  function abs(u){ try { return new URL(u, (F() && F().contentWindow && F().contentWindow.location.href !== 'about:blank') ? F().contentWindow.location.href : location.href); } catch(e){ return null; } }
+  function keyOf(U){ var n = U.pathname.split('/').pop(); if (!POOL[n]) return 'misc'; return n + (n === 'Quiz.dc.html' && U.hash === '#words' ? '#words' : ''); }
+  function sameDoc(fr, U){ try { var L = fr.contentWindow.location; return L.pathname === U.pathname && L.search === U.search; } catch(e){ return false; } }
+  function setHidden(fr, on){ try { var d = fr.contentDocument, w = fr.contentWindow; if (!d) return;
+      Object.defineProperty(d, 'hidden', { configurable: true, get: function(){ return on; } });
+      Object.defineProperty(d, 'visibilityState', { configurable: true, get: function(){ return on ? 'hidden' : 'visible'; } });
+      if (on) { try { w.dispatchEvent(new w.PageTransitionEvent('pagehide', { persisted: true })); } catch(e){} try { w.speechSynthesis && w.speechSynthesis.cancel(); } catch(e){} try { [].forEach.call(d.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
+      d.dispatchEvent(new w.Event('visibilitychange'));
+      if (!on) { try { w.dispatchEvent(new w.PageTransitionEvent('pageshow', { persisted: true })); } catch(e){} try { w.dispatchEvent(new w.Event('focus')); } catch(e){} }
+    } catch(e){} }
+  function touch(k){ var i = lru.indexOf(k); if (i >= 0) lru.splice(i, 1); lru.push(k);
+    while (lru.length > MAXKEEP) { var old = lru.shift(), fr = frames[old]; if (fr && fr !== F()) { delete frames[old]; try { fr.remove(); } catch(e){} } else if (fr) { lru.push(old); break; } } }
+  function mkFrame(){ var o = document.getElementById('hl-f') || document.querySelector('iframe[data-hl-frame]'); var fr = document.createElement('iframe');
+    ['title', 'allow', 'style'].forEach(function(a){ var v = o && o.getAttribute(a); if (v) fr.setAttribute(a, v); });
+    fr.setAttribute('data-hl-frame', '1'); fr.style.display = 'none'; fr.style.zIndex = ''; (o && o.parentNode ? o.parentNode : document.body).insertBefore(fr, o ? o.nextSibling : null);
+    fr.addEventListener('load', function(){ onLoad(fr); }); try { W.__hlOnNewFrame && W.__hlOnNewFrame(fr); } catch(e){} return fr; }
+  function swapTo(fr){ var cur = F(); if (fr === cur) { afterShow(fr); return; }
+    if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; setHidden(cur, true); }
+    fr.id = 'hl-f'; fr.style.display = 'block'; setHidden(fr, false); afterShow(fr); }
+  function afterShow(fr){ try { W.__hlScene('main'); } catch(e){}
+    if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
+    try { var d = fr.contentDocument; if (d && d.title) document.title = d.title; } catch(e){}
+    try { history.replaceState(history.state, '', './'); } catch(e){}
+    try { W.__hlTsnRender && W.__hlTsnRender(); } catch(e){} }
+  function show(u){ var U = abs(u); if (!U) return; var k = keyOf(U); want = k; var cur = F(), fr = frames[k];
+    if (fr && !fr.isConnected) { delete frames[k]; fr = null; }
+    if (fr && fr.__ready && sameDoc(fr, U)) { touch(k); swapTo(fr); return; }
+    if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }
+    touch(k); if (!fr.__ready && fr.__href === U.href) return; fr.__ready = false; fr.__href = U.href;
+    try { fr.contentWindow.location.replace(U.href); } catch(e){ fr.src = U.href; } }
+  /* after home has settled, quietly load the other tabs behind it, one at a time, so even the first switch is instant */
+  var warmQ = ['Quiz.dc.html', 'Quiz.dc.html#words', 'Mapa.dc.html', 'Carta.dc.html'], warmOn = false;
+  function warmNext(){ try {
+      if (!warmQ.length) return; var cur = F(); if (!cur || !cur.__ready || document.getElementById('hl-sp') || document.getElementById('hl-story')) { setTimeout(warmNext, 1500); return; }
+      if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') { setTimeout(warmNext, 4000); return; }
+      if (LS.getItem('yoolmi-onb-flow')) { setTimeout(warmNext, 4000); return; }
+      var u = warmQ.shift(), U = abs(u), k = keyOf(U);
+      if (frames[k] || !U) { warmNext(); return; }
+      var fr = mkFrame(); frames[k] = fr; fr.__key = k; fr.__href = U.href; fr.__ready = false; lru.unshift(k);
+      fr.addEventListener('load', function once(){ fr.removeEventListener('load', once); setTimeout(warmNext, 600); });
+      fr.src = U.href;
+    } catch(e){} }
+  W.__hlWarm = function(){ if (warmOn) return; warmOn = true; var go = function(){ setTimeout(warmNext, 2500); }; if (document.readyState === 'complete') go(); else W.addEventListener('load', go); };
+  W.__hlDropCache = function(){ var cur = F(); Object.keys(frames).forEach(function(k){ var fr = frames[k]; if (fr !== cur) { try { fr.remove(); } catch(e){} delete frames[k]; } }); lru = cur && cur.__key ? [cur.__key] : []; };
+  W.__hlGo = function(u){ if (hlArmed && !hlNav) { hlNav = u; history.back(); setTimeout(function(){ if (hlNav === u) { hlNav = null; show(u); } }, 700); return; } show(u); };
   W.addEventListener('popstate', function(){
-    if (hlNav) { var u = hlNav; hlNav = null; hlArmed = false; hlLoadArm = true; try { f.contentWindow.location.replace(u); } catch(e){} return; }
+    if (hlNav) { var u = hlNav; hlNav = null; hlArmed = false; hlLoadArm = true; show(u); return; }
     if (!hlArmed) return; hlArmed = false;
     if (document.getElementById('hl-sp')) { history.back(); return; }
     var hb = hlBack(); if (hb === 'nav') return; if (hb) { hlArm(); return; }
@@ -317,42 +368,46 @@ noZoom(document);
     hlBye = Date.now(); hlToast(); hlArm();
   });
   /* frame management */
-  var f = document.getElementById('hl-f');
+  var f = F(); f.__key = null;
   W.__hlShow = function(src){
-    f.src = src;
-    f.style.display = 'block';
+    var fr = F(); fr.src = src; fr.style.display = 'block';
   };
-  f.addEventListener('load', function(){ try { W.__hlScene('main'); } catch(e){}
-    if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
-    try {
-      var l = f.contentWindow.location, d = f.contentDocument;
-      var name = l.pathname.split('/').pop();
-      if (/\.dc\.html$/.test(name)) {
-        var q = l.search.replace(/^\?/, '');
-        history.replaceState(null, '', './'); /* opening the app always starts at home, not the last screen (owner 2026-12-05) */
-      }
-      if (d && d.title) document.title = d.title;
-      var w = document.querySelector('.w'); if (w) w.style.display = 'none';
+  function wire(fr, d, l){
       /* links that leave the site open at the top level instead of inside the frame */
       d.addEventListener('pointerdown', tap, true);
       d.addEventListener('pointerdown', gesture, true);
       d.addEventListener('pointerdown', hlArm, true);
-      /* links between screens replace the page so back never walks through old screens */
+      /* links between screens go through the pool so back never walks through old screens */
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a || ev.defaultPrevented) return;
         var t = (a.getAttribute('target') || '').toLowerCase(); if (t && t !== '_self') return;
-        var u; try { u = new URL(a.getAttribute('href'), l.href); } catch(e){ return; }
+        var u; try { u = new URL(a.getAttribute('href'), fr.contentWindow.location.href); } catch(e){ return; }
         if (u.origin === location.origin && /\.dc\.html$/.test(u.pathname)) { ev.preventDefault(); W.__hlGo(u.href); }
       });
       noZoom(d);
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
         var t = (a.getAttribute('target') || '').toLowerCase(); if (t && t !== '_self') return;
-        var u; try { u = new URL(a.href, l.href); } catch(e){ return; }
+        var u; try { u = new URL(a.href, fr.contentWindow.location.href); } catch(e){ return; }
         if (u.origin !== location.origin) { ev.preventDefault(); location.href = u.href; }
       }, true);
+  }
+  function onLoad(fr){
+    try {
+      var l = fr.contentWindow.location, d = fr.contentDocument;
+      var name = l.pathname.split('/').pop();
+      if (!/\.dc\.html$/.test(name)) return;
+      /* the page may have moved itself to another screen: file it under its real key */
+      var k = keyOf(new URL(l.href)); if (fr.__key !== k) { if (fr.__key && frames[fr.__key] === fr) delete frames[fr.__key]; var other = frames[k]; if (other && other !== fr) { try { if (other !== F()) other.remove(); } catch(e){} } frames[k] = fr; fr.__key = k; touch(k); }
+      fr.__ready = true;
+      var w = document.querySelector('.w'); if (w) w.style.display = 'none';
+      wire(fr, d, l);
+      if (fr === F()) { afterShow(fr); try { W.__hlWarm(); } catch(e){} return; }
+      /* a screen that loaded behind: show it if it is still the one asked for, otherwise keep it hidden for later */
+      if (want === k) swapTo(fr); else setHidden(fr, true);
     } catch(e){}
-  });
+  }
+  f.addEventListener('load', function(){ onLoad(f); });
 })();
 
 /* new version: check when the app comes back to the front; once the new version has taken over, reload while the app is out of sight (or on the next return) */
@@ -365,7 +420,7 @@ noZoom(document);
 
 /* Tosuni scroll on Map, Village (farm and cafe screens, not inside games): same size, position and open/closed state as on home. Drawn inside the screen page so it gets the same scaling as home (owner 2026-12-05) */
 (function tsnBoot(){ var W = window; try {
-  var D = document, LS = W.localStorage, fr = D.getElementById('hl-f'); if (!fr || !D.body) { setTimeout(tsnBoot, 200); return; }
+  var D = document, LS = W.localStorage; if (!D.getElementById('hl-f') || !D.body) { setTimeout(tsnBoot, 200); return; } var FR = function(){ return D.getElementById('hl-f'); };
   var CSS = "#hl-tsn{position:fixed;left:2px;z-index:40;display:none;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top .25s ease}#hl-tsn.drag{transition:none}"
    + "#hl-tsn .h{position:relative;flex:none;width:66px;height:70px;border:0;background:transparent;padding:0;cursor:pointer;-webkit-touch-callout:none;touch-action:none;outline:none}"
    + "#hl-tsn .tos{position:absolute;left:50%;bottom:0;width:62px;height:auto;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .38s cubic-bezier(.34,1.5,.6,1),opacity .25s ease}"
@@ -381,20 +436,20 @@ noZoom(document);
   var tNow = function(){ var t = parseFloat(LS.getItem('yoolmi-tsn-y')); return isNaN(t) ? 0.4 : Math.max(0, Math.min(1, t)); };
   var cur = null; /* { cd, w, hb, bb, dot, drag, noClick } */
   var geo = function(cd){ var g = J('yoolmi-tsn-geo'); var H = cd.documentElement.clientHeight || 700; if (!g || !(g.b > g.a)) g = { a: 150, b: H - 160 }; return { a: g.a, b: Math.min(g.b, H - 120) }; };
-  var mount = function(){ var cw, cd; try { cw = fr.contentWindow; cd = cw.document; } catch(e){ return null; } if (!cd || !cd.body) return null; if (cur && cur.cd === cd && cd.getElementById('hl-tsn')) return cur;
+  var mount = function(){ var cw, cd; try { cw = FR().contentWindow; cd = cw.document; } catch(e){ return null; } if (!cd || !cd.body) return null; if (cd.__hlTsnC && cd.getElementById('hl-tsn')) { cur = cd.__hlTsnC; return cur; }
     var st = cd.createElement('style'); st.textContent = CSS; cd.head.appendChild(st);
     var w = cd.createElement('div'); w.id = 'hl-tsn'; w.className = 'off'; w.innerHTML = HTML; cd.body.appendChild(w);
     var C = { cd: cd, cw: cw, w: w, hb: w.querySelector('.h'), bb: w.querySelector('.b'), dot: w.querySelector('.dot'), drag: null, noClick: 0 };
     C.hb.addEventListener('click', function(){ if (Date.now() - C.noClick < 400) return; var open = LS.getItem('yoolmi-tsn-open') !== '0'; LS.setItem('yoolmi-tsn-open', open ? '0' : '1'); try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){} render(); });
-    C.bb.addEventListener('click', function(){ var m = J('yoolmi-tsn-msg') || {}; try { (W.__hlGo || function(u){ fr.contentWindow.location.replace(u); })(m.h || 'Main.dc.html'); } catch(e){} });
+    C.bb.addEventListener('click', function(){ var m = J('yoolmi-tsn-msg') || {}; try { (W.__hlGo || function(u){ FR().contentWindow.location.replace(u); })(m.h || 'Main.dc.html'); } catch(e){} });
     var tm = 0;
     C.hb.addEventListener('pointerdown', function(ev){ if (LS.getItem('yoolmi-tsn-open') !== '0') return; var t0 = parseFloat(w.style.top) || 0; C.drag = { y0: ev.clientY, top0: t0, top: t0, goal: t0, go: false }; tm = setTimeout(function(){ if (!C.drag) return; C.drag.go = true; w.classList.add('drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch(e){} }, 420); });
     cd.addEventListener('pointermove', function(ev){ var g0 = C.drag; if (!g0) return; if (!g0.go) { if (Math.abs(ev.clientY - g0.y0) > 10) { clearTimeout(tm); C.drag = null; } return; } ev.preventDefault(); var g = geo(cd); g0.goal = Math.max(g.a, Math.min(g.b, g0.top0 + ev.clientY - g0.y0)); if (!g0.raf) { var step = function(){ if (!C.drag || !C.drag.go) return; g0.top += (g0.goal - g0.top) * 0.18; if (Math.abs(g0.goal - g0.top) < 0.4) g0.top = g0.goal; w.style.top = g0.top + 'px'; g0.raf = cw.requestAnimationFrame(step); }; g0.raf = cw.requestAnimationFrame(step); } }, { passive: false });
     var up = function(){ clearTimeout(tm); var g0 = C.drag; if (g0 && g0.raf) cw.cancelAnimationFrame(g0.raf); if (g0 && g0.go) { var g = geo(cd); LS.setItem('yoolmi-tsn-y', Math.max(0, Math.min(1, (g0.goal - g.a) / (g.b - g.a))).toFixed(3)); C.noClick = Date.now(); } C.drag = null; w.classList.remove('drag'); render(); };
     cd.addEventListener('pointerup', up); cd.addEventListener('pointercancel', up);
-    cur = C; return C; };
+    cur = C; cd.__hlTsnC = C; return C; };
   var eligible = function(){ try {
-    var cw = fr.contentWindow, cd = cw.document, p = cw.location.pathname;
+    var cw = FR().contentWindow, cd = cw.document, p = cw.location.pathname;
     if (!/Mapa\.dc\.html|Quiz\.dc\.html/.test(p)) return false;
     if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
     if (/[?&]diary=1/.test(cw.location.search)) return false;
@@ -403,10 +458,10 @@ noZoom(document);
     if (D.getElementById('hl-sp') || D.getElementById('hl-story')) return false;
     if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return false;
     return true; } catch(e) { return false; } };
-  var render = function(){ var on = eligible(); if (!on) { if (cur && cur.w && cur.w.isConnected) cur.w.style.display = 'none'; return; } var C = mount(); if (!C) return;
+  var render = function(){ var on = eligible(); if (!on) { try { var cd0 = FR().contentDocument; if (cd0 && cd0.__hlTsnC) cd0.__hlTsnC.w.style.display = 'none'; } catch(e){} return; } var C = mount(); if (!C) return;
     var open = LS.getItem('yoolmi-tsn-open') !== '0'; C.w.style.display = 'flex'; C.w.className = (open ? 'on' : 'off') + (C.drag && C.drag.go ? ' drag' : '');
     var sk = ''; try { sk = LS.getItem('yoolmi-tsn-skin') || ''; } catch(e){} var src = sk ? sk.replace(/^\//, '') : 'media/tos-f1.webp?v=1'; var ti = C.w.querySelector('.tos'); if (ti && ti.getAttribute('src') !== src) ti.setAttribute('src', src); var m = J('yoolmi-tsn-msg') || {}; C.bb.querySelector('.t').textContent = m.t || ''; C.bb.querySelector('.s').textContent = m.s || ''; C.bb.style.visibility = m.t ? '' : 'hidden';
     C.dot.textContent = m.n ? String(m.n) : ''; C.dot.style.display = (!m.n || /오늘 몫 끝|Listo por hoy/.test(m.t || '')) ? 'none' : '';
     if (!C.drag) { var g = geo(C.cd); C.w.style.top = Math.round(g.a + (g.b - g.a) * tNow()) + 'px'; } };
-  setInterval(render, 400); fr.addEventListener('load', function(){ cur = null; try { fr.contentWindow.addEventListener('pagehide', function(){ try { LS.setItem('yoolmi-tsn-open', '0'); } catch(e){} }); } catch(e){} setTimeout(render, 80); }); /* owner 2026-12-06: moving to another screen folds the scroll */
+  setInterval(render, 400); W.__hlTsnRender = function(){ try { var w0 = FR().contentWindow; if (!w0.__hlTsnPh) { w0.__hlTsnPh = 1; w0.addEventListener('pagehide', function(){ try { LS.setItem('yoolmi-tsn-open', '0'); } catch(e){} }); } } catch(e){} setTimeout(render, 30); }; /* owner 2026-12-06: moving to another screen folds the scroll */
 } catch(e){} })();
