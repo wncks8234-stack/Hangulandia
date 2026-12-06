@@ -57,14 +57,18 @@
   HL.report = report;
 
   /* ---------- 2) release version guard: shell and screens must come from the same build ---------- */
+  var seenDocs = [];
   function watchFrame() {
-    var f = document.getElementById('hl-f');
-    if (!f) { setTimeout(watchFrame, 200); return; }
-    var seenDocs = [];
+    var f0 = document.getElementById('hl-f');
+    if (!f0) { setTimeout(watchFrame, 200); return; }
+    window.__hlOnNewFrame = function (fr) { attachFrame(fr); };
+    attachFrame(f0);
+  }
+  function attachFrame(f) {
     var onFrame = function () {
       var d, cw, name = '';
       try { d = f.contentDocument; cw = f.contentWindow; name = cw.location.pathname.split('/').pop(); } catch (e) { return; }
-      if (seenDocs.indexOf(d) >= 0) return; seenDocs.push(d); if (seenDocs.length > 5) seenDocs.shift();
+      if (seenDocs.indexOf(d) >= 0) return; seenDocs.push(d); if (seenDocs.length > 12) seenDocs.shift();
       if (!/\.dc\.html$/.test(name)) return;
       var m = d && d.querySelector('meta[name="hl-ver"]'), v = m ? m.getAttribute('content') : '';
       if (v && v !== HL.ver) {
@@ -139,7 +143,7 @@
     applyClass(r);
   }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }
-  function reloadFrame() { var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
+  function reloadFrame() { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
 
   function pull() {
     return sb.rpc('get_my_state').then(function (res) {
