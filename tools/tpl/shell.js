@@ -472,7 +472,7 @@ noZoom(document);
     out.push('#hl-ai{position:fixed;z-index:40;left:0;top:150px}#hl-ai .tsn{position:relative!important;left:2px!important;top:0!important;opacity:1!important;display:flex!important}');
     aiCss = out.join('\n'); return aiCss; };
   var render = function(){ var mw = mainW(); var md = mw && mw.document; var src = md && md.querySelector('[data-tsn]');
-    try { if (src && FR().contentWindow === mw) { var r0 = src.getBoundingClientRect(); if (r0.height > 0) lastPos = { l: Math.round(r0.left), t: Math.round(r0.top) }; } } catch(e){}
+    try { if (src && FR().contentWindow === mw && src.offsetHeight > 0) { var x1 = 0, y1 = 0, e1 = src; while (e1) { x1 += e1.offsetLeft || 0; y1 += e1.offsetTop || 0; e1 = e1.offsetParent; } lastPos = { l: x1, t: y1 }; } } catch(e){}
     try { var fw = FR().contentWindow; if (W.__aiLastW && W.__aiLastW !== fw) { if (mw && fw === mw) { if (mw.__aiFold) mw.__aiFold(true); else LS.setItem('yoolmi-tsn-open', '1'); } else { LS.setItem('yoolmi-tsn-open', '0'); if (mw && mw.__aiFold) mw.__aiFold(false); } } W.__aiLastW = fw; } catch(e){} /* owner 2026-12-07: 다른 화면으로 가면 AI는 접혀요 */
     var on = eligible(); var cd; try { cd = FR().contentDocument; } catch(e){ return; } if (!cd || !cd.body) return; var wr = cd.getElementById('hl-ai');
     if (!on || !src) { if (wr) wr.style.display = 'none'; return; }
