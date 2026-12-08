@@ -93,7 +93,8 @@ cjs = rep(cjs, cjs[cjs.index(' if(location.hash.includes("rich"))CLS=3;const S={
 # save on every hud refresh
 cjs = rep(cjs, " function hud(){const L=lvOf();", " function hud(){saveCafe(S);const L=lvOf();")
 # lab button
-cjs = rep(cjs, "area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');", "area.querySelector('[data-a=lab]').onclick=()=>openLab();")
+cjs = rep(cjs, "area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');", "")
+cjs = rep(cjs, '<button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button>', '')
 # empty-cafe hint on the idle screen
 cjs = rep(cjs, " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
           " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
@@ -239,8 +240,10 @@ function pushClass(S,force){const look={eq:S.eq,col:Object.fromEntries(Object.ke
  let n=S.okN||0;S.okN=0;while(n>0){const k=Math.min(10,n);n-=k;jobs.push(srv('cafe_add_correct',{p_n:k}))}
  return Promise.all(jobs).catch(()=>{})}
 function goApp(){const T0=topWin();try{T0.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T0.document.fullscreenElement)T0.document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
-function openLab(id){if(LAND){try{LS.setItem('yoolmi-cafe-lab-next',id||'-')}catch(e){}goPort();const t=document.querySelector('#cafe .toast');if(t){t.textContent='연구소는 세로 화면에서 열려요. 폰을 세로로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}return}document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
-function closeLab(){document.body.classList.remove('lab');window.__cafeBack&&window.__cafeBack()}
+const QS=new URLSearchParams(location.search),LABMODE=QS.get('lab')==='1',FROMCAFE=QS.get('from')==='cafe';
+function openLab(id){if(!LABMODE){try{window.__cafeSave&&window.__cafeSave()}catch(e){}location.href='Cafe.dc.html?lab=1&from=cafe'+(id?'&r='+encodeURIComponent(id):'');return}
+ document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
+function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
 function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
 addEventListener('resize',fit);
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
@@ -254,9 +257,9 @@ PAGE = """<!DOCTYPE html>
 <div class="ph v" id="cafe"></div><div class="ph" id="lab"></div>
 <script>%s</script>
 <script>%s
-fit();if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v');
+fit();if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
-<script>(function(){%s})();(function(){try{const n=LS.getItem('yoolmi-cafe-lab-next');if(n&&!LAND){LS.removeItem('yoolmi-cafe-lab-next');setTimeout(()=>openLab(n==='-'?null:n),50)}}catch(e){}})();</script>
+<script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'))}})();</script>
 </body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs)
 
 open(os.path.join(H,'..','static','Cafe.dc.html'), 'w').write(PAGE)
