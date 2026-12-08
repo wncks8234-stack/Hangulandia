@@ -775,14 +775,14 @@ function Cafe(root,mode){
  $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};
  $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요');return}if(innerWidth>innerHeight)goPort();else goLand()};
  $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};
- // 들어올 때: 우리 카페 방 미리보기 + 실제 그림이 다 받아질 때까지만 (짧게, 최대 2.5초)
+ // 들어올 때: 우리 카페 방 미리보기 + 팁, 약 4초 (그림이 늦으면 다 받아질 때까지, 최대 7초)
  function loading(){const L=document.createElement('div');L.className='load';
-  L.innerHTML=`<img class="rth" src="media/cf-rt-${S.eq.room||'wood'}.webp" alt=""><div class="bar2"><i></i></div>`;
-  root.appendChild(L);const bar=L.querySelector('.bar2 i'),t0=Date.now();
+  L.innerHTML=`<img class="rth" src="media/cf-rt-${S.eq.room||'wood'}.webp" alt=""><div class="bar2"><i></i></div><div class="ltip"></div>`;
+  root.appendChild(L);const bar=L.querySelector('.bar2 i'),tip=L.querySelector('.ltip'),t0=Date.now(),DUR=4000;let ti=Math.floor(Math.random()*TIPS.length);tip.textContent=TIPS[ti];
   const urls=new Set();root.querySelectorAll('img').forEach(i=>{if(i.src)urls.add(i.src)});root.querySelectorAll('svg image').forEach(i=>{const h=i.getAttribute('href');if(h)urls.add(new URL(h,location.href).href)});
-  const all=[...urls];let n=0,fin=false;const tick=()=>{bar.style.width=Math.round(100*n/Math.max(1,all.length))+'%'};
-  const end=()=>{if(fin)return;fin=true;bar.style.width='100%';setTimeout(()=>{L.style.transition='opacity .35s';L.style.opacity=0;setTimeout(()=>L.remove(),350)},Math.max(150,600-(Date.now()-t0)))};
-  all.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>{n++;tick();if(n>=all.length)end()};im.src=u});if(!all.length)end();setTimeout(end,2500)}
+  const all=[...urls];let n=0,fin=false;all.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>n++;im.src=u});
+  const iv=setInterval(()=>{const t=Date.now()-t0,ok=n>=all.length;bar.style.width=Math.min(100,Math.min(t/DUR,ok?1:.9)*100)+'%';if(t%2000<100&&t>500)tip.textContent=TIPS[++ti%TIPS.length];
+   if((t>=DUR&&ok)||t>=7000){clearInterval(iv);if(fin)return;fin=true;bar.style.width='100%';setTimeout(()=>{L.style.transition='opacity .4s';L.style.opacity=0;setTimeout(()=>L.remove(),400)},200)}},100)}
  function rotate(){const R=document.createElement('div');R.className='rot';
   R.innerHTML=`<svg viewBox="0 0 110 110"><g class="ph-ic"><rect x="38" y="20" width="34" height="62" rx="8" fill="#fff" stroke="#4A3628" stroke-width="3"/><circle cx="55" cy="74" r="3" fill="#4A3628"/></g><path d="M86 30a36 36 0 0 1 4 30" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round"/><path d="M84 58l6 4 3-7" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class="rgo">가로로 보기</button><button class="rno">세로로 할게요</button>`;
