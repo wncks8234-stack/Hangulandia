@@ -99,8 +99,8 @@ cjs = rep(cjs, " function hud(){const L=lvOf();", " function hud(){saveCafe(S);c
 cjs = rep(cjs, "area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');", "")
 cjs = rep(cjs, '<button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button>', '')
 # empty-cafe hint on the idle screen
-cjs = rep(cjs, " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
-          " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
+cjs = rep(cjs, " function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
+          " function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
 # fridge cells: lab instead of demo shortcuts
 cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){openLab(m.id);return}")
 cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){openLab(m.id);return}")
@@ -148,7 +148,7 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 우리 반 -
   pushClass(S).then(()=>srv(tab==='street'?'cafe_class_street':'cafe_class_week')).then(r=>{if(S.ctab!==tab||!sheet.classList.contains('on'))return;if(!r||r.state!=='ok'){fail(r);return}
    if(tab==='street'){const L=r.cafes||[];
     sheet.innerHTML=head+`<div class="oc-list">${L.map(c=>{const lk=c.look||{},th=TH((lk.eq||{}).room)||THEMES[0];return `<div class="oc-c ${c.me?'me':''}">
-     <div class="oc-th"><img src="media/cf-room2.webp" style="filter:${th.f||'none'}" alt=""><span class="oc-lv">${LVN[Math.min(2,lk.exp|0)]}</span></div>
+     <div class="oc-th"><img src="media/cf-rt-${th.id}.webp" alt=""><span class="oc-lv">${LVN[Math.min(2,lk.exp|0)]}</span></div>
      <div class="oc-tx"><b>${esc(c.name||(c.nick+'의 카페'))}</b><small>${c.me?'내 카페':esc(c.nick)} · 테이블 ${lk.tables||2}개</small></div>
      ${c.me?`<button class="oc-nm">이름</button>`:`<button class="oc-h ${c.gave?'on':''}" data-id="${c.id}"><span>♥</span>${c.hearts}</button>`}</div>`}).join('')}</div>
      <div class="oc-note">하트는 친구 한 명에게 하루 한 번 줄 수 있어요</div>`;wire();

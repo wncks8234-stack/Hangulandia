@@ -59,18 +59,21 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .room{position:absolute;aspect-ratio:1200/799;z-index:1;transition:transform .5s ease;transform-origin:0 0}
 #cafe.v .room{left:4px;top:72px;width:382px}
 #cafe.h .room{left:30px;top:52px;height:318px}
-#cafe .room>.bg{position:absolute;inset:0;background:url(media/cf-room2.webp) center/100% 100% no-repeat}
-#cafe .room>.bg.ctr{z-index:140;pointer-events:none;clip-path:polygon(44% 32%,48% 29.5%,88.5% 43%,88.5% 52%,84% 59%,78% 59%,44% 42%)}
-#cafe .sky{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:multiply;background:#fff;transition:background 2s,opacity 2s}
-#cafe .sky.s1{clip-path:polygon(19.8% 31%,25.8% 28.4%,25.8% 41.6%,19.8% 44.2%)}#cafe .sky.s2{clip-path:polygon(27.4% 27.6%,34.4% 24.6%,34.4% 35.4%,27.4% 38.4%)}
-#cafe .clock{position:absolute;z-index:150;left:27%;top:9%;transform:translateX(-50%);background:rgba(255,255,255,.85);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+#cafe .rk-base{position:absolute;inset:0;pointer-events:none}
+#cafe .rk-shell{position:absolute;inset:0;width:100%;height:100%;z-index:0}#cafe .rk{position:absolute;pointer-events:none;object-fit:fill}
+#cafe .rk-sky{position:absolute;z-index:2;transition:background 3s ease}
+#cafe .rk-sun{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}#cafe .rk-sun polygon{transition:opacity 3s ease,fill 3s ease}
+#cafe .rk-light{position:absolute;inset:0;z-index:990;clip-path:polygon(1.83% 26.66%,50% 2.75%,98.17% 26.41%,98.17% 66.2%,50% 98.87%,1.83% 65.96%);pointer-events:none;mix-blend-mode:multiply;background:rgba(255,255,255,0);transition:background 3s ease}
+#cafe .rk-glow{position:absolute;inset:0;z-index:991;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 3s ease;clip-path:polygon(1.83% 26.66%,50% 2.75%,98.17% 26.41%,98.17% 66.2%,50% 98.87%,1.83% 65.96%)}
+#cafe .rk-glow.g1{background:radial-gradient(13% 19% at 94% 44%,rgba(255,214,140,.75),rgba(255,190,110,.22) 55%,rgba(255,190,110,0))}
+#cafe .rk-glow.g2{background:radial-gradient(11% 16% at 27% 46%,rgba(255,214,140,.75),rgba(255,190,110,.22) 55%,rgba(255,190,110,0))}
 #cafe .sp{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
 #cafe .sp img{display:block;height:100%;width:auto}
 #cafe .room .sp.old img{filter:brightness(1.06) saturate(.88)}
 #cafe .sp.flip img{transform:scaleX(-1)}
-#cafe .walk{transition:left 1.3s linear,top 1.3s linear}
-#cafe .slotmark{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:2/1;border-radius:50%;border:2px dashed rgba(199,140,80,.55);pointer-events:none}
-#cafe .lockmark{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:2/1;border-radius:50%;background:rgba(120,90,60,.10);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(110,80,50,.7);pointer-events:none}
+#cafe .walk{transition:left 1.3s linear,top 1.3s linear,height 1.3s linear}
+#cafe .slotmark{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:2/1;border-radius:50%;border:2px dashed rgba(199,140,80,.55);pointer-events:none}
+#cafe .lockmark{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:2/1;border-radius:50%;background:rgba(120,90,60,.10);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(110,80,50,.7);pointer-events:none}
 #cafe .new{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{0%{transform:translate(-50%,-160%) scale(.6);opacity:0}100%{transform:translate(-50%,-100%) scale(1);opacity:1}}
 #cafe .spark{position:absolute;width:10px;height:10px;pointer-events:none;z-index:200;transform:translate(-50%,-50%);animation:sp .8s ease-out forwards}
 #cafe .spark:before,#cafe .spark:after{content:"";position:absolute;left:4px;top:0;width:2px;height:10px;background:#FFC94A;border-radius:2px}#cafe .spark:after{transform:rotate(90deg)}
@@ -447,36 +450,75 @@ const YQ=[
  {q:'비가 올 것 __. 우산 가져가세요.',es:'Parece que va a llover. Llévate el paraguas.',o:['같아요','있어요','봐요','해요'],a:'같아요',x:'추측할 때 "-(으)ㄹ 것 같아요".'}];
 const TIERN=['보통 손님','단골 손님','큰손 손님'],TIERK=['sq','fox','bear'];
 const LVN=['작은 가게','아늑한 카페','소문난 카페'];
-const SLOTS=[{x:26,y:73},{x:50,y:86},{x:73,y:73},{x:47,y:64}];
+const SLOTS=[{x:26,y:75,sv:[34,78]},{x:72,y:76,sv:[74,79]},{x:42,y:61,sv:[48,64]},{x:48,y:85,sv:[58,88]}],FH=13,FDX=7.5;
 const THEMES=[
  {id:'wood',name:'내추럴 우드',f:'',lv:1,mul:1,set:'손님이 더 빨리 와요'},
  {id:'berry',name:'파스텔 딸기',f:'hue-rotate(-30deg) saturate(1.3) brightness(1.03)',lv:1,mul:1.2,set:'큰손 손님 +5%'},
  {id:'bunsik',name:'분식집',f:'hue-rotate(-14deg) saturate(1.7)',lv:2,mul:1.3,set:'콤보 보너스 +1'},
  {id:'beach',name:'바닷가 카페',f:'hue-rotate(165deg) saturate(.8) brightness(1.04)',lv:2,mul:1.3,set:'코인 +10%'},
  {id:'hanok',name:'한옥 카페',f:'sepia(.45) saturate(.75) brightness(.96)',lv:3,mul:1.5,set:'어려운 주문 +15%'},
- {id:'winter',name:'겨울 크리스마스',f:'hue-rotate(190deg) saturate(.4) brightness(1.1)',lv:3,mul:1.5,set:'오늘의 손님 2명'}];
+ {id:'winter',name:'겨울 크리스마스',f:'hue-rotate(190deg) saturate(.4) brightness(1.1)',lv:3,mul:1.5,set:'오늘의 손님 2명'},
+ {id:'gingham',name:'버터 체크',f:'sepia(.3) saturate(1.25) brightness(1.06)',lv:1,mul:1.1,set:'기다림 +3초'},
+ {id:'mint',name:'민트 정원',f:'hue-rotate(60deg) saturate(.7) brightness(1.04)',lv:2,mul:1.3,set:'재료가 가끔 줄지 않아요'}];
+const RT={wood:{wp:'wp-plain-cream',wn:'wn-wood-panel',tr:'tr-plain-molding',fl:'fl-wood-light',win:'win-basic',door:'door-wood-arch',ctr:'counter-wood',hang:'h-dome',wall:'w-clock'},
+ berry:{wp:'wp-strawberry',wn:'wn-pink-scallop',tr:'tr-scallop-pink',fl:'fl-check-pink',win:'win-awning',door:'door-pink',ctr:'counter-pink',hang:'h-berry',wall:'w-mirror'},
+ gingham:{wp:'wp-gingham-butter',wn:'wn-cream-panel',tr:'tr-garland-bow',fl:'fl-check-cream',win:'win-curtain',door:'door-glass',ctr:'counter-cream',hang:'h-lantern',wall:'w-jars'},
+ mint:{wp:'wp-leaf-vine',wn:'wn-sage-bead',tr:'tr-ivy',fl:'fl-check-mint',win:'win-flowerbox',door:'door-curtain',ctr:'counter-sage',hang:'h-plant',wall:'w-carrot'},
+ bunsik:{wp:'wp-bunsik-check',wn:'wn-bunsik',tr:'tr-awning-stripe',fl:'fl-terrazzo',win:'win-double',door:'door-red',ctr:'counter-bunsik',hang:'h-bulb',wall:'w-chalk'},
+ beach:{wp:'wp-wave',wn:'wn-blue-bead',tr:'tr-rope-wave',fl:'fl-sand-deck',win:'win-shutters',door:'door-blue',ctr:'counter-blue',hang:'h-bell',wall:'w-ring'},
+ hanok:{wp:'wp-hanji',wn:'wn-hanok',tr:'tr-dancheong',fl:'fl-maru',win:'win-hanok',door:'door-hanok',ctr:'counter-hanok',hang:'h-hanok',wall:'w-fan'},
+ winter:{wp:'wp-snowflake',wn:'wn-brick',tr:'tr-snow-ledge',fl:'fl-wood-dark',win:'win-snow',door:'door-green-wreath',ctr:'counter-tile',hang:'h-star',wall:'w-wreath'}};
+const RSZ={"wn-cream-panel":[900,95],"wn-bunsik":[900,88],"wn-pink-scallop":[900,86],"wn-brick":[900,99],"wn-none":[900,68],"wn-sage-bead":[900,81],"wn-tile":[900,78],"wn-blue-bead":[900,81],"wn-wood-panel":[900,89],"wn-hanok":[900,106],"tr-plain-molding":[900,11],"tr-snow-ledge":[900,21],"tr-flag-bunting":[900,12],"tr-ivy":[900,36],"tr-dancheong":[900,35],"tr-dried-flowers":[900,56],"tr-awning-stripe":[900,22],"tr-scallop-pink":[900,31],"tr-garland-bow":[900,23],"tr-string-lights":[900,33],"tr-rope-wave":[900,23],"tr-scallop-coral":[900,21],"win-curtain":[420,389],"win-arch":[233,420],"win-round":[411,420],"win-snow":[391,420],"win-flowerbox":[366,420],"win-shutters":[420,314],"win-hanok":[420,405],"win-awning":[420,411],"win-basic":[420,383],"win-double":[400,420],"win-bay":[382,420],"win-stained":[346,420],"door-blue":[259,420],"door-glass":[235,420],"door-curtain":[261,420],"door-red":[260,420],"door-wood-arch":[257,420],"door-green-wreath":[248,420],"door-hanok":[262,420],"door-pink":[255,420],"counter-blue":[420,279],"counter-hanok":[420,285],"counter-bunsik":[420,251],"counter-cream":[420,248],"counter-tile":[420,266],"counter-sage":[420,292],"counter-wood":[420,280],"counter-pink":[420,267],"h-dome":[167,300],"h-bulb":[117,300],"h-wicker":[164,300],"h-lantern":[152,300],"h-hanok":[119,300],"h-berry":[136,300],"h-star":[159,300],"h-cloud":[204,300],"h-plant":[154,300],"h-dried":[139,300],"h-carrot":[129,300],"h-bell":[95,300],"w-jars":[300,226],"w-clock":[253,300],"w-carrot":[244,300],"w-chalk":[290,300],"w-wreath":[269,300],"w-ring":[192,300],"w-shell":[300,298],"w-mirror":[212,300],"w-fan":[298,300],"w-plum":[216,300],"w-plants":[300,248],"w-garland":[300,118]};
+const RP=n=>'media/cf-r-'+n+'.webp';
+const RBOX={door:{x:122,y:492,mw:150,mh:236},win:{x:362,y:346,mw:280,mh:250},ctr:{x:840,y:500,mw:450,mh:330,left:615},wall:{x:548,y:262,mw:84,mh:84},hang:{x:1128,y:366,mw:80,mh:170,top:196}};
+function rFit(n,b){const s=RSZ[n]||[300,300];const k=Math.min(b.mw/s[0],b.mh/s[1]);return [s[0]*k,s[1]*k]}
+// 방 그리기: 벽·바닥·문·창문·카운터·벽장식·매다는 조명. 반환값 = 창문 하늘 칸
+function roomKit(el,th,wallF){const T=RT[th]||RT.wood,s=n=>RSZ[n]||[900,80];
+ const strip=(n,x0,y0,dx,dy,h)=>{const nat=s(n)[0]/s(n)[1],cnt=Math.max(1,Math.round(Math.hypot(dx,dy)/(h*nat)));let o='';for(let i=0;i<cnt;i++)o+=`<image href="${RP(n)}" width="1" height="1" preserveAspectRatio="none" transform="matrix(${dx/cnt},${dy/cnt},0,${h},${x0+i*dx/cnt},${y0+i*dy/cnt})"/>`;return o};
+ const wnH=Math.min(78,s(T.wn)[1]*.65),trH=Math.min(30,s(T.tr)[1]*.7);
+ let h=`<svg class="rk-shell" viewBox="0 0 1200 799" preserveAspectRatio="none" style="filter:${wallF||'none'}"><defs>
+ <pattern id="rkWL${th}" patternUnits="userSpaceOnUse" width="130" height="130" patternTransform="skewY(-19.5)"><image href="${RP(T.wp)}" width="130" height="130"/></pattern>
+ <pattern id="rkWR${th}" patternUnits="userSpaceOnUse" width="130" height="130" patternTransform="skewY(19.5)"><image href="${RP(T.wp)}" width="130" height="130"/></pattern>
+ <pattern id="rkF${th}" patternUnits="userSpaceOnUse" width="120" height="120" patternTransform="matrix(1,0.366,-1,0.366,600,300)"><image href="${RP(T.fl)}" width="120" height="120"/></pattern></defs>
+ <polygon points="22,511 600,772 1178,513 1178,529 600,790 22,527" fill="#E9BE95"/><path d="M22,527 L600,790 L1178,529" fill="none" stroke="#C8946A" stroke-width="3" stroke-linejoin="round"/>
+ <polygon points="22,213 600,22 600,300 22,511" fill="url(#rkWL${th})"/><polygon points="600,22 1178,211 1178,513 600,300" fill="url(#rkWR${th})"/>
+ <polygon points="600,300 1178,513 600,772 22,511" fill="url(#rkF${th})"/>`
+ +strip(T.wn,22,511-wnH,578,-211,wnH)+strip(T.wn,600,300-wnH,578,213,wnH)+strip(T.tr,22,211,578,-191,trH)+strip(T.tr,600,20,578,189,trH)
+ +`<path d="M600,22 L600,300" stroke="rgba(150,105,70,.22)" stroke-width="2"/><path d="M22,527 L22,213 L600,22 L1178,211 L1178,529" fill="none" stroke="#C8946A" stroke-width="3" stroke-linejoin="round"/></svg>
+ <svg class="rk-sun" viewBox="0 0 1200 799" preserveAspectRatio="none"><defs><filter id="rkB"><feGaussianBlur stdDeviation="9"/></filter></defs><polygon class="sunp" points="" fill="#FFF6D8" opacity="0" filter="url(#rkB)"/></svg>`;
+ const obj=(cls,n,b,z)=>{const [w,hh]=rFit(n,b),L=b.left!=null?b.left:b.x-w/2,Tp=b.top!=null?b.top:b.y-hh;return [`<img class="rk ${cls}" src="${RP(n)}" style="left:${L/12}%;top:${Tp/7.99}%;width:${w/12}%;height:${hh/7.99}%;z-index:${z}" alt="">`,L,Tp,w,hh]};
+ const d=obj('rk-door',T.door,RBOX.door,3),wi=obj('rk-win',T.win,RBOX.win,3),m=RP(T.win+'-m');
+ h+=d[0]+`<div class="rk-sky" style="left:${wi[1]/12}%;top:${wi[2]/7.99}%;width:${wi[3]/12}%;height:${wi[4]/7.99}%;-webkit-mask:url(${m}) center/100% 100% no-repeat;mask:url(${m}) center/100% 100% no-repeat"></div>`+wi[0]
+  +obj('rk-wall',T.wall,RBOX.wall,4)[0]+obj('rk-hang',T.hang,RBOX.hang,4)[0]+obj('rk-ctr',T.ctr,RBOX.ctr,140)[0];
+ el.innerHTML=h;return el.querySelector('.rk-sky')}
 const SLOTK=[
- {id:'room',name:'벽과 바닥',base:120,img:'media/cf-room2.webp'},
+ {id:'room',name:'방',base:120,img:'media/cf-rt-wood.webp'},
  {id:'table',name:'테이블',base:40,img:'media/cf-f_tblr.webp'},
  {id:'chair',name:'의자',base:30,img:'media/cf-f_chairL.webp'},
- {id:'lamp',name:'조명',base:35,img:'media/cf-f_lamp.webp',x:17,y:63,h:24},
- {id:'plant',name:'화분',base:25,img:'media/cf-f_plant.webp',x:90,y:68,h:24},
- {id:'stand',name:'진열대',base:60,img:'media/cf-f_freezer.webp',x:37,y:47,h:15},
+ {id:'lamp',name:'조명',base:35,img:'media/cf-f_lamp.webp',x:27,y:62,h:20},
+ {id:'plant',name:'화분',base:25,img:'media/cf-f_plant.webp',x:95,y:65,h:18},
+ {id:'stand',name:'진열대',base:60,img:'media/cf-f_freezer.webp',x:56,y:68,h:13},
  {id:'rug',name:'러그',base:20,img:'media/cf-f_rug.webp',x:50,y:93,h:15,z:1}];
 const COLORS=[{n:'기본',c:'#E9C9A2',f:''},{n:'딸기',c:'#F4A7B2',f:'hue-rotate(-35deg) saturate(1.2)'},{n:'민트',c:'#A9D8C8',f:'hue-rotate(150deg) saturate(.8)'}];
 const TH=id=>THEMES.find(t=>t.id===id),SK=id=>SLOTK.find(k=>k.id===id);
 const price0=(k,t)=>Math.round(SK(k).base*TH(t).mul/5)*5;
 const DAYS=[{n:'맑은 날',es:'Día soleado',g:0,d:'손님이 보통으로 와요'},{n:'비 오는 날',es:'Día lluvioso',g:-1,big:10,d:'손님은 적지만 큰손 손님이 많아요'},
  {n:'주말',es:'Fin de semana',g:2,d:'손님이 많이 와요!'},{n:'축제 날',es:'Día de fiesta',g:1,sp2:1,d:'오늘의 손님이 2명 와요'},{n:'조용한 날',es:'Día tranquilo',g:-1,hard:15,d:'손님은 적지만 어려운 주문이 많아요'}];
-const SKY=[['#BFE4F7','오전'],['#D8EEF7','낮'],['#F9D2A0','오후'],['#F2A07A','저녁'],['#7C86B8','밤']];
+// 시간은 글자 없이 창밖 풍경과 방 조명으로만 보여요: 오전 → 낮 → 오후 → 저녁 → 밤
+const SKY=[
+ {sky:'radial-gradient(9% 13% at 24% 62%,#FFF4C9 55%,rgba(255,244,201,0) 100%),radial-gradient(160% 80% at 70% 128%,#A8D49A 60%,transparent 61%),linear-gradient(#BFE6FA,#FFF3D6)',sun:'250,428 470,348 640,443 420,523',sf:'#FFF6D8',so:.5,light:'rgba(255,255,255,0)',glow:0},
+ {sky:'radial-gradient(8% 12% at 48% 26%,#FFF8D8 55%,rgba(255,248,216,0) 100%),radial-gradient(160% 80% at 70% 128%,#9CCB8A 60%,transparent 61%),linear-gradient(#8FD0F3,#D8F0FA)',sun:'250,428 470,348 540,388 320,468',sf:'#FFFBEA',so:.55,light:'rgba(255,255,255,0)',glow:0},
+ {sky:'radial-gradient(8% 12% at 72% 40%,#FFE9B0 55%,rgba(255,233,176,0) 100%),radial-gradient(160% 80% at 70% 128%,#A9C28A 60%,transparent 61%),linear-gradient(#A9D3EE,#FBE1B6)',sun:'250,428 470,348 590,382 370,462',sf:'#FFE7BE',so:.45,light:'rgba(255,240,222,.55)',glow:0},
+ {sky:'radial-gradient(10% 15% at 80% 66%,#FFC98A 50%,rgba(255,201,138,0) 100%),radial-gradient(160% 80% at 70% 128%,#B08A78 60%,transparent 61%),linear-gradient(#C79BC0,#FFB98C)',sun:'250,428 470,348 700,410 480,490',sf:'#FFC28C',so:.35,light:'rgba(255,214,184,.6)',glow:.55},
+ {sky:'radial-gradient(5% 8% at 76% 30%,#FFF5D6 55%,rgba(255,245,214,0) 100%),radial-gradient(.6% .9% at 30% 22%,#fff 60%,transparent 100%),radial-gradient(.5% .8% at 52% 40%,#fff 60%,transparent 100%),radial-gradient(.5% .8% at 18% 46%,#fff 60%,transparent 100%),radial-gradient(160% 80% at 70% 128%,#3D4A6B 60%,transparent 61%),linear-gradient(#36416F,#66689E)',sun:'250,428 470,348 540,388 320,468',sf:'#AFC0FF',so:0,light:'rgba(150,158,212,.5)',glow:1}];
 const STAFF=[
- {id:'server',name:'서빙 달인 곰',k:'st_server',cls:1,x:64,y:62,lv:[{c:100,t:'손님이 조금 빨리 와요'},{c:150,t:'손님이 더 빨리 와요'},{c:250,t:'손님이 아주 빨리 와요 · 기다림 +5초'}]},
- {id:'juice',name:'주스 장인 다람쥐',k:'st_juice',cls:2,x:70,y:45,menu:'ju',hintT:'틀린 보기 지우기',lv:[{c:150,t:'주스 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 주스는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 주스 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]},
- {id:'cookie',name:'쿠키 장인 여우',k:'st_cookie',cls:2,x:51,y:38,menu:'ck',hintT:'첫 글자 채우기',lv:[{c:150,t:'쿠키 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 쿠키는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 쿠키 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]}];
+ {id:'server',name:'서빙 달인 곰',k:'st_server',cls:1,x:60,y:56,lv:[{c:100,t:'손님이 조금 빨리 와요'},{c:150,t:'손님이 더 빨리 와요'},{c:250,t:'손님이 아주 빨리 와요 · 기다림 +5초'}]},
+ {id:'juice',name:'주스 장인 다람쥐',k:'st_juice',cls:2,x:71,y:41,menu:'ju',hintT:'틀린 보기 지우기',lv:[{c:150,t:'주스 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 주스는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 주스 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]},
+ {id:'cookie',name:'쿠키 장인 여우',k:'st_cookie',cls:2,x:82,y:47,menu:'ck',hintT:'첫 글자 채우기',lv:[{c:150,t:'쿠키 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 쿠키는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 쿠키 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]}];
 
 const EXP=[{n:1,cost:100,name:'아늑한 카페',cls:2,cn:'새싹반'},{n:2,cost:250,name:'소문난 카페',cls:3,cn:'꽃잎반'}];
 let CLS=appCls();const CLSN=['씨앗반','새싹반','꽃잎반'];
-const DOOR={x:11,y:58},HOME={x:60,y:41.5},SERVE_Z=999;
+const DOOR={x:10,y:61},HOME={x:59,y:35},W1={x:44,y:43},W2={x:44,y:56};
 const TIPS=['토순이가 테이블을 닦고 있어요','오늘의 레시피를 확인하고 있어요','테이블을 바꾸면 어려운 주문이 늘어요','노란 말풍선은 큰손 손님이에요','매장을 넓히면 테이블을 더 놓을 수 있어요'];
 const SVG={lab:'<svg viewBox="0 0 30 30"><path d="M12 4h6M13 4v8l-6 11a3 3 0 0 0 3 4h10a3 3 0 0 0 3-4l-6-11V4" fill="#EAF5E2" stroke="#6E9A55" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19h11" stroke="#6E9A55" stroke-width="2"/></svg>',
  shop:'<svg viewBox="0 0 30 30"><path d="M5 12h20v13H5z" fill="#FFF1E2" stroke="#D7894A" stroke-width="2" stroke-linejoin="round"/><path d="M4 12l3-7h16l3 7" fill="#F7B98A" stroke="#D7894A" stroke-width="2" stroke-linejoin="round"/><path d="M12 25v-7h6v7" fill="none" stroke="#D7894A" stroke-width="2"/></svg>',
@@ -489,7 +531,7 @@ const SVG={lab:'<svg viewBox="0 0 30 30"><path d="M12 4h6M13 4v8l-6 11a3 3 0 0 0
 function Cafe(root,mode){
  const S=loadCafe();
  root.innerHTML=`<div class="hud"><span class="back">‹</span><div class="lv"><span class="st"></span><div class="bx"><span class="nm"></span><span class="pb"><i></i></span></div></div><button class="clsb" aria-label="우리 반"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="#6E9A55"/><circle cx="16.5" cy="9" r="2.6" fill="#A9CB93"/><path d="M3 19a6 6 0 0 1 12 0z" fill="#6E9A55"/><path d="M13.5 19a4.6 4.6 0 0 1 8.5-1.6V19z" fill="#A9CB93"/></svg><span>우리 반</span></button><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span><button class="rotb" aria-label="화면 돌리기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A6A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9a8 8 0 0 1 0 6M18.5 13.5L20 15l1.5-1.6"/></svg></button></div>
- <div class="room"><div class="bg"></div><div class="sky s1"></div><div class="sky s2"></div><div class="bg ctr"></div></div><div class="area"></div><div class="sheet"></div><div class="toast"></div><div class="combo"></div>`;
+ <div class="room"><div class="rk-base"></div><div class="rk-light"></div><div class="rk-glow g1"></div><div class="rk-glow g2"></div></div><div class="area"></div><div class="sheet"></div><div class="toast"></div><div class="combo"></div>`;
  const $=s=>root.querySelector(s),room=$('.room'),area=$('.area'),sheet=$('.sheet');
  const lvOf=()=>1+S.exp;
  const nSlots=()=>2+S.exp,nTables=()=>S.tables.filter(Boolean).length;
@@ -500,11 +542,11 @@ function Cafe(root,mode){
  const hardP=()=>Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+(S.open&&S.dt&&S.dt.big?S.dt.big:0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
  const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[TH(t).f,COLORS[S.own[k+':'+t]||0].f].filter(Boolean).join(' ');return f||'none'};
- function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y);d.innerHTML=`<img src="${img}">`;room.appendChild(d);return d}
+ function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;room.appendChild(d);return d}
  function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
  function sparks(x,y){for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';const a=i/8*Math.PI*2;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*26+'px');s.style.setProperty('--dy',Math.sin(a)*26+'px');room.appendChild(s);setTimeout(()=>s.remove(),850)}}
  const deco={};SLOTK.filter(k=>k.x).forEach(d=>{deco[d.id]=sprite(d.img,d.x,d.y,d.h,d.z);deco[d.id].style.display='none'});
- const slotEl=SLOTS.map(()=>null),markEl=SLOTS.map(s=>{const m=document.createElement('div');m.style.left=s.x+'%';m.style.top=(s.y-4)+'%';m.style.zIndex=0;room.appendChild(m);return m});
+ const slotEl=SLOTS.map(()=>null),markEl=SLOTS.map(s=>{const m=document.createElement('div');m.style.left=s.x+'%';m.style.top=(s.y-3)+'%';m.style.zIndex=3;room.appendChild(m);return m});
  setInterval(()=>{if(!S.open||S.busy)return;S.guests.forEach(g=>{if(!g.pt||g.gone||g.taken)return;g.wait+=.5;const r=1-g.wait/g.max;g.pt.firstChild.style.width=Math.max(0,r*100)+'%';g.pt.classList.toggle('low',r<.35);
   if(r<.35&&!g.warn){g.warn=1;g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`}
   if(r<=0)angry(g)})},500);
@@ -512,19 +554,21 @@ function Cafe(root,mode){
   const b=g.el.querySelector('.bub');b&&b.remove();g.pt.remove();
   const p=document.createElement('div');p.className='minus';p.textContent='-'+n;p.style.left=g.el.style.left;p.style.top=(parseFloat(g.el.style.top)-18)+'%';room.appendChild(p);setTimeout(()=>p.remove(),1300);
   talk(g,['너무 오래 기다렸어요! 흥','¡Esperé demasiado!']);S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));serving();setTimeout(()=>walkOut(g),1400)}
- function sky(i){const c=SKY[Math.min(i,4)];room.querySelectorAll('.sky').forEach(e=>e.style.background=c[0]);let k=room.querySelector('.clock');if(!k){k=document.createElement('div');k.className='clock';room.appendChild(k)}k.textContent=c[1];k.style.display=S.open||i>=4?'':'none';
-  room.querySelector('.bg').style.boxShadow='';room.style.filter=i>=4?'brightness(.93)':i>=3?'brightness(.97)':''}
+ let skyEl=null,skyI=0;
+ function sky(i){skyI=Math.min(i,4);const c=SKY[skyI];if(skyEl)skyEl.style.background=c.sky;
+  const p=room.querySelector('.sunp');if(p){p.setAttribute('points',c.sun);p.style.fill=c.sf;p.style.opacity=c.so}
+  room.querySelector('.rk-light').style.background=c.light;room.querySelector('.g1').style.opacity=c.glow;room.querySelector('.g2').style.opacity=S.eq.lamp?c.glow:0}
  function zoom(){const z=[1,.94,.88][S.exp],open=sheet.classList.contains('on')&&mode==='h';room.style.transform=`scale(${open?Math.min(z,.8):z})`+(mode==='v'?` translateX(${(1-z)*50}%)`:'')}
- function look(anim){room.querySelector('.bg').style.filter=filt('room')||'none';
+ function look(anim){if(room._th!==S.eq.room+'|'+filt('room')){room._th=S.eq.room+'|'+filt('room');const c=S.own['room:'+S.eq.room]||0;skyEl=roomKit(room.querySelector('.rk-base'),S.eq.room,COLORS[c].f);sky(skyI)}
   SLOTK.filter(k=>k.x).forEach(d=>{const e=deco[d.id];e.style.display=S.eq[d.id]?'':'none';e.querySelector('img').style.filter=filt(d.id);if(anim===d.id){e.classList.remove('new');void e.offsetWidth;e.classList.add('new');setTimeout(()=>sparks(d.x,d.y-d.h/2),350)}});
   drawTables(anim==='table'||anim==='chair'?'all':undefined)}
  function drawTables(anim){const tImg=['wood','beach','bunsik'].includes(S.eq.table)?'media/cf-f_tblr.webp':'media/cf-f_tbls.webp';
   SLOTS.forEach((s,i)=>{const t=S.tables[i];
    if(slotEl[i]&&!t){slotEl[i].forEach(e=>e.remove());slotEl[i]=null}
-   if(t&&!slotEl[i]){const z=Math.round(s.y)*3;slotEl[i]=[sprite('media/cf-f_chairR.webp',s.x-10,s.y-1,17,z),sprite('media/cf-f_chairL.webp',s.x+10,s.y-1,17,z),sprite(tImg,s.x,s.y+1,17,z+2)];if(anim===i)setTimeout(()=>sparks(s.x,s.y-7),350)}
+   if(t&&!slotEl[i]){const z=Math.round(s.y)*3;slotEl[i]=[sprite('media/cf-f_chairR.webp',s.x-FDX,s.y-1,FH,z),sprite('media/cf-f_chairL.webp',s.x+FDX,s.y-1,FH,z),sprite(tImg,s.x,s.y+1,FH,z+2)];if(anim===i)setTimeout(()=>sparks(s.x,s.y-7),350)}
    if(slotEl[i]){slotEl[i][2].querySelector('img').src=tImg;slotEl[i][2].querySelector('img').style.filter=filt('table');slotEl[i][0].querySelector('img').style.filter=filt('chair');slotEl[i][1].querySelector('img').style.filter=filt('chair');
     if(anim===i||anim==='all'){slotEl[i].forEach(e=>{e.classList.remove('new');void e.offsetWidth;e.classList.add('new')})}}
-   const m=markEl[i];m.className=t?'':(i<nSlots()?'slotmark':'lockmark');m.textContent=!t&&i>=nSlots()?'넓히기':'';});}
+   const m=markEl[i];m.className=t||!S.inShop?'':(i<nSlots()?'slotmark':'lockmark');m.textContent=!t&&S.inShop&&i>=nSlots()?'넓히기':'';});}
  const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,26,120);
  const staffEl={};STAFF.forEach(d=>{staffEl[d.id]=sprite(`media/cf-${d.k}_0.webp`,d.x,d.y,20,d.id==='server'?Math.round(d.y)*3+4:110);staffEl[d.id].style.display='none';});
  function pose(id,f,ms){const d=STAFF.find(x=>x.id===id),e=staffEl[id];if(!S.staff[id])return;e.querySelector('img').src=`media/cf-${d.k}_${f}.webp`;clearTimeout(e._p);e._p=setTimeout(()=>e.querySelector('img').src=`media/cf-${d.k}_0.webp`,ms||1500)}
@@ -536,7 +580,7 @@ function Cafe(root,mode){
   return `<div class="card simple"><div class="ct">오늘은 ${dt.n}<small>${dt.d}</small></div>
   <div class="chips"><span><i>${SVG.guest}</i>손님 <b>${nGuests()}명</b></span><span><i>${SVG.crown}</i>큰손 <b>${Math.round(o[2]*100)}%</b></span><span><i>${SVG.star}</i>어려운 주문 <b>${Math.round(hardP()*100)}%</b></span></div>
   ${sets.length?`<div class="setline">${sets.map(t=>`<span>${t.name} 세트 · ${t.set}</span>`).join('')}</div>`:''}</div>`}
- function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();
+ function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();
   area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class="card"><div class="ct">처음이에요?</div><div class="h" style="font-size:13px;line-height:1.5">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+(0?`<div class="card"><div class="ct">오늘 올 손님</div><div class="odds">${[0,1,2].map(i=>`<div class="od ${i==2?'big':''}"><img src="media/cf-${TIERK[i]}_0.webp"><b>${Math.round(odds()[i]*100)}%</b><span>${TIERN[i]} ${[3,5,10][i]}코인</span></div>`).join('')}</div></div>`:'')+
    `<div class="dock"><button class="btn" data-a="shop">${SVG.shop}<span>상점</span></button><button class="btn main" data-a="menu">영업 시작</button></div>`;
   
@@ -557,7 +601,7 @@ function Cafe(root,mode){
   pushClass(S).then(()=>srv(tab==='street'?'cafe_class_street':'cafe_class_week')).then(r=>{if(S.ctab!==tab||!sheet.classList.contains('on'))return;if(!r||r.state!=='ok'){fail(r);return}
    if(tab==='street'){const L=r.cafes||[];
     sheet.innerHTML=head+`<div class="oc-list">${L.map(c=>{const lk=c.look||{},th=TH((lk.eq||{}).room)||THEMES[0];return `<div class="oc-c ${c.me?'me':''}">
-     <div class="oc-th"><img src="media/cf-room2.webp" style="filter:${th.f||'none'}" alt=""><span class="oc-lv">${LVN[Math.min(2,lk.exp|0)]}</span></div>
+     <div class="oc-th"><img src="media/cf-rt-${th.id}.webp" alt=""><span class="oc-lv">${LVN[Math.min(2,lk.exp|0)]}</span></div>
      <div class="oc-tx"><b>${esc(c.name||(c.nick+'의 카페'))}</b><small>${c.me?'내 카페':esc(c.nick)} · 테이블 ${lk.tables||2}개</small></div>
      ${c.me?`<button class="oc-nm">이름</button>`:`<button class="oc-h ${c.gave?'on':''}" data-id="${c.id}"><span>♥</span>${c.hearts}</button>`}</div>`}).join('')}</div>
      <div class="oc-note">하트는 친구 한 명에게 하루 한 번 줄 수 있어요</div>`;wire();
@@ -578,10 +622,10 @@ function Cafe(root,mode){
  function card(o){return `<div class="it ${o.own?'own':''} ${o.lock?'lock':''}"><div class="im">${o.im}</div><div class="nm">${o.nm}</div>${o.ds?`<div class="ds">${o.ds}</div>`:''}<div class="fx">${o.fx}</div><button class="buy ${!o.own&&!o.lock&&S.coins<o.cost?'no':''}" data-k="${o.k}">${o.own?o.ownT||'완료':o.lock?o.lockT:`<span class="cc s"></span>${o.cost}`}</button></div>`}
  const daily=()=>{const L=lvOf(),pool=[];THEMES.filter(t=>t.lv<=L).forEach(t=>SLOTK.forEach(k=>{if(!(k.id+':'+t.id in S.own))pool.push([k.id,t.id])}));
   let seed=S.day*9301+49297;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};return pool.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1])};
- const itemIm=(k,t,c)=>`<img src="${SK(k).img}" style="filter:${[TH(t).f,COLORS[c||0].f].filter(Boolean).join(' ')||'none'}">`;
+ const itemIm=(k,t,c)=>k==='room'?`<img src="media/cf-rt-${t}.webp" style="filter:${COLORS[c||0].f||'none'}">`:`<img src="${SK(k).img}" style="filter:${[TH(t).f,COLORS[c||0].f].filter(Boolean).join(' ')||'none'}">`;
  function shopItems(){const L=lvOf(),out=[];
   if(S.tab==='오늘의 상점')daily().forEach(([k,t])=>out.push({k:k+':'+t,im:itemIm(k,t),nm:`${TH(t).name} ${SK(k).name}`,fx:`<span class="p">인기 +1</span><span class="d">${TH(t).name} 세트 ${setCount(t)}/7</span>`,cost:price0(k,t),buy:()=>{S.own[k+':'+t]=0;S.eq[k]=t;look(k);return setCount(t)===3?`${TH(t).name} 세트 완성! ${TH(t).set}`:`${SK(k).name}을(를) 바꿨어요`}}));
-  if(S.tab==='매장'){EXP.forEach(e=>out.push({k:'exp'+e.n,im:`<img src="media/cf-room2.webp" style="max-height:60px">`,nm:`매장 넓히기 → ${e.name}`,ds:`테이블 자리 ${2+e.n}개 · 새 테마와 직원이 열려요`,fx:`<span class="s">자리 +1</span>`,cost:e.cost,own:S.exp>=e.n,ownT:'넓혔어요',lock:S.exp<e.n-1||CLS<e.cls,lockT:CLS<e.cls?`${e.cn}이 되면 넓힐 수 있어요`:'앞 단계 먼저',buy:()=>{S.exp=e.n;drawTables();sparks(SLOTS[1+e.n].x,SLOTS[1+e.n].y-4);hud();zoom();return `${e.name}이 되었어요! 테이블 자리 ${nSlots()}개`}}));
+  if(S.tab==='매장'){EXP.forEach(e=>out.push({k:'exp'+e.n,im:`<img src="media/cf-rt-${S.eq.room||'wood'}.webp" style="max-height:60px">`,nm:`매장 넓히기 → ${e.name}`,ds:`테이블 자리 ${2+e.n}개 · 새 테마와 직원이 열려요`,fx:`<span class="s">자리 +1</span>`,cost:e.cost,own:S.exp>=e.n,ownT:'넓혔어요',lock:S.exp<e.n-1||CLS<e.cls,lockT:CLS<e.cls?`${e.cn}이 되면 넓힐 수 있어요`:'앞 단계 먼저',buy:()=>{S.exp=e.n;drawTables();sparks(SLOTS[1+e.n].x,SLOTS[1+e.n].y-4);hud();zoom();return `${e.name}이 되었어요! 테이블 자리 ${nSlots()}개`}}));
    const free=S.tables.findIndex((t,i)=>!t&&i<nSlots());
    out.push({k:'add',im:'<img src="media/cf-f_tblr.webp">',nm:'테이블 놓기',ds:`자리 ${nTables()}/${nSlots()}`,fx:'<span class="s">손님 +1</span>',cost:40,own:false,lock:free<0,lockT:nTables()>=4?'자리가 꽉 찼어요':'매장을 넓혀 주세요',buy:()=>{S.tables[free]=1;drawTables(free);return '테이블을 놓았어요! 손님이 한 명 더 와요'}})}
   if(S.tab==='직원')STAFF.forEach(d=>{const cur=S.staff[d.id]||0,nx=d.lv[cur],max=cur>=d.lv.length,needCls=Math.max(d.cls,(nx&&nx.cls)||0);
@@ -589,14 +633,14 @@ function Cafe(root,mode){
     buy:()=>{S.staff[d.id]=cur+1;const e=staffEl[d.id];e.style.display='';e.classList.remove('new');void e.offsetWidth;e.classList.add('new');setTimeout(()=>sparks(d.x,d.y-8),350);pose(d.id,2,1500);return cur?`${d.name} Lv${cur+1}! ${d.lv[cur].t}`:`${d.name} 고용! 오늘부터 같이 일해요`}})});
   return out}
  function deco_(){const k=S.setTab,mine=Object.keys(S.own).filter(x=>x.startsWith(k+':')).map(x=>x.split(':')[1]);
-  return `<div class="slotbar">${SLOTK.map(s=>`<span class="sl2 ${s.id===k?'on':''}" data-s="${s.id}"><img src="${s.img}" style="filter:${filt(s.id)||'none'}">${s.name}</span>`).join('')}</div>
+  return `<div class="slotbar">${SLOTK.map(s=>`<span class="sl2 ${s.id===k?'on':''}" data-s="${s.id}"><img src="${s.id==='room'?`media/cf-rt-${S.eq.room||'wood'}.webp`:s.img}" style="filter:${s.id==='room'?'none':filt(s.id)||'none'}">${s.name}</span>`).join('')}</div>
   <div class="sets">${THEMES.map(t=>`<span class="${setOn(t.id)?'on':''}" title="${t.set}">${t.name} ${setCount(t.id)}/7${setOn(t.id)?' · '+t.set:''}</span>`).join('')}</div>
   <div class="grid">${mine.map(t=>{const on=S.eq[k]===t,c=S.own[k+':'+t]||0;return `<div class="it ${on?'own':''}"><div class="im">${itemIm(k,t,c)}</div><div class="nm">${TH(t).name}</div>
    <div class="cdots">${COLORS.map((cl,i)=>`<i data-t="${t}" data-c="${i}" class="${i===c?'on':''}" style="background:${cl.c}" title="${cl.n}"></i>`).join('')}</div>
    <button class="buy" data-eq="${t}">${on?'놓는 중':'놓기'}</button></div>`}).join('')}
    ${!['room','table','chair'].includes(k)&&S.eq[k]?`<div class="it"><div class="im" style="font-size:12px;opacity:.6;align-items:center">비워 두기</div><button class="buy" data-eq="">치우기</button></div>`:''}
    ${!mine.length?`<div class="it" style="grid-column:1/-1"><div class="ds">아직 가진 ${SK(k).name}이(가) 없어요. 오늘의 상점에서 사 보세요</div></div>`:''}</div>`}
- function shop(){sheet.classList.add('on');const tabs=['오늘의 상점','꾸미기','매장','직원'],items=S.tab==='꾸미기'?[]:shopItems();
+ function shop(){sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}const tabs=['오늘의 상점','꾸미기','매장','직원'],items=S.tab==='꾸미기'?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
   <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
   ${S.tab==='꾸미기'?deco_():`${S.tab==='오늘의 상점'?`<div class="dayline">영업할 때마다 6개씩 바뀌어요</div>`:''}<div class="grid">${items.map(card).join('')}</div>`}`;
@@ -641,15 +685,15 @@ function Cafe(root,mode){
   if(re){g={G:re.G,gi:re.gi,m:re.m,Q:re.Q,re:true}}else if(!g){const o=odds(),r=Math.random(),gi=r<o[0]?0:r<o[0]+o[1]?1:2;g={G:pick(GUESTS.filter(x=>x.t===gi)),gi,m:pickMenu()};
    if(S.spLeft>0&&(S.arrived===2||S.arrived===4||setOn('winter')&&S.arrived===1)){g.sp=true;S.spLeft--}}
   if(g.gi===2)S.big++;S.arrived++;g.idx=S.arrived-1;S.arr[g.idx]={k:g.G.k,yo:g.yo};serving();g.seat=seat;const G=g.G,gi=g.gi,m=g.m;
-  if(g.yo){g.el=sprite('media/cf-yoolmi_face.webp',DOOR.x,DOOR.y,22);g.el.classList.add('ym');sparks(DOOR.x,DOOR.y-10);toast('율미 선생님이 오셨어요! 아주 어려운 문제를 낼 거예요');
+  if(g.yo){g.el=sprite('media/cf-yoolmi_face.webp',DOOR.x,DOOR.y,17);g.el.classList.add('ym');sparks(DOOR.x,DOOR.y-10);toast('율미 선생님이 오셨어요! 아주 어려운 문제를 낼 거예요');
    S.guests.push(g);walkY(g,seat);if(S.arrived<n)setTimeout(spawn,2300);return}
-  g.el=sprite(`media/cf-${G.k}_0.webp`,DOOR.x,DOOR.y,19);S.guests.push(g);
-  walk(g.el,G.k,seat.x-10,seat.y-6,()=>{g.el.style.zIndex=Math.round(seat.y)*3+1;g.el.classList.add('flip');g.el.style.height='17%';g.el.querySelector('img').src=`media/cf-${G.k}_3.webp`;
+  g.el=sprite(`media/cf-${G.k}_0.webp`,DOOR.x,DOOR.y,15);S.guests.push(g);
+  walk(g.el,G.k,seat.x-FDX,seat.y-FH*6/17,()=>{g.el.style.zIndex=Math.round(seat.y)*3+1;g.el.classList.add('flip');g.el.style.height=FH+'%';g.el.querySelector('img').src=`media/cf-${G.k}_3.webp`;
    {const L=stLv(stOf(m));if(!g.sp&&!g.re&&L&&L.auto&&(L.all||m.d===1)&&Math.random()<L.auto){g.auto=1;g.taken=1;const d=stOf(m);setTimeout(()=>{pose(d.id,1,1800);talk(g,['직원이 만들어 줄게요!','¡El chef lo prepara!']);setTimeout(()=>autoServe(g),1400)},700);return}}
    g.wait=0;g.max=(g.sp?32:26)+(S.staff.server>=3?5:0);const pt=document.createElement('div');pt.className='pat';pt.innerHTML='<i style="width:100%"></i>';g.el.appendChild(pt);g.pt=pt;
    const b=document.createElement('div');b.className='bub'+(g.sp?' sp':gi===2?' big':'');b.innerHTML=`<img src="${m.img}"><b>${'★'.repeat(m.d)}</b>`+(g.re?'<span class="tag re">또 왔어요!</span>':g.sp?'<span class="tag sp">오늘의 손님 ×2</span>':'');g.el.appendChild(b);b.onclick=()=>order(g)});
   if(S.arrived<n){const sv=S.staff.server||0,base=[4800,4100,3500,3000][sv]-(setOn('wood')?500:0);clearTimeout(S.spT);S.spT=setTimeout(spawn,base+Math.random()*2000)}}
- function walkY(g,seat){const e=g.el;e.classList.add('walk');requestAnimationFrame(()=>{e.style.left=(seat.x-10)+'%';e.style.top=(seat.y-4)+'%';e.style.zIndex=Math.round(seat.y)*3+5});
+ function walkY(g,seat){const e=g.el;e.classList.add('walk');requestAnimationFrame(()=>{e.style.left=(seat.x-FDX)+'%';e.style.top=(seat.y-3)+'%';e.style.zIndex=Math.round(seat.y)*3+5});
   setTimeout(()=>{e.classList.remove('walk');const b=document.createElement('div');b.className='bub ym';b.innerHTML='<b style="font-size:11px;color:#8A5A12">율미 선생님의 특별 문제</b>';e.appendChild(b);b.onclick=()=>orderY(g)},1350)}
  function orderY(g){if(S.busy)return;S.busy=true;const Q=g.ym,used=new Set();sheet.classList.add('on');
   const head=`<div class="who"><span class="face" style="background:#FFF0C4"><img src="media/cf-yoolmi_face.webp" style="height:64px;border-radius:50%"></span><div class="say">진짜 한국어 문제예요! 맞혀 볼래요?<small>¡Una pregunta de coreano real!</small></div></div>
@@ -659,10 +703,18 @@ function Cafe(root,mode){
     draw(Q.a,`<div class="fb ${ok?'ok':'no'}">${ok?'정답이에요! 율미 선생님 도장을 받았어요':'아쉬워요. 정답은 '+Q.a}</div><div class="yx">${Q.x}</div><button class="big">${ok?'서빙하기':'다음에 또 도전할게요'}</button>`);
     sheet.querySelector('.big').onclick=()=>{sheet.classList.remove('on');if(ok){S.stamps++;if(S.stamps%5===0){giveCarrots(10);setTimeout(()=>toast('율미 선생님 도장 5개! 당근 10개를 받았어요'),900)}S.combo++;showCombo();g.G.coin=30;g.m={id:'ym',d:1};make(g)}else{S.combo=0;showCombo();leave(g,false)}}})}
   draw()}
- function walk(e,k,x,y,done){const fx=parseFloat(e.style.left),gr=GUESTS.find(q=>q.k===k);e.classList.toggle('flip',k!=='t'&&((x>fx)!==!!(gr&&gr.r)));e.classList.add('walk');let f=0;
+ function walk(e,k,x,y,done){const fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),gr=GUESTS.find(q=>q.k===k);e.classList.toggle('flip',k!=='t'&&((x>fx)!==!!(gr&&gr.r)));e.classList.add('walk');let f=0;
   const t=setInterval(()=>{f=1-f;if(k!=='t')e.querySelector('img').src=`media/cf-${k}_${1+f}.webp`},220);
-  requestAnimationFrame(()=>{e.style.left=x+'%';e.style.top=y+'%';e.style.zIndex=k==='t'?999:Math.round(y)*3+5});
-  setTimeout(()=>{clearInterval(t);e.classList.remove('walk');if(k==='t'&&Math.abs(x-HOME.x)<.5&&Math.abs(y-HOME.y)<.5)e.style.zIndex=120;if(k!=='t')e.querySelector('img').src=`media/cf-${k}_0.webp`;done&&done()},1350)}
+  requestAnimationFrame(()=>{e.style.left=x+'%';e.style.top=y+'%';e.style.zIndex=Math.max(Math.round(y)*3+5,Math.round(fy)*3+5)});
+  setTimeout(()=>{clearInterval(t);e.classList.remove('walk');e.style.zIndex=Math.round(y)*3+5;if(k!=='t')e.querySelector('img').src=`media/cf-${k}_0.webp`;done&&done()},1350)}
+ // 토순이: 카운터 왼쪽 끝으로 돌아 나와요. 카운터 뒤에서는 카운터에 가려지고, 바닥에서는 깊이(y) 순서로 그려져요
+ function tosPath(pts,done){const e=tos;let i=0;const step=()=>{if(i>=pts.length){e.classList.remove('walk');e.style.transition='';done&&done();return}
+   const p=pts[i++],fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),ms=Math.max(280,Math.min(1100,Math.hypot(p.x-fx,(p.y-fy)*1.5)*28));
+   e.style.transition=`left ${ms}ms linear,top ${ms}ms linear,height ${ms}ms linear`;if(p.z!=null)e.style.zIndex=p.z;
+   requestAnimationFrame(()=>{e.style.left=p.x+'%';e.style.top=p.y+'%';e.style.height=p.h+'%'});setTimeout(()=>{if(p.z2!=null)e.style.zIndex=p.z2;step()},ms+30)};step()}
+ const zY=y=>Math.round(y)*3+5;
+ function tosOut(x,y,done){tosPath([{...W1,h:24,z:120},{...W2,h:21,z:zY(W2.y)},{x,y,h:20,z:zY(Math.max(y,W2.y))}],done)}
+ function tosHome(done){tosPath([{...W2,h:21},{...W1,h:24,z2:120},{...HOME,h:26,z:120}],done)}
  const staffBonus=m=>{const L=stLv(stOf(m));return L?L.b||0:0};
  const price=g=>g.yo?Math.round(30*(1+bonus()/100)):Math.round(g.G.coin*(g.m.d>=2?1.5:1)*(g.sp?2:1)*(1+(bonus()+staffBonus(g.m))/100))+(g.re?2:0);
  const penalty=g=>g.yo||g.re?0:Math.max(1,Math.floor(price(g)/2));
@@ -700,19 +752,19 @@ function Cafe(root,mode){
   const n=Math.max(1,Math.round(price(g)*.3));flyCoin(g.el,n);use(g.m);
   setTimeout(()=>{S.coins+=n;S.earned+=n;S.earnedNow+=n;S.res.push('ok');S.arr[g.idx].r='ok';sky(Math.floor(S.res.length/nGuests()*4));hud();bumpCoin();serving()},700);
   setTimeout(()=>{walkOut(g);if(S.open&&S.arrived<nGuests()){clearTimeout(S.spT);S.spT=setTimeout(spawn,600)}},1000)}
- function serve(g){if(g.autoServe&&S.busy){setTimeout(()=>serve(g),800);return}if(g.autoServe)S.busy=true;tos.querySelector('img').src='media/cf-t_tray.webp';walk(tos,'t',g.seat.x+10,g.seat.y+4,()=>{
+ function serve(g){if(g.autoServe&&S.busy){setTimeout(()=>serve(g),800);return}if(g.autoServe)S.busy=true;tos.querySelector('img').src='media/cf-t_tray.webp';tosOut(g.seat.sv[0],g.seat.sv[1],()=>{
    if(!g.yo){g.el.querySelector('img').src=`media/cf-${g.G.k}_4.webp`;g.el.classList.toggle('flip',g.G.k!=='sq')}const b=g.el.querySelector('.bub');b&&b.remove();
    const h=document.createElement('div');h.className='heart';h.style.left=g.el.style.left;h.style.top=(parseFloat(g.el.style.top)-22)+'%';room.appendChild(h);setTimeout(()=>h.remove(),1300);
    const n=g.autoServe?Math.max(1,Math.round(price(g)*.3)):price(g)+comboBonus(S.combo);flyCoin(g.el,n);talk(g,g.yo?['와, 진짜 잘했어요!','¡Excelente!']:g.re?['이번엔 딱 맞아요!','¡Ahora sí!']:pick(LINES));
    setTimeout(()=>{const L0=lvOf();S.coins+=n;S.earned+=n;S.earnedNow+=n;S.res.push('ok');S.arr[g.idx].r='ok';sky(Math.floor(S.res.length/nGuests()*4));hud();bumpCoin();serving();},750);
-   tos.querySelector('img').src='media/cf-t_idle.webp';walk(tos,'t',HOME.x,HOME.y);S.busy=false;setTimeout(()=>leave(g,true),1200)})}
+   tos.querySelector('img').src='media/cf-t_idle.webp';tosHome();S.busy=false;setTimeout(()=>leave(g,true),1200)})}
  function leave(g,ok){S.busy=false;if(!ok){if(!g.yo){g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`;g.el.classList.add('flip');S.retry.push({G:g.G,gi:g.gi,m:g.m,Q:g.Q})}S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));{const b=g.el.querySelector('.bub');b&&b.remove()}talk(g,g.yo?['괜찮아요, 다음엔 맞힐 수 있어요','¡La próxima vez sí!']:['괜찮아요, 다음에 또 올게요','Volveré otro día']);serving();setTimeout(()=>walkOut(g),1300);return}walkOut(g)}
- function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}g.el.style.height='19%';
+ function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}g.el.style.height='15%';
   walk(g.el,g.G.k,DOOR.x,DOOR.y,()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()})}
  function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
   sheet.innerHTML=`<div class="shd"><h3>오늘 장사 끝!</h3></div><div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>
   <div class="sl"><div><span>서빙한 손님</span><b>${ok} / ${n}</b></div><div><span>번 당근 코인</span><b>+${S.earnedNow}</b></div>${S.lost?`<div><span>실수로 잃은 코인</span><b style="color:#C25B4A">-${S.lost}</b></div>`:''}<div><span>큰손 손님</span><b>${S.big}명</b></div>${ok<n?`<div><span>다음 영업에 다시 올 손님</span><b>${n-ok}명</b></div>`:''}</div><div style="flex:1"></div><button class="big">카페로 돌아가기</button>`;
-  sheet.querySelector('.big').onclick=()=>{sky(0);room.querySelector('.clock').style.display='none';idle()}}
+  sheet.querySelector('.big').onclick=()=>{sky(0);idle()}}
  $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};
  $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요');return}if(innerWidth>innerHeight)goPort();else goLand()};
  $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};
@@ -724,6 +776,7 @@ function Cafe(root,mode){
   R.innerHTML=`<svg viewBox="0 0 110 110"><g class="ph-ic"><rect x="38" y="20" width="34" height="62" rx="8" fill="#fff" stroke="#4A3628" stroke-width="3"/><circle cx="55" cy="74" r="3" fill="#4A3628"/></g><path d="M86 30a36 36 0 0 1 4 30" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round"/><path d="M84 58l6 4 3-7" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class="rgo">가로로 보기</button><button class="rno">세로로 할게요</button>`;
   root.appendChild(R);R.querySelector('.rgo').onclick=()=>goLand();R.querySelector('.rno').onclick=()=>{try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}R.remove();loading()}}
+ if(location.hash.includes('dbg'))window.__cafe={sky,tosOut,tosHome,S,look,drawTables,shop,idle,tos};
  new MutationObserver(zoom).observe(sheet,{attributes:true,attributeFilter:['class']});look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});
  window.__cafeSave=()=>saveCafe(S);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};
 }
