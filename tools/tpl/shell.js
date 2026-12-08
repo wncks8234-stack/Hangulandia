@@ -455,7 +455,7 @@ noZoom(document);
     cur = C; cd.__hlTsnC = C; return C; };
   var eligible = function(){ /* owner 2026-12-07: 맵·마을에서도 한글란디아 AI를 두루마리로 */ try {
     var cw = FR().contentWindow, cd = cw.document, p = cw.location.pathname;
-    if (!/Mapa\.dc\.html|Quiz\.dc\.html/.test(p)) return false;
+    if (!/Mapa\.dc\.html/.test(p)) return false; /* owner 2026-12-08: AI는 홈·맵에서만 (카페·단어 탐험엔 없음) */
     if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
     if (/Mapa/.test(p) && cd.documentElement.getAttribute('data-tsn') === '0') return false;
     if (/[?&]diary=1/.test(cw.location.search)) return false;
