@@ -216,9 +216,15 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
 function saveCafe(S){jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps})}
-function goLand(){saveFlag();const d=document.documentElement;const lock=()=>{try{return screen.orientation.lock('landscape')}catch(e){return Promise.reject(e)}};
- lock().catch(()=>{try{return (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(lock)}catch(e){return Promise.reject(e)}}).catch(()=>{const t=document.querySelector('#cafe .toast');if(t){t.textContent='폰의 화면 자동 회전을 켜고 옆으로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}})}
-function goPort(){try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function topWin(){try{if(window.top&&window.top.document)return window.top}catch(e){}return window}
+function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.screen&&T.screen.orientation;
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const say=m=>{const t=document.querySelector('#cafe .toast');if(t){t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}};
+ const no=()=>say(ios?'아이폰은 제어 센터에서 화면 회전 잠금을 풀고 폰을 옆으로 돌려 주세요':'폰의 자동 회전을 켜고 옆으로 돌려 주세요');
+ if(ios||!so||!so.lock){no();return}
+ const lock=()=>so.lock('landscape');
+ lock().catch(()=>{const fs=d.requestFullscreen||d.webkitRequestFullscreen;if(!fs)throw 0;return Promise.resolve(fs.call(d,{navigationUI:'hide'})).then(lock)}).catch(e=>{try{console.warn('cafe rotate',e&&e.name,e&&e.message)}catch(x){}no()})}
+function goPort(){try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}const T=topWin();try{T.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T.document.fullscreenElement)T.document.exitFullscreen()}catch(e){}}
 function saveFlag(){try{LS.removeItem('yoolmi-cafe-ori')}catch(e){}}
 const LAND=innerWidth>innerHeight;
 let __ori=LAND;addEventListener('resize',()=>{const l=innerWidth>innerHeight;if(l!==__ori){__ori=l;try{window.__cafeSave&&window.__cafeSave()}catch(e){}setTimeout(()=>location.reload(),60)}});
@@ -231,7 +237,7 @@ function pushClass(S,force){const look={eq:S.eq,col:Object.fromEntries(Object.ke
  if(force||key!==__lastLook){__lastLook=key;jobs.push(srv('cafe_profile_save',{p_name:name,p_look:look,p_hide:!!S.hideRank}))}
  let n=S.okN||0;S.okN=0;while(n>0){const k=Math.min(10,n);n-=k;jobs.push(srv('cafe_add_correct',{p_n:k}))}
  return Promise.all(jobs).catch(()=>{})}
-function goApp(){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
+function goApp(){const T0=topWin();try{T0.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T0.document.fullscreenElement)T0.document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
 function openLab(id){if(LAND){try{LS.setItem('yoolmi-cafe-lab-next',id||'-')}catch(e){}goPort();const t=document.querySelector('#cafe .toast');if(t){t.textContent='연구소는 세로 화면에서 열려요. 폰을 세로로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}return}document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
 function closeLab(){document.body.classList.remove('lab');window.__cafeBack&&window.__cafeBack()}
 function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
