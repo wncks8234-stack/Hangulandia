@@ -34,9 +34,11 @@ BASE_CSS = """@font-face{font-family:'Yoolmi Hand';src:url(media/cf-yoolmi_hand.
 html,body{margin:0;height:100%;overflow:hidden;background:#FCEBD5;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#4A3628}
 button{font-family:inherit;color:inherit}
-#cafe,#lab{position:absolute!important;left:0!important;top:0!important;width:390px!important;transform-origin:0 0;overflow:hidden}
-#cafe{border-radius:0!important;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
-#lab{border-radius:0!important;display:none}
+#cafe,#lab{position:absolute!important;top:0!important;transform-origin:0 0;overflow:hidden}#cafe{left:0!important}#lab{width:390px!important}
+#cafe{border-radius:0!important;width:390px;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
+#lab{border-radius:0!important;display:none}body.lab{background:#F3ECE2}
+#cafe .rotb{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;margin-left:6px;cursor:pointer;flex:none;padding:0}
+#cafe .rot .rgo{background:#F2A06A!important;color:#fff;text-decoration:none!important;opacity:1!important;font-size:17px!important;font-weight:700;border-radius:999px!important;padding:12px 34px!important}
 body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 """
 
@@ -66,6 +68,8 @@ cjs = rep(cjs, " function idle(){S.open=false;sheet.classList.remove('on');hud()
 # fridge cells: lab instead of demo shortcuts
 cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){openLab(m.id);return}")
 cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){openLab(m.id);return}")
+cjs = rep(cjs, '<span class="sp1"></span>', '<span class="sp1"></span><button class="rotb" aria-label="화면 돌리기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A6A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9a8 8 0 0 1 0 6M18.5 13.5L20 15l1.5-1.6"/></svg></button>')
+cjs = rep(cjs, " $('.back').onclick=", " $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요');return}if(innerWidth>innerHeight)goPort();else goLand()};\n $('.back').onclick=")
 # no demo "next day" button
 cjs = rep(cjs, "${S.tab==='오늘의 상점'?`<div class=\"dayline\">매일 6개씩 바뀌어요 <button class=\"nextday\">내일 상점 보기 (시안용)</button></div>`:''}",
           "${S.tab==='오늘의 상점'?`<div class=\"dayline\">영업할 때마다 6개씩 바뀌어요</div>`:''}")
@@ -89,8 +93,10 @@ cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').oncl
 # settle -> save
 cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);")
 # portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
+cjs = rep(cjs, "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button>세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('button').onclick=()=>{R.remove();loading()}}",
+          "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class=\"rgo\">가로로 보기</button><button class=\"rno\">세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('.rgo').onclick=()=>goLand();R.querySelector('.rno').onclick=()=>{try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}R.remove();loading()}}")
 cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading();\n}",
-          "look();idle();hud();zoom();loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
+          "look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeSave=()=>saveCafe(S);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
 cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
 cjs = cjs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("src=\"a/", "src=\"media/cf-")
 assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/", "") or True
@@ -145,10 +151,16 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
 function saveCafe(S){jset('yoolmi-cafe',{coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps})}
-function goApp(){try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
-function openLab(id){document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
+function goLand(){saveFlag();const d=document.documentElement;const lock=()=>{try{return screen.orientation.lock('landscape')}catch(e){return Promise.reject(e)}};
+ lock().catch(()=>{try{return (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(lock)}catch(e){return Promise.reject(e)}}).catch(()=>{const t=document.querySelector('#cafe .toast');if(t){t.textContent='폰의 화면 자동 회전을 켜고 옆으로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}})}
+function goPort(){try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function saveFlag(){try{LS.removeItem('yoolmi-cafe-ori')}catch(e){}}
+const LAND=innerWidth>innerHeight;
+let __ori=LAND;addEventListener('resize',()=>{const l=innerWidth>innerHeight;if(l!==__ori){__ori=l;try{window.__cafeSave&&window.__cafeSave()}catch(e){}setTimeout(()=>location.reload(),60)}});
+function goApp(){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
+function openLab(id){if(LAND){try{LS.setItem('yoolmi-cafe-lab-next',id||'-')}catch(e){}goPort();const t=document.querySelector('#cafe .toast');if(t){t.textContent='연구소는 세로 화면에서 열려요. 폰을 세로로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}return}document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
 function closeLab(){document.body.classList.remove('lab');window.__cafeBack&&window.__cafeBack()}
-function fit(){const s=innerWidth/390,h=innerHeight/s;['cafe','lab'].forEach(id=>{const e=document.getElementById(id);if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px'})}
+function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
 addEventListener('resize',fit);
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
 
@@ -161,9 +173,9 @@ PAGE = """<!DOCTYPE html>
 <div class="ph v" id="cafe"></div><div class="ph" id="lab"></div>
 <script>%s</script>
 <script>%s
-fit();Cafe(document.getElementById('cafe'),'v');
+fit();if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v');
 </script>
-<script>(function(){%s})();</script>
+<script>(function(){%s})();(function(){try{const n=LS.getItem('yoolmi-cafe-lab-next');if(n&&!LAND){LS.removeItem('yoolmi-cafe-lab-next');setTimeout(()=>openLab(n==='-'?null:n),50)}}catch(e){}})();</script>
 </body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs)
 
 open(os.path.join(H,'..','static','Cafe.dc.html'), 'w').write(PAGE)
