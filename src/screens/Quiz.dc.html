@@ -1855,10 +1855,7 @@ function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAt
  function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  q('.wbb').addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest&&e.target.closest('[data-k]');if(!b)return;var k=+b.getAttribute('data-k');wbClose();if(k!==cur)setTimeout(function(){go(k)},120)});
  R.addEventListener('click',function(e){if(e.target.closest&&(e.target.closest('.wbb')||e.target.closest('.tsb')))return;wbClose()});
- setTimeout(function(){try{if(localStorage.getItem('yoolmi-vw-tosc'))return}catch(e){return}if(RM)return;var tb=q('.tsb'),rr=R.getBoundingClientRect(),br=tb.getBoundingClientRect();if(!br.width||D.hidden)return;var k=rr.width/(R.clientWidth||1),cx=(br.left-rr.left+br.width/2)/k,cy=(br.top-rr.top+br.height*.45)/k,rad=Math.max(br.width,br.height)*.55/k;
-  var c=D.createElement('div');c.className='tcm';c.style.background='radial-gradient(circle at '+cx+'px '+cy+'px,transparent '+rad+'px,rgba(40,28,20,.55) '+(rad+2)+'px)';
-  c.innerHTML='<div class="tcc"><b>'+(ko?'토순이를 눌러 봐요':'¡Toca a Tosuni!')+'</b>'+(ko?'토순이를 누르면 다른 들판으로 갈 수 있어요':'Toca a Tosuni para ir a otro campo')+'<small>'+(ko?'화면을 누르면 닫혀요':'Toca para cerrar')+'</small></div>';
-  c.addEventListener('click',function(e){e.stopPropagation();try{localStorage.setItem('yoolmi-vw-tosc','1')}catch(x){}c.remove()});R.appendChild(c)},1400);
+
  q('.sg').addEventListener('click',function(){if(busy)return;var c=Z[cur].c,tb=q('.tsb'),gm=R.__geo,t=TH[cur];if(RM||!gm){openRoom(c,ko);return}busy=true;sfx('pop');try{var qbE=q('.qb');qbE.style.transition='opacity .3s';qbE.style.opacity='0';setTimeout(function(){qbE.style.opacity=''},4200)}catch(e){}
   var k=R.getBoundingClientRect().width/(R.clientWidth||1),rr=R.getBoundingClientRect(),br=tb.getBoundingClientRect(),bw=br.width/k,sx=(br.left-rr.left)/k+bw/2,sy=(br.bottom-rr.top)/k,tx=gm[0]+t.dp[0]*gm[2],ty=gm[1]+t.dp[1]*gm[3];
   var wk=D.createElement('img');wk.className='wk';wk.alt='';wk.src='media/tos-explore.webp?v=1';var w0=bw;wk.style.cssText='position:absolute;z-index:6;pointer-events:none;width:'+w0+'px;left:'+(sx-w0/2)+'px;top:'+(sy-w0*609/440)+'px';R.appendChild(wk);tb.style.visibility='hidden';
