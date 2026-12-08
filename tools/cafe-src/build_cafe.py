@@ -36,7 +36,7 @@ def rep(s, a, b, cnt=1):
 # ---------------- CSS ----------------
 ccss = C[C.index('<style>') + 7:C.index('</style>')]
 ccss = re.sub(r"@font-face\{[^}]*\}", '', ccss)
-ccss = re.sub(r'(?m)^(\.in|h1|\.notes|\.notes table|\.notes td,\.notes th|\.row|\.cap|\.lead)[^\n]*\n', '', ccss)
+ccss = re.sub(r'(?m)^(\.in|h1|\.notes|\.notes table|\.notes td,\.notes th|\.row|\.cap|\.lead)\{[^\n]*\n', '', ccss)
 lcss = L[L.index('<style>') + 7:L.index('</style>')]
 lcss = re.sub(r"@font-face\{[^}]*\}", '', lcss)
 lcss = re.sub(r'(?m)^(\.in|\.side|\.side h1|\.side table|\.side td,\.side th)\{[^\n]*\n', '', lcss)
@@ -53,6 +53,9 @@ button{font-family:inherit;color:inherit}
 #cafe,#lab{position:absolute!important;top:0!important;transform-origin:0 0;overflow:hidden}#cafe{left:0!important}#lab{width:390px!important}
 #cafe{border-radius:0!important;width:390px;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
 #lab{border-radius:0!important;display:none}body.lab{background:#F3ECE2}
+#cafe .opt:after{display:none}#cafe.v .opts{grid-template-columns:repeat(3,1fr)}#cafe.v .opt{height:64px;font-size:26px}
+#cafe .card.simple .ct{display:flex;align-items:baseline;justify-content:space-between;gap:8px}#cafe .card.simple .ct small{font-size:11.5px;opacity:.6;font-weight:400}
+#cafe .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#cafe .chips span{display:inline-flex;align-items:center;gap:4px;background:#FBF4EA;border-radius:999px;padding:5px 10px 5px 6px;font-size:12.5px}#cafe .chips i{display:flex;width:16px;height:16px}#cafe .chips svg{width:16px;height:16px}#cafe .chips b{color:#C9781F}
 #cafe .clsb{display:flex;align-items:center;gap:4px;border:0;background:rgba(255,255,255,.78);border-radius:999px;padding:5px 10px 5px 7px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
 #cafe .oc-load,#cafe .oc-note{text-align:center;font-size:12.5px;opacity:.6;margin:14px 0}
 #cafe .oc-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 10px}#cafe .oc-empty img{height:90px}#cafe .oc-empty p{margin:0;font-size:14px;line-height:1.5;opacity:.75}#cafe .oc-empty.sm{padding:10px}
@@ -163,6 +166,13 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 우리 반 -
     const hb=sheet.querySelector('.oc-hide input');if(hb)hb.onchange=()=>{S.hideRank=hb.checked;saveCafe(S);pushClass(S,true)};}
   })}
  // ---------- shop ----------""")
+# ---- simpler idle card ----
+_i = cjs.index(' function statsCard(){'); _j = cjs.index(' function idle(){')
+cjs = cjs[:_i] + r""" function statsCard(){const o=odds(),sets=THEMES.filter(t=>setOn(t.id)),dt=DAYS[S.day%DAYS.length];
+  return `<div class="card simple"><div class="ct">오늘은 ${dt.n}<small>${dt.d}</small></div>
+  <div class="chips"><span><i>${SVG.guest}</i>손님 <b>${nGuests()}명</b></span><span><i>${SVG.crown}</i>큰손 <b>${Math.round(o[2]*100)}%</b></span><span><i>${SVG.star}</i>어려운 주문 <b>${Math.round(hardP()*100)}%</b></span></div>
+  ${sets.length?`<div class="setline">${sets.map(t=>`<span>${t.name} 세트 · ${t.set}</span>`).join('')}</div>`:''}</div>`}
+""" + cjs[_j:]
 cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
 cjs = cjs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("src=\"a/", "src=\"media/cf-")
 assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/", "") or True
