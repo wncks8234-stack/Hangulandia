@@ -8,7 +8,7 @@ body{font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#4A3628
 button{font-family:inherit;color:inherit}
 #cafe,#lab{position:absolute!important;top:0!important;transform-origin:0 0;overflow:hidden}#cafe{left:0!important}#lab{width:390px!important}
 #cafe{border-radius:0!important;width:390px;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
-#lab{border-radius:0!important;display:none}body.lab{background:#F3ECE2}
+#lab{border-radius:0!important;display:none}.lload{position:absolute;inset:0;z-index:999;background:linear-gradient(180deg,#DFF1F7 0%,#FFF6EA 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:'Yoolmi Hand','Noto Sans KR',sans-serif;color:#4A3628}.lload img{height:34%;border-radius:22px;animation:llB 2.4s ease-in-out infinite}@keyframes llB{50%{transform:translateY(-6px)}}.lload b{font-size:21px}.lload .lbar{width:220px;height:14px;border-radius:99px;background:#fff;overflow:hidden;position:relative}.lload .lbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#F59A55;border-radius:99px;transition:width .2s linear}.lload p{margin:0;font-size:13px;opacity:.75;max-width:260px;text-align:center}body.lab{background:#F3ECE2}
 #cafe .opt:after{display:none}#cafe.v .opts{grid-template-columns:repeat(3,1fr)}#cafe.v .opt{height:64px;font-size:26px}
 #cafe .card.simple .ct{display:flex;align-items:baseline;justify-content:space-between;gap:8px}#cafe .card.simple .ct small{font-size:11.5px;opacity:.6;font-weight:400}
 #cafe .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#cafe .chips span{display:inline-flex;align-items:center;gap:4px;background:#FBF4EA;border-radius:999px;padding:5px 10px 5px 6px;font-size:12.5px}#cafe .chips i{display:flex;width:16px;height:16px}#cafe .chips svg{width:16px;height:16px}#cafe .chips b{color:#C9781F}
@@ -263,8 +263,8 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .bub.sp{background:#FFE7A6}#cafe .bub.sp:after{border-top-color:#FFE7A6}
 /* loading & rotate */
 #cafe .load{position:absolute;inset:0;z-index:500;background:linear-gradient(180deg,#DFF1F7 0%,#FFF6EA 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-#cafe .load img.house{height:44%;animation:bob2 2.4s ease-in-out infinite}@keyframes bob2{50%{transform:translateY(-6px)}}
-#cafe.h .load{flex-direction:row;gap:40px}#cafe.h .load img.house{height:70%}
+#cafe .load{gap:18px}#cafe .load img.rth{width:72%;max-width:340px;animation:ldIn .5s ease both}@keyframes ldIn{from{opacity:0;transform:scale(.96)}}
+#cafe.h .load img.rth{width:auto;height:58%;max-width:none}
 #cafe .load .lt{font-size:22px;font-weight:700}#cafe .load .ls{font-size:14px;opacity:.7;margin-top:-6px}
 #cafe .bar2{width:230px;height:16px;border-radius:99px;background:#fff;overflow:hidden;position:relative}
 #cafe .bar2 i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#F7A86A,#F08A3E);border-radius:99px;width:0;transition:width .2s linear}
@@ -414,6 +414,13 @@ function openLab(id){if(!LABMODE){try{window.__cafeSave&&window.__cafeSave()}cat
 function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
 function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
 addEventListener('resize',fit);
+// 레시피 연구소 들어갈 때: 카페 집 그림 로딩 (그림이 다 받아지면 바로 닫힘, 최소 0.9초 최대 2.5초)
+function labLoading(){const lab=document.getElementById('lab');if(!lab)return;const TP=['토순이가 레시피 책을 펼치고 있어요','재료를 냉장고에서 꺼내고 있어요','연구를 끝내면 카페 메뉴가 늘어요','같은 메뉴도 단계가 오르면 더 비싸져요'];
+ const L=document.createElement('div');L.className='lload';L.innerHTML='<img src="media/cf-cafe-house.webp" alt=""><b>레시피 연구소 준비 중</b><div class="lbar"><i></i></div><p></p>';lab.appendChild(L);
+ const bar=L.querySelector('i'),tip=L.querySelector('p'),t0=Date.now();tip.textContent=TP[Math.floor(Math.random()*TP.length)];
+ const imgs=[...lab.querySelectorAll('img')].filter(i=>!L.contains(i));let fin=false;
+ const end=()=>{if(fin)return;fin=true;bar.style.width='100%';setTimeout(()=>{L.style.transition='opacity .35s';L.style.opacity=0;setTimeout(()=>L.remove(),350)},Math.max(150,900-(Date.now()-t0)))};
+ const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,2500)}
 </script>
 <script>
 const DN=['','쉬움','보통','어려움'];
@@ -757,10 +764,14 @@ function Cafe(root,mode){
  $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};
  $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요');return}if(innerWidth>innerHeight)goPort();else goLand()};
  $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};
+ // 들어올 때: 우리 카페 방 미리보기 + 실제 그림이 다 받아질 때까지만 (짧게, 최대 2.5초)
  function loading(){const L=document.createElement('div');L.className='load';
-  L.innerHTML=`<img class="house" src="media/cf-cafe-house.webp"><div style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="lt">영업 준비 중이에요</div><div class="ls">가게를 준비하고 있어요</div><div class="bar2"><i></i></div><div class="ltip"></div></div>`;
-  root.appendChild(L);const bar=L.querySelector('.bar2 i'),tip=L.querySelector('.ltip');let t=0,ti=0;tip.textContent=TIPS[0];
-  const iv=setInterval(()=>{t+=100;bar.style.width=Math.min(100,t/50)+'%';if(t%1600===0)tip.textContent=TIPS[++ti%TIPS.length];if(t>=5000){clearInterval(iv);L.style.transition='opacity .4s';L.style.opacity=0;setTimeout(()=>L.remove(),400)}},100)}
+  L.innerHTML=`<img class="rth" src="media/cf-rt-${S.eq.room||'wood'}.webp" alt=""><div class="bar2"><i></i></div>`;
+  root.appendChild(L);const bar=L.querySelector('.bar2 i'),t0=Date.now();
+  const urls=new Set();root.querySelectorAll('img').forEach(i=>{if(i.src)urls.add(i.src)});root.querySelectorAll('svg image').forEach(i=>{const h=i.getAttribute('href');if(h)urls.add(new URL(h,location.href).href)});
+  const all=[...urls];let n=0,fin=false;const tick=()=>{bar.style.width=Math.round(100*n/Math.max(1,all.length))+'%'};
+  const end=()=>{if(fin)return;fin=true;bar.style.width='100%';setTimeout(()=>{L.style.transition='opacity .35s';L.style.opacity=0;setTimeout(()=>L.remove(),350)},Math.max(150,600-(Date.now()-t0)))};
+  all.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>{n++;tick();if(n>=all.length)end()};im.src=u});if(!all.length)end();setTimeout(end,2500)}
  function rotate(){const R=document.createElement('div');R.className='rot';
   R.innerHTML=`<svg viewBox="0 0 110 110"><g class="ph-ic"><rect x="38" y="20" width="34" height="62" rx="8" fill="#fff" stroke="#4A3628" stroke-width="3"/><circle cx="55" cy="74" r="3" fill="#4A3628"/></g><path d="M86 30a36 36 0 0 1 4 30" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round"/><path d="M84 58l6 4 3-7" fill="none" stroke="#F7A86A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class="rgo">가로로 보기</button><button class="rno">세로로 할게요</button>`;
@@ -868,5 +879,5 @@ function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');le
  setTimeout(()=>{const b=sh.querySelector('.bigbar i');if(b)b.style.width=r.stock/MAX[r.d]*100+'%'},100);
  sh.querySelector('.go').onclick=()=>{S.view='book';render()}}
 window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.view=locked(R[id])?'home':'book'}else S.view='home';render()};
-})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'))}})();</script>
+})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'));labLoading()}})();</script>
 <i id="hl-end" hidden></i></body></html>
