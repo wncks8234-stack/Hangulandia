@@ -345,7 +345,7 @@ noZoom(document);
     touch(k); if (!fr.__ready && fr.__href === U.href) return; fr.__ready = false; fr.__href = U.href;
     try { fr.contentWindow.location.replace(U.href); } catch(e){ fr.src = U.href; } }
   /* after home has settled, quietly load the other tabs behind it, one at a time, so even the first switch is instant */
-  var warmQ = ['Quiz.dc.html', 'Quiz.dc.html#words', 'Mapa.dc.html', 'Carta.dc.html'], warmOn = false;
+  var warmQ = ['Mapa.dc.html', 'Quiz.dc.html', 'Quiz.dc.html#words', 'Carta.dc.html'], warmOn = false;
   function warmNext(){ try {
       if (!warmQ.length) return; var cur = F(); if (!cur || !cur.__ready || document.getElementById('hl-sp') || document.getElementById('hl-story')) { setTimeout(warmNext, 1500); return; }
       if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') { setTimeout(warmNext, 4000); return; }
