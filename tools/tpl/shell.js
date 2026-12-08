@@ -345,6 +345,18 @@ noZoom(document);
     touch(k); if (!fr.__ready && fr.__href === U.href) return; fr.__ready = false; fr.__href = U.href;
     try { fr.contentWindow.location.replace(U.href); } catch(e){ fr.src = U.href; } }
   /* after home has settled, quietly load the other tabs behind it, one at a time, so even the first switch is instant */
+  /* owner 2026-12-08: 미션을 하면 AI에 금 테두리 · 홈에선 눌러서 햇빛 받기, 맵에선 누르면 홈으로 가서 바로 재생 */
+  (function(){ var SCSS = '.tsn-ai.hl-sun{box-shadow:0 0 0 2.5px #F2C14E;animation:hlSunR 1.6s ease-out infinite}@keyframes hlSunR{0%{box-shadow:0 0 0 2.5px #F2C14E,0 0 0 0 rgba(242,193,78,.7)}100%{box-shadow:0 0 0 2.5px #F2C14E,0 0 0 14px rgba(242,193,78,0)}}.hl-sunb{position:absolute;right:-6px;top:-6px;z-index:5;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#F2A23A;color:#fff;border:2px solid #fff;font:800 11px/14px Fredoka,sans-serif;text-align:center;pointer-events:none}@media (prefers-reduced-motion:reduce){.tsn-ai.hl-sun{animation:none}}';
+    var rd = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
+    var pend = function(){ var d = new Date().toDateString(), l = rd('yoolmi-sun-lit'), o = rd('yoolmi-sun-shown'); if (!l || l.d !== d) return 0; return Math.max(0, l.n - (o && o.d === d ? o.n : 0)); };
+    var tick = function(){ try { var fr = F(); if (!fr) return; var cw = fr.contentWindow, cd = cw.document, p = cw.location.pathname; if (!cd || !cd.body) return; var isMain = /Main\.dc\.html/.test(p), isMap = /Mapa\.dc\.html/.test(p); if (!isMain && !isMap) return;
+      var n = pend(); var ai = cd.querySelector('[data-tsn] .tsn-ai');
+      if (!cd.getElementById('hl-sun-css')) { var st = cd.createElement('style'); st.id = 'hl-sun-css'; st.textContent = SCSS; cd.head.appendChild(st); }
+      if (!cd.__hlSunClk) { cd.__hlSunClk = 1; cd.addEventListener('click', function(ev){ try { if (!pend()) return; var h = ev.target && ev.target.closest && ev.target.closest('.tsn-h,.tsn-ai'); if (!h) return; ev.preventDefault(); ev.stopPropagation(); if (/Main\.dc\.html/.test(cw.location.pathname)) { if (cw.__sunPlay) cw.__sunPlay(); } else { LS.setItem('yoolmi-sun-play', String(Date.now())); if (W.__hlGo) W.__hlGo('Main.dc.html'); } } catch(e){} }, true); }
+      if (ai) { ai.classList.toggle('hl-sun', n > 0); var b = ai.querySelector('.hl-sunb'); if (n > 0) { if (!b) { b = cd.createElement('span'); b.className = 'hl-sunb'; ai.style.position = ai.style.position || 'relative'; ai.appendChild(b); } b.textContent = '+' + n; } else if (b) b.remove(); }
+      if (isMain && n > 0) { var pl = +(LS.getItem('yoolmi-sun-play') || 0); if (pl && Date.now() - pl < 60000 && cw.__sunPlay && cd.querySelector('.ws-sd')) { LS.removeItem('yoolmi-sun-play'); setTimeout(function(){ try { cw.__sunPlay(); } catch(e){} }, 600); } }
+    } catch(e){} };
+    setInterval(tick, 500); })();
   var warmQ = ['Mapa.dc.html', 'Quiz.dc.html', 'Quiz.dc.html#words', 'Carta.dc.html'], warmOn = false;
   function warmNext(){ try {
       if (!warmQ.length) return; var cur = F(); var sp0 = document.getElementById('hl-sp'); if (!cur || !cur.__ready || (sp0 && !sp0.classList.contains('out')) || document.getElementById('hl-story')) { setTimeout(warmNext, 400); return; }
