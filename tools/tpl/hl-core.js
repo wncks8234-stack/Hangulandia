@@ -96,7 +96,8 @@
             logout: function () { AUTH.signOut(); },
             memberCode: function () { return AUTH.memberCode(); },
             account: function () { var u = AUTH.user(); if (!u) return null; var m = u.user_metadata || {}; return { email: u.email || '', name: m.full_name || m.name || '', pic: m.avatar_url || m.picture || '' }; },
-            meet: function (cls) { return AUTH.meet(cls); }
+            meet: function (cls) { return AUTH.meet(cls); },
+            cafe: function (fn, args) { return AUTH.cafe(fn, args); }
           };
         } catch (e) {}
       }
@@ -210,6 +211,13 @@
     meet: function (cls) {
       if (!sb || !user) return Promise.resolve({ state: 'login' });
       return sb.rpc('my_meet_link', { p_class: cls }).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
+    },
+    /* 우리 반 (cafe): only these server functions, only for a signed-in student */
+    cafe: function (fn, args) {
+      var OK = { cafe_profile_save: 1, cafe_add_correct: 1, cafe_heart: 1, cafe_class_street: 1, cafe_class_week: 1 };
+      if (!OK[fn]) return Promise.resolve({ state: 'error' });
+      if (!sb || !user) return Promise.resolve({ state: 'login' });
+      return sb.rpc(fn, args || {}).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
     },
     deleteAccount: function () {
       if (!sb || !user) return Promise.reject(new Error('not signed in'));

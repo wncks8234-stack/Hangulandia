@@ -53,6 +53,22 @@ button{font-family:inherit;color:inherit}
 #cafe,#lab{position:absolute!important;top:0!important;transform-origin:0 0;overflow:hidden}#cafe{left:0!important}#lab{width:390px!important}
 #cafe{border-radius:0!important;width:390px;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
 #lab{border-radius:0!important;display:none}body.lab{background:#F3ECE2}
+#cafe .clsb{display:flex;align-items:center;gap:4px;border:0;background:rgba(255,255,255,.78);border-radius:999px;padding:5px 10px 5px 7px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
+#cafe .oc-load,#cafe .oc-note{text-align:center;font-size:12.5px;opacity:.6;margin:14px 0}
+#cafe .oc-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 10px}#cafe .oc-empty img{height:90px}#cafe .oc-empty p{margin:0;font-size:14px;line-height:1.5;opacity:.75}#cafe .oc-empty.sm{padding:10px}
+#cafe .oc-list{display:flex;flex-direction:column;gap:8px;overflow:auto;padding-bottom:4px}
+#cafe .oc-c{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 10px}#cafe .oc-c.me{outline:2px solid #F6C6A0}
+#cafe .oc-th{position:relative;width:74px;height:52px;flex:none;border-radius:12px;background:#FFF3E4;overflow:hidden;display:flex;align-items:center;justify-content:center}#cafe .oc-th img{width:84px}
+#cafe .oc-lv{position:absolute;left:3px;bottom:3px;font-size:9px;background:rgba(255,255,255,.9);border-radius:99px;padding:0 5px}
+#cafe .oc-tx{flex:1;min-width:0}#cafe .oc-tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cafe .oc-tx small{font-size:11.5px;opacity:.6}
+#cafe .oc-h,#cafe .oc-nm{border:0;border-radius:999px;background:#FCE9EC;color:#C9566B;font-weight:700;font-size:13px;padding:6px 11px;cursor:pointer;display:flex;gap:4px;align-items:center}#cafe .oc-h.on{background:#F4A7B2;color:#fff}#cafe .oc-nm{background:#F3ECE2;color:#7A6656}
+#cafe .oc-bar{position:relative;height:16px;border-radius:99px;background:#F3E6D4;margin:12px 4px 4px}#cafe .oc-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#F2A94A;transition:width .8s}
+#cafe .oc-m{position:absolute;top:-3px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#E4D3BD}#cafe .oc-m.on{background:#C9781F}
+#cafe .oc-gl{display:flex;justify-content:space-between;font-size:11px;opacity:.7;margin:2px 0 6px}#cafe .oc-gl .on{color:#C9781F;opacity:1;font-weight:700}
+#cafe .oc-tot{font-size:13px;text-align:center}#cafe .oc-tot b{font-size:20px;color:#C9781F}
+#cafe .oc-rk{display:flex;flex-direction:column;gap:4px;margin-top:6px}#cafe .oc-r{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;font-size:13.5px}#cafe .oc-r.me{background:#FFF1E2}
+#cafe .oc-r i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#F3ECE2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}#cafe .oc-r b{flex:1}
+#cafe .oc-goal{font-size:12.5px;color:#C9781F;text-align:center;margin-top:6px}#cafe .oc-hide{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px;opacity:.7;margin-top:8px}
 #cafe .rotb{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;margin-left:6px;cursor:pointer;flex:none;padding:0}
 #cafe .rot .rgo{background:#F2A06A!important;color:#fff;text-decoration:none!important;opacity:1!important;font-size:17px!important;font-weight:700;border-radius:999px!important;padding:12px 34px!important}
 body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
@@ -107,12 +123,45 @@ cjs = rep(cjs, "if(ok){S.stamps++;", "if(ok){S.stamps++;if(S.stamps%5===0){giveC
 # back button -> app
 cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};")
 # settle -> save
-cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);")
+cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);")
 # portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
 cjs = rep(cjs, "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button>세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('button').onclick=()=>{R.remove();loading()}}",
           "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class=\"rgo\">가로로 보기</button><button class=\"rno\">세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('.rgo').onclick=()=>goLand();R.querySelector('.rno').onclick=()=>{try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}R.remove();loading()}}")
 cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading();\n}",
           "look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeSave=()=>saveCafe(S);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
+# ---- 우리 반 (class) ----
+cjs = rep(cjs, '<div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>',
+ '<button class="clsb" aria-label="우리 반"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="#6E9A55"/><circle cx="16.5" cy="9" r="2.6" fill="#A9CB93"/><path d="M3 19a6 6 0 0 1 12 0z" fill="#6E9A55"/><path d="M13.5 19a4.6 4.6 0 0 1 8.5-1.6V19z" fill="#A9CB93"/></svg><span>우리 반</span></button><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>')
+cjs = rep(cjs, " $('.rotb').onclick=", " $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};\n $('.rotb').onclick=")
+cjs = rep(cjs, "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');", "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');if(ok)S.okN=(S.okN||0)+1;")
+cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 우리 반 ----------
+ function ourClass(tab){S.ctab=tab;sheet.classList.add('on');
+  const head=`<div class="shd"><h3>우리 반</h3><button class="x">✕</button></div><div class="tabs"><span class="tab ${tab==='street'?'on':''}" data-t="street">카페 거리</span><span class="tab ${tab==='week'?'on':''}" data-t="week">이번 주</span></div>`;
+  sheet.innerHTML=head+`<div class="oc-load">친구들 카페를 불러오고 있어요</div>`;
+  const wire=()=>{sheet.querySelector('.x').onclick=idle;sheet.querySelectorAll('.tab').forEach(t=>t.onclick=()=>ourClass(t.dataset.t))};wire();
+  const fail=r=>{const m=r&&r.state==='login'?'로그인하면 같은 반 친구들의 카페를 볼 수 있어요':r&&r.state==='noclass'?'수업에 등록되면 같은 반 친구들이 여기에 나와요':'지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요';
+   sheet.innerHTML=head+`<div class="oc-empty"><img src="media/cf-t_idle.webp" alt=""><p>${m}</p></div>`;wire()};
+  pushClass(S).then(()=>srv(tab==='street'?'cafe_class_street':'cafe_class_week')).then(r=>{if(S.ctab!==tab||!sheet.classList.contains('on'))return;if(!r||r.state!=='ok'){fail(r);return}
+   if(tab==='street'){const L=r.cafes||[];
+    sheet.innerHTML=head+`<div class="oc-list">${L.map(c=>{const lk=c.look||{},th=TH((lk.eq||{}).room)||THEMES[0];return `<div class="oc-c ${c.me?'me':''}">
+     <div class="oc-th"><img src="media/cf-room2.webp" style="filter:${th.f||'none'}" alt=""><span class="oc-lv">${LVN[Math.min(2,lk.exp|0)]}</span></div>
+     <div class="oc-tx"><b>${esc(c.name||(c.nick+'의 카페'))}</b><small>${c.me?'내 카페':esc(c.nick)} · 테이블 ${lk.tables||2}개</small></div>
+     ${c.me?`<button class="oc-nm">이름</button>`:`<button class="oc-h ${c.gave?'on':''}" data-id="${c.id}"><span>♥</span>${c.hearts}</button>`}</div>`}).join('')}</div>
+     <div class="oc-note">하트는 친구 한 명에게 하루 한 번 줄 수 있어요</div>`;wire();
+    sheet.querySelectorAll('.oc-h').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');srv('cafe_heart',{p_to:b.dataset.id}).then(x=>{if(x&&x.ok){b.innerHTML=`<span>♥</span>${x.hearts}`;toast('하트를 보냈어요!')}else{b.classList.remove('on');toast('지금은 보낼 수 없어요')}})});
+    const nb=sheet.querySelector('.oc-nm');if(nb)nb.onclick=()=>{const v=prompt('카페 이름 (16자까지)',S.cafeName||'');if(v==null)return;S.cafeName=v.replace(/[<>]/g,'').trim().slice(0,16);saveCafe(S);pushClass(S,true).then(()=>ourClass('street'))};
+   }else{const mem=r.members||1,G=[mem*20,mem*40,mem*80],tot=r.total||0,top=G[2],pct=Math.min(100,tot/top*100);
+    const rk=r.rank===null?`<div class="oc-empty sm"><p>반 친구가 4명 넘으면 순위가 나와요</p></div>`:`<div class="oc-rk">${(r.top||[]).map(x=>`<div class="oc-r ${x.me?'me':''}"><i>${x.rank}</i><b>${esc(x.nick)}</b><span>${x.n}개</span></div>`).join('')}
+     ${r.me&&r.me.rank>3?`<div class="oc-r me"><i>${r.me.rank}</i><b>나</b><span>${r.me.n}개</span></div>`:''}</div>${r.above?`<div class="oc-goal">${r.above.n-(r.mine||0)+1}개 더 맞히면 ${r.above.rank}등이에요!</div>`:''}
+     <label class="oc-hide"><input type="checkbox" ${S.hideRank?'checked':''}> 순위에서 내 이름 숨기기</label>`;
+    sheet.innerHTML=head+`<div class="card oc-jar"><div class="ct">우리 반 당근 병 <small>이번 주 맞힌 주문</small></div>
+     <div class="oc-bar"><i style="width:${pct}%"></i>${G.map((g,i)=>`<span class="oc-m ${tot>=g?'on':''}" style="left:${g/top*100}%"></span>`).join('')}</div>
+     <div class="oc-gl">${['꽃 화분','반 깃발','황금 간판'].map((n,i)=>`<span class="${tot>=G[i]?'on':''}">${n} ${G[i]}</span>`).join('')}</div>
+     <div class="oc-tot"><b>${tot}</b>개 · 내가 채운 당근 ${r.mine||0}개</div></div>
+     <div class="card"><div class="ct">이번 주 순위 <small>월요일마다 새로 시작</small></div>${rk}</div>`;wire();
+    const hb=sheet.querySelector('.oc-hide input');if(hb)hb.onchange=()=>{S.hideRank=hb.checked;saveCafe(S);pushClass(S,true)};}
+  })}
+ // ---------- shop ----------""")
 cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
 cjs = cjs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("src=\"a/", "src=\"media/cf-")
 assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/", "") or True
@@ -166,13 +215,22 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
-function saveCafe(S){jset('yoolmi-cafe',{coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps})}
+function saveCafe(S){jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps})}
 function goLand(){saveFlag();const d=document.documentElement;const lock=()=>{try{return screen.orientation.lock('landscape')}catch(e){return Promise.reject(e)}};
  lock().catch(()=>{try{return (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(lock)}catch(e){return Promise.reject(e)}}).catch(()=>{const t=document.querySelector('#cafe .toast');if(t){t.textContent='폰의 화면 자동 회전을 켜고 옆으로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}})}
 function goPort(){try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 function saveFlag(){try{LS.removeItem('yoolmi-cafe-ori')}catch(e){}}
 const LAND=innerWidth>innerHeight;
 let __ori=LAND;addEventListener('resize',()=>{const l=innerWidth>innerHeight;if(l!==__ori){__ori=l;try{window.__cafeSave&&window.__cafeSave()}catch(e){}setTimeout(()=>location.reload(),60)}});
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function srv(fn,args){try{const Y=window.YM;if(Y&&Y.cafe)return Y.cafe(fn,args);}catch(e){}return Promise.resolve({state:'login'})}
+let __lastLook='';
+function pushClass(S,force){const look={eq:S.eq,col:Object.fromEntries(Object.keys(S.eq||{}).filter(k=>S.eq[k]).map(k=>[k,S.own[k+':'+S.eq[k]]||0])),tables:(S.tables||[]).filter(Boolean).length,exp:S.exp|0,staff:S.staff||{}};
+ const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();const name=S.cafeName||(nick?nick+'의 카페':'');
+ const key=JSON.stringify([name,look,!!S.hideRank]);const jobs=[];
+ if(force||key!==__lastLook){__lastLook=key;jobs.push(srv('cafe_profile_save',{p_name:name,p_look:look,p_hide:!!S.hideRank}))}
+ let n=S.okN||0;S.okN=0;while(n>0){const k=Math.min(10,n);n-=k;jobs.push(srv('cafe_add_correct',{p_n:k}))}
+ return Promise.all(jobs).catch(()=>{})}
 function goApp(){try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
 function openLab(id){if(LAND){try{LS.setItem('yoolmi-cafe-lab-next',id||'-')}catch(e){}goPort();const t=document.querySelector('#cafe .toast');if(t){t.textContent='연구소는 세로 화면에서 열려요. 폰을 세로로 돌려 주세요';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}return}document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
 function closeLab(){document.body.classList.remove('lab');window.__cafeBack&&window.__cafeBack()}
