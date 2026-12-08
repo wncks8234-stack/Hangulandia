@@ -256,13 +256,13 @@ function openLab(id){if(!LABMODE){try{window.__cafeSave&&window.__cafeSave()}cat
 function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
 function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
 addEventListener('resize',fit);
-// 레시피 연구소 들어갈 때: 카페 집 그림 로딩 (그림이 다 받아지면 바로 닫힘, 최소 0.9초 최대 2.5초)
+// 레시피 연구소 들어갈 때: 카페 집 그림 로딩 (그림이 다 받아지면 바로 닫힘, 퀴즈 텃밭 로딩과 같은 2.4초, 그림이 늦으면 최대 4초)
 function labLoading(){const lab=document.getElementById('lab');if(!lab)return;const TP=['토순이가 레시피 책을 펼치고 있어요','재료를 냉장고에서 꺼내고 있어요','연구를 끝내면 카페 메뉴가 늘어요','같은 메뉴도 단계가 오르면 더 비싸져요'];
  const L=document.createElement('div');L.className='lload';L.innerHTML='<img src="media/cf-cafe-house.webp" alt=""><b>레시피 연구소 준비 중</b><div class="lbar"><i></i></div><p></p>';lab.appendChild(L);
  const bar=L.querySelector('i'),tip=L.querySelector('p'),t0=Date.now();tip.textContent=TP[Math.floor(Math.random()*TP.length)];
  const imgs=[...lab.querySelectorAll('img')].filter(i=>!L.contains(i));let fin=false;
- const end=()=>{if(fin)return;fin=true;bar.style.width='100%%';setTimeout(()=>{L.style.transition='opacity .35s';L.style.opacity=0;setTimeout(()=>L.remove(),350)},Math.max(150,900-(Date.now()-t0)))};
- const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,2500)}
+ const end=()=>{if(fin)return;fin=true;bar.style.width='100%%';setTimeout(()=>{L.style.transition='opacity .45s';L.style.opacity=0;setTimeout(()=>L.remove(),480)},Math.max(150,2400-(Date.now()-t0)))};
+ const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,4000)}
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
 
 PAGE = """<!DOCTYPE html>
