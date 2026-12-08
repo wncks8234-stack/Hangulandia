@@ -38,6 +38,8 @@ def main():
     if os.environ.get('HL_FORCE_AUTH') == '1':
         cfg = dict(cfg, authEnabled=True)  # QA only: exercise the sync code against the mock server
 
+    # cafe + lab page: rebuilt from tools/cafe-src so its question bank always matches Quiz
+    subprocess.check_call([sys.executable, os.path.join(T, 'cafe-src', 'build_cafe.py')], stdout=subprocess.DEVNULL)
     shutil.rmtree(W, ignore_errors=True)
     os.makedirs(os.path.join(W, 'site'))
     for f in os.listdir(os.path.join(T, 'static')):

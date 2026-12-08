@@ -9,7 +9,23 @@ from scope import scope_css
 
 C = open(os.path.join(H,'cafe-proto.html')).read()
 L = open(os.path.join(H,'lab-proto.html')).read()
-QB = json.load(open(os.path.join(H,'qbank-with-juX.json')))
+QB0 = json.load(open(os.path.join(H,'qbank-with-juX.json')))
+def bank_from_quiz():
+    q = open(os.path.join(H, '..', '..', 'src', 'screens', 'Quiz.dc.html')).read()
+    i = q.index('this._g2B = [') + len('this._g2B = ')
+    B, _ = json.JSONDecoder().raw_decode(q[i:])
+    out = {}
+    for b in B:
+        p = b.get('pool')
+        if not p: continue
+        if p.startswith('ju'): row = [b['tg'], b['jm'], b['tl'], b.get('mode', '')]
+        elif p.startswith('ck'): row = [b['es'], b['sy'], b['ds']]
+        else: row = [b['es'], b['ch'], b['ds'], (b.get('x') or [''])[0]]
+        out.setdefault(p, []).append(row)
+    return out
+QB = bank_from_quiz()
+QB['juX'] = QB0['juX']
+print('bank', {k: len(v) for k, v in QB.items()})
 
 def rep(s, a, b, cnt=1):
     n = s.count(a)
