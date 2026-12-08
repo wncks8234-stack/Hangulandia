@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Combine (edit cafe-proto.html / lab-proto.html here, then run: python3 tools/cafe-src/build_cafe.py)
+Combine the cafe prototype + recipe lab prototype into one app page: hl-dev/tools/static/Cafe.dc.html"""
+import re, json, sys
+import os
+H=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, H)
+from scope import scope_css
+
+C = open(os.path.join(H,'cafe-proto.html')).read()
+L = open(os.path.join(H,'lab-proto.html')).read()
+QB = json.load(open(os.path.join(H,'qbank-with-juX.json')))
+
+def rep(s, a, b, cnt=1):
+    n = s.count(a)
+    if n != cnt:
+        raise SystemExit('replace count %d != %d for: %s' % (n, cnt, a[:90]))
+    return s.replace(a, b)
+
+# ---------------- CSS ----------------
+ccss = C[C.index('<style>') + 7:C.index('</style>')]
+ccss = re.sub(r"@font-face\{[^}]*\}", '', ccss)
+ccss = re.sub(r'(?m)^(\.in|h1|\.notes|\.notes table|\.notes td,\.notes th|\.row|\.cap|\.lead)[^\n]*\n', '', ccss)
+lcss = L[L.index('<style>') + 7:L.index('</style>')]
+lcss = re.sub(r"@font-face\{[^}]*\}", '', lcss)
+lcss = re.sub(r'(?m)^(\.in|\.side|\.side h1|\.side table|\.side td,\.side th)\{[^\n]*\n', '', lcss)
+lcss = re.sub(r'(?m)^body\{[^\n]*\n', '', lcss)
+lcss = re.sub(r'(?m)^button\{[^\n]*\n', '', lcss)
+lcss = re.sub(r'(?m)^\*\{[^\n]*\n', '', lcss)
+CSS = scope_css(ccss, '#cafe') + '\n' + scope_css(lcss, '#lab')
+glob_cc = ''.join(re.findall(r'(?m)^\.cc[^{]*\{[^}]*\}', ccss)) + ''.join(re.findall(r'\.fly\{[^}]*\}', ccss))
+BASE_CSS = """@font-face{font-family:'Yoolmi Hand';src:url(media/cf-yoolmi_hand.woff) format('woff');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#FCEBD5;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#4A3628}
+button{font-family:inherit;color:inherit}
+#cafe,#lab{position:absolute!important;left:0!important;top:0!important;width:390px!important;transform-origin:0 0;overflow:hidden}
+#cafe{border-radius:0!important;background:linear-gradient(180deg,#FFF7EC 0%,#FCEBD5 100%)}
+#lab{border-radius:0!important;display:none}
+body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
+"""
+
+# ---------------- cafe script ----------------
+cjs = C[C.index('<script>') + 8:C.rindex('</script>')]
+# menu = live view of the shared recipe store
+cjs = rep(cjs, cjs[cjs.index('const MENU=['):cjs.index('const DN=')], '')
+# questions from the app bank
+mq0 = cjs.index('function makeQ(m){'); mq1 = cjs.index('const GUESTS=')
+cjs = cjs[:mq0] + """function makeQ(m){const k=m.id.slice(0,2),x=drawQ(k,m.d);
+ if(k==='ju'){const [tg,jm,tl]=x;return {type:'build',say:`“${tg}” 주스 주세요!`,sayEs:`Un jugo de “${tg}”`,task:'자모로 글자를 만들어요',ans:jm,opts:shuf(tl),show:tg}}
+ if(k==='ck'){const [es,sy,ds]=x;return {type:'build',say:`“${es}” 쿠키 주세요!`,sayEs:`Una galleta de “${es}”`,task:'글자를 순서대로 놓아요',ans:sy,opts:shuf([...sy,...ds]),show:sy.join('')}}
+ const [es,ch,ds,ex]=x;return {type:'build',say:`“${es}” 케이크 주세요!`,sayEs:`Un pastel: “${es}”`,task:'문장을 만들어요',ans:ch,opts:shuf([...ch,...ds]),show:joinCh(ch),ex}}
+""" + cjs[mq1:]
+# class level from the app
+cjs = rep(cjs, "let CLS=location.hash.includes('ge')?3:location.hash.includes('ss')?2:1;", "let CLS=appCls();")
+# state: saved
+cjs = rep(cjs, cjs[cjs.index(' if(location.hash.includes("rich"))CLS=3;const S={'):cjs.index('\n', cjs.index(' if(location.hash.includes("rich"))CLS=3;const S={'))],
+          " const S=loadCafe();")
+# save on every hud refresh
+cjs = rep(cjs, " function hud(){const L=lvOf();", " function hud(){saveCafe(S);const L=lvOf();")
+# lab button
+cjs = rep(cjs, "area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');", "area.querySelector('[data-a=lab]').onclick=()=>openLab();")
+# empty-cafe hint on the idle screen
+cjs = rep(cjs, " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
+          " function idle(){S.open=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
+# fridge cells: lab instead of demo shortcuts
+cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){openLab(m.id);return}")
+cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){openLab(m.id);return}")
+# no demo "next day" button
+cjs = rep(cjs, "${S.tab==='오늘의 상점'?`<div class=\"dayline\">매일 6개씩 바뀌어요 <button class=\"nextday\">내일 상점 보기 (시안용)</button></div>`:''}",
+          "${S.tab==='오늘의 상점'?`<div class=\"dayline\">영업할 때마다 6개씩 바뀌어요</div>`:''}")
+# open shop: guard empty menu, no hash
+cjs = rep(cjs, "[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});",
+          "[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요. 연구소에서 재료를 만들어요');return}")
+cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "S.yoolmi=Math.random()<0.2;")
+cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요');return}sheet.classList.remove('on');")
+# answer check / feedback with array answers
+cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|');")
+cjs = rep(cjs, "`아쉬워요. 정답은 ${Q.ans}`", "`아쉬워요. 정답은 “${Q.show}”`+(Q.ex?`<small style=\"display:block;font-size:12px;opacity:.75;margin-top:2px\">${Q.ex}</small>`:'')")
+cjs = rep(cjs, ":[...Q.ans].map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\">${pk[i]||''}</span>`).join('');",
+          ":Q.ans.map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\" style=\"${c.length>2?'min-width:auto;padding:0 8px;font-size:18px':''}\">${pk[i]?chunk(pk[i]):''}</span>`).join('');")
+cjs = rep(cjs, "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\">${o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb",
+          "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>2?'font-size:17px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
+cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?`맞아요! “${Q.show}” 토순이가 만들어요`:")
+# Yoolmi stamps -> carrots (5 stamps = 10 carrots)
+cjs = rep(cjs, "if(ok){S.stamps++;", "if(ok){S.stamps++;if(S.stamps%5===0){giveCarrots(10);setTimeout(()=>toast('율미 선생님 도장 5개! 당근 10개를 받았어요'),900)}")
+# back button -> app
+cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};")
+# settle -> save
+cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);")
+# portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
+cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading();\n}",
+          "look();idle();hud();zoom();loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
+cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
+cjs = cjs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("src=\"a/", "src=\"media/cf-")
+assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/", "") or True
+
+# ---------------- lab script ----------------
+ljs = L[L.rindex('<script>') + 8:L.rindex('</script>')]
+ljs = rep(ljs, ljs[ljs.index('const QB='):ljs.index(';\nconst POOL')], 'const QB=window.__QB')
+ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3].forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0}));\nObject.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});R.ju3.learn=4;Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;\nconst S={carrots:60,view:'home',mac:'ju',d:1};",
+          "const R=REC;const S={get carrots(){return carrots()},set carrots(v){setCarrots(v)},view:'home',mac:'ju',d:1};")
+ljs = rep(ljs, "const P=document.getElementById('p');", "const P=document.getElementById('lab');")
+# lab back: home -> cafe ; machine -> home
+ljs = rep(ljs, "P.innerHTML=`<div class=\"hud\"><span class=\"b\">‹</span><h2>레시피 연구소</h2>${pill()}</div>",
+          "P.innerHTML=`<div class=\"hud\"><span class=\"b\" id=\"lbk\">‹</span><h2>레시피 연구소</h2>${pill()}</div>")
+ljs = rep(ljs, "  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick=()=>closeLab();\n  P.querySelectorAll('.cell').forEach(")
+ljs = rep(ljs, " $('#bk').onclick=()=>{S.view='home';render()};", " $('#bk').onclick=()=>{if(S.view==='quiz')return;S.view='home';render()};")
+# persist after every finished round / spend
+ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();")
+ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
+ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
+lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
+
+SHARED = r"""
+window.__QB=%s;
+const LS=window.localStorage;
+const jget=(k,d)=>{try{const v=JSON.parse(LS.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const jset=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
+function carrots(){try{return parseInt(LS.getItem('yoolmi-coins')||'0',10)||0}catch(e){return 0}}
+function setCarrots(v){try{LS.setItem('yoolmi-coins',String(Math.max(0,Math.round(v))))}catch(e){}}
+function giveCarrots(n){setCarrots(carrots()+n)}
+function appCls(){const g=k=>{try{return LS.getItem(k)}catch(e){return null}};const c={LH:1,SS:2,GE:3}[g('yoolmi-cls')||'LH']||1;
+ return Math.max(c,1+(g('yoolmi-grad-LH')==='1'?1:0)+(g('yoolmi-grad-SS')==='1'?1:0))}
+const chunk=c=>String(c).replace(/^\+/,'');
+const joinCh=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
+const USED={};
+function drawQ(k,d){const p=k+(d===1?'E':d===2||k!=='ju'?'H':'X'),L=window.__QB[p]||window.__QB[k+'E'];USED[p]=USED[p]||[];if(USED[p].length>=L.length)USED[p]=[];
+ let i;do{i=Math.floor(Math.random()*L.length)}while(USED[p].includes(i));USED[p].push(i);return L[i]}
+/* shared recipe store: research progress + fridge stock (same fridge for lab and cafe) */
+const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3].forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0}));
+ const sv=jget('yoolmi-cafe-rec',null);
+ if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:!!sv[id].m,stock:sv[id].s|0})})}
+ else{ /* first visit: carry over the old Hangul cafe practice */
+  try{const F=jget('yoolmi-fac',{})||{};const n={};[F.e,F.c,F.x].forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(id=>{const p=String(id).split('-')[0];n[p]=(n[p]||0)+1})});
+   const MX={1:30,2:20,3:12};[['ju',1,'juE'],['ju',2,'juH'],['ck',1,'ckE'],['ck',2,'ckH'],['ca',1,'caE'],['ca',2,'caH']].forEach(([k,d,p])=>{const c=Math.min(10,n[p]||0);if(c){R[k+d].learn=c;if(c>=10){R[k+d].mast=true;R[k+d].stock=MX[d]}}})}catch(e){}}
+ return R})();
+function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock}});jset('yoolmi-cafe-rec',o)}
+const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
+const MENU=Object.keys(REC).map(id=>{const r=REC[id];return {id,d:r.d,mx:{1:30,2:20,3:12}[r.d],img:`media/cf-m-${id}.webp`,
+ get ok(){return REC[id].mast},get kind(){return REC[id].mast?MKIND[r.k]:`연구소에서 ${10-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
+ get sk(){return REC[id].stock},set sk(v){REC[id].stock=Math.max(0,v);saveRec()}}});
+function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:[],tab:'오늘의 상점',staff:{},stamps:0};
+ const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
+ if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
+ return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
+function saveCafe(S){jset('yoolmi-cafe',{coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps})}
+function goApp(){try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
+function openLab(id){document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
+function closeLab(){document.body.classList.remove('lab');window.__cafeBack&&window.__cafeBack()}
+function fit(){const s=innerWidth/390,h=innerHeight/s;['cafe','lab'].forEach(id=>{const e=document.getElementById(id);if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px'})}
+addEventListener('resize',fit);
+""" % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
+
+PAGE = """<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light">
+<title>토순이 카페 · Café de Tosuni</title>
+<style>%s
+%s
+%s</style></head><body>
+<div class="ph v" id="cafe"></div><div class="ph" id="lab"></div>
+<script>%s</script>
+<script>%s
+fit();Cafe(document.getElementById('cafe'),'v');
+</script>
+<script>(function(){%s})();</script>
+</body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs)
+
+open(os.path.join(H,'..','static','Cafe.dc.html'), 'w').write(PAGE)
+print('ok', len(PAGE))

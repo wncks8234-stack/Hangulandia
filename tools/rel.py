@@ -21,7 +21,7 @@ s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="color-sc
 open(O+'index.html','w').write(s)
 w=open(O+'sw.js').read()
 w=w.replace("const SHELL=['/','/index.html','/support.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/Main.dc.html','/Mapa.dc.html','/Quiz.dc.html','/Carta.dc.html','/Nivel.dc.html'];",
- "const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Carta.dc.html','Nivel.dc.html','install.js'].map(x=>B+x);")
+ "const B=new URL(self.registration.scope).pathname;const SHELL=['','index.html','support.js','manifest.webmanifest','icon-192.png','icon-512.png','Main.dc.html','Mapa.dc.html','Quiz.dc.html','Carta.dc.html','Nivel.dc.html','Cafe.dc.html','install.js'].map(x=>B+x);")
 w=w.replace("fetch('/packs/index.json?v='","fetch(B+'packs/index.json?v='").replace("fetch('/packs/'+pk.file","fetch(B+'packs/'+pk.file")
 w=w.replace("c.put('/_blob/'+e.id","c.put(B+'_blob/'+e.id")
 w=w.replace("if(u.pathname.startsWith('/_blob/'))","if(u.pathname.startsWith(B+'_blob/'))")
