@@ -1847,7 +1847,7 @@ function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAt
  var TBI=['media/vw-th-seed.webp?v=1','media/vw-th-sprout.webp?v=1','media/vw-th-petal.webp?v=1'];
  function wbClose(){var w=q('.wbb');if(w&&!w.hidden){w.classList.remove('on');setTimeout(function(){if(!w.classList.contains('on'))w.hidden=true},180)}}
  function wbOpen(){var w=q('.wbb'),tb=q('.tsb');w.querySelector('.wbt').textContent=ko?'어디로 갈까?':'¿A dónde vamos?';
-  w.querySelector('.wbr').innerHTML=Z.map(function(z,k){return '<button type="button" data-k="'+k+'" class="'+(k===cur?'cur':'')+'"'+(k===cur?' aria-current="true"':'')+' aria-label="'+esc2(z.n)+'"><img src="'+(TBI[k]||'')+'" alt=""></button>'}).join('');
+  w.querySelector('.wbr').innerHTML=Z.map(function(z,k){if(k===cur)return '';return '<button type="button" data-k="'+k+'" class="'+(k===cur?'cur':'')+'"'+(k===cur?' aria-current="true"':'')+' aria-label="'+esc2(z.n)+'"><img src="'+(TBI[k]||'')+'" alt=""></button>'}).join('');
   var rr=R.getBoundingClientRect(),br=tb.getBoundingClientRect(),k2=rr.width/(R.clientWidth||1);w.style.bottom=((rr.bottom-br.top)/k2-6)+'px';
   w.hidden=false;void w.offsetWidth;w.classList.add('on');sfx('pop')}
  function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
