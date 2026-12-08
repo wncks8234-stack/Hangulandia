@@ -384,8 +384,9 @@ function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.
  const say=m=>{const t=document.querySelector('#cafe .toast');if(t){t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}};
  const no=()=>say(ios?'아이폰은 제어 센터에서 화면 회전 잠금을 풀고 폰을 옆으로 돌려 주세요':'폰의 자동 회전을 켜고 옆으로 돌려 주세요');
  if(ios||!so||!so.lock){no();return}
- const lock=()=>so.lock('landscape');
- lock().catch(()=>{const fs=d.requestFullscreen||d.webkitRequestFullscreen;if(!fs)throw 0;return Promise.resolve(fs.call(d,{navigationUI:'hide'})).then(lock)}).catch(e=>{try{console.warn('cafe rotate',e&&e.name,e&&e.message)}catch(x){}no()})}
+ const lock=()=>so.lock('landscape');let st=false;try{st=T.matchMedia('(display-mode: standalone)').matches||T.matchMedia('(display-mode: fullscreen)').matches}catch(e){}
+ const fsGo=()=>{if(T.document.fullscreenElement)return Promise.resolve();const fs=d.requestFullscreen||d.webkitRequestFullscreen;if(!fs)return Promise.reject(new Error('nofs'));return Promise.resolve(fs.call(d,{navigationUI:'hide'}))};
+ (st?lock().catch(()=>fsGo().then(lock)):fsGo().then(lock)).catch(e=>{const nm=(e&&e.name)||'err';try{console.error('FAILED cafe rotate '+nm+': '+((e&&e.message)||'')+' standalone='+st)}catch(x){}no();const t=document.querySelector('#cafe .toast');if(t)t.textContent+=' ('+nm+')'})}
 function goPort(){try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}const T=topWin();try{T.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T.document.fullscreenElement)T.document.exitFullscreen()}catch(e){}}
 function saveFlag(){try{LS.removeItem('yoolmi-cafe-ori')}catch(e){}}
 const LAND=innerWidth>innerHeight;
