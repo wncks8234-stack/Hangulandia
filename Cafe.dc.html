@@ -423,6 +423,7 @@ function labLoading(){const lab=document.getElementById('lab');if(!lab)return;co
  const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,4000)}
 </script>
 <script>
+function wmAdd(sfx){try{const ls=localStorage,L=ls.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
 const DN=['','쉬움','보통','어려움'];
 const MN={ju:['','당근 주스','당근 사과 주스','당근 딸기 스무디'],ck:['','당근 쿠키','당근 초코 쿠키','당근 마카롱'],ca:['','당근 컵케이크','당근 조각 케이크','당근 2단 케이크']};
 const ADD={ju:[[],['당근'],['당근','사과'],['당근','딸기','얼음']],ck:[[],['당근'],['당근','초코'],['당근','크림','딸기']],ca:[[],['당근'],['당근','크림'],['당근','크림','과일']]};
@@ -757,7 +758,7 @@ function Cafe(root,mode){
  function leave(g,ok){S.busy=false;if(!ok){if(!g.yo){g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`;g.el.classList.add('flip');S.retry.push({G:g.G,gi:g.gi,m:g.m,Q:g.Q})}S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));{const b=g.el.querySelector('.bub');b&&b.remove()}talk(g,g.yo?['괜찮아요, 다음엔 맞힐 수 있어요','¡La próxima vez sí!']:['괜찮아요, 다음에 또 올게요','Volveré otro día']);serving();setTimeout(()=>walkOut(g),1300);return}walkOut(g)}
  function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}g.el.style.height='15%';
   walk(g.el,g.G.k,DOOR.x,DOOR.y,()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()})}
- function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
+ function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);wmAdd('biz');const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
   sheet.innerHTML=`<div class="shd"><h3>오늘 장사 끝!</h3></div><div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>
   <div class="sl"><div><span>서빙한 손님</span><b>${ok} / ${n}</b></div><div><span>번 당근 코인</span><b>+${S.earnedNow}</b></div>${S.lost?`<div><span>실수로 잃은 코인</span><b style="color:#C25B4A">-${S.lost}</b></div>`:''}<div><span>큰손 손님</span><b>${S.big}명</b></div>${ok<n?`<div><span>다음 영업에 다시 올 손님</span><b>${n-ok}명</b></div>`:''}</div><div style="flex:1"></div><button class="big">카페로 돌아가기</button>`;
   sheet.querySelector('.big').onclick=()=>{sky(0);idle()}}
@@ -783,6 +784,7 @@ function Cafe(root,mode){
 fit();if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
 <script>(function(){
+function wmAdd(sfx){try{const ls=localStorage,L=ls.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
 const syl=(c,v)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28);
 const pick=a=>a[Math.floor(Math.random()*a.length)];const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -868,7 +870,7 @@ function make(r,ok){const mach=$('.mach'),st=$('.stage'),tz=$('.tz');
   const fs=$(`.fs[data-d="${r.d}"]`),fr=$('.fridge');
   requestAnimationFrame(()=>{f.style.left=(fs.offsetLeft+fr.offsetLeft+4)+'px';f.style.top=(fs.offsetTop+fr.offsetTop)+'px';f.style.transform='scale(.7)'});
   setTimeout(()=>{f.remove();fr.classList.remove('open');void fr.offsetWidth;fr.classList.add('open')},850)},600)}
-function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;
+function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;if(typeof wmAdd==='function')wmAdd('lab');
  if(!r.mast){r.learn=Math.min(10,r.learn+ok);if(r.learn>=10){r.mast=true;master=true;add=MAX[r.d]}}
  else add=Math.min(MAX[r.d]-r.stock,Math.round(MAX[r.d]*ok/5));
  const before=r.stock;r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();
