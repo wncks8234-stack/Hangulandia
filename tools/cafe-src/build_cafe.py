@@ -125,7 +125,7 @@ cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?`맞�
 # Yoolmi stamps -> carrots (5 stamps = 10 carrots)
 cjs = rep(cjs, "if(ok){S.stamps++;", "if(ok){S.stamps++;if(S.stamps%5===0){giveCarrots(10);setTimeout(()=>toast('율미 선생님 도장 5개! 당근 10개를 받았어요'),900)}")
 # back button -> app
-cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp()};")
+cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp('Cafe.dc.html?tab=1')};")
 # settle -> save
 cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);")
 # portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
@@ -249,10 +249,32 @@ function pushClass(S,force){const look={eq:S.eq,col:Object.fromEntries(Object.ke
  if(force||key!==__lastLook){__lastLook=key;jobs.push(srv('cafe_profile_save',{p_name:name,p_look:look,p_hide:!!S.hideRank}))}
  let n=S.okN||0;S.okN=0;while(n>0){const k=Math.min(10,n);n-=k;jobs.push(srv('cafe_add_correct',{p_n:k}))}
  return Promise.all(jobs).catch(()=>{})}
-function goApp(){const T0=topWin();try{T0.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T0.document.fullscreenElement)T0.document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo('Quiz.dc.html');return}}catch(e){}location.href='Quiz.dc.html'}
-const QS=new URLSearchParams(location.search),LABMODE=QS.get('lab')==='1',FROMCAFE=QS.get('from')==='cafe';
+function goApp(U){U=U||'Quiz.dc.html';const T0=topWin();try{T0.screen.orientation.lock('portrait').catch(()=>{})}catch(e){}try{if(T0.document.fullscreenElement)T0.document.exitFullscreen()}catch(e){}try{if(window.parent&&window.parent!==window&&window.parent.__hlGo){window.parent.__hlGo(U);return}}catch(e){}location.href=U}
+const QS=new URLSearchParams(location.search),LABMODE=QS.get('lab')==='1',TABMODE=QS.get('tab')==='1',FROMCAFE=QS.get('from')==='cafe';
 function openLab(id){if(!LABMODE){try{window.__cafeSave&&window.__cafeSave()}catch(e){}location.href='Cafe.dc.html?lab=1&from=cafe'+(id?'&r='+encodeURIComponent(id):'');return}
  document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
+
+// 카페 탭 (하단 메뉴 맨 오른쪽): 가게 앞 + 칠판(오늘의 메뉴 코인 2배 + 재고) + 카페 레벨 + 미션 한 줄 + 입장하기 (owner 2026-12-09)
+const MNAME={ju1:['당근 주스','Jugo de zanahoria'],ju2:['당근 사과 주스','Jugo de manzana'],ju3:['당근 딸기 스무디','Batido de fresa'],ck1:['당근 쿠키','Galleta'],ck2:['당근 초코 쿠키','Galleta de choco'],ck3:['당근 마카롱','Macarón'],ca1:['당근 컵케이크','Cupcake'],ca2:['당근 조각 케이크','Porción de pastel'],ca3:['당근 2단 케이크','Pastel de 2 pisos']};
+function todayMenuId(){const ok=Object.keys(REC).filter(id=>REC[id].mast);const c=ok.length?ok:['ju1','ck1','ca1'];const day=Math.floor((Date.now()+9*3600000)/86400000);return c[day%%c.length]}
+function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}})();const J=k=>{try{return JSON.parse(LS.getItem(k)||'null')}catch(e){return null}};
+ const SV=["<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#5E3A27\" stroke=\"none\" d=\"M2.6 6.4c0-.6.3-1.1.9-1.3L8 3.1c.4-.2.8.1.8.5v13.5c0 .4-.2.7-.6.9l-4.6 2c-.5.2-1-.2-1-.7z\"></path><path fill=\"#5E3A27\" stroke=\"none\" d=\"M10 3.6c0-.4.4-.7.8-.5l3.6 1.7c.3.1.4.4.4.7v14.3c0 .4-.4.7-.8.5L10.4 18.6c-.3-.1-.4-.4-.4-.7z\"></path><path fill=\"#5E3A27\" stroke=\"none\" d=\"M16 5.4c0-.4.2-.7.6-.9l4-1.8c.4-.2.9.1.9.6v13.4c0 .6-.4 1.1-.9 1.3l-4 1.8c-.3.1-.6-.1-.6-.4z\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"2.8\" width=\"18.4\" height=\"18.4\" rx=\"5.2\" fill=\"#5E3A27\"></rect><path d=\"M7.2 8.2h5.2c0 3.6-1.7 6-5.4 7.6M16.2 6.6v11M16.2 11.6h2.6\" fill=\"none\" stroke=\"#F3FAF6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#5E3A27\" stroke=\"none\" d=\"M12 2.5c.4 0 .7.1 1 .4l8.1 7.1a1.35 1.35 0 0 1-1 2.4h-.3v7.8a1.6 1.6 0 0 1-1.6 1.6h-4v-5.4a2.2 2.2 0 0 0-4.4 0v5.4h-4a1.6 1.6 0 0 1-1.6-1.6v-7.8h-.3a1.35 1.35 0 0 1-1-2.4L11 2.9c.3-.3.6-.4 1-.4z\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20.5V11\" stroke=\"#3F3129\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"></path><path d=\"M12 12.2C12 7.6 8.6 5 3.8 5.2 3.8 9.8 7 12.4 12 12.2z\" fill=\"#3F3129\"></path><path d=\"M12 10.4c0-4 3-6.4 7.6-6.2 0 4.2-3 6.6-7.6 6.2z\" fill=\"#3F3129\"></path><path d=\"M3 20.6h18\" stroke=\"#3F3129\" stroke-width=\"2.2\" stroke-linecap=\"round\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.5 2.5l-1.8 7\" stroke=\"#5E3A27\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M6 8h12l-1.4 12.2A2 2 0 0 1 14.6 22H9.4a2 2 0 0 1-2-1.8z\" fill=\"#5E3A27\" stroke=\"none\"></path><circle cx=\"17.2\" cy=\"7.6\" r=\"2.6\" fill=\"none\" stroke=\"#5E3A27\" stroke-width=\"1.6\"></circle></svg>"];document.title=ko?'카페 · 한글란디아':'Café · Hangulandia';
+ const C=J('yoolmi-cafe')||{};const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();
+ const name=C.cafeName||(nick?(ko?nick+'의 카페':'Café de '+nick):(ko?'토순이 카페':'Café de Tosuni'));const lv=1+(C.exp|0);
+ const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
+ const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});return '<span>'+(ko?x[1]:x[2])+' <b>'+n+'</b></span>'}).join('');
+ let line='';try{const L=LS.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&LS.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const BZ=L==='LH'?1:(L==='SS'?2:3);const c=parseInt(LS.getItem('yoolmi-wm-'+L+'-w'+n+'-biz')||'0',10)||0;const r=BZ-c;
+  line=r>0?(ko?'오늘 영업 미션 <b>'+r+'번</b> 남았어요':'Misión de hoy: abre el café <b>'+r+(r>1?' veces':' vez')+'</b>'):(ko?'영업 미션 완료! 손님들이 또 기다려요':'¡Misión lista! Los clientes te esperan')}catch(e){}
+ const nv=[['Mapa.dc.html',SV[0],ko?'맵':'Mapa'],['Quiz.dc.html#words',SV[1],ko?'단어':'Palabras'],['Main.dc.html',SV[2],ko?'홈':'Inicio'],['Quiz.dc.html',SV[3],ko?'마을':'Pueblo'],['Cafe.dc.html?tab=1',SV[4],ko?'카페':'Café',1]];
+ const el=document.createElement('div');el.id='clb';
+ el.innerHTML='<div class="clb-in"><div class="clb-hd"><h1>'+esc(name)+'</h1><em>'+(ko?'카페':'Café')+' Lv.'+lv+'</em></div>'
+  +'<div class="clb-row"><div class="clb-pic"><img class="clb-h" src="media/cf-cafe-house.webp" alt=""><img class="clb-t" src="media/cf-t_idle.webp" alt=""></div>'
+  +'<div class="clb-board"><b>'+(ko?'오늘의 메뉴':'Menú del día')+'</b><img src="media/cf-m-'+tid+'.webp" alt=""'+(tok?'':' class="off"')+'><i>'+esc((MNAME[tid]||['',''])[ko?0:1])+'</i><u>'+(tok?(ko?'코인 2배':'Monedas x2'):(ko?'연구하면 코인 2배':'x2 al investigarla'))+'</u><s>'+(ko?'재고':'Stock')+'</s><div class="clb-sk">'+SK+'</div></div></div>'
+  +'<p class="clb-l">'+line+'</p><button type="button" class="clb-go">'+(ko?'입장하기':'Entrar')+'</button></div>'
+  +'<nav class="clb-nav">'+nv.map(x=>'<a href="'+x[0]+'"'+(x[3]?' aria-current="page" class="on"':'')+'>'+x[1]+'<span>'+x[2]+'</span></a>').join('')+'</nav>';
+ document.body.appendChild(el);document.getElementById('cafe').style.display='none';
+ el.querySelector('.clb-go').onclick=()=>{el.classList.add('going');setTimeout(()=>location.replace('Cafe.dc.html'),420)}}
+
 function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
 function fit(){const c=document.getElementById('cafe'),l=document.getElementById('lab');if(LAND){const s=Math.min(innerWidth/844,innerHeight/390),w=innerWidth/s,h=innerHeight/s;if(c){c.style.transform='scale('+s+')';c.style.width=w+'px';c.style.height=h+'px'}if(l){const s2=innerHeight/844;l.style.transform='scale('+s2+')';l.style.height='844px';l.style.left=((innerWidth-390*s2)/2)+'px'}}else{const s=innerWidth/390,h=innerHeight/s;[c,l].forEach(e=>{if(!e)return;e.style.transform='scale('+s+')';e.style.height=h+'px';e.style.left='0px'})}}
 addEventListener('resize',fit);
@@ -270,11 +292,36 @@ PAGE = """<!DOCTYPE html>
 <title>토순이 카페 · Café de Tosuni</title>
 <style>%s
 %s
-%s</style></head><body>
+%s
+#clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
+.clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:auto;transition:opacity .4s,transform .45s}
+#clb.going .clb-in{opacity:0;transform:scale(1.12)}
+.clb-hd{display:flex;align-items:center;gap:8px;margin:auto 0 18px}
+#clb h1{margin:0;font:700 27px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}
+.clb-hd em{font:800 12px 'Noto Sans KR';font-style:normal;color:#fff;background:#B0503A;border-radius:10px;padding:3px 8px}
+.clb-row{display:flex;align-items:flex-end;gap:10px;width:100%%;max-width:390px}
+.clb-pic{position:relative;flex:1;min-width:0;aspect-ratio:600/660;border-radius:24px;overflow:hidden}
+.clb-h{width:100%%;height:100%%;object-fit:cover;display:block}
+.clb-t{position:absolute;right:3%%;bottom:4%%;width:34%%;animation:clbw 2.4s ease-in-out infinite;transform-origin:50%% 100%%}
+@keyframes clbw{0%%,100%%{rotate:-3deg}50%%{rotate:3deg}}
+.clb-board{flex:none;width:118px;box-sizing:border-box;border-radius:14px;background:#4E6B58;border:5px solid #C99A63;padding:8px 6px 9px;color:#F4F1E4;display:flex;flex-direction:column;align-items:center;text-align:center}
+.clb-board b{font:700 14px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}
+.clb-board>img{width:58px;height:58px;object-fit:contain;margin:4px 0 0}.clb-board>img.off{opacity:.4}
+.clb-board i{font:700 12px 'Noto Sans KR';font-style:normal;line-height:1.25;word-break:keep-all}
+.clb-board u{margin-top:4px;text-decoration:none;font:800 11.5px 'Noto Sans KR';color:#FFE08A}
+.clb-board s{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(244,241,228,.45);width:100%%;text-decoration:none;font:700 11px 'Noto Sans KR';opacity:.8}
+.clb-sk{display:flex;flex-direction:column;gap:1px;margin-top:2px;font:500 11.5px 'Noto Sans KR'}.clb-sk b{font-weight:800;color:#fff}
+.clb-l{margin:22px 0 26px;font-size:16px;color:#6B5D52;text-align:center}.clb-l b{color:#B0503A}
+.clb-go{margin-top:auto;margin-bottom:4px;width:min(86vw,330px);height:56px;border:0;border-radius:28px;background:#E9875A;color:#fff;font:800 18px 'Noto Sans KR',sans-serif;cursor:pointer;flex:none}
+.clb-go:active{filter:brightness(.95)}
+.clb-nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#F3FAF6;border-top:1.3px solid #8A766B;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.clb-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;font:700 12.5px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129;text-decoration:none}
+.clb-nav a.on{background:#CDEBDD}
+</style></head><body>
 <div class="ph v" id="cafe"></div><div class="ph" id="lab"></div>
 <script>%s</script>
 <script>%s
-fit();if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
+fit();if(TABMODE){cafeLobby()}else if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
 <script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'));labLoading()}})();</script>
 </body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs)

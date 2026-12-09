@@ -453,7 +453,7 @@ function Cafe(root,mode){
   area.innerHTML=`<div class="card sv"><div class="svtop"><div><div class="svl">영업 중 · ${S.dt?S.dt.n:''}</div><div class="svn"><b>${done}</b> / ${n}명 서빙</div></div><div class="svc"><span class="cc"></span>+${S.earnedNow||0}${S.lost?`<small>-${S.lost}</small>`:''}</div></div>
    <div class="faces">${Array.from({length:n},(_,i)=>{const a=A[i];return a?`<span class="fc ${a.r||'wait'}"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}">${a.r==='ok'?'<i>✓</i>':a.r==='no'?'<i>✕</i>':''}</span>`:`<span class="fc empty"></span>`}).join('')}</div>
    ${S.combo>=2?`<div class="svcombo">콤보 ${S.combo} 이어지는 중!</div>`:''}</div>
-  <div class="card"><div class="ct">오늘의 메뉴</div>${[...S.sel].map(id=>{const m=MENU.find(x=>x.id===id);return `<div class="mrow"><img src="${m.img}"><div class="t">${mname(m)} <span class="stars2">${'★'.repeat(m.d)}</span><small>${m.kind}</small></div><span class="mc">${m.d>=2?'코인 ×1.5':'기본'}</span></div>`}).join('')}</div>
+  <div class="card"><div class="ct">오늘의 메뉴</div>${[...S.sel].map(id=>{const m=MENU.find(x=>x.id===id);return `<div class="mrow"><img src="${m.img}"><div class="t">${mname(m)} <span class="stars2">${'★'.repeat(m.d)}</span><small>${m.kind}</small></div><span class="mc">${(typeof todayMenuId==='function'&&m.id===todayMenuId())?'오늘의 메뉴 ×2':(m.d>=2?'코인 ×1.5':'기본')}</span></div>`}).join('')}</div>
   ${mode==='v'?'<div class="today">손님 머리 위 말풍선을 눌러 주문을 받아요</div>':''}`}
  // ---------- shop ----------
  function card(o){return `<div class="it ${o.own?'own':''} ${o.lock?'lock':''}"><div class="im">${o.im}</div><div class="nm">${o.nm}</div>${o.ds?`<div class="ds">${o.ds}</div>`:''}<div class="fx">${o.fx}</div><button class="buy ${!o.own&&!o.lock&&S.coins<o.cost?'no':''}" data-k="${o.k}">${o.own?o.ownT||'완료':o.lock?o.lockT:`<span class="cc s"></span>${o.cost}`}</button></div>`}
@@ -495,7 +495,7 @@ function Cafe(root,mode){
   const groups=[['ju','주스 칸','글자'],['ck','쿠키 칸','단어'],['ca','케이크 칸','문장']];
   const cell=m=>{const out=m.ok&&m.sk<=0,keep=keeper(m),lv=m.ok?(keep?1:m.sk/m.mx):0;
    return `<div class="fi ${!m.ok?'lock':out?'out':''} ${S.sel.has(m.id)?'sel':''}" data-id="${m.id}">${S.sel.has(m.id)?'<span class="tag2">오늘 팔아요</span>':''}
-    <img src="${m.img}"><b class="fn">${mname(m)}</b><span class="adds">${ADD[m.id.slice(0,2)][m.d].map((a,i,arr)=>`<i class="${i===arr.length-1&&i>0?'nw':''}">${i?'+':''}${a}</i>`).join('')}</span><span class="stars2">${DN[m.d]} ${'★'.repeat(m.d)}</span>
+    <img src="${m.img}"><b class="fn">${mname(m)}</b>${(typeof todayMenuId==='function'&&m.id===todayMenuId())?'<span style="display:block;margin:1px auto 0;font:800 10.5px Noto Sans KR,sans-serif;color:#B0503A">오늘의 메뉴 · 코인 ×2</span>':''}<span class="adds">${ADD[m.id.slice(0,2)][m.d].map((a,i,arr)=>`<i class="${i===arr.length-1&&i>0?'nw':''}">${i?'+':''}${a}</i>`).join('')}</span><span class="stars2">${DN[m.d]} ${'★'.repeat(m.d)}</span>
     <span class="stock">${!m.ok?'연구 전':out?'재고 없음':keep?'직원이 관리':`재고 ${m.sk}`}</span>
     ${m.ok&&!out&&!keep?`<span class="gauge"><i class="${lv<=.25?'low':''}" style="width:${lv*100}%"></i></span>`:''}
     ${!m.ok||out?`<button class="go">${!m.ok?'연구하러 가기':'재료 채우기'}</button>`:''}</div>`};
@@ -553,7 +553,7 @@ function Cafe(root,mode){
  function tosOut(x,y,done){tosPath([{...W1,h:24,z:120},{...W2,h:21,z:zY(W2.y)},{x,y,h:20,z:zY(Math.max(y,W2.y))}],done)}
  function tosHome(done){tosPath([{...W2,h:21},{...W1,h:24,z2:120},{...HOME,h:26,z:120}],done)}
  const staffBonus=m=>{const L=stLv(stOf(m));return L?L.b||0:0};
- const price=g=>g.yo?Math.round(30*(1+bonus()/100)):Math.round(g.G.coin*(g.m.d>=2?1.5:1)*(g.sp?2:1)*(1+(bonus()+staffBonus(g.m))/100))+(g.re?2:0);
+ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):Math.round(g.G.coin*(g.m.d>=2?1.5:1)*(g.sp?2:1)*(typeof todayMenuId==='function'&&g.m&&g.m.id===todayMenuId()?2:1)*(1+(bonus()+staffBonus(g.m))/100))+(g.re?2:0);
  const penalty=g=>g.yo||g.re?0:Math.max(1,Math.floor(price(g)/2));
  const comboBonus=c=>(c>=5?3:c>=3?1:0)+(c>=3&&setOn('bunsik')?1:0);
  function order(g){if(S.busy||g.gone)return;S.busy=true;g.taken=1;g.pt&&g.pt.remove();const Q=g.Q||makeQ(g.m),pk=[],used=new Set();sheet.classList.add('on');
