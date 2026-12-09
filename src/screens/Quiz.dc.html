@@ -1781,6 +1781,7 @@ var RCSS='.vrm{position:fixed;left:0;right:0;top:0;bottom:0;padding-bottom:env(s
 +'.hz-LH .hz-row{gap:0;padding-top:6px}.hz-LH .hz-row:before{display:none}.hz-LH .hz-it,.hz-LH .hz-it:nth-child(2){background:none;border:0;padding:0;margin:0;border-radius:0}.hz-LH .hz-it:before{display:none}.hz-LH .hz-it .hz-a{transform-origin:50% 5%}.hz-LH .hz-n{left:12%;right:12%;top:40%;bottom:12%;transform:rotate(-4deg);font-size:13.5px}.hz-LH .hz-it.bag{animation:none}.hz-LH .hz-it.bag .hz-a{margin-top:8%}'
 +'.hz-SS .hz-row{align-items:end}.hz-SS .hz-it .hz-a{width:78%}.hz-SS .hz-n{left:24%;right:24%;top:63%;bottom:14%;font-size:11px;line-height:1.1}.hz-SS .hz-it.bag .hz-a{width:84%;margin-top:40%}'
 +'.hz-GE .hz-row{align-items:end}.hz-GE .hz-it .hz-a{width:72%}.hz-GE .hz-it.bag .hz-a{width:56%}'
++'.hz-zz{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 10%;padding:0 6%;margin:6px -4px 4px}.hz-zz svg{position:absolute;left:0;right:0;top:4px;width:100%;height:72px;pointer-events:none}.hz-zz .hz-it{animation:none;position:relative;z-index:1}.hz-zz.dn .hz-it:nth-child(2){transform:rotate(3deg);margin-top:4px}.hz-zz.dn .hz-it:nth-child(3){transform:rotate(7deg);margin-top:30px}.hz-zz.up .hz-it:nth-child(2){transform:rotate(-7deg);margin-top:30px}.hz-zz.up .hz-it:nth-child(3){transform:rotate(-3deg);margin-top:4px}.hz-zz .hz-a img.hz-pic{position:absolute;left:31%;top:38%;width:38%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;transform:rotate(-4deg)}.hz-zz .hz-n2{font-size:14px}.hz-zz .bag .hz-a{margin-top:8%}'
 +'@media (prefers-reduced-motion:reduce){.hz-LH .hz-it{animation:none}}'
 +'@media (prefers-reduced-motion:reduce){.vrm,.vrm-sh{animation:none}}';
 var HOUSE={LH:['텐트 안','En la carpa'],SS:['나무집 안','En la casa del árbol'],GE:['꽃집 안','En la casita']};
@@ -1800,10 +1801,12 @@ function openRoom(c,ko){var L=LG();if(!L||!L.vocData){zoneGo(c);return}if(!D.get
   // 집마다 다른 진열: 텐트=빨랫줄 카드, 나무집=화분 선반, 꽃집=유리 진열장
   var its=r.gis.filter(function(gi){return st(c,gi).p<100}).map(function(gi){var s=st(c,gi),nm=esc(ko?s.g[2]:s.g[3]),cnt=s.n+(ko?'단어':' palabras'),b=s.bag?'-e':'';
    // 진행은 배낭에서만: 집에서는 '담을 수 있다 / 배낭에 있다(빈자리)' 두 상태만
-   var art='<span class="hz-a"><img src="media/hi-'+c+b+'.webp?v=1" alt="">'+(!s.bag&&c!=='GE'?'<b class="hz-n">'+nm+'</b>':'')+'</span>';
+   var art='<span class="hz-a"><img src="media/hi-'+c+b+'.webp?v=1" alt="">'+(c==='LH'?(!s.bag&&s.img?'<img class="hz-pic" src="'+esc(s.img)+'" alt="">':''):(!s.bag&&c!=='GE'?'<b class="hz-n">'+nm+'</b>':''))+'</span>';
+   if(c==='LH')return '<button type="button" class="hz-it'+(s.bag?' bag':'')+'" data-gi="'+gi+'" aria-label="'+nm+'">'+art+'<b class="hz-n2'+(s.bag?' o':'')+'">'+nm+'</b><small>'+(s.bag?(ko?'배낭에 있어요':'En tu mochila'):cnt)+'</small></button>';
    var sub=s.bag?'<small>'+(ko?'배낭에 있어요':'En tu mochila')+'</small>':(c==='GE'?'<b class="hz-n2">'+nm+'</b>':'')+'<small>'+cnt+'</small>';
    return '<button type="button" class="hz-it'+(s.bag?' bag':'')+'" data-gi="'+gi+'" aria-label="'+nm+'">'+art+sub+(s.bag?'<b class="hz-n2 o">'+nm+'</b>':'')+'</button>'});
-  var rows='';for(var k=0;k<its.length;k+=3)rows+='<div class="hz-row">'+its.slice(k,k+3).join('')+'</div>';
+  var rows='';if(c==='LH'){for(var k=0,ln=0;k<its.length;k+=2,ln++){var dn=ln%2===0;rows+='<div class="hz-zz'+(dn?' dn':' up')+'"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="'+(dn?'M-2 6 Q50 14 102 30':'M-2 30 Q50 14 102 6')+'" fill="none" stroke="#B38A62" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'+its.slice(k,k+2).join('')+'</div>'}}
+  else for(var k=0;k<its.length;k+=3)rows+='<div class="hz-row">'+its.slice(k,k+3).join('')+'</div>';
   h+=(c==='GE'?'<div class="hz-case">'+rows+'</div>':rows)});
   body.innerHTML=h}
  function search(qv){qv=qv.trim().toLowerCase();if(!qv){render();return}var h='',n=0;['LH','SS','GE'].forEach(function(c2){(D0[c2]||[]).forEach(function(g,gi){var hits=g[5].filter(function(w){return (w[0]+' '+w[1]+' '+(w[2]||'')).toLowerCase().indexOf(qv)>=0});if(!hits.length||n>=40)return;n++;var s=st(c2,gi);h+='<button type="button" class="vrm-r vrm-mk" data-gi="'+gi+'" data-c="'+c2+'"><span class="vrm-dt" style="background:conic-gradient(#F2A65A '+s.p+'%,#EDE3D3 0)"></span><span>'+esc(ko?g[2]:g[3])+'<br><small style="margin:0">'+hits.slice(0,3).map(function(w){return esc(w[0])+' · '+esc(w[1])}).join(', ')+'</small></span><small>'+({LH:ko?'씨앗':'Semilla',SS:ko?'새싹':'Brote',GE:ko?'꽃잎':'Pétalo'})[c2]+'</small></button>'})});
