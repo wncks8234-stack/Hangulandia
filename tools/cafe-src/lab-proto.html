@@ -102,6 +102,8 @@ button{font-family:inherit;color:inherit}
 · 시안이라 당근 60개로 시작해요.
 </div></div>
 <script>
+function wmAdd(sfx){try{const ls=localStorage,L=ls.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
+
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
 const syl=(c,v)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28);
 const pick=a=>a[Math.floor(Math.random()*a.length)];const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -191,7 +193,7 @@ function make(r,ok){const mach=$('.mach'),st=$('.stage'),tz=$('.tz');
   const fs=$(`.fs[data-d="${r.d}"]`),fr=$('.fridge');
   requestAnimationFrame(()=>{f.style.left=(fs.offsetLeft+fr.offsetLeft+4)+'px';f.style.top=(fs.offsetTop+fr.offsetTop)+'px';f.style.transform='scale(.7)'});
   setTimeout(()=>{f.remove();fr.classList.remove('open');void fr.offsetWidth;fr.classList.add('open')},850)},600)}
-function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;
+function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;if(typeof wmAdd==='function')wmAdd('lab');
  if(!r.mast){r.learn=Math.min(10,r.learn+ok);if(r.learn>=10){r.mast=true;master=true;add=MAX[r.d]}}
  else add=Math.min(MAX[r.d]-r.stock,Math.round(MAX[r.d]*ok/5));
  const before=r.stock;r.stock=Math.min(MAX[r.d],r.stock+add);
