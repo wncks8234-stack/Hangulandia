@@ -136,7 +136,7 @@ noZoom(document);
       sk.style.cssText = 'position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:rgba(30,20,14,.55);color:#fff;font:700 16px/1 Yoolmi Hand,system-ui,sans-serif;letter-spacing:.02em;display:none;align-items:center;gap:6px;opacity:0;transition:opacity .4s ease;cursor:pointer;z-index:3';
       sk.innerHTML = (es ? 'Saltar' : '건너뛰기') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
       sk.addEventListener('click', function(e){ e.stopPropagation(); introClose(); });
-      var skOn = function(){ if (sk.style.display !== 'none') return; sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); }; if (tries >= 1) skOn(); vid.addEventListener('timeupdate', function(){ if ((vid.currentTime || 0) >= 5) skOn(); });
+      var skOn = function(){ if (sk.style.display !== 'none') return; sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); }; if (tries >= 1) skOn(); vid.addEventListener('timeupdate', function(){ if ((vid.currentTime || 0) >= 3) skOn(); });
     }
     onDone = opt.onDone || null;
     var snd = document.createElement('button'); snd.type = 'button';
