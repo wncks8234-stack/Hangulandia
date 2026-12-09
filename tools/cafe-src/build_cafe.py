@@ -272,7 +272,7 @@ function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')
   +'<div class="clb-board"><b>'+(ko?'오늘의 메뉴':'Menú del día')+'</b><img src="media/cf-m-'+tid+'.webp" alt=""'+(tok?'':' class="off"')+'><i>'+esc((MNAME[tid]||['',''])[ko?0:1])+'</i><u>'+(tok?(ko?'코인 2배':'Monedas x2'):(ko?'연구하면 코인 2배':'x2 al investigarla'))+'</u><s>'+(ko?'재고':'Stock')+'</s><div class="clb-sk">'+SK+'</div></div></div>'
   +'<p class="clb-l">'+line+'</p><button type="button" class="clb-go">'+(ko?'입장하기':'Entrar')+'</button></div>'
   +'<nav class="clb-nav">'+nv.map(x=>'<a href="'+x[0]+'"'+(x[3]?' aria-current="page" class="on"':'')+'>'+x[1]+'<span>'+x[2]+'</span></a>').join('')+'</nav>';
- document.body.appendChild(el);document.getElementById('cafe').style.display='none';
+ document.body.appendChild(el);document.getElementById('cafe').style.display='none';const zf=()=>{const w=innerWidth,h=innerHeight;if(!w||!h)return;let z=w/390;if(h/z<680)z=h/680;el.style.zoom=z};zf();addEventListener('resize',zf);
  el.querySelector('.clb-go').onclick=()=>{el.classList.add('going');setTimeout(()=>location.replace('Cafe.dc.html'),420)}}
 
 function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
