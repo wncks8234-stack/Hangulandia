@@ -470,7 +470,7 @@ noZoom(document);
     cur = C; cd.__hlTsnC = C; return C; };
   var eligible = function(){ /* owner 2026-12-07: 맵·마을에서도 한글란디아 AI를 두루마리로 */ try {
     var cw = FR().contentWindow, cd = cw.document, p = cw.location.pathname;
-    if (!/Mapa\.dc\.html/.test(p)) return false; /* owner 2026-12-08: AI는 홈·맵에서만 (카페·단어 탐험엔 없음) */
+    return false; /* owner 2026-12-10: 맵에서도 AI 두루마리 없음 (홈에만). 다른 화면은 미션 완료 말풍선(aiPing)만 */
     if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
     if (/Mapa/.test(p) && cd.documentElement.getAttribute('data-tsn') === '0') return false;
     if (/[?&]diary=1/.test(cw.location.search)) return false;
@@ -504,3 +504,24 @@ noZoom(document);
     wr.style.display = ''; var p = lastPos || { l: 2, t: 150 }; var gg = J('yoolmi-tsn-geo'); var y2 = parseFloat(LS.getItem('yoolmi-tsn-y2')); if (gg && gg.b >= gg.a && !isNaN(y2)) p = { l: p.l, t: Math.round(gg.a + (gg.b - gg.a) * Math.max(0, Math.min(1, y2))) }; if (!wr._drag) wr.style.top = p.t + 'px'; wr.style.left = Math.max(0, p.l - 2) + 'px'; };
   setInterval(render, 400); W.__hlTsnRender = function(){ try { var w0 = FR().contentWindow; if (!w0.__hlTsnPh) { w0.__hlTsnPh = 1; w0.addEventListener('pagehide', function(){ try { LS.setItem('yoolmi-tsn-open', '0'); } catch(e){} }); } } catch(e){} setTimeout(render, 30); }; /* owner 2026-12-06: moving to another screen folds the scroll */
 } catch(e){} })();
+
+/* owner 2026-12-10: 미션을 하고 다른 화면으로 넘어가면 한글란디아 AI가 2~3초 말풍선으로 칭찬 (홈·3D 카페 게임 중엔 안 뜸) */
+(function aiPing(){ var W = window, LS = W.localStorage, pend = null;
+  var K = [[/^yoolmi-qc-/, '퀴즈 텃밭', 'Huerto'], [/^yoolmi-wm-.*-lab$/, '레시피 연구', 'Laboratorio'], [/^yoolmi-wm-.*-biz$/, '카페 영업', 'Café'], [/^yoolmi-book-/, '그림책', 'Libros'], [/^yoolmi-wr-/, '글자 쓰기', 'Escritura'], [/^yoolmi-v3-/, '단어 탐험', 'Palabras']];
+  var sz = function(v){ if (v == null) return 0; var n = parseFloat(v); if (!isNaN(n) && /^[\d.]+$/.test(v)) return n; try { var j = JSON.parse(v); if (Array.isArray(j)) return j.length; if (j && typeof j === 'object') return Object.keys(j).length; } catch(e){} return v.length; };
+  var path = function(){ try { var f = document.getElementById('hl-f'); return f.contentWindow.location.pathname + f.contentWindow.location.search; } catch(e){ return ''; } };
+  W.addEventListener('storage', function(e){ try { if (!e.key) return; for (var i = 0; i < K.length; i++) { if (K[i][0].test(e.key) && sz(e.newValue) > sz(e.oldValue)) { pend = { k: K[i], at: path(), t: Date.now() }; return; } } } catch(x){} });
+  setInterval(function(){ try { if (!pend) return; if (Date.now() - pend.t > 30 * 60000) { pend = null; return; } var p = path(); if (!p || p === pend.at) return;
+    if (/Main\.dc\.html/.test(p)) { pend = null; return; } if (/Cafe\.dc\.html/.test(p) && !/[?&](tab|lab)=1/.test(p)) return;
+    var cd = document.getElementById('hl-f').contentWindow.document; if (!cd || !cd.body || cd.readyState !== 'complete') return;
+    var k = pend.k; pend = null; var ko = (LS.getItem('yoolmi-lang') || 'es') === 'ko';
+    var old = cd.getElementById('hl-aip'); if (old) old.remove();
+    var b = cd.createElement('button'); b.id = 'hl-aip'; b.type = 'button';
+    b.setAttribute('style', "position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-140%);z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:9px 16px 9px 9px;border-radius:999px;border:1.6px solid #8A766B;background:#FFFBF3;color:#3F3129;font:700 14px 'Noto Sans KR',sans-serif;text-align:left;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.3,.4,1)");
+    b.innerHTML = '<span style="flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FFE3B8,#F6C3D0);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg></span><span><b style="display:block;font-family:\'Yoolmi Hand\',\'Noto Sans KR\',sans-serif;font-size:15px">' + (ko ? k[1] + ' 미션을 했어요!' : '¡Misión de ' + k[2] + '!') + '</b><small style="display:block;font-size:12px;color:#C07A2C">' + (ko ? '햇빛이 모였어요 · 눌러서 미션 보기' : 'Ganaste sol · toca para ver') + '</small></span>';
+    b.onclick = function(){ try { (W.__hlGo || function(u){ document.getElementById('hl-f').contentWindow.location.replace(u); })('Main.dc.html'); } catch(e){} };
+    cd.body.appendChild(b); requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.transform = 'translate(-50%,0)'; }); });
+    try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){}
+    setTimeout(function(){ b.style.transform = 'translate(-50%,-140%)'; setTimeout(function(){ b.remove(); }, 500); }, 3200);
+  } catch(e){} }, 600);
+})();
