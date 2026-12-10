@@ -332,7 +332,7 @@ noZoom(document);
     fr.addEventListener('load', function(){ onLoad(fr); }); try { W.__hlOnNewFrame && W.__hlOnNewFrame(fr); } catch(e){} return fr; }
   function swapTo(fr){ var cur = F(); if (fr === cur) { afterShow(fr); return; }
     if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; setHidden(cur, true); }
-    fr.id = 'hl-f'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); }
+    fr.id = 'hl-f'; /* owner 2026-12-10: 화면 전환 때 새 화면이 자리 잡은 뒤 부드럽게 나타나기 (맵 위치 튐·단어 탐험 버퍼링·홈 AI 버벅임 가림) */ clearTimeout(fr.__fadeT); fr.style.transition = 'none'; fr.style.opacity = '0'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); var fk = fr.__key || ''; fr.__fadeT = setTimeout(function(){ fr.style.transition = 'opacity .22s ease'; fr.style.opacity = '1'; }, /Mapa/.test(fk) ? 220 : (/Main/.test(fk) ? 380 : 160)); }
   function afterShow(fr){ try { W.__hlScene('main'); } catch(e){}
     if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
     try { var d = fr.contentDocument; if (d && d.title) document.title = d.title; } catch(e){}
