@@ -155,7 +155,7 @@
       var serverAt = r.state_at ? Date.parse(r.state_at) : 0;
       var changed = false;
       if (r.state && (!mine || serverAt > localAt)) { applyState(r.state); changed = true; }
-      if (!r.state && !LS.getItem('yoolmi-auth')) {
+      if (!LS.getItem('yoolmi-auth')) {  /* owner 2026-12-11: 로그인돼 있는데 서버 기록에 로그인 표시가 없으면(초기화 등) 다시 로그인 버튼이 뜨지 않게 */
         LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
         changed = true;
       }
