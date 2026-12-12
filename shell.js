@@ -240,7 +240,7 @@ noZoom(document);
   W.__hlBgm = { start: start, stop: stop, gesture: gesture, isOn: isOn, playing: function(){ return !!P || !!(ari && !ari.paused); } };
   W.addEventListener('pagehide', function(){ save(!!P); });
   document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else if (isOn()) { ac.resume(); if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
-  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') stop(); else start(); } if (e && e.key === 'yoolmi-bgm-vol') bgmRamp(0.3); });
+  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') { stop(); scStop(); } else { start(); if (SC.cur !== 'main') scPlay(SC.cur); } } if (e && e.key === 'yoolmi-bgm-vol') bgmRamp(0.3); });
   W.__hlVol = function(){ bgmRamp(0.3); };
   document.addEventListener('pointerdown', gesture);
   /* tap sound (synthesised "tok" droplet), follows the music switch */
