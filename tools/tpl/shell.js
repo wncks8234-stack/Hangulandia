@@ -366,7 +366,8 @@ noZoom(document);
   var warmQ = ['Mapa.dc.html', 'Quiz.dc.html', 'Quiz.dc.html#words', 'Carta.dc.html'], warmOn = false;
   function warmNext(){ try {
       if (!warmQ.length) return; var cur = F(); var sp0 = document.getElementById('hl-sp'); if (!cur || !cur.__ready || (sp0 && !sp0.classList.contains('out')) || document.getElementById('hl-story')) { setTimeout(warmNext, 400); return; }
-      if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') { setTimeout(warmNext, 4000); return; }
+      /* owner 2026-12-13: map is the first place a new student taps, so warm it even during the home tour (after a short pause); the rest still wait */
+      if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done' && !(warmQ[0] === 'Mapa.dc.html' && (W.__hlMapWait = (W.__hlMapWait || 0) + 1) > 6)) { setTimeout(warmNext, warmQ[0] === 'Mapa.dc.html' ? 500 : 4000); return; }
       if (LS.getItem('yoolmi-onb-flow')) { setTimeout(warmNext, 4000); return; }
       var u = warmQ.shift(), U = abs(u), k = keyOf(U);
       if (frames[k] || !U) { warmNext(); return; }
