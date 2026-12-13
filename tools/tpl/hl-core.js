@@ -108,9 +108,15 @@
     try { var d0 = f.contentDocument; if (d0 && d0.readyState === 'complete' && /\.dc\.html$/.test(f.contentWindow.location.pathname)) onFrame(); } catch (e) {}
   }
 
-  /* ---------- 4) login + server sync ---------- */
-  var sb = null, user = null, pendingReload = false, lastSent = '', pushing = false, timer = 0;
-  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  /* ---------- 4) login + server sync ----------
+     2026-12-13 v2: only the keys that changed since the last sync are sent (save_state_v2).
+     If another phone saved in between, the server merges (progress keys grow, other keys: newest wins)
+     and sends the merged state back. Carrots travel as "how much this phone changed them".
+     No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
+     at most once per 20 s, plus when the app is hidden or closed (battery). */
+  var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
+  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
     for (var i = 0; i < LS.length; i++) {
@@ -120,11 +126,24 @@
     }
     return o;
   }
-  function applyState(state) {
+  function strip(st) { var o = {}; Object.keys(st || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !PROT[k] && typeof st[k] === 'string') o[k] = st[k]; }); return o; }
+  function getBase() { try { return JSON.parse(LS.getItem('hl-sync-base') || 'null'); } catch (e) { return null; } }
+  function setBase(o) { try { LS.setItem('hl-sync-base', JSON.stringify(o || {})); } catch (e) {} }
+  function coinsNow() { return parseInt(LS.getItem('yoolmi-coins') || '0', 10) || 0; }
+  function coinsBase() { var v = LS.getItem('hl-sync-coins'); return v == null ? null : (parseInt(v, 10) || 0); }
+  function setCoins(server, extra) { LS.setItem('yoolmi-coins', String(Math.max(0, server + (extra || 0)))); LS.setItem('hl-sync-coins', String(server)); }
+  function diff() {
+    var snap = snapshot(), base = getBase() || {}, set = {}, del = [], n = 0;
+    Object.keys(snap).forEach(function (k) { if (!PROT[k] && base[k] !== snap[k]) { set[k] = snap[k]; n++; } });
+    Object.keys(base).forEach(function (k) { if (!(k in snap) && !PROT[k]) { del.push(k); n++; } });
+    return { snap: snap, set: set, del: del, n: n };
+  }
+  /* keepProt: a server state never carries carrots/paid, so keep this phone's copy until the server values arrive */
+  function applyState(state, keepProt) {
     var keep = {};
-    for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || ''; if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k)) keep[k] = 1; }
+    for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || ''; if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k])) keep[k] = 1; }
     Object.keys(keep).forEach(function (k) { LS.removeItem(k); });
-    Object.keys(state || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && typeof state[k] === 'string') LS.setItem(k, state[k]); });
+    Object.keys(state || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k]) && typeof state[k] === 'string') LS.setItem(k, state[k]); });
     LS.setItem('yoolmi-data-v', String(LATEST));
   }
   /* class from the student's enrollment (LH/SS/GE): the app opens at that level by itself (owner 2026-12-05) */
@@ -138,58 +157,87 @@
       LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
     } catch (e) {}
   }
-  function applyAuthority(r) {
-    if (typeof r.carrots === 'number') LS.setItem('yoolmi-coins', String(r.carrots));
-    if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
-    applyClass(r);
-  }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }
   function reloadFrame() { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
+  function prune() {
+    /* daily counters ('…-d20261213') are only read for today: drop the ones older than yesterday (owner 2026-12-13 데이터 정리). 'qok-d' days stay: the report counts study days. */
+    var y = new Date(Date.now() + 9 * 3600000 - 86400000), cut = y.getUTCFullYear() * 10000 + (y.getUTCMonth() + 1) * 100 + y.getUTCDate(), rm = [];
+    for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || '', m = /^yoolmi-(?:coins-d|life-ad-d|life-d|sent-d|sent-g|qd-|vkc-[a-z]+-)(\d{8})$/.exec(k); if (m && +m[1] < cut) rm.push(k); }
+    rm.forEach(function (k) { LS.removeItem(k); });
+  }
 
   function pull() {
     return sb.rpc('get_my_state').then(function (res) {
       if (res.error) throw res.error;
       var r = res.data || {};
       var mine = LS.getItem('hl-sync-uid') === user.id;
-      var localAt = Number(LS.getItem('hl-sync-at')) || 0;
-      var serverAt = r.state_at ? Date.parse(r.state_at) : 0;
+      var ts = LS.getItem('hl-sync-ts') || '', sts = r.state_ts || '';
       var changed = false;
-      if (r.state && (!mine || serverAt > localAt)) { applyState(r.state); changed = true; }
-      if (!LS.getItem('yoolmi-auth')) {  /* owner 2026-12-11: 로그인돼 있는데 서버 기록에 로그인 표시가 없으면(초기화 등) 다시 로그인 버튼이 뜨지 않게 */
-        LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
-        changed = true;
+      if (!mine) {
+        if (r.state) { applyState(r.state); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); changed = true; }
+        else { setBase({}); LS.removeItem('hl-sync-ts'); LS.setItem('hl-sync-coins', '0'); }   /* first sign-in: this phone's record (and carrots) go up once */
+        LS.setItem('hl-sync-uid', user.id);
+      } else {
+        /* old builds kept only 'hl-sync-at': start with an empty base, so the first v2 save sends everything once and the server merges */
+        if (coinsBase() == null) setCoins(typeof r.carrots === 'number' ? r.carrots : coinsNow(), 0);
+        if (getBase() == null) setBase({});
+        if (sts && sts !== ts) {
+          var d = diff();
+          if (d.n || coinsNow() !== coinsBase()) return push(true).then(function () { return afterPull(r, false); });   /* both phones changed: let the server merge */
+          applyState(r.state || {}, true); setBase(strip(r.state || {})); LS.setItem('hl-sync-ts', sts); changed = true;
+        }
+        if (coinsNow() === coinsBase() && typeof r.carrots === 'number' && r.carrots !== coinsNow()) { setCoins(r.carrots, 0); changed = true; }
       }
-      if (r.state) applyAuthority(r);
-      else { if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); applyClass(r); }  // first sync: upload this device's carrots, server decides
-      LS.setItem('hl-sync-uid', user.id);
-      if (serverAt) LS.setItem('hl-sync-at', String(serverAt));
-      lastSent = r.state ? JSON.stringify(snapshot()) : '';
-      if (changed && frameShown()) reloadFrame();
-      flushErr();
+      return afterPull(r, changed);
     });
   }
-  function push(force) {
-    if (!sb || !user || pushing) return;
-    if (LS.getItem('hl-sync-uid') !== user.id) return;
-    var snap = snapshot(), js = JSON.stringify(snap);
-    if (!force && js === lastSent) return;
-    pushing = true;
-    sb.rpc('save_state', { p_data: snap, p_client_ver: HL.ver }).then(function (res) {
-      pushing = false;
-      if (res.error) { report('save_state: ' + res.error.message, 'core'); return; }
-      var r = res.data || {};
-      lastSent = js;
-      if (r.state_at) LS.setItem('hl-sync-at', String(Date.parse(r.state_at)));
-      var before = LS.getItem('yoolmi-coins');
-      applyAuthority(r);
-      if (before !== LS.getItem('yoolmi-coins')) lastSent = '';
-    }, function (e) { pushing = false; });
+  function afterPull(r, changed) {
+    if (!LS.getItem('yoolmi-auth')) {  /* owner 2026-12-11: 로그인돼 있는데 서버 기록에 로그인 표시가 없으면(초기화 등) 다시 로그인 버튼이 뜨지 않게 */
+      LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
+      changed = true;
+    }
+    if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    applyClass(r);
+    if (changed && frameShown()) reloadFrame();
+    flushErr();
   }
+  function push(force) {
+    if (!sb || !user) return Promise.resolve();
+    if (pushing) return pushing;
+    if (LS.getItem('hl-sync-uid') !== user.id) return Promise.resolve();
+    var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn;
+    if (!d.n && cn === cb && !force) return Promise.resolve();
+    clearTimeout(dirtyT); dirtyT = 0;
+    pushing = sb.rpc('save_state_v2', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_client_ver: HL.ver }).then(function (res) {
+      pushing = null;
+      if (res.error) { report('save_state_v2: ' + res.error.message, 'core'); return; }
+      var r = res.data || {};
+      var base = getBase() || {};
+      Object.keys(d.set).forEach(function (k) { base[k] = d.set[k]; });
+      d.del.forEach(function (k) { delete base[k]; });
+      if (r.state && typeof r.state === 'object') {
+        /* another phone saved too: take the merged record, but keep what this phone changed while we were waiting */
+        var now = snapshot(), during = {};
+        Object.keys(now).forEach(function (k) { if (now[k] !== d.snap[k]) during[k] = now[k]; });
+        var st = strip(r.state), next = Object.assign({}, st, during), vis = false;
+        Object.keys(next).forEach(function (k) { if (next[k] !== now[k]) vis = true; });
+        Object.keys(now).forEach(function (k) { if (!PROT[k] && !(k in next)) vis = true; });
+        applyState(next, true); base = st;
+        if (vis && frameShown()) reloadFrame();
+      }
+      setBase(base);
+      if (r.state_at) LS.setItem('hl-sync-ts', r.state_at);
+      if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - cn);
+      if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    }, function (e) { pushing = null; });
+    return pushing;
+  }
+  function soon() { if (!dirtyT) dirtyT = setTimeout(function () { dirtyT = 0; push(false); }, 20000); }
   function startSync() {
-    clearInterval(timer);
-    timer = setInterval(function () { push(false); }, 15000);
+    W.addEventListener('storage', function (e) { if (!e.key || (e.key.indexOf('yoolmi-') === 0 && !DEVICE.test(e.key))) soon(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) push(false); else if (user) pull().catch(function () {}); });
     W.addEventListener('pagehide', function () { push(false); });
+    if (diff().n) soon();
   }
 
   var AUTH = W.__hlAuth = {
@@ -202,7 +250,7 @@
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
     signOut: function () {
-      var fin = function () { applyState({}); LS.removeItem('hl-sync-uid'); LS.removeItem('hl-sync-at'); location.replace(location.pathname); };
+      var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
       if (!sb) { fin(); return Promise.resolve(); }
       push(true);
       return sb.auth.signOut().then(fin, fin);
@@ -224,7 +272,7 @@
       return sb.rpc('delete_my_account').then(function (res) {
         if (res.error) throw res.error;
         return sb.auth.signOut().catch(function () {}).then(function () {
-          applyState({}); LS.removeItem('hl-sync-uid'); LS.removeItem('hl-sync-at'); LS.removeItem('yoolmi-auth');
+          applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins', 'yoolmi-auth'].forEach(function (k) { LS.removeItem(k); });
           location.replace(location.pathname);
         });
       });
@@ -262,6 +310,7 @@
   }
 
   try { migrate(); } catch (e) {}
+  try { prune(); } catch (e) {}
   watchFrame();
   try { initAuth(); } catch (e) { report('init: ' + e.message, 'core'); }
 

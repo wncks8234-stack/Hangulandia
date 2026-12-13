@@ -1,25 +1,38 @@
 // End-to-end test of hl-core.js (login, pull/push sync, server-owned carrots and paid status, account deletion,
-// version guard) against an in-memory mock of the Supabase functions with the same rules as the SQL migration.
+// version guard) against an in-memory mock of the Supabase functions with the same rules as the SQL migration (save_state_v2: changed keys only, two-phone merge).
 // usage: HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.js
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', '..', '.build', 'out');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
-const CAP = 60, IMPORT_CAP = 500, UID = 'aaaaaaaa-1111-4111-8111-111111111111';
-const DB = { state: null, at: null, carrots: 0, earned: 0, paid: false, deleted: false, errors: [] };
-let verOverride = null;
-
+const UID = 'aaaaaaaa-1111-4111-8111-111111111111';
+const DB = { state: null, at: null, carrots: 0, grant: 0, paid: false, deleted: false, errors: [], v2: 0, lastSet: null };
+let verOverride = null, tick = 0;
+const PROT = ['yoolmi-coins', 'yoolmi-paid', 'yoolmi-pay', 'yoolmi-chat-ban', 'yoolmi-chat-strike'];
+const GROW = /^yoolmi-(tg-|v3-|v3g-|v3q-|hw-|qwater-|qc-|qm-|wm-|book-|wr-|tut-|tour|level$|owned$|souvenirs$|postcards$|map-restored$|vw-tools$|dia-words$|grad|planted|map-plant|qok-d)/;
+// same rules as supabase/migrations/20261213000001_save_state_v2.sql
+function mergeJ(a, b) {
+  if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
+  if (typeof a === 'number' && typeof b === 'number') return a >= b ? a : b;
+  if (Array.isArray(a) && Array.isArray(b)) { const out = a.slice(); b.forEach((x) => { if (!out.some((y) => JSON.stringify(y) === JSON.stringify(x))) out.push(x); }); return out; }
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) { const r = Object.assign({}, a); Object.keys(b).forEach((k) => { r[k] = mergeJ(a[k], b[k]); }); return r; }
+  return b;
+}
+function mergeV(k, a, b) { if (a == null) return b; if (b == null || a === b) return a; if (!GROW.test(k)) return b; try { return JSON.stringify(mergeJ(JSON.parse(a), JSON.parse(b))); } catch (e) { return b; } }
+function stamp() { tick++; return '2026-12-13 07:00:' + String(tick).padStart(2, '0') + '.000001+00'; }
 function rpc(name, a) {
   if (DB.deleted) return { error: { message: 'not signed in' } };
-  if (name === 'get_my_state') return { data: { state: DB.state, state_at: DB.at, carrots: DB.carrots, paid: DB.paid, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
-  if (name === 'save_state') {
-    const d = a.p_data || {}; const want = Math.max(0, parseInt(d['yoolmi-coins'] || '0', 10) || 0);
-    const first = DB.state === null;
-    if (want < DB.carrots) DB.carrots = want; else if (first) DB.carrots += Math.min(want - DB.carrots, IMPORT_CAP); else { const give = Math.min(want - DB.carrots, Math.max(0, CAP - DB.earned)); DB.carrots += give; DB.earned += give; }
-    const clean = Object.assign({}, d); ['yoolmi-coins', 'yoolmi-paid', 'yoolmi-pay', 'yoolmi-chat-ban', 'yoolmi-chat-strike'].forEach((k) => delete clean[k]);
-    DB.state = clean; DB.at = new Date(Date.now()).toISOString();
-    return { data: { carrots: DB.carrots, state_at: DB.at, paid: DB.paid } };
+  if (name === 'get_my_state') return { data: { state: DB.state, state_at: DB.at, state_ts: DB.at, carrots: DB.carrots, paid: DB.paid, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
+  if (name === 'save_state_v2') {
+    DB.v2++; DB.lastSet = a.p_set || {};
+    const cur = DB.state, conflict = !!(DB.at && (!a.p_base_at || DB.at > a.p_base_at));
+    const nd = Object.assign({}, cur || {}); (a.p_del || []).forEach((k) => delete nd[k]);
+    Object.keys(a.p_set || {}).forEach((k) => { if (PROT.includes(k) || k.indexOf('yoolmi-') !== 0) return; nd[k] = conflict ? mergeV(k, cur && cur[k], a.p_set[k]) : a.p_set[k]; });
+    DB.state = nd; DB.at = stamp();
+    DB.carrots = Math.max(0, DB.carrots + (a.p_coins_delta || 0) + DB.grant); DB.grant = 0;
+    return { data: { carrots: DB.carrots, state_at: DB.at, state: conflict ? nd : null, paid: DB.paid } };
   }
+  if (name === 'save_state') return { error: { message: 'old save_state must not be used' } };
   if (name === 'delete_my_account') { DB.deleted = true; DB.state = null; DB.carrots = 0; return { data: null }; }
   if (name === 'log_client_error') { DB.errors.push(a.p_msg); return { data: null }; }
   return { error: { message: 'unknown rpc ' + name } };
@@ -58,36 +71,69 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   const LS = (p, k) => p.evaluate((k) => localStorage.getItem(k), k);
   const hide = (p) => p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
 
-  // A: signed-in device with local progress -> first sync uploads it
-  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-wr-jaeum': '[0,1,2]' }));
-  await A.p.goto('http://localhost:8791/Hangulandia/?next=Main.dc.html', { waitUntil: 'commit' }); await A.p.waitForTimeout(7000);
+  const GO = 'http://localhost:8791/Hangulandia/?next=Main.dc.html';
+  const show = (p) => p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
+  // write from inside the screen (iframe), like the app does; the shell hears it through the 'storage' event
+  const put = (p, o) => p.evaluate((o) => { const w = document.getElementById('hl-f').contentWindow; for (const k in o) { if (o[k] === null) w.localStorage.removeItem(k); else w.localStorage.setItem(k, o[k]); } }, o);
+
+  // A: signed-in device with local progress -> first sync uploads it (and its carrots, no cap)
+  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-wr-jaeum': '[0,1,2]', 'yoolmi-vkc-run-20200101': '6', 'yoolmi-tsn-geo': '{"a":1}' }));
+  await A.p.goto(GO, { waitUntil: 'commit' }); await A.p.waitForTimeout(7000);
   await hide(A.p); await A.p.waitForTimeout(800);
   ok('first login uploads local progress', DB.state && DB.state['yoolmi-wr-jaeum'] === '[0,1,2]');
-  ok('carrots accepted within daily cap', DB.carrots === 5, 'server=' + DB.carrots);
-  // A: tampered carrots are clamped by the server and written back
-  await A.p.evaluate(() => { localStorage.setItem('yoolmi-coins', '500'); localStorage.setItem('yoolmi-paid', '1'); localStorage.setItem('yoolmi-wr-moeum', '[0]'); });
-  await A.p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); await A.p.waitForTimeout(900);
-  ok('tampered carrots clamped to daily cap', DB.carrots === 5 + CAP, 'server=' + DB.carrots);
-  ok('device corrected to server carrots', (await LS(A.p, 'yoolmi-coins')) === String(5 + CAP), 'local=' + (await LS(A.p, 'yoolmi-coins')));
+  ok('device carrots uploaded once', DB.carrots === 5, 'server=' + DB.carrots);
+  ok('old daily counters removed (data cleanup)', (await LS(A.p, 'yoolmi-vkc-run-20200101')) === null && !('yoolmi-vkc-run-20200101' in DB.state));
+  ok('screen-position keys stay on the phone', !('yoolmi-tsn-geo' in DB.state) && (await LS(A.p, 'yoolmi-tsn-geo')) !== null);
+  // A: only the changed key is sent; spending/earning carrots travels as a change
+  await show(A.p); await A.p.waitForTimeout(600);
+  await put(A.p, { 'yoolmi-coins': '12', 'yoolmi-paid': '1', 'yoolmi-wr-moeum': '[0]' });
+  await hide(A.p); await A.p.waitForTimeout(800);
+  ok('only changed keys are sent', DB.lastSet && Object.keys(DB.lastSet).join() === 'yoolmi-wr-moeum', Object.keys(DB.lastSet || {}).join());
+  ok('carrot change applied on server', DB.carrots === 12, 'server=' + DB.carrots);
   ok('paid flag from device ignored', DB.paid === false && !('yoolmi-paid' in DB.state));
+  // A: a screen write is saved within 20 s with no polling timer
+  await show(A.p); await A.p.waitForTimeout(600); const n0 = DB.v2;
+  await put(A.p, { 'yoolmi-tg-LH': '{"LH1a":["물"]}', 'yoolmi-tg-aff-LH-w1': '20' });
+  await A.p.waitForTimeout(3000); const n1 = DB.v2;
+  await A.p.waitForTimeout(19000);
+  ok('screen write saved after a short wait (storage event)', n1 === n0 && DB.v2 === n0 + 1 && DB.state['yoolmi-tg-LH'] === '{"LH1a":["물"]}', 'calls ' + n0 + '/' + n1 + '/' + DB.v2);
+  ok('no save when nothing changed', await (async () => { const m = DB.v2; await hide(A.p); await A.p.waitForTimeout(600); return DB.v2 === m; })());
   ok('no script errors on device A', A.p.__errs.length === 0, A.p.__errs.join(' | '));
-  await A.c.close();
 
   // B: new phone, same account -> progress restored and kept after screens load
   DB.paid = true;
   const B = await device({ 'hl-reset-ep': '20261111a', 'mock-session': '1', 'yoolmi-lang': 'es', 'yoolmi-lang-set': '1' });
-  await B.p.goto('http://localhost:8791/Hangulandia/?next=Main.dc.html', { waitUntil: 'commit' }); await B.p.waitForTimeout(9000);
+  await B.p.goto(GO, { waitUntil: 'commit' }); await B.p.waitForTimeout(9000);
   ok('new device restores progress', (await LS(B.p, 'yoolmi-wr-moeum')) === '[0]');
   ok('restored data survives screen start (no legacy wipe)', (await LS(B.p, 'yoolmi-wr-jaeum')) === '[0,1,2]');
-  ok('new device gets server carrots', (await LS(B.p, 'yoolmi-coins')) === String(5 + CAP));
+  ok('new device restores talk cards', (await LS(B.p, 'yoolmi-tg-LH')) === '{"LH1a":["물"]}' && (await LS(B.p, 'yoolmi-tg-aff-LH-w1')) === '20');
+  ok('new device gets server carrots', (await LS(B.p, 'yoolmi-coins')) === '12');
   ok('paid status comes from server enrollment', (await LS(B.p, 'yoolmi-paid')) === '1');
   ok('onboarding not repeated on new device', JSON.parse((await LS(B.p, 'yoolmi-auth')) || '{}').done === true);
+
+  // A and B both play before syncing -> nothing is lost
+  await put(B.p, { 'yoolmi-tg-LH': '{"LH1a":["물","빵"],"LH1b":["우유"]}', 'yoolmi-tg-aff-LH-w1': '60', 'yoolmi-coins': '9', 'yoolmi-nick': 'Bea' });
+  await hide(B.p); await B.p.waitForTimeout(800);
+  await put(A.p, { 'yoolmi-tg-LH': '{"LH1a":["물","사과"]}', 'yoolmi-tg-aff-LH-w1': '40', 'yoolmi-coins': '20' });
+  await hide(A.p); await A.p.waitForTimeout(1200);
+  let st = DB.state; let tg = JSON.parse(st['yoolmi-tg-LH']);
+  ok('two phones: talk cards merged', JSON.stringify(tg) === JSON.stringify({ LH1a: ['물', '빵', '사과'], LH1b: ['우유'] }), st['yoolmi-tg-LH']);
+  ok('two phones: affinity keeps the larger', st['yoolmi-tg-aff-LH-w1'] === '60', st['yoolmi-tg-aff-LH-w1']);
+  ok('two phones: carrot changes add up', DB.carrots === 12 - 3 + 8, 'server=' + DB.carrots);
+  ok('two phones: other keys keep the newest', st['yoolmi-nick'] === 'Bea');
+  ok('phone A gets the merged record back', (await LS(A.p, 'yoolmi-tg-LH')) === st['yoolmi-tg-LH'] && (await LS(A.p, 'yoolmi-coins')) === String(DB.carrots));
+  await show(B.p); await B.p.waitForTimeout(1500);
+  ok('phone B picks it up when opened again', (await LS(B.p, 'yoolmi-tg-LH')) === st['yoolmi-tg-LH'] && (await LS(B.p, 'yoolmi-coins')) === String(DB.carrots));
+  // after growing, the affinity goes back to 0 on purpose (no conflict -> not merged)
+  await put(B.p, { 'yoolmi-tg-aff-LH-w1': '0' }); await hide(B.p); await B.p.waitForTimeout(800);
+  ok('a deliberate reset is kept', DB.state['yoolmi-tg-aff-LH-w1'] === '0');
+  await A.c.close();
   // B: delete account from the settings hook
   const del = await B.p.evaluate(async () => { const f = document.getElementById('hl-f'); const r = await f.contentWindow.YM.deleteAccount(); return r; });
   await B.p.waitForTimeout(2500);
   ok('delete account succeeds', del && del.ok === true);
   ok('server data gone after delete', DB.deleted && DB.state === null);
-  ok('device data cleared after delete', (await LS(B.p, 'yoolmi-wr-jaeum')) === null);
+  ok('device data cleared after delete', (await LS(B.p, 'yoolmi-wr-jaeum')) === null && (await LS(B.p, 'hl-sync-base')) === null);
   ok('no script errors on device B', B.p.__errs.length === 0, B.p.__errs.join(' | '));
   await B.c.close();
 
