@@ -21,7 +21,7 @@ Production bundle: run the `release-prod` workflow by hand; download the `hangul
 | `tools/tpl/` | shell (`index.html`, `shell.js`), service worker, install banner, `hl-core.js` |
 | `tools/check.py` | static release gate |
 | `tools/qa/smoke.js` | every screen loads with zero script errors (browser) |
-| `tools/qa/sync-e2e.js` | login/sync/carrots/paid/delete/version guard against a mock with the SQL rules |
+| `tools/qa/sync-e2e.js` | login/sync (changed keys only, two-phone merge)/carrots/paid/delete/version guard against a mock with the SQL rules |
 | `supabase/migrations/` | database schema, RLS, functions (apply in order) |
 | `tools/config.json` | per-channel Supabase URL + publishable key + `authEnabled` |
 
@@ -49,10 +49,17 @@ HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.
 ## Server (Supabase project `ycjnjjcmnxwsgclllzch`)
 - Clients use only the publishable key. The service-role key never goes in this repo, the app, or chat.
 - Every table has RLS; clients can only `select` their own rows. All writes go through functions:
-  `get_my_state`, `save_state`, `delete_my_account`, `log_client_error`; admin: `admin_set_enrollment`,
+  `get_my_state`, `save_state_v2` (old: `save_state`), `delete_my_account`, `log_client_error`; admin: `admin_set_enrollment`,
   `admin_adjust_carrots`, `admin_find_student` (require `profiles.role = 'admin'`, logged in `admin_log`).
-- Carrots and paid status are server-decided: spending always accepted, earning capped by `app_config.carrot_daily_cap` (60/day,
-  KST), first upload from an old device up to `carrot_import_cap` (500). Paid = an `active` row in `enrollments`.
+- Carrots and paid status are server-decided (no carrot caps since 2026-12-03). Paid = an `active` row in `enrollments`.
+- **Sync (2026-12-13, `save_state_v2`)**: `tools/tpl/hl-core.js` keeps `hl-sync-base` (last agreed record), `hl-sync-ts` (server
+  time it came from) and `hl-sync-coins`. It sends only changed/deleted `yoolmi-*` keys plus the carrot *change*. If another phone
+  saved in between, the server merges: keys matching `hl_merge_val`'s list (talk cards, vocab, missions, water, level, owned…)
+  grow (numbers → max, arrays → union, objects → per key); other keys: newest wins. Saves fire from the `storage` event
+  (≤ 20 s later), on hide and on close — no polling. Old `save_state` stays for older builds.
+- New stored values: start with `yoolmi-` to follow the account; add per-phone values (screen positions) to `DEVICE` in hl-core.js;
+  progress that should never shrink across phones → add its prefix to `hl_merge_val` (new migration) and to the mock in sync-e2e.js.
+- Daily counters `yoolmi-…-dYYYYMMDD` older than yesterday are pruned at start (`prune`); `qok-d` days are kept (report).
 - Make someone admin (SQL editor): `update profiles set role = 'admin' where id = '<uuid>';`
 
 ## Turning on real login
