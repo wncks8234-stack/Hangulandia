@@ -581,7 +581,9 @@ function Cafe(root,mode){
  const setCount=t=>SLOTK.filter(k=>S.eq[k.id]===t).length,setOn=t=>setCount(t)>=3;
  const popv=()=>['room','lamp','plant','stand','rug'].filter(k=>S.eq[k]).length+THEMES.filter(t=>t.id!=='wood'&&setOn(t.id)).length;
  const bonus=()=>setOn('beach')?10:0;
- const nGuests=()=>Math.max(3,3+nTables()+(S.open&&S.dt?S.dt.g:0));
+ /* 테이블을 늘려도 손님 수는 그대로, 대신 기다려 주는 시간이 늘어남 (owner 2026-12-13) */
+const nGuests=()=>Math.max(3,5+(S.open&&S.dt?S.dt.g:0));
+const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+(S.open&&S.dt&&S.dt.big?S.dt.big:0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
  const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[TH(t).f,COLORS[S.own[k+':'+t]||0].f].filter(Boolean).join(' ');return f||'none'};
@@ -735,7 +737,7 @@ function Cafe(root,mode){
   g.el=sprite(`media/cf-${G.k}_0.webp`,DOOR.x,DOOR.y,15);S.guests.push(g);
   walk(g.el,G.k,seat.x-FDX,seat.y-FH*6/17,()=>{g.el.style.zIndex=Math.round(seat.y)*3+1;g.el.classList.add('flip');g.el.style.height=FH+'%';g.el.querySelector('img').src=`media/cf-${G.k}_3.webp`;
    {const L=stLv(stOf(m));if(!g.sp&&!g.re&&L&&L.auto&&(L.all||m.d===1)&&Math.random()<L.auto){g.auto=1;g.taken=1;const d=stOf(m);setTimeout(()=>{pose(d.id,1,1800);talk(g,['직원이 만들어 줄게요!','¡El chef lo prepara!']);setTimeout(()=>autoServe(g),1400)},700);return}}
-   g.wait=0;g.max=(g.sp?32:26)+(S.staff.server>=3?5:0);const pt=document.createElement('div');pt.className='pat';pt.innerHTML='<i style="width:100%"></i>';g.el.appendChild(pt);g.pt=pt;
+   g.wait=0;g.max=(g.sp?32:26)+(S.staff.server>=3?5:0)+tableWait()+(setOn('gingham')?3:0);const pt=document.createElement('div');pt.className='pat';pt.innerHTML='<i style="width:100%"></i>';g.el.appendChild(pt);g.pt=pt;
    const b=document.createElement('div');b.className='bub'+(g.sp?' sp':gi===2?' big':'');b.innerHTML=`<img src="${m.img}"><b>${'★'.repeat(m.d)}</b>`+(g.re?'<span class="tag re">또 왔어요!</span>':g.sp?'<span class="tag sp">오늘의 손님 ×2</span>':'');g.el.appendChild(b);b.onclick=()=>order(g)});
   if(S.arrived<n){const sv=S.staff.server||0,base=[4800,4100,3500,3000][sv]-(setOn('wood')?500:0);clearTimeout(S.spT);S.spT=setTimeout(spawn,base+Math.random()*2000)}}
  function walkY(g,seat){const e=g.el;e.classList.add('walk');requestAnimationFrame(()=>{e.style.left=(seat.x-FDX)+'%';e.style.top=(seat.y-3)+'%';e.style.zIndex=Math.round(seat.y)*3+5});
