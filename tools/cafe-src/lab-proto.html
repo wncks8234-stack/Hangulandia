@@ -110,7 +110,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];const shuf=a=>{a=a.slice();f
 const MAC=[{k:'ju',n:'주스 착즙기',img:'a/mc-ju.webp',kind:'글자 만들기',x:8,w:118},{k:'ck',n:'쿠키 오븐',img:'a/mc-ck.webp',kind:'단어 만들기',x:136,w:118},{k:'ca',n:'케이크 진열대',img:'a/mc-ca.webp',kind:'문장 만들기',x:262,w:120}];
 const MN={ju:['','당근 주스','당근 사과 주스','당근 딸기 스무디'],ck:['','당근 쿠키','당근 초코 쿠키','당근 마카롱'],ca:['','당근 컵케이크','당근 조각 케이크','당근 2단 케이크']};
 const ADD={ju:[[],['당근'],['당근','사과'],['당근','딸기','얼음']],ck:[[],['당근'],['당근','초코'],['당근','크림','딸기']],ca:[[],['당근'],['당근','크림'],['당근','크림','과일']]};
-const CL=[0,3,5,8],CM=[0,6,10,15],cost=r=>(r.mast?CM:CL)[r.d],MAX=[0,30,20,12],DN=['','쉬움','보통','어려움'];
+/* 넣는 당근 = 카페에서 하나 팔 때 받는 코인. 연구·만들기 같음 (owner 2026-12-13) */
+const LCOST={ju1:2,ju2:3,ck1:4,ck2:6,ck3:8,ca1:6,ca2:9,ca3:12},cost=r=>LCOST[r.k+r.d]||5,MAX=[0,30,20,12],DN=['','쉬움','보통','어려움'];
 const jo=w=>((w.charCodeAt(w.length-1)-0xAC00)%28?'이':'가');const mi=(k,d)=>`a/m-${k}${d}.webp`;const R={};['ju','ck','ca'].forEach(k=>[1,2,3].forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0}));
 Object.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});R.ju3.learn=4;Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;
 const S={carrots:60,view:'home',mac:'ju',d:1};
