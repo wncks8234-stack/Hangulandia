@@ -363,6 +363,51 @@ noZoom(document);
       if (isMain && n > 0) { var pl = +(LS.getItem('yoolmi-sun-play') || 0); if (pl && Date.now() - pl < 60000 && cw.__sunPlay && cd.querySelector('.ws-sd')) { LS.removeItem('yoolmi-sun-play'); setTimeout(function(){ try { cw.__sunPlay(); } catch(e){} }, 600); } }
     } catch(e){} };
     setInterval(tick, 500); })();
+  /* owner 2026-12-13: 퀴즈 체력 회복 미션(책·단어 탐험·채팅)을 마치면 위에서 배너가 툭 — AI 종류마다 다른 모양 */
+  (function(){ try {
+    var dk = function(){ var z = new Date(Date.now() + 9 * 3600000); return z.getUTCFullYear() * 10000 + (z.getUTCMonth() + 1) * 100 + z.getUTCDate(); };
+    var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
+    var done = function(){ var d = dk(), o = {}; o.book = LS.getItem('yoolmi-hpq-book') === String(d); o.voc = LS.getItem('yoolmi-hpq-voc') === String(d); var c = J('yoolmi-hpq-chat'); o.chat = !!(c && c.d === d && (c.n || 0) >= 5); return o; };
+    var seen = function(){ var s = J('yoolmi-hpq-shown'); return s && s.d === dk() ? s : { d: dk(), k: [] }; };
+    var prev = done();
+    var aiKey = function(){ try { var eq = J('yoolmi-equip') || {}, ow = J('yoolmi-owned') || []; return eq.ai && ow.indexOf(eq.ai) >= 0 ? eq.ai : 'ai_star'; } catch(e){ return 'ai_star'; } };
+    var left = function(){ try { var H = J('yoolmi-hp'); if (!H || H.d !== dk()) return null; var o = done(); return Math.max(0, H.b + (o.book ? 1 : 0) + (o.voc ? 1 : 0) + (o.chat ? 1 : 0) + (H.r || 0) - H.u); } catch(e){ return null; } };
+    var CSS = '#hl-hpb{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:2147483647;width:min(360px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;box-sizing:border-box;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none;box-shadow:none}#hl-hpb b{display:block;font-weight:700;font-size:15px;line-height:1.3}#hl-hpb span.s{display:block;font-size:12.5px;line-height:1.35;font-weight:700}#hl-hpb .ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}#hl-hpb .hp{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;font:800 13px/1 Fredoka,"Noto Sans KR",sans-serif;padding:4px 9px;border-radius:999px;white-space:nowrap}'
+      + '#hl-hpb.ai_star{background:#FFF4EA;border:2px solid #F2A65A;border-radius:16px;color:#5A3A1E}#hl-hpb.ai_star .ic{background:#FFE3B8}#hl-hpb.ai_star .hp{background:#FCE0E7;color:#B04A63}'
+      + '#hl-hpb.ai_bubble{background:#F6F1FF;border:2px solid #C9B6FF;border-radius:999px;color:#4E3A7A;width:min(336px,calc(100vw - 48px))}#hl-hpb.ai_bubble .ic{background:#FFD8EC}#hl-hpb.ai_bubble .hp{background:#E7DDFF;color:#5A43A0}'
+      + '#hl-hpb.ai_firefly{background:#26234E;border:1.5px solid #6F68B8;border-radius:14px;color:#F3EEDC}#hl-hpb.ai_firefly span.s{color:#C9C3F0}#hl-hpb.ai_firefly .ic{background:#3A3474}#hl-hpb.ai_firefly .hp{background:#3A3474;color:#FFE98A}#hl-hpb .ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE98A;animation:hpbTw 1.4s ease-in-out infinite}@keyframes hpbTw{0%,100%{opacity:.25}50%{opacity:1}}'
+      + '#hl-hpb.ai_ink{background:#F7F1E3;border:2px solid #2E2724;border-radius:4px;color:#2E2724}#hl-hpb.ai_ink span.s{color:#5E544C}#hl-hpb.ai_ink .ic{border-radius:6px;background:#C4483A;color:#F7F1E3;width:30px;height:30px;font:800 14px/1 "Noto Sans KR",sans-serif}#hl-hpb.ai_ink .hp{border:1.5px solid #2E2724;border-radius:4px}'
+      + '@keyframes hpbA1{0%{transform:translate(-50%,-140%)}14%{transform:translate(-50%,8px)}20%,82%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}@keyframes hpbA2{0%{transform:translateX(-50%) scale(.3);opacity:0}12%{transform:translateX(-50%) scale(1.08);opacity:1}18%{transform:translateX(-50%) scale(.96)}24%,82%{transform:translateX(-50%) scale(1);opacity:1}92%{transform:translateX(-50%) scale(1.12);opacity:0}100%{opacity:0}}@keyframes hpbA3{0%{transform:translate(-50%,-40px);opacity:0}22%,82%{transform:translate(-50%,0);opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}@keyframes hpbA4{0%{clip-path:inset(0 0 100% 0)}20%,82%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}'
+      + '#hl-hpb.ai_star{animation:hpbA1 3.4s cubic-bezier(.3,.9,.4,1) both}#hl-hpb.ai_bubble{animation:hpbA2 3.4s ease both}#hl-hpb.ai_firefly{animation:hpbA3 3.6s ease both}#hl-hpb.ai_ink{animation:hpbA4 3.6s ease both}@media (prefers-reduced-motion:reduce){#hl-hpb{animation:none!important}}';
+    var SRC = { book: ['책을 읽어서', 'Por leer un libro', '책을 읽은', 'leer un libro'], voc: ['단어 탐험으로', 'Por explorar palabras', '단어를 탐험한', 'explorar palabras'], chat: ['채팅으로', 'Por chatear', '이야기를 나눈', 'conversar'] };
+    var TX = function(ai, k, ko){ var s = SRC[k];
+      if (ai === 'ai_bubble') return ko ? ['퐁! 체력 +1', s[0] + ' 채웠어!'] : ['¡Pop! Energía +1', s[1] + ', ¡la llenaste!'];
+      if (ai === 'ai_firefly') return ko ? ['체력 하나가 켜졌어요', s[0] + ' 작은 빛을 모았어요'] : ['Se encendió una energía', s[1] + ', juntaste una lucecita'];
+      if (ai === 'ai_ink') return ko ? ['체력 하나를 채웠소', s[2] + ' 덕이오'] : ['Recuperó una energía', 'Gracias a ' + s[3]];
+      return ko ? ['퀴즈 체력 +1', s[0] + ' 체력이 찼어요!'] : ['¡Energía del quiz +1!', s[1] + ', se recargó'];
+    };
+    var IC = { ai_star: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg>', ai_bubble: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#B05A94" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>', ai_firefly: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#FFE98A"/></svg>' };
+    var HT = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z" fill="currentColor"/></svg>';
+    var hideT = 0;
+    var show = function(k){ try {
+      var ko = LS.getItem('yoolmi-lang') !== 'es', ai = aiKey(), t = TX(ai, k, ko), n = left();
+      if (!document.getElementById('hl-hpb-css')) { var st = document.createElement('style'); st.id = 'hl-hpb-css'; st.textContent = CSS; document.head.appendChild(st); }
+      var old = document.getElementById('hl-hpb'); if (old) old.remove(); clearTimeout(hideT);
+      var b = document.createElement('div'); b.id = 'hl-hpb'; b.className = ai; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+      b.innerHTML = '<div class="ic">' + (ai === 'ai_ink' ? (ko ? '힘' : 'E') : (IC[ai] || IC.ai_star)) + '</div><div><b></b><span class="s"></span></div>' + (n != null ? '<div class="hp">' + HT + '<i></i></div>' : '') + (ai === 'ai_firefly' ? '<i class="ff" style="left:62%;top:6px"></i><i class="ff" style="left:80%;bottom:6px;animation-delay:.5s"></i><i class="ff" style="left:46%;bottom:5px;animation-delay:.9s"></i>' : '');
+      b.querySelector('b').textContent = t[0]; b.querySelector('span.s').textContent = t[1]; if (n != null) b.querySelector('.hp i').textContent = String(n);
+      b.addEventListener('click', function(){ b.remove(); });
+      document.body.appendChild(b);
+      try { W.__hlSfx && W.__hlSfx('ok'); } catch(e){}
+      hideT = setTimeout(function(){ try { b.remove(); } catch(e){} }, 3800);
+    } catch(e){} };
+    var check = function(){ try { var now = done(), s = seen(), nw = null;
+      ['book', 'voc', 'chat'].forEach(function(k){ if (now[k] && !prev[k] && s.k.indexOf(k) < 0 && !nw) nw = k; });
+      prev = now; if (!nw) return; s.k.push(nw); LS.setItem('yoolmi-hpq-shown', JSON.stringify(s)); show(nw);
+    } catch(e){} };
+    W.addEventListener('storage', function(e){ if (!e.key || /^yoolmi-hpq-(book|voc|chat)$/.test(e.key)) setTimeout(check, 300); });
+    W.__hlHpBanner = show;
+  } catch(e){} })();
   var warmQ = ['Mapa.dc.html', 'Quiz.dc.html', 'Quiz.dc.html#words', 'Carta.dc.html'], warmOn = false;
   function warmNext(){ try {
       if (!warmQ.length) return; var cur = F(); var sp0 = document.getElementById('hl-sp'); if (!cur || !cur.__ready || (sp0 && !sp0.classList.contains('out')) || document.getElementById('hl-story')) { setTimeout(warmNext, 400); return; }
