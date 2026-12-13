@@ -389,8 +389,8 @@ noZoom(document);
     var IC = { ai_star: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg>', ai_bubble: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#B05A94" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>', ai_firefly: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#FFE98A"/></svg>' };
     var HT = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z" fill="currentColor"/></svg>';
     var hideT = 0;
-    var show = function(k){ try {
-      var ko = LS.getItem('yoolmi-lang') !== 'es', ai = aiKey(), t = TX(ai, k, ko), n = left();
+    var show = function(k, tx, noPill){ try {
+      var ko = LS.getItem('yoolmi-lang') !== 'es', ai = aiKey(), t = tx || TX(ai, k, ko), n = noPill ? null : left();
       if (!document.getElementById('hl-hpb-css')) { var st = document.createElement('style'); st.id = 'hl-hpb-css'; st.textContent = CSS; document.head.appendChild(st); }
       var old = document.getElementById('hl-hpb'); if (old) old.remove(); clearTimeout(hideT);
       var b = document.createElement('div'); b.id = 'hl-hpb'; b.className = ai; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
@@ -403,9 +403,35 @@ noZoom(document);
     } catch(e){} };
     var check = function(){ try { var now = done(), s = seen(), nw = null;
       ['book', 'voc', 'chat'].forEach(function(k){ if (now[k] && !prev[k] && s.k.indexOf(k) < 0 && !nw) nw = k; });
-      prev = now; if (!nw) return; s.k.push(nw); LS.setItem('yoolmi-hpq-shown', JSON.stringify(s)); show(nw);
+      prev = now; if (!nw) return; s.k.push(nw); LS.setItem('yoolmi-hpq-shown', JSON.stringify(s)); run(function(){ show(nw); });
     } catch(e){} };
-    W.addEventListener('storage', function(e){ if (!e.key || /^yoolmi-hpq-(book|voc|chat)$/.test(e.key)) setTimeout(check, 300); });
+    /* owner 2026-12-13: AI 알림 — 물 줄 준비 끝 · 오늘 미션 한 칸 남음 · 카페(냉장고 빔, 오늘의 메뉴). 한 번에 하나씩, 겹치지 않게 */
+    var Q = [], busyT = 0;
+    var run = function(fn){ Q.push(fn); if (!busyT) next(); };
+    var push = function(tx){ run(function(){ show(null, tx, true); }); };
+    var next = function(){ var fn = Q.shift(); if (!fn) { busyT = 0; return; } fn(); busyT = setTimeout(next, 4300); };
+    var once = function(key, val){ var A = J('yoolmi-ai-alert') || {}; if (A[key] === val) return false; A[key] = val; try { LS.setItem('yoolmi-ai-alert', JSON.stringify(A)); } catch(e){} return true; };
+    var KN = { book: ['그림책', 'los libros'], quiz: ['퀴즈 텃밭', 'el huerto'], sent: ['레시피 연구', 'el laboratorio'], biz: ['카페 영업', 'el café'], vocab: ['단어 탐험', 'las palabras'], write: ['글자 쓰기', 'la escritura'] };
+    var MSG = {
+      water: { ai_star: [['지금 물을 줄 수 있어요!', '미션도 친밀도도 다 찼어요'], ['¡Ya puedes regar!', 'Misión y amistad, completas']], ai_bubble: [['퐁! 물 줄 시간이야!', '미션이랑 친밀도 다 찼어!'], ['¡Pop! ¡Hora de regar!', '¡Misión y amistad llenas!']], ai_firefly: [['물 줄 준비가 됐어요', '미션과 친밀도가 다 빛나요'], ['Todo listo para regar', 'Misión y amistad brillan']], ai_ink: [['물을 줄 때가 되었소', '미션도 정도 다 찼구려'], ['Ya puede regar', 'Misión y amistad, completas']] },
+      one: { ai_star: [['하나만 더 하면 오늘 끝이에요!', '{k}만 남았어요'], ['¡Solo falta una!', 'Te queda {k}']], ai_bubble: [['퐁! 하나만 더!', '{k}만 하면 오늘 끝이야'], ['¡Pop! ¡Solo una más!', 'Termina {k} y listo']], ai_firefly: [['마지막 빛 하나 남았어요', '{k}만 켜면 오늘 끝이에요'], ['Queda una lucecita', 'Enciende {k} y listo']], ai_ink: [['한 가지만 더 하면 되오', '{k}만 남았소'], ['Solo falta una', 'Le queda {k}']] },
+      fridge: { ai_star: [['카페 냉장고가 비었어요', '연구소에서 만들어 채워 볼까요?'], ['El refri del café está vacío', '¿Lo llenamos en el laboratorio?']], ai_bubble: [['퐁! 냉장고가 텅 비었어', '연구소에서 채우러 가자!'], ['¡Pop! El refri está vacío', '¡Vamos a llenarlo!']], ai_firefly: [['냉장고 불이 꺼졌어요', '연구소에서 다시 채워요'], ['El refri se apagó', 'Llenémoslo en el laboratorio']], ai_ink: [['곳간이 비었소', '연구소에서 채우시오'], ['El refri está vacío', 'Llénelo en el laboratorio']] },
+      menu: { ai_star: [['오늘의 메뉴가 바뀌었어요', '{m} · 코인 2배'], ['Cambió el menú del día', '{m} · monedas x2']], ai_bubble: [['퐁! 오늘의 메뉴!', '{m} 팔면 코인 2배야'], ['¡Pop! Menú del día', '{m}: monedas x2']], ai_firefly: [['오늘의 메뉴가 반짝여요', '{m} · 코인 2배'], ['Brilla el menú del día', '{m} · monedas x2']], ai_ink: [['오늘의 차림이 바뀌었소', '{m} · 엽전 두 배'], ['Nuevo menú del día', '{m} · monedas x2']] }
+    };
+    var say = function(type, rep){ var ko = LS.getItem('yoolmi-lang') !== 'es', ai = aiKey(); var m = (MSG[type][ai] || MSG[type].ai_star)[ko ? 0 : 1]; return [m[0], m[1].replace('{k}', rep && rep.k || '').replace('{m}', rep && rep.m || '')]; };
+    /* 1) water ready: mission stamp done + affinity full + not watered yet (per level/chapter, once) */
+    var waterChk = function(key){ try { var m = /^yoolmi-(?:hw|tg-aff)-(LH|SS|GE)-w(\d+)$/.exec(key || ''); if (!m) return; var c = m[1], w = +m[2]; if (LS.getItem('yoolmi-hw-' + c + '-w' + w) !== '1' || LS.getItem('yoolmi-qwater-' + c + '-w' + w) === '1') return; var need = (c === 'LH' && w <= 2) ? 60 : 100; var aff = parseInt(LS.getItem('yoolmi-tg-aff-' + c + '-w' + w) || '0', 10) || 0; if (aff < need) return; if (once('water', c + w)) push(say('water')); } catch(e){} };
+    /* 2) today: one item left (Main reports it) */
+    W.__hlAiAlert = function(type, k){ try { var ko = LS.getItem('yoolmi-lang') !== 'es'; if (type === 'one' && once('one', String(dk()))) push(say('one', { k: (KN[k] || ['', ''])[ko ? 0 : 1] })); } catch(e){} };
+    /* 5) cafe: fridge empty (when it becomes empty) and today's menu (once a day, only when 2x applies) */
+    var MN = { ju1: ['당근 주스', 'Jugo de zanahoria'], ju2: ['당근 사과 주스', 'Jugo de manzana'], ck1: ['당근 쿠키', 'Galleta'], ck2: ['당근 초코 쿠키', 'Galleta con chocolate'], ck3: ['당근 마카롱', 'Macarón'], ca1: ['당근 컵케이크', 'Cupcake'], ca2: ['당근 조각 케이크', 'Rebanada de pastel'], ca3: ['당근 2단 케이크', 'Pastel de dos pisos'] };
+    var stock = function(){ var R = J('yoolmi-cafe-rec') || {}, mast = Object.keys(R).filter(function(id){ return R[id] && R[id].m && MN[id]; }); var n = 0; mast.forEach(function(id){ n += R[id].s | 0; }); return { mast: mast, n: n }; };
+    var lastStock = stock().n;
+    var fridgeChk = function(){ try { var st = stock(); var was = lastStock; lastStock = st.n; if (st.mast.length && st.n === 0 && was > 0 && once('fridge', String(dk()))) push(say('fridge')); } catch(e){} };
+    var menuChk = function(){ try { var st = stock(); if (!st.mast.length) return; var day = Math.floor((Date.now() + 9 * 3600000) / 86400000); var id = st.mast[day % st.mast.length]; if (!MN[id]) return; var ko = LS.getItem('yoolmi-lang') !== 'es'; if (once('menu', String(day))) push(say('menu', { m: MN[id][ko ? 0 : 1] })); } catch(e){} };
+    var started = false; var startChk = function(){ if (started) return; var sp = document.getElementById('hl-sp'), fr = document.getElementById('hl-f'); if (sp || document.getElementById('hl-story') || !fr || !fr.getAttribute('src') || LS.getItem('yoolmi-onb-flow') || (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done')) { setTimeout(startChk, 1500); return; } started = true; setTimeout(menuChk, 6000); };
+    setTimeout(startChk, 3000);
+    W.addEventListener('storage', function(e){ if (!e.key || /^yoolmi-hpq-(book|voc|chat)$/.test(e.key)) setTimeout(check, 300); if (e.key && /^yoolmi-(hw|tg-aff)-/.test(e.key)) setTimeout(function(){ waterChk(e.key); }, 400); if (!e.key || e.key === 'yoolmi-cafe-rec') setTimeout(fridgeChk, 300); });
     W.__hlHpBanner = show;
   } catch(e){} })();
   var warmQ = ['Mapa.dc.html', 'Quiz.dc.html', 'Quiz.dc.html#words', 'Carta.dc.html'], warmOn = false;
