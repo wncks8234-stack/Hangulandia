@@ -20,8 +20,9 @@ noZoom(document);
   var ac = null, buf = null, P = null, loading = null;
   /* volume: three steps each for music and effects; music ducks while a Korean voice is speaking */
   var VOLB = { '1': 0.16, '2': 0.35, '3': 0.6 }, VOLS = { '1': 0.45, '2': 1, '3': 1.7 };
-  var bgmVol = function(){ try { return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
-  var sfxVol = function(){ try { return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
+  var v100 = function(k){ var n = parseInt(LS.getItem(k), 10); return (n >= 0 && n <= 100) ? n / 100 : -1; };  /* owner 2026-12-13: settings sliders (0-100) win over the old 3 steps */
+  var bgmVol = function(){ try { var n = v100('yoolmi-bgm-v100'); if (n >= 0) return 0.7 * Math.pow(n, 1.3); return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
+  var sfxVol = function(){ try { var n = v100('yoolmi-sfx-v100'); if (n >= 0) return 2 * Math.pow(n, 1.3); return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
   var duckOn = false, sfxG = null;
   function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1) * (SC.cur !== 'main' ? 0 : 1)); }
   var SC = { cur: 'main', bufs: {}, P: null };
@@ -240,7 +241,7 @@ noZoom(document);
   W.__hlBgm = { start: start, stop: stop, gesture: gesture, isOn: isOn, playing: function(){ return !!P || !!(ari && !ari.paused); } };
   W.addEventListener('pagehide', function(){ save(!!P); });
   document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else if (isOn()) { ac.resume(); if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
-  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') { stop(); scStop(); } else { start(); if (SC.cur !== 'main') scPlay(SC.cur); } } if (e && e.key === 'yoolmi-bgm-vol') bgmRamp(0.3); });
+  W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') { stop(); scStop(); } else { start(); if (SC.cur !== 'main') scPlay(SC.cur); } } if (e && (e.key === 'yoolmi-bgm-vol' || e.key === 'yoolmi-bgm-v100')) bgmRamp(0.3); });
   W.__hlVol = function(){ bgmRamp(0.3); };
   document.addEventListener('pointerdown', gesture);
   /* tap sound (synthesised "tok" droplet), follows the music switch */
