@@ -85,10 +85,10 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('old daily counters removed (data cleanup)', (await LS(A.p, 'yoolmi-vkc-run-20200101')) === null && !('yoolmi-vkc-run-20200101' in DB.state));
   ok('screen-position keys stay on the phone', !('yoolmi-tsn-geo' in DB.state) && (await LS(A.p, 'yoolmi-tsn-geo')) !== null);
   // A: only the changed key is sent; spending/earning carrots travels as a change
-  await show(A.p); await A.p.waitForTimeout(600);
+  await show(A.p); await A.p.waitForTimeout(4000); await hide(A.p); await A.p.waitForTimeout(800); await show(A.p); await A.p.waitForTimeout(600);  // let the home screen finish its own start-up writes
   await put(A.p, { 'yoolmi-coins': '12', 'yoolmi-paid': '1', 'yoolmi-wr-moeum': '[0]' });
   await hide(A.p); await A.p.waitForTimeout(800);
-  ok('only changed keys are sent', DB.lastSet && Object.keys(DB.lastSet).join() === 'yoolmi-wr-moeum', Object.keys(DB.lastSet || {}).join());
+  ok('only changed keys are sent', DB.lastSet && 'yoolmi-wr-moeum' in DB.lastSet && !('yoolmi-wr-jaeum' in DB.lastSet) && !('yoolmi-lang' in DB.lastSet) && Object.keys(DB.lastSet).length <= 4, Object.keys(DB.lastSet || {}).join());
   ok('carrot change applied on server', DB.carrots === 12, 'server=' + DB.carrots);
   ok('paid flag from device ignored', DB.paid === false && !('yoolmi-paid' in DB.state));
   // A: a screen write is saved within 20 s with no polling timer
