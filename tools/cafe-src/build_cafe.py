@@ -210,14 +210,14 @@ const USED={};
 function drawQ(k,d){const p=k+(d===1?'E':d===2||k!=='ju'?'H':'X'),L=window.__QB[p]||window.__QB[k+'E'];USED[p]=USED[p]||[];if(USED[p].length>=L.length)USED[p]=[];
  let i;do{i=Math.floor(Math.random()*L.length)}while(USED[p].includes(i));USED[p].push(i);return L[i]}
 /* shared recipe store: research progress + fridge stock (same fridge for lab and cafe) */
-const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3].forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0}));
+const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>(k==='ju'?[1,2]:[1,2,3]).forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0,mk:0}));
  const sv=jget('yoolmi-cafe-rec',null);
- if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:!!sv[id].m,stock:sv[id].s|0})})}
+ if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0})})}
  else{ /* first visit: carry over the old Hangul cafe practice */
   try{const F=jget('yoolmi-fac',{})||{};const n={};[F.e,F.c,F.x].forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(id=>{const p=String(id).split('-')[0];n[p]=(n[p]||0)+1})});
    const MX={1:30,2:20,3:12};[['ju',1,'juE'],['ju',2,'juH'],['ck',1,'ckE'],['ck',2,'ckH'],['ca',1,'caE'],['ca',2,'caH']].forEach(([k,d,p])=>{const c=Math.min(10,n[p]||0);if(c){R[k+d].learn=c;if(c>=10){R[k+d].mast=true;R[k+d].stock=MX[d]}}})}catch(e){}}
  return R})();
-function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock}});jset('yoolmi-cafe-rec',o)}
+function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0}});jset('yoolmi-cafe-rec',o)}
 const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
 const MENU=Object.keys(REC).map(id=>{const r=REC[id];return {id,d:r.d,mx:{1:30,2:20,3:12}[r.d],img:`media/cf-m-${id}.webp`,
  get ok(){return REC[id].mast},get kind(){return REC[id].mast?MKIND[r.k]:`연구소에서 ${10-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
