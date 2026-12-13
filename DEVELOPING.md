@@ -49,14 +49,14 @@ HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.
 ## Server (Supabase project `ycjnjjcmnxwsgclllzch`)
 - Clients use only the publishable key. The service-role key never goes in this repo, the app, or chat.
 - Every table has RLS; clients can only `select` their own rows. All writes go through functions:
-  `get_my_state`, `save_state_v2` (old: `save_state`), `delete_my_account`, `log_client_error`; admin: `admin_set_enrollment`,
+  `get_my_state`, `save_state_v2`, `delete_my_account`, `log_client_error`; admin: `admin_set_enrollment`,
   `admin_adjust_carrots`, `admin_find_student` (require `profiles.role = 'admin'`, logged in `admin_log`).
 - Carrots and paid status are server-decided (no carrot caps since 2026-12-03). Paid = an `active` row in `enrollments`.
 - **Sync (2026-12-13, `save_state_v2`)**: `tools/tpl/hl-core.js` keeps `hl-sync-base` (last agreed record), `hl-sync-ts` (server
   time it came from) and `hl-sync-coins`. It sends only changed/deleted `yoolmi-*` keys plus the carrot *change*. If another phone
   saved in between, the server merges: keys matching `hl_merge_val`'s list (talk cards, vocab, missions, water, level, owned…)
   grow (numbers → max, arrays → union, objects → per key); other keys: newest wins. Saves fire from the `storage` event
-  (≤ 20 s later), on hide and on close — no polling. Old `save_state` stays for older builds.
+  (≤ 20 s later), on hide and on close — no polling. Old `save_state` and the `daily_earn` table were dropped 2026-12-13.
 - New stored values: start with `yoolmi-` to follow the account; add per-phone values (screen positions) to `DEVICE` in hl-core.js;
   progress that should never shrink across phones → add its prefix to `hl_merge_val` (new migration) and to the mock in sync-e2e.js.
 - Daily counters `yoolmi-…-dYYYYMMDD` older than yesterday are pruned at start (`prune`); `qok-d` days are kept (report).
