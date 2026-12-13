@@ -82,3 +82,13 @@ Until then the app keeps the old local-only login (no server calls).
 - Android wrapper (WebView) must also set: `setSupportZoom(false)`, `setBuiltInZoomControls(false)`,
   `setTextZoom(100)` (ignore the phone's font-size setting, which would otherwise enlarge text and break layouts),
   `setUseWideViewPort(true)`, `setLoadWithOverviewMode(true)`.
+
+## Long languages (owner rule, 2026-12-13: always)
+Spanish text is often 1.5–2x longer than Korean. Every screen must look right in Spanish too, without overdoing it:
+- Short labels under pictures (stickers, tiles): up to 2 lines, centered, `box-sizing:border-box`, never wider than the column.
+- One-line titles in a tight row: add `class="hl-fit"` (head.html shrinks the text to fit, down to 72% by default,
+  `data-fit-min` to change). Counters and numbers next to them: `flex:none;white-space:nowrap`.
+- Names inside cards (menus, items): allow wrapping (`white-space:normal`, parent `min-width:0`), not `nowrap`.
+- Speech bubbles and badges must stay on top of whatever they could run into.
+- Before pushing a screen change, run `L=es W=360 node tools/qa/es-fit.js '<screens>'` after a test build and look at
+  the screenshots (360 px is the narrowest phone we support).
