@@ -85,7 +85,7 @@ cjs = rep(cjs, cjs[cjs.index('const MENU=['):cjs.index('const DN=')], '')
 # questions from the app bank
 mq0 = cjs.index('function makeQ(m){'); mq1 = cjs.index('const GUESTS=')
 cjs = cjs[:mq0] + """function makeQ(m){const k=m.id.slice(0,2),x=drawQ(k,m.d);
- if(k==='ju'){const [tg,jm,tl]=x;return {type:'build',say:`“${tg}” 주스 주세요!`,sayEs:`¡Un jugo “${tg}”, por favor!`,task:'자모로 글자를 만들어요',ans:jm,opts:shuf(tl),show:tg}}
+ if(k==='ju'){const [tg,jm,tl]=x;return {type:'build',say:'주스 주세요!',sayEs:'¡Un jugo, por favor! Escucha bien.',task:'듣고 글자를 만들어요',ans:jm,opts:shuf(tl),show:tg,listen:tg}}
  if(k==='ck'){const [es,sy,ds]=x;return {type:'build',say:`“${es}” 쿠키 주세요!`,sayEs:`¡Una galleta “${es}”, por favor!`,task:'글자를 순서대로 놓아요',ans:sy,opts:shuf([...sy,...ds]),show:sy.join('')}}
  const [es,ch,ds,ex]=x;return {type:'build',say:`“${es}” 케이크 주세요!`,sayEs:`¡Un pastel “${es.replace(/[.!?]$/,'')}”, por favor!`,task:'문장을 만들어요',ans:ch,opts:shuf([...ch,...ds]),show:joinCh(ch),ex}}
 """ + cjs[mq1:]
