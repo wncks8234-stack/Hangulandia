@@ -36,6 +36,7 @@ def rep(s, a, b, cnt=1):
 # ---------------- CSS ----------------
 ccss = C[C.index('<style>') + 7:C.index('</style>')]
 ccss = re.sub(r"@font-face\{[^}]*\}", '', ccss)
+ccss = ccss.replace('url(a/', 'url(media/cf-')
 ccss = re.sub(r'(?m)^(\.in|h1|\.notes|\.notes table|\.notes td,\.notes th|\.row|\.cap|\.lead)\{[^\n]*\n', '', ccss)
 lcss = L[L.index('<style>') + 7:L.index('</style>')]
 lcss = re.sub(r"@font-face\{[^}]*\}", '', lcss)
