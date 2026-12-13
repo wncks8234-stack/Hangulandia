@@ -220,7 +220,7 @@ const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>(k==='ju'?[1,2]:[1,2,3]).
 function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0}});jset('yoolmi-cafe-rec',o)}
 const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
 const MENU=Object.keys(REC).map(id=>{const r=REC[id];return {id,d:r.d,mx:{1:30,2:20,3:12}[r.d],img:`media/cf-m-${id}.webp`,
- get ok(){return REC[id].mast},get kind(){return REC[id].mast?MKIND[r.k]:`연구소에서 ${10-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
+ get ok(){return REC[id].mast},get kind(){return REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
  get sk(){return REC[id].stock},set sk(v){REC[id].stock=Math.max(0,v);saveRec()}}});
 function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:[],tab:'오늘의 상점',staff:{},stamps:0};
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));

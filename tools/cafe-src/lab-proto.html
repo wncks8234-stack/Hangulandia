@@ -117,6 +117,8 @@ const S={carrots:60,view:'home',mac:'ju',d:1};
 /* 당근 2단 케이크(ca3): 조각 케이크 마스터 + 마카롱 만들기 5번 + 조각 케이크 만들기 3번 (owner 2026-12-13) */
 /* 당근 주스는 쉬움·보통 2단계만 (owner 2026-12-13) */
 const LV=k=>k==='ju'?[1,2]:[1,2,3];
+/* 레시피 열기 정답 수: 쉬움 10 · 보통 10 · 어려움 15, 만들기는 1문제에 2개 (owner 2026-12-13) */
+const LNEED=d=>d===3?15:10,PER=2;
 const CA3={ck3:5,ca2:3},ca3Open=()=>R.ca2.mast&&Object.keys(CA3).every(id=>(R[id].mk|0)>=CA3[id]);
 const locked=r=>r.k+r.d==='ca3'?!r.learn&&!r.mast&&!ca3Open():r.d>1&&!R[r.k+(r.d-1)].mast&&!r.learn;
 const lockMsg=r=>r.k+r.d==='ca3'&&R.ca2.mast?`${MN.ck[3]} 만들기 ${Math.min(5,R.ck3.mk|0)}/5 · ${MN.ca[2]} 만들기 ${Math.min(3,R.ca2.mk|0)}/3`:`${MN[r.k][r.d-1]}부터 마스터해요`;
@@ -134,7 +136,7 @@ const pill=()=>`<span class="cpill"><img src="a/v-carrot.webp">${S.carrots}</spa
 
 function render(){
  if(S.view==='home'){const mc=k=>LV(k).filter(d=>R[k+d].mast).length;
-  const cell=x=>{const lk=locked(x),low=x.mast&&x.stock/MAX[x.d]<=.3;return `<div class="cell ${lk?'lk':''} ${low?'lw':''}" data-r="${x.k+x.d}"><img src="${mi(x.k,x.d)}" alt="${MN[x.k][x.d]}"><span class="n">${lk?'잠김':x.mast?`${x.stock}/${MAX[x.d]}`:`연구 ${x.learn}/10`}</span><br>${DN[x.d]}${lk?'':`<div class="g"><i class="${x.mast?(low?'low':''):'lr'}" style="width:${x.mast?x.stock/MAX[x.d]*100:x.learn*10}%"></i></div>`}</div>`};
+  const cell=x=>{const lk=locked(x),low=x.mast&&x.stock/MAX[x.d]<=.3;return `<div class="cell ${lk?'lk':''} ${low?'lw':''}" data-r="${x.k+x.d}"><img src="${mi(x.k,x.d)}" alt="${MN[x.k][x.d]}"><span class="n">${lk?'잠김':x.mast?`${x.stock}/${MAX[x.d]}`:`연구 ${x.learn}/${LNEED(x.d)}`}</span><br>${DN[x.d]}${lk?'':`<div class="g"><i class="${x.mast?(low?'low':''):'lr'}" style="width:${x.mast?x.stock/MAX[x.d]*100:x.learn*10}%"></i></div>`}</div>`};
   const empty=['ju','ck','ca'].flatMap(k=>LV(k).map(d=>R[k+d])).filter(x=>x.mast&&x.stock/MAX[x.d]<=.3);
   P.innerHTML=`<div class="hud"><span class="b">‹</span><h2>레시피 연구소</h2>${pill()}</div>
   <div class="intro"><img src="a/c-point.webp" alt=""><div class="say">${empty.length?`${MN[empty[0].k][empty[0].d]}${jo(MN[empty[0].k][empty[0].d])} ${empty[0].stock?'곧 떨어져요':'비었어요'}!`:'어떤 재료를 만들까요?'}<small>기계나 메뉴를 눌러요</small></div></div>
@@ -154,7 +156,7 @@ function render(){
 function book(){S.view='book';const sh=$('.sheet'),m=MAC.find(x=>x.k===S.mac);
  const r=R[S.mac+S.d],lk=locked(r),full=r.mast&&r.stock>=MAX[r.d],can=!lk&&!full&&S.carrots>=cost(r);
  const ing=ADD[r.k][r.d].map((a,i,arr)=>i===arr.length-1&&i>0?`<b>${a}</b>`:a).join(' + ');
- const stt=lk?lockMsg(r):r.mast?`냉장고 ${r.stock} / ${MAX[r.d]}<div class="g"><i class="f" style="width:${r.stock/MAX[r.d]*100}%"></i></div>`:`연구 ${r.learn} / 10 · 다 맞히면 마스터<div class="g"><i style="width:${r.learn*10}%"></i></div>`;
+ const stt=lk?lockMsg(r):r.mast?`냉장고 ${r.stock} / ${MAX[r.d]}<div class="g"><i class="f" style="width:${r.stock/MAX[r.d]*100}%"></i></div>`:`연구 ${r.learn} / ${LNEED(r.d)} · 다 맞히면 마스터<div class="g"><i style="width:${r.learn/LNEED(r.d)*100}%"></i></div>`;
  const btn=lk?'아직 잠겨 있어요':full?'냉장고가 가득 찼어요':`<img src="a/v-carrot.webp" alt="">당근 ${cost(r)}개 넣고 ${r.mast?'만들기':'연구하기'}`;
  sh.className='sheet on';
  sh.innerHTML=`<div class="bk"><img src="a/i-book.webp" alt=""><b>레시피 북 · ${m.kind}</b></div>
@@ -162,7 +164,7 @@ function book(){S.view='book';const sh=$('.sheet'),m=MAC.find(x=>x.k===S.mac);
  <div class="rp"><div class="im"><img class="m ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="">${r.mast?'<img class="s" src="a/i-stamp.webp" alt="마스터">':''}</div>
   <h3>${MN[r.k][r.d]}</h3><div class="ing">${ing}</div><div class="stt">${stt}</div></div>
  <button class="go ${can?'':'no'}">${btn}</button>
- <div class="note">${lk?'':r.mast?`5문제를 다 맞히면 냉장고가 가득 차요`:`처음 배우는 레시피는 당근이 적게 들어요`}</div>`;
+ <div class="note">${lk?'':r.mast?`1문제 맞히면 ${PER}개씩 냉장고에 들어가요`:`처음 배우는 레시피는 당근이 적게 들어요`}</div>`;
  sh.querySelectorAll('.lv span').forEach(e=>e.onclick=()=>{S.d=+e.dataset.d;book()});
  let sx=null;const rp=sh.querySelector('.rp');rp.ontouchstart=e=>sx=e.touches[0].clientX;rp.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){S.d=Math.min(LV(S.mac).length,Math.max(1,S.d+(dx<0?1:-1)));book()}};
  sh.querySelector('.go').onclick=()=>{if(lk)return;if(full){toast('카페에서 팔고 오면 다시 채울 수 있어요');return}
@@ -199,11 +201,11 @@ function make(r,ok){const mach=$('.mach'),st=$('.stage'),tz=$('.tz');
   requestAnimationFrame(()=>{f.style.left=(fs.offsetLeft+fr.offsetLeft+4)+'px';f.style.top=(fs.offsetTop+fr.offsetTop)+'px';f.style.transform='scale(.7)'});
   setTimeout(()=>{f.remove();fr.classList.remove('open');void fr.offsetWidth;fr.classList.add('open')},850)},600)}
 function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;if(typeof wmAdd==='function')wmAdd('lab');
- if(!r.mast){r.learn=Math.min(10,r.learn+ok);if(r.learn>=10){r.mast=true;master=true;add=MAX[r.d]}}
- else{add=Math.min(MAX[r.d]-r.stock,Math.round(MAX[r.d]*ok/5));if(add>0)r.mk=(r.mk|0)+1}
+ if(!r.mast){r.learn=Math.min(LNEED(r.d),r.learn+ok);if(r.learn>=LNEED(r.d)){r.mast=true;master=true;add=MAX[r.d]}}
+ else{add=Math.min(MAX[r.d]-r.stock,ok*PER);if(add>0)r.mk=(r.mk|0)+1}
  const before=r.stock;r.stock=Math.min(MAX[r.d],r.stock+add);
  $('.tz').src=master?'a/c-stamp.webp':ok>=3?'a/c-cheer.webp':'a/c-oops.webp';
- const msg=master?`레시피 마스터! 냉장고에 ${MAX[r.d]}개를 채웠어요`:!r.mast?`연구 ${r.learn}/10 · ${10-r.learn}문제 더 맞히면 마스터`:`냉장고에 +${add} · 지금 ${r.stock}/${MAX[r.d]}`;
+ const msg=master?`레시피 마스터! 냉장고에 ${MAX[r.d]}개를 채웠어요`:!r.mast?`연구 ${r.learn}/${LNEED(r.d)} · ${LNEED(r.d)-r.learn}문제 더 맞히면 마스터`:`냉장고에 +${add} · 지금 ${r.stock}/${MAX[r.d]}`;
  sh.innerHTML=`<div class="res">${master?'<img src="a/i-stamp.webp" alt="" style="width:64px;animation:bump .5s">':`<img src="${mi(r.k,r.d)}" alt="" style="height:80px">`}<h3>${ok}/5 맞혔어요</h3><p>${msg}</p>${r.mast?`<div class="bigbar"><i style="width:${before/MAX[r.d]*100}%"></i></div>`:''}</div>
   <button class="go">레시피 북으로</button>`;
  setTimeout(()=>{const b=sh.querySelector('.bigbar i');if(b)b.style.width=r.stock/MAX[r.d]*100+'%'},100);
