@@ -716,14 +716,16 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-holo .hq{background:linear-gradient(rgba(14,42,51,.55),rgba(14,42,51,.25))}
 
 /* 기계 새 그림 (주스·쿠키 통일판, 934x2024 위아래 여백 채움) */
-#lab .st-mach.mk-ju,#lab .st-mach.mk-ck{--lt:24.2%;--lh:6.6%;--lx:10.6%;--wt:33.6%;--wb:17.6%;--wx:7.4%;--mb:9.6%}
+#lab .st-mach.mk-ju,#lab .st-mach.mk-ck,#lab .st-mach.mk-ca{--lt:24.2%;--lh:6.6%;--lx:10.6%;--wt:33.6%;--wb:17.6%;--wx:7.4%;--mb:9.6%}
+#lab .st-mach.mk-ca{--lt:27.3%;--lh:6.4%;--lx:15.5%;--wt:36.4%;--wb:20.9%;--wx:12.6%;--mb:13.2%}
 #lab .st-mach.mk-ck{--lt:24.8%;--lh:6.8%;--lx:11.8%;--wt:34.4%;--wb:18.8%;--wx:9.4%;--mb:10.6%}
-#lab .st-mach.mk-ju .lgt,#lab .st-mach.mk-ck .lgt{top:var(--lt);height:var(--lh);left:var(--lx);right:var(--lx)}
-#lab .st-mach.mk-ju .lgt .es,#lab .st-mach.mk-ju .lgt .es small,#lab .st-mach.mk-ck .lgt .es,#lab .st-mach.mk-ck .lgt .es small{color:#fff!important}
-#lab .st-mach.mk-ju .lgsl,#lab .st-mach.mk-ck .lgsl{top:calc(var(--wt) + 1.6%);left:var(--wx);right:var(--wx)}
-#lab .st-mach.mk-ju .lgst,#lab .st-mach.mk-ck .lgst{top:calc(var(--wt) + 8%);bottom:calc(var(--wb) + 1.5%);left:var(--wx);right:var(--wx)}
-#lab .st-mach.mk-ju .lgm,#lab .st-mach.mk-ck .lgm{bottom:var(--mb)}
-#lab .st-mach.mk-ju .lghd,#lab .st-mach.mk-ck .lghd{background:none}
+#lab .st-mach.mk-ju .lgt,#lab .st-mach.mk-ck .lgt,#lab .st-mach.mk-ca .lgt{top:var(--lt);height:var(--lh);left:var(--lx);right:var(--lx)}
+#lab .st-mach.mk-ca .lgt .es,#lab .st-mach.mk-ca .lgt .es small,#lab .st-mach.mk-ju .lgt .es,#lab .st-mach.mk-ju .lgt .es small,#lab .st-mach.mk-ck .lgt .es,#lab .st-mach.mk-ck .lgt .es small{color:#fff!important}
+#lab .st-mach.mk-ju .lgsl,#lab .st-mach.mk-ck .lgsl,#lab .st-mach.mk-ca .lgsl{top:calc(var(--wt) + 1.6%);left:var(--wx);right:var(--wx)}
+#lab .st-mach.mk-ju .lgst,#lab .st-mach.mk-ck .lgst,#lab .st-mach.mk-ca .lgst{top:calc(var(--wt) + 8%);bottom:calc(var(--wb) + 1.5%);left:var(--wx);right:var(--wx)}
+#lab .st-mach.mk-ju .lgm,#lab .st-mach.mk-ck .lgm,#lab .st-mach.mk-ca .lgm{bottom:var(--mb)}
+#lab .st-mach.mk-ca .lgm{left:37%;right:13%}
+#lab .st-mach.mk-ju .lghd,#lab .st-mach.mk-ck .lghd,#lab .st-mach.mk-ca .lghd{background:none}
 
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
