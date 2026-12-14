@@ -655,6 +655,38 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-bench .lgst{display:flex;flex-direction:column;justify-content:center}
 #lab .st-bench .lgst>.lgsv{position:absolute}
 #lab .st-res .go{width:auto!important;padding:0 28px}
+/* ===== 무대 그림 (사장님 ChatGPT 그림, 2026-12-14) ===== */
+#lab .st-cap,#lab .st-bench,#lab .st-mach,#lab .st-holo{background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
+#lab .st-cap{background-image:url(media/cf-lab-st-cap.webp)!important}
+#lab .st-bench{background-image:url(media/cf-lab-st-bench.webp)!important}
+#lab .st-holo{background-image:url(media/cf-lab-st-holo.webp)!important}
+#lab .st-mach.mk-ju{background-image:url(media/cf-lab-st-mach-ju.webp)!important}#lab .st-mach.mk-ck{background-image:url(media/cf-lab-st-mach-ck.webp)!important}#lab .st-mach.mk-ca{background-image:url(media/cf-lab-st-mach-ca.webp)!important}
+/* 캡슐: 그림이 유리벽 → 코드 유리벽 없앰 */
+#lab .st-cap .lgst{border:0!important;background:none!important;border-radius:0!important;margin:0!important;padding-top:64px}
+#lab .st-cap .lgst:before,#lab .st-cap .lgst:after{display:none}
+#lab .st-cap .lgbody{padding:10px 26px 0}
+#lab .st-cap .lgsl{margin-bottom:-64px;padding-top:14px}
+#lab .st-cap .lghd{padding-top:20px}
+/* 실험대: 아래 52%가 책상 */
+#lab .st-bench .lgbody{padding:6px 30px 0}
+#lab .st-bench .lgst{flex:none!important;height:52%;margin:auto -30px 0!important;background:none!important;border:0!important;padding:18px 22px 8px}
+#lab .st-bench .lgcake,#lab .st-bench .lgtrack{background:rgba(255,255,255,.78)}
+#lab .st-bench .lgm{background:none}
+/* 기계: 위 화면(13.8~22.2%) · 창(25.5~87.2%) · 아래 판 */
+#lab .st-mach .lghd{position:relative;z-index:3;background:rgba(255,255,255,.82);border-radius:0 0 18px 18px;margin:0 10px;padding:10px 12px 8px}
+#lab .st-mach .lgbody{position:absolute;inset:0;margin:0!important;border:0!important;background:none!important;padding:0!important;border-radius:0}
+#lab .st-mach .lgt{position:absolute;left:10%;right:10%;top:14.6%;height:6.8%;min-height:0!important;background:none!important;border:0!important;padding:0 6px;color:#22383F}
+#lab .st-mach .lgt .es{color:#22383F!important;font-size:15px}#lab .st-mach .lgt .es small{color:#2F4A52!important;opacity:.8}
+#lab .st-mach .lgt .spk{background:#fff!important;border-color:#6B8A94!important;color:#22383F!important;width:38px;height:38px}
+#lab .st-mach.mk-ju .lgt .es,#lab .st-mach.mk-ju .lgt .es small{color:#fff!important}
+#lab .st-mach .lgsl{position:absolute;left:7%;right:7%;top:27%;min-height:0;padding:0}
+#lab .st-mach .lgst{position:absolute!important;left:7%;right:7%;top:35%;bottom:14.5%;border:0!important;background:none!important;margin:0!important;border-radius:20px}
+#lab .st-mach .lgm{position:absolute;left:34%;right:4%;bottom:3.2%;min-height:0;padding:0;font-size:14px;text-align:center}
+#lab .st-mach .lgbelt{opacity:.95}
+/* 홀로그램 */
+#lab .st-holo .lghd{background:rgba(10,30,40,.72);border-radius:0 0 18px 18px;margin:0 10px}
+#lab .st-mach .lgt{font-size:15px;font-weight:600}
+#lab .st-holo .hq{background:linear-gradient(rgba(14,42,51,.55),rgba(14,42,51,.25))}
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
