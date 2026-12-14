@@ -303,6 +303,72 @@ button{font-family:inherit;color:inherit}
 .lgtrack{position:relative;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:16px 6px 14px;scrollbar-width:none}.lgrail{position:absolute;left:0;right:0;bottom:8px;height:4px;background:#9FB9C0;border-radius:4px}
 .lgcar{flex:none;min-width:70px;height:46px;padding:0 10px;border:2.5px solid #6B8A94;border-radius:10px;background:#fff;display:grid;place-items:center;font:700 16px 'Noto Sans KR',sans-serif;color:#2F4A52}.lgcar.e{border-style:dashed;background:transparent}.lgcar.on{background:#E8F7FA}
 .lgcar.eng{background:#FF8A5B;color:#fff;border-radius:10px 22px 10px 10px;min-width:96px}
+
+/* ===== 게임 전용 화면 (owner 2026-12-14 시안 1·2·3·4 섞기) ===== */
+.sheet.lgs{top:0!important;bottom:0;left:0;right:0;height:auto!important;border-radius:0;padding:0;z-index:200;display:flex;flex-direction:column;background:#fff;color:#2F4A52;overflow:hidden;animation:none}
+.sheet.lgs.zoom{animation:lgzoom .5s cubic-bezier(.2,.8,.3,1)}@keyframes lgzoom{from{transform:scale(.12);opacity:0;border-radius:50%}}
+.mk-ju{--mc:#6FD3E6;--mcl:#E3F8FC}.mk-ck{--mc:#F6A15B;--mcl:#FFF0E2}.mk-ca{--mc:#F2A9BE;--mcl:#FDEDF2}
+.lghd{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.lghd b{flex:1;font:19px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgxb{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid #CFE3E7;background:#fff;color:#6B8A94;font-size:16px;line-height:1;padding:0;box-shadow:none}
+.lghd .dots{display:flex;gap:6px}.lghd .dots i{width:12px;height:12px;border-radius:50%;background:#CFE3E7}.lghd .dots i.ok{background:#4FB57E}.lghd .dots i.no{background:#E9A79B}.lghd .dots i.now{background:#FF8A5B}
+.lgbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 16px 0;position:relative}
+.lgs .lgst{flex:1;min-height:0}
+.lgs .lgm{flex:none;min-height:56px;padding:6px 16px 14px}
+/* 다음 실험 카드 */
+.lgi{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;background:rgba(255,255,255,.94);cursor:pointer;animation:lgin .25s}
+.lgi.out{opacity:0;transition:opacity .2s}@keyframes lgin{from{opacity:0}}
+.lgi i{font-style:normal;font-size:44px;line-height:1;animation:bump .5s}.lgi small{color:#6B8A94;font-size:13px}.lgi b{font:26px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2C6F86}
+.lgi p{margin:4px 0 0;max-width:270px;font-size:15.5px;line-height:1.45}.lgi em{font-style:normal;margin-top:10px;font-size:13px;color:#6B8A94}
+/* 그만하기 확인 */
+.lgq{position:absolute;inset:0;z-index:40;background:rgba(34,56,63,.35);display:grid;place-items:center}
+.lgq>div{width:260px;background:#fff;border-radius:22px;padding:18px;text-align:center}.lgq b{font:20px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}.lgq p{margin:6px 0 14px;font-size:13.5px;color:#6B8A94}
+.lgq button{display:block;width:100%;min-height:44px;border-radius:14px;margin-top:8px;font:17px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;box-shadow:none}.lgq .k{border:2px solid #6B8A94;background:#fff;color:#2F4A52}.lgq .q{border:0;background:none;color:#D9604F}
+/* 1 캡슐 속 */
+.st-cap{background:radial-gradient(ellipse at 50% 30%,#F4FDFF,#C9F1F7 55%,#8EDDEA)!important}
+.st-cap .lgt{background:#fff;border-color:#CFE3E7}
+.st-cap .lgsl{position:relative;z-index:2;margin-bottom:-74px;padding-top:22px}
+.st-cap .lgst{border:4px solid #6B8A94;border-radius:150px 150px 48px 48px;background:linear-gradient(rgba(255,255,255,.5),rgba(127,230,245,.35))!important;margin:4px 2px 0;padding-top:70px}
+.st-cap .lgst:before,.st-cap .lgst:after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.95);width:14px;height:14px;left:18%;bottom:22%;animation:lgbub 3s linear infinite}.st-cap .lgst:after{left:72%;width:20px;height:20px;animation-delay:-1.4s}
+@keyframes lgbub{from{transform:translateY(0);opacity:1}to{transform:translateY(-180px);opacity:0}}
+.st-cap .lgm{color:#1F6A80}
+/* 2 하얀 실험대 */
+.st-bench,.st-res{background:#fff!important}
+.st-bench .lgt{border:0;background:none;flex-direction:column;text-align:center;gap:6px;padding:10px 8px 4px}
+.st-bench .lgt .es{font:26px/1.25 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}.st-bench .lgt .es small{font:13px 'Noto Sans KR',sans-serif;margin-top:4px}
+.st-bench .lgt .spk{order:2}
+.st-bench .lgslot{min-width:64px;height:64px;font-size:28px;border-radius:18px}.st-bench .lgslot.w{font-size:19px}
+.st-bench .lgst{background:#F2FAFB;border-top:3px solid #DDEEF1;border-radius:0;margin:8px -16px 0;padding:12px 16px}
+.st-bench .lgcake,.st-bench .lgtrack{background:#fff;border-radius:18px;margin-bottom:6px}
+.st-bench .nd{background:#fff}
+/* 3 기계 조작판 (기계마다 색) */
+.st-mach{background:#DCEFF2!important}
+.st-mach .lgbody{margin:4px 12px 0;border:4px solid #6B8A94;border-radius:30px;background:linear-gradient(#F7FCFD,#E6F4F6);padding:12px 12px 12px}
+.st-mach .lgt{background:#163A44;border:4px solid #6B8A94;color:#E9FDFF;min-height:70px}
+.st-mach .lgt .es{color:#E9FDFF}.st-mach .lgt .es small{color:#7FD9E8}
+.st-mach .lgt .spk{background:#1F5260;border-color:#7FE6F5;color:#fff}
+.st-mach .lgst{border:4px solid #6B8A94;border-radius:22px;background:linear-gradient(var(--mcl),#fff)!important;margin-top:4px}
+.st-mach .lgbelt{border-color:#6B8A94;background:repeating-linear-gradient(90deg,var(--mcl) 0 18px,#fff 18px 36px)}
+.st-mach .lglev{border-color:#6B8A94}.st-mach .lglev i{background:radial-gradient(circle at 35% 30%,#fff,var(--mc) 65%)}
+.st-mach .lgslot{background:#fff}
+/* 4 밤의 홀로그램 (히든 메뉴) */
+.st-holo{background:radial-gradient(ellipse at 50% 88%,#1B4E5C,#0E2A33 60%,#0A1E25)!important;color:#E9FDFF}
+.st-holo .lghd b{color:#E9FDFF}.st-holo .lgxb{background:transparent;border-color:#2E6573;color:#7FE6F5}.st-holo .lghd .dots i{background:#2E6573}.st-holo .lghd .dots i.now{background:#FFB27F}.st-holo .lghd .dots i.ok{background:#7BE0A4}
+.st-holo .hidtag{align-self:center;margin:4px auto 0;color:#FFD98A;font:15px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;letter-spacing:.3px}
+.st-holo .hq{margin:16px 20px 18px;padding:18px 14px;border-radius:24px;border:2px solid rgba(127,230,245,.7);background:linear-gradient(rgba(127,230,245,.16),rgba(127,230,245,.03));box-shadow:0 0 28px rgba(127,230,245,.3)}
+.st-holo .hbig{color:#E9FDFF;text-shadow:0 0 12px #7FE6F5}.st-holo .hq b{color:#BFF4FB}.st-holo .hq small{color:#7FD9E8}
+.st-holo .spk{background:#1F5260;border:2px solid #7FE6F5;color:#fff;border-radius:999px;padding:6px 14px}
+.st-holo .hopts{margin:0 20px}.st-holo .hopt{background:rgba(14,42,51,.85);border-color:#2E6573;color:#E9FDFF}.st-holo .hopt.right{border-color:#7BE0A4;background:rgba(123,224,164,.2)}.st-holo .hopt.wrong{border-color:#F08A7A;background:rgba(240,138,122,.18)}
+.st-holo .fb{margin:12px 20px;color:#E9FDFF;text-align:center}.st-holo .fb small{display:block;color:#7FD9E8}
+/* 결과 */
+.st-res{justify-content:center;align-items:center;padding:30px 24px!important}
+.st-res .res{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.st-res .res h3{font:30px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;margin:6px 0 0}.st-res .res p{margin:0;color:#6B8A94;font-size:15px}
+.st-res .go{margin-top:22px;min-width:200px;min-height:52px;border:2.5px solid #6B8A94;border-radius:18px;background:#fff;font:20px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2F4A52;box-shadow:none}
+@media (max-height:700px){.st-mach .lgt{min-height:56px;padding:4px 10px}.st-mach .lgbody{padding:8px}.lghd{padding-top:10px}.st-bench .lgt .es{font-size:22px}.st-cap .lgst{border-radius:110px 110px 40px 40px}}
+.lghd .dots{position:static!important;top:auto!important;left:auto!important;right:auto!important;margin:0!important;transform:none!important}
+.st-bench .lgst{display:flex;flex-direction:column;justify-content:center}
+.st-bench .lgst>.lgsv{position:absolute}
+.st-res .go{width:auto!important;padding:0 28px}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -347,7 +413,7 @@ function daySync(){const t=dayKey();Object.keys(R).forEach(id=>{const r=R[id];if
 const SL=k=>{const h=hidToday();return h.slice(0,2)===k?[1,2,+h[2]]:[1,2]};
 /* 레시피 열기 정답 수: 쉬움 10 · 보통 10 · 어려움 15, 만들기는 1문제에 2개 (owner 2026-12-13) */
 const LNEED=d=>6,PER=2; /* owner 2026-12-14: 연구 = 세트 3번 통과(반 칸 단위 6). 1문제만 맞힌 세트는 반 칸 */
-const LP=r=>r.lp|0;
+const LP=r=>r.lp|0,LPT=r=>{const h=LP(r);return ((h>>1)||(h%2?'':'0'))+(h%2?'½':'')};
 /* 열림 조건 (owner 2026-12-14, claude/lab-learning-goals-2026-12-14.md). 묶음 = 단어 탐험 묶음 퀴즈 통과 수(반 상관없이) */
 const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const RANK=()=>{try{const v=JSON.parse(LSG('yoolmi-level')||'null');if(v&&v.level>=0&&v.level<=2)return v.level}catch(e){}return 0};
@@ -393,7 +459,7 @@ function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();if(!SL(S.mac).includes(S.d))S.d=1;
  const m=MAC.find(x=>x.k===S.mac),r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),hd=isHid(r),dn=r.mast&&(r.pr|0)>=PLIM(r),full=r.mast&&(dn||r.stock>=MAX[r.d]),can=!lk&&!full&&S.carrots>=cost(r);
  const lvl=r.mast?r.stock/MAX[r.d]:LP(r)/LNEED(r.d),nm=x=>ko?MN[x.k][x.d]:MNE[x.k+x.d];
- const st=x=>locked(x)?T('잠김','Bloqueado'):x.mast?T('완성','Lista'):T('연구 ','Prueba ')+LP(x)/2+'/3';
+ const st=x=>locked(x)?T('잠김','Bloqueado'):x.mast?T('완성','Lista'):T('연구 ','Prueba ')+LPT(x)+'/3';
  const items=SL(S.mac).map(d=>{const x=R[S.mac+d];return `<button class="mi ${d===S.d?'on':''} ${isHid(x)?'hid':locked(x)?'lk':x.mast?'':'hg'}" data-d="${d}">${isHid(x)?`<i class="htag">${T('오늘만','Solo hoy')}</i>`:''}<span class="mim"><img src="${mi(x.k,d)}" alt=""></span><b>${nm(x)}</b></button>`}).join('');
  const ix=MK.indexOf(S.mac),pv=MK[(ix+2)%3],nx=MK[(ix+1)%3],stars=k=>{const n=LV(k).filter(d=>R[k+d].mast).length;return '<span class="ss">'+'★'.repeat(n)+'<i>'+'★'.repeat(LV(k).length-n)+'</i></span>'};
  const btn=lk?T('아직 잠겨 있어요','Aún bloqueado'):full?T('냉장고가 가득해요','Nevera llena'):`<img src="a/v-carrot.webp" alt="">${cost(r)} ${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}`;
@@ -408,7 +474,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();if(!SL(S.m
   <div class="holo"><h3>${nm(r)}</h3><div class="hs">${hd?T('히든 메뉴 · 오늘만','Menú oculto · Solo hoy')+'<br>'+HK[id][ko?0:1]:T(DN[r.d],['','Fácil','Normal'][r.d])+' · '+KES[S.mac][ko?0:1]}</div>
    <div class="hl">${T('재료','Ingredientes')}</div><div class="hv hc"><img src="a/v-carrot.webp" alt="">${T('당근','zanahorias')} ${cost(r)}${T('개','')}</div>
    <div class="hl">${T('만드는 법','Cómo se juega')}</div><ol>${(hd?[T('문제를 읽어요','Lee la pregunta'),T('보기 4개 중 하나를 골라요','Elige una de 4 opciones')]:HOW[S.mac][ko?0:1]).map(t=>'<li>'+t+'</li>').join('')}<li>${r.mast?T('3문제: 다 맞히면 10개, 2개 6개, 1개 3개','3 retos: 10 · 6 · 3 según aciertos'):T('3문제 중 2개 이상 맞히는 세트 3번이면 완성','3 rondas con 2 aciertos o más')}</li></ol>
-   <div class="hl hlr">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:LP(r)/2+' / 3'}</div>${r.mast?`<div class="hs">${T('오늘 생산','Producción hoy')} ${r.pr|0} / ${PLIM(r)}${hd?T(' · 내일이면 남은 것은 사라져요',' · Mañana se vacía'):''}</div>`:''}<div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
+   <div class="hl hlr">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:LPT(r)+' / 3'}</div>${r.mast?`<div class="hs">${T('오늘 생산','Producción hoy')} ${r.pr|0} / ${PLIM(r)}${hd?T(' · 내일이면 남은 것은 사라져요',' · Mañana se vacía'):''}</div>`:''}<div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
  </div>
  <div class="bench"><img class="pk l" data-k="${pv}" src="${labImg(pv)}" alt=""><img class="pk r" data-k="${nx}" src="${labImg(nx)}" alt=""><i class="pad"></i><img class="mach" src="${labImg(S.mac)}" alt="${MES[S.mac][ko?0:1]}">
   <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div><button class="lev ${can?'':'no'}" aria-label="${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):dn?T('오늘 생산 끝','Hecho por hoy'):full?T('가득','Llena'):`<span class="lvc"><img src="a/v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div>
@@ -440,19 +506,22 @@ function start(r){S.view='quiz';S.carrots-=cost(r);if(r.mast){r.pr=(r.pr|0)+1;if
   c.animate([{transform:'translate(0,0) rotate(-40deg)',opacity:0},{transform:'translate(0,30px) rotate(-40deg)',opacity:1,offset:.2},{transform:`translate(${dx}px,30px) rotate(-30deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${y1}px) rotate(-30deg)`,opacity:1,offset:.85},{transform:`translate(${dx}px,${y1+34}px) rotate(-20deg) scale(.5)`,opacity:0}],{duration:1200,delay:i*260,easing:'ease-in',fill:'forwards'});setTimeout(()=>c.remove(),1300+i*260)}
  setTimeout(()=>{cap.classList.add('boil');setTimeout(()=>{cap.classList.remove('boil');quiz(r)},650)},1200+(n-1)*260)}
 function hdraw(id){const L=HQB[id];used[id]=used[id]||[];if(used[id].length>=L.length)used[id]=[];let i;do{i=Math.floor(Math.random()*L.length)}while(used[id].includes(i));used[id].push(i);return L[i]}
-function quizH(r){const sh=$('.sheet'),res=[],id=r.k+r.d;let n=0;sh.className='sheet on';
+function quizH(r){const sh=$('.sheet'),res=[],id=r.k+r.d;let n=0,alive=true;lgOpen(sh,'st-holo mk-'+r.k);const ko0=LKO();
  function q(){const x=hdraw(id);if(x.l)setTimeout(()=>say(x.l),300);
-  const draw=(sel,fb,cls)=>{sh.innerHTML=`<div class="qh"><b>${MN[r.k][r.d]} 생산</b><span class="dots">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}"></i>`).join('')}</span></div>
+  const draw=(sel,fb,cls)=>{sh.innerHTML=lgHead(r,res,n,ko0)+`<div class="hidtag">✦ ${ko0?'오늘의 히든 메뉴':'Menú oculto de hoy'} · ${HK[id][ko0?0:1]}</div>
    <div class="hq">${x.b?`<span class="hbig ${x.b.length>4?'sm':''}">${x.b}</span>`:''}${x.l?'<button class="spk" id="spk">🔊 다시 듣기</button>':''}<b>${x.q}</b><small>${x.s}</small></div>
    <div class="hopts">${x.o.map((o,i)=>`<button class="hopt ${sel==null?'':i===x.a?'right':i===sel?'wrong':'dim'}" data-i="${i}">${o}</button>`).join('')}</div><div class="fb ${cls||''}">${fb||''}</div>`;
-   const sp=sh.querySelector('#spk');if(sp)sp.onclick=()=>say(x.l);
+   const sp=sh.querySelector('#spk');if(sp)sp.onclick=()=>say(x.l);sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false});
    sh.querySelectorAll('.hopt').forEach(b=>b.onclick=()=>{if(sel!=null)return;const i=+b.dataset.i,ok=i===x.a;res.push(ok?'ok':'no');
     draw(i,ok?`맞아요! <small>${x.x}</small>`:`정답은 “${x.o[x.a]}”<small>${x.x}</small>`,ok?'ok':'no');make(r,ok);
-    setTimeout(()=>{n++;if(n<3)q();else finish(r,res)},ok?1300:2800)})};
+    setTimeout(()=>{if(!alive)return;n++;if(n<3)q();else finish(r,res)},ok?1300:2800)})};
   draw(null)}
  q()}
 /* ===== 연구소 게임 세트 (owner 2026-12-14, claude/lab-learning-goals-2026-12-14.md) =====
    한 세트 = 3문제, 문제마다 배정된 게임 중 랜덤(같은 게임 두 번 없음, 게임이 모자라면 다시 씀). */
+/* 게임 무대 (owner 2026-12-14 시안 1·2·3·4): 캡슐 속 = 크레인, 하얀 실험대 = 생각하는 게임, 기계 조작판 = 기계를 움직이는 게임(기계마다 색), 밤의 홀로그램 = 히든 메뉴 */
+const STAGE={crane:'cap',pipe:'bench',stack:'bench',train:'bench',scan:'mach',catch:'mach'};
+const GICO={crane:'🏗️',scan:'📡',pipe:'🧪',catch:'📦',stack:'🎂',train:'🚂'};
 const GPOOL={ju:['crane','scan','pipe'],ck:['pipe','catch','crane'],ca:['stack','train']};
 const GNAME={crane:['조립 크레인','Grúa'],scan:['스캐너 레버','Escáner'],pipe:['파이프 연결','Tuberías'],catch:['컨베이어 캐치','Cinta'],stack:['케이크 층 쌓기','Pisos del pastel'],train:['문장 기차','Tren de frases']};
 const GHOW={crane:['떠다니는 조각을 눌러 순서대로 틀에 넣어요','Toca las piezas en orden'],scan:['소리만 들어요. 맞는 조각이 창에 오면 레버!','Escucha. ¡Palanca cuando la pieza esté en la ventana!'],pipe:['왼쪽을 눌러 짝인 오른쪽까지 끌어요','Arrastra de izquierda a su pareja'],catch:['다음 조각이 지나갈 때 눌러 잡아요','Toca la siguiente pieza cuando pase'],stack:['동사 층 위에 나머지 층을 알맞은 자리에 끼워요','Coloca cada piso en su lugar'],train:['동사 기관차 바로 앞 칸부터 거꾸로 이어요','Engancha los vagones desde el motor']};
@@ -476,22 +545,29 @@ const joinC=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
 const chipT=c=>c[0]==='+'?'-'+c.slice(1):c;
 const labScale=()=>{const l=document.getElementById('lab')||P;const b=l.getBoundingClientRect();return (b.width/(l.offsetWidth||b.width))||1};
 
-function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0;sh.className='sheet on lgs';$('.tz').src='a/c-book.webp';
- const pool=(window.__forceG?[window.__forceG]:GPOOL[r.k]).slice();const seq=[];let bag=shuf(pool);for(let i=0;i<3;i++){if(!bag.length)bag=shuf(pool.filter(g=>g!==seq[seq.length-1]));seq.push(bag.shift())}
+function lgOpen(sh,cls){sh.className='sheet on lgs '+cls;const lm=$('.lm');sh.style.transformOrigin=lm?`calc(100% - 70px) ${lm.offsetTop+140}px`:'50% 40%';sh.classList.add('zoom');setTimeout(()=>sh.classList.remove('zoom'),520)}
+function lgHead(r,res,n,ko){const T=(a,b)=>ko?a:b;return `<div class="lghd"><button class="lgxb" aria-label="${T('그만하기','Salir')}">✕</button><b>${ko?MN[r.k][r.d]+' '+(isHid(r)||r.mast?'생산':'연구'):(isHid(r)||r.mast?'Producir · ':'Investigar · ')+(MNE[r.k+r.d]||'')}</b><span class="dots">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}"></i>`).join('')}</span></div>`}
+function lgQuit(r,res,stop){const sh=$('.sheet'),ko=LKO();const o=document.createElement('div');o.className='lgq';
+ o.innerHTML=`<div><b>${ko?'그만할까요?':'¿Salir?'}</b><p>${ko?'남은 문제는 틀린 것으로 쳐요':'Los retos que faltan cuentan como fallos'}</p><button class="k">${ko?'계속하기':'Seguir'}</button><button class="q">${ko?'그만하기':'Salir'}</button></div>`;sh.appendChild(o);
+ o.querySelector('.k').onclick=()=>o.remove();o.querySelector('.q').onclick=()=>{o.remove();stop();while(res.length<3)res.push('no');finish(r,res)}}
+function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0,alive=true;lgOpen(sh,'st-'+STAGE[GPOOL[r.k][0]]+' mk-'+r.k);$('.tz').src='a/c-book.webp';
+ const pool=(window.__forceG?[window.__forceG]:GPOOL[r.k]).slice();const seq=[];let bag=shuf(pool);for(let i=0;i<3;i++){if(!bag.length){bag=shuf(pool.filter(g=>g!==seq[seq.length-1]));if(!bag.length)bag=pool.slice()}seq.push(bag.shift())}
  const ko=LKO(),T=(a,b)=>ko?a:b;
- function frame(g){sh.innerHTML=`<div class="qh"><b>${MN[r.k][r.d]} ${r.mast?T('생산','producción'):T('연구','investigación')}</b><span class="dots">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}"></i>`).join('')}</span></div>
-  <div class="lgn">${GNAME[g][ko?0:1]}</div><div class="lgt" id="lgt"></div><div class="lgsl" id="lgsl"></div><div class="lgst" id="lgst"></div><div class="lgm" id="lgm"></div>`}
- function next(){if(n>=3){finish(r,res);return}const g=seq[n];frame(g);const it=g==='pipe'?null:gItem(r);
-  const done=(ok,show)=>{if(sh.dataset.end)return;sh.dataset.end=1;res.push(ok?'ok':'no');make(r,ok);try{hlSfx&&hlSfx(ok?'ok':'no')}catch(e){}
+ function frame(g){sh.className='sheet on lgs st-'+STAGE[g]+' mk-'+r.k;sh.innerHTML=lgHead(r,res,n,ko)+`<div class="lgbody"><div class="lgt" id="lgt"></div><div class="lgsl" id="lgsl"></div><div class="lgst" id="lgst"></div></div><div class="lgm" id="lgm"></div>`;
+  sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false})}
+ function next(){if(!alive)return;if(n>=3){finish(r,res);return}const g=seq[n];frame(g);const it=g==='pipe'?null:gItem(r);
+  const done=(ok,show)=>{if(!alive||sh.dataset.end)return;sh.dataset.end=1;{const st0=$('#lgst');if(st0)st0.style.pointerEvents='none'}res.push(ok?'ok':'no');make(r,ok);try{hlSfx&&hlSfx(ok?'ok':'no')}catch(e){}
+   const d=sh.querySelectorAll('.lghd .dots i')[n];if(d)d.className=ok?'ok':'no';
    const s=show||it;if(s&&s.au)setTimeout(()=>say(s.au),250);
    msg(ok?`${T('맞아요!','¡Bien!')} ${s&&s.ko?s.ko:''}${s&&s.es?' · '+s.es:''}`:`${T('정답','Respuesta')}: ${s&&s.ko?s.ko:''}${s&&s.es?' · '+s.es:''}${s&&s.ex?'<small>'+s.ex+'</small>':''}`,ok?'ok':'no');
    setTimeout(()=>{delete sh.dataset.end;n++;next()},ok?1500:(s&&s.ex?3400:2400))};
-  window.__lgCur={g,it};intro(g,()=>GAMES[g](r,it,done))}
+  window.__lgCur={g,it};intro(g,n,()=>{if(alive)GAMES[g](r,it,done)})}
  next()}
 function msg(t,c){const m=$('#lgm');if(m){m.innerHTML=t;m.className='lgm '+(c||'')}}
-function intro(g,go){let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
- if(seen.includes(g)){go();return}const ko=LKO();const st=$('#lgst');const o=document.createElement('div');o.className='lgi';o.innerHTML=`<b>${GNAME[g][ko?0:1]}</b><p>${GHOW[g][ko?0:1]}</p><small>${ko?'눌러서 시작':'Toca para empezar'}</small>`;st.appendChild(o);
- let gone=false;const fin=()=>{if(gone)return;gone=true;o.remove();try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}go()};o.onclick=fin;setTimeout(fin,3200)}
+function intro(g,n,go){let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
+ const ko=LKO(),first=!seen.includes(g);const sh=$('.sheet');const o=document.createElement('div');o.className='lgi'+(first?' first':'');
+ o.innerHTML=`<i>${GICO[g]||'🧪'}</i><small>${ko?`실험 ${n+1} / 3`:`Prueba ${n+1} / 3`}</small><b>${GNAME[g][ko?0:1]}</b>${first?`<p>${GHOW[g][ko?0:1]}</p><em>${ko?'눌러서 시작':'Toca para empezar'}</em>`:''}`;sh.appendChild(o);
+ let gone=false;const fin=()=>{if(gone)return;gone=true;o.classList.add('out');setTimeout(()=>o.remove(),220);if(first){try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}}go()};o.onclick=fin;setTimeout(fin,first?3400:900)}
 function tgt(it,mode){const t=$('#lgt'),ko=LKO();if(!t)return;
  const txt=mode==='audio'?`<small>${ko?'소리를 잘 들어요':'Escucha bien'}</small>`:it.see?`<span class="lgbig">${it.see}</span><small>${ko?'자모로 나눠 만들어요':'Fórmala con letras'}</small>`:it.es?`${it.es}<small>${ko?(it.p.length>2&&it.ko.includes(' ')?'한국어 문장으로':'한국어 단어로'):'En coreano'}</small>`:`<small>${ko?'소리를 듣고 만들어요':'Escucha y forma'}</small>`;
  t.innerHTML=`${it.au?'<button class="spk" aria-label="듣기">🔊</button>':''}<div class="es">${txt}</div>`;const b=t.querySelector('.spk');if(b)b.onclick=()=>say(it.au)}
@@ -501,8 +577,8 @@ function shake(e){e.classList.remove('bad');void e.offsetWidth;e.classList.add('
 function piece(t,cls){const e=document.createElement('div');e.className='lgp '+(cls||'')+(t.length>2?' w':'');e.textContent=chipT(t);e.dataset.t=t;return e}
 const GAMES={
  crane(r,it,done){tgt(it);slots(it.p.length,r.k!=='ju');if(!it.see)setTimeout(()=>say(it.au),350);let k=0,miss=0;const st=$('#lgst'),W=st.clientWidth,H=st.clientHeight;st.classList.add('liq');
-  const parts=shuf([...it.p,...it.d]);const cols=Math.max(2,Math.min(4,Math.floor(W/90)));
-  parts.forEach((t,i)=>{const e=piece(t,'float');e.style.left=(10+(i%cols)*((W-20)/cols)+Math.random()*10)+'px';e.style.top=Math.min(H-64,14+Math.floor(i/cols)*68+Math.random()*16)+'px';e.style.animationDelay=(-Math.random()*2)+'s';st.appendChild(e);
+  const parts=shuf([...it.p,...it.d]);const cols=Math.max(2,Math.min(4,Math.floor(W/90)));const top0=st.closest('.st-cap')?86:14;
+  const C3=3,R3=Math.max(2,Math.ceil(parts.length/C3)),cells=shuf(Array.from({length:C3*R3},(_,j)=>j));parts.forEach((t,i)=>{const e=piece(t,'float'),c=cells[i],cx=c%C3,cy=Math.floor(c/C3);e.style.left=Math.max(6,Math.min(W-70,(cx+.5)*(W/C3)-32+(Math.random()-.5)*24))+'px';e.style.top=Math.max(top0,Math.min(H-66,top0+(cy+.5)*((H-top0-20)/R3)-28+(Math.random()-.5)*24))+'px';e.style.animationDelay=(-Math.random()*2)+'s';st.appendChild(e);
    e.onclick=()=>{if(e.dataset.u)return;if(t===it.p[k]){e.dataset.u=1;e.classList.add('got');fillSlot(k,t);k++;if(k===it.p.length)done(miss<2)}else{shake(e);miss++;msg(miss>=2?(LKO()?'두 번 틀렸어요':'Dos fallos'):(LKO()?'순서가 아니에요':'No es esa'),'no');if(miss>=2)done(false)}}})},
  catch(r,it,done){tgt(it,r.k==='ju'?'audio':'');slots(it.p.length,r.k!=='ju');if(r.k==='ju')setTimeout(()=>say(it.au),350);let k=0,miss=0,last=0,sp0=0,seq=0,raf=0,items=[];const st=$('#lgst');
   st.innerHTML='<div class="lgbelt"></div>';const W=st.clientWidth,sp=(r.d===1?50:75),gap=1000*(r.k==='ca'?140:r.k==='ck'?100:80)/sp;const t0=performance.now();
@@ -523,7 +599,7 @@ const GAMES={
  pipe(r,_,done){const ko=LKO(),k=r.k;const its=[];let g=0;while(its.length<4&&g++<40){const x=gItem(r);if(!its.some(y=>y.ko===x.ko))its.push(x)}
   const L=its.slice(0,3),Rt=shuf(its);$('#lgsl').remove();window.__lgCur={g:'pipe',L};const pT=setTimeout(()=>{if(got<3)done(false,{ko:L.map(z=>z.ko+(z.es?'='+z.es:'')).join(' · ')})},60000);
   $('#lgt').innerHTML=`<div class="es">${k==='ju'?(ko?'글자와 소리를 이어요':'Une letra y sonido'):(ko?'단어와 뜻을 이어요':'Une palabra y significado')}<small>${k==='ju'?(ko?'오른쪽 🔊을 눌러 들어 봐요 · 하나는 짝이 없어요':'Toca 🔊 para oír · uno sobra'):(ko?'오른쪽 하나는 짝이 없어요':'Uno de la derecha sobra')}</small></div>`;
-  const st=$('#lgst');st.innerHTML='<svg class="lgsv"></svg>'+L.map((x,i)=>`<div class="lgp w nd" data-s="L" data-i="${i}" style="left:8px;top:${8+i*70}px">${k==='ju'?x.ko:x.ko}</div>`).join('')+Rt.map((x,i)=>`<div class="lgp w nd" data-s="R" data-k="${x.ko}" style="right:8px;top:${2+i*54}px">${k==='ju'?'🔊':x.es}</div>`).join('');
+  const st=$('#lgst');st.innerHTML='<svg class="lgsv"></svg>'+L.map((x,i)=>`<div class="lgp w nd" data-s="L" data-i="${i}" style="left:8px;top:${Math.max(4,(i+.5)*Math.min(130,(st.clientHeight-8)/3)-26)}px">${k==='ju'?x.ko:x.ko}</div>`).join('')+Rt.map((x,i)=>`<div class="lgp w nd" data-s="R" data-k="${x.ko}" style="right:8px;top:${Math.max(4,(i+.5)*Math.min(130,(st.clientHeight-8)/3)*3/4-26)}px">${k==='ju'?'🔊':x.es}</div>`).join('');
   const sv=st.querySelector('.lgsv'),sc=labScale();let got=0,miss=0;const B=()=>st.getBoundingClientRect();
   const ctr=(e,side)=>{const a=e.getBoundingClientRect(),b=B();return [((side==='L'?a.right:a.left)-b.left)/sc,(a.top-b.top+a.height/2)/sc]};
   st.querySelectorAll('.nd[data-s=R]').forEach(e=>{if(k==='ju')e.addEventListener('pointerdown',()=>say(e.dataset.k))});
@@ -570,10 +646,10 @@ function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');le
  else{add=Math.max(0,Math.min(MAX[r.d]-r.stock,[0,3,6,10][Math.min(3,ok)]));if(add>0)r.mk=(r.mk|0)+1}
  const before=r.stock;r.stock=Math.min(MAX[r.d],r.stock+add);
  $('.tz').src=master?'a/c-stamp.webp':ok>=2?'a/c-cheer.webp':'a/c-oops.webp';
- const msg=master?`레시피 마스터! 냉장고에 ${MAX[r.d]}개를 채웠어요`:!r.mast?`연구 ${LP(r)/2} / 3 · ${ok>=2?'세트 통과!':ok===1?'반 칸 채웠어요':'다시 도전해요'}`:`냉장고에 +${add} · 지금 ${r.stock}/${MAX[r.d]} · 오늘 생산 ${r.pr|0}/${PLIM(r)}`;
- sh.innerHTML=`<div class="res">${master?'<img src="a/i-stamp.webp" alt="" style="width:64px;animation:bump .5s">':`<img src="${mi(r.k,r.d)}" alt="" style="height:80px">`}<h3>${ok}/${NQ} 맞혔어요</h3><p>${msg}</p>${r.mast?`<div class="bigbar"><i style="width:${before/MAX[r.d]*100}%"></i></div>`:''}</div>
+ const ko=LKO(),T=(x,y)=>ko?x:y;const msg=master?T(`레시피 마스터! 냉장고에 ${MAX[r.d]}개를 채웠어요`,`¡Receta dominada! Nevera llena (${MAX[r.d]})`):!r.mast?T(`연구 ${LPT(r)} / 3 · ${ok>=2?'세트 통과!':ok===1?'반 칸 채웠어요':'다시 도전해요'}`,`Investigación ${LPT(r)} / 3 · ${ok>=2?'¡Ronda superada!':ok===1?'Media casilla':'Inténtalo otra vez'}`):T(`냉장고에 +${add} · 지금 ${r.stock}/${MAX[r.d]} · 오늘 생산 ${r.pr|0}/${PLIM(r)}`,`Nevera +${add} · ${r.stock}/${MAX[r.d]} · Hoy ${r.pr|0}/${PLIM(r)}`);
+ sh.className='sheet on lgs st-res mk-'+r.k;sh.innerHTML=`<div class="res">${master?'<img src="a/i-stamp.webp" alt="" style="width:64px;animation:bump .5s">':`<img src="${mi(r.k,r.d)}" alt="" style="height:80px">`}<h3>${ok}/${NQ} ${T('맞혔어요','aciertos')}</h3><p>${msg}</p>${r.mast?`<div class="bigbar"><i style="width:${before/MAX[r.d]*100}%"></i></div>`:''}</div>
   <button class="go">${LKO()?'연구소로':'Volver al laboratorio'}</button>`;
  setTimeout(()=>{const b=sh.querySelector('.bigbar i');if(b)b.style.width=r.stock/MAX[r.d]*100+'%'},100);
- sh.querySelector('.go').onclick=()=>{S.view='home';hub();if(master||add>0)setTimeout(()=>beltRun(r,master?3:Math.ceil(add/4)),250)}}
+ sh.querySelector('.go').onclick=()=>{S.view='home';sh.className='sheet';hub();if(master||add>0)setTimeout(()=>beltRun(r,master?3:Math.ceil(add/4)),250)}}
 render();
 </script></body></html>

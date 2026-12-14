@@ -25,6 +25,37 @@ def bank_from_quiz():
     return out
 QB = bank_from_quiz()
 QB['juX'] = QB0['juX']
+# owner 2026-12-14: 주스 문제 늘리기 (쉬움 = 기본 자모 + 쉬운 받침, 보통 = 쌍자음·복합 모음). 연구소 전용, 퀴즈 텃밭과 별개.
+def _ju_gen():
+    import random as _r
+    _r.seed(1214)
+    L='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'; V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; T=['']+list('ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ')
+    syl=lambda l,v,t='':chr(0xAC00+(L.index(l)*21+V.index(v))*28+T.index(t))
+    CS={'ㄱ':'ㅋㄲ','ㅋ':'ㄱ','ㄷ':'ㅌㄴ','ㅌ':'ㄷ','ㅂ':'ㅍㅁ','ㅍ':'ㅂ','ㅈ':'ㅊㅅ','ㅊ':'ㅈ','ㅅ':'ㅈ','ㄴ':'ㄷㄹ','ㅁ':'ㅂ','ㅇ':'ㅎ','ㅎ':'ㅇ','ㄹ':'ㄴ','ㄲ':'ㄱㅋ','ㄸ':'ㄷㅌ','ㅃ':'ㅂㅍ','ㅆ':'ㅅ','ㅉ':'ㅈㅊ'}
+    VS={'ㅏ':'ㅓㅑ','ㅓ':'ㅏㅕ','ㅑ':'ㅏㅕ','ㅕ':'ㅓㅑ','ㅗ':'ㅜㅛ','ㅜ':'ㅗㅠ','ㅛ':'ㅗㅠ','ㅠ':'ㅜㅛ','ㅡ':'ㅣㅜ','ㅣ':'ㅡ','ㅐ':'ㅔㅒ','ㅔ':'ㅐㅖ','ㅒ':'ㅐㅖ','ㅖ':'ㅔㅒ','ㅘ':'ㅝㅚ','ㅝ':'ㅘㅞ','ㅙ':'ㅞㅚ','ㅞ':'ㅙㅝ','ㅚ':'ㅙㅟ','ㅟ':'ㅢㅚ','ㅢ':'ㅟㅡ'}
+    TS={'ㄴ':'ㅁㅇ','ㅁ':'ㄴㅇ','ㅇ':'ㄴㅁ','ㄹ':'ㄴ','ㄱ':'ㅋ','ㅂ':'ㅁ'}
+    def item(l,v,t,mode):
+        p=[l,v]+([t] if t else []); ds=[_r.choice(CS[l]),_r.choice(VS[v])]+([_r.choice(TS.get(t,'ㄴㅁ'))] if t else [])
+        tiles=p+[d for d in ds if d not in p]; _r.shuffle(tiles); return [syl(l,v,t),p,tiles,mode]
+    E=[];H=[]
+    for l in 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ':
+        for v in 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ': E.append((l,v,''))
+    for l in 'ㄱㄴㄷㅁㅂㅅㅇㅈㅎ':
+        for v in 'ㅏㅓㅗㅜㅣ':
+            E.append((l,v,_r.choice('ㄴㅁㅇㄹㄱ')))
+    for l in 'ㄲㄸㅃㅆㅉ':
+        for v in 'ㅏㅓㅗㅜㅣㅐㅔ': H.append((l,v,''))
+    for l in 'ㄱㄴㄷㅁㅂㅅㅇㅈㅎㄹㅊ':
+        for v in 'ㅐㅔㅘㅝㅚㅟㅢㅙ': H.append((l,v,''))
+    for l in 'ㄲㅆㄱㅇㅁ':
+        for v in 'ㅘㅝㅐ': H.append((l,v,_r.choice('ㄴㅁㅇㄹㄱ')))
+    _r.shuffle(E);_r.shuffle(H)
+    mk=lambda arr:[item(l,v,t,'listen' if i%5<3 else 'see') for i,(l,v,t) in enumerate(arr)]
+    return mk(E)[:150],mk(H)[:150]
+_jE,_jH=_ju_gen()
+for _k,_new in (('juE',_jE),('juH',_jH)):
+    _have={x[0] for x in QB[_k]}
+    QB[_k]=QB[_k]+[x for x in _new if x[0] not in _have][:max(0,150-len(QB[_k]))]
 print('bank', {k: len(v) for k, v in QB.items()})
 
 def rep(s, a, b, cnt=1):
