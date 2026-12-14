@@ -466,6 +466,14 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 @keyframes gotg{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 #lab .spk2{position:absolute;left:50%;top:40%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFD666;box-shadow:0 0 6px #FFE58F;pointer-events:none;animation:spk2 .7s ease-out forwards}
 @keyframes spk2{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* 연구하기 버튼 = 캡슐 받침 위 (owner 2026-12-14 시안 3) */
+#lab .rgo{bottom:28px;padding:9px 18px 7px;font-size:17px;border-width:2.5px}#lab .rgo img{height:22px}#lab .cbase{bottom:14px}
+/* 캡슐 조금 작게, 기계 조금 크게 (owner 2026-12-14) */
+#lab .cap{width:118px;margin-left:-59px;top:66px;bottom:70px;border-radius:58px}#lab .cap:before{width:84px;margin-left:-42px}#lab .cm{width:74px;margin-left:-37px}#lab .cbase{width:150px;margin-left:-75px}
+#lab .bench{height:222px}#lab .bench:before{height:156px}#lab .bench:after{top:156px}#lab .pad{top:144px;width:176px;margin-left:-88px}
+#lab .bench .mach{bottom:66px;max-height:150px;max-width:196px}#lab .pk{max-height:104px;max-width:130px;bottom:72px}#lab .pk.l{left:-58px}#lab .pk.r{right:-58px}
+#lab .mn{top:176px}#lab .dots{top:201px}
+#lab .holo{max-height:calc(100% - 46px)}
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1077,7 +1085,7 @@ function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includes(S.d))S.d=1;
  const m=MAC.find(x=>x.k===S.mac),r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),full=r.mast&&r.stock>=MAX[r.d],can=!lk&&!full&&S.carrots>=cost(r);
  const lvl=r.mast?r.stock/MAX[r.d]:r.learn/LNEED(r.d),nm=x=>ko?MN[x.k][x.d]:MNE[x.k+x.d];
- const st=x=>locked(x)?T('잠김','Bloqueado'):x.mast?T('냉장고 ','Hay ')+x.stock+'/'+MAX[x.d]:T('연구 ','Prueba ')+x.learn+'/'+LNEED(x.d);
+ const st=x=>locked(x)?T('잠김','Bloqueado'):x.mast?T('완성','Lista'):T('연구 ','Prueba ')+x.learn+'/'+LNEED(x.d);
  const items=LV(S.mac).map(d=>{const x=R[S.mac+d];return `<button class="mi ${d===S.d?'on':''} ${locked(x)?'lk':x.mast?'':'hg'}" data-d="${d}"><span class="mim"><img src="${mi(x.k,d)}" alt=""></span><b>${nm(x)}</b><small>${st(x)}</small></button>`}).join('');
  const ix=MK.indexOf(S.mac),pv=MK[(ix+2)%3],nx=MK[(ix+1)%3],stars=k=>{const n=LV(k).filter(d=>R[k+d].mast).length;return '<span class="ss">'+'★'.repeat(n)+'<i>'+'★'.repeat(LV(k).length-n)+'</i></span>'};
  const btn=lk?T('아직 잠겨 있어요','Aún bloqueado'):full?T('냉장고가 가득해요','Nevera llena'):`<img src="media/cf-v-carrot.webp" alt="">${cost(r)} ${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}`;
