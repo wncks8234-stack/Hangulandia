@@ -236,6 +236,27 @@ button{font-family:inherit;color:inherit}
 @media (max-height:760px){.bench{height:276px}.mn{top:166px}.dots{top:189px}.lev{top:204px;height:60px}.holo{bottom:8px}}
 .bench .mach{bottom:134px}.pk{bottom:140px}.lev .lvt{justify-content:flex-start}.lev .lvt small{text-align:left}.mn,.dots{z-index:4}
 @media (max-height:760px){.lm{min-height:220px}.bench .mach{bottom:120px;max-height:132px}.pk{bottom:126px}.bench:before{height:150px}.pad{top:138px}.mn{top:160px}.dots{top:183px}.lev{top:198px}}
+
+/* 기계를 위로: 위 칸 높이 상한, 남는 공간은 기계 칸이 가져감 (owner 2026-12-14) */
+.lm{flex:0 0 auto;height:clamp(220px,calc(100% - 330px),340px);min-height:0}
+.bench{flex:1 1 auto;min-height:276px;height:auto}
+.lev{top:calc(214px + (100% - 290px)/2)}
+@media (max-height:760px){.lev{top:calc(198px + (100% - 276px)/2)}}
+
+/* 기계 칸: 위 기준으로 고정, 작은 화면은 기계 칸을 조금 줄임 */
+.lm{height:clamp(220px,calc(100% - 387px),340px)}
+.bench .mach{bottom:calc(100% - 156px)}.pk{bottom:calc(100% - 150px)}
+@media (max-height:760px){.lm{height:calc(100% - 353px)}.bench{min-height:256px}.bench:before{height:140px}.bench:after{top:140px}.pad{top:126px}.bench .mach{bottom:calc(100% - 140px);max-height:118px}.pk{bottom:calc(100% - 136px);max-height:84px}.mn{top:146px}.dots{top:168px}.lev{top:calc(182px + (100% - 256px)/2)}}
+
+/* 메뉴 칸: 상자 대신 둥근 받침 위에 음료 (owner 2026-12-14) */
+.shelf{gap:4px}
+.mi{background:none;border:0;border-radius:14px;padding:4px 2px 4px;position:relative}
+.mi:before{content:"";position:absolute;left:50%;bottom:24px;width:78px;height:20px;margin-left:-39px;border-radius:50%;background:radial-gradient(#E3F7FA 50%,#F4FBFC 52%);border:2px solid #C5DDE2;z-index:0}
+.mim{position:relative;z-index:1;margin-bottom:8px}
+.mi b{position:relative;z-index:1;font-size:12.5px;color:#4E6A72;font-weight:600}
+.mi.on:before{background:radial-gradient(#BFF4FB 50%,#DDF8FC 52%);border-color:#6B8A94;box-shadow:0 0 12px rgba(127,230,245,.9)}
+.mi.on{background:rgba(191,244,251,.28)}.mi.on b{color:#2C6F86;font-weight:700}
+.mi.lk:before{background:#EEF2F3;border-color:#D5DEE0}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>

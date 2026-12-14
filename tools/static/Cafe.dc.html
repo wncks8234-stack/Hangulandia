@@ -549,6 +549,27 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .bench .mach{bottom:134px}#lab .pk{bottom:140px}#lab .lev .lvt{justify-content:flex-start}#lab .lev .lvt small{text-align:left}#lab .mn,#lab .dots{z-index:4}
 @media (max-height:760px){#lab .lm{min-height:220px}#lab .bench .mach{bottom:120px;max-height:132px}#lab .pk{bottom:126px}#lab .bench:before{height:150px}#lab .pad{top:138px}#lab .mn{top:160px}#lab .dots{top:183px}#lab .lev{top:198px}}
 
+/* 기계를 위로: 위 칸 높이 상한, 남는 공간은 기계 칸이 가져감 (owner 2026-12-14) */
+#lab .lm{flex:0 0 auto;height:clamp(220px,calc(100% - 330px),340px);min-height:0}
+#lab .bench{flex:1 1 auto;min-height:276px;height:auto}
+#lab .lev{top:calc(214px + (100% - 290px)/2)}
+@media (max-height:760px){#lab .lev{top:calc(198px + (100% - 276px)/2)}}
+
+/* 기계 칸: 위 기준으로 고정, 작은 화면은 기계 칸을 조금 줄임 */
+#lab .lm{height:clamp(220px,calc(100% - 387px),340px)}
+#lab .bench .mach{bottom:calc(100% - 156px)}#lab .pk{bottom:calc(100% - 150px)}
+@media (max-height:760px){#lab .lm{height:calc(100% - 353px)}#lab .bench{min-height:256px}#lab .bench:before{height:140px}#lab .bench:after{top:140px}#lab .pad{top:126px}#lab .bench .mach{bottom:calc(100% - 140px);max-height:118px}#lab .pk{bottom:calc(100% - 136px);max-height:84px}#lab .mn{top:146px}#lab .dots{top:168px}#lab .lev{top:calc(182px + (100% - 256px)/2)}}
+
+/* 메뉴 칸: 상자 대신 둥근 받침 위에 음료 (owner 2026-12-14) */
+#lab .shelf{gap:4px}
+#lab .mi{background:none;border:0;border-radius:14px;padding:4px 2px 4px;position:relative}
+#lab .mi:before{content:"";position:absolute;left:50%;bottom:24px;width:78px;height:20px;margin-left:-39px;border-radius:50%;background:radial-gradient(#E3F7FA 50%,#F4FBFC 52%);border:2px solid #C5DDE2;z-index:0}
+#lab .mim{position:relative;z-index:1;margin-bottom:8px}
+#lab .mi b{position:relative;z-index:1;font-size:12.5px;color:#4E6A72;font-weight:600}
+#lab .mi.on:before{background:radial-gradient(#BFF4FB 50%,#DDF8FC 52%);border-color:#6B8A94;box-shadow:0 0 12px rgba(127,230,245,.9)}
+#lab .mi.on{background:rgba(191,244,251,.28)}#lab .mi.on b{color:#2C6F86;font-weight:700}
+#lab .mi.lk:before{background:#EEF2F3;border-color:#D5DEE0}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
