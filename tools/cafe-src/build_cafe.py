@@ -200,7 +200,7 @@ const jset=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
 function carrots(){try{return parseInt(LS.getItem('yoolmi-coins')||'0',10)||0}catch(e){return 0}}
 function setCarrots(v){try{LS.setItem('yoolmi-coins',String(Math.max(0,Math.round(v))))}catch(e){}}
 function giveCarrots(n){setCarrots(carrots()+n)}
-function appCls(){const g=k=>{try{return LS.getItem(k)}catch(e){return null}};const c={LH:1,SS:2,GE:3}[g('yoolmi-cls')||'LH']||1;
+function appCls(){const g=k=>{try{return LS.getItem(k)}catch(e){return null}};let lv=0;try{const v=JSON.parse(g('yoolmi-level')||'null');if(v&&v.level>=0&&v.level<=2)lv=v.level}catch(e){}const c=lv+1; /* owner 2026-12-14: 반은 yoolmi-level (yoolmi-cls는 없는 키였음) */
  return Math.max(c,1+(g('yoolmi-grad-LH')==='1'?1:0)+(g('yoolmi-grad-SS')==='1'?1:0))}
 const chunk=c=>String(c).replace(/^\+/,'');
 const joinCh=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
@@ -213,13 +213,13 @@ const dayKey=()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+
 const hidToday=()=>{const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return HORD[((i%%9)+9)%%9]};
 const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3,stock:0,mk:0,hid:d>=3,day:0,pr:0}));
  const sv=jget('yoolmi-cafe-rec',null);
- if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:R[id].hid||!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0,day:sv[id].h|0,pr:sv[id].p|0})})}
+ if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:R[id].hid||!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0,day:sv[id].h|0,pr:sv[id].p|0,lp:sv[id].q|0})})}
  else{ /* first visit: carry over the old Hangul cafe practice */
   try{const F=jget('yoolmi-fac',{})||{};const n={};[F.e,F.c,F.x].forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(id=>{const p=String(id).split('-')[0];n[p]=(n[p]||0)+1})});
    const MX={1:30,2:20,3:12};[['ju',1,'juE'],['ju',2,'juH'],['ck',1,'ckE'],['ck',2,'ckH'],['ca',1,'caE'],['ca',2,'caH']].forEach(([k,d,p])=>{const c=Math.min(10,n[p]||0);if(c){R[k+d].learn=c;if(c>=10){R[k+d].mast=true;R[k+d].stock=MX[d]}}})}catch(e){}}
  {const t=dayKey();Object.keys(R).forEach(id=>{const r=R[id];if(r.day!==t){r.day=t;r.pr=0;if(r.hid)r.stock=0}})}
  return R})();
-function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0,h:r.day|0,p:r.pr|0}});jset('yoolmi-cafe-rec',o)}
+function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0,h:r.day|0,p:r.pr|0,q:r.lp|0}});jset('yoolmi-cafe-rec',o)}
 const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
 const MENU=Object.keys(REC).filter(id=>!REC[id].hid||id===hidToday()||REC[id].stock>0).map(id=>{const r=REC[id];return {id,d:r.d,hid:r.hid,mx:r.hid?10:{1:30,2:20}[r.d],img:`media/cf-m-${id}.webp`,
  get ok(){return r.hid?REC[id].stock>0:REC[id].mast},get kind(){return r.hid?(REC[id].stock>0?'오늘의 히든 메뉴':'연구소에서 오늘의 히든 메뉴를 생산해요'):REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
