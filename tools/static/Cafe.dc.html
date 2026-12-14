@@ -504,6 +504,17 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .lev.no{background:#EEF3F4;color:#8AA3AA}#lab .lev.no .lvk{background:#C9D6D9}
 #lab .lev.pull{box-shadow:0 0 0 4px rgba(127,230,245,.55)}
 
+/* 캡슐을 오른쪽으로, 짧게. 그 아래 레버. 만드는 법은 가운데 (owner 2026-12-14) */
+#lab .ring,#lab .tube{display:none}
+#lab .pipe{position:absolute;left:0;top:0;width:100%;height:80px;overflow:visible;z-index:0;pointer-events:none}
+#lab .pipe path{fill:none;stroke-linejoin:round}#lab .pipe .po{stroke:#6B8A94;stroke-width:31}#lab .pipe .pi{stroke:#F4FDFF;stroke-width:26}
+#lab .cap{left:calc(100% - 70px);width:100px;margin-left:-50px;top:52px;bottom:auto;height:min(184px,calc(100% - 196px));border-radius:50px}
+#lab .cap:before{width:70px;margin-left:-35px}#lab .cm{width:64px;margin-left:-32px;top:20%}#lab .glare{left:11px;top:22px;height:36px}
+#lab .cbase{left:calc(100% - 70px);width:126px;margin-left:-63px;bottom:auto;top:calc(38px + min(184px,calc(100% - 196px)));height:30px}
+#lab .lev{position:absolute;right:10px;width:120px;top:calc(80px + min(184px,calc(100% - 196px)));z-index:3}
+#lab .holo{left:108px;right:140px;width:auto;top:40px;max-height:calc(100% - 50px)}
+#lab .holo h3{font-size:18px}#lab .holo ol{font-size:13px}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1133,15 +1144,16 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includ
  const nav=NAVI().map((x,i)=>`<a href="${x[0]}" class="${x[3]?'on':''} ${i===4?'cf':''}">${x[1]}<span>${x[2]}</span></a>`).join('');
  P.innerHTML=`<div class="hud"><span class="b" id="lbk">‹</span><h2>레시피 연구소</h2>${pill()}</div>
  <div class="hb"><div class="lm">
-  <div class="ring"></div><div class="tube"></div>
+  <svg class="pipe"><path class="po"/><path class="pi"/></svg>
   <div class="cap"><div class="liq" style="height:${Math.round(Math.min(1,lvl)*100)}%"></div><i class="bb" style="left:22%"></i><i class="bb" style="left:58%;animation-delay:-1.1s"></i><i class="bb" style="left:74%;animation-delay:-2s"></i>
    <img class="cm ${lk?'lk':r.mast?'':'hg'}" src="${mi(r.k,r.d)}" alt="${nm(r)}">${!lk&&!r.mast?'<i class="scan"></i>':''}${r.mast?'<img class="stp" src="media/cf-i-stamp.webp" alt="">':''}<i class="glare"></i></div>
   <div class="cbase"></div>
   <div class="shelf"><div class="sht">${T(MES[S.mac][0].split(' ')[0]+' 메뉴','Menú')}</div>${items}</div>
-  <div class="rcol"><div class="holo"><h3>${nm(r)}</h3><div class="hs">${T(DN[r.d],['','Fácil','Normal','Difícil'][r.d])} · ${KES[S.mac][ko?0:1]}</div>
+  <div class="holo"><h3>${nm(r)}</h3><div class="hs">${T(DN[r.d],['','Fácil','Normal','Difícil'][r.d])} · ${KES[S.mac][ko?0:1]}</div>
    <div class="hl">${T('재료','Ingredientes')}</div><div class="hv hc"><img src="media/cf-v-carrot.webp" alt="">${T('당근','zanahorias')} ${cost(r)}${T('개','')}</div>
    <div class="hl">${T('만드는 법','Cómo se juega')}</div><ol>${HOW[S.mac][ko?0:1].map(t=>'<li>'+t+'</li>').join('')}<li>${r.mast?T(`1문제 맞히면 ${PER}개 생산`,`${PER} por cada acierto`):T(`${LNEED(r.d)}번 맞히면 완성`,`${LNEED(r.d)} aciertos para dominarla`)}</li></ol>
-   <div class="hl">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:r.learn+' / '+LNEED(r.d)}</div><div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div><button class="lev ${can?'':'no'}" aria-label="${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div>
+   <div class="hl">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:r.learn+' / '+LNEED(r.d)}</div><div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
+  <button class="lev ${can?'':'no'}" aria-label="${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button>
  </div>
  <div class="bench"><img class="pk l" data-k="${pv}" src="${labImg(pv)}" alt=""><img class="pk r" data-k="${nx}" src="${labImg(nx)}" alt=""><i class="pad"></i><img class="mach" src="${labImg(S.mac)}" alt="${MES[S.mac][ko?0:1]}">
   <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div></div>
@@ -1156,7 +1168,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includ
  const bn=$('.bench');let sx=null;bn.ontouchstart=e=>sx=e.touches[0].clientX;bn.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){S.mac=dx<0?nx:pv;S.d=1;hub()}};
  const act=()=>{if(lk){toast(lockMsg(r));return false}if(full){toast(T('카페에서 팔고 오면 다시 채울 수 있어요','Vende en el café y vuelve a llenarla'));return false}
   if(S.carrots<cost(r)){toast(T(`당근이 ${cost(r)-S.carrots}개 모자라요. 퀴즈 텃밭에서 캐 와요`,`Te faltan ${cost(r)-S.carrots} zanahorias. Cosecha en el huerto`));return false}return true};
- const lv=$('.lev'),kb=lv.querySelector('.lvk');let y0=null,dy=0;const MAXD=44;
+ drawPipe();const lv=$('.lev'),kb=lv.querySelector('.lvk');let y0=null,dy=0;const MAXD=44;
  const pull=()=>{if(!act()){kb.style.transform='';return}lv.classList.add('pull');kb.style.transform='translateY('+MAXD+'px)';setTimeout(()=>start(r),420)};
  lv.onpointerdown=e=>{y0=e.clientY;dy=0;try{lv.setPointerCapture(e.pointerId)}catch(x){}};
  lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)'};
@@ -1164,11 +1176,12 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includ
  lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform=''}}
 function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function drawPipe(){const lm=$('.lm'),sv=lm&&lm.querySelector('.pipe');if(!sv)return;const W=lm.offsetWidth,x0=W/2,x1=W-70,y=16,d=`M${x0} -12 V${y-14} Q${x0} ${y} ${x0+14} ${y} H${x1-14} Q${x1} ${y} ${x1} ${y+14} V60`;sv.querySelectorAll('path').forEach(p=>p.setAttribute('d',d))}
 function start(r){S.view='quiz';S.carrots-=cost(r);const pl=$('.cpill');pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');
  const lm=$('.lm'),cap=$('.cap'),n=cost(r),y1=cap.offsetTop+18;
- for(let i=0;i<n;i++){const c=document.createElement('img');c.src='media/cf-v-carrot.webp';c.className='drop';c.style.left=(lm.offsetWidth/2-13)+'px';c.style.top='-28px';lm.appendChild(c);
-  c.animate([{transform:'translateY(0) rotate(-40deg)',opacity:0},{transform:'translateY(14px) rotate(-40deg)',opacity:1,offset:.15},{transform:`translateY(${y1}px) rotate(-30deg)`,opacity:1,offset:.8},{transform:`translateY(${y1+34}px) rotate(-20deg) scale(.5)`,opacity:0}],{duration:900,delay:i*260,easing:'ease-in',fill:'forwards'});setTimeout(()=>c.remove(),1000+i*260)}
- setTimeout(()=>{cap.classList.add('boil');setTimeout(()=>{cap.classList.remove('boil');quiz(r)},650)},900+(n-1)*260)}
+ for(let i=0;i<n;i++){const c=document.createElement('img');c.src='media/cf-v-carrot.webp';c.className='drop';c.style.left=(lm.offsetWidth/2-13)+'px';c.style.top='-28px';lm.appendChild(c);const dx=lm.offsetWidth/2-70;
+  c.animate([{transform:'translate(0,0) rotate(-40deg)',opacity:0},{transform:'translate(0,30px) rotate(-40deg)',opacity:1,offset:.2},{transform:`translate(${dx}px,30px) rotate(-30deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${y1}px) rotate(-30deg)`,opacity:1,offset:.85},{transform:`translate(${dx}px,${y1+34}px) rotate(-20deg) scale(.5)`,opacity:0}],{duration:1200,delay:i*260,easing:'ease-in',fill:'forwards'});setTimeout(()=>c.remove(),1300+i*260)}
+ setTimeout(()=>{cap.classList.add('boil');setTimeout(()=>{cap.classList.remove('boil');quiz(r)},650)},1200+(n-1)*260)}
 function quiz(r){const sh=$('.sheet'),res=[];let n=0;sh.className='sheet on';$('.tz').src='media/cf-c-book.webp';
  function q(){const Q=makeQ(r),pk=[],used=new Set();
   if(Q.listen&&!Q.see)setTimeout(()=>say(Q.listen),300);
@@ -1187,10 +1200,10 @@ function quiz(r){const sh=$('.sheet'),res=[];let n=0;sh.className='sheet on';$('
   draw()}
  q()}
 function make(r,ok){const cap=$('.cap'),lm=$('.lm');if(!cap)return;
- if(!ok){const p=document.createElement('div');p.className='puff';p.style.left=(lm.offsetWidth/2-15)+'px';p.style.top=(cap.offsetTop+30)+'px';lm.appendChild(p);setTimeout(()=>p.remove(),1000);return}
+ if(!ok){const p=document.createElement('div');p.className='puff';p.style.left=(lm.offsetWidth-85)+'px';p.style.top=(cap.offsetTop+30)+'px';lm.appendChild(p);setTimeout(()=>p.remove(),1000);return}
  cap.classList.remove('boil');void cap.offsetWidth;cap.classList.add('boil');setTimeout(()=>cap.classList.remove('boil'),650);
  if(!r.mast){const lq=cap.querySelector('.liq');const cur=parseFloat(lq.style.height)||0;lq.style.height=Math.min(100,cur+100/LNEED(r.d))+'%'}
- const f=document.createElement('img');f.className='pop';f.src=mi(r.k,r.d);f.style.left=(lm.offsetWidth/2-20)+'px';f.style.top=(cap.offsetTop+40)+'px';lm.appendChild(f);setTimeout(()=>f.remove(),900)}
+ const f=document.createElement('img');f.className='pop';f.src=mi(r.k,r.d);f.style.left=(lm.offsetWidth-90)+'px';f.style.top=(cap.offsetTop+40)+'px';lm.appendChild(f);setTimeout(()=>f.remove(),900)}
 function beltRun(r,n){const b=$('.belt'),nv=$('.lnav a.cf');if(!b)return;n=Math.max(1,Math.min(3,n||1));b.classList.add('run');
  for(let i=0;i<n;i++){const f=document.createElement('img');f.className='ride';f.src=mi(r.k,r.d);b.appendChild(f);
   f.animate([{left:'-30px',top:'-8px',transform:'scale(1)'},{left:'306px',top:'-8px',transform:'scale(1)',offset:.7},{left:'322px',top:'6px',transform:'scale(.8) rotate(90deg)',offset:.82},{left:'336px',top:'40px',transform:'scale(.15) rotate(260deg)',opacity:.2}],{duration:2000,delay:i*420,easing:'linear',fill:'forwards'});
