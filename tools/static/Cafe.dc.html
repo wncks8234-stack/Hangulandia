@@ -738,6 +738,15 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .lgcar.e{height:62px}
 #lab .lgrail{bottom:10px}
 
+/* 레버 그림 (2026-12-14): 위/아래 두 장을 바꿔 보여 줌 */
+#lab .lev{border:0!important;border-radius:0!important;background:url(media/cf-lab-lever-up.webp) center/100% 100% no-repeat!important;width:220px!important;margin-left:-110px!important;height:90px!important;padding:0 16px 0 64px!important}
+#lab .lev .lvs{position:absolute!important;left:30px;top:10px;opacity:0}
+#lab .lev.dn,#lab .lev.pull{background-image:url(media/cf-lab-lever-down.webp)!important;box-shadow:none!important}
+#lab .lev:not(.no):not(.pull):not(.dn){animation:lvimg 1.8s steps(1) infinite}
+@keyframes lvimg{0%,70%,100%{background-image:url(media/cf-lab-lever-up.webp)}75%,90%{background-image:url(media/cf-lab-lever-down.webp)}}
+#lab .lev.no{filter:grayscale(.7);opacity:.75}
+@media (max-height:760px){#lab .lev{height:74px!important;width:178px!important;margin-left:-89px!important;padding:0 12px 0 48px!important}#lab .lev .lvt b{font-size:16px}}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1424,11 +1433,11 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();if(!SL(S.m
  const act=()=>{if(lk){toast(lockMsg(r));return false}if(dn){toast(hd?T('히든 메뉴는 하루 1번만 생산해요','El menú oculto se produce 1 vez al día'):T('이 메뉴는 하루 2번까지 생산해요. 내일 또 와요','Este menú se produce 2 veces al día. Vuelve mañana'));return false}if(full){toast(T('카페에서 팔고 오면 다시 채울 수 있어요','Vende en el café y vuelve a llenarla'));return false}
   if(S.carrots<cost(r)){toast(T(`당근이 ${cost(r)-S.carrots}개 모자라요. 퀴즈 텃밭에서 캐 와요`,`Te faltan ${cost(r)-S.carrots} zanahorias. Cosecha en el huerto`));return false}return true};
  drawPipe();drawPipe2();const lv=$('.lev'),kb=lv.querySelector('.lvk');let y0=null,dy=0;const MAXD=30;
- const pull=()=>{if(!act()){kb.style.transform='';return}lv.classList.add('pull');kb.style.transform='translateY('+MAXD+'px)';setTimeout(()=>start(r),420)};
+ const pull=()=>{if(!act()){kb.style.transform='';lv.classList.remove('dn');return}lv.classList.add('pull');kb.style.transform='translateY('+MAXD+'px)';setTimeout(()=>start(r),420)};
  lv.onpointerdown=e=>{y0=e.clientY;dy=0;try{lv.setPointerCapture(e.pointerId)}catch(x){}};
- lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)'};
- lv.onpointerup=()=>{if(y0==null)return;y0=null;kb.style.transition='';if(dy>22||dy<4)pull();else kb.style.transform=''};
- lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform=''}}
+ lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)';lv.classList.toggle('dn',dy>MAXD/2)};
+ lv.onpointerup=()=>{if(y0==null)return;y0=null;kb.style.transition='';if(dy>22||dy<4)pull();else{kb.style.transform='';lv.classList.remove('dn')}};
+ lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform='';lv.classList.remove('dn')}}
 function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function drawPipe(){const lm=$('.lm'),sv=lm&&lm.querySelector('.pipe');if(!sv)return;const W=lm.offsetWidth,x1=W-70,d=`M${x1} -12 V60`;sv.querySelectorAll('path').forEach(p=>p.setAttribute('d',d))}

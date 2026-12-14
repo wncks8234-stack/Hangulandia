@@ -425,6 +425,15 @@ button{font-family:inherit;color:inherit}
 .lgcar.eng{background-image:url(a/lab-loco.webp)!important;height:74px;min-width:104px;padding:22px 10px 8px 30px}
 .lgcar.e{height:62px}
 .lgrail{bottom:10px}
+
+/* 레버 그림 (2026-12-14): 위/아래 두 장을 바꿔 보여 줌 */
+.lev{border:0!important;border-radius:0!important;background:url(a/lab-lever-up.webp) center/100% 100% no-repeat!important;width:220px!important;margin-left:-110px!important;height:90px!important;padding:0 16px 0 64px!important}
+.lev .lvs{position:absolute!important;left:30px;top:10px;opacity:0}
+.lev.dn,.lev.pull{background-image:url(a/lab-lever-down.webp)!important;box-shadow:none!important}
+.lev:not(.no):not(.pull):not(.dn){animation:lvimg 1.8s steps(1) infinite}
+@keyframes lvimg{0%,70%,100%{background-image:url(a/lab-lever-up.webp)}75%,90%{background-image:url(a/lab-lever-down.webp)}}
+.lev.no{filter:grayscale(.7);opacity:.75}
+@media (max-height:760px){.lev{height:74px!important;width:178px!important;margin-left:-89px!important;padding:0 12px 0 48px!important}.lev .lvt b{font-size:16px}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -545,11 +554,11 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();if(!SL(S.m
  const act=()=>{if(lk){toast(lockMsg(r));return false}if(dn){toast(hd?T('히든 메뉴는 하루 1번만 생산해요','El menú oculto se produce 1 vez al día'):T('이 메뉴는 하루 2번까지 생산해요. 내일 또 와요','Este menú se produce 2 veces al día. Vuelve mañana'));return false}if(full){toast(T('카페에서 팔고 오면 다시 채울 수 있어요','Vende en el café y vuelve a llenarla'));return false}
   if(S.carrots<cost(r)){toast(T(`당근이 ${cost(r)-S.carrots}개 모자라요. 퀴즈 텃밭에서 캐 와요`,`Te faltan ${cost(r)-S.carrots} zanahorias. Cosecha en el huerto`));return false}return true};
  drawPipe();drawPipe2();const lv=$('.lev'),kb=lv.querySelector('.lvk');let y0=null,dy=0;const MAXD=30;
- const pull=()=>{if(!act()){kb.style.transform='';return}lv.classList.add('pull');kb.style.transform='translateY('+MAXD+'px)';setTimeout(()=>start(r),420)};
+ const pull=()=>{if(!act()){kb.style.transform='';lv.classList.remove('dn');return}lv.classList.add('pull');kb.style.transform='translateY('+MAXD+'px)';setTimeout(()=>start(r),420)};
  lv.onpointerdown=e=>{y0=e.clientY;dy=0;try{lv.setPointerCapture(e.pointerId)}catch(x){}};
- lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)'};
- lv.onpointerup=()=>{if(y0==null)return;y0=null;kb.style.transition='';if(dy>22||dy<4)pull();else kb.style.transform=''};
- lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform=''}}
+ lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)';lv.classList.toggle('dn',dy>MAXD/2)};
+ lv.onpointerup=()=>{if(y0==null)return;y0=null;kb.style.transition='';if(dy>22||dy<4)pull();else{kb.style.transform='';lv.classList.remove('dn')}};
+ lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform='';lv.classList.remove('dn')}}
 function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function drawPipe(){const lm=$('.lm'),sv=lm&&lm.querySelector('.pipe');if(!sv)return;const W=lm.offsetWidth,x1=W-70,d=`M${x1} -12 V60`;sv.querySelectorAll('path').forEach(p=>p.setAttribute('d',d))}
