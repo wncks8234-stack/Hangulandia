@@ -215,12 +215,12 @@ ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[
           "const R=REC;const S={get carrots(){return carrots()},set carrots(v){setCarrots(v)},view:'home',mac:'ju',d:1};")
 ljs = rep(ljs, "const P=document.getElementById('p');", "const P=document.getElementById('lab');")
 # lab back: home -> cafe ; machine -> home
-ljs = rep(ljs, "P.innerHTML=`<div class=\"hud\"><span class=\"b\">‹</span><h2>레시피 연구소</h2>${pill()}</div>",
-          "P.innerHTML=`<div class=\"hud\"><span class=\"b\" id=\"lbk\">‹</span><h2>레시피 연구소</h2>${pill()}</div>")
-ljs = rep(ljs, "  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick=()=>closeLab();\n  P.querySelectorAll('.cell').forEach(")
+ljs = rep(ljs, "const hud=`<div class=\"hud\"><span class=\"b\">‹</span>",
+          "const hud=`<div class=\"hud\"><span class=\"b\" id=\"lbk\">‹</span>")
+ljs = ljs.replace("  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick=()=>closeLab();\n  P.querySelectorAll('.cell').forEach(")
 # persist after every finished round / spend
 ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();")
-ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
+ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.step='menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
 ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
 lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
 
