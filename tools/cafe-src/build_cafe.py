@@ -123,8 +123,6 @@ cjs = rep(cjs, ":[...Q.ans].map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last==
 cjs = rep(cjs, "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\">${o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb",
           "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>2?'font-size:17px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
 cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?`맞아요! “${Q.show}” 토순이가 만들어요`:")
-# Yoolmi stamps -> carrots (5 stamps = 10 carrots)
-cjs = rep(cjs, "if(ok){S.stamps++;", "if(ok){S.stamps++;if(S.stamps%5===0){giveCarrots(10);setTimeout(()=>toast('율미 선생님 도장 5개! 당근 10개를 받았어요'),900)}")
 # back button -> app
 cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp('Cafe.dc.html?tab=1')};")
 # settle -> save

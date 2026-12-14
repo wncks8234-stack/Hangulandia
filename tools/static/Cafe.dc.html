@@ -1057,7 +1057,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   function draw(pick,fb){sheet.innerHTML=`<div class="qz">${head}<div class="ysent">${Q.q.replace('__',`<span class="yb">${pick||'?'}</span>`)}</div><div class="opts">${Q.o.map((o,i)=>`<button class="opt yo ${used.has(i)?'used':''}" data-i="${i}">${o}</button>`).join('')}</div>${fb||''}</div>`;
    sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(used.size)return;const i=+b.dataset.i;used.add(i);const ok=Q.o[i]===Q.a;
     draw(Q.a,`<div class="fb ${ok?'ok':'no'}">${ok?'정답이에요! 율미 선생님 도장을 받았어요':'아쉬워요. 정답은 '+Q.a}</div><div class="yx">${Q.x}</div><button class="big">${ok?'서빙하기':'다음에 또 도전할게요'}</button>`);
-    sheet.querySelector('.big').onclick=()=>{sheet.classList.remove('on');if(ok){S.stamps++;if(S.stamps%5===0){giveCarrots(10);setTimeout(()=>toast('율미 선생님 도장 5개! 당근 10개를 받았어요'),900)}S.combo++;showCombo();g.G.coin=30;g.m={id:'ym',d:1};make(g)}else{S.combo=0;showCombo();leave(g,false)}}})}
+    sheet.querySelector('.big').onclick=()=>{sheet.classList.remove('on');if(ok){S.stamps++;S.combo++;showCombo();g.G.coin=30;g.m={id:'ym',d:1};make(g)}else{S.combo=0;showCombo();leave(g,false)}}})}
   draw()}
  function walk(e,k,x,y,done){const fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),gr=GUESTS.find(q=>q.k===k);e.classList.toggle('flip',k!=='t'&&((x>fx)!==!!(gr&&gr.r)));e.classList.add('walk');let f=0;
   const t=setInterval(()=>{f=1-f;if(k!=='t')e.querySelector('img').src=`media/cf-${k}_${1+f}.webp`},220);
