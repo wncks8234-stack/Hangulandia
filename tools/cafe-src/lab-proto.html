@@ -86,6 +86,87 @@ button{font-family:inherit;color:inherit}
 .res{text-align:center}.res h3{margin:6px 0 4px;font-size:21px}.res p{margin:0 0 10px;font-size:14px;opacity:.8}
 .res .bigbar{height:14px;border-radius:9px;background:#EEE3D3;overflow:hidden;margin:6px 10px 4px}.res .bigbar i{display:block;height:100%;background:#7DBF9F;transition:width 1s}
 .toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#4A3628;color:#fff;border-radius:999px;padding:8px 16px;font-size:13.5px;white-space:nowrap;display:none;z-index:90}.toast.on{display:block;animation:sh .25s}
+
+/* ===== 2026-12-14 capsule lab hub ===== */
+.ph{background:linear-gradient(#F6FCFD,#E7F4F6)}
+.hud{background:transparent}.hud h2{font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-size:24px;color:#2C6F86}
+.hb{position:absolute;left:0;right:0;top:56px;bottom:0;display:flex;flex-direction:column}
+.lm{position:relative;flex:1;min-height:300px}
+.ring{position:absolute;left:50%;top:8px;width:210px;height:30px;margin-left:-105px;border-radius:50%;border:5px solid #8FE7F4;box-shadow:0 0 0 2px #6B8A94,inset 0 0 0 2px #6B8A94,0 0 18px rgba(127,230,245,.7);background:radial-gradient(#E7FBFE 40%,transparent 70%)}
+.tube{position:absolute;left:50%;top:-56px;height:118px;width:30px;margin-left:-15px;border:2.5px solid #6B8A94;border-top:0;background:linear-gradient(90deg,rgba(255,255,255,.95) 18%,rgba(233,251,255,.55) 40%,rgba(255,255,255,.7));z-index:2}
+.cap{position:absolute;left:50%;width:136px;margin-left:-68px;top:58px;bottom:58px;border:3px solid #6B8A94;border-radius:66px;background:#F2FDFF;overflow:hidden;z-index:1;box-shadow:0 0 30px rgba(127,230,245,.45)}
+.cap:before{content:"";position:absolute;left:50%;top:-3px;width:96px;margin-left:-48px;height:14px;border-radius:0 0 10px 10px;background:#E3F1F4;border:2.5px solid #6B8A94;border-top:0;z-index:3}
+.liq{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#A8EEF4,#5FD3E0);transition:height 1s ease;min-height:8%}
+.liq:before{content:"";position:absolute;left:0;right:0;top:-5px;height:10px;border-radius:50%;background:#C9F7FB}
+.bb{position:absolute;bottom:4%;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;animation:bub 3.2s linear infinite;z-index:2}
+@keyframes bub{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-260px);opacity:0}}
+.cm{position:absolute;left:50%;top:22%;width:86px;margin-left:-43px;z-index:2;animation:flt 3s ease-in-out infinite}.cm.lk{filter:grayscale(1);opacity:.4}
+@keyframes flt{50%{transform:translateY(-7px) rotate(3deg)}}
+.stp{position:absolute;right:8px;top:46%;width:34px;z-index:3;transform:rotate(12deg)}
+.glare{position:absolute;left:14px;top:26px;width:8px;height:44px;border-radius:9px;background:rgba(255,255,255,.9);z-index:3}
+.cap.boil{animation:boil .6s}@keyframes boil{30%{box-shadow:0 0 46px rgba(127,230,245,1);transform:scale(1.03)}}
+.cbase{position:absolute;left:50%;bottom:30px;width:170px;height:40px;margin-left:-85px;border-radius:50%;background:radial-gradient(#C8F6FC 45%,#E3F1F4 46%);border:2.5px solid #6B8A94;z-index:0}
+.rgo{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;z-index:6;display:flex;align-items:center;gap:4px;border:2px solid #6B8A94;border-radius:999px;background:#FFE58F;padding:7px 15px 5px;font:700 16px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129;white-space:nowrap;cursor:pointer;box-shadow:none}
+.rgo img{height:20px}.rgo.no{background:#EEF3F4;color:#7E959B}
+.shelf{position:absolute;left:8px;top:40px;width:94px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.sht{text-align:center;font:700 13px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2C6F86}
+.mi{display:flex;flex-direction:column;align-items:center;gap:1px;width:94px;padding:6px 4px 5px;border:2px solid transparent;border-radius:16px;background:rgba(255,255,255,.65);cursor:pointer;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2F4A52;box-sizing:border-box;border-bottom:3px solid #CFE6EB}
+.mi.on{border-color:#7FE6F5;background:rgba(191,244,251,.6)}
+.mim{width:60px;height:46px;display:flex;align-items:center;justify-content:center}.mim img{max-width:58px;max-height:46px}
+.mi b{font-size:12.5px;line-height:1.15;text-align:center;font-weight:700;min-height:2.3em;display:flex;align-items:center}.mi small{font-size:11px;color:#6B8A94}
+.mi.lk .mim img{filter:grayscale(1);opacity:.4}.mi.lk b{color:#9AB0B6}
+.holo{position:absolute;right:8px;top:40px;width:112px;max-height:calc(100% - 118px);overflow:hidden;box-sizing:border-box;padding:10px 9px;border-radius:16px;background:rgba(191,244,251,.42);border:2px solid #8FE7F4;color:#2F4A52;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;z-index:3}
+.holo h3{margin:0;font-size:17px;line-height:1.15;color:#2C6F86}.holo .hs{font-size:11px;color:#5E7F8A;margin-top:2px}
+.holo .hl{font-size:11px;color:#5E7F8A;margin-top:8px}.holo .hv{font-size:13px;line-height:1.3}
+.holo ol{margin:2px 0 0;padding-left:15px;font-size:12.5px;line-height:1.35}
+.hbar{height:6px;border-radius:9px;background:#fff;margin-top:3px;overflow:hidden}.hbar i{display:block;height:100%;background:#F7A35C;border-radius:9px}
+.bench{position:relative;flex:none;height:196px;overflow:hidden}
+.bench:before{content:"";position:absolute;left:0;right:0;top:0;height:132px;background:#F1FAFB;border-top:3px solid #9FE7F2}
+.bench:after{content:"";position:absolute;left:0;right:0;top:132px;height:12px;background:#fff;border-top:2.5px solid #6B8A94;border-bottom:3px solid #7FE6F5}
+.pad{position:absolute;left:50%;top:120px;width:150px;height:22px;margin-left:-75px;border-radius:50%;background:#BFF4FB;border:2.5px solid #6B8A94;z-index:1;box-shadow:0 0 14px rgba(127,230,245,.8)}
+.bench .mach{position:absolute;left:50%;bottom:66px;top:auto;max-height:122px;max-width:160px;width:auto;transform:translateX(-50%);z-index:2}
+.bench .mach.run{animation:none}
+.pk{position:absolute;bottom:66px;max-height:86px;max-width:110px;opacity:.38;z-index:1;cursor:pointer}.pk.l{left:-48px}.pk.r{right:-48px}
+.mn{position:absolute;left:0;right:0;top:152px;text-align:center;font:700 16px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2F4A52;z-index:2}
+.ss{color:#F2B33D;font-size:13px}.ss i{font-style:normal;opacity:.3}
+.dots{position:absolute;left:0;right:0;top:177px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:9px;background:#C9DDE2}.dots i.on{width:18px;background:#7FE6F5}
+.belt{position:relative;flex:none;height:30px;z-index:4}
+.belt svg{position:absolute;left:0;top:0;width:100%;height:48px;overflow:visible}
+.belt .bo{fill:none;stroke:#6B8A94;stroke-width:18;stroke-linecap:round}.belt .bi{fill:none;stroke:#E3F1F4;stroke-width:12;stroke-linecap:round}
+.belt .bd{fill:none;stroke:#7FE6F5;stroke-width:3;stroke-dasharray:4 14;animation:bd 1s linear infinite}@keyframes bd{to{stroke-dashoffset:-36}}
+.ride{position:absolute;width:30px;z-index:5}
+.lnav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#F3FAF6;border-top:1.3px solid #8A766B;padding:8px 4px calc(8px + env(safe-area-inset-bottom));position:relative;z-index:3}
+.lnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border-radius:16px;font:700 14px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129;text-decoration:none}
+.lnav a svg{width:25px;height:25px}.lnav a.on{background:#CDEBDD}.lnav a.cf.got{animation:got .7s}@keyframes got{40%{background:#FFF1C9;transform:scale(1.12)}}
+.pop{position:absolute;width:40px;z-index:7;pointer-events:none;animation:pp .9s ease-out forwards}@keyframes pp{from{transform:scale(.4);opacity:0}30%{opacity:1;transform:translateY(-30px) scale(1)}to{transform:translateY(-70px) scale(.8);opacity:0}}
+.drop{z-index:8}
+.sheet{top:auto;height:min(520px,calc(100% - 210px));bottom:0}
+
+/* carrot count = glass carrot silo at the top of the tube (owner 2026-12-14) */
+.hud{height:64px}.hb{top:64px}
+.hud h2{font-size:19px;line-height:1.05;flex:none;width:70px;white-space:normal;word-break:keep-all}
+.hud .cpill{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;width:74px;height:58px;box-sizing:border-box;padding:3px 0 0;border:2.5px solid #6B8A94;border-radius:18px 18px 12px 12px;background:linear-gradient(rgba(255,255,255,.9),rgba(233,251,255,.85));font:700 19px/1 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#C9601C;z-index:6;box-shadow:0 0 0 3px rgba(127,230,245,.35)}
+.hud .cpill img{height:24px;margin-bottom:1px;filter:drop-shadow(5px 2px 0 rgba(242,140,60,.35)) drop-shadow(-5px 2px 0 rgba(242,140,60,.25))}
+.hud .cpill:before{content:"";position:absolute;left:50%;top:-6px;width:40px;margin-left:-20px;height:7px;border-radius:5px;background:#E3F1F4;border:2px solid #6B8A94}
+.tube{top:-6px;height:70px}
+
+/* before mastery the menu is a hologram; after mastery the real picture (owner 2026-12-14) */
+.cm.hg,.mi.hg .mim img{filter:grayscale(1) brightness(1.2) sepia(1) hue-rotate(150deg) saturate(2.6);opacity:.72}
+.cm.hg{animation:flt 3s ease-in-out infinite,hgf 2.6s steps(1) infinite}@keyframes hgf{0%,86%,100%{opacity:.72}88%{opacity:.35}92%{opacity:.8}}
+.scan{position:absolute;left:14%;right:14%;top:20%;height:30%;z-index:3;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(127,230,245,.28) 3px 4px);border-radius:10px}
+/* belt only moves while something is produced */
+.belt .bd{animation:none}.belt.run .bd{animation:bd 1s linear infinite}
+.holo h3{word-break:keep-all}.holo .hv{word-break:keep-all}
+.holo .hc{display:flex;align-items:center;gap:3px;font-size:15px}.holo .hc img{height:20px}
+
+/* 카페 탭으로 빛나며 쏙 빨려 들어감 (owner 2026-12-14) */
+.lnav a.cf{position:relative;overflow:visible}
+.lnav a.cf:before{content:"";position:absolute;left:50%;top:40%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(#FFF6C8,rgba(255,214,102,.75) 40%,rgba(255,214,102,0) 70%);opacity:0;pointer-events:none}
+.lnav a.cf.got{animation:gotb .6s cubic-bezier(.3,1.6,.5,1)}.lnav a.cf.got:before{animation:gotg .7s ease-out}
+@keyframes gotb{0%{transform:scale(1)}35%{transform:scale(.86)}70%{transform:scale(1.14);background:#FFF1C9}100%{transform:scale(1)}}
+@keyframes gotg{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+.spk2{position:absolute;left:50%;top:40%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFD666;box-shadow:0 0 6px #FFE58F;pointer-events:none;animation:spk2 .7s ease-out forwards}
+@keyframes spk2{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -135,48 +216,56 @@ function makeQ(r){const p=r.k+(r.k!=='ju'&&r.d===3?'H':POOL[r.d]),x=drawFrom(p);
 const P=document.getElementById('p');const $=q=>P.querySelector(q);
 const pill=()=>`<span class="cpill"><img src="a/v-carrot.webp">${S.carrots}</span>`;
 
-function render(){
- if(S.view==='home'){const mc=k=>LV(k).filter(d=>R[k+d].mast).length;
-  const cell=x=>{const lk=locked(x),low=x.mast&&x.stock/MAX[x.d]<=.3;return `<div class="cell ${lk?'lk':''} ${low?'lw':''}" data-r="${x.k+x.d}"><img src="${mi(x.k,x.d)}" alt="${MN[x.k][x.d]}"><span class="n">${lk?'잠김':x.mast?`${x.stock}/${MAX[x.d]}`:`연구 ${x.learn}/${LNEED(x.d)}`}</span><br>${DN[x.d]}${lk?'':`<div class="g"><i class="${x.mast?(low?'low':''):'lr'}" style="width:${x.mast?x.stock/MAX[x.d]*100:x.learn*10}%"></i></div>`}</div>`};
-  const empty=['ju','ck','ca'].flatMap(k=>LV(k).map(d=>R[k+d])).filter(x=>x.mast&&x.stock/MAX[x.d]<=.3);
-  P.innerHTML=`<div class="hud"><span class="b">‹</span><h2>레시피 연구소</h2>${pill()}</div>
-  <div class="intro"><img src="a/c-point.webp" alt=""><div class="say">${empty.length?`${MN[empty[0].k][empty[0].d]}${jo(MN[empty[0].k][empty[0].d])} ${empty[0].stock?'곧 떨어져요':'비었어요'}!`:'어떤 재료를 만들까요?'}<small>기계나 메뉴를 눌러요</small></div></div>
-  <div class="rows">${MAC.map(m=>`<div class="row"><div class="mc" data-k="${m.k}"><img src="${m.img}" alt=""><b>${m.n}</b><small>${m.kind} · 마스터 ${mc(m.k)}/${LV(m.k).length}</small></div><div class="cells">${LV(m.k).map(d=>cell(R[m.k+d])).join('')}</div></div>`).join('')}</div>
-  <div class="hnote">초록 칸이 카페와 같은 냉장고예요</div><div class="toast"></div>`;
-  P.querySelectorAll('.cell').forEach(e=>e.onclick=()=>{const r=R[e.dataset.r];if(locked(r)){toast(lockMsg(r));return}S.mac=r.k;S.d=r.d;S.view='book';render()});
-  P.querySelectorAll('.mc').forEach(e=>e.onclick=()=>{S.mac=e.dataset.k;const f=LV(S.mac).map(d=>R[S.mac+d]).find(x=>!locked(x)&&!(x.mast&&x.stock>=MAX[x.d]))||R[S.mac+1];S.d=f.d;S.view='book';render()});
-  return}
- const m=MAC.find(x=>x.k===S.mac);
- P.innerHTML=`<div class="hud"><span class="b" id="bk">‹</span><h2>${m.n}</h2>${pill()}</div>
- <div class="stage"><img class="mach" src="${m.img}" alt="${m.n}"><img class="tz" src="a/c-point.webp" alt="">
-  <div class="fridge">${LV(S.mac).map(d=>{const x=R[S.mac+d];return `<div class="fs ${x.mast?'':'off'}" data-d="${d}"><img src="${mi(S.mac,d)}" alt=""><span class="v">${x.mast?`${x.stock}/${MAX[d]}<div class="g"><i class="${x.stock/MAX[d]<=.25?'low':''}" style="width:${x.stock/MAX[d]*100}%"></i></div>`:(locked(x)?'잠김':'연구 중')}</span></div>`}).join('')}</div></div>
- <div class="sheet"></div><div class="toast"></div>`;
- $('#bk').onclick=()=>{S.view='home';render()};
- book()}
-
-function book(){S.view='book';const sh=$('.sheet'),m=MAC.find(x=>x.k===S.mac);
- const r=R[S.mac+S.d],lk=locked(r),full=r.mast&&r.stock>=MAX[r.d],can=!lk&&!full&&S.carrots>=cost(r);
- const ing=ADD[r.k][r.d].map((a,i,arr)=>i===arr.length-1&&i>0?`<b>${a}</b>`:a).join(' + ');
- const stt=lk?lockMsg(r):r.mast?`냉장고 ${r.stock} / ${MAX[r.d]}<div class="g"><i class="f" style="width:${r.stock/MAX[r.d]*100}%"></i></div>`:`연구 ${r.learn} / ${LNEED(r.d)} · 다 맞히면 마스터<div class="g"><i style="width:${r.learn/LNEED(r.d)*100}%"></i></div>`;
- const btn=lk?'아직 잠겨 있어요':full?'냉장고가 가득 찼어요':`<img src="a/v-carrot.webp" alt="">당근 ${cost(r)}개 넣고 ${r.mast?'만들기':'연구하기'}`;
- sh.className='sheet on';
- sh.innerHTML=`<div class="bk"><img src="a/i-book.webp" alt=""><b>레시피 북 · ${m.kind}</b></div>
- <div class="lv">${LV(S.mac).map(d=>`<span class="${d===S.d?'on':''} ${locked(R[S.mac+d])?'lk':''}" data-d="${d}">${DN[d]}</span>`).join('')}</div>
- <div class="rp"><div class="im"><img class="m ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="">${r.mast?'<img class="s" src="a/i-stamp.webp" alt="마스터">':''}</div>
-  <h3>${MN[r.k][r.d]}</h3><div class="ing">${ing}</div><div class="stt">${stt}</div></div>
- <button class="go ${can?'':'no'}">${btn}</button>
- <div class="note">${lk?'':r.mast?`1문제 맞히면 ${PER}개씩 냉장고에 들어가요`:`처음 배우는 레시피는 당근이 적게 들어요`}</div>`;
- sh.querySelectorAll('.lv span').forEach(e=>e.onclick=()=>{S.d=+e.dataset.d;book()});
- let sx=null;const rp=sh.querySelector('.rp');rp.ontouchstart=e=>sx=e.touches[0].clientX;rp.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){S.d=Math.min(LV(S.mac).length,Math.max(1,S.d+(dx<0?1:-1)));book()}};
- sh.querySelector('.go').onclick=()=>{if(lk)return;if(full){toast('카페에서 팔고 오면 다시 채울 수 있어요');return}
-  if(S.carrots<cost(r)){toast(`당근이 ${cost(r)-S.carrots}개 모자라요. 텃밭이나 단어 탐험에서 모아 와요`);return}start(r)}}
-
+const LKO=()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}};
+/* 2026-12-14 owner: 연구소 = 빛나는 캡슐 연구실 한 화면 (메뉴 선반 왼쪽 · 캡슐 가운데 · 홀로그램 설명 오른쪽 · 기계는 아래에 한 대씩 크게, 옆은 흐리게 밀어서 바꿈 · 텃밭 당근이 위 유리관으로 내려옴 · 벨트가 하단 카페 탭으로) */
+const MES={ju:['주스 착즙기','Exprimidor'],ck:['쿠키 오븐','Horno de galletas'],ca:['케이크 메이커','Máquina de pasteles']};
+const KES={ju:['글자 만들기','Forma sílabas'],ck:['단어 만들기','Forma palabras'],ca:['문장 만들기','Ordena frases']};
+const MNE={ju1:'Jugo de zanahoria',ju2:'Jugo de manzana',ju3:'Batido de fresa',ck1:'Galleta de zanahoria',ck2:'Galleta con chocolate',ck3:'Macarón',ca1:'Cupcake',ca2:'Rebanada de pastel',ca3:'Pastel de dos pisos'};
+/* 홀로그램: 재료 = 필요한 당근 수, 만드는 법 = 게임 방법 (owner 2026-12-14) */
+const HOW={ju:[['글자를 보거나 들어요','자모를 순서대로 눌러요'],['Mira o escucha la sílaba','Toca las letras en orden']],ck:[['스페인어 뜻을 봐요','글자 조각으로 단어를 만들어요'],['Lee el significado','Forma la palabra con sílabas']],ca:[['스페인어 문장을 봐요','낱말을 순서대로 놓아요'],['Lee la frase','Ordena las palabras']]};
+const MK=['ju','ck','ca'],labImg=k=>(MAC.find(x=>x.k===k)||{}).img;
+const NAVI=()=>{const ko=LKO(),sv=(typeof NAVSV!=='undefined'?NAVSV:['','','','','']);return [['Mapa.dc.html',sv[0],ko?'맵':'Mapa'],['Quiz.dc.html#words',sv[1],ko?'단어':'Palabras'],['Main.dc.html',sv[2],ko?'홈':'Inicio'],['Quiz.dc.html',sv[3],ko?'마을':'Pueblo',1],['Cafe.dc.html?tab=1',sv[4],ko?'카페':'Café']]};
+function render(){hub()}
+function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includes(S.d))S.d=1;
+ const m=MAC.find(x=>x.k===S.mac),r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),full=r.mast&&r.stock>=MAX[r.d],can=!lk&&!full&&S.carrots>=cost(r);
+ const lvl=r.mast?r.stock/MAX[r.d]:r.learn/LNEED(r.d),nm=x=>ko?MN[x.k][x.d]:MNE[x.k+x.d];
+ const st=x=>locked(x)?T('잠김','Bloqueado'):x.mast?T('냉장고 ','Hay ')+x.stock+'/'+MAX[x.d]:T('연구 ','Prueba ')+x.learn+'/'+LNEED(x.d);
+ const items=LV(S.mac).map(d=>{const x=R[S.mac+d];return `<button class="mi ${d===S.d?'on':''} ${locked(x)?'lk':x.mast?'':'hg'}" data-d="${d}"><span class="mim"><img src="${mi(x.k,d)}" alt=""></span><b>${nm(x)}</b><small>${st(x)}</small></button>`}).join('');
+ const ix=MK.indexOf(S.mac),pv=MK[(ix+2)%3],nx=MK[(ix+1)%3],stars=k=>{const n=LV(k).filter(d=>R[k+d].mast).length;return '<span class="ss">'+'★'.repeat(n)+'<i>'+'★'.repeat(LV(k).length-n)+'</i></span>'};
+ const btn=lk?T('아직 잠겨 있어요','Aún bloqueado'):full?T('냉장고가 가득해요','Nevera llena'):`<img src="a/v-carrot.webp" alt="">${cost(r)} ${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}`;
+ const nav=NAVI().map((x,i)=>`<a href="${x[0]}" class="${x[3]?'on':''} ${i===4?'cf':''}">${x[1]}<span>${x[2]}</span></a>`).join('');
+ P.innerHTML=`<div class="hud"><span class="b">‹</span><h2>레시피 연구소</h2>${pill()}</div>
+ <div class="hb"><div class="lm">
+  <div class="ring"></div><div class="tube"></div>
+  <div class="cap"><div class="liq" style="height:${Math.round(Math.min(1,lvl)*100)}%"></div><i class="bb" style="left:22%"></i><i class="bb" style="left:58%;animation-delay:-1.1s"></i><i class="bb" style="left:74%;animation-delay:-2s"></i>
+   <img class="cm ${lk?'lk':r.mast?'':'hg'}" src="${mi(r.k,r.d)}" alt="${nm(r)}">${!lk&&!r.mast?'<i class="scan"></i>':''}${r.mast?'<img class="stp" src="a/i-stamp.webp" alt="">':''}<i class="glare"></i></div>
+  <button class="rgo ${can?'':'no'}">${btn}</button>
+  <div class="cbase"></div>
+  <div class="shelf"><div class="sht">${T(MES[S.mac][0].split(' ')[0]+' 메뉴','Menú')}</div>${items}</div>
+  <div class="holo"><h3>${nm(r)}</h3><div class="hs">${T(DN[r.d],['','Fácil','Normal','Difícil'][r.d])} · ${KES[S.mac][ko?0:1]}</div>
+   <div class="hl">${T('재료','Ingredientes')}</div><div class="hv hc"><img src="a/v-carrot.webp" alt="">${T('당근','zanahorias')} ${cost(r)}${T('개','')}</div>
+   <div class="hl">${T('만드는 법','Cómo se juega')}</div><ol>${HOW[S.mac][ko?0:1].map(t=>'<li>'+t+'</li>').join('')}<li>${r.mast?T(`1문제 맞히면 ${PER}개 생산`,`${PER} por cada acierto`):T(`${LNEED(r.d)}번 맞히면 완성`,`${LNEED(r.d)} aciertos para dominarla`)}</li></ol>
+   <div class="hl">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:r.learn+' / '+LNEED(r.d)}</div><div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
+ </div>
+ <div class="bench"><img class="pk l" data-k="${pv}" src="${labImg(pv)}" alt=""><img class="pk r" data-k="${nx}" src="${labImg(nx)}" alt=""><i class="pad"></i><img class="mach" src="${labImg(S.mac)}" alt="${MES[S.mac][ko?0:1]}">
+  <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div></div>
+ <div class="belt"><svg viewBox="0 0 390 48" preserveAspectRatio="none"><path d="M-10 14 H330 Q351 14 351 30 V36" class="bo"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bi"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bd"/></svg></div>
+ <nav class="lnav">${nav}</nav></div>
+ <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;
+  P.querySelectorAll('.cell').forEach(e=>{});
+ $('.hud h2').textContent=T('레시피 연구소','Laboratorio');
+ P.querySelectorAll('.mi').forEach(e=>e.onclick=()=>{S.d=+e.dataset.d;hub()});
+ P.querySelectorAll('.pk').forEach(e=>e.onclick=()=>{S.mac=e.dataset.k;S.d=1;hub()});
+ const bn=$('.bench');let sx=null;bn.ontouchstart=e=>sx=e.touches[0].clientX;bn.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){S.mac=dx<0?nx:pv;S.d=1;hub()}};
+ $('.rgo').onclick=()=>{if(lk){toast(lockMsg(r));return}if(full){toast(T('카페에서 팔고 오면 다시 채울 수 있어요','Vende en el café y vuelve a llenarla'));return}
+  if(S.carrots<cost(r)){toast(T(`당근이 ${cost(r)-S.carrots}개 모자라요. 퀴즈 텃밭에서 캐 와요`,`Te faltan ${cost(r)-S.carrots} zanahorias. Cosecha en el huerto`));return}start(r)}}
+function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function start(r){S.view='quiz';S.carrots-=cost(r);const pl=$('.cpill');pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');
- const sh=$('.sheet');sh.className='sheet';const st=$('.stage');
- for(let i=0;i<cost(r);i++){const c=document.createElement('img');c.src='a/v-carrot.webp';c.className='drop';c.style.left=(90+Math.random()*30)+'px';c.style.top='-30px';st.appendChild(c);
-  c.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${150+Math.random()*10}px) rotate(${Math.random()*60-30}deg)`,opacity:1,offset:.8},{transform:'translateY(175px) scale(.4)',opacity:0}],{duration:750,delay:i*90,easing:'ease-in',fill:'forwards'});setTimeout(()=>c.remove(),1000+i*90)}
- setTimeout(()=>quiz(r),750+cost(r)*90)}
+ const lm=$('.lm'),cap=$('.cap'),n=cost(r),y1=cap.offsetTop+18;$('.rgo').style.visibility='hidden';
+ for(let i=0;i<n;i++){const c=document.createElement('img');c.src='a/v-carrot.webp';c.className='drop';c.style.left=(lm.offsetWidth/2-13)+'px';c.style.top='-28px';lm.appendChild(c);
+  c.animate([{transform:'translateY(0) rotate(-40deg)',opacity:0},{transform:'translateY(14px) rotate(-40deg)',opacity:1,offset:.15},{transform:`translateY(${y1}px) rotate(-30deg)`,opacity:1,offset:.8},{transform:`translateY(${y1+34}px) rotate(-20deg) scale(.5)`,opacity:0}],{duration:900,delay:i*260,easing:'ease-in',fill:'forwards'});setTimeout(()=>c.remove(),1000+i*260)}
+ setTimeout(()=>{cap.classList.add('boil');setTimeout(()=>{cap.classList.remove('boil');quiz(r)},650)},900+(n-1)*260)}
 function quiz(r){const sh=$('.sheet'),res=[];let n=0;sh.className='sheet on';$('.tz').src='a/c-book.webp';
  function q(){const Q=makeQ(r),pk=[],used=new Set();
   if(Q.listen&&!Q.see)setTimeout(()=>say(Q.listen),300);
@@ -194,13 +283,18 @@ function quiz(r){const sh=$('.sheet'),res=[];let n=0;sh.className='sheet on';$('
     setTimeout(()=>{n++;if(n<5)q();else finish(r,res)},ok?1200:(Q.ex?3200:1900))})}
   draw()}
  q()}
-function make(r,ok){const mach=$('.mach'),st=$('.stage'),tz=$('.tz');
- if(!ok){tz.src='a/c-oops.webp';setTimeout(()=>{if(tz.src.includes('c-oops'))tz.src='a/c-book.webp'},1400);const p=document.createElement('div');p.className='puff';p.style.left='90px';p.style.top='150px';st.appendChild(p);setTimeout(()=>p.remove(),1000);return}
- mach.classList.add('run');tz.src='a/c-whisk.webp';setTimeout(()=>{mach.classList.remove('run');tz.src='a/c-book.webp';
-  const f=document.createElement('img');f.className='fly';f.src=mi(r.k,r.d);f.style.left='90px';f.style.top='200px';st.appendChild(f);
-  const fs=$(`.fs[data-d="${r.d}"]`),fr=$('.fridge');
-  requestAnimationFrame(()=>{f.style.left=(fs.offsetLeft+fr.offsetLeft+4)+'px';f.style.top=(fs.offsetTop+fr.offsetTop)+'px';f.style.transform='scale(.7)'});
-  setTimeout(()=>{f.remove();fr.classList.remove('open');void fr.offsetWidth;fr.classList.add('open')},850)},600)}
+function make(r,ok){const cap=$('.cap'),lm=$('.lm');if(!cap)return;
+ if(!ok){const p=document.createElement('div');p.className='puff';p.style.left=(lm.offsetWidth/2-15)+'px';p.style.top=(cap.offsetTop+30)+'px';lm.appendChild(p);setTimeout(()=>p.remove(),1000);return}
+ cap.classList.remove('boil');void cap.offsetWidth;cap.classList.add('boil');setTimeout(()=>cap.classList.remove('boil'),650);
+ if(!r.mast){const lq=cap.querySelector('.liq');const cur=parseFloat(lq.style.height)||0;lq.style.height=Math.min(100,cur+100/LNEED(r.d))+'%'}
+ const f=document.createElement('img');f.className='pop';f.src=mi(r.k,r.d);f.style.left=(lm.offsetWidth/2-20)+'px';f.style.top=(cap.offsetTop+40)+'px';lm.appendChild(f);setTimeout(()=>f.remove(),900)}
+function beltRun(r,n){const b=$('.belt'),nv=$('.lnav a.cf');if(!b)return;n=Math.max(1,Math.min(3,n||1));b.classList.add('run');
+ for(let i=0;i<n;i++){const f=document.createElement('img');f.className='ride';f.src=mi(r.k,r.d);b.appendChild(f);
+  f.animate([{left:'-30px',top:'-8px',transform:'scale(1)'},{left:'306px',top:'-8px',transform:'scale(1)',offset:.7},{left:'322px',top:'6px',transform:'scale(.8) rotate(90deg)',offset:.82},{left:'336px',top:'40px',transform:'scale(.15) rotate(260deg)',opacity:.2}],{duration:2000,delay:i*420,easing:'linear',fill:'forwards'});
+  setTimeout(()=>{f.remove();suck(nv)},2000+i*420)}
+ setTimeout(()=>b.classList.remove('run'),2200+n*420)}
+function suck(nv){if(!nv)return;nv.classList.remove('got');void nv.offsetWidth;nv.classList.add('got');
+ for(let k=0;k<6;k++){const sp=document.createElement('i');sp.className='spk2';const a=k/6*Math.PI*2;sp.style.setProperty('--dx',Math.cos(a)*30+'px');sp.style.setProperty('--dy',Math.sin(a)*24+'px');nv.appendChild(sp);setTimeout(()=>sp.remove(),700)}}
 function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');let add=0,master=false;if(typeof wmAdd==='function')wmAdd('lab');
  if(!r.mast){r.learn=Math.min(LNEED(r.d),r.learn+ok);if(r.learn>=LNEED(r.d)){r.mast=true;master=true;add=MAX[r.d]}}
  else{add=Math.min(MAX[r.d]-r.stock,ok*PER);if(add>0)r.mk=(r.mk|0)+1}
@@ -208,8 +302,8 @@ function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');le
  $('.tz').src=master?'a/c-stamp.webp':ok>=3?'a/c-cheer.webp':'a/c-oops.webp';
  const msg=master?`레시피 마스터! 냉장고에 ${MAX[r.d]}개를 채웠어요`:!r.mast?`연구 ${r.learn}/${LNEED(r.d)} · ${LNEED(r.d)-r.learn}문제 더 맞히면 마스터`:`냉장고에 +${add} · 지금 ${r.stock}/${MAX[r.d]}`;
  sh.innerHTML=`<div class="res">${master?'<img src="a/i-stamp.webp" alt="" style="width:64px;animation:bump .5s">':`<img src="${mi(r.k,r.d)}" alt="" style="height:80px">`}<h3>${ok}/5 맞혔어요</h3><p>${msg}</p>${r.mast?`<div class="bigbar"><i style="width:${before/MAX[r.d]*100}%"></i></div>`:''}</div>
-  <button class="go">레시피 북으로</button>`;
+  <button class="go">${LKO()?'연구소로':'Volver al laboratorio'}</button>`;
  setTimeout(()=>{const b=sh.querySelector('.bigbar i');if(b)b.style.width=r.stock/MAX[r.d]*100+'%'},100);
- sh.querySelector('.go').onclick=()=>{S.view='book';render()}}
+ sh.querySelector('.go').onclick=()=>{S.view='home';hub();if(master||add>0)setTimeout(()=>beltRun(r,master?3:Math.ceil(add/PER)),250)}}
 render();
 </script></body></html>
