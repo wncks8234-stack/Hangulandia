@@ -181,7 +181,7 @@ assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/",
 # ---------------- lab script ----------------
 ljs = L[L.rindex('<script>') + 8:L.rindex('</script>')]
 ljs = rep(ljs, ljs[ljs.index('const QB='):ljs.index(';\nconst POOL')], 'const QB=window.__QB')
-ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3].forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0}));\nObject.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});R.ju3.learn=4;Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;\nconst S={carrots:60,view:'home',mac:'ju',d:1};",
+ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3,stock:0,hid:d>=3,day:0,pr:0}));\nObject.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;\nconst S={carrots:60,view:'home',mac:'ju',d:1};",
           "const R=REC;const S={get carrots(){return carrots()},set carrots(v){setCarrots(v)},view:'home',mac:'ju',d:1};")
 ljs = rep(ljs, "const P=document.getElementById('p');", "const P=document.getElementById('lab');")
 # lab back: home -> cafe ; machine -> home
@@ -207,20 +207,24 @@ function appCls(){const g=k=>{try{return LS.getItem(k)}catch(e){return null}};co
 const chunk=c=>String(c).replace(/^\+/,'');
 const joinCh=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
 const USED={};
-function drawQ(k,d){const p=k+(d===1?'E':d===2||k!=='ju'?'H':'X'),L=window.__QB[p]||window.__QB[k+'E'];USED[p]=USED[p]||[];if(USED[p].length>=L.length)USED[p]=[];
+function drawQ(k,d){const p=k+(d===1?'E':'H'),L=window.__QB[p]||window.__QB[k+'E'];USED[p]=USED[p]||[];if(USED[p].length>=L.length)USED[p]=[];
  let i;do{i=Math.floor(Math.random()*L.length)}while(USED[p].includes(i));USED[p].push(i);return L[i]}
 /* shared recipe store: research progress + fridge stock (same fridge for lab and cafe) */
-const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>(k==='ju'?[1,2]:[1,2,3]).forEach(d=>R[k+d]={k,d,learn:0,mast:false,stock:0,mk:0}));
+const HORD=['ju4','ck3','ca3','ju5','ck4','ca4','ju3','ck5','ca5'];
+const dayKey=()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()};
+const hidToday=()=>{const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return HORD[((i%%9)+9)%%9]};
+const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3,stock:0,mk:0,hid:d>=3,day:0,pr:0}));
  const sv=jget('yoolmi-cafe-rec',null);
- if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0})})}
+ if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:R[id].hid||!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0,day:sv[id].h|0,pr:sv[id].p|0})})}
  else{ /* first visit: carry over the old Hangul cafe practice */
   try{const F=jget('yoolmi-fac',{})||{};const n={};[F.e,F.c,F.x].forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(id=>{const p=String(id).split('-')[0];n[p]=(n[p]||0)+1})});
    const MX={1:30,2:20,3:12};[['ju',1,'juE'],['ju',2,'juH'],['ck',1,'ckE'],['ck',2,'ckH'],['ca',1,'caE'],['ca',2,'caH']].forEach(([k,d,p])=>{const c=Math.min(10,n[p]||0);if(c){R[k+d].learn=c;if(c>=10){R[k+d].mast=true;R[k+d].stock=MX[d]}}})}catch(e){}}
+ {const t=dayKey();Object.keys(R).forEach(id=>{const r=R[id];if(r.day!==t){r.day=t;r.pr=0;if(r.hid)r.stock=0}})}
  return R})();
-function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0}});jset('yoolmi-cafe-rec',o)}
+function saveRec(){const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0,h:r.day|0,p:r.pr|0}});jset('yoolmi-cafe-rec',o)}
 const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
-const MENU=Object.keys(REC).map(id=>{const r=REC[id];return {id,d:r.d,mx:{1:30,2:20,3:12}[r.d],img:`media/cf-m-${id}.webp`,
- get ok(){return REC[id].mast},get kind(){return REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
+const MENU=Object.keys(REC).filter(id=>!REC[id].hid||id===hidToday()||REC[id].stock>0).map(id=>{const r=REC[id];return {id,d:r.d,hid:r.hid,mx:r.hid?10:{1:30,2:20}[r.d],img:`media/cf-m-${id}.webp`,
+ get ok(){return r.hid?REC[id].stock>0:REC[id].mast},get kind(){return r.hid?(REC[id].stock>0?'오늘의 히든 메뉴':'연구소에서 오늘의 히든 메뉴를 생산해요'):REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
  get sk(){return REC[id].stock},set sk(v){REC[id].stock=Math.max(0,v);saveRec()}}});
 function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:[],tab:'오늘의 상점',staff:{},stamps:0};
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
@@ -255,15 +259,15 @@ function openLab(id){if(!LABMODE){try{window.__cafeSave&&window.__cafeSave()}cat
  document.body.classList.add('lab');fit();window.__labOpen&&window.__labOpen(id)}
 
 // 카페 탭 (하단 메뉴 맨 오른쪽): 가게 앞 + 칠판(오늘의 메뉴 코인 2배 + 재고) + 카페 레벨 + 미션 한 줄 + 입장하기 (owner 2026-12-09)
-const MNAME={ju1:['당근 주스','Jugo de zanahoria'],ju2:['당근 사과 주스','Jugo de manzana'],ju3:['당근 딸기 스무디','Batido de fresa'],ck1:['당근 쿠키','Galleta'],ck2:['당근 초코 쿠키','Galleta con chocolate'],ck3:['당근 마카롱','Macarón'],ca1:['당근 컵케이크','Cupcake'],ca2:['당근 조각 케이크','Rebanada de pastel'],ca3:['당근 2단 케이크','Pastel de dos pisos']};
-function todayMenuId(){const ok=Object.keys(REC).filter(id=>REC[id].mast);const c=ok.length?ok:['ju1','ck1','ca1'];const day=Math.floor((Date.now()+9*3600000)/86400000);return c[day%%c.length]}
+const MNAME={ju1:['당근 주스','Jugo de zanahoria'],ju2:['당근 사과 주스','Jugo de manzana'],ju3:['당근 딸기 스무디','Batido de fresa'],ck1:['당근 쿠키','Galleta'],ck2:['당근 초코 쿠키','Galleta con chocolate'],ck3:['당근 마카롱','Macarón'],ju4:['당근 레몬 에이드','Limonada'],ju5:['당근 블루베리 스무디','Batido de arándanos'],ck4:['당근 버터 쿠키','Galleta de mantequilla'],ck5:['당근 쌀과자','Galleta de arroz'],ca4:['당근 롤케이크','Brazo de gitano'],ca5:['당근 티라미수','Tiramisú'],ca1:['당근 컵케이크','Cupcake'],ca2:['당근 조각 케이크','Rebanada de pastel'],ca3:['당근 2단 케이크','Pastel de dos pisos']};
+function todayMenuId(){const ok=Object.keys(REC).filter(id=>REC[id].mast&&!REC[id].hid);const c=ok.length?ok:['ju1','ck1','ca1'];const day=Math.floor((Date.now()+9*3600000)/86400000);return c[day%%c.length]}
 const NAVSV=["<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#5E3A27\" stroke=\"none\" d=\"M2.6 6.4c0-.6.3-1.1.9-1.3L8 3.1c.4-.2.8.1.8.5v13.5c0 .4-.2.7-.6.9l-4.6 2c-.5.2-1-.2-1-.7z\"></path><path fill=\"#5E3A27\" stroke=\"none\" d=\"M10 3.6c0-.4.4-.7.8-.5l3.6 1.7c.3.1.4.4.4.7v14.3c0 .4-.4.7-.8.5L10.4 18.6c-.3-.1-.4-.4-.4-.7z\"></path><path fill=\"#5E3A27\" stroke=\"none\" d=\"M16 5.4c0-.4.2-.7.6-.9l4-1.8c.4-.2.9.1.9.6v13.4c0 .6-.4 1.1-.9 1.3l-4 1.8c-.3.1-.6-.1-.6-.4z\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"2.8\" width=\"18.4\" height=\"18.4\" rx=\"5.2\" fill=\"#5E3A27\"></rect><path d=\"M7.2 8.2h5.2c0 3.6-1.7 6-5.4 7.6M16.2 6.6v11M16.2 11.6h2.6\" fill=\"none\" stroke=\"#F3FAF6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path fill=\"#5E3A27\" stroke=\"none\" d=\"M12 2.5c.4 0 .7.1 1 .4l8.1 7.1a1.35 1.35 0 0 1-1 2.4h-.3v7.8a1.6 1.6 0 0 1-1.6 1.6h-4v-5.4a2.2 2.2 0 0 0-4.4 0v5.4h-4a1.6 1.6 0 0 1-1.6-1.6v-7.8h-.3a1.35 1.35 0 0 1-1-2.4L11 2.9c.3-.3.6-.4 1-.4z\"></path></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g transform=\"translate(-1.2 .9)\"><path d=\"M16.6 7.6c2 2 1.9 5-.2 7.1L7.2 22c-1 .9-2.5-.2-1.9-1.4l5-10.4c1.3-2.7 4.4-4.4 6.3-2.6z\" fill=\"#3F3129\"></path><path d=\"M16.9 7.3c-1-3 0-5.6 2.4-7 1.2 2.8.5 5.5-2.4 7z\" fill=\"#3F3129\"></path><path d=\"M16.9 7.3c2.8-1.5 5.5-1.3 7.1.6-2.4 1.6-5 1.5-7.1-.6z\" fill=\"#3F3129\"></path><path d=\"M11.9 14.2l2 1.2M9.9 17.9l1.7 1\" stroke=\"#FFFBF3\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></g></svg>", "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#3F3129\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.5 2.5l-1.8 7\" stroke=\"#5E3A27\" stroke-width=\"2\" fill=\"none\"></path><path d=\"M6 8h12l-1.4 12.2A2 2 0 0 1 14.6 22H9.4a2 2 0 0 1-2-1.8z\" fill=\"#5E3A27\" stroke=\"none\"></path><circle cx=\"17.2\" cy=\"7.6\" r=\"2.6\" fill=\"none\" stroke=\"#5E3A27\" stroke-width=\"1.6\"></circle></svg>"];
 function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}})();const J=k=>{try{return JSON.parse(LS.getItem(k)||'null')}catch(e){return null}};
  const SV=NAVSV;document.title=ko?'카페 · 한글란디아':'Café · Hangulandia';
  const C=J('yoolmi-cafe')||{};const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();
  const name=C.cafeName||(nick?(ko?nick+'의 카페':'Café de '+nick):(ko?'토순이 카페':'Café de Tosuni'));const lv=1+(C.exp|0);
  const HS=Math.min(3,1+(C.exp|0)),TP=['left:56%%;top:37.5%%;width:25.3%%','left:61%%;top:37%%;width:25.3%%','left:61%%;top:55%%;width:19.9%%'][HS-1];const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
- let STOT=0;const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});STOT+=n;return '<span'+(n?'':' class="z"')+'>'+(ko?x[1]:x[2])+'</span><b'+(n?'':' class="z"')+'>'+n+'</b>'}).join('');
+ let STOT=0;const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3,4,5].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});STOT+=n;return '<span'+(n?'':' class="z"')+'>'+(ko?x[1]:x[2])+'</span><b'+(n?'':' class="z"')+'>'+n+'</b>'}).join('');
  let line='';try{const L=LS.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&LS.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const BZ=L==='LH'?1:(L==='SS'?2:3);const c=parseInt(LS.getItem('yoolmi-wm-'+L+'-w'+n+'-biz')||'0',10)||0;const r=BZ-c;
   line=r>0?(ko?'오늘 영업 미션 <b>'+r+'번</b> 남았어요':'Misión de hoy: abre el café <b>'+r+(r>1?' veces':' vez')+'</b>'):(ko?'영업 미션 완료! 손님들이 또 기다려요':'¡Misión cumplida! Los clientes te esperan otra vez')}catch(e){}
  const nv=[['Mapa.dc.html',SV[0],ko?'맵':'Mapa'],['Quiz.dc.html#words',SV[1],ko?'단어':'Palabras'],['Main.dc.html',SV[2],ko?'홈':'Inicio'],['Quiz.dc.html',SV[3],ko?'마을':'Pueblo'],['Cafe.dc.html?tab=1',SV[4],ko?'카페':'Café',1]];
