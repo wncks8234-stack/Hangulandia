@@ -451,11 +451,11 @@ const SKY=[
  {sky:'radial-gradient(10% 15% at 80% 66%,#FFC98A 50%,rgba(255,201,138,0) 100%),radial-gradient(160% 80% at 70% 128%,#B08A78 60%,transparent 61%),linear-gradient(#C79BC0,#FFB98C)',sun:'250,428 470,348 700,410 480,490',sf:'#FFC28C',so:.35,light:'rgba(255,214,184,.6)',glow:.55},
  {sky:'radial-gradient(5% 8% at 76% 30%,#FFF5D6 55%,rgba(255,245,214,0) 100%),radial-gradient(.6% .9% at 30% 22%,#fff 60%,transparent 100%),radial-gradient(.5% .8% at 52% 40%,#fff 60%,transparent 100%),radial-gradient(.5% .8% at 18% 46%,#fff 60%,transparent 100%),radial-gradient(160% 80% at 70% 128%,#3D4A6B 60%,transparent 61%),linear-gradient(#36416F,#66689E)',sun:'250,428 470,348 540,388 320,468',sf:'#AFC0FF',so:0,light:'rgba(150,158,212,.5)',glow:1}];
 const STAFF=[
- {id:'server',name:'서빙 달인 곰',k:'st_server',cls:1,x:44,y:59,lv:[{c:100,t:'손님이 조금 빨리 와요'},{c:150,t:'손님이 더 빨리 와요'},{c:250,t:'손님이 아주 빨리 와요 · 기다림 +5초'}]},
- {id:'juice',name:'주스 장인 다람쥐',k:'st_juice',cls:2,x:55,y:46,menu:'ju',hintT:'틀린 보기 지우기',lv:[{c:150,t:'주스 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 주스는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 주스 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]},
- {id:'cookie',name:'쿠키 장인 여우',k:'st_cookie',cls:2,x:66.5,y:50,menu:'ck',hintT:'첫 글자 채우기',lv:[{c:150,t:'쿠키 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:200,t:'쉬움 쿠키는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:350,t:'모든 쿠키 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]}];
+ {id:'server',name:'서빙 달인 곰',k:'st_server',cls:1,x:44,y:59,lv:[{c:300,t:'손님이 조금 빨리 와요'},{c:500,t:'손님이 더 빨리 와요'},{c:800,t:'손님이 아주 빨리 와요 · 기다림 +5초'}]},
+ {id:'juice',name:'주스 장인 다람쥐',k:'st_juice',cls:2,x:55,y:46,menu:'ju',hintT:'틀린 보기 지우기',lv:[{c:400,t:'주스 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:700,t:'쉬움 주스는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:1200,t:'모든 주스 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]},
+ {id:'cookie',name:'쿠키 장인 여우',k:'st_cookie',cls:2,x:66.5,y:50,menu:'ck',hintT:'첫 글자 채우기',lv:[{c:400,t:'쿠키 레시피가 절반만 줄어요 · 코인 +10% · 힌트 1번',half:1,b:10,h:1},{c:700,t:'쉬움 쿠키는 줄지 않아요 · 쉬움 주문 30%는 직원이 만들어요 · 코인 +20%',easy:1,b:20,h:2,auto:.3},{c:1200,t:'모든 쿠키 레시피가 줄지 않아요 · 주문 60%는 직원이 만들어요 · 코인 +30%',all:1,b:30,h:2,cls:3,auto:.6}]}];
 
-const EXP=[{n:1,cost:100,name:'아늑한 카페',cls:2,cn:'새싹반'},{n:2,cost:250,name:'소문난 카페',cls:3,cn:'꽃잎반'}];
+/* owner 2026-12-14 코인 밸런스: 넓히기 300/800, 직원 약 3배 */ const EXP=[{n:1,cost:300,name:'아늑한 카페',cls:2,cn:'새싹반'},{n:2,cost:800,name:'소문난 카페',cls:3,cn:'꽃잎반'}];
 let CLS=location.hash.includes('ge')?3:location.hash.includes('ss')?2:1;const CLSN=['씨앗반','새싹반','꽃잎반'];
 let DOOR={x:10,y:61},HOME={x:78,y:55},W1={x:42,y:45},W2={x:33,y:56};
 const TIPS=['토순이가 테이블을 닦고 있어요','오늘의 레시피를 확인하고 있어요','테이블을 바꾸면 어려운 주문이 늘어요','노란 말풍선은 큰손 손님이에요','매장을 넓히면 테이블을 더 놓을 수 있어요'];
