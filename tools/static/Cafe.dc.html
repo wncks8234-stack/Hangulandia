@@ -727,6 +727,17 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-mach.mk-ca .lgm{left:37%;right:13%}
 #lab .st-mach.mk-ju .lghd,#lab .st-mach.mk-ck .lghd,#lab .st-mach.mk-ca .lghd{background:none}
 
+/* 게임 아이콘·소품 그림 (2026-12-14) */
+#lab .lgi i img{width:84px;height:84px;display:block}
+#lab .lgbelt,#lab .st-mach .lgbelt{background:url(media/cf-lab-belt.webp) 0 50%/auto 100% repeat-x!important;border:0!important;height:64px;margin-top:-32px}
+#lab .lgwin{border:0!important;box-shadow:none!important;background:url(media/cf-lab-scanner.webp) center/100% 100% no-repeat;border-radius:0}
+#lab .lgtier{border:0!important;background:url(media/cf-lab-tier.webp) center/100% 100% no-repeat!important;min-width:150px;height:96px;padding:46px 18px 0;display:flex;align-items:center;justify-content:center;border-radius:0!important}
+#lab .lgtier.base{background-image:url(media/cf-lab-tier-base.webp)!important;min-width:210px;height:104px;padding-top:50px}
+#lab .lgcar.on,#lab .lgcar.eng{border:0!important;background:url(media/cf-lab-wagon.webp) center/100% 100% no-repeat!important;height:62px;min-width:80px;padding:4px 14px 10px;color:#2F4A52!important;border-radius:0!important}
+#lab .lgcar.eng{background-image:url(media/cf-lab-loco.webp)!important;height:74px;min-width:104px;padding:22px 10px 8px 30px}
+#lab .lgcar.e{height:62px}
+#lab .lgrail{bottom:10px}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1490,7 +1501,7 @@ function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0
 function msg(t,c){const m=$('#lgm');if(m){m.innerHTML=t;m.className='lgm '+(c||'')}}
 function intro(g,n,go){let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
  const ko=LKO(),first=!seen.includes(g);const sh=$('.sheet');const o=document.createElement('div');o.className='lgi'+(first?' first':'');
- o.innerHTML=`<i>${GICO[g]||'🧪'}</i><small>${ko?`실험 ${n+1} / 3`:`Prueba ${n+1} / 3`}</small><b>${GNAME[g][ko?0:1]}</b>${first?`<p>${GHOW[g][ko?0:1]}</p><em>${ko?'눌러서 시작':'Toca para empezar'}</em>`:''}`;sh.appendChild(o);
+ o.innerHTML=`<i>${GICO[g]?`<img src="media/cf-lab-gi-${g}.webp" alt="">`:'🧪'}</i><small>${ko?`실험 ${n+1} / 3`:`Prueba ${n+1} / 3`}</small><b>${GNAME[g][ko?0:1]}</b>${first?`<p>${GHOW[g][ko?0:1]}</p><em>${ko?'눌러서 시작':'Toca para empezar'}</em>`:''}`;sh.appendChild(o);
  let gone=false;const fin=()=>{if(gone)return;gone=true;o.classList.add('out');setTimeout(()=>o.remove(),220);if(first){try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}}go()};o.onclick=fin;setTimeout(fin,first?3400:900)}
 function tgt(it,mode){const t=$('#lgt'),ko=LKO();if(!t)return;
  const txt=mode==='audio'?`<small>${ko?'소리를 잘 들어요':'Escucha bien'}</small>`:it.see?`<span class="lgbig">${it.see}</span><small>${ko?'자모로 나눠 만들어요':'Fórmala con letras'}</small>`:it.es?`${it.es}<small>${ko?(it.p.length>2&&it.ko.includes(' ')?'한국어 문장으로':'한국어 단어로'):'En coreano'}</small>`:`<small>${ko?'소리를 듣고 만들어요':'Escucha y forma'}</small>`;

@@ -414,6 +414,17 @@ button{font-family:inherit;color:inherit}
 .st-mach.mk-ju .lgm,.st-mach.mk-ck .lgm,.st-mach.mk-ca .lgm{bottom:var(--mb)}
 .st-mach.mk-ca .lgm{left:37%;right:13%}
 .st-mach.mk-ju .lghd,.st-mach.mk-ck .lghd,.st-mach.mk-ca .lghd{background:none}
+
+/* 게임 아이콘·소품 그림 (2026-12-14) */
+.lgi i img{width:84px;height:84px;display:block}
+.lgbelt,.st-mach .lgbelt{background:url(a/lab-belt.webp) 0 50%/auto 100% repeat-x!important;border:0!important;height:64px;margin-top:-32px}
+.lgwin{border:0!important;box-shadow:none!important;background:url(a/lab-scanner.webp) center/100% 100% no-repeat;border-radius:0}
+.lgtier{border:0!important;background:url(a/lab-tier.webp) center/100% 100% no-repeat!important;min-width:150px;height:96px;padding:46px 18px 0;display:flex;align-items:center;justify-content:center;border-radius:0!important}
+.lgtier.base{background-image:url(a/lab-tier-base.webp)!important;min-width:210px;height:104px;padding-top:50px}
+.lgcar.on,.lgcar.eng{border:0!important;background:url(a/lab-wagon.webp) center/100% 100% no-repeat!important;height:62px;min-width:80px;padding:4px 14px 10px;color:#2F4A52!important;border-radius:0!important}
+.lgcar.eng{background-image:url(a/lab-loco.webp)!important;height:74px;min-width:104px;padding:22px 10px 8px 30px}
+.lgcar.e{height:62px}
+.lgrail{bottom:10px}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -611,7 +622,7 @@ function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0
 function msg(t,c){const m=$('#lgm');if(m){m.innerHTML=t;m.className='lgm '+(c||'')}}
 function intro(g,n,go){let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
  const ko=LKO(),first=!seen.includes(g);const sh=$('.sheet');const o=document.createElement('div');o.className='lgi'+(first?' first':'');
- o.innerHTML=`<i>${GICO[g]||'🧪'}</i><small>${ko?`실험 ${n+1} / 3`:`Prueba ${n+1} / 3`}</small><b>${GNAME[g][ko?0:1]}</b>${first?`<p>${GHOW[g][ko?0:1]}</p><em>${ko?'눌러서 시작':'Toca para empezar'}</em>`:''}`;sh.appendChild(o);
+ o.innerHTML=`<i>${GICO[g]?`<img src="a/lab-gi-${g}.webp" alt="">`:'🧪'}</i><small>${ko?`실험 ${n+1} / 3`:`Prueba ${n+1} / 3`}</small><b>${GNAME[g][ko?0:1]}</b>${first?`<p>${GHOW[g][ko?0:1]}</p><em>${ko?'눌러서 시작':'Toca para empezar'}</em>`:''}`;sh.appendChild(o);
  let gone=false;const fin=()=>{if(gone)return;gone=true;o.classList.add('out');setTimeout(()=>o.remove(),220);if(first){try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}}go()};o.onclick=fin;setTimeout(fin,first?3400:900)}
 function tgt(it,mode){const t=$('#lgt'),ko=LKO();if(!t)return;
  const txt=mode==='audio'?`<small>${ko?'소리를 잘 들어요':'Escucha bien'}</small>`:it.see?`<span class="lgbig">${it.see}</span><small>${ko?'자모로 나눠 만들어요':'Fórmala con letras'}</small>`:it.es?`${it.es}<small>${ko?(it.p.length>2&&it.ko.includes(' ')?'한국어 문장으로':'한국어 단어로'):'En coreano'}</small>`:`<small>${ko?'소리를 듣고 만들어요':'Escucha y forma'}</small>`;
