@@ -715,6 +715,16 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-mach .lgt{font-size:15px;font-weight:600}
 #lab .st-holo .hq{background:linear-gradient(rgba(14,42,51,.55),rgba(14,42,51,.25))}
 
+/* 기계 새 그림 (주스·쿠키 통일판, 934x2024 위아래 여백 채움) */
+#lab .st-mach.mk-ju,#lab .st-mach.mk-ck{--lt:24.2%;--lh:6.6%;--lx:10.6%;--wt:33.6%;--wb:17.6%;--wx:7.4%;--mb:9.6%}
+#lab .st-mach.mk-ck{--lt:24.8%;--lh:6.8%;--lx:11.8%;--wt:34.4%;--wb:18.8%;--wx:9.4%;--mb:10.6%}
+#lab .st-mach.mk-ju .lgt,#lab .st-mach.mk-ck .lgt{top:var(--lt);height:var(--lh);left:var(--lx);right:var(--lx)}
+#lab .st-mach.mk-ju .lgt .es,#lab .st-mach.mk-ju .lgt .es small,#lab .st-mach.mk-ck .lgt .es,#lab .st-mach.mk-ck .lgt .es small{color:#fff!important}
+#lab .st-mach.mk-ju .lgsl,#lab .st-mach.mk-ck .lgsl{top:calc(var(--wt) + 1.6%);left:var(--wx);right:var(--wx)}
+#lab .st-mach.mk-ju .lgst,#lab .st-mach.mk-ck .lgst{top:calc(var(--wt) + 8%);bottom:calc(var(--wb) + 1.5%);left:var(--wx);right:var(--wx)}
+#lab .st-mach.mk-ju .lgm,#lab .st-mach.mk-ck .lgm{bottom:var(--mb)}
+#lab .st-mach.mk-ju .lghd,#lab .st-mach.mk-ck .lghd{background:none}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
