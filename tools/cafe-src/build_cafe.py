@@ -75,6 +75,7 @@ lcss = re.sub(r'(?m)^(\.in|\.side|\.side h1|\.side table|\.side td,\.side th)\{[
 lcss = re.sub(r'(?m)^body\{[^\n]*\n', '', lcss)
 lcss = re.sub(r'(?m)^button\{[^\n]*\n', '', lcss)
 lcss = re.sub(r'(?m)^\*\{[^\n]*\n', '', lcss)
+lcss = lcss.replace('url(a/', 'url(media/cf-')
 CSS = scope_css(ccss, '#cafe') + '\n' + scope_css(lcss, '#lab')
 glob_cc = ''.join(re.findall(r'(?m)^\.cc[^{]*\{[^}]*\}', ccss)) + ''.join(re.findall(r'\.fly\{[^}]*\}', ccss))
 BASE_CSS = """@font-face{font-family:'Yoolmi Hand';src:url(media/cf-yoolmi_hand.woff) format('woff');font-display:swap}
