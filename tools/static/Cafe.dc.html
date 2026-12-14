@@ -540,6 +540,15 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 @media (max-height:760px){#lab .holo .hs{display:none}#lab .holo{bottom:78px;padding:7px 8px}#lab .lev{height:62px;bottom:8px}#lab .lvs{height:46px}#lab .holo .hl{margin-top:3px}#lab .holo ol{line-height:1.18}}
 @media (max-height:760px){#lab .holo ol li{margin-bottom:0}#lab .holo h3{line-height:1.05}#lab .holo .hbar{margin-top:3px}}
 
+/* 연구하기 레버 = 기계 아래 (owner 2026-12-14) */
+#lab .bench{height:290px}#lab .mn{top:172px}#lab .dots{top:196px}
+#lab .lev{left:50%;right:auto;width:236px;margin-left:-118px;top:214px;bottom:auto;height:64px;padding:5px 14px;gap:12px;z-index:4}
+#lab .lev .lvs{height:50px}#lab .lev .lvt{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}#lab .lev .lvt b{margin:0;font-size:18px}#lab .lev .lvt small{width:100%;margin-top:0}
+#lab .holo{bottom:10px}
+@media (max-height:760px){#lab .bench{height:276px}#lab .mn{top:166px}#lab .dots{top:189px}#lab .lev{top:204px;height:60px}#lab .holo{bottom:8px}}
+#lab .bench .mach{bottom:134px}#lab .pk{bottom:140px}#lab .lev .lvt{justify-content:flex-start}#lab .lev .lvt small{text-align:left}#lab .mn,#lab .dots{z-index:4}
+@media (max-height:760px){#lab .lm{min-height:220px}#lab .bench .mach{bottom:120px;max-height:132px}#lab .pk{bottom:126px}#lab .bench:before{height:150px}#lab .pad{top:138px}#lab .mn{top:160px}#lab .dots{top:183px}#lab .lev{top:198px}}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1178,10 +1187,9 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includ
    <div class="hl">${T('재료','Ingredientes')}</div><div class="hv hc"><img src="media/cf-v-carrot.webp" alt="">${T('당근','zanahorias')} ${cost(r)}${T('개','')}</div>
    <div class="hl">${T('만드는 법','Cómo se juega')}</div><ol>${HOW[S.mac][ko?0:1].map(t=>'<li>'+t+'</li>').join('')}<li>${r.mast?T(`1문제 맞히면 ${PER}개 생산`,`${PER} por cada acierto`):T(`${LNEED(r.d)}번 맞히면 완성`,`${LNEED(r.d)} aciertos para dominarla`)}</li></ol>
    <div class="hl hlr">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:r.learn+' / '+LNEED(r.d)}</div><div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
-  <button class="lev ${can?'':'no'}" aria-label="${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button>
  </div>
  <div class="bench"><img class="pk l" data-k="${pv}" src="${labImg(pv)}" alt=""><img class="pk r" data-k="${nx}" src="${labImg(nx)}" alt=""><i class="pad"></i><img class="mach" src="${labImg(S.mac)}" alt="${MES[S.mac][ko?0:1]}">
-  <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div></div>
+  <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div><button class="lev ${can?'':'no'}" aria-label="${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div>
  <div class="belt"><svg viewBox="0 0 390 48" preserveAspectRatio="none"><path d="M-10 14 H330 Q351 14 351 30 V36" class="bo"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bi"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bd"/></svg></div>
  <nav class="lnav">${nav}</nav></div>
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;

@@ -227,6 +227,15 @@ button{font-family:inherit;color:inherit}
 @media (max-height:760px){.holo ol{font-size:11.5px;line-height:1.22}.holo ol li{margin-bottom:1px}.holo .hv{font-size:12.5px}.holo .hlr{padding-top:3px}.holo h3{font-size:15px}}
 @media (max-height:760px){.holo .hs{display:none}.holo{bottom:78px;padding:7px 8px}.lev{height:62px;bottom:8px}.lvs{height:46px}.holo .hl{margin-top:3px}.holo ol{line-height:1.18}}
 @media (max-height:760px){.holo ol li{margin-bottom:0}.holo h3{line-height:1.05}.holo .hbar{margin-top:3px}}
+
+/* 연구하기 레버 = 기계 아래 (owner 2026-12-14) */
+.bench{height:290px}.mn{top:172px}.dots{top:196px}
+.lev{left:50%;right:auto;width:236px;margin-left:-118px;top:214px;bottom:auto;height:64px;padding:5px 14px;gap:12px;z-index:4}
+.lev .lvs{height:50px}.lev .lvt{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.lev .lvt b{margin:0;font-size:18px}.lev .lvt small{width:100%;margin-top:0}
+.holo{bottom:10px}
+@media (max-height:760px){.bench{height:276px}.mn{top:166px}.dots{top:189px}.lev{top:204px;height:60px}.holo{bottom:8px}}
+.bench .mach{bottom:134px}.pk{bottom:140px}.lev .lvt{justify-content:flex-start}.lev .lvt small{text-align:left}.mn,.dots{z-index:4}
+@media (max-height:760px){.lm{min-height:220px}.bench .mach{bottom:120px;max-height:132px}.pk{bottom:126px}.bench:before{height:150px}.pad{top:138px}.mn{top:160px}.dots{top:183px}.lev{top:198px}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -305,10 +314,9 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';if(!LV(S.mac).includ
    <div class="hl">${T('재료','Ingredientes')}</div><div class="hv hc"><img src="a/v-carrot.webp" alt="">${T('당근','zanahorias')} ${cost(r)}${T('개','')}</div>
    <div class="hl">${T('만드는 법','Cómo se juega')}</div><ol>${HOW[S.mac][ko?0:1].map(t=>'<li>'+t+'</li>').join('')}<li>${r.mast?T(`1문제 맞히면 ${PER}개 생산`,`${PER} por cada acierto`):T(`${LNEED(r.d)}번 맞히면 완성`,`${LNEED(r.d)} aciertos para dominarla`)}</li></ol>
    <div class="hl hlr">${lk?T('여는 법','Cómo abrir'):r.mast?T('냉장고','Nevera'):T('연구','Investigación')}</div>${lk?`<div class="hv">${lockMsg(r)}</div>`:`<div class="hv">${r.mast?r.stock+' / '+MAX[r.d]:r.learn+' / '+LNEED(r.d)}</div><div class="hbar"><i style="width:${Math.round(Math.min(1,lvl)*100)}%"></i></div>`}</div>
-  <button class="lev ${can?'':'no'}" aria-label="${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="a/v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('만들기','Preparar'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button>
  </div>
  <div class="bench"><img class="pk l" data-k="${pv}" src="${labImg(pv)}" alt=""><img class="pk r" data-k="${nx}" src="${labImg(nx)}" alt=""><i class="pad"></i><img class="mach" src="${labImg(S.mac)}" alt="${MES[S.mac][ko?0:1]}">
-  <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div></div>
+  <div class="mn">${MES[S.mac][ko?0:1]} ${stars(S.mac)}</div><div class="dots">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div><button class="lev ${can?'':'no'}" aria-label="${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):full?T('가득','Llena'):`<span class="lvc"><img src="a/v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div>
  <div class="belt"><svg viewBox="0 0 390 48" preserveAspectRatio="none"><path d="M-10 14 H330 Q351 14 351 30 V36" class="bo"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bi"/><path d="M-10 14 H330 Q351 14 351 30 V36" class="bd"/></svg></div>
  <nav class="lnav">${nav}</nav></div>
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;
