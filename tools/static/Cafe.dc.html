@@ -1614,13 +1614,14 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  function leave(g,ok){S.busy=false;if(!ok&&g.p1){const p1=g.p1;g.p1=0;S.coins+=p1;S.earned+=p1;S.earnedNow+=p1;flyCoin(g.el,p1);hud()}if(!ok){if(!g.yo){g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`;g.el.classList.add('flip');S.retry.push({G:g.G,gi:g.gi,m:g.m,Q:g.Q})}S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));{const b=g.el.querySelector('.bub');b&&b.remove()}talk(g,g.yo?['괜찮아요, 다음엔 맞힐 수 있어요','¡Tranquilo, la próxima vez lo logras!']:['괜찮아요, 다음에 또 올게요','No pasa nada, volveré otro día']);serving();setTimeout(()=>walkOut(g),1300);return}walkOut(g)}
  /* owner 2026-12-16: 털썩 앉지 않게. 의자 옆까지 걸어와 → 살짝 몸을 낮추고 → 의자 위로 미끄러지듯 올라가며 앉은 그림으로 천천히 바뀜 → 엉덩이가 닿으며 살짝 눌렸다 펴짐. 일어설 때는 반대로 */
  function swapImg(e,src,ms){const a=e.querySelector('img');const b=new Image();b.src=src;b.className='xf';b.style.opacity=0;e.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=a.style.transition=`opacity ${ms}ms ease`;b.style.opacity=1;a.style.opacity=0}));setTimeout(()=>{a.src=src;a.style.transition='none';a.style.opacity=1;b.remove()},ms+30)}
- function sitDown(e,k,seat,done){e.classList.remove('flip');const im=e.querySelector('img');im.style.animation='sitPrep .22s ease-out forwards';
+ function sitDown(e,k,seat,done){e.classList.remove('flip');const im=e.querySelector('img');e.style.transition='height .2s ease';e.style.height=((CH+SITH)/2+CH*.05)+'%';swapImg(e,`media/cf-${k}_6.webp`,120);
   setTimeout(()=>{e.style.transition='left .42s cubic-bezier(.35,.1,.25,1),top .42s cubic-bezier(.35,.1,.25,1),height .42s ease';e.style.zIndex=Math.round(seat.cz)*3+5;e.style.left=seat.st[0]+'%';e.style.top=seat.st[1]+'%';e.style.height=SITH+'%';
-   im.style.animation='';swapImg(e,`media/cf-${k}_3.webp`,170)},200);
-  setTimeout(()=>{const i2=e.querySelector('img');i2.style.animation='sitLand .32s ease-out';e.style.transition='';setTimeout(()=>{i2.style.animation='';done&&done()},320)},650)}
- function standUp(g,done){const e=g.el,ap=g.seat.ap,im=e.querySelector('img');im.style.animation='sitPrep .18s ease-out forwards';
-  setTimeout(()=>{im.style.animation='';e.style.transition='left .38s cubic-bezier(.35,.1,.25,1),top .38s cubic-bezier(.35,.1,.25,1),height .38s ease';e.style.left=ap[0]+'%';e.style.top=ap[1]+'%';e.style.height=CH+'%';swapImg(e,`media/cf-${g.G.k}_0.webp`,220)},170);
-  setTimeout(()=>{e.style.transition='';done()},600)}
+   swapImg(e,`media/cf-${k}_3.webp`,170)},260);
+  setTimeout(()=>{const i2=e.querySelector('img');i2.style.animation='sitLand .32s ease-out';e.style.transition='';setTimeout(()=>{i2.style.animation='';done&&done()},320)},710)}
+ function standUp(g,done){const e=g.el,ap=g.seat.ap,k=g.G.k;e.classList.remove('flip');swapImg(e,`media/cf-${k}_6.webp`,120);
+  setTimeout(()=>{e.style.transition='left .38s cubic-bezier(.35,.1,.25,1),top .38s cubic-bezier(.35,.1,.25,1),height .38s ease';e.style.left=ap[0]+'%';e.style.top=ap[1]+'%';e.style.height=((CH+SITH)/2+CH*.05)+'%'},150);
+  setTimeout(()=>{e.style.transition='height .18s ease';e.style.height=CH+'%';swapImg(e,`media/cf-${k}_0.webp`,140)},540);
+  setTimeout(()=>{e.style.transition='';done()},720)}
  function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}const go=()=>walk(g.el,g.G.k,DOOR.x,DOOR.y,()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()});if(g.seat&&g.seat.ap)standUp(g,go);else{g.el.style.height=CH+'%';go()}}
  function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);wmAdd('biz');const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
   sheet.innerHTML=`<div class="shd"><h3>오늘 장사 끝!</h3></div><div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>
