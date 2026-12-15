@@ -50,6 +50,8 @@
   /* owner 2026-12-15: tablet sign-in failed with nothing on the server -> keep each sign-in step on the device, send it after a sign-in works */
   function trail(step) {
     try { var a = JSON.parse(LS.getItem('hl-auth-trail') || '[]'); a.push(new Date().toISOString().slice(5, 19) + ' ' + step); LS.setItem('hl-auth-trail', JSON.stringify(a.slice(-12))); } catch (e) {}
+    /* the step also goes out as a plain request (shows only in the server's request log, nothing is stored) so a failed sign-in can be followed */
+    try { var c = HL.cfg; if (c && c.supabaseUrl && c.anonKey) fetch(c.supabaseUrl + '/auth/v1/health?apikey=' + encodeURIComponent(c.anonKey) + '&hl=' + encodeURIComponent((HL.ver + ' ' + step).slice(0, 160)), { mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(function () {}); } catch (e) {}
   }
   function flushTrail() {
     try { var a = LS.getItem('hl-auth-trail'); if (a && a.length > 2) { report('auth trail: ' + a, 'auth'); LS.removeItem('hl-auth-trail'); } } catch (e) {}
@@ -321,7 +323,10 @@
       W.__hlAuthBusy = true; trail('back code ' + (LS.getItem('hl-auth-code-verifier') ? 'v' : 'nov'));
       setTimeout(function () { if (W.__hlAuthBusy) { W.__hlAuthBusy = false; authFail('slow'); } }, 20000);
     }
+    try { if (LS.getItem('hl-auth-trail') || code) trail('boot ' + (W.matchMedia && matchMedia('(display-mode: standalone)').matches ? 'app' : 'web') + ' code=' + !!code + ' sess=' + !!LS.getItem('hl-auth') + ' ' + innerWidth + 'x' + innerHeight); } catch (e) {}
+    if (code) trail('sdk loading');
     loadSdk(function () {
+      if (code) trail('sdk ok');
       sb = W.supabase.createClient(c.supabaseUrl, c.anonKey, { auth: { flowType: 'pkce', detectSessionInUrl: false, persistSession: true, storageKey: 'hl-auth' } });
       var go = function () {
         var gs = setTimeout(function () { trail('getSession hang'); }, 8000);
@@ -331,11 +336,12 @@
           if (!s) { if (code) { W.__hlAuthBusy = false; authFail('nosession'); } return; }
           user = s.user;
           if (code) trail('session ok');
-          var end = function () { W.__hlAuthBusy = false; flushTrail(); startSync(); };
+          if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
+          var end = function () { if (code) trail('pull done'); W.__hlAuthBusy = false; flushTrail(); startSync(); };
           pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); });
         }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); });
       };
-      if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { if (r && r.error) trail('exchange ' + r.error.message); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
+      if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
       else go();
     });
   }
