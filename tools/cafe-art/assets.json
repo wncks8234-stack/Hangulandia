@@ -1,0 +1,20 @@
+{
+  "_doc": "3D 카페 물건 규격 목록 (매뉴얼 3번, claude/cafe-design-system-manual-2026-12-15.md). 같은 slot의 그림(업그레이드·테마·뽑기)은 규격이 같아야 함. 칸 단위, 높이 1칸=84px, px는 게임 1배(파일은 2.5배).",
+  "slots": {
+    "ju":    {"kind": "A", "on": "worktop", "cells": [0.6, 0.6], "h": 0.5,  "px": [77, 70],   "facing": "front=lower-left", "files": ["k2-ju1", "k2-ju2"]},
+    "ck":    {"kind": "A", "on": "worktop", "cells": [1.0, 0.8], "h": 0.55, "px": [116, 89],  "facing": "front=lower-left", "files": ["k2-ck1", "k2-ck2", "k2-ck3"]},
+    "ca":    {"kind": "A", "on": "worktop", "cells": [0.8, 0.6], "h": 0.55, "px": [90, 79],   "facing": "front=lower-left", "files": ["k2-ca1", "k2-ca2", "k2-ca3"]},
+    "table": {"kind": "A", "on": "floor",   "cells": [0.9, 0.9], "h": 0.8,  "px": [116, 110], "facing": "round",            "files": ["k2-table"]},
+    "chair": {"kind": "A", "on": "floor",   "cells": [0.6, 0.6], "h": 0.9,  "px": [77, 104],  "facing": "backrest=right(+u), seat faces table", "files": ["k2-chair"]},
+    "show":  {"kind": "A", "on": "floor",   "cells": [1.5, 1.0], "h": 1.3,  "px": [160, 168], "facing": "front=lower-left", "files": ["k2-show"]},
+    "plant": {"kind": "A", "on": "floor",   "cells": [0.6, 0.6], "h": 0.9,  "px": [77, 104],  "facing": "any", "place": "free cells only (cellKind)", "files": ["k2-plant"]},
+    "char":  {"kind": "F", "on": "floor",   "cells": [0.55, 0.55], "h": 1.6, "px": [0, 134], "facing": "front"},
+    "wallpaper": {"kind": "B", "tile": "square seamless, flat"},
+    "floor":     {"kind": "C", "tile": "square seamless, top-down flat"},
+    "wainscot":  {"kind": "D", "strip": "horizontal seamless, ~10:1"},
+    "trim":      {"kind": "D", "strip": "horizontal seamless, ~40-80:1"},
+    "door":      {"kind": "E", "box": [112, 178]},
+    "window":    {"kind": "E", "box": [170, 150]},
+    "clock":     {"kind": "E", "box": [58, 58]}
+  }
+}
