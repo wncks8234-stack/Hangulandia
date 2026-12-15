@@ -576,7 +576,24 @@ button{font-family:inherit;color:inherit}
 .ph.lmn .hb,.ph.lmn .hud{z-index:1}
 .ph.lmn .hud{background:linear-gradient(#FCF7EA 58%,rgba(252,247,234,0))!important}
 .ph .hud{background:linear-gradient(rgba(253,248,242,.92) 55%,rgba(253,248,242,0))!important}
-.hud{background:none!important}
+
+/* ===== 기계 고르기: 위아래 층 (2026-12-15 사장님 확정 시안 1) ===== */
+.pk2{top:0!important}
+.flw{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.flw::-webkit-scrollbar{display:none}
+.fl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background-size:cover;background-position:center bottom;overflow:hidden}
+.fl+.fl{border-top:0}.fl:not(:first-child):before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(#E3D2BD,#D4BFA4);border-bottom:3px solid #B79E82;z-index:2}
+.flin{position:absolute;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s,transform .42s ease}
+.fl .md{background:none;border:0;padding:0;cursor:pointer;position:relative;margin-top:auto}.fl .md img{height:min(250px,32vh);display:block;animation:flt 3.2s ease-in-out infinite}
+.fl .md.lk img{filter:grayscale(.55);opacity:.75}
+.fl .mlk,.fl .mhid{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 12px 'Yoolmi Hand','Noto Sans KR',sans-serif;font-style:normal;padding:3px 10px;border-radius:999px}
+.fl .mlk{background:#EEF3F4;color:#6B8A94;bottom:-6px}.fl .mhid{background:#F2C230;color:#fff;top:4px}
+.fl .pnm{margin-top:10px}.pfl{font:700 12px 'Noto Sans KR',sans-serif;color:#8A7B6E;margin-top:2px}
+.fl .phint{margin-top:6px}.fl .gtray{margin-top:auto}
+.find{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:4}
+.find i{width:8px;height:8px;border-radius:4px;background:#D9C9B8;cursor:pointer;transition:height .2s}.find i.on{height:22px;background:#7FCFDD}
+.fl.hgon .md,.fl.hgon .pnm,.fl.hgon .pfl,.fl.hgon .phint{opacity:0;pointer-events:none}
+.fl.go .md{transform:translateY(-30%) scale(.6);transition:transform .42s ease}.fl.go .pnm,.fl.go .pfl,.fl.go .phint,.fl.go .gtray{opacity:0;transition:opacity .25s}
+@media (max-height:760px){.fl .md img{height:170px}.fl .pnm{font-size:18px}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -691,24 +708,27 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  const goPick=()=>{if(busy())return;S.step='pick';S.anim='back';hub()};
  const hook=()=>{const bk=$('#lbk')||$('.hud .b');if(!bk)return;const old=bk.onclick;bk.onclick=e=>{if(S.view==='quiz')return;const hg=$('.hgram');if(hg){closeHolo();return}if(S.step==='menu'){goPick();return}if(old)old(e)}};
  if(S.step==='pick'){
+  const ORD=['ca','ck','ju'],FLN={ju:1,ck:2,ca:3};
   const lkB=k=>macLk(k)?`<i class="mlk">🔒 ${needs(R[k+1])[0]||T('잠김','Bloqueado')}</i>`:macHid(k)?`<i class="mhid">${T('오늘만','Solo hoy')} ✦</i>`:'';
-  const gs=GPOOL[S.mac].map(g=>`<button class="gic" data-g="${g}"><img src="a/lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b></button>`).join('');
-  P.innerHTML=hud+`<div class="hb pk2 ${S.anim==='back'?'in':''}">
-   <div class="pcar"><button class="sd" data-k="${pv}"><img src="${labImg(pv)}" alt=""></button><button class="md ${macLk(S.mac)?'lk':''}"><img src="${labImg(S.mac)}" alt="">${lkB(S.mac)}</button><button class="sd" data-k="${nx}"><img src="${labImg(nx)}" alt=""></button></div>
-   <div class="pnm"><b>${MES[S.mac][ko?0:1]}</b> ${stars(S.mac)}</div><div class="pdt">${MK.map(k=>`<i class="${k===S.mac?'on':''}"></i>`).join('')}</div>
-   <div class="phint">${T('쓸어서 기계를 골라요 · 눌러서 선택','Desliza para cambiar · Toca para elegir')}</div>
-   <div class="gtray"><small>${T('이 기계에서 하는 게임','Juegos de esta máquina')}</small><div class="gr">${gs}</div></div>
-  </div><img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
+  const fl=k=>`<section class="fl" data-k="${k}" style="background-image:url(${'a/lab-bg-'+k+'.webp'})"><div class="flin">
+   <button class="md ${macLk(k)?'lk':''}"><img src="${labImg(k)}" alt="">${lkB(k)}</button>
+   <div class="pnm"><b>${MES[k][ko?0:1]}</b> ${stars(k)}</div><div class="pfl">${ko?FLN[k]+'층':'Piso '+FLN[k]}</div>
+   <div class="phint">${T('위아래로 밀어 다른 층으로 · 눌러서 선택','Desliza arriba/abajo · Toca para elegir')}</div>
+   <div class="gtray"><small>${T('이 기계에서 하는 게임','Juegos de esta máquina')}</small><div class="gr">${GPOOL[k].map(g=>`<button class="gic" data-g="${g}"><img src="a/lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b></button>`).join('')}</div></div></div></section>`;
+  P.innerHTML=hud+`<div class="hb pk2 ${S.anim==='back'?'in':''}"><div class="flw">${ORD.map(fl).join('')}</div><div class="find">${ORD.map(k=>`<i data-k="${k}"></i>`).join('')}</div></div><img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
   P.querySelectorAll('.cell').forEach(e=>{});
   $('.hud h2').textContent=T('레시피 연구소','Laboratorio');hook();
-  const turn=k=>{if(busy())return;S.mac=k;S.d=1;closeHolo(true);hub()};
-  P.querySelectorAll('.pcar .sd').forEach(e=>e.onclick=()=>turn(e.dataset.k));
-  $('.pcar .md').onclick=()=>{if(S.busy)return;if($('.hgram')){closeHolo();return}S.busy=1;const pc=$('.pk2');pc.classList.add('go');setTimeout(()=>{S.busy=0;S.step='menu';S.d=SL(S.mac).find(d=>!locked(R[S.mac+d]))||1;S.anim='in';hub()},420)};
-  P.querySelectorAll('.gic').forEach(e=>e.onclick=()=>openHolo(e));
-  const bn=$('.pk2');let sx=null;bn.ontouchstart=e=>sx=e.touches[0].clientX;bn.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)turn(dx<0?nx:pv)};
-  bn.addEventListener('click',e=>{if($('.hgram')&&!e.target.closest('.gic'))closeHolo()});
-  function openHolo(b){const g=b.dataset.g,hb=$('.pk2');if(!hb)return;const cur=$('.gic.on');closeHolo(true);if(cur===b)return;b.classList.add('on');hb.classList.add('hgon');
-   const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,ic=b.querySelector('img').getBoundingClientRect(),cx=(ic.left+ic.width/2-H.left)/sc,cy=(ic.top+ic.height*.25-H.top)/sc,top=40,mid=hb.offsetWidth/2;
+  const fw=$('.flw'),fls=[...P.querySelectorAll('.fl')];
+  const mark=()=>{P.querySelectorAll('.find i').forEach(i=>i.classList.toggle('on',i.dataset.k===S.mac));fls.forEach(f=>f.classList.toggle('cur',f.dataset.k===S.mac))};
+  const go=k=>{const f=fls.find(x=>x.dataset.k===k);fw.scrollTop=f.offsetTop};
+  requestAnimationFrame(()=>{go(S.mac);mark()});setTimeout(()=>{go(S.mac)},60);
+  let tm=null;fw.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(fw.scrollTop/fw.clientHeight),k=ORD[Math.max(0,Math.min(2,i))];if(k!==S.mac){S.mac=k;S.d=1;closeHolo(true);P.style.setProperty('background-image','url('+'a/lab-bg-'+k+'.webp'+')','important')}mark()},90)});
+  P.querySelectorAll('.find i').forEach(i=>i.onclick=()=>{fw.scrollTo({top:fls.find(x=>x.dataset.k===i.dataset.k).offsetTop,behavior:'smooth'})});
+  fls.forEach(f=>{f.querySelector('.md').onclick=()=>{if(S.busy)return;if(f.querySelector('.hgram')){closeHolo();return}if(f.dataset.k!==S.mac){go(f.dataset.k);return}S.busy=1;f.classList.add('go');setTimeout(()=>{S.busy=0;S.step='menu';S.d=SL(S.mac).find(d=>!locked(R[S.mac+d]))||1;S.anim='in';hub()},420)};
+   f.querySelectorAll('.gic').forEach(e=>e.onclick=ev=>{ev.stopPropagation();openHolo(e)});
+   f.addEventListener('click',e=>{if(f.querySelector('.hgram')&&!e.target.closest('.gic'))closeHolo()})});
+  function openHolo(b){const hb=b.closest('.fl');if(!hb)return;const g=b.dataset.g;const cur=P.querySelector('.gic.on');closeHolo(true);if(cur===b)return;b.classList.add('on');hb.classList.add('hgon');
+   const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,ic=b.querySelector('img').getBoundingClientRect(),cx=(ic.left+ic.width/2-H.left)/sc,cy=(ic.top+ic.height*.25-H.top)/sc,top=104,mid=hb.offsetWidth/2;
    const bm=document.createElement('i');bm.className='beam';const bh=cy-top,ang=Math.atan2(mid-cx,bh)*180/Math.PI;bm.style.cssText=`left:${cx-160}px;top:${top}px;width:320px;height:${bh}px;transform:rotate(${ang.toFixed(1)}deg)`;hb.appendChild(bm);
    const h=document.createElement('div');h.className='hgram';h.innerHTML=`<img src="a/lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b><p>${GHOW[g][ko?0:1]}</p><i>${T('한 세트 = 3문제 · 게임은 문제마다 바뀌어요','1 ronda = 3 retos · El juego cambia en cada reto')}</i>`;hb.appendChild(h)}
   return}
@@ -738,7 +758,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  lv.onpointermove=e=>{if(y0==null)return;dy=Math.max(0,Math.min(MAXD,(e.clientY-y0)/(parseFloat(getComputedStyle(document.getElementById('lab')).transform.split(',')[3])||1)));kb.style.transition='none';kb.style.transform='translateY('+dy+'px)';lv.classList.toggle('dn',dy>MAXD/2)};
  lv.onpointerup=()=>{if(y0==null)return;y0=null;kb.style.transition='';if(dy>22||dy<4)pull();else{kb.style.transform='';lv.classList.remove('dn')}};
  lv.onpointercancel=()=>{y0=null;kb.style.transition='';kb.style.transform='';lv.classList.remove('dn')}}
-function closeHolo(quick){const hb=$('.pk2');if(!hb)return;const b=$('.gic.on');if(b)b.classList.remove('on');hb.classList.remove('hgon');P.querySelectorAll('.beam,.hgram').forEach(e=>{if(quick)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}})}
+function closeHolo(quick){const b=$('.gic.on');if(b)b.classList.remove('on');P.querySelectorAll('.hgon').forEach(e=>e.classList.remove('hgon'));P.querySelectorAll('.beam,.hgram').forEach(e=>{if(quick)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}})}
 function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 function start(r){S.view='quiz';S.carrots-=cost(r);if(r.mast){r.pr=(r.pr|0)+1;if(typeof saveRec==='function')saveRec()}const pl=$('.cpill');pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');
