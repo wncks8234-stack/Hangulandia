@@ -5,7 +5,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261215.1400-2aab38a', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261215.1405-100661a', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -315,17 +315,17 @@
     var c = HL.cfg;
     if (!c || !c.supabaseUrl || !c.anonKey || !c.authEnabled) return;
     AUTH.enabled = true;
-    var qs = new URLSearchParams(location.search), code = qs.get('code');
+    var resumed = false, qs = new URLSearchParams(location.search), code = qs.get('code');
     /* owner 2026-12-15: on the tablet app the page loads a second time about 0.4s after coming back from Google, which cut the sign-in.
        Keep the code on the device; the next load finishes the sign-in with it. */
     try {
       if (code) LS.setItem('hl-auth-pending', JSON.stringify({ c: code, t: Date.now() }));
-      else { var pd = JSON.parse(LS.getItem('hl-auth-pending') || 'null'); if (pd && pd.c && Date.now() - pd.t < 120000 && !LS.getItem('hl-auth')) { code = pd.c; var resumed = true; } else if (pd) LS.removeItem('hl-auth-pending'); }
+      else { var pd = JSON.parse(LS.getItem('hl-auth-pending') || 'null'); if (pd && pd.c && Date.now() - pd.t < 120000 && !LS.getItem('hl-auth')) { code = pd.c; resumed = true; } else if (pd) LS.removeItem('hl-auth-pending'); }
     } catch (e) {}
     var oerr = qs.get('error_description') || (/error_description=([^&]+)/.exec(location.hash) || [])[1];
     if (oerr) { authFail('provider ' + decodeURIComponent(String(oerr).replace(/\+/g, ' ')).slice(0, 120)); qs.delete('error'); qs.delete('error_code'); qs.delete('error_description'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
     if (code) {
-      if (resumed) trail('resume code');
+      if (resumed) { trail('resume code'); try { SS.setItem('hl-quick', '1'); } catch (e) {} }
       qs.delete('code'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
       try { SS.setItem('hl-quick', '1'); } catch (e) {}
       W.__hlAuthBusy = true; trail('back code ' + (LS.getItem('hl-auth-code-verifier') ? 'v' : 'nov'));
@@ -349,7 +349,7 @@
             setTimeout(function () { try { var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#3F7D4E;color:#fff;font:700 14px/1.4 Noto Sans KR,sans-serif;padding:11px 18px;border-radius:14px;max-width:86vw;text-align:center'; b.textContent = es ? '¡Listo! Vuelve a la app de Hangulandia.' : '로그인됐어요! 한글나라 앱으로 돌아가면 이어져요.'; (document.body || document.documentElement).appendChild(b); setTimeout(function () { try { b.remove(); } catch (e) {} }, 8000); } catch (e) {} }, 300);
           }
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
-          var end = function () { if (code) trail('pull done'); W.__hlAuthBusy = false; flushTrail(); startSync(); };
+          var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-quick', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
           pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); });
         }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); });
       };
@@ -370,7 +370,23 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden) adopt('front'); });
       W.addEventListener('focus', function () { adopt('focus'); });
       W.addEventListener('pageshow', function () { adopt('show'); });
-      if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { try { if (!(r && r.error && /fetch|network|load/i.test(r.error.message || ''))) LS.removeItem('hl-auth-pending'); } catch (e) {} trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
+      /* owner 2026-12-15: tablet app - the first window that gets the code is often closed about 0.4s later (the request dies).
+         So wait 1s before using the code; if this window is closed, the app window that opens next finishes it.
+         Only one window uses the code (lock), and a window that finds a session already made just goes on. */
+      var exchange = function () {
+        var job = function () {
+          var pd = null; try { pd = JSON.parse(LS.getItem('hl-auth-pending') || 'null'); } catch (e) {}
+          if (LS.getItem('hl-auth') || !pd || pd.c !== code) { trail('code taken'); go(); return Promise.resolve(); }
+          return sb.auth.exchangeCodeForSession(code).then(function (r) {
+            var netErr = r && r.error && /fetch|network|load/i.test(r.error.message || '');
+            try { if (!netErr) LS.removeItem('hl-auth-pending'); } catch (e) {}
+            trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go();
+          }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
+        };
+        try { if (navigator.locks && navigator.locks.request) { navigator.locks.request('hl-code', job).catch(function () { job(); }); return; } } catch (e) {}
+        job();
+      };
+      if (code) { if (resumed) exchange(); else setTimeout(exchange, 1000); }
       else go();
     });
   }
