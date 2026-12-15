@@ -827,6 +827,23 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .nunit .nlw{flex:none;padding:0!important;margin-top:-3px}
 @media (max-height:760px){#lab .pcar .sd img{height:84px}#lab .pcar .md img{height:180px}#lab .pnm{font-size:18px}#lab .gic img{width:44px;height:44px}#lab .gtray{padding-top:8px}
  #lab .nl .car{height:112px!important}#lab .nl .car .md img{height:100px!important}#lab .nl .car .md{margin-left:80px}#lab .nl .nmis{padding-top:6px!important}#lab .nunit .ninfo h3{font-size:15px}#lab .nunit .ninfo h3.lg{font-size:13px}#lab .nunit .ngi img{width:22px;height:22px}#lab .nunit .nsub{font-size:10px}}
+/* 카트리지 그림 (2026-12-15) */
+#lab .nmi .bkv{width:32px!important;height:81px!important;overflow:visible}
+@media (max-height:760px){#lab .nmi .bkv{width:25px!important;height:63px!important}}
+/* 유리관+레버 일체형 그림 (2026-12-15) */
+#lab .nunit .ncap{flex:none;height:100%!important;max-height:560px;max-width:94%!important;aspect-ratio:1060/1484;background:url(media/cf-lab-jar-up.webp) center/100% 100% no-repeat}
+#lab .nunit .ncap:has(.lev.dn),#lab .nunit .ncap:has(.lev.pull){background-image:url(media/cf-lab-jar-down.webp)}
+#lab .nunit .ncap.idle{animation:jarHint 2.6s steps(1) infinite}
+@keyframes jarHint{0%,74%,100%{background-image:url(media/cf-lab-jar-up.webp)}78%,92%{background-image:url(media/cf-lab-jar-down.webp)}}
+#lab .nunit .ncap:has(.lev.dn),#lab .nunit .ncap:has(.lev.pull){animation:none}
+#lab .nunit .nliq{left:12%;right:12.5%;top:20.5%;bottom:30%;border-radius:16%/12%}
+#lab .nunit .ncm{left:13%!important;width:36%!important;top:27%!important;height:36%!important}
+#lab .nunit .nscan{left:14%;width:34%;top:29%;height:32%}
+#lab .nunit .ninfo{left:51%!important;right:13%!important;top:22%!important;bottom:33%!important}
+#lab .nunit .ncap .lev{position:absolute!important;left:5%!important;right:5%!important;top:74%!important;bottom:4.5%!important;width:auto!important;height:auto!important;margin:0!important;background:none!important;animation:none!important;filter:none;padding:0 6% 0 28%!important;border:0!important;box-shadow:none!important}
+#lab .nunit .ncap .lev.no{filter:none;opacity:1}#lab .nunit .ncap:has(.lev.no){filter:saturate(.75)}
+#lab .nunit .ncap .lev .lvt{color:#2F4A52}
+#lab .nneck,#lab .nunit .nlw{display:none!important}
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:20px 20px 16px;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1467,22 +1484,17 @@ const HK={ju4:['자음 뿌리 찾기','Raíz de consonantes'],ju5:['뒤집기 �
 const HOW={ju:[['소리를 듣고 자모로 글자를 만들어요','게임은 문제마다 바뀌어요'],['Escucha y forma la sílaba','El juego cambia en cada reto']],ck:[['뜻을 보고 단어를 만들어요','게임은 문제마다 바뀌어요'],['Mira el significado y forma la palabra','El juego cambia en cada reto']],ca:[['스페인어 문장을 한국어로 만들어요','게임은 문제마다 바뀌어요'],['Forma la frase en coreano','El juego cambia en cada reto']]};
 const MK=['ju','ck','ca'],labImg=k=>(MAC.find(x=>x.k===k)||{}).img;
 const NAVI=()=>{const ko=LKO(),sv=(typeof NAVSV!=='undefined'?NAVSV:['','','','','']);return [['Mapa.dc.html',sv[0],ko?'맵':'Mapa'],['Quiz.dc.html#words',sv[1],ko?'단어':'Palabras'],['Main.dc.html',sv[2],ko?'홈':'Inicio'],['Quiz.dc.html',sv[3],ko?'마을':'Pueblo',1],['Cafe.dc.html?tab=1',sv[4],ko?'카페':'Café']]};
-function bkSvg(p,c,o={}){const id='ct'+Math.random().toString(36).slice(2,7),ink='#6B8A94',lh=32*p;
- const lock=o.lock?`<g transform="translate(20 30)"><rect x="-6" y="-3" width="12" height="9" rx="2" fill="#C9D6D9"/><path d="M-3.5 -3 V-6 a3.5 3.5 0 0 1 7 0 V-3" fill="none" stroke="#9FB2B8" stroke-width="2"/></g>`:'';
- const star=o.star?`<path d="M33 -2 l2 4 4.4.7-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.7z" fill="#F2C230" stroke="#C99A1E" stroke-width=".8"/>`:'';
- const sp=o.sp?`<path d="M35 8 l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#F2C230"/><path d="M4 30 l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z" fill="#F2C230"/>`:'';
- const bub=p>0?`<circle cx="16" cy="${47-lh*.4}" r="1.6" fill="#fff" opacity=".85"/><circle cx="24" cy="${47-lh*.75}" r="1.1" fill="#fff" opacity=".85"/>`:'';
- const txt=o.txt?`<text x="20" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="${p>.5?'#fff':ink}" font-family="Fredoka,sans-serif">${o.txt}</text>`:'';
- return `<svg class="bkv" viewBox="0 -4 40 66"><defs><clipPath id="${id}"><rect x="10" y="14" width="20" height="34" rx="5"/></clipPath></defs>
- <rect x="16.5" y="0" width="7" height="9" rx="1.5" fill="#E3F1F4" stroke="${ink}" stroke-width="2"/>
- <rect x="10" y="14" width="20" height="34" rx="5" fill="rgba(226,247,250,.9)"/><rect x="0" y="${48-lh}" width="40" height="${lh}" fill="${c}" clip-path="url(#${id})"/>${bub}
- <rect x="10" y="14" width="20" height="34" rx="5" fill="none" stroke="${ink}" stroke-width="2.2"/><path d="M14 18 V30" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
- <rect x="7" y="8" width="26" height="7" rx="3" fill="#F4FBFC" stroke="${ink}" stroke-width="2.2"/><rect x="7" y="47" width="26" height="7" rx="3" fill="#F4FBFC" stroke="${ink}" stroke-width="2.2"/>
- <rect x="16.5" y="53" width="7" height="9" rx="1.5" fill="#E3F1F4" stroke="${ink}" stroke-width="2"/>${lock}${txt}${star}${sp}</svg>`}
+function bkSvg(p,c,o={}){const id='ct'+Math.random().toString(36).slice(2,7),ink='#6B8A94',top=236,bot=758,lh=(bot-top)*p;
+ const lock=o.lock?`<g transform="translate(202 500) scale(14)"><rect x="-6" y="-3" width="12" height="9" rx="2" fill="#C9D6D9"/><path d="M-3.5 -3 V-6 a3.5 3.5 0 0 1 7 0 V-3" fill="none" stroke="#9FB2B8" stroke-width="2"/></g>`:'';
+ const star=o.star?`<g transform="translate(330 150) scale(11)"><path d="M0 -9 l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#F2C230" stroke="#C99A1E" stroke-width=".8"/></g>`:'';
+ const sp=o.sp?`<g fill="#F2C230"><path transform="translate(370 300) scale(9)" d="M0 -5 l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z"/><path transform="translate(30 640) scale(7)" d="M0 -5 l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z"/></g>`:'';
+ const bub=p>0?`<circle cx="150" cy="${bot-lh*.4}" r="22" fill="#fff" opacity=".8"/><circle cx="260" cy="${bot-lh*.72}" r="14" fill="#fff" opacity=".8"/>`:'';
+ const txt=o.txt?`<text x="202" y="545" text-anchor="middle" font-size="120" font-weight="700" fill="${p>.5?'#fff':ink}" font-family="Fredoka,sans-serif">${o.txt}</text>`:'';
+ return `<svg class="bkv" viewBox="0 0 405 1026"><defs><clipPath id="${id}"><rect x="42" y="${top}" width="321" height="${bot-top}" rx="44"/></clipPath></defs><image href="media/cf-lab-cart.webp" x="0" y="0" width="405" height="1026"/><rect x="0" y="${bot-lh}" width="405" height="${lh}" fill="${c}" opacity=".88" clip-path="url(#${id})"/>${bub}${lock}${txt}${star}${sp}</svg>`}
 function nPipes(){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)return;const m=hb.querySelector('.car .md img'),bk=hb.querySelector('.nmi.on .bkv'),cp=hb.querySelector('.ncap');if(!m||!bk||!cp)return;
  if(!cp.offsetHeight||!m.offsetHeight){setTimeout(nPipes,80);return}
  const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,R=e=>{const r=e.getBoundingClientRect();return {l:(r.left-H.left)/sc,t:(r.top-H.top)/sc,w:r.width/sc,h:r.height/sc}};
- const a=R(m),b=R(bk),c=R(cp),mx=a.l+a.w/2,my=a.t+a.h-10,bx=b.l+b.w/2,bt=b.t+2,bb=b.t+b.h-2,cx=c.l+c.w/2,cy=c.t+c.h*.05;
+ const a=R(m),b=R(bk),c=R(cp),mx=a.l+a.w/2,my=a.t+a.h-10,bx=b.l+b.w/2,bt=b.t+2,bb=b.t+b.h-2,cx=c.l+c.w/2,cy=c.t+c.h*.095;
  const el=(x1,y1,x2,y2)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=y2-16,r=Math.min(14,Math.abs(x2-x1)/2,Math.max(2,(ym-y1))),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};
  const ds=[el(mx,my,bx,bt),el(bx,bb,cx,cy)];sv.innerHTML=ds.map(d=>`<path d="${d}" class="po"/><path d="${d}" class="pi"/><path d="${d}" class="pf"/>`).join('')}
 function render(){hub()}
@@ -1529,10 +1541,9 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  const nmr=nm(r);
  P.innerHTML=hud+`<div class="hb nl ${S.anim==='in'?'in':''}"><svg class="npipe"></svg><div class="car"><button class="md"><img src="${labImg(S.mac)}" alt=""><b>${MES[S.mac][ko?0:1]}<br>${stars(S.mac)}</b></button></div>
   <div class="nmis">${items}</div>
-  <div class="nstg"><div class="nunit"><div class="ncap"><div class="nliq"><i style="height:${Math.round(Math.min(1,lvl)*100)}%"></i></div><img class="ncm ${lk?'lk':r.mast||hd?'':'hg'}" src="${mi(r.k,r.d)}" alt="${nmr}">${!lk&&!r.mast&&!hd?'<i class="nscan"></i>':''}<img class="ncg" src="media/cf-lab-cap-w.webp" alt="">
-   <div class="ninfo"><h3 class="${nmr.length>14?'lg':''}">${nmr}</h3><div class="nsub">${sub}</div>${hd?'':`<div class="ngi">${GPOOL[r.k].map(g=>`<img src="media/cf-lab-gi-${g}.webp" alt="">`).join('')}</div>`}<div class="ncost"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</div>${stt}</div></div>
-   <i class="nneck"></i>
-   <div class="nlw"><button class="lev ${can?'':'no'}" aria-label="${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):dn?T('오늘 생산 끝','Hecho por hoy'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div></div></div>
+  <div class="nstg"><div class="nunit"><div class="ncap ${can?'idle':''}"><div class="nliq"><i style="height:${Math.round(Math.min(1,lvl)*100)}%"></i></div><img class="ncm ${lk?'lk':r.mast||hd?'':'hg'}" src="${mi(r.k,r.d)}" alt="${nmr}">${!lk&&!r.mast&&!hd?'<i class="nscan"></i>':''}
+   <div class="ninfo"><h3 class="${nmr.length>14?'lg':''}">${nmr}</h3><div class="nsub">${sub}</div>${hd?'':`<div class="ngi">${GPOOL[r.k].map(g=>`<img src="media/cf-lab-gi-${g}.webp" alt="">`).join('')}</div>`}<div class="ncost"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</div>${stt}</div>
+   <button class="lev ${can?'':'no'}" aria-label="${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?T('잠김','Bloqueado'):dn?T('오늘 생산 끝','Hecho por hoy'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div></div></div>
   </div>
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
   $('#lbk').onclick=()=>closeLab();
