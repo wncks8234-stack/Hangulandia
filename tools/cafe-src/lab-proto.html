@@ -521,8 +521,8 @@ button{font-family:inherit;color:inherit}
 .gic.on img{transform:scale(1.08);filter:drop-shadow(0 0 10px #7FE6F5) drop-shadow(0 0 4px #7FE6F5)}
 .pk2.hgon .pcar,.pk2.hgon .pnm,.pk2.hgon .pdt,.pk2.hgon .phint{opacity:0;pointer-events:none}
 .pk2.go .pcar{transform:translateY(-34%) scale(.55)}.pk2.go .sd,.pk2.go .pnm,.pk2.go .pdt,.pk2.go .phint,.pk2.go .gtray{opacity:0}.pk2.go .gtray{transition:opacity .25s}
-.beam{position:absolute;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(127,230,245,.6),rgba(127,230,245,.14) 75%,rgba(127,230,245,0));animation:bmIn .35s ease-out}
-@keyframes bmIn{from{transform:scaleY(0);transform-origin:50% 100%;opacity:0}to{transform:scaleY(1);transform-origin:50% 100%;opacity:1}}
+.beam{position:absolute;z-index:1;pointer-events:none;background:url(a/lab-beam.webp) center bottom/100% 100% no-repeat;transform-origin:50% 100%;animation:bmIn .35s ease-out}
+@keyframes bmIn{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 .hgram{position:absolute;left:26px;right:26px;top:70px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none;animation:hgIn .5s ease .15s both}
 @keyframes hgIn{0%{opacity:0;transform:translateY(16px)}60%{opacity:.85}70%{opacity:.5}100%{opacity:1;transform:none}}
 .hgram.out,.beam.out{opacity:0;transition:opacity .25s}
@@ -701,7 +701,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
   bn.addEventListener('click',e=>{if($('.hgram')&&!e.target.closest('.gic'))closeHolo()});
   function openHolo(b){const g=b.dataset.g,hb=$('.pk2');if(!hb)return;const cur=$('.gic.on');closeHolo(true);if(cur===b)return;b.classList.add('on');hb.classList.add('hgon');
    const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,ic=b.querySelector('img').getBoundingClientRect(),cx=(ic.left+ic.width/2-H.left)/sc,cy=(ic.top+ic.height*.25-H.top)/sc,top=40,mid=hb.offsetWidth/2;
-   const bm=document.createElement('i');bm.className='beam';bm.style.cssText=`left:0;top:${top}px;width:100%;height:${cy-top}px;clip-path:polygon(${cx-12}px 100%,${cx+12}px 100%,${mid+150}px 0,${mid-150}px 0)`;hb.appendChild(bm);
+   const bm=document.createElement('i');bm.className='beam';const bh=cy-top,ang=Math.atan2(mid-cx,bh)*180/Math.PI;bm.style.cssText=`left:${cx-160}px;top:${top}px;width:320px;height:${bh}px;transform:rotate(${ang.toFixed(1)}deg)`;hb.appendChild(bm);
    const h=document.createElement('div');h.className='hgram';h.innerHTML=`<img src="a/lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b><p>${GHOW[g][ko?0:1]}</p><i>${T('한 세트 = 3문제 · 게임은 문제마다 바뀌어요','1 ronda = 3 retos · El juego cambia en cada reto')}</i>`;hb.appendChild(h)}
   return}
  /* ===== 메뉴 고르기 (step menu) ===== */
