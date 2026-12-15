@@ -5,7 +5,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261215.1352-3728cb3', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261215.1355-2a1fe1f', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -268,6 +268,7 @@
     signIn: function (provider) {
       if (!sb) return Promise.reject(new Error('auth off'));
       var back = location.origin + location.pathname;
+      try { if (W.matchMedia && matchMedia('(display-mode: standalone)').matches) LS.setItem('hl-auth-from-app', '1'); else LS.removeItem('hl-auth-from-app'); } catch (e) {}
       trail('go google ' + (W.matchMedia && matchMedia('(display-mode: standalone)').matches ? 'app' : 'web'));
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
@@ -336,11 +337,32 @@
           if (!s) { if (code) { W.__hlAuthBusy = false; authFail('nosession'); } return; }
           user = s.user;
           if (code) trail('session ok');
+          if (code && LS.getItem('hl-auth-from-app') === '1' && !(W.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+            LS.removeItem('hl-auth-from-app');
+            setTimeout(function () { try { var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#3F7D4E;color:#fff;font:700 14px/1.4 Noto Sans KR,sans-serif;padding:11px 18px;border-radius:14px;max-width:86vw;text-align:center'; b.textContent = es ? '¡Listo! Vuelve a la app de Hangulandia.' : '로그인됐어요! 한글나라 앱으로 돌아가면 이어져요.'; (document.body || document.documentElement).appendChild(b); setTimeout(function () { try { b.remove(); } catch (e) {} }, 8000); } catch (e) {} }, 300);
+          }
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
           var end = function () { if (code) trail('pull done'); W.__hlAuthBusy = false; flushTrail(); startSync(); };
           pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); });
         }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); });
       };
+      /* owner 2026-12-15: installed app on a tablet - Google sends the sign-in back to a browser tab, not to the app window.
+         The tab finishes the sign-in (same storage), so the app window picks it up when it comes back to the front. */
+      var adopting = false, adopt = function (why) {
+        if (user || adopting || W.__hlAuthBusy || !LS.getItem('hl-auth')) return;
+        adopting = true;
+        sb.auth.getSession().then(function (r) {
+          var s = r.data && r.data.session; adopting = false;
+          if (!s) return;
+          trail('adopt ' + why);
+          try { SS.setItem('hl-quick', '1'); } catch (e) {}
+          location.reload();
+        }, function () { adopting = false; });
+      };
+      W.addEventListener('storage', function (e) { if (e.key === 'hl-auth' && e.newValue) adopt('storage'); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) adopt('front'); });
+      W.addEventListener('focus', function () { adopt('focus'); });
+      W.addEventListener('pageshow', function () { adopt('show'); });
       if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
       else go();
     });
