@@ -316,9 +316,16 @@
     if (!c || !c.supabaseUrl || !c.anonKey || !c.authEnabled) return;
     AUTH.enabled = true;
     var qs = new URLSearchParams(location.search), code = qs.get('code');
+    /* owner 2026-12-15: on the tablet app the page loads a second time about 0.4s after coming back from Google, which cut the sign-in.
+       Keep the code on the device; the next load finishes the sign-in with it. */
+    try {
+      if (code) LS.setItem('hl-auth-pending', JSON.stringify({ c: code, t: Date.now() }));
+      else { var pd = JSON.parse(LS.getItem('hl-auth-pending') || 'null'); if (pd && pd.c && Date.now() - pd.t < 120000 && !LS.getItem('hl-auth')) { code = pd.c; var resumed = true; } else if (pd) LS.removeItem('hl-auth-pending'); }
+    } catch (e) {}
     var oerr = qs.get('error_description') || (/error_description=([^&]+)/.exec(location.hash) || [])[1];
     if (oerr) { authFail('provider ' + decodeURIComponent(String(oerr).replace(/\+/g, ' ')).slice(0, 120)); qs.delete('error'); qs.delete('error_code'); qs.delete('error_description'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
     if (code) {
+      if (resumed) trail('resume code');
       qs.delete('code'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
       try { SS.setItem('hl-quick', '1'); } catch (e) {}
       W.__hlAuthBusy = true; trail('back code ' + (LS.getItem('hl-auth-code-verifier') ? 'v' : 'nov'));
@@ -363,7 +370,7 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden) adopt('front'); });
       W.addEventListener('focus', function () { adopt('focus'); });
       W.addEventListener('pageshow', function () { adopt('show'); });
-      if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
+      if (code) sb.auth.exchangeCodeForSession(code).then(function (r) { try { if (!(r && r.error && /fetch|network|load/i.test(r.error.message || ''))) LS.removeItem('hl-auth-pending'); } catch (e) {} trail(r && r.error ? 'exchange ' + r.error.message : 'exchange ok ' + !!(r && r.data && r.data.session)); go(); }, function (e) { trail('exchange ' + (e && e.message)); report('oauth: ' + e.message, 'core'); go(); });
       else go();
     });
   }
