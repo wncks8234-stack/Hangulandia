@@ -572,8 +572,9 @@ button{font-family:inherit;color:inherit}
 .nneck,.nunit .nlw{display:none!important}
 
 /* 기계별 배경: 기계 고르기만. 메뉴 고르기는 공통 연구소 배경을 연하게 */
-.ph.lmn:before{content:"";position:absolute;inset:0;background:rgba(252,247,241,.58);pointer-events:none;z-index:0}
+
 .ph.lmn .hb,.ph.lmn .hud{z-index:1}
+.ph.lmn .hud{background:linear-gradient(#FCF7EA 58%,rgba(252,247,234,0))!important}
 .ph .hud{background:linear-gradient(rgba(253,248,242,.92) 55%,rgba(253,248,242,0))!important}
 .hud{background:none!important}
 </style></head><body><div class="in">
@@ -678,7 +679,7 @@ function nPipes(){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)
 function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1;S.step='menu'}else S.step='pick'}
- try{if(S.step==='menu'){P.style.removeProperty('background-image');P.classList.add('lmn')}else{P.style.setProperty('background-image','url('+'a/lab-bg-'+S.mac+'.webp'+')','important');P.classList.remove('lmn')}}catch(e){}
+ try{if(S.step==='menu'){P.style.setProperty('background-image','url('+'a/lab-bg-common.webp'+')','important');P.classList.add('lmn')}else{P.style.setProperty('background-image','url('+'a/lab-bg-'+S.mac+'.webp'+')','important');P.classList.remove('lmn')}}catch(e){}
  if(!SL(S.mac).includes(S.d))S.d=1;
  const r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),hd=isHid(r),dn=r.mast&&(r.pr|0)>=PLIM(r),full=r.mast&&(dn||r.stock>=MAX[r.d]),can=!lk&&!full&&S.carrots>=cost(r);
  const lvl=r.mast?r.stock/MAX[r.d]:LP(r)/LNEED(r.d),nm=x=>ko?MN[x.k][x.d]:MNE[x.k+x.d];
