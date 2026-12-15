@@ -627,6 +627,16 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .lgbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 16px 0;position:relative}
 #lab .lgs .lgst{flex:1;min-height:0}
 #lab .lgs .lgm{flex:none;min-height:56px;padding:6px 16px 14px}
+#lab .lghd .dots.gs{gap:6px}#lab .lghd .dots.gs i{width:30px;height:30px;display:grid;place-items:center;background:#fff;border:2.5px solid #CFE3E7;box-sizing:border-box}#lab .lghd .dots.gs i img{width:22px;height:22px;object-fit:contain}#lab .lghd .dots.gs i.now{background:#fff;border-color:#FF8A5B}#lab .lghd .dots.gs i.ok{background:#E3F5EA;border-color:#4FB57E}#lab .lghd .dots.gs i.no{background:#FBE9E5;border-color:#E9A79B}#lab .lghd .dots.gs i.no img{opacity:.45}
+#lab .sheet.st-slot{background:linear-gradient(#F4FBFC,#E3F1F4)!important}
+#lab .lgsw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:60px}
+#lab .lgsw p{margin:0;font:700 17px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#6B8A94}
+#lab .lgsr{display:flex;gap:10px;padding:12px;border:3px solid #6B8A94;border-radius:22px;background:#fff}
+#lab .lgre{width:96px;height:88px;overflow:hidden;border-radius:14px;background:#EAF6F8;position:relative}
+#lab .lgre.stop{animation:bump .3s}
+#lab .lgrs{display:flex;flex-direction:column}#lab .lgrs img{width:96px;height:88px;object-fit:contain;padding:8px;box-sizing:border-box;flex:none}
+#lab .lgsn{min-height:28px;font:700 17px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129;display:flex;align-items:center;gap:4px;text-align:center}#lab .lgsn img{width:22px}
+#lab .lgsw.lucky .lgsr{border-color:#F2C230;background:#FFF8DE;animation:bump .4s}#lab .lgsw.lucky .lgsn{color:#C0701E;font-size:22px}
 /* 다음 실험 카드 */
 #lab .lgi{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;background:rgba(255,255,255,.94);cursor:pointer;animation:lgin .25s}
 #lab .lgi.out{opacity:0;transition:opacity .2s}@keyframes lgin{from{opacity:0}}
@@ -1679,7 +1689,8 @@ function quizH(r){const sh=$('.sheet'),res=[],id=r.k+r.d;let n=0,alive=true;lgOp
 /* 게임 무대 (owner 2026-12-14 시안 1·2·3·4): 캡슐 속 = 크레인, 하얀 실험대 = 생각하는 게임, 기계 조작판 = 기계를 움직이는 게임(기계마다 색), 밤의 홀로그램 = 히든 메뉴 */
 const STAGE={crane:'cap',pipe:'bench',stack:'bench',train:'bench',scan:'mach',catch:'mach'};
 const GICO={crane:'🏗️',scan:'📡',pipe:'🧪',catch:'📦',stack:'🎂',train:'🚂'};
-const GPOOL={ju:['crane','scan','pipe'],ck:['pipe','catch','crane'],ca:['stack','train']};
+/* owner 2026-12-15: 기계마다 내용이 맞는 게임을 더 섞음. 3판은 따로따로 뽑아 같은 게임이 겹칠 수 있음 → 세 칸이 같으면 777 보너스 */
+const GPOOL={ju:['crane','scan','pipe','catch'],ck:['pipe','catch','crane','scan'],ca:['stack','train','crane']};
 const GNAME={crane:['조립 크레인','Grúa'],scan:['스캐너 레버','Escáner'],pipe:['파이프 연결','Tuberías'],catch:['컨베이어 캐치','Cinta'],stack:['케이크 층 쌓기','Pisos del pastel'],train:['문장 기차','Tren de frases']};
 const GHOW={crane:['떠다니는 조각을 눌러 순서대로 틀에 넣어요','Toca las piezas en orden'],scan:['소리만 들어요. 맞는 조각이 창에 오면 레버!','Escucha. ¡Palanca cuando la pieza esté en la ventana!'],pipe:['왼쪽을 눌러 짝인 오른쪽까지 끌어요','Arrastra de izquierda a su pareja'],catch:['다음 조각이 지나갈 때 눌러 잡아요','Toca la siguiente pieza cuando pase'],stack:['동사 층 위에 나머지 층을 알맞은 자리에 끼워요','Coloca cada piso en su lugar'],train:['동사 기관차 바로 앞 칸부터 거꾸로 이어요','Engancha los vagones desde el motor']};
 const SWAPV={0:4,4:0,8:13,13:8,1:5,5:1,2:6,6:2,12:17,17:12,18:20,20:18};
@@ -1703,23 +1714,27 @@ const chipT=c=>c[0]==='+'?'-'+c.slice(1):c;
 const labScale=()=>{const l=document.getElementById('lab')||P;const b=l.getBoundingClientRect();return (b.width/(l.offsetWidth||b.width))||1};
 
 function lgOpen(sh,cls){sh.className='sheet on lgs '+cls;const lm=$('.nstg'),cp=$('.ncap');sh.style.transformOrigin=lm&&cp?`${cp.offsetLeft+cp.offsetWidth/2}px ${64+lm.offsetTop+cp.offsetTop+cp.offsetHeight/2}px`:'50% 40%';sh.classList.add('zoom');setTimeout(()=>sh.classList.remove('zoom'),520)}
-function lgHead(r,res,n,ko){const T=(a,b)=>ko?a:b;return `<div class="lghd"><button class="lgxb" aria-label="${T('그만하기','Salir')}">✕</button><b>${ko?MN[r.k][r.d]+' '+(isHid(r)||r.mast?'생산':'연구'):(isHid(r)||r.mast?'Producir · ':'Investigar · ')+(MNE[r.k+r.d]||'')}</b><span class="dots">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}"></i>`).join('')}</span></div>`}
+function lgHead(r,res,n,ko,seq){const T=(a,b)=>ko?a:b;return `<div class="lghd"><button class="lgxb" aria-label="${T('그만하기','Salir')}">✕</button><b>${ko?MN[r.k][r.d]+' '+(isHid(r)||r.mast?'생산':'연구'):(isHid(r)||r.mast?'Producir · ':'Investigar · ')+(MNE[r.k+r.d]||'')}</b><span class="dots${seq?' gs':''}">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}">${seq?`<img src="media/cf-lab-gi-${seq[i]}.webp" alt="">`:''}</i>`).join('')}</span></div>`}
 function lgQuit(r,res,stop){const sh=$('.sheet'),ko=LKO();const o=document.createElement('div');o.className='lgq';
  o.innerHTML=`<div><b>${ko?'그만할까요?':'¿Salir?'}</b><p>${ko?'남은 문제는 틀린 것으로 쳐요':'Los retos que faltan cuentan como fallos'}</p><button class="k">${ko?'계속하기':'Seguir'}</button><button class="q">${ko?'그만하기':'Salir'}</button></div>`;sh.appendChild(o);
  o.querySelector('.k').onclick=()=>o.remove();o.querySelector('.q').onclick=()=>{o.remove();stop();while(res.length<3)res.push('no');finish(r,res)}}
 function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0,alive=true;lgOpen(sh,'st-'+STAGE[GPOOL[r.k][0]]+' mk-'+r.k);$('.tz').src='media/cf-c-book.webp';
- const pool=(window.__forceG?[window.__forceG]:GPOOL[r.k]).slice();const seq=[];let bag=shuf(pool);for(let i=0;i<3;i++){if(!bag.length){bag=shuf(pool.filter(g=>g!==seq[seq.length-1]));if(!bag.length)bag=pool.slice()}seq.push(bag.shift())}
+ const pool=(window.__forceG?[window.__forceG]:GPOOL[r.k]).slice();const seq=window.__forceSeq||[0,1,2].map(()=>pool[Math.floor(Math.random()*pool.length)]);const lucky=seq[0]===seq[1]&&seq[1]===seq[2]&&!window.__forceG;
  const ko=LKO(),T=(a,b)=>ko?a:b;
- function frame(g){sh.className='sheet on lgs st-'+STAGE[g]+' mk-'+r.k;sh.innerHTML=lgHead(r,res,n,ko)+`<div class="lgbody"><div class="lgt" id="lgt"></div><div class="lgsl" id="lgsl"></div><div class="lgst" id="lgst"></div></div><div class="lgm" id="lgm"></div>`;
+ function frame(g){sh.className='sheet on lgs st-'+STAGE[g]+' mk-'+r.k;sh.innerHTML=lgHead(r,res,n,ko,seq)+`<div class="lgbody"><div class="lgt" id="lgt"></div><div class="lgsl" id="lgsl"></div><div class="lgst" id="lgst"></div></div><div class="lgm" id="lgm"></div>`;
   sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false})}
- function next(){if(!alive)return;if(n>=3){finish(r,res);return}const g=seq[n];frame(g);const it=g==='pipe'?null:gItem(r);
+ function slot(){/* 777 뽑기: 3칸이 돌다가 차례로 멈춤 → 바로 첫 게임 */const RH=88;sh.className='sheet on lgs st-slot mk-'+r.k;sh.innerHTML=lgHead(r,res,0,ko)+`<div class="lgsw"><p>${T('오늘의 실험을 뽑아요','Sorteando experimentos')}</p><div class="lgsr">${seq.map((g,i)=>`<div class="lgre"><div class="lgrs">${[...Array(10)].map(()=>GPOOL[r.k][Math.floor(Math.random()*GPOOL[r.k].length)]).concat([g]).map(x=>`<img src="media/cf-lab-gi-${x}.webp" alt="">`).join('')}</div></div>`).join('')}</div><b class="lgsn"></b></div>`;
+  sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false});try{hlSfx&&hlSfx('swish')}catch(e){}
+  const strips=[...sh.querySelectorAll('.lgrs')];strips.forEach((st,i)=>{const d=900+i*300;st.animate([{transform:'translateY(0)'},{transform:`translateY(-${10*RH}px)`}],{duration:d,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});setTimeout(()=>{st.parentNode.classList.add('stop');try{hlSfx&&hlSfx('pop')}catch(e){}},d)});
+  setTimeout(()=>{if(!alive)return;const nm=sh.querySelector('.lgsn');if(lucky){S.carrots+=cost(r);{const pl=$('.cpill');if(pl){pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump')}}sh.querySelector('.lgsw').classList.add('lucky');nm.innerHTML=`${T('777 보너스!','¡Bonus 777!')} <img src="media/cf-v-carrot.webp" alt="">+${cost(r)}`;try{hlSfx&&hlSfx('coin')}catch(e){}}else nm.textContent=seq.map(g=>GNAME[g][ko?0:1]).join(' · ');setTimeout(()=>{if(alive)next()},lucky?1500:650)},1550)}
+ function next(){if(!alive)return;if(n>=3){finish(r,res);return}const g=seq[n];frame(g);let it=g==='pipe'?null:gItem(r);if(g==='crane'&&r.k==='ca'){for(let t=0;t<20&&it.p.length>4;t++)it=gItem(r)}
   const done=(ok,show)=>{if(!alive||sh.dataset.end)return;sh.dataset.end=1;{const st0=$('#lgst');if(st0)st0.style.pointerEvents='none'}res.push(ok?'ok':'no');make(r,ok);try{hlSfx&&hlSfx(ok?'ok':'no')}catch(e){}
    const d=sh.querySelectorAll('.lghd .dots i')[n];if(d)d.className=ok?'ok':'no';
    const s=show||it;if(s&&s.au)setTimeout(()=>say(s.au),250);
    msg(ok?`${T('맞아요!','¡Bien!')} ${s&&s.ko?s.ko:''}${s&&s.es?' · '+s.es:''}`:`${T('정답','Respuesta')}: ${s&&s.ko?s.ko:''}${s&&s.es?' · '+s.es:''}${s&&s.ex?'<small>'+s.ex+'</small>':''}`,ok?'ok':'no');
    setTimeout(()=>{delete sh.dataset.end;n++;next()},ok?1500:(s&&s.ex?3400:2400))};
   window.__lgCur={g,it};intro(g,n,()=>{if(alive)GAMES[g](r,it,done)})}
- next()}
+ slot()}
 function msg(t,c){const m=$('#lgm');if(m){m.innerHTML=t;m.className='lgm '+(c||'')}}
 function intro(g,n,go){/* owner 2026-12-15: 게임 사이 아이콘 카드·기다림 없음. 바로 시작하고, 처음 하는 게임이면 아래 안내 줄에 방법 한 줄 */let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
  const ko=LKO(),first=!seen.includes(g);go();if(first){try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}const m=$('#lgm');if(m&&!m.textContent.trim())msg(GHOW[g][ko?0:1])}}
