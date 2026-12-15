@@ -398,7 +398,7 @@ function makeQ(m){
  const [w,mm]=pick(W),ex=pick(W.filter(x=>x[0]!==w))[0];
  return {type:'build',say:`“${mm}” 쿠키 주세요!`,sayEs:`¡Una galleta “${mm}”, por favor!`,task:'글자를 순서대로 놓아요',ans:w,opts:shuf([...w,...ex.slice(0,2)])}}
 const GUESTS=[{k:'sq',name:'다람쥐 학생',coin:3,t:0,r:1},{k:'duck',name:'오리 우체부',coin:3,t:0},{k:'panda',name:'판다 학생',coin:3,t:0},{k:'ham',name:'햄스터 꼬마',coin:3,t:0},
- {k:'dg',name:'강아지 손님',coin:5,t:1},{k:'fox',name:'여우 화가',coin:5,t:1},{k:'cat',name:'고양이 할머니',coin:5,t:1},
+ {k:'dg',name:'강아지 손님',coin:5,t:1},{k:'peng',name:'펭귄 회사원',coin:5,t:1},{k:'fox',name:'여우 화가',coin:5,t:1},{k:'cat',name:'고양이 할머니',coin:5,t:1},
  {k:'bs',name:'큰손 다람쥐',coin:10,t:2},{k:'bear',name:'곰 아저씨',coin:10,t:2},{k:'owl',name:'부엉이 선생님',coin:10,t:2}];
 /* 12/16: 그림이 없는 손님 동작(부엉이 _4·_5 등)은 서 있는 그림으로 */
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/_[1-5]\.webp$/.test(t.src)&&!t.dataset.fb){t.dataset.fb=1;t.src=t.src.replace(/_[1-5]\.webp$/,'_0.webp')}},true);
@@ -516,7 +516,7 @@ const SLOTK=[
  {id:'door',name:'문',base:50,part:1},{id:'win',name:'창문',base:50,part:1},{id:'wall',name:'벽 장식',base:30,part:1}];
 /* owner 2026-12-16: 방 세트를 문·창문·벽 장식 낱개로도 뽑아 섞어 꾸밈. 비워 두면 방 테마 것을 씀 */
 /* owner 2026-12-16: 테마 가구 그림(테이블·의자·화분·진열장). 그림이 있는 테마는 색 필터 대신 그 그림을 씀 */
-const FURN_T=new Set(['berry','hanok','bunsik','beach','mint','winter']),FURN_K=['table','chair','plant'],fImg=(k,t)=>FURN_T.has(t)&&FURN_K.includes(k)?`a/k2-${k}-${t}.webp`:SK(k).img;
+const FURN_T=new Set(['berry','hanok','bunsik','beach','mint','winter','gingham']),FURN_K=['table','chair','plant'],fImg=(k,t)=>FURN_T.has(t)&&FURN_K.includes(k)?`a/k2-${k}-${t}.webp`:SK(k).img;
 const PARTS=['door','win','wall'],partOf=(k,t)=>(RT[t]||RT.wood)[k],partSrc=(k,E)=>partOf(k,E[k]||E.room||'wood');
 const COLORS=[{n:'기본',c:'#E9C9A2',f:''},{n:'딸기',c:'#F4A7B2',f:'hue-rotate(-35deg) saturate(1.2)'},{n:'민트',c:'#A9D8C8',f:'hue-rotate(150deg) saturate(.8)'}];
 const TH=id=>THEMES.find(t=>t.id===id),SK=id=>SLOTK.find(k=>k.id===id);
@@ -760,7 +760,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   if(g.yo){g.el=sprite('a/yoolmi_face.webp',DOOR.x,DOOR.y,17);g.el.classList.add('ym');sparks(DOOR.x,DOOR.y-10);toast('율미 선생님이 오셨어요! 아주 어려운 문제를 낼 거예요');
    S.guests.push(g);walkY(g,seat);if(S.arrived<n)setTimeout(spawn,2300);return}
   g.el=sprite(`a/${G.k}_0.webp`,DOOR.x,DOOR.y,CH);S.guests.push(g);
-  walk(g.el,G.k,seat.st[0],seat.st[1],()=>{g.el.style.zIndex=Math.round(seat.zy)*3+5;g.el.classList.add('flip');g.el.style.height=SITH+'%';g.el.querySelector('img').src=`a/${G.k}_3.webp`;
+  walk(g.el,G.k,seat.st[0],seat.st[1],()=>{g.el.style.zIndex=Math.round(seat.zy)*3+5;g.el.classList.remove('flip');/* 12/16 새 앉은 그림은 왼쪽 아래(테이블 쪽)를 봄 */g.el.style.height=SITH+'%';g.el.querySelector('img').src=`a/${G.k}_3.webp`;
    {const L=stLv(stOf(m));if(!g.sp&&!g.re&&L&&L.auto&&(L.all||m.d===1)&&Math.random()<L.auto){g.auto=1;g.taken=1;const d=stOf(m);setTimeout(()=>{pose(d.id,1,1800);talk(g,['직원이 만들어 줄게요!','¡Mi ayudante lo prepara!']);setTimeout(()=>autoServe(g),1400)},700);return}}
    g.wait=0;g.max=(g.sp?32:26)+(S.staff.server>=3?5:0)+tableWait()+(setOn('gingham')?3:0);const pt=document.createElement('div');pt.className='pat';pt.innerHTML='<i style="width:100%"></i>';g.el.appendChild(pt);g.pt=pt;
    const b=document.createElement('div');b.className='bub'+(g.sp?' sp':gi===2?' big':'');b.innerHTML=`<img src="${m.img}"><b>${(m.d>=3?'✦':'★'.repeat(m.d))}</b>`+(g.re?'<span class="tag re">또 왔어요!</span>':g.sp?'<span class="tag sp">오늘의 손님 ×2</span>':'');g.el.appendChild(b);b.onclick=()=>order(g)});
