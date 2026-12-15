@@ -1064,7 +1064,7 @@ function labLoading(){const lab=document.getElementById('lab');if(!lab)return;co
 <script>
 function wmAdd(sfx){try{const ls=localStorage,L=ls.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
 
-const DN=['','쉬움','보통','어려움'];
+const DN=['','쉬움','보통','히든','히든','히든'];
 const MN={ju:['','당근 주스','당근 사과 주스','당근 딸기 스무디','당근 레몬 에이드','당근 블루베리 스무디'],ck:['','당근 쿠키','당근 초코 쿠키','당근 마카롱','당근 버터 쿠키','당근 쌀과자'],ca:['','당근 컵케이크','당근 조각 케이크','당근 2단 케이크','당근 롤케이크','당근 티라미수']};
 const ADD={ju:[[],['당근'],['당근','사과'],['당근','딸기','얼음'],['당근','레몬'],['당근','블루베리']],ck:[[],['당근'],['당근','초코'],['당근','크림','딸기'],['당근','버터'],['당근','쌀']],ca:[[],['당근'],['당근','크림'],['당근','크림','과일'],['당근','크림','롤'],['당근','커피','크림']]};
 const mname=m=>MN[m.id.slice(0,2)][m.d];
