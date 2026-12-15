@@ -117,6 +117,44 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe.v .sheet{left:0;right:0;bottom:0;top:300px;border-radius:28px 28px 30px 30px;padding:18px 18px 22px}
 #cafe.h .sheet{top:0;bottom:0;right:0;width:390px;border-radius:0 30px 30px 0;padding:14px 44px 12px 18px}
 #cafe .sheet.on{display:flex;animation:sh .3s ease-out}@keyframes sh{from{opacity:0;transform:translateY(24px)}}
+#cafe .gmach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;padding-bottom:4px}
+#cafe.v .gmach{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cafe .gm{background:#FFF3E6;border-radius:18px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:6px;align-items:center;padding:8px 8px 8px 4px;cursor:pointer}#cafe .gm svg{grid-row:1/5}
+#cafe .gm svg{width:52px;height:75px}#cafe .gm .gnm{font-weight:800;font-size:14px;color:#5B3A1E}#cafe .gm .gwh{font-size:10.5px;color:#8A6A4E;line-height:1.25}
+#cafe .gm .gpr{display:inline-flex;justify-self:start;align-items:center;gap:4px;margin-top:4px;background:#F5A45D;color:#fff;border-radius:99px;padding:2px 12px 2px 4px;font-weight:800;font-size:14px}
+#cafe .gm .gpr .cc{width:18px;height:18px}#cafe .gm .godd{font-size:10.5px;color:#8A6A4E;text-decoration:underline;margin-top:2px;justify-self:start}
+#cafe .gm.lock{opacity:.55;cursor:default}#cafe .gm.lock .gpr{background:#C9B8A6}
+#cafe .ghd{transform-origin:59px 128px;transform-box:view-box}
+#cafe .gov{position:absolute;inset:0;z-index:300;display:none;background:rgba(70,44,22,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#cafe .gov.on{display:block;animation:gfade .25s}@keyframes gfade{from{opacity:0}}
+#cafe .gbig{position:absolute;left:50%;top:6%;width:min(210px,40vh);aspect-ratio:118/170;transform:translateX(-50%);transition:opacity .35s}#cafe .gbig svg{width:100%;height:100%}
+#cafe .gbig .ghd.go{animation:gturn .7s ease-in-out}@keyframes gturn{to{transform:rotate(360deg)}}
+#cafe .gbig .gcaps.shake g{animation:gjig .12s 5 alternate}@keyframes gjig{to{transform:translate(2px,-3px)}}
+#cafe .gcap{position:absolute;left:50%;top:62%;width:64px;height:64px;margin-left:-32px;display:none}
+#cafe .gcap.drop{display:block;animation:gdrop .75s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes gdrop{0%{transform:translateY(-30px) scale(.4);opacity:0}35%{opacity:1;transform:translateY(0) scale(.9)}55%{transform:translateY(-26px) scale(1)}75%{transform:translateY(0)}88%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+#cafe .gcap.wig{animation:gwig .45s}@keyframes gwig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+#cafe .gcap .gt,#cafe .gcap .gb{position:absolute;left:0;width:64px;height:32px;box-sizing:border-box}
+#cafe .gcap .gt{top:0;border-radius:32px 32px 0 0;border:3px solid #C98A55;border-bottom:0}
+#cafe .gcap .gb{bottom:0;border-radius:0 0 32px 32px;background:#fff;border:3px solid #C98A55;border-top:2px solid #C98A55}
+#cafe .gcap.open .gt{animation:glid .5s forwards}#cafe .gcap.open .gb{animation:gout .5s forwards}
+@keyframes glid{to{transform:translate(-40px,-70px) rotate(-60deg);opacity:0}}@keyframes gout{to{transform:translateY(20px);opacity:0}}
+#cafe .gres{position:absolute;left:50%;top:8%;width:360px;margin-left:-180px;text-align:center;display:none}#cafe .gres.on{display:block}
+#cafe .grays{position:absolute;left:50%;top:95px;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;animation:gspin 6s linear infinite,gpop .5s}
+@keyframes gspin{to{transform:rotate(360deg)}}
+#cafe .git{position:relative;height:170px;display:flex;align-items:flex-end;justify-content:center;animation:gpop .55s cubic-bezier(.3,1.6,.5,1)}
+#cafe .git img{max-height:150px;max-width:220px}@keyframes gpop{from{transform:scale(.2);opacity:0}}
+#cafe .ggr{display:inline-block;margin-top:10px;padding:2px 14px;border-radius:99px;font-weight:800;font-size:14px;color:#fff}
+#cafe .grn{font-weight:800;font-size:20px;color:#fff;margin-top:4px}#cafe .gdup{color:#FFE7C7;font-size:13px;margin-top:2px;min-height:18px}
+#cafe .gact{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:8px}
+#cafe .gact button,#cafe .godp button{font:inherit;border:0;border-radius:99px;cursor:pointer}
+#cafe .gp{background:#F5A45D;color:#fff;font-weight:800;font-size:16px;padding:8px 26px}
+#cafe .gt2{background:transparent;color:#fff;text-decoration:underline;font-size:14px}
+#cafe .gsp{position:absolute;left:50%;top:66%;width:8px;height:8px;border-radius:50%;animation:gspk .9s forwards}@keyframes gspk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#cafe .godp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,90%);background:#FFFBF5;border-radius:18px;padding:14px 18px;color:#5B3A1E}
+#cafe .godp h3{margin:0 0 6px;font-size:17px}#cafe .godp div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:14px}#cafe .godp small{color:#8A6A4E;font-size:11px}
+#cafe .godp p{font-size:12px;color:#8A6A4E;margin:8px 0 10px}#cafe .godp .gp{display:block;margin-left:auto}
+@media (prefers-reduced-motion:reduce){#cafe .gov *,#cafe .gov{animation:none!important;transition:none!important}}
 #cafe .shd{display:flex;align-items:center;gap:10px;margin-bottom:8px}#cafe .shd h3{margin:0;font-size:19px;flex:1}
 #cafe .x{border:0;background:#F3E8D9;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
 #cafe .tabs{display:flex;gap:13px;margin-bottom:10px;font-size:15px}
@@ -1145,10 +1183,10 @@ function roomKit(el,th,wallF,N){const T=RT[th]||RT.wood,s=n=>RSZ[n]||[900,80];co
  el.innerHTML=h;return el.querySelector('.rk-sky')}
 const SLOTK=[
  {id:'room',name:'방',base:120,img:'media/cf-rt-wood.webp'},
- {id:'table',name:'테이블',base:40,img:'media/cf-f_tblr.webp'},
- {id:'chair',name:'의자',base:30,img:'media/cf-f_chairL.webp'},
+ {id:'table',name:'테이블',base:40,img:'media/cf-k2-table.webp'},
+ {id:'chair',name:'의자',base:30,img:'media/cf-k2-chair.webp'},
  {id:'lamp',name:'조명',base:35,img:'media/cf-f_lamp.webp',x:27,y:62,h:20},
- {id:'plant',name:'화분',base:25,img:'media/cf-f_plant.webp',x:95,y:65,h:18},
+ {id:'plant',name:'화분',base:25,img:'media/cf-k2-plant.webp',x:95,y:65,h:18},
  {id:'stand',name:'진열대',base:60,img:'media/cf-f_freezer.webp',x:56,y:68,h:13},
  {id:'rug',name:'러그',base:20,img:'media/cf-f_rug.webp',x:50,y:93,h:15,z:1}];
 const COLORS=[{n:'기본',c:'#E9C9A2',f:''},{n:'딸기',c:'#F4A7B2',f:'hue-rotate(-35deg) saturate(1.2)'},{n:'민트',c:'#A9D8C8',f:'hue-rotate(150deg) saturate(.8)'}];
@@ -1332,12 +1370,44 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
    <button class="buy" data-eq="${t}">${on?'놓는 중':'놓기'}</button></div>`}).join('')}
    ${!['room','table','chair'].includes(k)&&S.eq[k]?`<div class="it"><div class="im" style="font-size:12px;opacity:.6;align-items:center">비워 두기</div><button class="buy" data-eq="">치우기</button></div>`:''}
    ${!mine.length?`<div class="it" style="grid-column:1/-1"><div class="ds">아직 가진 ${SK(k).name}이(가) 없어요. 오늘의 상점에서 사 보세요</div></div>`:''}</div>`}
- function shop(){sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}const tabs=['오늘의 상점','꾸미기','매장','직원'],items=S.tab==='꾸미기'?[]:shopItems();
+ /* owner 2026-12-16: 상점은 캡슐 뽑기 (12/13 결정). 소품 50 · 가구 80 · 벽지·바닥 120 · 토순이 옷 100(그림 오면 열림). 등급 보통 70 · 희귀 25 · 특별 5 (테마 가격 mul 기준), 카페 단계에서 열린 테마만, 중복은 절반 돌려줌. 코인은 진짜 돈으로 못 삼. */
+ const GM=[{id:'small',nm:'소품',p:50,slots:['plant','rug','lamp'],what:'화분 · 러그 · 조명 빛',body:'#F8C9A0',caps:['#F6B3BE','#BFE3C8','#FFE19A','#B8DCF5']},
+  {id:'furn',nm:'가구',p:80,slots:['table','chair'],what:'테이블 · 의자',body:'#F7DFA0',caps:['#F6B3BE','#FFE19A','#F8C9A0','#BFE3C8']},
+  {id:'room',nm:'벽지 · 바닥',p:120,slots:['room'],what:'방 테마 한 세트',body:'#CDE6D3',caps:['#B8DCF5','#BFE3C8','#F6B3BE','#FFE19A']},
+  {id:'cloth',nm:'토순이 옷',p:100,slots:[],what:'곧 열려요',body:'#F6C6CF',caps:['#FFFFFF','#F6B3BE','#FFE19A','#B8DCF5'],lock:1}];
+ const GG={n:{t:'보통',c:'#B8A48E',r:'rgba(255,240,220,.55)',w:70},r:{t:'희귀',c:'#6FA8DC',r:'rgba(170,214,255,.6)',w:25},s:{t:'특별',c:'#E7A93B',r:'rgba(255,214,120,.75)',w:5}};
+ const gGrade=t=>TH(t).mul<=1.1?'n':TH(t).mul<=1.3?'r':'s';
+ function gRoll(m){const by={n:[],r:[],s:[]};THEMES.filter(t=>t.lv<=lvOf()).forEach(t=>m.slots.forEach(k=>by[gGrade(t.id)].push([k,t.id])));
+  const gs=Object.keys(by).filter(g=>by[g].length),tot=gs.reduce((a,g)=>a+GG[g].w,0);let r=Math.random()*tot,g=gs[gs.length-1];for(const x of gs){if((r-=GG[x].w)<0){g=x;break}}
+  const a=by[g];return {g,pick:a[Math.floor(Math.random()*a.length)]}}
+ const gSvg=m=>`<svg viewBox="0 0 118 170" aria-hidden="true"><rect x="18" y="150" width="82" height="12" rx="6" fill="#E9CFB2" stroke="#C98A55" stroke-width="3"/><path d="M24 84 H94 V150 H24 Z" fill="${m.body}" stroke="#C98A55" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="78" width="82" height="12" rx="6" fill="#FFF8EF" stroke="#C98A55" stroke-width="3"/><circle cx="59" cy="46" r="40" fill="#EAF6FF" stroke="#C98A55" stroke-width="3"/><g class="gcaps">${[[40,56],[60,62],[78,54],[48,36],[70,34],[58,20],[34,40],[84,40]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#C98A55" stroke-width="2"/><path d="M${x-9} ${y} a9 9 0 0 1 18 0 Z" fill="${m.caps[i%4]}" stroke="#C98A55" stroke-width="2"/></g>`).join('')}</g><path d="M31 22 a34 34 0 0 1 22 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="38" y="98" width="14" height="5" rx="2.5" fill="#5B3A1E"/><g class="ghd"><circle cx="59" cy="128" r="12" fill="#FFF8EF" stroke="#C98A55" stroke-width="3"/><rect x="56" y="118" width="6" height="20" rx="3" fill="#C98A55"/></g><rect x="68" y="98" width="20" height="16" rx="5" fill="#5B3A1E" opacity=".75"/></svg>`;
+ function gacha_(){return `<div class="gmach">${GM.map((m,i)=>`<div class="gm ${m.lock?'lock':''}" data-i="${i}" role="button" tabindex="0">${gSvg(m)}<div class="gnm">${m.nm}</div><div class="gwh">${m.what}</div><div class="gpr"><span class="cc"></span>${m.p}</div>${m.lock?'':'<span class="godd">확률 보기</span>'}</div>`).join('')}</div>`}
+ function gOv(){let o=root.querySelector('.gov');if(!o){o=document.createElement('div');o.className='gov';root.appendChild(o)}o.classList.add('on');return o}
+ function gOdds(i){const m=GM[i],o=gOv(),nm=g=>THEMES.filter(t=>gGrade(t.id)===g).map(t=>t.name).join(' · ');
+  o.innerHTML=`<div class="godp"><h3>${m.nm} 뽑기 확률</h3>${['n','r','s'].map(g=>`<div><span>${GG[g].t} <small>${nm(g)}</small></span><b>${GG[g].w}%</b></div>`).join('')}<p>카페 단계에서 아직 열리지 않은 테마는 나오지 않아요. 이미 가진 물건이 나오면 코인 절반을 돌려받아요.</p><button class="gp">알겠어요</button></div>`;
+  o.querySelector('.gp').onclick=()=>o.classList.remove('on')}
+ const gWait=t=>new Promise(r=>setTimeout(r,t));
+ async function gPull(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요');return}if(S.coins<m.p){toast(`코인이 ${m.p-S.coins}개 모자라요`);return}
+  if(gPull.busy)return;gPull.busy=1;S.coins-=m.p;hud();bumpCoin();
+  const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own,G0=GG[R0.g];if(!dup)S.own[key]=0;else S.coins+=Math.floor(m.p/2);hud();
+  const o=gOv();o.innerHTML=`<div class="gbig">${gSvg(m)}</div><div class="gcap"><div class="gt" style="background:${m.caps[0]}"></div><div class="gb"></div></div><div class="gres"></div>`;
+  const big=o.querySelector('.gbig'),cp=o.querySelector('.gcap');await gWait(250);big.querySelector('.ghd').classList.add('go');big.querySelector('.gcaps').classList.add('shake');
+  await gWait(750);cp.classList.add('drop');await gWait(800);cp.classList.remove('drop');cp.style.display='block';cp.classList.add('wig');await gWait(500);
+  big.style.opacity='0';cp.classList.add('open');
+  for(let n=0;n<16;n++){const sp=document.createElement('i');sp.className='gsp';const a=n/16*6.28,d=70+Math.random()*50;sp.style.cssText=`background:${n%2?G0.c:'#fff'};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px`;o.appendChild(sp)}
+  await gWait(300);const rs=o.querySelector('.gres');rs.classList.add('on');
+  rs.innerHTML=`<div class="grays" style="background:radial-gradient(circle,${G0.r},transparent 68%)"></div><div class="git">${itemIm(k,t,0)}</div><span class="ggr" style="background:${G0.c}">${G0.t}</span><div class="grn">${TH(t).name} ${SK(k).name}</div><div class="gdup">${dup?`이미 있어요 · 코인 ${Math.floor(m.p/2)}개를 돌려받았어요`:''}</div><div class="gact">${dup?'':'<button class="gp" data-a="put">바로 놓기</button>'}<button class="${dup?'gp':'gt2'}" data-a="keep">${dup?'확인':'꾸미기에 넣기'}</button></div>`;
+  gPull.busy=0;
+  rs.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.classList.remove('on');o.innerHTML='';
+   if(b.dataset.a==='put'){const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t;look(k);const now=THEMES.find(x=>setOn(x.id)&&!before.includes(x.id));toast(now?`${now.name} 세트 완성! ${now.set}`:`${SK(k).name}을(를) 바꿨어요`)}
+   else if(!dup)toast('꾸미기에 넣었어요');hud();shop()})}
+ function shop(){sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점')S.tab='뽑기';const tabs=['뽑기','꾸미기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
   <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
-  ${S.tab==='꾸미기'?deco_():`${S.tab==='오늘의 상점'?`<div class="dayline">영업할 때마다 6개씩 바뀌어요</div>`:''}<div class="grid">${items.map(card).join('')}</div>`}`;
+  ${S.tab==='뽑기'?gacha_():S.tab==='꾸미기'?deco_():`${S.tab==='오늘의 상점'?`<div class="dayline">영업할 때마다 6개씩 바뀌어요</div>`:''}<div class="grid">${items.map(card).join('')}</div>`}`;
   sheet.querySelector('.x').onclick=idle;sheet.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.tab=t.dataset.t;shop()});
   const nd=sheet.querySelector('.nextday');if(nd)nd.onclick=()=>{S.day++;shop()};
+  sheet.querySelectorAll('.gm').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.godd')){gOdds(+e.dataset.i);return}gPull(+e.dataset.i)});
   sheet.querySelectorAll('.sl2').forEach(e=>e.onclick=()=>{S.setTab=e.dataset.s;shop()});
   sheet.querySelectorAll('.cdots i').forEach(e=>e.onclick=()=>{S.own[S.setTab+':'+e.dataset.t]=+e.dataset.c;if(S.eq[S.setTab]===e.dataset.t)look(S.setTab);shop()});
   sheet.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const t=b.dataset.eq,before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[S.setTab]=t||undefined;look(S.setTab);
