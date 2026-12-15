@@ -70,6 +70,11 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .room .sp.old img{filter:brightness(1.06) saturate(.88)}
 #cafe .sp.flip img{transform:scaleX(-1)}
 #cafe .walk{transition:left 1.3s linear,top 1.3s linear,height 1.3s linear}
+#cafe .sp img.xf{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+@keyframes sitPrep{to{transform:scale(1.03,.94) translateY(2%)}}
+@keyframes sitLand{0%{transform:scale(1.06,.9)}55%{transform:scale(.98,1.03)}100%{transform:none}}
+#cafe .sp img{transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){#cafe .sp img{animation:none!important}}
 #cafe .slotmark{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:2/1;border-radius:50%;border:2px dashed rgba(199,140,80,.55);pointer-events:none}
 #cafe .lockmark{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:2/1;border-radius:50%;background:rgba(120,90,60,.10);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(110,80,50,.7);pointer-events:none}
 #cafe .new{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{0%{transform:translate(-50%,-160%) scale(.6);opacity:0}100%{transform:translate(-50%,-100%) scale(1);opacity:1}}
@@ -1259,7 +1264,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
  function setS(e,x,y,h){e.style.left=x+'%';e.style.top=y+'%';if(h!=null)e.style.height=h+'%'}
  function clipRoom(){const g=GEO(GN[S.exp]),N=g.N,P2=(u,v,z)=>g.pc(u,v,z).map(n=>n.toFixed(2)+'%').join(' '),cp=`polygon(${P2(0,N,WALLH)},${P2(0,0,WALLH)},${P2(N,0,WALLH)},${P2(N,0,-16)},${P2(N,N,-18)},${P2(0,N,-16)})`;room.querySelectorAll('.rk-light,.rk-glow,.rk-sun').forEach(e=>e.style.clipPath=cp)}
  function relayout(){const L=S.exp;if(relayout._n===L)return;relayout._n=L;const g=GEO(GN[L]),N=g.N,pc=g.pc,xy=a=>({x:a[0],y:a[1]}),B=BLAY(L);
-  SLOTS=[0,1,2,3].map(i=>{const t=B.tables[Math.min(i,B.tables.length-1)],[x,y]=pc(t[0],t[1]);return {x,y,zy:pc(t[0]+.45,t[1]+.45)[1],u:t[0],v:t[1],st:pc(t[0]+.85,t[1],.3*ZC),sv:pc(t[0]-.2,t[1]+.95)}});VA=VAL[L];
+  SLOTS=[0,1,2,3].map(i=>{const t=B.tables[Math.min(i,B.tables.length-1)],[x,y]=pc(t[0],t[1]);return {x,y,zy:pc(t[0]+.45,t[1]+.45)[1],u:t[0],v:t[1],st:pc(t[0]+.85,t[1],.3*ZC),sv:pc(t[0]-.2,t[1]+.95),ap:pc(t[0]+.85,t[1]-.72)}});VA=VAL[L];
   DOOR=xy(pc(.5,N-1.55));W1=xy(pc(.35,2.3));W2=xy(pc(.35,4.6));BH=xy(pc(...B.bear));HOME=xy(pc(...B.tos));
   {const q=pc(...B.sq);STAFF[1].x=q[0];STAFF[1].y=q[1];STAFF[2].x=-60;STAFF[2].y=-60;STAFF[0].x=BH.x;STAFF[0].y=BH.y}
   ['ju','ck','ca'].forEach(m=>{const a=B.mach[m];if(a){const z=BSZ[m];putBox(kit[m],boxPc(g,a[0],a[1],z[0],z[1],z[2],ZC))}});
@@ -1459,10 +1464,10 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   if(g.yo){g.el=sprite('media/cf-yoolmi_face.webp',DOOR.x,DOOR.y,17);g.el.classList.add('ym');sparks(DOOR.x,DOOR.y-10);toast('율미 선생님이 오셨어요! 아주 어려운 문제를 낼 거예요');
    S.guests.push(g);walkY(g,seat);if(S.arrived<n)setTimeout(spawn,2300);return}
   g.el=sprite(`media/cf-${G.k}_0.webp`,DOOR.x,DOOR.y,CH);S.guests.push(g);
-  walk(g.el,G.k,seat.st[0],seat.st[1],()=>{g.el.style.zIndex=Math.round(seat.zy)*3+5;g.el.classList.remove('flip');/* 12/16 새 앉은 그림은 왼쪽 아래(테이블 쪽)를 봄 */g.el.style.height=SITH+'%';g.el.querySelector('img').src=`media/cf-${G.k}_3.webp`;
+  const ap=seat.ap;walk(g.el,G.k,ap[0],ap[1],()=>sitDown(g.el,G.k,seat,()=>{g.el.style.zIndex=Math.round(seat.zy)*3+5;g.el.classList.remove('flip');/* 12/16 새 앉은 그림은 왼쪽 아래(테이블 쪽)를 봄 */g.el.style.height=SITH+'%';g.el.querySelector('img').src=`media/cf-${G.k}_3.webp`;
    {const L=stLv(stOf(m));if(!g.sp&&!g.re&&L&&L.auto&&(L.all||m.d===1)&&Math.random()<L.auto){g.auto=1;g.taken=1;const d=stOf(m);setTimeout(()=>{pose(d.id,1,1800);talk(g,['직원이 만들어 줄게요!','¡Mi ayudante lo prepara!']);setTimeout(()=>autoServe(g),1400)},700);return}}
    g.wait=0;g.max=(g.sp?32:26)+(S.staff.server>=3?5:0)+tableWait()+(setOn('gingham')?3:0);const pt=document.createElement('div');pt.className='pat';pt.innerHTML='<i style="width:100%"></i>';g.el.appendChild(pt);g.pt=pt;
-   const b=document.createElement('div');b.className='bub'+(g.sp?' sp':gi===2?' big':'');b.innerHTML=`<img src="${m.img}"><b>${(m.d>=3?'✦':'★'.repeat(m.d))}</b>`+(g.re?'<span class="tag re">또 왔어요!</span>':g.sp?'<span class="tag sp">오늘의 손님 ×2</span>':'');g.el.appendChild(b);b.onclick=()=>order(g)});
+   const b=document.createElement('div');b.className='bub'+(g.sp?' sp':gi===2?' big':'');b.innerHTML=`<img src="${m.img}"><b>${(m.d>=3?'✦':'★'.repeat(m.d))}</b>`+(g.re?'<span class="tag re">또 왔어요!</span>':g.sp?'<span class="tag sp">오늘의 손님 ×2</span>':'');g.el.appendChild(b);b.onclick=()=>order(g)}));
   if(S.arrived<n){const sv=S.staff.server||0,base=[4800,4100,3500,3000][sv]-(setOn('wood')?500:0);clearTimeout(S.spT);S.spT=setTimeout(spawn,base+Math.random()*2000)}}
  function walkY(g,seat){const e=g.el;e.classList.add('walk');requestAnimationFrame(()=>{e.style.left=seat.st[0]+'%';e.style.top=seat.st[1]+'%';e.style.zIndex=Math.round(seat.zy)*3+5});
   setTimeout(()=>{e.classList.remove('walk');const b=document.createElement('div');b.className='bub ym';b.innerHTML='<b style="font-size:11px;color:#8A5A12">율미 선생님의 특별 문제</b>';e.appendChild(b);b.onclick=()=>orderY(g)},1350)}
@@ -1552,8 +1557,16 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
    setTimeout(()=>{const L0=lvOf();S.coins+=n;S.earned+=n;S.earnedNow+=n;S.res.push('ok');S.arr[g.idx].r='ok';sky(Math.floor(S.res.length/nGuests()*4));hud();bumpCoin();serving();},750);
    if(B){B.querySelector('img').src='media/cf-st_server_0.webp';const y=parseFloat(B.style.top);tosPath([...aisleFrom(B),{...BH,h:CH,z:zY(BH.y)}],null,B)}else{tos.querySelector('img').src='media/cf-t_idle.webp';tosHome()}S.busy=false;setTimeout(()=>leave(g,true),1200)})}
  function leave(g,ok){S.busy=false;if(!ok){if(!g.yo){g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`;g.el.classList.add('flip');S.retry.push({G:g.G,gi:g.gi,m:g.m,Q:g.Q})}S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));{const b=g.el.querySelector('.bub');b&&b.remove()}talk(g,g.yo?['괜찮아요, 다음엔 맞힐 수 있어요','¡Tranquilo, la próxima vez lo logras!']:['괜찮아요, 다음에 또 올게요','No pasa nada, volveré otro día']);serving();setTimeout(()=>walkOut(g),1300);return}walkOut(g)}
- function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}g.el.style.height=CH+'%';
-  walk(g.el,g.G.k,DOOR.x,DOOR.y,()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()})}
+ /* owner 2026-12-16: 털썩 앉지 않게. 의자 옆까지 걸어와 → 살짝 몸을 낮추고 → 의자 위로 미끄러지듯 올라가며 앉은 그림으로 천천히 바뀜 → 엉덩이가 닿으며 살짝 눌렸다 펴짐. 일어설 때는 반대로 */
+ function swapImg(e,src,ms){const a=e.querySelector('img');const b=new Image();b.src=src;b.className='xf';b.style.opacity=0;e.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=a.style.transition=`opacity ${ms}ms ease`;b.style.opacity=1;a.style.opacity=0}));setTimeout(()=>{a.src=src;a.style.transition='none';a.style.opacity=1;b.remove()},ms+30)}
+ function sitDown(e,k,seat,done){e.classList.remove('flip');const im=e.querySelector('img');im.style.animation='sitPrep .22s ease-out forwards';
+  setTimeout(()=>{e.style.transition='left .42s cubic-bezier(.35,.1,.25,1),top .42s cubic-bezier(.35,.1,.25,1),height .42s ease';e.style.zIndex=Math.round(seat.zy)*3+5;e.style.left=seat.st[0]+'%';e.style.top=seat.st[1]+'%';e.style.height=SITH+'%';
+   im.style.animation='';swapImg(e,`media/cf-${k}_3.webp`,170)},200);
+  setTimeout(()=>{const i2=e.querySelector('img');i2.style.animation='sitLand .32s ease-out';e.style.transition='';setTimeout(()=>{i2.style.animation='';done&&done()},320)},650)}
+ function standUp(g,done){const e=g.el,ap=g.seat.ap,im=e.querySelector('img');im.style.animation='sitPrep .18s ease-out forwards';
+  setTimeout(()=>{im.style.animation='';e.style.transition='left .38s cubic-bezier(.35,.1,.25,1),top .38s cubic-bezier(.35,.1,.25,1),height .38s ease';e.style.left=ap[0]+'%';e.style.top=ap[1]+'%';e.style.height=CH+'%';swapImg(e,`media/cf-${g.G.k}_0.webp`,220)},170);
+  setTimeout(()=>{e.style.transition='';done()},600)}
+ function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}const go=()=>walk(g.el,g.G.k,DOOR.x,DOOR.y,()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()});if(g.seat&&g.seat.ap)standUp(g,go);else{g.el.style.height=CH+'%';go()}}
  function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);wmAdd('biz');const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
   sheet.innerHTML=`<div class="shd"><h3>오늘 장사 끝!</h3></div><div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>
   <div class="sl"><div><span>서빙한 손님</span><b>${ok} / ${n}</b></div><div><span>번 당근 코인</span><b>+${S.earnedNow}</b></div>${S.lost?`<div><span>실수로 잃은 코인</span><b style="color:#C25B4A">-${S.lost}</b></div>`:''}<div><span>큰손 손님</span><b>${S.big}명</b></div>${ok<n?`<div><span>다음 영업에 다시 올 손님</span><b>${n-ok}명</b></div>`:''}</div><div style="flex:1"></div><button class="big">카페로 돌아가기</button>`;
