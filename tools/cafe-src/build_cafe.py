@@ -162,6 +162,8 @@ cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S
 # portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
 cjs = rep(cjs, "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button>세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('button').onclick=()=>{R.remove();loading()}}",
           "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class=\"rgo\">가로로 보기</button><button class=\"rno\">세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('.rgo').onclick=()=>goLand();R.querySelector('.rno').onclick=()=>{try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}R.remove();loading()}}")
+# owner 2026-12-15: loading picture was a small 360px room thumbnail (blurry on phones) -> the 600px cafe house picture for the current cafe stage
+cjs = rep(cjs, '<img class="rth" src="a/rt-${S.eq.room||\'wood\'}.webp" alt="">', '<img class="rth" src="a/cafe-house-${Math.min(3,1+(S.exp|0))}.webp?v=1" alt="" style="width:min(62%%,240px);max-width:240px;height:auto;border-radius:22px">')
 cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading();\n}",
           "look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeSave=()=>saveCafe(S);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
 # ---- 우리 반 (class) ----
@@ -296,7 +298,7 @@ function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')
  const SV=NAVSV;document.title=ko?'카페 · 한글란디아':'Café · Hangulandia';
  const C=J('yoolmi-cafe')||{};const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();
  const name=C.cafeName||(nick?(ko?nick+'의 카페':'Café de '+nick):(ko?'토순이 카페':'Café de Tosuni'));const lv=1+(C.exp|0);
- const HS=Math.min(3,1+(C.exp|0)),TP=['left:56%%;top:37.5%%;width:25.3%%','left:61%%;top:37%%;width:25.3%%','left:61%%;top:55%%;width:19.9%%'][HS-1];const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
+ const HS=Math.min(3,1+(C.exp|0)),TP=['left:56%%;top:47.5%%;width:25.3%%','left:61%%;top:37%%;width:25.3%%','left:61%%;top:55%%;width:19.9%%'][HS-1];const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
  let STOT=0;const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3,4,5].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});STOT+=n;return '<span'+(n?'':' class="z"')+'>'+(ko?x[1]:x[2])+'</span><b'+(n?'':' class="z"')+'>'+n+'</b>'}).join('');
  let line='';try{const L=LS.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&LS.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const BZ=L==='LH'?1:(L==='SS'?2:3);const c=parseInt(LS.getItem('yoolmi-wm-'+L+'-w'+n+'-biz')||'0',10)||0;const r=BZ-c;
   line=r>0?(ko?'오늘 영업 미션 <b>'+r+'번</b> 남았어요':'Misión de hoy: abre el café <b>'+r+(r>1?' veces':' vez')+'</b>'):(ko?'영업 미션 완료! 손님들이 또 기다려요':'¡Misión cumplida! Los clientes te esperan otra vez')}catch(e){}

@@ -476,7 +476,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 
 /* carrot count = glass carrot silo at the top of the tube (owner 2026-12-14) */
 #lab .hud{height:64px}#lab .hb{top:64px}
-#lab .hud h2{font-size:19px;line-height:1.05;flex:none;width:70px;white-space:normal;word-break:keep-all}
+#lab .hud h2{font-size:19px;line-height:1.05;flex:none;width:auto;white-space:nowrap;word-break:keep-all}
 #lab .hud .cpill{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;width:74px;height:58px;box-sizing:border-box;padding:3px 0 0;border:2.5px solid #6B8A94;border-radius:18px 18px 12px 12px;background:linear-gradient(rgba(255,255,255,.9),rgba(233,251,255,.85));font:700 19px/1 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#C9601C;z-index:6;box-shadow:0 0 0 3px rgba(127,230,245,.35)}
 #lab .hud .cpill img{height:24px;margin-bottom:1px;filter:drop-shadow(5px 2px 0 rgba(242,140,60,.35)) drop-shadow(-5px 2px 0 rgba(242,140,60,.25))}
 #lab .hud .cpill:before{content:"";position:absolute;left:50%;top:-6px;width:40px;margin-left:-20px;height:7px;border-radius:5px;background:#E3F1F4;border:2px solid #6B8A94}
@@ -1040,7 +1040,7 @@ function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')
  const SV=NAVSV;document.title=ko?'카페 · 한글란디아':'Café · Hangulandia';
  const C=J('yoolmi-cafe')||{};const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();
  const name=C.cafeName||(nick?(ko?nick+'의 카페':'Café de '+nick):(ko?'토순이 카페':'Café de Tosuni'));const lv=1+(C.exp|0);
- const HS=Math.min(3,1+(C.exp|0)),TP=['left:56%;top:37.5%;width:25.3%','left:61%;top:37%;width:25.3%','left:61%;top:55%;width:19.9%'][HS-1];const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
+ const HS=Math.min(3,1+(C.exp|0)),TP=['left:56%;top:47.5%;width:25.3%','left:61%;top:37%;width:25.3%','left:61%;top:55%;width:19.9%'][HS-1];const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
  let STOT=0;const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3,4,5].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});STOT+=n;return '<span'+(n?'':' class="z"')+'>'+(ko?x[1]:x[2])+'</span><b'+(n?'':' class="z"')+'>'+n+'</b>'}).join('');
  let line='';try{const L=LS.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&LS.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const BZ=L==='LH'?1:(L==='SS'?2:3);const c=parseInt(LS.getItem('yoolmi-wm-'+L+'-w'+n+'-biz')||'0',10)||0;const r=BZ-c;
   line=r>0?(ko?'오늘 영업 미션 <b>'+r+'번</b> 남았어요':'Misión de hoy: abre el café <b>'+r+(r>1?' veces':' vez')+'</b>'):(ko?'영업 미션 완료! 손님들이 또 기다려요':'¡Misión cumplida! Los clientes te esperan otra vez')}catch(e){}
@@ -1120,7 +1120,7 @@ const ZC=84,CH=134/7.99,SITH=CH*.8;
 function BLAY(L){const N=GN[L],k0=[.5,.7,.8][L],kL=[3.9,4.8,5.6][L],c0=[.8,.9,.9][L],cL=[3.4,4.2,4.7][L];
  return {N,k0,kL,c0,cL,mach:L?{ju:[k0+.3,.2],ck:[k0+kL*.45-.5,.1],ca:[k0+kL-1.1,.2]}:{ju:[k0+.3,.2],ck:[k0+kL-1.5,.1]},show:L?[c0+cL+.4,3]:null,
   tables:[[[2,5.4],[4.4,5.4]],[[1.6,5.6],[3.8,5.6],[6,5.6]],[[3,5.6],[6,5.6],[3,7.8],[6,7.8]]][L],plant:[[N-1,3.5],[N-.75,N-.65],[N-.9,4.6]][L],
-  tos:[c0+cL*.55,2.3],sq:[k0+.35,1.45],bear:[c0+.4,4.6]}}
+  tos:[c0+cL+.45,2.3],sq:[k0+.35,1.45],bear:[c0+.4,4.6]}}
 /* owner 2026-12-15 매뉴얼 2번(claude/cafe-design-system-manual-2026-12-15.md): 점유 격자. 바닥 칸의 주인을 한 곳에서 정하고, 놓기 규칙은 모두 이 함수만 봄 */
 const VAL=[4.6,4.7,6.7];
 function cellKind(L,u,v){const B=BLAY(L),N=B.N,va=VAL[L],T=B.tables,umax=Math.max(...T.map(t=>t[0]+.85))+.4;
@@ -1304,7 +1304,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
    if(slotEl[i]){slotEl[i][1].querySelector('img').style.filter=filt('table');slotEl[i][0].querySelector('img').style.filter=filt('chair');
     if(anim===i||anim==='all'){slotEl[i].forEach(e=>{e.classList.remove('new');void e.offsetWidth;e.classList.add('new')})}}
    const m=markEl[i];m.className=t||!S.inShop?'':(i<nSlots()?'slotmark':'lockmark');m.textContent=!t&&S.inShop&&i>=nSlots()?'넓히기':'';});}
- const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH,120);
+ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
  const staffEl={};STAFF.forEach(d=>{staffEl[d.id]=sprite(`media/cf-${d.k}_0.webp`,d.x,d.y,CH,d.id==='server'?Math.round(d.y)*3+4:110);staffEl[d.id].style.display='none';});staffEl.cookie.style.visibility='hidden';/* owner 2026-12-13: 여우는 매장에 안 보임 (효과만) */
  function pose(id,f,ms){const d=STAFF.find(x=>x.id===id),e=staffEl[id];if(!S.staff[id])return;e.querySelector('img').src=`media/cf-${d.k}_${f}.webp`;clearTimeout(e._p);e._p=setTimeout(()=>e.querySelector('img').src=`media/cf-${d.k}_0.webp`,ms||1500)}
  function hud(){saveCafe(S);const L=lvOf();$('.st').innerHTML=SVG.house;$('.nm').textContent=LVN[L-1];
@@ -1529,7 +1529,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp('Cafe.dc.html?tab=1')};
  // 들어올 때: 우리 카페 방 미리보기 + 팁, 약 4초 (그림이 늦으면 다 받아질 때까지, 최대 7초)
  function loading(){const L=document.createElement('div');L.className='load';
-  L.innerHTML=`<img class="rth" src="media/cf-rt-${S.eq.room||'wood'}.webp" alt=""><div class="bar2"><i></i></div><div class="ltip"></div>`;
+  L.innerHTML=`<img class="rth" src="media/cf-cafe-house-${Math.min(3,1+(S.exp|0))}.webp?v=1" alt="" style="width:min(62%%,240px);max-width:240px;height:auto;border-radius:22px"><div class="bar2"><i></i></div><div class="ltip"></div>`;
   root.appendChild(L);const bar=L.querySelector('.bar2 i'),tip=L.querySelector('.ltip'),t0=Date.now(),DUR=4000;let ti=Math.floor(Math.random()*TIPS.length);tip.textContent=TIPS[ti];
   const urls=new Set();root.querySelectorAll('img').forEach(i=>{if(i.src)urls.add(i.src)});root.querySelectorAll('svg image').forEach(i=>{const h=i.getAttribute('href');if(h)urls.add(new URL(h,location.href).href)});
   const all=[...urls];let n=0,fin=false;all.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>n++;im.src=u});
