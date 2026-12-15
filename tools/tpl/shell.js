@@ -504,9 +504,9 @@ noZoom(document);
 
 /* new version: check when the app comes back to the front; once the new version has taken over, reload while the app is out of sight (or on the next return) */
 (function(){ try { var sw = navigator.serviceWorker; if (!sw || !sw.controller) return; var upd = false;
-  sw.addEventListener('controllerchange', function(){ upd = true; if (document.visibilityState === 'hidden') location.reload(); });
+  sw.addEventListener('controllerchange', function(){ upd = true; if (document.visibilityState === 'hidden' && !window.__hlAuthBusy) location.reload(); });
   var chk = function(){ try { sw.getRegistration().then(function(r){ if (r) r.update(); }).catch(function(){}); } catch(e){} };
-  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') { if (upd) { location.reload(); return; } chk(); } else if (upd) { location.reload(); } });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') { if (upd && !window.__hlAuthBusy) { location.reload(); return; } chk(); } else if (upd) { location.reload(); } });
   setTimeout(chk, 4000);
 } catch(e){} })();
 
