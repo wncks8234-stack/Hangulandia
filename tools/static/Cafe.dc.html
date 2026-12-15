@@ -809,7 +809,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 @media (max-height:760px){#lab .nl .car{height:132px}#lab .car .md img{height:104px}#lab .car .sd img{height:58px}#lab .car .sd{margin-bottom:30px}#lab .car .md b{font-size:13px}#lab .nmi .bkv{width:30px;height:49px}#lab .nl .nstg{padding-top:10px}}
 
 /* 연구소 배경 그림 (2026-12-15, 따뜻한 크림·나무 톤) */
-#lab{background:#FBF1E6 url(media/cf-lab-bg2.webp) center bottom/cover no-repeat!important}
+#lab{background:#FBF1E6 url(media/cf-lab-bg-common.webp) center bottom/cover no-repeat!important}
 #lab .hud{background:linear-gradient(rgba(251,241,230,.96) 62%,rgba(251,241,230,0))!important}
 
 /* ===== v3 (2026-12-15) 기계 고르기 → 메뉴 고르기 ===== */
@@ -906,6 +906,19 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .fl.hgon .md,#lab .fl.hgon .pnm,#lab .fl.hgon .pfl,#lab .fl.hgon .phint{opacity:0;pointer-events:none}
 #lab .fl.go .md{transform:translateY(-30%) scale(.6);transition:transform .42s ease}#lab .fl.go .pnm,#lab .fl.go .pfl,#lab .fl.go .phint,#lab .fl.go .gtray{opacity:0;transition:opacity .25s}
 @media (max-height:760px){#lab .fl .md img{height:170px}#lab .fl .pnm{font-size:18px}}
+
+/* 층 배경 확정 (2026-12-15): 공통 연구소 벽 + 층별 벽색 + 홀로 링·빛 점·바닥 빛줄 */
+#lab .fl{background:url(media/cf-lab-bg-common.webp) center bottom/cover no-repeat}
+#lab .fl:after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+#lab .fl[data-k="ju"]:after{background:#EDF8F1}#lab .fl[data-k="ck"]:after{background:#FDF3DA}#lab .fl[data-k="ca"]:after{background:#FCEDF0}
+#lab .fl .flin{z-index:1}
+#lab .fl .md .fx-ring{position:absolute;left:50%;top:50%;width:128%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;animation:fxr 24s linear infinite;pointer-events:none}
+@keyframes fxr{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#lab .fl .md img{position:relative}
+#lab .fx-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#9FF0FA;box-shadow:0 0 8px #7FE6F5;z-index:1;opacity:.8;transform:scale(var(--z,1));animation:fxd 5s ease-in-out infinite;pointer-events:none}
+@keyframes fxd{0%,100%{translate:0 0;opacity:.35}50%{translate:0 -14px;opacity:.9}}
+#lab .fx-strip{position:absolute;left:0;right:0;bottom:13.4%;height:3px;background:linear-gradient(90deg,transparent,#7FE6F5 30%,#7FE6F5 70%,transparent);box-shadow:0 0 10px #7FE6F5;z-index:1;pointer-events:none}
+#lab .fl.go .fx-ring,#lab .fl.hgon .fx-ring{opacity:0;transition:opacity .25s}
 
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FFF6EA;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
@@ -1574,7 +1587,7 @@ function nPipes(){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)
 function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1;S.step='menu'}else S.step='pick'}
- try{if(S.step==='menu'){P.style.setProperty('background-image','url('+'media/cf-lab-bg-common.webp'+')','important');P.classList.add('lmn')}else{P.style.setProperty('background-image','url('+'media/cf-lab-bg-'+S.mac+'.webp'+')','important');P.classList.remove('lmn')}}catch(e){}
+ try{if(S.step==='menu'){P.style.setProperty('background-image','url('+'media/cf-lab-bg-common.webp'+')','important');P.classList.add('lmn')}else{P.style.setProperty('background-image','url('+'media/cf-lab-bg-common.webp'+')','important');P.classList.remove('lmn')}}catch(e){}
  if(!SL(S.mac).includes(S.d))S.d=1;
  const r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),hd=isHid(r),dn=r.mast&&(r.pr|0)>=PLIM(r),full=r.mast&&(dn||r.stock>=MAX[r.d]),can=!lk&&!full&&S.carrots>=cost(r);
  const lvl=r.mast?r.stock/MAX[r.d]:LP(r)/LNEED(r.d),nm=x=>ko?MN[x.k][x.d]:MNE[x.k+x.d];
@@ -1587,9 +1600,11 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  const hook=()=>{const bk=$('#lbk')||$('.hud .b');if(!bk)return;const old=bk.onclick;bk.onclick=e=>{if(S.view==='quiz')return;const hg=$('.hgram');if(hg){closeHolo();return}if(S.step==='menu'){goPick();return}if(old)old(e)}};
  if(S.step==='pick'){
   const ORD=['ca','ck','ju'],FLN={ju:1,ck:2,ca:3};
+  const RING='<svg class="fx-ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="none" stroke="#7FE6F5" stroke-width="2" stroke-dasharray="6 10" opacity=".7"/><circle cx="150" cy="150" r="112" fill="none" stroke="#7FE6F5" stroke-width="1.5" opacity=".45"/><circle cx="150" cy="150" r="128" fill="none" stroke="#B9F3FA" stroke-width="8" opacity=".25"/></svg>';
+  const FXD=[[12,18,1],[84,24,.7],[22,46,.8],[78,52,1.2],[9,66,.7],[90,70,.9],[30,30,.6],[70,38,.8],[50,12,.7]].map(([x,y,z],i)=>`<i class="fx-dot" style="left:${x}%;top:${y}%;--z:${z};animation-delay:${-i*0.7}s"></i>`).join('');
   const lkB=k=>macLk(k)?`<i class="mlk">🔒 ${needs(R[k+1])[0]||T('잠김','Bloqueado')}</i>`:macHid(k)?`<i class="mhid">${T('오늘만','Solo hoy')} ✦</i>`:'';
-  const fl=k=>`<section class="fl" data-k="${k}" style="background-image:url(${'media/cf-lab-bg-'+k+'.webp'})"><div class="flin">
-   <button class="md ${macLk(k)?'lk':''}"><img src="${labImg(k)}" alt="">${lkB(k)}</button>
+  const fl=k=>`<section class="fl" data-k="${k}">${FXD}<i class="fx-strip"></i><div class="flin">
+   <button class="md ${macLk(k)?'lk':''}">${RING}<img src="${labImg(k)}" alt="">${lkB(k)}</button>
    <div class="pnm"><b>${MES[k][ko?0:1]}</b> ${stars(k)}</div><div class="pfl">${ko?FLN[k]+'층':'Piso '+FLN[k]}</div>
    <div class="phint">${T('위아래로 밀어 다른 층으로 · 눌러서 선택','Desliza arriba/abajo · Toca para elegir')}</div>
    <div class="gtray"><small>${T('이 기계에서 하는 게임','Juegos de esta máquina')}</small><div class="gr">${GPOOL[k].map(g=>`<button class="gic" data-g="${g}"><img src="media/cf-lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b></button>`).join('')}</div></div></div></section>`;
@@ -1600,8 +1615,8 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
   const fw=$('.flw'),fls=[...P.querySelectorAll('.fl')];
   const mark=()=>{P.querySelectorAll('.find i').forEach(i=>i.classList.toggle('on',i.dataset.k===S.mac));fls.forEach(f=>f.classList.toggle('cur',f.dataset.k===S.mac))};
   const go=k=>{const f=fls.find(x=>x.dataset.k===k);fw.scrollTop=f.offsetTop};
-  requestAnimationFrame(()=>{go(S.mac);mark()});setTimeout(()=>{go(S.mac)},60);
-  let tm=null;fw.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(fw.scrollTop/fw.clientHeight),k=ORD[Math.max(0,Math.min(2,i))];if(k!==S.mac){S.mac=k;S.d=1;closeHolo(true);P.style.setProperty('background-image','url('+'media/cf-lab-bg-'+k+'.webp'+')','important')}mark()},90)});
+  fw.style.scrollSnapType='none';let tries=0;const fix=()=>{go(S.mac);mark();const f=fls.find(x=>x.dataset.k===S.mac);if((!fw.clientHeight||Math.abs(fw.scrollTop-f.offsetTop)>2)&&tries++<20)setTimeout(fix,80);else setTimeout(()=>fw.style.scrollSnapType='',30)};requestAnimationFrame(fix);
+  let tm=null;fw.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(fw.scrollTop/fw.clientHeight),k=ORD[Math.max(0,Math.min(2,i))];if(k!==S.mac){S.mac=k;S.d=1;closeHolo(true);0}mark()},90)});
   P.querySelectorAll('.find i').forEach(i=>i.onclick=()=>{fw.scrollTo({top:fls.find(x=>x.dataset.k===i.dataset.k).offsetTop,behavior:'smooth'})});
   fls.forEach(f=>{f.querySelector('.md').onclick=()=>{if(S.busy)return;if(f.querySelector('.hgram')){closeHolo();return}if(f.dataset.k!==S.mac){go(f.dataset.k);return}S.busy=1;f.classList.add('go');setTimeout(()=>{S.busy=0;S.step='menu';S.d=SL(S.mac).find(d=>!locked(R[S.mac+d]))||1;S.anim='in';hub()},420)};
    f.querySelectorAll('.gic').forEach(e=>e.onclick=ev=>{ev.stopPropagation();openHolo(e)});
