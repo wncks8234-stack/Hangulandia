@@ -409,7 +409,7 @@ noZoom(document);
     var Q = [], busyT = 0;
     var run = function(fn){ Q.push(fn); if (!busyT) next(); };
     var push = function(tx){ run(function(){ show(null, tx, true); }); };
-    var next = function(){ var fn = Q.shift(); if (!fn) { busyT = 0; return; } fn(); busyT = setTimeout(next, 4300); };
+    var calm = function(){ try { var f = document.getElementById('hl-f'), w = f.contentWindow, pth = w.location.pathname + w.location.search; if (document.getElementById('hl-sp') || document.getElementById('hl-story') || document.getElementById('hl-tour')) return false; var cd = w.document; if (cd.getElementById('hl-aip') || cd.getElementById('hl-tour')) return false; var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].getClientRects().length) return false; } if (/Main|Mapa|Carta/.test(pth)) return true; if (/Quiz/.test(pth) && w.location.hash === '#words' && cd.querySelector('.vw-bagw')) return true; return false; } catch(e){ return false; } }; /* QA 2026-12-16: AI notices wait for a calm screen (not during a game, story, tour or another banner) */var next = function(){ if (!Q.length) { busyT = 0; return; } if (!calm()) { busyT = setTimeout(next, 1500); return; } var fn = Q.shift(); fn(); busyT = setTimeout(next, 4300); };
     var once = function(key, val){ var A = J('yoolmi-ai-alert') || {}; if (A[key] === val) return false; A[key] = val; try { LS.setItem('yoolmi-ai-alert', JSON.stringify(A)); } catch(e){} return true; };
     var KN = { book: ['그림책', 'los libros'], quiz: ['퀴즈 텃밭', 'el huerto'], sent: ['레시피 연구', 'el laboratorio'], biz: ['카페 영업', 'el café'], vocab: ['단어 탐험', 'las palabras'], write: ['글자 쓰기', 'la escritura'] };
     var MSG = {
@@ -588,7 +588,7 @@ noZoom(document);
   W.addEventListener('storage', function(e){ try { if (!e.key) return; for (var i = 0; i < K.length; i++) { if (K[i][0].test(e.key) && sz(e.newValue) > sz(e.oldValue)) { pend = { k: K[i], at: path(), t: Date.now() }; return; } } } catch(x){} });
   setInterval(function(){ try { if (!pend) return; if (Date.now() - pend.t > 30 * 60000) { pend = null; return; } var p = path(); if (!p || p === pend.at) return;
     if (/Main\.dc\.html/.test(p)) { pend = null; return; } if (/Cafe\.dc\.html/.test(p) && !/[?&](tab|lab)=1/.test(p)) return;
-    var cd = document.getElementById('hl-f').contentWindow.document; if (!cd || !cd.body || cd.readyState !== 'complete') return;
+    var cd = document.getElementById('hl-f').contentWindow.document; if (!cd || !cd.body || cd.readyState !== 'complete') return; if (document.getElementById('hl-hpb')) return;
     var k = pend.k; pend = null; var ko = (LS.getItem('yoolmi-lang') || 'es') === 'ko';
     var old = cd.getElementById('hl-aip'); if (old) old.remove();
     var b = cd.createElement('button'); b.id = 'hl-aip'; b.type = 'button';
