@@ -1962,10 +1962,7 @@ function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAt
     var nx=i+1<Z.length?i+1:i-1;sn.__k=nx;var lk=nx>i&&zlk(nx);sn.querySelector('em').textContent=(lk?'🔒 ':'')+(ko?'다른 들판':'Otros campos');sn.setAttribute('aria-label',ko?'다른 들판으로 가기':'Ir a otros campos');
     closePop();fire(false);lay2();C.classList.remove('fd')},C.style.backgroundImage?160:0)}
   function lay2(){var W2=R.clientWidth,H2=R.clientHeight;if(!W2||!H2)return;var ar=786/1179,iw,ih;if(W2/H2>ar){iw=W2;ih=W2/ar}else{ih=H2;iw=H2*ar}var oy=H2-ih,sc2=Math.min(1,W2/390)*(W2>560?1.25:1),Y=function(f){return oy+f*ih};
-   var hw=Math.min(W2*.48,205*sc2),fw=Math.min(W2*.42,170*sc2),sw=Math.min(W2*.27,112*sc2);
-   hs.style.width=hw+'px';hs.style.left=(W2*.03)+'px';hs.style.top=(Y(.70)-hw*(hs.querySelector('img').naturalHeight/(hs.querySelector('img').naturalWidth||1)||.75))+'px';
-   fr.style.width=fw+'px';fr.style.left=(W2*.5-fw*.42)+'px';fr.style.top=(Y(.755)-fw*.8)+'px';
-   sn.style.width=sw+'px';sn.style.left=(W2*.97-sw)+'px';sn.style.top=(Y(.665)-sw*1.28)+'px';C.__fy=Y(.755)-fw*.8}
+   var hw=Math.min(W2*.47,195*sc2),fw=Math.min(W2*.41,168*sc2),sw=Math.min(W2*.25,104*sc2),hr=(hs.querySelector('img').naturalHeight/(hs.querySelector('img').naturalWidth||1))||.75;hs.style.width=hw+'px';hs.style.left=(W2*.02)+'px';hs.style.top=(Y(.665)-hw*hr)+'px';fr.style.width=fw+'px';fr.style.left=(W2*.54-fw/2)+'px';fr.style.top=(Y(.79)-fw*.83)+'px';sn.style.width=sw+'px';sn.style.left=(W2*.98-sw)+'px';sn.style.top=(Y(.645)-sw*1.28)+'px';C.__fy=Y(.775)-fw*.8}
   hs.querySelector('img').addEventListener('load',lay2);
   hs.addEventListener('click',function(e){e.stopPropagation();closePop();try{sfx('pop')}catch(x){}openRoom(Z[cur].c,ko)});
   fr.addEventListener('click',function(e){e.stopPropagation();if(pop&&pop.__f){closePop();return}var r=fire(),lv=r.c.lv[Z[cur].c]||[0,0],pc=lv[1]?Math.round(lv[0]*100/lv[1]):0;
