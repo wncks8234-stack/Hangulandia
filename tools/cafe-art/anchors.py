@@ -1,5 +1,5 @@
 # 3D 카페 그림 규격 코드 (12/17). 그림마다 [게임 크기 w, h, 바닥 기준점 ax, ay(그림 안 비율)]를 재서
-# cafe-proto.html 의 `const ASZ={...};` 줄을 다시 씀. 바닥 기준점 = 물건이 바닥에 닿는 마름모의 가운데.
+# tools/cafe-src/cafe-world.json 의 assets 를 다시 씀. 바닥 기준점 = 물건이 바닥에 닿는 마름모의 가운데.
 # 쓰는 법: python3 tools/cafe-art/anchors.py   (새 그림을 넣은 뒤 꼭 다시 돌리기)
 import glob,os,re,json
 from PIL import Image
@@ -17,7 +17,5 @@ for f in sorted(glob.glob(os.path.join(ROOT,'assets/media/cf-k2-*.webp'))+glob.g
         if len(xs_) and xs_.max()-xs_.min()>W:W=xs_.max()-xs_.min();xa,xb=xs_.min(),xs_.max()
     ax=(xa+xb)/2/w; ay=(y1-W*.367/2)/h
     out[k]=[round(w/2.5,1),round(h/2.5,1),round(ax,3),round(ay,3)]
-p=os.path.join(ROOT,'tools/cafe-src/cafe-proto.html');s=open(p).read()
-line='const ASZ='+json.dumps(out,separators=(',',':'))+';'
-s2,n=re.subn(r'const ASZ=\{.*?\};',lambda m:line,s)
-assert n==1,'ASZ line missing';open(p,'w').write(s2);print(len(out),'items')
+p=os.path.join(ROOT,'tools/cafe-src/cafe-world.json');W=json.load(open(p))
+W['assets']=out;json.dump(W,open(p,'w'),ensure_ascii=False,indent=1);print(len(out),'items -> cafe-world.json assets')

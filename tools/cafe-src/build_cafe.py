@@ -8,6 +8,9 @@ sys.path.insert(0, H)
 from scope import scope_css
 
 C = open(os.path.join(H,'cafe-proto.html')).read()
+# 12/17 세계 데이터(방 틀·자리 표·아이템·그림 규격)는 cafe-world.json 한 곳에서 넣음
+C = C.replace('__CAFE_WORLD__', json.dumps(json.load(open(os.path.join(H,'cafe-world.json'))), ensure_ascii=False, separators=(',',':')), 1)
+assert '__CAFE_WORLD__' not in C
 L = open(os.path.join(H,'lab-proto.html')).read()
 QB0 = json.load(open(os.path.join(H,'qbank-with-juX.json')))
 def bank_from_quiz():
