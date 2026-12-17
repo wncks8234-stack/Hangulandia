@@ -1965,11 +1965,13 @@ function openRoom(c,ko,gi3){var L=LG();if(!L||!L.vocData){zoneGo(c);return}if(!D
    if(!d.on){if(e.type==='pointerup'&&!d.dead)ic7(gi);return}if(e.type==='pointerup'&&over7(e.clientX,e.clientY)){d.t.classList.remove('lift');add7(gi,d.g)}else back7(d.g,d.t)};
   ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up)}
 function close(){if(ov.parentNode)ov.parentNode.removeChild(ov)}
- ov.querySelector('.bk').onclick=close;
+ function bagFlip(dir){var dk=ov.querySelector('.v7-dk'),src=D.querySelector('.vw-bagw');if(!dk||!src||RM||!dk.animate)return null;var a=src.getBoundingClientRect(),b2=dk.getBoundingClientRect();if(!a.width||!b2.width)return null;var sx=a.width/b2.width,dy=a.top-b2.top,K=[{transform:'translate(0,'+dy+'px) scale('+sx.toFixed(3)+')',opacity:.85},{transform:'none',opacity:1}];dk.style.transformOrigin='50% 0';return dk.animate(dir>0?K:K.slice().reverse(),{duration:dir>0?560:420,easing:dir>0?'cubic-bezier(.25,.85,.3,1)':'cubic-bezier(.5,0,.75,.4)',fill:'both'})}
+ function closeAnim(){if(ov.__cl)return;ov.__cl=1;var an=null;try{an=bagFlip(-1)}catch(e){}if(!an){close();return}try{ov.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in',fill:'both'})}catch(e){}an.onfinish=close;setTimeout(close,700)}
+ ov.querySelector('.bk').onclick=closeAnim;
 
  body.addEventListener('click',function(e){var x=e.target.closest('[data-lv]');if(x){var nc=x.getAttribute('data-lv');if(nc!==c){sfx('pop');openRoom(nc,ko)}return}x=e.target.closest('[data-draw]');if(x){drawShow();return}x=e.target.closest('[data-ch]');if(x){chOpen(+x.getAttribute('data-ch'));return}var t=e.target.closest('[data-gi]');if(!t)return;sheet(t.getAttribute('data-c')||c,+t.getAttribute('data-gi'))});
  W.addEventListener('pagehide',close,{once:true});
- wire7();render();if(gi3!=null&&!isNaN(gi3)){try{ic7(gi3)}catch(e){}}}
+ wire7();render();try{var fa=bagFlip(1);if(fa)fa.onfinish=function(){try{fa.cancel();ov.querySelector('.v7-dk').style.transformOrigin=''}catch(e){}}}catch(e){}if(gi3!=null&&!isNaN(gi3)){try{ic7(gi3)}catch(e){}}}
 
 W.__vkOpenRoom=openRoom;
 var VNCSS6=".vfp .qb{display:none!important}.vfp .hnm.vx{top:auto!important;bottom:calc(26px + env(safe-area-inset-bottom));left:22px!important;transform:none!important;width:auto;min-width:168px;height:52px;padding:0 26px;border-radius:999px;border:1.8px solid #8A766B;background:#FFFBF3;color:#3F3129;font:700 19px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;line-height:1;box-shadow:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;animation:none}.vfp .hnm.vx small,.vfp .hnm.vx em{display:none}.vfp .hnm.vx:before{display:none}";try{var se6=document.createElement('style');se6.textContent=VNCSS6;document.head.appendChild(se6)}catch(e){}
