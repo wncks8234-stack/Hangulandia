@@ -1853,7 +1853,7 @@ function nPipes(){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)
  const ds=[el(mx,my,bx,bt),el(bx,bb,cx,cy)];sv.innerHTML=ds.map(d=>`<path d="${d}" class="po"/><path d="${d}" class="pi"/><path d="${d}" class="pf"/>`).join('')}
 function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
- if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1;S.step='menu'}else S.step='pick'}
+ if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}/* 들어오면 늘 기계 고르기부터 (owner 2026-12-17). 마지막 기계에 맞춰 두기만 함 */if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1}S.step='pick'}
  try{if(S.step==='menu'){P.style.setProperty('background-image','url('+'media/cf-lab-bg-common.webp'+')','important');P.classList.add('lmn')}else{P.style.setProperty('background-image','url('+'media/cf-lab-bg-common.webp'+')','important');P.classList.remove('lmn')}}catch(e){}
  if(!SL(S.mac).includes(S.d))S.d=1;
  const r=R[S.mac+S.d],id=r.k+r.d,lk=locked(r),hd=isHid(r),dn=r.mast&&(r.pr|0)>=PLIM(r),full=r.mast&&(dn||r.stock>=MAX[r.d]),can=!lk&&!full&&S.carrots>=cost(r);
