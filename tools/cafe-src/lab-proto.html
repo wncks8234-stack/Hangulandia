@@ -685,7 +685,7 @@ button{font-family:inherit;color:inherit}
 .nbot{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:0 12px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}
 .nbot .lev.c2{margin-bottom:0!important;width:auto!important;flex:1 1 auto;max-width:290px}
 .nbk{flex:none;display:inline-flex;align-items:center;gap:3px;height:48px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid #E0C9A6;background:#FFFBF3;color:#6B4E3D;font:700 15px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;box-shadow:none;cursor:pointer;white-space:nowrap}
-.nl.c2.build .nbk{opacity:0;animation:bdUp .4s 2.45s forwards}
+.nl.c2.build .nbk{opacity:0;animation:bdUp .4s 3.7s forwards}
 
 /* 맨 위 = 당근 공급 장치 (농장 → 당근 탱크 → 출구 3개 → 재료 통). 기존 위 줄(뒤로·제목·당근)은 숨김 */
 .ph.lmn .hud{display:none!important}
@@ -716,10 +716,9 @@ button{font-family:inherit;color:inherit}
 .nl.c2.build .nmi.c2{opacity:0;animation:vDrop .5s cubic-bezier(.3,1.4,.5,1) forwards}
 .nl.c2.build .nmi.c2:nth-child(1){animation-delay:.95s}.nl.c2.build .nmi.c2:nth-child(2){animation-delay:1.1s}.nl.c2.build .nmi.c2:nth-child(3){animation-delay:1.25s}
 .nl.c2.build .npipe .dr{animation:pDraw .55s ease-out forwards!important;animation-delay:0s!important}.nl.c2.build .npipe .pf{animation:bdIn .3s .55s forwards!important;opacity:0}
-.nl.c2.build .ncm{opacity:0;animation:ncmMade .55s 1.9s cubic-bezier(.3,1.5,.5,1) both}
-.nl.c2.build .ninfo2>*{opacity:0;animation:bdUp .35s forwards}.nl.c2.build .ninfo2>*:nth-child(1){animation-delay:2.2s}.nl.c2.build .ninfo2>*:nth-child(2){animation-delay:2.28s}.nl.c2.build .ninfo2>*:nth-child(n+3){animation-delay:2.36s}
-.nl.c2.build .lev.c2{opacity:0;animation:bdUp .4s 2.45s forwards}
-.nl.c2.build .ncl.big{opacity:0;animation:bdIn .3s 1.9s forwards}
+.nl.c2.build .ninfo2>*{opacity:0;animation:bdUp .35s forwards}.nl.c2.build .ninfo2>*:nth-child(1){animation-delay:3.3s}.nl.c2.build .ninfo2>*:nth-child(2){animation-delay:3.4s}.nl.c2.build .ninfo2>*:nth-child(n+3){animation-delay:3.5s}
+.nl.c2.build .lev.c2{opacity:0;animation:bdUp .4s 3.7s forwards}
+.nl.c2 .ncl.big.wt{opacity:0}
 .nl.c2.build .ncap.nmc,.nl.c2.build .nunit:after{animation:none!important}
 .nl.c2.build .nunit:after{display:none}
 /* 메뉴 고르기: 글자가 유리관 크기를 따라가요 (태블릿에서 넘치지 않게) · 잠김 조건은 받침 판에 크게 (2026-12-17) */
@@ -843,7 +842,24 @@ button{font-family:inherit;color:inherit}
 .npipe .pcl{fill:#FFFFFF;stroke:#4F6B7A;stroke-width:2.5}
 .ninfo2 .ngi{gap:6px!important;margin-top:4px}.ninfo2 .ngi img{width:34px!important;height:34px!important}
 @media (max-height:700px){.ninfo2 .ngi img{width:28px!important;height:28px!important}}
-.nl.c2.build .npipe .pcl{opacity:0;animation:bdIn .3s .5s forwards}
+
+/* 재료 통 꽂기 */
+.nmi.c2 .nci{translate:0 20px;transition:translate .45s cubic-bezier(.5,0,.6,1)}
+.nmi.c2.cn .nci{translate:0 -3px}.nmi.c2.nt .nci{transition:none}
+.nmi.c2.snap .nci{animation:nSnap .6s cubic-bezier(.3,0,.3,1)}
+@keyframes nSnap{0%{translate:0 20px}55%{translate:0 -8px}75%{translate:0 -1.5px}100%{translate:0 -3px}}
+.nmi.c2.snap:after{content:"";position:absolute;left:50%;top:-2px;width:46px;height:14px;margin-left:-23px;border-radius:50%;border:3px solid #7FE6F5;box-shadow:0 0 12px #9FF3FF;opacity:0;animation:nRing .7s .3s ease-out}
+@keyframes nRing{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.7)}}
+.nscan{position:absolute;height:3px;border-radius:2px;background:#C9FBFF;box-shadow:0 0 10px 3px rgba(127,230,245,.85);z-index:5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.nmi.c2 .nci{translate:none;transition:none}}
+
+/* 이음새: 통 위·아래 커플러, 기계 소켓. 꽂히면 불이 들어옴 */
+.ncu,.nsk{position:absolute;left:50%;translate:-50% 0;height:12px;background:#FBFEFF;border:2px solid #4F6B7A;border-radius:5px;box-sizing:border-box;z-index:2;pointer-events:none}
+.ncu{width:52%}.ncu.t{top:-1px}.ncu.b{bottom:-2px}
+.ncu b,.nsk b{position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#C9DCE2;transition:background .35s,box-shadow .35s}
+.nmi.c2.cn .ncu b,.nsk.on b{background:#4FD8EE;box-shadow:0 0 6px 1px #9FF3FF}
+.ncap.nmc>.nsk{left:50%;top:-6px;width:15%;height:13px;z-index:6}
+.nsk.fl:after{content:"";position:absolute;left:50%;top:50%;width:150%;height:200%;translate:-50% -50%;border-radius:50%;border:3px solid #7FE6F5;box-shadow:0 0 12px #9FF3FF;animation:nRing .7s ease-out forwards}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -941,12 +957,27 @@ function bkSvg(p,c,o={}){const id='ct'+Math.random().toString(36).slice(2,7),ink
  const bub=p>0?`<circle cx="150" cy="${bot-lh*.4}" r="22" fill="#fff" opacity=".8"/><circle cx="260" cy="${bot-lh*.72}" r="14" fill="#fff" opacity=".8"/>`:'';
  const txt=o.txt?`<text x="202" y="545" text-anchor="middle" font-size="120" font-weight="700" fill="${p>.5?'#fff':ink}" font-family="Fredoka,sans-serif">${o.txt}</text>`:'';
  return `<svg class="bkv" viewBox="0 0 405 1026"><defs><clipPath id="${id}"><rect x="42" y="${top}" width="321" height="${bot-top}" rx="44"/></clipPath></defs><image href="a/lab-cart.webp" x="0" y="0" width="405" height="1026"/><rect x="0" y="${bot-lh}" width="405" height="${lh}" fill="${c}" opacity=".88" clip-path="url(#${id})"/>${bub}${lock}${txt}${star}${sp}</svg>`}
-function nPipes(){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)return;if(hb.__wait||(sv.__drawn&&hb.classList.contains('build')))return;const m=hb.querySelector('.nmi.on .nci')||hb.querySelector('.nmi .nci'),bk=m,cp=hb.querySelector('.ncap');if(!m||!cp)return;
+/* 재료 통 꽂기 (owner 2026-12-17): 통은 레일에서 살짝 떨어져 있다가, 고르면 위로 딸깍 끼워짐 → 관이 쭈루룩 이어짐 → 홀로그램이 위에서 아래로 스캔되며 나옴. 천천히. */
+function plugIn(hb,t0,prevD){const on=hb.querySelector('.nmi.on'),cp=hb.querySelector('.ncap.nmc'),m=cp&&cp.querySelector('.ncm'),lkb=cp&&cp.querySelector('.ncl.big');S.busy=1;const sk=cp&&cp.querySelector('.nsk');if(sk)sk.classList.remove('on');
+ if(m)m.style.visibility='hidden';if(lkb)lkb.classList.add('wt');
+ if(prevD!=null){const pv=hb.querySelector(`.nmi[data-d="${prevD}"]`);if(pv&&pv!==on){pv.classList.add('cn','nt');void pv.offsetWidth;pv.classList.remove('nt');setTimeout(()=>pv.classList.remove('cn'),30)}}
+ setTimeout(()=>{if(!on||!on.isConnected)return;on.classList.add('cn','snap');try{hlSfx&&hlSfx('pop')}catch(e){}setTimeout(()=>on.classList.remove('snap'),700)},t0);
+ setTimeout(()=>{if(!hb.isConnected)return;hb.__wait=0;nPipes(true);const sv=hb.querySelector('.npipe');if(!sv)return;
+  sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:950,easing:'cubic-bezier(.45,0,.4,1)',fill:'both'}).onfinish=()=>{p.style.strokeDasharray=''}});
+  const cl=sv.querySelectorAll('.pcl');if(cl[0])cl[0].animate([{opacity:0},{opacity:1}],{duration:200,fill:'both'});if(cl[1])cl[1].animate([{opacity:0},{opacity:1}],{duration:250,delay:900,fill:'both'});
+  if(sk)setTimeout(()=>{sk.classList.add('on','fl');try{hlSfx&&hlSfx('pop')}catch(e){}setTimeout(()=>sk.classList.remove('fl'),700)},900);sv.querySelectorAll('.pf').forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:300,delay:850,fill:'both'}));try{hlSfx&&hlSfx('swish')}catch(e){}},t0+600);
+ setTimeout(()=>{if(!cp||!cp.isConnected){S.busy=0;return}try{hlSfx&&hlSfx('magic')}catch(e){}
+  if(m){m.style.visibility='';m.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:1100,easing:'ease-in-out'});
+   const sc=(cp.getBoundingClientRect().width/(cp.offsetWidth||1))||1,a=m.getBoundingClientRect(),c=cp.getBoundingClientRect(),bm=document.createElement('i');bm.className='nscan';bm.style.cssText=`left:${(a.left-c.left)/sc-8}px!important;width:${a.width/sc+16}px!important;top:${(a.top-c.top)/sc}px!important;height:3px!important;right:auto!important;bottom:auto!important`;cp.appendChild(bm);
+   bm.animate([{transform:'translateY(0)',opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{transform:`translateY(${a.height/sc}px)`,opacity:0}],{duration:1100,easing:'ease-in-out',fill:'both'}).onfinish=()=>bm.remove()}
+  if(lkb){lkb.classList.remove('wt')}
+  setTimeout(()=>{S.busy=0},1100)},t0+1600)}
+function nPipes(force){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)return;if(!force&&(hb.__wait||(sv.__drawn&&hb.classList.contains('build'))))return;const m=hb.querySelector('.nmi.on .nci')||hb.querySelector('.nmi .nci'),bk=m,cp=hb.querySelector('.ncap');if(!m||!cp)return;
  if(!cp.offsetHeight||!m.offsetHeight){setTimeout(nPipes,80);return}
  const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,R=e=>{const r=e.getBoundingClientRect();return {l:(r.left-H.left)/sc,t:(r.top-H.top)/sc,w:r.width/sc,h:r.height/sc}};
  const a=R(m),b=R(bk),c=R(cp),mx=a.l+a.w/2,my=a.t+a.h-10,bx=b.l+b.w/2,bt=b.t+2,bb=b.t+b.h-2,cx=c.l+c.w/2,cy=c.t+c.h*.095;
  const el2=(x1,y1,x2,y2)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=(y1+y2)/2,r=Math.min(26,Math.abs(x2-x1)/2,(y2-y1)/2-2),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};const el=(x1,y1,x2,y2)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=y2-16,r=Math.min(14,Math.abs(x2-x1)/2,Math.max(2,(ym-y1))),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};
- const ds=hb.classList.contains('c2')?[el2(bx,bb-14,cx,c.t+c.h*.035)]:[el(mx,my,bx,bt),el(bx,bb,cx,cy)];const CL=hb.classList.contains('c2')?[[bx,bb-4],[cx,c.t+c.h*.035-2]].map(([x,y])=>`<rect class="pcl" x="${x-17}" y="${y-6}" width="34" height="12" rx="5"/>`).join(''):'';sv.innerHTML=CL+ds.map((d,i)=>`<path d="${d}" class="po p${i}"/><path d="${d}" class="pi p${i}"/><path d="${d}" class="pf p${i}"/>`).join('')+CL;if(hb.classList.contains('build')&&!sv.__drawn){sv.__drawn=1;sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('dr')})}}
+ const sk=cp.querySelector('.nsk'),skr=sk?R(sk):null,ds=hb.classList.contains('c2')?[el2(bx,b.t+b.h-2,cx,skr?skr.t+skr.h/2:c.t+c.h*.02)]:[el(mx,my,bx,bt),el(bx,bb,cx,cy)];const CL=0&&hb.classList.contains('c2')?[[bx,bb-4],[cx,c.t+c.h*.035-2]].map(([x,y])=>`<rect class="pcl" x="${x-17}" y="${y-6}" width="34" height="12" rx="5"/>`).join(''):'';sv.innerHTML=CL+ds.map((d,i)=>`<path d="${d}" class="po p${i}"/><path d="${d}" class="pi p${i}"/><path d="${d}" class="pf p${i}"/>`).join('')+CL;if(!force&&!hb.classList.contains('c2')&&hb.classList.contains('build')&&!sv.__drawn){sv.__drawn=1;sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('dr')})}}
 function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}/* 들어오면 늘 기계 고르기부터 (owner 2026-12-17). 마지막 기계에 맞춰 두기만 함 */if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1}S.step='pick'}
@@ -975,7 +1006,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  try{localStorage.setItem('yoolmi-lab-last',JSON.stringify({mac:S.mac,d:S.d}))}catch(e){}
   /* 새 구도 (owner 2026-12-17): 위 = 재료 통, 아래 = 고른 기계(완성 메뉴는 기계 안), 받침 판 = 레버 */
   const LKI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#FFFBF3" stroke="#4F6B7A" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#4F6B7A" stroke-width="2"/></svg>';
-  const items=SL(S.mac).map((d,i)=>{const x=R[S.mac+d],h=isHid(x),l=locked(x);return `<button class="nmi c2 ${d===S.d?'on':''} ${h?'hid':''} ${l?'lk':''}" data-d="${d}" aria-label="${nm(x)}" style="left:${(SL(S.mac).length>2?[21.6,49.9,78.3]:[21.6,78.3])[i]}%"><span class="nci"><img src="a/lab-cart-${S.mac}${d}.webp" alt="">${l?`<i class="ncl">${LKI}</i>`:''}${h?'<i class="nch">✦</i>':''}</span></button>`}).join('');
+  const items=SL(S.mac).map((d,i)=>{const x=R[S.mac+d],h=isHid(x),l=locked(x);return `<button class="nmi c2 ${d===S.d?'on':''} ${h?'hid':''} ${l?'lk':''}" data-d="${d}" aria-label="${nm(x)}" style="left:${(SL(S.mac).length>2?[21.6,49.9,78.3]:[21.6,78.3])[i]}%"><span class="nci"><img src="a/lab-cart-${S.mac}${d}.webp" alt=""><i class="ncu t"><b></b></i><i class="ncu b"><b></b></i>${l?`<i class="ncl">${LKI}</i>`:''}${h?'<i class="nch">✦</i>':''}</span></button>`}).join('');
   const MCH={ju:{img:'a/lab-mj-body.webp',ar:'640/994',x:50,b:46.5,h:31},ck:{img:'a/lab-mo-body.webp',ar:'640/687',x:42.7,b:30.5,h:27},ca:{img:'a/lab-mc-body.webp',ar:'640/954',x:50,b:34,h:31}}[S.mac];
  const sub=hd?T('히든 메뉴','Menú oculto')+' · '+HK[id][ko?0:1]:T(DN[r.d],['','Fácil','Normal'][r.d])+' · '+KES[S.mac][ko?0:1];
  const LI=lk?lockInfo(r):null;const stt=lk?'':r.mast?`<div class="nsv">${T('냉장고','Nevera')} <b>${r.stock}/${MAX[r.d]}</b></div><div class="nsv">${T('오늘 생산','Hoy')} <b>${r.pr|0}/${PLIM(r)}</b></div>`:`<div class="nsv">${T('연구','Investigación')} <b>${LPT(r)}/3</b></div>`;
@@ -984,21 +1015,24 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
   P.innerHTML=hud+`<div class="hb nl c2 ${S.anim==='in'?'in':''}"><svg class="npipe"></svg>
    <div class="nhd"><img src="a/lab-supply.webp" alt=""><b class="nhc" aria-label="${T('보유 당근','Zanahorias')} ${S.carrots}"><img src="a/v-carrot.webp" alt=""><span>${S.carrots}</span></b></div>
    <div class="nmis c2">${items}</div>
-   <div class="nstg"><div class="nunit c2"><div class="nmw"><div class="ncap nmc m-${S.mac} ${lk?'lk':''}" data-ar="${MCH.ar}">${S.mac==='ju'?'<svg class="mjr mjrb" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}<img class="nmb" src="${MCH.img}" alt="${MES[S.mac][ko?0:1]}">${S.mac==='ck'?'<i class="mog"></i>':''}<img class="ncm ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="${nmr}" style="--x:${MCH.x}%;--b:${MCH.b}%;--h:${MCH.h}%">${lk?`<i class="ncl big">${LKI}</i>`:''}${S.mac==='ju'?'<img class="mjs" src="a/lab-mj-stream.webp" alt=""><svg class="mjr mjrf" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}${S.mac==='ca'?'<img class="mca" src="a/lab-mc-arm.webp" alt="">':''}</div></div>
+   <div class="nstg"><div class="nunit c2"><div class="nmw"><div class="ncap nmc m-${S.mac} ${lk?'lk':''}" data-ar="${MCH.ar}"><i class="nsk"><b></b></i>${S.mac==='ju'?'<svg class="mjr mjrb" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}<img class="nmb" src="${MCH.img}" alt="${MES[S.mac][ko?0:1]}">${S.mac==='ck'?'<i class="mog"></i>':''}<img class="ncm ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="${nmr}" style="--x:${MCH.x}%;--b:${MCH.b}%;--h:${MCH.h}%">${lk?`<i class="ncl big">${LKI}</i>`:''}${S.mac==='ju'?'<img class="mjs" src="a/lab-mj-stream.webp" alt=""><svg class="mjr mjrf" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}${S.mac==='ca'?'<img class="mca" src="a/lab-mc-arm.webp" alt="">':''}</div></div>
     <div class="ninfo2"><b>${nmr}</b><span class="n2s">${sub}</span>${hd?'':`<span class="ngi">${GP(r).map(g=>`<img src="a/lab-gi-${g}.webp" alt="">`).join('')}</span>`}${stt2?`<span class="n2t">${stt2}</span>`:''}</div>
     <div class="nbot"><button class="nbk" aria-label="${T('다른 기계 고르기','Elegir otra máquina')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${T('다른 기계','Máquinas')}</button><button class="lev c2 ${can?'':'no'}" aria-label="${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?`<span class="lvlk"><em>🔒 ${LI.t}</em>${LI.n?`<span class="lvbr"><span class="lvbg"><i style="width:${Math.round(LI.a/LI.n*100)}%"></i></span><b>${LI.a} / ${LI.n}</b></span>`:''}</span>`:dn?T('오늘 생산 끝','Hecho por hoy'):full?T('가득','Llena'):`<span class="lvc"><img src="a/v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div></div></div>
    </div>
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
   P.querySelectorAll('.cell').forEach(e=>{});
  $('.hud h2').textContent=T('레시피 연구소','Laboratorio');hook();
- P.querySelectorAll('.nmi').forEach(e=>e.onclick=()=>{if(S.busy)return;S.d=+e.dataset.d;hub()});
+ P.querySelectorAll('.nmi').forEach(e=>e.onclick=()=>{if(S.busy)return;const d=+e.dataset.d;if(d===S.d&&e.classList.contains('cn'))return;S.__prevD=S.d;S.d=d;S.__plug=1;hub()});
   nmFit();mcFx($('.ncap.nmc'),'idle');{const nb=$('.nbk');if(nb)nb.onclick=goPick}
  /* 메뉴 화면이 착착착 만들어지는 연출 (owner 2026-12-17): 기계가 선반 자리에서 날아와 앉고 → 관이 그려지고 → 통이 차례로 떨어지고 → 유리병이 아래부터 스캔되듯 생기고 → 글자·레버 */
  {const hb=$('.hb.nl'),F=S.__fly;S.__fly=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   if(hb&&hb.classList.contains('in')&&!rm){hb.classList.add('build');hb.__wait=1;setTimeout(()=>{hb.__wait=0;nPipes()},1350);try{hlSfx&&hlSfx('swish')}catch(e){}
+   if(hb&&hb.classList.contains('in')&&!rm){hb.classList.add('build');hb.__wait=1;plugIn(hb,1600);try{hlSfx&&hlSfx('swish')}catch(e){}
     /* 고른 기계가 선반 자리에서 날아와 아래 자리에 앉음 (0.75초) → 기계 인사 → 재료 통 → 관 → 완성 메뉴 → 글자·레버 */
     const cp=hb.querySelector('.ncap.nmc');if(F&&cp){const e=cp.getBoundingClientRect(),sc=(P.getBoundingClientRect().width/(P.offsetWidth||1))||1;if(e.width){cp.style.transformOrigin='0 0';cp.style.transition='none';cp.style.transform=`translate(${(F.l-e.left)/sc}px,${(F.t-e.top)/sc}px) scale(${F.w/e.width})`;void cp.offsetWidth;cp.style.transition='transform .75s cubic-bezier(.4,0,.2,1)';cp.style.transform='';hb.classList.add('nfly')}}
-    setTimeout(()=>{mcFx(cp,'hello');try{hlSfx&&hlSfx('pop')}catch(e){}},780);setTimeout(()=>{if(cp)cp.style.transition='';hb.classList.remove('build')},3300)}}
+    setTimeout(()=>{mcFx(cp,'hello');try{hlSfx&&hlSfx('pop')}catch(e){}},780);setTimeout(()=>{if(cp)cp.style.transition='';hb.classList.remove('build')},4400)}
+   else if(hb&&S.__plug&&!rm){hb.__wait=1;plugIn(hb,380,S.__prevD)}
+   else if(hb){const o=hb.querySelector('.nmi.on');if(o)o.classList.add('cn');const k=hb.querySelector('.nsk');if(k)k.classList.add('on')}
+   S.__plug=0;S.__prevD=null}
  nPipes();setTimeout(nPipes,450);if(!window.__npR){window.__npR=1;addEventListener('resize',()=>setTimeout(()=>{try{nmFit()}catch(e){}nPipes()},60))}
  const act=()=>{if(lk){toast(lockMsg(r));return false}if(dn){toast(hd?T('히든 메뉴는 하루 1번만 생산해요','El menú oculto se produce 1 vez al día'):T('이 메뉴는 하루 2번까지 생산해요. 내일 또 와요','Este menú se produce 2 veces al día. Vuelve mañana'));return false}if(full){toast(T('카페에서 팔고 오면 다시 채울 수 있어요','Vende en el café y vuelve a llenarla'));return false}
   if(S.carrots<cost(r)){toast(T(`당근이 ${cost(r)-S.carrots}개 모자라요. 퀴즈 텃밭에서 캐 와요`,`Te faltan ${cost(r)-S.carrots} zanahorias. Cosecha en el huerto`));return false}return true};
