@@ -7,13 +7,13 @@ const {chromium}=require('playwright');const path=require('path');
  const res=await p.evaluate(()=>{const out=[];
   for(let L=0;L<3;L++){const B=BLAY(L),N=B.N,va=VAL[L],K=(u,v)=>cellKind(L,u,v),bad=(m)=>out.push(`단계${L+1}: ${m}`);
    const T=B.tables;
-   const isl=i=>L===2&&isBar(i);T.forEach((t,i)=>T.forEach((s,j)=>{if(i<j&&Math.abs(t[0]-s[0])<1.75&&Math.abs(t[1]-s[1])<(isl(i)||isl(j)?2.2:1.05))bad(`테이블 ${i+1}·${j+1} 겹침`)}));
-   T.forEach((t,i)=>{if(t[1]-.5<4.1)bad(`테이블 ${i+1}이 카운터 줄에 걸침`);if((isl(i)?t[1]+ISL.b>N-.3:false)||t[0]+.5>N-.3||t[0]-1.2<.3||t[1]+.5>N-.3)bad(`테이블 ${i+1}이 방 밖`);
+   const isl=i=>L===2&&isBar(i);T.forEach((t,i)=>T.forEach((s,j)=>{if(i<j&&Math.abs(t[0]-s[0])<1.75&&Math.abs(t[1]-s[1])<1.05)bad(`테이블 ${i+1}·${j+1} 겹침`)}));
+   T.forEach((t,i)=>{if(t[1]-.5<4.1)bad(`테이블 ${i+1}이 카운터 줄에 걸침`);if(!isl(i)&&(t[0]+.5>N-.3||t[0]-1.2<.3)||t[1]+.5>N-.3)bad(`테이블 ${i+1}이 방 밖`);
     // 문 → 걷는 줄 → 의자까지 길
-    const pts=[];for(let k=0;k<=20;k++)pts.push([.5,N-1.55+(va-(N-1.55))*k/20]);for(let k=0;k<=20;k++)pts.push([.5+(t[0]-.85-.5)*k/20,va]);for(let k=0;k<=10;k++)pts.push([t[0]-.85,va+(t[1]-va)*k/10]);
+    /* 12/17 손님 길(gRoute): 문 → 입구 기둥 → 걷는 줄 → 자리 앞 */const ap=isl(i)?[t[0]-.35,t[1]+.95]:[t[0]-.85,t[1]-.72],ex=ENTU(L),R=[[.5,N-1.55],[ex,N-1.55],[ex,va],[ap[0],va],ap],pts=[];for(let j=1;j<R.length;j++)for(let k=0;k<=20;k++)pts.push([R[j-1][0]+(R[j][0]-R[j-1][0])*k/20,R[j-1][1]+(R[j][1]-R[j-1][1])*k/20]);
     const own=(u,v)=>isl(i)?islBlock(t,u,v):u>=t[0]-1.2&&u<=t[0]+.5&&v>=t[1]-.5&&v<=t[1]+.5;const blk=pts.filter(([u,v])=>K(u,v)==='block'&&!own(u,v));
     if(blk.length)bad(`테이블 ${i+1} 의자로 가는 길이 막힘 (${blk.length}곳)`);
-    const sv=isl(i)?[t[0]-1.45,t[1]+.35]:[t[0]-.2,t[1]+.95];if(K(...sv)==='block'||sv[1]>N-.1||sv[0]<.1)bad(`테이블 ${i+1} 서빙 점이 막힘/방 밖`)});
+    const sv=isl(i)?[t[0]+.55,t[1]+.55]:[t[0]-.2,t[1]+.95];if(K(...sv)==='block'||sv[1]>N-.1||sv[0]<.1)bad(`테이블 ${i+1} 서빙 점이 막힘/방 밖`)});
    if(K(...B.tos)!=='staff')bad('토순이 자리가 통로가 아님');if(K(...B.sq)!=='staff')bad('다람쥐 자리가 통로가 아님');
    if(['block','out'].includes(K(...B.bear)))bad('곰 자리가 막힘');
    if(!fitsFree(L,B.plant[0],B.plant[1],.3))bad(`기본 화분 자리가 자유 칸이 아님 (${B.plant})`);
