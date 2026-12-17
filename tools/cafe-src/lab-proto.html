@@ -992,7 +992,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  const hud=`<div class="hud"><span class="b">‹</span><h2>레시피 연구소</h2>${pill()}</div>`;
  const busy=()=>{if(S.busy)return true;S.busy=1;setTimeout(()=>S.busy=0,650);return false};
  const goPick=()=>{if(busy())return;S.step='pick';S.anim='back';hub()};
- const hook=()=>{const bk=$('#lbk')||$('.hud .b');if(!bk)return;const old=bk.onclick;bk.onclick=e=>{if(S.view==='quiz')return;const gd=$('.gd');if(gd){gd.remove();return}if(S.step==='menu'){goPick();return}if(old)old(e)}};
+ const hook=()=>{const bk=$('#lbk')||$('.hud .b');if(!bk)return;const old=bk.onclick;bk.onclick=e=>{if(S.view==='quiz')return;const gd=$('.gd');if(gd){gd.remove();return}if(S.step==='menu'&&$('.hb.nl')){goPick();return}if(old)old(e);else if(typeof closeLab==='function')closeLab()}};
  if(S.step==='pick'){
   /* 기계 고르기 = 층층 선반 (owner 2026-12-17 시안 1): 세 기계를 한 화면에, 지그재그, 파란 미래 배경. 누르면 그 기계의 메뉴 고르기로 */
   const ORD=['ca','ck','ju'],FLN={ju:1,ck:2,ca:3},KND={ju:['글자 만들기','Forma sílabas'],ck:['단어 만들기','Forma palabras'],ca:['문장 만들기','Forma frases']};
