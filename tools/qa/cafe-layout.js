@@ -8,10 +8,10 @@ const {chromium}=require('playwright');const path=require('path');
   for(let L=0;L<3;L++){const B=BLAY(L),N=B.N,va=VAL[L],K=(u,v)=>cellKind(L,u,v),bad=(m)=>out.push(`단계${L+1}: ${m}`);
    const T=B.tables;
    T.forEach((t,i)=>T.forEach((s,j)=>{if(i<j&&Math.abs(t[0]-s[0])<1.75&&Math.abs(t[1]-s[1])<1.05)bad(`테이블 ${i+1}·${j+1} 겹침`)}));
-   T.forEach((t,i)=>{if(t[1]-.5<4.1)bad(`테이블 ${i+1}이 카운터 줄에 걸침`);if(t[0]+1.2>N-.3||t[1]+.5>N-.3)bad(`테이블 ${i+1}이 방 밖`);
+   T.forEach((t,i)=>{if(t[1]-.5<4.1)bad(`테이블 ${i+1}이 카운터 줄에 걸침`);if(t[0]+.5>N-.3||t[0]-1.2<.3||t[1]+.5>N-.3)bad(`테이블 ${i+1}이 방 밖`);
     // 문 → 걷는 줄 → 의자까지 길
-    const pts=[];for(let k=0;k<=20;k++)pts.push([.5,N-1.55+(va-(N-1.55))*k/20]);for(let k=0;k<=20;k++)pts.push([.5+(t[0]+.85-.5)*k/20,va]);for(let k=0;k<=10;k++)pts.push([t[0]+.85,va+(t[1]-va)*k/10]);
-    const own=(u,v)=>u>=t[0]-.5&&u<=t[0]+1.2&&v>=t[1]-.5&&v<=t[1]+.5;const blk=pts.filter(([u,v])=>K(u,v)==='block'&&!own(u,v));
+    const pts=[];for(let k=0;k<=20;k++)pts.push([.5,N-1.55+(va-(N-1.55))*k/20]);for(let k=0;k<=20;k++)pts.push([.5+(t[0]-.85-.5)*k/20,va]);for(let k=0;k<=10;k++)pts.push([t[0]-.85,va+(t[1]-va)*k/10]);
+    const own=(u,v)=>u>=t[0]-1.2&&u<=t[0]+.5&&v>=t[1]-.5&&v<=t[1]+.5;const blk=pts.filter(([u,v])=>K(u,v)==='block'&&!own(u,v));
     if(blk.length)bad(`테이블 ${i+1} 의자로 가는 길이 막힘 (${blk.length}곳)`);
     const sv=[t[0]-.2,t[1]+.95];if(K(...sv)==='block'||sv[1]>N-.1||sv[0]<.1)bad(`테이블 ${i+1} 서빙 점이 막힘/방 밖`)});
    if(K(...B.tos)!=='staff')bad('토순이 자리가 통로가 아님');if(K(...B.sq)!=='staff')bad('다람쥐 자리가 통로가 아님');
