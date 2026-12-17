@@ -519,36 +519,7 @@ button{font-family:inherit;color:inherit}
 .hud{background:linear-gradient(rgba(251,241,230,.96) 62%,rgba(251,241,230,0))!important}
 
 /* ===== v3 (2026-12-15) 기계 고르기 → 메뉴 고르기 ===== */
-.pk2{position:absolute;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center}
-.pk2.in{animation:pkIn .45s ease}@keyframes pkIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-.pcar{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;transition:opacity .3s,transform .42s ease}
-.pcar button{background:none;border:0;padding:0;cursor:pointer;position:relative}
-.pcar .sd{opacity:.45;margin:0 2px;transition:transform .2s}.pcar .sd img{height:100px;display:block}
-.pcar .md{z-index:2}.pcar .md img{height:min(250px,34vh);max-height:250px;display:block;animation:flt 3.2s ease-in-out infinite}
-.pcar .md.lk img{filter:grayscale(.55);opacity:.75}
-.pcar .mlk,.pcar .mhid{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font:700 12px 'Yoolmi Hand','Noto Sans KR',sans-serif;font-style:normal;padding:3px 10px;border-radius:999px}
-.pcar .mlk{background:#EEF3F4;color:#6B8A94}.pcar .mhid{background:#F2C230;color:#fff;top:4px;bottom:auto}
-.pnm{flex:none;font:700 22px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#2C6F86;transition:opacity .3s}.pnm .ss{font-size:14px}
-.pdt{flex:none;display:flex;gap:5px;margin-top:6px;transition:opacity .3s}.pdt i{width:6px;height:6px;border-radius:3px;background:#D9C9B8}.pdt i.on{width:18px;background:#7FCFDD}
-.phint{flex:none;margin-top:8px;font:600 12.5px 'Noto Sans KR',sans-serif;color:#8A7B6E;transition:opacity .3s}
-.gtray{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px calc(26px + env(safe-area-inset-bottom));position:relative;z-index:3}
-.gtray small{font:600 12px 'Noto Sans KR',sans-serif;color:#8A7B6E}
-.gtray .gr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;max-width:360px}
-.gic{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;cursor:pointer;width:72px;font-family:'Yoolmi Hand','Noto Sans KR',sans-serif}
-.gic img{width:54px;height:54px;transition:filter .2s,transform .2s}.gic b{font-size:11.5px;color:#4E3F35;line-height:1.15;text-align:center;word-break:keep-all}
-.gic.on img{transform:scale(1.08);filter:drop-shadow(0 0 10px #7FE6F5) drop-shadow(0 0 4px #7FE6F5)}
-.pk2.hgon .pcar,.pk2.hgon .pnm,.pk2.hgon .pdt,.pk2.hgon .phint{opacity:0;pointer-events:none}
-.pk2.go .pcar{transform:translateY(-34%) scale(.55)}.pk2.go .sd,.pk2.go .pnm,.pk2.go .pdt,.pk2.go .phint,.pk2.go .gtray{opacity:0}.pk2.go .gtray{transition:opacity .25s}
-.beam{position:absolute;z-index:1;pointer-events:none;background:url(a/lab-beam.webp) center bottom/100% 100% no-repeat;transform-origin:50% 100%;animation:bmIn .35s ease-out}
-@keyframes bmIn{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-.hgram{position:absolute;left:26px;right:26px;top:70px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none;animation:hgIn .5s ease .15s both}
-@keyframes hgIn{0%{opacity:0;transform:translateY(16px)}60%{opacity:.85}70%{opacity:.5}100%{opacity:1;transform:none}}
-.hgram.out,.beam.out{opacity:0;transition:opacity .25s}
-.hgram img{width:118px;height:118px;filter:drop-shadow(0 0 16px rgba(127,230,245,.95))}
-.hgram b{font:700 26px 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#1E7E96;text-shadow:0 0 12px #fff,0 0 22px rgba(127,230,245,.9)}
-.hgram p{margin:0;font:600 16px/1.5 'Noto Sans KR',sans-serif;color:#24596A;text-shadow:0 0 8px #fff,0 0 14px #fff;word-break:keep-all}
-.hgram i{font:500 12px 'Noto Sans KR',sans-serif;font-style:normal;color:#6B8A94;text-shadow:0 0 6px #fff}
-.hgram:before{content:"";position:absolute;left:4%;right:4%;top:-14px;bottom:-16px;background:repeating-linear-gradient(transparent 0 3px,rgba(127,230,245,.13) 3px 4px);border-radius:30px;z-index:-1}
+@keyframes pkIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 /* step menu */
 .nl.in .car{animation:carIn .45s ease}@keyframes carIn{from{transform:translateY(60px) scale(1.5);opacity:.6}to{transform:none;opacity:1}}
 .nl.in .nmis{animation:upIn .4s ease .12s both}.nl.in .nstg{animation:upIn .45s ease .22s both}@keyframes upIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -595,36 +566,6 @@ button{font-family:inherit;color:inherit}
 .ph.lmn .hud{background:linear-gradient(#FCF7EA 58%,rgba(252,247,234,0))!important}
 .ph .hud{background:linear-gradient(rgba(253,248,242,.92) 55%,rgba(253,248,242,0))!important}
 
-/* ===== 기계 고르기: 위아래 층 (2026-12-15 사장님 확정 시안 1) ===== */
-.pk2{top:0!important}
-.flw{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.flw::-webkit-scrollbar{display:none}
-.fl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background-size:cover;background-position:center bottom;overflow:hidden}
-.fl+.fl{border-top:0}.fl:not(:first-child):before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(#E3D2BD,#D4BFA4);border-bottom:3px solid #B79E82;z-index:2}
-.flin{position:absolute;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s,transform .42s ease}
-.fl .md{background:none;border:0;padding:0;cursor:pointer;position:relative;margin-top:auto}.fl .md img{height:min(250px,32vh);display:block;animation:flt 3.2s ease-in-out infinite}
-.fl .md.lk img{filter:grayscale(.55);opacity:.75}
-.fl .mlk,.fl .mhid{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 12px 'Yoolmi Hand','Noto Sans KR',sans-serif;font-style:normal;padding:3px 10px;border-radius:999px}
-.fl .mlk{background:#EEF3F4;color:#6B8A94;bottom:-6px}.fl .mhid{background:#F2C230;color:#fff;top:4px}
-.fl .pnm{margin-top:10px}.pfl{font:700 12px 'Noto Sans KR',sans-serif;color:#8A7B6E;margin-top:2px}
-.fl .phint{margin-top:6px}.fl .gtray{margin-top:auto}
-.find{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:4}
-.find i{width:8px;height:8px;border-radius:4px;background:#D9C9B8;cursor:pointer;transition:height .2s}.find i.on{height:22px;background:#7FCFDD}
-.fl.hgon .md,.fl.hgon .pnm,.fl.hgon .pfl,.fl.hgon .phint{opacity:0;pointer-events:none}
-.fl.go .md{transform:translateY(-30%) scale(.6);transition:transform .42s ease}.fl.go .pnm,.fl.go .pfl,.fl.go .phint,.fl.go .gtray{opacity:0;transition:opacity .25s}
-@media (max-height:760px){.fl .md img{height:170px}.fl .pnm{font-size:18px}}
-
-/* 층 배경 확정 (2026-12-15): 공통 연구소 벽 + 층별 벽색 + 홀로 링·빛 점·바닥 빛줄 */
-.fl{background:url(a/lab-bg-common.webp) center bottom/cover no-repeat}
-.fl:after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;z-index:0}
-.fl[data-k="ju"]:after{background:#EDF8F1}.fl[data-k="ck"]:after{background:#FDF3DA}.fl[data-k="ca"]:after{background:#FCEDF0}
-.fl .flin{z-index:1}
-.fl .md .fx-ring{position:absolute;left:50%;top:50%;width:128%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;animation:fxr 24s linear infinite;pointer-events:none}
-@keyframes fxr{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.fl .md img{position:relative}
-.fx-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#9FF0FA;box-shadow:0 0 8px #7FE6F5;z-index:1;opacity:.8;transform:scale(var(--z,1));animation:fxd 5s ease-in-out infinite;pointer-events:none}
-@keyframes fxd{0%,100%{translate:0 0;opacity:.35}50%{translate:0 -14px;opacity:.9}}
-.fx-strip{position:absolute;left:0;right:0;bottom:13.4%;height:3px;background:linear-gradient(90deg,transparent,#7FE6F5 30%,#7FE6F5 70%,transparent);box-shadow:0 0 10px #7FE6F5;z-index:1;pointer-events:none}
-.fl.go .fx-ring,.fl.hgon .fx-ring{opacity:0;transition:opacity .25s}
 
 
 
