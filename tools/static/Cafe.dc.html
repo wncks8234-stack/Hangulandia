@@ -963,7 +963,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .pst{font-size:13px;font-weight:700;color:#0F7C8E;word-break:keep-all;line-height:1.3}#lab .pst.lk{color:#5F7A88}#lab .phd{font-style:normal;display:block;font:900 28px/1 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#F2B33D;-webkit-text-stroke:5px #fff;paint-order:stroke fill;margin-bottom:2px;white-space:nowrap}
 @media (max-height:700px){#lab .phd{font-size:22px}}
 #lab .psh.lk img{filter:grayscale(.55) brightness(.95);opacity:.8}
-#lab .psh.cur:not(.lk) img{animation:flt 3s ease-in-out infinite}
+/* owner 2026-12-20: 기계 고르기에서 기계는 가만히 */
 #lab .psh.out{opacity:0}
 @media (max-height:700px){#lab .ptx b{font-size:17px}#lab .ptx small{display:none}#lab .psh{padding-bottom:22px}}
 
@@ -1239,6 +1239,8 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .ncap.nmc>.nsk{left:50%;top:-6px;width:15%;height:13px;z-index:6}
 #lab .nsk.fl:after{content:"";position:absolute;left:50%;top:50%;width:150%;height:200%;translate:-50% -50%;border-radius:50%;border:3px solid #7FE6F5;box-shadow:0 0 12px #9FF3FF;animation:nRing .7s ease-out forwards}
 #lab .hb.nl .lev.c2{padding-left:25%!important}
+/* 주스 링이 기계 밖으로 나가도 잘리지 않게 (owner 12-20) */
+#lab .mjrb,#lab .mjrf,#lab .mjrb svg,#lab .mjrf svg{overflow:visible!important}
 
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FDF6EA;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129}
@@ -2053,7 +2055,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
   /* 새 구도 (owner 2026-12-17): 위 = 재료 통, 아래 = 고른 기계(완성 메뉴는 기계 안), 받침 판 = 레버 */
   const LKI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#FFFBF3" stroke="#4F6B7A" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#4F6B7A" stroke-width="2"/></svg>';
   const items=SL(S.mac).map((d,i)=>{const x=R[S.mac+d],h=isHid(x),l=locked(x);return `<button class="nmi c2 ${d===S.d?'on':''} ${h?'hid':''} ${l?'lk':''}" data-d="${d}" aria-label="${nm(x)}" style="left:${(SL(S.mac).length>2?[21.6,49.9,78.3]:[21.6,78.3])[i]}%"><span class="nci"><img src="media/cf-lab-cart-${S.mac}${d}.webp" alt=""><i class="ncu t"><b></b></i><i class="ncu b"><b></b></i>${l?`<i class="ncl">${LKI}</i>`:''}${h?'<i class="nch">✦</i>':''}</span></button>`}).join('');
-  const MCH={ju:{img:'media/cf-lab-mj-body.webp',ar:'640/994',x:50,b:46.5,h:31},ck:{img:'media/cf-lab-mo-body.webp',ar:'640/687',x:42.7,b:30.5,h:27},ca:{img:'media/cf-lab-mc-body.webp',ar:'640/954',x:50,b:34,h:31}}[S.mac];
+  const MCH={ju:{img:'media/cf-lab-mj-body.webp',ar:'640/994',x:47.3,b:48.5,h:31},ck:{img:'media/cf-lab-mo-body.webp',ar:'640/687',x:42.7,b:30.5,h:27},ca:{img:'media/cf-lab-mc-body.webp',ar:'640/954',x:50,b:34,h:31}}[S.mac];
  const sub=hd?T('히든 메뉴','Menú oculto')+' · '+HK[id][ko?0:1]:T(DN[r.d],['','Fácil','Normal'][r.d])+' · '+KES[S.mac][ko?0:1];
  const LI=lk?lockInfo(r):null;const stt=lk?'':r.mast?`<div class="nsv">${T('냉장고','Nevera')} <b>${r.stock}/${MAX[r.d]}</b></div><div class="nsv">${T('오늘 생산','Hoy')} <b>${r.pr|0}/${PLIM(r)}</b></div>`:`<div class="nsv">${T('연구','Investigación')} <b>${LPT(r)}/3</b></div>`;
  const nmr=nm(r);
