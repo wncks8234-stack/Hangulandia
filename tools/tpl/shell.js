@@ -382,14 +382,14 @@ noZoom(document);
       + '#hl-hpb.ai_bubble{background:#F6F1FF;border:2px solid #C9B6FF;border-radius:999px;color:#4E3A7A;width:min(336px,calc(100vw - 48px))}#hl-hpb.ai_bubble .ic{background:#FFD8EC}#hl-hpb.ai_bubble .hp{background:#E7DDFF;color:#5A43A0}'
       + '#hl-hpb.ai_firefly{background:#26234E;border:1.5px solid #6F68B8;border-radius:14px;color:#F3EEDC}#hl-hpb.ai_firefly span.s{color:#C9C3F0}#hl-hpb.ai_firefly .ic{background:#3A3474}#hl-hpb.ai_firefly .hp{background:#3A3474;color:#FFE98A}#hl-hpb .ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE98A;animation:hpbTw 1.4s ease-in-out infinite}@keyframes hpbTw{0%,100%{opacity:.25}50%{opacity:1}}'
       + '#hl-hpb.ai_ink{background:#F7F1E3;border:2px solid #2E2724;border-radius:4px;color:#2E2724}#hl-hpb.ai_ink span.s{color:#5E544C}#hl-hpb.ai_ink .ic{border-radius:6px;background:#C4483A;color:#F7F1E3;width:30px;height:30px;font:800 14px/1 "Noto Sans KR",sans-serif}#hl-hpb.ai_ink .hp{border:1.5px solid #2E2724;border-radius:4px}'
-      + '@keyframes hpbA1{0%{transform:translate(-50%,-140%)}14%{transform:translate(-50%,8px)}20%,82%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}@keyframes hpbA2{0%{transform:translateX(-50%) scale(.3);opacity:0}12%{transform:translateX(-50%) scale(1.08);opacity:1}18%{transform:translateX(-50%) scale(.96)}24%,82%{transform:translateX(-50%) scale(1);opacity:1}92%{transform:translateX(-50%) scale(1.12);opacity:0}100%{opacity:0}}@keyframes hpbA3{0%{transform:translate(-50%,-40px);opacity:0}22%,82%{transform:translate(-50%,0);opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}@keyframes hpbA4{0%{clip-path:inset(0 0 100% 0)}20%,82%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}'
-      + '#hl-hpb.ai_star{animation:hpbA1 3.4s cubic-bezier(.3,.9,.4,1) both}#hl-hpb.ai_bubble{animation:hpbA2 3.4s ease both}#hl-hpb.ai_firefly{animation:hpbA3 3.6s ease both}#hl-hpb.ai_ink{animation:hpbA4 3.6s ease both}@media (prefers-reduced-motion:reduce){#hl-hpb{animation:none!important}}';
+      + '@keyframes hpbA1{0%{transform:translate(-50%,-140%)}7%{transform:translate(-50%,8px)}11%,91%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}@keyframes hpbA2{0%{transform:translateX(-50%) scale(.3);opacity:0}6%{transform:translateX(-50%) scale(1.08);opacity:1}9%{transform:translateX(-50%) scale(.96)}12%,91%{transform:translateX(-50%) scale(1);opacity:1}97%{transform:translateX(-50%) scale(1.12);opacity:0}100%{opacity:0}}@keyframes hpbA3{0%{transform:translate(-50%,-40px);opacity:0}11%,91%{transform:translate(-50%,0);opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}@keyframes hpbA4{0%{clip-path:inset(0 0 100% 0)}10%,91%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}'
+      + '#hl-hpb.ai_star{animation:hpbA1 6.4s cubic-bezier(.3,.9,.4,1) both}#hl-hpb.ai_bubble{animation:hpbA2 6.4s ease both}#hl-hpb.ai_firefly{animation:hpbA3 6.4s ease both}#hl-hpb.ai_ink{animation:hpbA4 6.4s ease both}@media (prefers-reduced-motion:reduce){#hl-hpb{animation:none!important}}';
     var SRC = { book: ['책을 읽어서', 'Por leer un libro', '책을 읽은', 'leer un libro'], voc: ['단어 탐험으로', 'Por explorar palabras', '단어를 탐험한', 'explorar palabras'], chat: ['채팅으로', 'Por chatear', '이야기를 나눈', 'conversar'] };
     var TX = function(ai, k, ko){ var s = SRC[k];
-      if (ai === 'ai_bubble') return ko ? ['퐁! 체력 +1', s[0] + ' 채웠어!'] : ['¡Pop! Energía +1', s[1] + ', ¡la llenaste!'];
-      if (ai === 'ai_firefly') return ko ? ['체력 하나가 켜졌어요', s[0] + ' 작은 빛을 모았어요'] : ['Se encendió una energía', s[1] + ', juntaste una lucecita'];
+      if (ai === 'ai_bubble') return ko ? ['퐁! 체력 +1', s[0] + ' 채웠어!'] : ['¡Pop! Energía +1', s[1] + ' ✓'];
+      if (ai === 'ai_firefly') return ko ? ['체력 하나가 켜졌어요', s[0] + ' 작은 빛을 모았어요'] : ['Energía encendida', s[1]];
       if (ai === 'ai_ink') return ko ? ['체력 하나를 채웠소', s[2] + ' 덕이오'] : ['Recuperó una energía', 'Gracias a ' + s[3]];
-      return ko ? ['퀴즈 체력 +1', s[0] + ' 체력이 찼어요!'] : ['¡Energía del quiz +1!', s[1] + ', se recargó'];
+      return ko ? ['퀴즈 체력 +1', s[0] + ' 체력이 찼어요!'] : ['¡Energía del quiz +1!', s[1]];
     };
     var IC = { ai_star: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg>', ai_bubble: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#B05A94" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>', ai_firefly: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#FFE98A"/></svg>' };
     var HT = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z" fill="currentColor"/></svg>';
@@ -404,7 +404,7 @@ noZoom(document);
       b.addEventListener('click', function(){ b.remove(); });
       document.body.appendChild(b);
       try { W.__hlSfx && W.__hlSfx('ok'); } catch(e){}
-      hideT = setTimeout(function(){ try { b.remove(); } catch(e){} }, 3800);
+      hideT = setTimeout(function(){ try { b.remove(); } catch(e){} }, 6700);
     } catch(e){} };
     var check = function(){ try { var now = done(), s = seen(), nw = null;
       ['book', 'voc', 'chat'].forEach(function(k){ if (now[k] && !prev[k] && s.k.indexOf(k) < 0 && !nw) nw = k; });
@@ -414,7 +414,7 @@ noZoom(document);
     var Q = [], busyT = 0;
     var run = function(fn){ Q.push(fn); if (!busyT) next(); };
     var push = function(tx){ run(function(){ show(null, tx, true); }); };
-    var calm = function(){ try { var f = document.getElementById('hl-f'), w = f.contentWindow, pth = w.location.pathname + w.location.search; if (document.getElementById('hl-sp') || document.getElementById('hl-story') || document.getElementById('hl-tour')) return false; var cd = w.document; if (cd.getElementById('hl-aip') || cd.getElementById('hl-tour')) return false; var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].getClientRects().length) return false; } if (/Main|Mapa|Carta/.test(pth)) return true; if (/Quiz/.test(pth) && w.location.hash === '#words' && cd.querySelector('.vw-bagw')) return true; return false; } catch(e){ return false; } }; /* QA 2026-12-16: AI notices wait for a calm screen (not during a game, story, tour or another banner) */var next = function(){ if (!Q.length) { busyT = 0; return; } if (!calm()) { busyT = setTimeout(next, 1500); return; } var fn = Q.shift(); fn(); busyT = setTimeout(next, 4300); };
+    var calm = function(){ try { var f = document.getElementById('hl-f'), w = f.contentWindow, pth = w.location.pathname + w.location.search; if (document.getElementById('hl-sp') || document.getElementById('hl-story') || document.getElementById('hl-tour')) return false; var cd = w.document; if (cd.getElementById('hl-aip') || cd.getElementById('hl-tour')) return false; var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].getClientRects().length) return false; } if (/Main|Mapa|Carta/.test(pth)) return true; if (/Quiz/.test(pth) && w.location.hash === '#words' && cd.querySelector('.vw-bagw')) return true; return false; } catch(e){ return false; } }; /* QA 2026-12-16: AI notices wait for a calm screen (not during a game, story, tour or another banner) */var next = function(){ if (!Q.length) { busyT = 0; return; } if (!calm()) { busyT = setTimeout(next, 1500); return; } var fn = Q.shift(); fn(); busyT = setTimeout(next, 7200); };
     var once = function(key, val){ var A = J('yoolmi-ai-alert') || {}; if (A[key] === val) return false; A[key] = val; try { LS.setItem('yoolmi-ai-alert', JSON.stringify(A)); } catch(e){} return true; };
     var KN = { book: ['그림책', 'los libros'], quiz: ['퀴즈 텃밭', 'el huerto'], sent: ['레시피 연구', 'el laboratorio'], biz: ['카페 영업', 'el café'], vocab: ['단어 탐험', 'las palabras'], write: ['글자 쓰기', 'la escritura'] };
     var MSG = {
@@ -603,6 +603,6 @@ noZoom(document);
     b.onclick = function(){ try { (W.__hlGo || function(u){ document.getElementById('hl-f').contentWindow.location.replace(u); })('Main.dc.html'); } catch(e){} };
     cd.body.appendChild(b); requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.transform = 'translate(-50%,0)'; }); });
     try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){}
-    setTimeout(function(){ b.style.transform = 'translate(-50%,-140%)'; setTimeout(function(){ b.remove(); }, 500); }, 3200);
+    setTimeout(function(){ b.style.transform = 'translate(-50%,-140%)'; setTimeout(function(){ b.remove(); }, 500); }, 5600);
   } catch(e){} }, 600);
 })();
