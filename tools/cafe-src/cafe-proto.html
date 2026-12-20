@@ -689,7 +689,7 @@ function Cafe(root,mode){
  const bonus=()=>setOn('beach')?10:0;
  /* 테이블을 늘려도 손님 수는 그대로, 대신 기다려 주는 시간이 늘어남 (owner 2026-12-13) */
 /* owner 2026-12-20 카페 단계마다 다르게: 손님 5·6·7명, 작은 가게는 쉬운 메뉴 위주·보통 손님만, 아늑한 카페부터 큰손·단골·직원, 소문난 카페는 특별 손님 더 자주·진열대 3칸 */
-const nGuests=()=>Math.max(3,4+lvOf()+(S.open&&S.dt?S.dt.g:0));
+const nGuests=()=>S.helping?3:Math.max(3,4+lvOf()+(S.open&&S.dt?S.dt.g:0));
 const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>(lvOf()<2?.5:1)*Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+(S.open&&S.dt&&S.dt.big?S.dt.big:0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);if(lvOf()<2){w[1]=0;w[2]=0}const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
