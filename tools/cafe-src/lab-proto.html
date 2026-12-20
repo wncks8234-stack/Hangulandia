@@ -592,7 +592,7 @@ button{font-family:inherit;color:inherit}
 
 /* 잠긴 기계: 자물쇠 배지 + 누르면 덜컹·조건 강조 (2026-12-17 시안 A) */
 .pim{position:relative;display:flex;align-items:flex-end;height:min(210px,92%);max-width:52%;flex:none;z-index:1}
-.pim img{height:100%!important;max-width:100%!important}
+.pim>img:first-child{height:100%!important;max-width:100%!important}
 .plk{position:absolute;left:50%;top:42%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,251,243,.92);border:2px solid #9FB4BF;display:grid;place-items:center;z-index:2}
 .psh.lk{cursor:default}
 .psh.nope .pim{animation:pkNo .5s ease}.psh.nope .plk{animation:pkLk .5s ease}
@@ -1037,6 +1037,9 @@ button{font-family:inherit;color:inherit}
 .hb.nl .lev.c2:not(.no):not(.pull) .lvk{animation:lvh 1.8s ease-in-out infinite}
 .hb.nl .lev.c2.pull .lvk,.hb.nl .lev.c2.dn .lvk{animation:none!important;transform:translateY(24px)}
 @media (max-height:760px){.hb.nl .lev.c2{height:62px!important}.hb.nl .lev.c2 .lvs{height:40px}}
+
+/* 기계 고르기: 선반 기계도 새 기계 그림 + 홀로그램 메뉴 (owner 2026-12-20) */
+.pim .pho{position:absolute;z-index:1;width:auto!important;max-width:none!important;translate:-50% 0;object-fit:contain;pointer-events:none;filter:saturate(0) sepia(1) hue-rotate(150deg) saturate(2.2) brightness(1.12);opacity:.78;-webkit-mask-image:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.55) 2px 4px);mask-image:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.55) 2px 4px)}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -1150,16 +1153,17 @@ function plugIn(hb,t0,prevD){const on=hb.querySelector('.nmi.on'),cp=hb.querySel
   if(lkb){lkb.classList.remove('wt')}
   setTimeout(()=>{S.busy=0},1100)},t0+1600)}
 /* 기계 고르기: 기계는 제자리, 대신 살아 있는 느낌 (owner 2026-12-20) — 주스·오븐 링에 빛이 돌고, 오븐 창이 숨 쉬고, 케이크 화면이 깜빡여요 */
-var PKE={ju:{w:236,h:360,r:[[118.5,111.5,117,26,-11.6,3.2]]},ck:{w:301,h:360,r:[[149,49,61,15,-10,2.4]]},ca:{w:217,h:360,r:[]}};
+var PKE={ju:{w:688,h:980,r:[[341.9,377.6,331,68,-8,3.2,13]]},ck:{w:635,h:677,r:[]},ca:{w:632,h:942,r:[]}},PHO={ju:[47,48.4,31.4],ck:[42.5,27.3,25.4],ca:[50,33.7,31.4]};
 function pkFxHtml(k){const E=PKE[k];if(!E)return '';let h=`<svg class="pfx" viewBox="0 0 ${E.w} ${E.h}" preserveAspectRatio="none" aria-hidden="true" data-k="${k}"></svg>`;
- if(k==='ck')h+=`<i class="pfo" style="left:${(27/E.w*100).toFixed(1)}%;top:${(142/E.h*100).toFixed(1)}%;width:${(182/E.w*100).toFixed(1)}%;height:${(182/E.h*100).toFixed(1)}%"></i><i class="pfd" style="left:${(226/E.w*100).toFixed(1)}%;top:${(172/E.h*100).toFixed(1)}%;width:${(42/E.w*100).toFixed(1)}%;height:${(31/E.h*100).toFixed(1)}%"></i>`;
- if(k==='ca')h+=`<i class="pfd ca" style="left:${(71/E.w*100).toFixed(1)}%;top:${(43/E.h*100).toFixed(1)}%;width:${(78/E.w*100).toFixed(1)}%;height:${(41/E.h*100).toFixed(1)}%"><b></b></i><i class="pfb" style="left:15.2%;top:45.5%"></i><i class="pfb" style="left:83.4%;top:45.5%"></i>`;
+ if(k==='ck')h+=`<i class="pfo" style="left:14.6%;top:34.6%;width:55.7%;height:52.3%"></i><i class="pfd" style="left:75.4%;top:43.6%;width:14.2%;height:10.6%"></i>`;
+ if(k==='ca')h+=`<i class="pfd ca" style="left:31.8%;top:11.7%;width:36.1%;height:12.4%"><b></b></i>`;
+ const ph=PHO[k];h+=`<img class="pho" src="${mi(k,1)}" alt="" style="left:${ph[0]}%;bottom:${ph[1]}%;height:${ph[2]}%">`;
  return h}
 var __pkOn=0,__pkTh=0;function pkFx(){if(__pkOn||matchMedia('(prefers-reduced-motion: reduce)').matches)return;__pkOn=1;let t0=performance.now(),th=__pkTh,idle=0;
  const P=(e,a)=>{const [cx,cy,rx,ry,tl]=e,T=tl*Math.PI/180,x=rx*Math.cos(a),y=ry*Math.sin(a);return [cx+x*Math.cos(T)-y*Math.sin(T),cy+x*Math.sin(T)+y*Math.cos(T)]};
  const seg=(e,a0,a1)=>{let d='';for(let i=0;i<=10;i++){const q=P(e,a0+(a1-a0)*i/10);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}return d};
  const loop=t=>{try{loopB(t)}catch(e){__pkOn=0}};const loopB=t=>{const svs=[...document.querySelectorAll('.pk3 .pfx')];if(!svs.length){if(++idle>30){__pkOn=0;__pkTh=th;return}requestAnimationFrame(loop);return}idle=0;const dt=Math.min(.05,(t-t0)/1000);t0=t;th+=dt;
-  svs.forEach(sv=>{const E=PKE[sv.dataset.k];let h='';E.r.forEach(e=>{const sp=e[5];[0,Math.PI].forEach(o=>{const a=th*sp+o,fr=Math.sin(a)>0,op=fr?1:.35,w=e[2]>80?4.4:3.2;const dd=seg(e,a-.7,a);h+=`<g opacity="${op}"><path d="${dd}" fill="none" stroke="#1FC3DF" stroke-width="${w*1.6}" stroke-linecap="round" opacity=".75"/><path d="${dd}" fill="none" stroke="#FFFFFF" stroke-width="${w*.7}" stroke-linecap="round"/>`;const q=P(e,a);h+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${w*1.5}" fill="#FFFFFF" stroke="#1FC3DF" stroke-width="${w*.6}"/></g>`})});sv.innerHTML=h});
+  svs.forEach(sv=>{const E=PKE[sv.dataset.k];let h='';E.r.forEach(e=>{const sp=e[5],w0=e[6]||4;[0,Math.PI].forEach(o=>{const a=th*sp+o,fr=Math.sin(a)>0,op=fr?1:.35,w=w0;const dd=seg(e,a-.7,a);h+=`<g opacity="${op}"><path d="${dd}" fill="none" stroke="#1FC3DF" stroke-width="${w*1.6}" stroke-linecap="round" opacity=".75"/><path d="${dd}" fill="none" stroke="#FFFFFF" stroke-width="${w*.7}" stroke-linecap="round"/>`;const q=P(e,a);h+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${w*1.5}" fill="#FFFFFF" stroke="#1FC3DF" stroke-width="${w*.6}"/></g>`})});sv.innerHTML=h});
   requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 function nPipes(force){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if(!sv)return;if(!force&&(hb.__wait||(sv.__drawn&&hb.classList.contains('build'))))return;const m=hb.querySelector('.nmi.on .nci')||hb.querySelector('.nmi .nci'),bk=m,cp=hb.querySelector('.ncap');if(!m||!cp)return;
  if(!cp.offsetHeight||!m.offsetHeight){setTimeout(nPipes,80);return}
