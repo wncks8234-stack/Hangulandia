@@ -538,8 +538,12 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .it .ds,#cafe .fx span{line-height:1.35}#cafe .spd b .esi{font-size:11px!important}
 #cafe.v .area{justify-content:flex-end}#cafe.v .area .dock{margin-top:0}
 #cafe.v:has(.sheet.on:not(.qzs)) .room{transform:translateY(-44px)!important}
-#cafe.h .sheet:has(.fridge) .fi{width:84px;padding:4px 4px 6px}#cafe.h .sheet:has(.fridge) .fi img{width:32px;height:32px}#cafe.h .sheet:has(.fridge) .row2{padding-top:6px}#cafe.h .sheet:has(.fridge) .fi .gauge,#cafe.h .sheet:has(.fridge) .adds{display:none}
+#cafe.h .sheet:has(.fridge) .fi{width:auto;padding:4px 4px 6px}#cafe.h .sheet:has(.fridge) .fi img{width:32px;height:32px}#cafe.h .sheet:has(.fridge) .row2{padding-top:6px}#cafe.h .sheet:has(.fridge) .fi .gauge,#cafe.h .sheet:has(.fridge) .adds{display:none}
 @media (max-height:700px){#cafe.v .sheet{top:190px}#cafe.v:has(.sheet.on:not(.qzs)) .room{transform:translateY(-70px) scale(.85)!important}}
+/* owner 2026-12-20: 냉장고에는 메뉴만, 안내 문구는 제목 오른쪽. 칸이 줄을 꽉 채우고, 가로 화면도 같은 방식(칸 작게) */
+#cafe .sheet:has(.fridge) .shd h3{flex:none}#cafe .shm{flex:1;font-size:13px;font-weight:700;color:#7A5A44;line-height:1.3}#cafe .shm .es{font-size:11.5px!important;font-weight:500}
+#cafe .sheet:has(.fridge) .row2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);overflow-x:auto}#cafe .sheet:has(.fridge) .fi{width:auto}
+#cafe.h .sheet:has(.fridge) .row2{grid-auto-columns:minmax(84px,1fr)}
 #lab{width:390px;height:var(--app-h,844px);border-radius:32px;overflow:hidden;position:relative;background:#FBF3E7;user-select:none}
 /* top bar */
 #lab .hud{position:relative;z-index:5;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px;background:#FCF4E9}
@@ -2118,8 +2122,8 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
     <span class="stock">${!m.ok?'연구 전':out?'재고 없음':keep?'직원이 관리':`재고 ${m.sk}`}</span>
     ${m.ok&&!out&&!keep?`<span class="gauge"><i class="${lv<=.25?'low':''}" style="width:${lv*100}%"></i></span>`:''}
     ${!m.ok||out?`<button class="go">${!m.ok?'연구하러 가기':'재료 채우기'}</button>`:''}</div>`};
-  sheet.innerHTML=`<div class="shd"><h3>우리 냉장고</h3><button class="x">✕</button></div>
-  <div class="fridge"><div class="memo">팔고 싶은 메뉴를 골라요<br><small>재고가 0이면 연구소에서 채워요</small></div>
+  sheet.innerHTML=`<div class="shd"><h3>우리 냉장고</h3><span class="shm">팔고 싶은 메뉴를 골라요<i class="es">Elige qué vender · 재고가 0이면 연구소에서 채워요</i></span><button class="x">✕</button></div>
+  <div class="fridge">
    ${groups.map(([k,n,t])=>{const items=MENU.filter(m=>m.id.startsWith(k));return `<div class="shelf"><div class="sh">${n} · ${t}</div><div class="row2">${items.length?items.map(cell).join(''):`<div class="fi lock"><span class="stock">아직 레시피가 없어요</span></div>`}</div></div>`}).join('')}
   </div>
   ${STAFF.some(d=>d.menu&&S.staff[d.id])?`<div class="spdr"><div class="spdh">오늘의 알바생<i class="esi">Ayudantes</i><small>쉬게 하면 그 음료는 내가 직접 만들어요 · Si descansan, lo preparas tú</small></div><div class="stts">${STAFF.filter(d=>d.menu&&S.staff[d.id]).map(d=>{const n=d.id==='juice'?'다람쥐':'여우',off=(S.stOff||{})[d.id];return `<button class="stt sti ${off?'':'on'}" data-st="${d.id}" data-n="${n}"><img src="media/cf-${d.k}_0.webp" alt=""><span>${n} ${off?'쉬는 중 · Descansa':'일하는 중 · Trabaja'}</span></button>`}).join('')}</div></div>`:''}
