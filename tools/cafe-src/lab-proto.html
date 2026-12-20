@@ -883,6 +883,13 @@ button{font-family:inherit;color:inherit}
 @keyframes moPl{0%,100%{opacity:.78;scale:.96}50%{opacity:1;scale:1.04}}
 .ncap.nmc.on>.mopl{animation-duration:.9s}
 @media (prefers-reduced-motion:reduce){.ncap.nmc>.mopl{animation:none}}
+
+/* 케이크 팔: 평소에는 머리 안으로 올라가 있어 홀로그램을 가리지 않음. 만들 때만 내려옴 (owner 2026-12-20) */
+.ncap.nmc>.mca{transform:translateY(-17%);clip-path:inset(44% 0 0 0)}
+.ncap.nmc>.mca.hello{animation:mcaH2 .9s ease}
+.ncap.nmc>.mca.work{animation:mcaW2 2.2s ease-in-out}
+@keyframes mcaH2{0%,100%{transform:translateY(-17%);clip-path:inset(44% 0 0 0)}45%{transform:translateY(-12%) rotate(-1.5deg);clip-path:inset(39% 0 0 0)}}
+@keyframes mcaW2{0%,100%{transform:translateY(-17%);clip-path:inset(44% 0 0 0)}25%,80%{transform:translateY(4%);clip-path:inset(23% 0 0 0)}40%{transform:translateY(4%) translateX(-2%);clip-path:inset(23% 0 0 0)}55%{transform:translateY(4%) translateX(2%);clip-path:inset(23% 0 0 0)}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
