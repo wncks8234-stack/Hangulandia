@@ -557,7 +557,7 @@ const GUESTS=[{k:'sq',name:'다람쥐 학생',coin:3,t:0,r:1},{k:'duck',name:'�
 /* 12/16: 그림이 없는 손님 동작(부엉이 _4·_5 등)은 서 있는 그림으로 */
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/_[1-5]\.webp$/.test(t.src)&&!t.dataset.fb){t.dataset.fb=1;t.src=t.src.replace(/_[1-5]\.webp$/,'_0.webp')}},true);
 /* owner 2026-12-20 걷기 4칸 그림이 있는 손님 (강아지·큰손 다람쥐는 아직 2칸) */
-const WF4=new Set(['sq','duck','panda','ham','peng','fox','cat','bear','owl','ym']);
+const WF4=new Set(['sq','duck','panda','ham','peng','fox','cat','bear','owl','ym','dg','bs']);
 const YQ=[
  {q:'어제 친구를 만나__ 영화를 봤어요.',es:'Ayer me encontré con un amigo y (allí) vimos una película.',o:['서','고','면','니까'],a:'서',x:'-아서/어서: 앞의 일이 있어야 뒤의 일이 이어질 때 (만나서 → 같이 봤어요).'},
  {q:'할머니께서 방에 __.',es:'La abuela está en la habitación.',o:['계세요','있어요','있으세요','있다'],a:'계세요',x:'사람이 "있다"의 높임말은 "계시다"예요. "있으세요"는 물건이나 시간이 있을 때.'},
@@ -865,7 +865,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
  /* 12/20 방 규칙: 걷는 동안에도 매 순간 발 위치(y)로 앞뒤를 정함. 시작·끝 중 큰 값으로 두면 테이블·손님 앞에 겹쳐 보였음 */
  (function dz(){try{const H=room.clientHeight||1;room.querySelectorAll('.sp.walk,.sp.tw').forEach(e=>{if(e._zfix)return;const y=parseFloat(getComputedStyle(e).top)/H*100;if(y>0)e.style.zIndex=Math.round(y)*3+5})}catch(z){}requestAnimationFrame(dz)})();
  /* owner 2026-12-20 토순이 깡충 그림(기본·바리스타·제빵사·한복·우비·딸기). 쟁반·따르기 중이면 그대로 */
- const HOPC=new Set(['barista','baker','hanbok','rain','berry']),tHop=()=>{const c=S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth];return !c?'a/t_hop.webp':HOPC.has(c)?`a/t_hop-${c}.webp`:''};
+ const HOPC=new Set(['barista','baker','hanbok','rain','berry','astro','candy','tkd','school','bearpj','wizard','detective','soccer','poncho','painter']),tHop=()=>{const c=S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth];return !c?'a/t_hop.webp':HOPC.has(c)?`a/t_hop-${c}.webp`:''};
  function tosHop(on){const im=tos.querySelector('img');if(on){tos.classList.add('hop');const h=tHop();if(h&&/t_idle/.test(im.src))im.src=h}else{tos.classList.remove('hop');if(/t_hop/.test(im.src))im.src=tSrc('idle')}}
  setTimeout(()=>{const P=[...WF4].flatMap(k=>[1,2,3,4].map(i=>`a/${k}_w${i}.webp`));P.push('a/t_hop.webp');HOPC.forEach(c=>P.push(`a/t_hop-${c}.webp`));P.forEach(s=>{const i=new Image();i.src=s})},2500);
  const staffEl={};STAFF.forEach(d=>{staffEl[d.id]=sprite(`a/${d.k}_0.webp`,d.x,d.y,CH,d.id==='server'?Math.round(d.y)*3+4:110);staffEl[d.id].style.display='none';});staffEl.cookie.style.visibility='hidden';/* owner 2026-12-13: 여우는 매장에 안 보임 (효과만) */
@@ -1000,7 +1000,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
    ${!mine.length?`<div class="it" style="grid-column:1/-1"><div class="ds">아직 가진 ${SK(k).name}이(가) 없어요. 뽑기에서 뽑아 보세요</div></div>`:''}</div>`}
  /* owner 2026-12-16: 상점은 캡슐 뽑기 (12/13 결정). 소품 50 · 가구 80 · 벽지·바닥 120 · 토순이 옷 100(그림 오면 열림). 등급 보통 70 · 희귀 25 · 특별 5 (테마 가격 mul 기준), 카페 단계에서 열린 테마만, 중복은 절반 돌려줌. 코인은 진짜 돈으로 못 삼. */
  const GM=CW.items.gacha;
- const GG={n:{t:'보통',c:'#B8A48E',r:'rgba(255,240,220,.55)',w:70},r:{t:'희귀',c:'#6FA8DC',r:'rgba(170,214,255,.6)',w:25},s:{t:'특별',c:'#E7A93B',r:'rgba(255,214,120,.75)',w:5}};
+ const GG={n:{t:'보통',c:'#B8A48E',r:'rgba(255,240,220,.55)',w:50},r:{t:'희귀',c:'#6FA8DC',r:'rgba(170,214,255,.6)',w:40},s:{t:'특별',c:'#E7A93B',r:'rgba(255,214,120,.75)',w:10}};
  const gGrade=t=>TH(t).mul<=1.1?'n':TH(t).mul<=1.3?'r':'s';
  function gRoll(m){const by={n:[],r:[],s:[]};m.slots.forEach(k=>TS(k).filter(t=>t.lv<=lvOf()).forEach(t=>{if(XP[k]&&!XP[k][t.id])return;by[gGrade(t.id)].push([k,t.id])}));
   const gs=Object.keys(by).filter(g=>by[g].length),tot=gs.reduce((a,g)=>a+GG[g].w,0);let r=Math.random()*tot,g=gs[gs.length-1];for(const x of gs){if((r-=GG[x].w)<0){g=x;break}}
