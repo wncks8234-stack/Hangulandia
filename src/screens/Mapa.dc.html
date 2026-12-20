@@ -461,6 +461,7 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
     'g-r3': [['tiger', .2, .67, .18, 0], ['cat', .62, .66, .13, 0]],
     'g-r4': [['cat', .33, .68, .12, 0], ['egret', .14, .63, .12, 0]]
   };
+  var BIG = {"s-w2": ["1", "ㄱ ㄴ ㄷ · ㅏ ㅓ ㅗ"], "s-w3": ["2", "ㄲ ㄸ · ㅐ ㅘ"], "s-w1": ["3", "밥 · 꽃 · 닭"], "s-w4": ["4", "약국 · 메뉴판"], "p-w1": ["1–2", "저는 소피아예요"], "p-w2": ["3–4", "오늘은 맑아요"], "p-w3": ["5–6", "아메리카노 주세요"], "p-top": ["7–8", "한국에 가고 싶어요"], "g-r1": ["1", "은/는 · 이/가 · 을/를"], "g-r2": ["2–3", "예쁜 꽃이 활짝 피었어요"], "g-r3": ["4–5", "비가 와서 집에 있어요"], "g-r4": ["6–8", "할머니께서 진지를 드세요"]};
   var VL = [[1, .18, .64, .2], [3, .62, .60, .19], [5, .38, .62, .19], [8, .50, .84, .24]];
   var src = function (a) { return 'media/end-' + (a.indexOf('vil-') === 0 ? a : (a.indexOf('-') < 0 ? 'an2-' + a : 'an-' + a)) + '.webp'; };
   var CSS = '#hl-ending{position:fixed;inset:0;z-index:400;overflow:hidden;background:#EAF2D6;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;-webkit-user-select:none;user-select:none;cursor:pointer}'
@@ -470,10 +471,10 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
     + '.hl-ea{position:absolute;transform:translate(-50%,-100%) scale(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:2}'
     + '.hl-ea.on{transform:translate(-50%,-100%) scale(1)}'
     + '.hl-ea img{display:block;width:100%;height:auto}.hl-ea.amb.on img{animation:hlAmb 3.2s ease-in-out infinite}.hl-ea.amb:nth-of-type(odd).on img{animation-duration:3.9s;animation-delay:-1.2s}@keyframes hlAmb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}@media (prefers-reduced-motion:reduce){.hl-ea.amb.on img{animation:none}}'
-    + '#hl-ending .bub{position:absolute;left:50%;transform:translateX(-50%);width:min(300px,84%);box-sizing:border-box;background:#FFFBF3;border:2px solid #8A766B;border-radius:18px;padding:12px 16px;text-align:center;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;opacity:0;transition:opacity .35s;z-index:3}'
+    + '#hl-ending .bub{position:absolute;left:50%;transform:translate(-50%,10px) scale(.96);width:min(330px,88%);box-sizing:border-box;background:#FFFBF3;border:2.5px solid #8A766B;border-radius:22px;padding:0 0 14px;overflow:hidden;text-align:center;font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1);z-index:3}#hl-ending .bub.on{transform:translate(-50%,0) scale(1)}#hl-ending .bub .bk{display:block;padding:7px 12px;font-size:13px;font-weight:700;color:#fff;letter-spacing:.3px}#hl-ending .bub .bg{display:block;margin:12px 14px 6px;padding:8px 6px;border-radius:14px;font-size:27px;line-height:1.25;font-weight:700}#hl-ending .bub .bt{display:block;padding:0 16px;color:#3F3129}@media (max-height:640px){#hl-ending .bub .bg{font-size:22px;margin-top:8px}#hl-ending .bub{font-size:14.5px}}'
     + '#hl-ending .bub.on{opacity:1}'
     + '#hl-ending .bub small{display:block;margin-top:6px;font-size:12.5px;color:#8A766B}'
-    + '#hl-ending .lvl{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 20px);transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:rgba(255,251,243,.9);font-size:16px;font-weight:700;white-space:nowrap;z-index:3;transition:opacity .4s}'
+    + '#hl-ending .lvl{display:none;position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 20px);transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:rgba(255,251,243,.9);font-size:16px;font-weight:700;white-space:nowrap;z-index:3;transition:opacity .4s}'
     + '#hl-ending .dots{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);display:flex;gap:6px;z-index:3}'
     + '#hl-ending .dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,251,243,.6);transition:width .2s,background .2s}'
     + '#hl-ending .dots i.on{width:18px;background:#FFFBF3}'
@@ -535,7 +536,8 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
       setTimeout(function () { a.classList.add('on'); }, 700);
       (EX[q[0]] || []).forEach(function (x, k) { var e = animal(sc, x[0], x[1], x[2], x[3] * 1.3); e.classList.add('amb'); setTimeout(function () { e.classList.add('on'); }, 1050 + k * 260); });
       setTimeout(function () {
-        bub.innerHTML = T(q[5], q[6]) + '<small>' + T('눌러서 계속', 'Toca para seguir') + '</small>';
+        var LVK = q[0].charAt(0), LC = { s: ['#C8901E', '#FFF4D2', '씨앗 들판', 'Campo de semillas'], p: ['#3F8A50', '#E8F5E3', '새싹 숲', 'Bosque de brotes'], g: ['#B9567A', '#FCE8EF', '꽃잎 마을', 'Pueblo de pétalos'] }[LVK], BG = BIG[q[0]] || ['', ''];
+        bub.innerHTML = '<span class="bk" style="background:' + LC[0] + '">' + T(LC[2] + ' · 챕터 ' + BG[0], LC[3] + ' · Cap. ' + BG[0]) + '</span><span class="bg" style="background:' + LC[1] + ';color:' + LC[0] + (/[ㄱ-ㅣ]/.test(BG[1]) ? ';font-family:Noto Sans KR,Apple SD Gothic Neo,sans-serif;font-weight:800;word-spacing:4px' : '') + '">' + BG[1] + '</span><span class="bt">' + T(q[5], q[6]) + '</span><small>' + T('눌러서 계속', 'Toca para seguir') + '</small>';
         bub.style.top = q[3] > .45 ? 'calc(env(safe-area-inset-top) + 74px)' : 'auto';
         bub.style.bottom = q[3] > .45 ? 'auto' : 'calc(env(safe-area-inset-bottom) + 48px)';
         bub.classList.add('on');
