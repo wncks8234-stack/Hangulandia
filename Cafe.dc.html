@@ -1184,6 +1184,19 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .hb.nl .lev.c2{padding-left:25%!important}
 /* 주스 링이 기계 밖으로 나가도 잘리지 않게 (owner 12-20) */
 #lab .mjrb,#lab .mjrf,#lab .mjrb svg,#lab .mjrf svg{overflow:visible!important}
+/* 연구·냉장고 게이지: 기계 오른쪽 세로 막대 (owner 2026-12-20) */
+#lab .nmw{position:relative}
+#lab .ngau{position:absolute;z-index:6;left:calc(50% + var(--cw,220px)/2 + 10px);bottom:calc(var(--ch,300px)*.16);width:38px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;color:#2F4A52;pointer-events:none}
+#lab .ngl{font-size:11px;font-weight:700;color:#4F6B7A;white-space:nowrap}
+#lab .ngt{position:relative;width:24px;height:calc(var(--ch,300px)*.34);min-height:84px;max-height:150px;box-sizing:border-box;border:2.5px solid #4F6B7A;border-radius:12px;background:rgba(255,255,255,.75);overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:3px}
+#lab .ngau.rs .ngt i{flex:1;border-radius:5px;background:#D7E6EA;transition:background .4s}
+#lab .ngau.rs .ngt i.on{background:#4FD8EE;box-shadow:0 0 6px #9FF3FF}
+#lab .ngau.fr .ngt{padding:0}
+#lab .ngau.fr .ngt i{position:absolute;left:0;right:0;bottom:0;background:var(--q);border-top:2px solid rgba(255,255,255,.7);transition:height .6s}
+#lab .ngau.fr .ngt:after{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:3px;border-radius:2px;background:rgba(255,255,255,.7)}
+#lab .ngv{font-size:15px;line-height:1;font-weight:700;color:#2F4A52}#lab .ngv small{font-size:11px;color:#6B8A94;font-weight:600}
+#lab .ngd{font-size:10px;color:#6B8A94;white-space:nowrap;font-weight:600}
+#lab .nl.c2.build .ngau{opacity:0;animation:bdIn .4s 3.1s forwards}
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FDF6EA;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px;box-sizing:border-box;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -1988,13 +2001,12 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
   const MCH={ju:{img:'media/cf-lab-mj-body.webp',ar:'640/994',x:47.3,b:48.5,h:31},ck:{img:'media/cf-lab-mo-body.webp',ar:'640/687',x:42.7,b:30.5,h:27},ca:{img:'media/cf-lab-mc-body.webp',ar:'640/954',x:50,b:34,h:31}}[S.mac];
  const sub=hd?T('히든 메뉴','Menú oculto')+' · '+HK[id][ko?0:1]:T(DN[r.d],['','Fácil','Normal'][r.d])+' · '+KES[S.mac][ko?0:1];
  const LI=lk?lockInfo(r):null;const stt=lk?'':r.mast?`<div class="nsv">${T('냉장고','Nevera')} <b>${r.stock}/${MAX[r.d]}</b></div><div class="nsv">${T('오늘 생산','Hoy')} <b>${r.pr|0}/${PLIM(r)}</b></div>`:`<div class="nsv">${T('연구','Investigación')} <b>${LPT(r)}/3</b></div>`;
- const nmr=nm(r);
-  const stt2=lk?'':r.mast?`${T('냉장고','Nevera')} <b>${r.stock}/${MAX[r.d]}</b> · ${T('오늘','Hoy')} <b>${r.pr|0}/${PLIM(r)}</b>`:`${T('연구','Investigación')} <b>${LPT(r)}/3</b>`;
+ const nmr=nm(r);const LQ={ju:'#F4A24A',ck:'#E8B66A',ca:'#F48FB1'}[S.mac];const gau=lk?'':r.mast?`<div class="ngau fr" style="--q:${LQ}" aria-label="${T('냉장고','Nevera')} ${r.stock}/${MAX[r.d]}"><span class="ngl">${T('냉장고','Nevera')}</span><span class="ngt"><i style="height:${Math.min(100,Math.round(r.stock/MAX[r.d]*100))}%"></i></span><b class="ngv">${r.stock}<small>/${MAX[r.d]}</small></b><span class="ngd">${T('오늘','Hoy')} ${r.pr|0}/${PLIM(r)}</span></div>`:`<div class="ngau rs" aria-label="${T('연구','Investigación')} ${LPT(r)}/3"><span class="ngl">${T('연구','Investig.')}</span><span class="ngt">${[2,1,0].map(k=>`<i class="${k<LPT(r)?'on':''}"></i>`).join('')}</span><b class="ngv">${LPT(r)}<small>/3</small></b></div>`;
   P.innerHTML=hud+`<div class="hb nl c2 ${S.anim==='in'?'in':''}"><svg class="npipe"></svg>
    <div class="nhd"><img src="media/cf-lab-supply.webp" alt=""><b class="nhc" aria-label="${T('보유 당근','Zanahorias')} ${S.carrots}"><img src="media/cf-v-carrot.webp" alt=""><span>${S.carrots}</span></b></div>
    <div class="nmis c2">${items}</div>
-   <div class="nstg"><div class="nunit c2"><div class="nmw"><div class="ncap nmc m-${S.mac} ${lk?'lk':''}" data-ar="${MCH.ar}"><i class="nsk"><b></b></i>${S.mac==='ju'?'<svg class="mjr mjrb" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}<img class="nmb" src="${MCH.img}" alt="${MES[S.mac][ko?0:1]}">${S.mac==='ck'?'<i class="mog"></i>':''}<img class="ncm ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="${nmr}" style="--x:${MCH.x}%;--b:${MCH.b}%;--h:${MCH.h}%">${lk?`<i class="ncl big">${LKI}</i>`:''}${S.mac==='ju'?'<img class="mjs" src="media/cf-lab-mj-stream.webp" alt=""><svg class="mjr mjrf" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}${S.mac==='ca'?'<img class="mca" src="media/cf-lab-mc-arm.webp" alt="">':''}</div></div>
-    <div class="ninfo2"><b>${nmr}</b><span class="n2s">${sub}</span>${hd?'':`<span class="ngi">${GP(r).map(g=>`<img src="media/cf-lab-gi-${g}.webp" alt="">`).join('')}</span>`}${stt2?`<span class="n2t">${stt2}</span>`:''}</div>
+   <div class="nstg"><div class="nunit c2"><div class="nmw">${gau}<div class="ncap nmc m-${S.mac} ${lk?'lk':''}" data-ar="${MCH.ar}"><i class="nsk"><b></b></i>${S.mac==='ju'?'<svg class="mjr mjrb" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}<img class="nmb" src="${MCH.img}" alt="${MES[S.mac][ko?0:1]}">${S.mac==='ck'?'<i class="mog"></i>':''}<img class="ncm ${lk?'lk':''}" src="${mi(r.k,r.d)}" alt="${nmr}" style="--x:${MCH.x}%;--b:${MCH.b}%;--h:${MCH.h}%">${lk?`<i class="ncl big">${LKI}</i>`:''}${S.mac==='ju'?'<img class="mjs" src="media/cf-lab-mj-stream.webp" alt=""><svg class="mjr mjrf" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>':''}${S.mac==='ca'?'<img class="mca" src="media/cf-lab-mc-arm.webp" alt="">':''}</div></div>
+    <div class="ninfo2"><b>${nmr}</b><span class="n2s">${sub}</span>${hd?'':`<span class="ngi">${GP(r).map(g=>`<img src="media/cf-lab-gi-${g}.webp" alt="">`).join('')}</span>`}</div>
     <div class="nbot"><button class="nbk" aria-label="${T('다른 기계 고르기','Elegir otra máquina')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${T('다른 기계','Máquinas')}</button><button class="lev c2 ${can?'':'no'}" aria-label="${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}"><span class="lvs"><i class="lvk"></i></span><span class="lvt">${lk?`<span class="lvlk"><em>🔒 ${LI.t}</em>${LI.n?`<span class="lvbr"><span class="lvbg"><i style="width:${Math.round(LI.a/LI.n*100)}%"></i></span><b>${LI.a} / ${LI.n}</b></span>`:''}</span>`:dn?T('오늘 생산 끝','Hecho por hoy'):full?T('가득','Llena'):`<span class="lvc"><img src="media/cf-v-carrot.webp" alt="">${cost(r)}</span><b>${r.mast||hd?T('생산하기','Producir'):T('연구하기','Investigar')}</b><small>${T('레버를 내려요','Baja la palanca')}</small>`}</span></button></div></div></div>
    </div>
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
@@ -2034,7 +2046,7 @@ function labFeed(r){const hb=$('.hb.nl.c2'),cap=hb.querySelector('.ncap.nmc'),hd
  setTimeout(()=>{cap.classList.add('on');mcFx(cap,'work')},1950);
  setTimeout(()=>quiz(r),3400)}
 /* 기계 크기: 남은 칸에 비율 그대로 맞춤 */
-function nmFit(){const w=$('.nmw'),c=w&&w.querySelector('.ncap.nmc');if(!c)return;const [a,b]=c.dataset.ar.split('/').map(Number),ar=a/b,H=Math.min(w.clientHeight,w.clientWidth*.86/ar,430)*(c.classList.contains('m-ca')?.78:.9);/* 기계 조금 작게 (owner 12-17) */c.style.setProperty('height',H+'px','important');c.style.setProperty('width',H*ar+'px','important')}
+function nmFit(){const w=$('.nmw'),c=w&&w.querySelector('.ncap.nmc');if(!c)return;const [a,b]=c.dataset.ar.split('/').map(Number),ar=a/b,H=Math.min(w.clientHeight,w.clientWidth*.86/ar,430)*(c.classList.contains('m-ca')?.78:.9);/* 기계 조금 작게 (owner 12-17) */c.style.setProperty('height',H+'px','important');c.style.setProperty('width',H*ar+'px','important');w.style.setProperty('--cw',H*ar+'px');w.style.setProperty('--ch',H+'px')}
 /* 기계 움직임 (2026-12-17): 주스 = 링 궤도(구슬이 앞뒤로) + 주스 줄기, 오븐 = 창 불빛, 케이크 = 로봇 팔 */
 function mcFx(cap,mode){if(!cap)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(cap.classList.contains('m-ju')){const sv=[...cap.querySelectorAll('.mjr')];if(sv.length===2&&!cap.__ring){cap.__ring=1;cap.__sp=.5;const W=734,H=1140,CX=368,CY=440,RX=380,RY=78,TL=-8*Math.PI/180;
