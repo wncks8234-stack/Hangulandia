@@ -135,8 +135,8 @@ cjs = rep(cjs, " function hud(){const L=lvOf();", " function hud(){saveCafe(S);c
 cjs = rep(cjs, "area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');", "")
 cjs = rep(cjs, '<button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button>', '')
 # empty-cafe hint on the idle screen
-cjs = rep(cjs, " function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
-          " function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
+cjs = rep(cjs, " function idle(){S.open=false;S.paused=false;root.classList.remove('playing');S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
+          " function idle(){S.open=false;S.paused=false;root.classList.remove('playing');S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
 # fridge cells: lab instead of demo shortcuts
 cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){toast('마을의 레시피 연구소에서 먼저 연구해요');return}")
 cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){toast('재료가 없어요. 마을의 레시피 연구소에서 만들어요');return}")
@@ -161,7 +161,7 @@ cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?`맞�
 # back button -> app
 cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp('Cafe.dc.html?tab=1')};")
 # settle -> save
-cjs = rep(cjs, " function settle(){S.open=false;S.day++;", " function settle(){S.open=false;S.day++;saveCafe(S);pushClass(S);")
+cjs = rep(cjs, " function settle(early){S.open=false;S.paused=false;if(!early)S.day++;", " function settle(early){S.open=false;S.paused=false;if(!early)S.day++;saveCafe(S);pushClass(S);")
 # portrait only: skip the rotate prompt, start with the loading screen; expose a refresh hook for the lab
 cjs = rep(cjs, "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button>세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('button').onclick=()=>{R.remove();loading()}}",
           "<b>폰을 옆으로 돌려 주세요</b><p>카페는 가로 화면에서 더 크게 보여요<br>Gira tu teléfono</p><button class=\"rgo\">가로로 보기</button><button class=\"rno\">세로로 할게요</button>`;\n  root.appendChild(R);R.querySelector('.rgo').onclick=()=>goLand();R.querySelector('.rno').onclick=()=>{try{LS.setItem('yoolmi-cafe-ori','v')}catch(e){}R.remove();loading()}}")

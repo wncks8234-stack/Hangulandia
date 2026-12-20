@@ -21,6 +21,10 @@ button{font-family:inherit;color:inherit}
 .lv .pb{display:flex;gap:3px}.lv .pb i{width:22px;height:5px;border-radius:9px;background:#F1E2CC}.lv .pb i.on{background:#F2A94A}
 .lv .st svg{width:18px;height:18px}
 .sp1{flex:1}
+/* owner 2026-12-20 영업 중 상단: 단계·우리 반·뒤로 숨기고 일시 정지 + 남은 손님 */
+.pzb,.gleft{display:none}.ph.playing .hud .back,.ph.playing .hud .lv,.ph.playing .hud .clsb{display:none!important}
+.ph.playing .pzb{display:flex;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.78);align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.ph.playing .gleft{display:block;background:rgba(255,255,255,.78);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;color:#5A4A3E;white-space:nowrap}.gleft b{color:#C2563E;font-size:15px}
 .pill-coin{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.78);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:15px}
 .cc{width:24px;height:24px;border-radius:50%;background:url(a/coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}
 .cc:after{content:none}
@@ -381,7 +385,7 @@ button{font-family:inherit;color:inherit}
 .dspi .dim{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}.dspi .dim img{max-width:48px;max-height:48px;object-fit:contain}
 .dtx{display:flex;flex-direction:column;min-width:0;line-height:1.25}.dgr{font-size:10.5px;font-weight:800}.dnm{font-size:12.5px;font-weight:700;color:#4A3628;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dpr{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:#7A4E2C}.dpr .cc{width:14px;height:14px}
 .dspi.sold{opacity:.5;cursor:default}
-.dbuy{text-align:center}.dbuy .dbim{height:110px;display:flex;align-items:center;justify-content:center;margin:2px 0 6px}.dbuy .dbim img{max-height:110px;max-width:150px;object-fit:contain}.dbuy p{margin:4px 0 12px}
+.erl{text-align:center;color:#8A7A6C;font-size:14px;margin:6px 0 10px}.dbuy{text-align:center}.dbuy .dbim{height:110px;display:flex;align-items:center;justify-content:center;margin:2px 0 6px}.dbuy .dbim img{max-height:110px;max-width:150px;object-fit:contain}.dbuy p{margin:4px 0 12px}
 .dbb{display:flex;gap:8px}.dbb button{flex:1;margin:0!important}.dno{border:0;border-radius:999px;background:#F3E8DA;color:#7A5A44;font:inherit;font-weight:700;padding:10px 0;cursor:pointer}
 </style></head>
 <body><div class="in">
@@ -602,7 +606,7 @@ const SVG={lab:'<svg viewBox="0 0 30 30"><path d="M12 4h6M13 4v8l-6 11a3 3 0 0 0
 
 function Cafe(root,mode){
  if(location.hash.includes("rich"))CLS=3;const S={coins:location.hash.includes("rich")?900:80,earned:location.hash==="#rich"?300:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:new Set(['ju1','ck1']),open:false,busy:false,guests:[],res:[],tab:'뽑기',combo:0,retry:[],specialDone:false,staff:{},hints:{},stamps:0};
- root.innerHTML=`<div class="hud"><span class="back">‹</span><div class="lv"><span class="st"></span><div class="bx"><span class="nm"></span><span class="pb"><i></i></span></div></div><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span></div>
+ root.innerHTML=`<div class="hud"><span class="back">‹</span><button class="pzb" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="6.5" y="5" width="3.6" height="14" rx="1.6" fill="#8A6A4E"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.6" fill="#8A6A4E"/></svg></button><span class="gleft"></span><div class="lv"><span class="st"></span><div class="bx"><span class="nm"></span><span class="pb"><i></i></span></div></div><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span></div>
  <div class="room"><div class="rk-base"></div><div class="rk-light"></div><div class="rk-glow g1"></div><div class="rk-glow g2"></div></div><div class="area"></div><div class="sheet"></div><div class="toast"></div><div class="combo"></div>`;
  const $=s=>root.querySelector(s),room=$('.room'),area=$('.area'),sheet=$('.sheet');
  /* owner 2026-12-13: 넓은 화면(태블릿)에서도 방이 왼쪽 위에 붙지 않게, 남는 높이 안에서 키우고 가운데로 */
@@ -664,7 +668,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   e.addEventListener('pointermove',ev=>{if(!st)return;const [x,y]=pos(ev);e.style.left=x+'%';e.style.top=y+'%';e.style.zIndex=Math.round(y*3);e.classList.toggle('bad',!plantOk(x,y))});
   e.addEventListener('pointerup',ev=>{if(!st)return;const [x,y]=pos(ev);if(plantOk(x,y)){S.pp={x,y};window.__cafeSave&&window.__cafeSave();toast('화분을 옮겼어요')}else{e.style.left=st.x0+'%';e.style.top=st.y0+'%';e.style.zIndex=Math.round(st.y0*3);toast('여기에는 놓을 수 없어요')}e.classList.remove('bad');st=null})}
  const slotEl=SLOTS.map(()=>null),markEl=SLOTS.map(s=>{const m=document.createElement('div');m.style.left=s.x+'%';m.style.top=(s.y-3)+'%';m.style.zIndex=3;room.appendChild(m);return m});
- setInterval(()=>{if(S.open&&S.busy&&S.cur&&!S.cur.qdone){const g=S.cur;g.wait+=.5;const r=Math.max(0,1-g.wait/g.max),qb=sheet.querySelector('.qtm i');if(qb){qb.style.width=r*100+'%';qb.parentNode.classList.toggle('low',r<.35)}if(r<=0&&g.onTimeout)g.onTimeout()}
+ setInterval(()=>{if(S.paused)return;if(S.open&&S.busy&&S.cur&&!S.cur.qdone){const g=S.cur;g.wait+=.5;const r=Math.max(0,1-g.wait/g.max),qb=sheet.querySelector('.qtm i');if(qb){qb.style.width=r*100+'%';qb.parentNode.classList.toggle('low',r<.35)}if(r<=0&&g.onTimeout)g.onTimeout()}
   if(!S.open||S.busy)return;S.guests.forEach(g=>{if(!g.pt||g.gone||g.taken)return;g.wait+=.5;const r=1-g.wait/g.max;g.pt.firstChild.style.width=Math.max(0,r*100)+'%';g.pt.classList.toggle('low',r<.35);
   if(r<.35&&!g.warn){g.warn=1;g.el.querySelector('img').src=`a/${g.G.k}_5.webp`}
   if(r<=0)angry(g)})},500);
@@ -708,17 +712,20 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
   ${srow('crown','#FFF0CC',`큰손 손님이 올 확률 <b>${Math.round(o[2]*100)}%</b>`,'큰손 손님은 코인 2배 · 꾸미기를 하면 올라가요',o[2]/.5)}
   ${srow('star','#ECE8FA',`어려운 주문 <b>${Math.round(hardP()*100)}%</b> · 어려운 메뉴일수록 코인이 많아요`,'한옥 카페 세트를 맞추면 올라가요',hardP()/.7)}
   ${sets.length?`<div class="setline">${sets.map(t=>`<span>${t.name} 세트 · ${t.set}</span>`).join('')}</div>`:`<div class="h" style="font-size:11.5px;opacity:.6;margin-top:4px">같은 테마 물건 3개를 놓으면 세트 효과가 생겨요</div>`}</div>`}
- function idle(){S.open=false;S.inShop=false;sheet.classList.remove('on');hud();drawTables();
+ function idle(){S.open=false;S.paused=false;root.classList.remove('playing');S.inShop=false;sheet.classList.remove('on');hud();drawTables();
   area.innerHTML=statsCard()+(0?`<div class="card"><div class="ct">오늘 올 손님</div><div class="odds">${[0,1,2].map(i=>`<div class="od ${i==2?'big':''}"><img src="a/${TIERK[i]}_0.webp"><b>${Math.round(odds()[i]*100)}%</b><span>${TIERN[i]} ${[3,5,10][i]}코인</span></div>`).join('')}</div></div>`:'')+
    `<div class="dock"><button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button><button class="btn" data-a="shop">${SVG.shop}<span>상점</span></button><button class="btn main" data-a="menu">영업 시작</button></div>`;
   area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');
   area.querySelector('[data-a=shop]').onclick=shop;area.querySelector('[data-a=menu]').onclick=menu}
- function serving(){const n=nGuests(),A=S.arr||[],done=A.filter(x=>x&&x.r).length;
+ function serving(){const n=nGuests(),A=S.arr||[],done=A.filter(x=>x&&x.r).length;root.classList.toggle('playing',!!S.open);{const gl=$('.gleft');if(gl)gl.innerHTML=`남은 손님 <b>${Math.max(0,n-done)}</b>명`}
   area.innerHTML=`<div class="card sv"><div class="svtop"><div><div class="svl">영업 중 · ${S.dt?S.dt.n:''}</div><div class="svn"><b>${done}</b> / ${n}명 서빙</div></div><div class="svc"><span class="cc"></span>+${S.earnedNow||0}${S.lost?`<small>-${S.lost}</small>`:''}</div></div>
    <div class="faces">${Array.from({length:n},(_,i)=>{const a=A[i];return a?`<span class="fc ${a.r||'wait'}"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}">${a.r==='ok'?'<i>✓</i>':a.r==='no'?'<i>✕</i>':''}</span>`:`<span class="fc empty"></span>`}).join('')}</div>
    ${S.combo>=2?`<div class="svcombo">콤보 ${S.combo} 이어지는 중!</div>`:''}</div>
   <div class="card"><div class="ct">오늘의 메뉴</div>${[...S.sel].map(id=>{const m=MENU.find(x=>x.id===id);return `<div class="mrow"><img src="${m.img}"><div class="t">${mname(m)} <span class="stars2">${(m.d>=3?'✦':'★'.repeat(m.d))}</span><small>${m.kind}</small></div><span class="mc">${(typeof todayMenuId==='function'&&m.id===todayMenuId())?'오늘의 메뉴 ×2':(m.d>=2?'코인 ×1.5':'기본')}</span></div>`}).join('')}</div>
   ${mode==='v'?'<div class="today">손님 머리 위 말풍선을 눌러 주문을 받아요</div>':''}`}
+ function pauseDay(){S.paused=true;const o=gOv();o.innerHTML=`<div class="godp dbuy"><h3>잠깐 쉬어요</h3><p>오늘 영업을 여기서 끝낼 수 있어요.<br>지금까지 판 것만 계산돼요.</p><div class="dbb"><button class="dno" data-a="go">계속하기</button><button class="gp" data-a="end">영업 끝내기</button></div></div>`;
+  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.classList.remove('on');o.innerHTML='';S.paused=false;if(b.dataset.a==='end')endEarly()})}
+ function endEarly(){clearTimeout(S.spT);S.busy=false;S.cur=null;(S.guests||[]).forEach(g=>{g.gone=1;g.onTimeout=null;if(g.el){g.el.style.transition='opacity .4s';g.el.style.opacity=0;const e=g.el;setTimeout(()=>e.remove(),450)}});S.guests=[];sheet.classList.remove('qzs');settle(true)}
  // ---------- shop ----------
  function card(o){return `<div class="it ${o.own?'own':''} ${o.lock?'lock':''}"><div class="im">${o.im}</div><div class="nm">${o.nm}</div>${o.ds?`<div class="ds">${o.ds}</div>`:''}<div class="fx">${o.fx}</div><button class="buy ${!o.own&&!o.lock&&S.coins<o.cost?'no':''}" data-k="${o.k}">${o.own?o.ownT||'완료':o.lock?o.lockT:`<span class="cc s"></span>${o.cost}`}</button></div>`}
  const daily=()=>{const L=lvOf(),pool=[];THEMES.filter(t=>t.lv<=L).forEach(t=>SLOTK.forEach(k=>{if(!(k.id+':'+t.id in S.own))pool.push([k.id,t.id])}));
@@ -818,7 +825,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
  function pickMenu(){const sel=[...S.sel].map(id=>MENU.find(m=>m.id===id)),hard=sel.filter(m=>m.d>=2),easy=sel.filter(m=>m.d<2);
   if(hard.length&&easy.length)return Math.random()<hardP()?pick(hard):pick(easy);return pick(sel)}
  const freeSeat=()=>SLOTS.find((s,i)=>S.tables[i]&&!S.guests.some(g=>g.seat===s));
- function spawn(){const n=nGuests();if(!S.open||S.arrived>=n)return;const seat=freeSeat();if(!seat){setTimeout(spawn,1100);return}
+ function spawn(){const n=nGuests();if(!S.open||S.arrived>=n)return;if(S.paused){clearTimeout(S.spT);S.spT=setTimeout(spawn,800);return}const seat=freeSeat();if(!seat){setTimeout(spawn,1100);return}
   let g;const re=S.queue.shift();
   if(!re&&S.yoolmi&&S.arrived===n-1){g={G:{k:'yoolmi',name:'율미 선생님',coin:30,t:3},gi:3,m:MENU[0],ym:pick(YQ),yo:true};S.yoolmi=false}
   else 
@@ -937,11 +944,12 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
   setTimeout(()=>{e.style.transition='height .18s ease';e.style.height=CH+'%';swapImg(e,`a/${k}_0.webp`,140)},540);
   setTimeout(()=>{e.style.transition='';done()},720)}
  function walkOut(g){if(g.yo){g.el.style.transition='opacity .6s';g.el.style.opacity=0;setTimeout(()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()},700);return}const go=()=>walkPts(g.el,g.G.k,[...gRoute(S.exp,g.seat&&g.seat.ap?g.seat.ap:[parseFloat(g.el.style.left),parseFloat(g.el.style.top)]).slice(0,3).reverse(),[DOOR.x,DOOR.y]],()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()});if(g.seat&&g.seat.ap)standUp(g,go);else{g.el.style.height=CH+'%';go()}}
- function settle(){S.open=false;S.day++;wmAdd('biz');const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
-  sheet.innerHTML=`<div class="shd"><h3>오늘 장사 끝!</h3></div><div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>
-  <div class="sl"><div><span>서빙한 손님</span><b>${ok} / ${n}</b></div><div><span>번 당근 코인</span><b>+${S.earnedNow}</b></div>${S.lost?`<div><span>실수로 잃은 코인</span><b style="color:#C25B4A">-${S.lost}</b></div>`:''}<div><span>큰손 손님</span><b>${S.big}명</b></div>${ok<n?`<div><span>다음 영업에 다시 올 손님</span><b>${n-ok}명</b></div>`:''}</div><div style="flex:1"></div><button class="big">카페로 돌아가기</button>`;
+ function settle(early){S.open=false;S.paused=false;if(!early)S.day++;if(!early)wmAdd('biz');root.classList.remove('playing');const n=nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
+  sheet.innerHTML=`<div class="shd"><h3>${early?'오늘 영업을 일찍 끝냈어요':'오늘 장사 끝!'}</h3></div>${early?'<p class="erl">지금까지 판 것만 계산했어요</p>':`<div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${i*.2}s"></i>`).join('')}</div>`}
+  <div class="sl"><div><span>서빙한 손님</span><b>${early?ok+'명':ok+' / '+n}</b></div><div><span>번 당근 코인</span><b>+${S.earnedNow}</b></div>${S.lost?`<div><span>실수로 잃은 코인</span><b style="color:#C25B4A">-${S.lost}</b></div>`:''}<div><span>큰손 손님</span><b>${S.big}명</b></div>${!early&&ok<n?`<div><span>다음 영업에 다시 올 손님</span><b>${n-ok}명</b></div>`:''}</div><div style="flex:1"></div><button class="big">카페로 돌아가기</button>`;
   sheet.querySelector('.big').onclick=()=>{sky(0);idle()}}
  $('.back').onclick=()=>{if(!S.open)idle()};
+ $('.pzb').onclick=()=>{if(!S.open||S.paused)return;pauseDay()};
  // 들어올 때: 우리 카페 방 미리보기 + 팁, 약 4초 (그림이 늦으면 다 받아질 때까지, 최대 7초)
  function loading(){const L=document.createElement('div');L.className='load';
   L.innerHTML=`<img class="rth" src="a/rt-${S.eq.room||'wood'}.webp" alt=""><div class="bar2"><i></i></div><div class="ltip"></div>`;
