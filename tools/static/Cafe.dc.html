@@ -1763,9 +1763,9 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   if(!S.open||S.busy)return;S.guests.forEach(g=>{if(!g.pt||g.gone||g.taken)return;g.wait+=.5;const r=1-g.wait/g.max;g.pt.firstChild.style.width=Math.max(0,r*100)+'%';g.pt.classList.toggle('low',r<.35);
   if(r<.35&&!g.warn){g.warn=1;g.el.querySelector('img').src=`media/cf-${g.G.k}_5.webp`}
   if(r<=0)angry(g)})},500);
- function angry(g){g.gone=1;const n=Math.min(S.coins,Math.max(2,Math.floor(price(g)/2)));S.coins-=n;S.lost=(S.lost||0)+n;S.combo=0;showCombo();hud();
+ /* owner 2026-12-20: 오래 기다린 손님은 코인을 빼지 않고 그날 못 받은 손님으로만 */
+ function angry(g){g.gone=1;S.combo=0;showCombo();hud();
   const b=g.el.querySelector('.bub');b&&b.remove();g.pt.remove();
-  const p=document.createElement('div');p.className='minus';p.textContent='-'+n;p.style.left=g.el.style.left;p.style.top=(parseFloat(g.el.style.top)-18)+'%';room.appendChild(p);setTimeout(()=>p.remove(),1300);
   talk(g,['너무 오래 기다렸어요! 흥','¡Esperé demasiado!']);S.res.push('no');if(S.arr[g.idx])S.arr[g.idx].r='no';sky(Math.floor(S.res.length/nGuests()*4));serving();setTimeout(()=>walkOut(g),1400)}
  let skyEl=null,skyI=0;
  function sky(i){skyI=Math.min(i,4);const c=SKY[skyI];if(skyEl)skyEl.style.background=c.sky;
