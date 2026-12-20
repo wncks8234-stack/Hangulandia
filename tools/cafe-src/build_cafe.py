@@ -214,7 +214,7 @@ cjs = rep(cjs, '<div class="pill-coin"><span class="cc"></span><span class="cv">
 cjs = rep(cjs, " $('.rotb').onclick=", " $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};\n $('.rotb').onclick=")
 cjs = rep(cjs, "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');", "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');if(ok)S.okN=(S.okN||0)+1;")
 cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안내 (owner 2026-12-20: 글은 짧게, 토순이 그림과 함께) ----------
- function tour(key,steps,done){if(LS.getItem(key)||window.__tourOn)return;steps=steps.filter(t=>!t.sel||(()=>{const e=root.querySelector(t.sel);return e&&e.getBoundingClientRect().width>0})());if(!steps.length)return;
+ function tour(key,steps,done){if(LS.getItem(key)||window.__tourOn)return;if(navigator.webdriver&&!/[?&]tour/.test(location.search))return;/* 자동 검사에서는 안내를 띄우지 않음 */steps=steps.filter(t=>!t.sel||(()=>{const e=root.querySelector(t.sel);return e&&e.getBoundingClientRect().width>0})());if(!steps.length)return;
   window.__tourOn=1;const o=document.createElement('div');o.className='tour';o.innerHTML='<div class="tsh"></div><div class="thole"></div><div class="tbx"><img alt=""><div class="ttx"><b></b><div class="es"></div><div class="tft"><span class="tdots"></span><button class="tsk">건너뛰기 · Saltar</button><button class="tnx"></button></div></div></div>';root.appendChild(o);
   let k=0;const H=o.querySelector('.thole'),B=o.querySelector('.tbx');
   const end=()=>{LS.setItem(key,'1');o.remove();window.__tourOn=0;window.removeEventListener('resize',show);done&&done()};
@@ -262,20 +262,18 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
      <label class="oc-hide"><input type="checkbox" ${S.hideRank?'checked':''}> 순위에서 내 이름 숨기기 · Ocultar mi nombre</label>`}</div></details>`;
   const SO=[['hearts','♥','Corazones'],['days','📅','Días'],['open','🤝','Ayuda']];S.csort=S.csort||'hearts';S.cq='';
   const get=off=>srv('cafe_class_street_v3',{p_q:S.cq,p_sort:S.csort,p_offset:off,p_limit:10});
-  pushClass(S).then(()=>tab==='street'?Promise.all([get(0),srv('cafe_class_week')]).then(([s,w])=>{if(s&&s.state==='ok')s.wk=(w&&w.state==='ok')?w:null;return s}):srv('cafe_class_regulars').then(g=>{if(g&&g.state==='ok')g.reg=g.cafes||[];return g})).then(r=>{if(S.ctab!==tab||!sheet.classList.contains('on'))return;if(!r||r.state!=='ok'){fail(r);return}
+  pushClass(S).then(()=>tab==='street'?get(0):Promise.all([srv('cafe_class_regulars'),srv('cafe_class_week')]).then(([g,w])=>{if(g&&g.state==='ok'){g.reg=g.cafes||[];g.wk=(w&&w.state==='ok')?w:null}return g})).then(r=>{if(S.ctab!==tab||!sheet.classList.contains('on'))return;if(!r||r.state!=='ok'){fail(r);return}
    if(tab==='street'){let L=r.cafes||[],tot=r.total|0;
-    const W=r.wk,myRk=W&&W.me&&W.me.rank?W.me.rank:0;(W&&W.top||[]).forEach(x=>{const c=L.find(y=>!y.me&&(y.nick===x.nick));if(c&&x.rank===1)c.rk=1});
     const mine=L.find(c=>c.me),others=L.filter(c=>!c.me);
-    sheet.innerHTML=head+`<div class="oc-ctl"><div class="oc-so">${SO.map(s=>`<span class="${S.csort===s[0]?'on':''}" data-s="${s[0]}" title="${s[2]}">${s[1]}<i class="esi">${s[2]}</i></span>`).join('')}<span class="oc-rkb" data-rk>🏆 ${myRk?myRk+'등':'순위'}<i class="esi">Ranking</i></span></div></div><div class="oc-rkp" hidden>${rkHtml(W)}</div>
+    sheet.innerHTML=head+`<div class="oc-ctl"><div class="oc-so">${SO.map(s=>`<span class="${S.csort===s[0]?'on':''}" data-s="${s[0]}" title="${s[2]}">${s[1]}<i class="esi">${s[2]}</i></span>`).join('')}</div></div>
      ${mine?card(mine):''}<div class="oc-list oc-grid">${others.map(card).join('')||'<div class="oc-empty sm"><p>아직 친구 카페가 없어요 · Aún no hay cafés</p></div>'}${tot>L.length?`<button class="oc-more">더 보기 · Ver más <small>${L.length} / ${tot}</small></button>`:''}</div>`;wire();
-    {const rb=sheet.querySelector('.oc-rkb'),rp=sheet.querySelector('.oc-rkp');rb.onclick=()=>{rp.hidden=!rp.hidden;rb.classList.toggle('on',!rp.hidden);const d=rp.querySelector('details');if(d)d.open=true}}
     bindCards(sheet);
     const list=sheet.querySelector('.oc-list');
     const more=()=>{const mb=list.querySelector('.oc-more');if(!mb)return;mb.onclick=()=>{mb.disabled=true;mb.innerHTML='불러오는 중… · Cargando…';get(L.length).then(x=>{if(!x||x.state!=='ok'){mb.disabled=false;mb.innerHTML='다시 시도 · Reintentar';return}const N=x.cafes||[];L=L.concat(N);tot=x.total|0;mb.remove();list.insertAdjacentHTML('beforeend',N.filter(c=>!c.me).map(card).join('')+(tot>L.length?`<button class="oc-more">더 보기 · Ver más <small>${L.length} / ${tot}</small></button>`:''));bindCards(list);more()})}};more();
     sheet.querySelectorAll('.oc-so span').forEach(e=>e.onclick=()=>{S.csort=e.dataset.s;ourClass('street')});
-    {const hb=sheet.querySelector('.oc-hide input');if(hb)hb.onchange=()=>{S.hideRank=hb.checked;saveCafe(S);pushClass(S,true)}}
    }else{const RG=(r.reg||[]).map(c=>Object.assign(c,{why:[c.my_hearts?`♥ ${c.my_hearts}번 줬어요`:'',c.i_helped?`내가 도와줌 ${c.i_helped}번`:'',c.helped_me?`나를 도와줌 ${c.helped_me}번`:''].filter(Boolean).join(' · ')}));
-    sheet.innerHTML=head+`<div class="card"><div class="ct">내 단골 카페 <small>Mis cafés favoritos</small></div>${RG.length?`<div class="oc-list oc-grid oc-reg">${RG.map(card).join('')}</div>`:`<div class="oc-empty sm"><p>하트를 주거나 도와주면 여기에 모여요<br><small>Aquí aparecen los cafés con los que tienes corazones o ayuda</small></p></div>`}</div>`;wire();{const rl=sheet.querySelector('.oc-reg');if(rl)bindCards(rl)}}
+    /* owner 2026-12-20: 이번 주 순위는 내 단골 맨 위 */
+    sheet.innerHTML=head+rkHtml(r.wk).replace('<details class="oc-rkd">','<details class="oc-rkd" open>')+`<div class="card"><div class="ct">내 단골 카페 <small>Mis cafés favoritos</small></div>${RG.length?`<div class="oc-list oc-grid oc-reg">${RG.map(card).join('')}</div>`:`<div class="oc-empty sm"><p>하트를 주거나 도와주면 여기에 모여요<br><small>Aquí aparecen los cafés con los que tienes corazones o ayuda</small></p></div>`}</div>`;wire();{const rl=sheet.querySelector('.oc-reg');if(rl)bindCards(rl)}{const hb=sheet.querySelector('.oc-hide input');if(hb)hb.onchange=()=>{S.hideRank=hb.checked;saveCafe(S);pushClass(S,true)}}}
   })}
  /* owner 2026-12-20: 친구 카페 구경. 누르면 로딩하면서 서버에서 그 카페 모습만 받아서 내 방에 잠깐 입혀 보여 주고, 나가면 내 카페로 돌아옴. 구경하는 동안 저장·서버 올리기 안 함 */
  function visitCafe(id){const L=document.createElement('div');L.className='load vload';L.innerHTML=`<div class="vl-t">놀러 가는 중…<i class="es">Vamos de visita…</i></div><div class="bar2"><i></i></div>`;root.appendChild(L);const bar=L.querySelector('.bar2 i'),t0=Date.now();
