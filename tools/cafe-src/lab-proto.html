@@ -693,9 +693,9 @@ button{font-family:inherit;color:inherit}
 .nhd{position:relative;flex:none;width:100%;aspect-ratio:900/136;z-index:3;margin-top:12px}
 .nhd img{display:block;width:100%;height:100%}
 .nhc{position:absolute;left:50%;top:24.7%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;font:700 16px/1 'Fredoka','Yoolmi Hand',sans-serif;letter-spacing:.3px;color:#C9601C;white-space:nowrap}.nhc img{width:8px;height:16px;object-fit:contain}
-.nmis.c2{display:block!important;position:relative;height:min(205px,25vh);padding:0!important;margin-top:-3px}
+.nmis.c2{display:block!important;position:relative;height:min(190px,23vh);padding:0!important;margin-top:-3px}
 .nmi.c2{position:absolute!important;top:0;width:auto!important;padding:0!important;translate:-50% 0;border-radius:14px}
-.nmi.c2 .nci{height:min(205px,25vh)!important}
+.nmi.c2 .nci{height:min(190px,23vh)!important}
 .nmi.c2.on{background:radial-gradient(closest-side,rgba(127,230,245,.6),rgba(127,230,245,0))!important}
 .nmi.c2.on .nci img{transform:none}
 .nl.c2.build .nhd{opacity:0;animation:nhdIn .5s .3s cubic-bezier(.3,1.3,.5,1) forwards}@keyframes nhdIn{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
@@ -837,7 +837,7 @@ button{font-family:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.rgc,.rtx,.st-res .go,.rliq,.rmn{animation-duration:.01s!important;animation-delay:0s!important}.lgdr{display:none}}
 
 /* 관 연결 자연스럽게 + 게임 아이콘 크게 (owner 12-17) */
-.hb.c2 .npipe .po{stroke-width:26}.hb.c2 .npipe .pi{stroke-width:18;stroke:#F2FAFB}.hb.c2 .npipe .pf{stroke-width:4.5;stroke-dasharray:7 11}.hb.c2 .npipe .plq{stroke-width:14}
+.hb.c2 .npipe .po{stroke-width:22}.hb.c2 .npipe .pi{stroke-width:15;stroke:#F2FAFB}.hb.c2 .npipe .pf{stroke-width:4;stroke-dasharray:7 11}.hb.c2 .npipe .plq{stroke-width:11}
 .npipe .pcl{fill:#FFFFFF;stroke:#4F6B7A;stroke-width:2.5}
 .ninfo2 .ngi{gap:6px!important;margin-top:4px}.ninfo2 .ngi img{width:34px!important;height:34px!important}
 @media (max-height:700px){.ninfo2 .ngi img{width:28px!important;height:28px!important}}
@@ -1156,7 +1156,7 @@ function nPipes(force){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if
  const H=hb.getBoundingClientRect(),sc=H.width/(hb.offsetWidth||H.width)||1,R=e=>{const r=e.getBoundingClientRect();return {l:(r.left-H.left)/sc,t:(r.top-H.top)/sc,w:r.width/sc,h:r.height/sc}};
  const a=R(m),b=R(bk),c=R(cp),mx=a.l+a.w/2,my=a.t+a.h-10,bx=b.l+b.w/2,bt=b.t+2,bb=b.t+b.h-2,cx=c.l+c.w/2,cy=c.t+c.h*.095;
  const el2=(x1,y1,x2,y2,yc)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=Math.min(y2-8,Math.max((y1+y2)/2,yc||0)),r=Math.max(4,Math.min(26,Math.abs(x2-x1)/2,ym-y1-2,y2-ym-2)),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};const el=(x1,y1,x2,y2)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=y2-16,r=Math.min(14,Math.abs(x2-x1)/2,Math.max(2,(ym-y1))),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};
- const sk=cp.querySelector('.nsk'),skr=sk?R(sk):null,yc=Math.max(0,...[...hb.querySelectorAll('.nmi.c2:not(.on) .nci')].map(e=>{const q=R(e);return q.t+q.h+17})),ds=hb.classList.contains('c2')?[el2(bx,b.t+b.h-2,cx,skr?skr.t+skr.h/2:c.t+c.h*.02,yc)]:[el(mx,my,bx,bt),el(bx,bb,cx,cy)];const CL=0&&hb.classList.contains('c2')?[[bx,bb-4],[cx,c.t+c.h*.035-2]].map(([x,y])=>`<rect class="pcl" x="${x-17}" y="${y-6}" width="34" height="12" rx="5"/>`).join(''):'';sv.innerHTML=CL+ds.map((d,i)=>`<path d="${d}" class="po p${i}"/><path d="${d}" class="pi p${i}"/><path d="${d}" class="pf p${i}"/>`).join('')+CL;if(!force&&!hb.classList.contains('c2')&&hb.classList.contains('build')&&!sv.__drawn){sv.__drawn=1;sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('dr')})}}
+ const sk=cp.querySelector('.nsk'),skr=sk?R(sk):null,yc=Math.max(0,...[...hb.querySelectorAll('.nmi.c2:not(.on) .nci')].map(e=>{const q=R(e);return q.t+q.h+27})),ds=hb.classList.contains('c2')?[el2(bx,b.t+b.h-2,cx,skr?skr.t+skr.h/2:c.t+c.h*.02,yc)]:[el(mx,my,bx,bt),el(bx,bb,cx,cy)];const CL=0&&hb.classList.contains('c2')?[[bx,bb-4],[cx,c.t+c.h*.035-2]].map(([x,y])=>`<rect class="pcl" x="${x-17}" y="${y-6}" width="34" height="12" rx="5"/>`).join(''):'';sv.innerHTML=CL+ds.map((d,i)=>`<path d="${d}" class="po p${i}"/><path d="${d}" class="pi p${i}"/><path d="${d}" class="pf p${i}"/>`).join('')+CL;if(!force&&!hb.classList.contains('c2')&&hb.classList.contains('build')&&!sv.__drawn){sv.__drawn=1;sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('dr')})}}
 function render(){hub()}
 function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}/* 들어오면 늘 기계 고르기부터 (owner 2026-12-17). 마지막 기계에 맞춰 두기만 함 */if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1}S.step='pick'}
@@ -1252,7 +1252,7 @@ function labFeed(r){const hb=$('.hb.nl.c2'),cap=hb.querySelector('.ncap.nmc'),hd
  setTimeout(()=>{cap.classList.add('on');mcFx(cap,'work')},T1+1450);
  setTimeout(()=>quiz(r),T1+2900)}
 /* 기계 크기: 남은 칸에 비율 그대로 맞춤 */
-function nmFit(){const w=$('.nmw'),c=w&&w.querySelector('.ncap.nmc');if(!c)return;let [a,b]=c.dataset.ar.split('/').map(Number),ar=a/b,H=Math.min(w.clientHeight,w.clientWidth*.86/ar,430)*(c.classList.contains('m-ca')?.82:c.classList.contains('m-ck')?1:.9);{const st0=w.closest('.nstg'),av=(st0?st0.clientWidth:w.clientWidth)-150;if(av>120)H=Math.min(H,av/ar)}/* 기계 조금 작게 (owner 12-17) */c.style.setProperty('height',H+'px','important');c.style.setProperty('width',H*ar+'px','important');w.style.setProperty('--cw',H*ar+'px');w.style.setProperty('--ch',H+'px');const st=w.closest('.nstg');if(st){const cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),z=(sr.width/(st.offsetWidth||1))||1;st.style.setProperty('--gy',((cr.top-sr.top)/z+H/2)+'px');st.style.setProperty('--gh',H+'px')}}
+function nmFit(){const w=$('.nmw'),c=w&&w.querySelector('.ncap.nmc');if(!c)return;let [a,b]=c.dataset.ar.split('/').map(Number),ar=a/b,H=Math.min(w.clientHeight,w.clientWidth*.86/ar,430)*(c.classList.contains('m-ca')?.78:c.classList.contains('m-ck')?.95:.86);{const st0=w.closest('.nstg'),av=(st0?st0.clientWidth:w.clientWidth)-150;if(av>120)H=Math.min(H,av/ar)}/* 기계 조금 작게 (owner 12-17) */c.style.setProperty('height',H+'px','important');c.style.setProperty('width',H*ar+'px','important');w.style.setProperty('--cw',H*ar+'px');w.style.setProperty('--ch',H+'px');const st=w.closest('.nstg');if(st){const cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),z=(sr.width/(st.offsetWidth||1))||1;st.style.setProperty('--gy',((cr.top-sr.top)/z+H/2)+'px');st.style.setProperty('--gh',H+'px')}}
 /* 기계 움직임 (2026-12-17): 주스 = 링 궤도(구슬이 앞뒤로) + 주스 줄기, 오븐 = 창 불빛, 케이크 = 로봇 팔 */
 function mcFx(cap,mode){if(!cap)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(cap.classList.contains('m-ju')){const sv=[...cap.querySelectorAll('.mjr')];if(sv.length===2&&!cap.__ring){cap.__ring=1;cap.__sp=.5;const W=734,H=1140,CX=368,CY=440,RX=380,RY=78,TL=-8*Math.PI/180;
