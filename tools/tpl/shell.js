@@ -370,13 +370,13 @@ noZoom(document);
     setInterval(tick, 500); })();
   /* owner 2026-12-13: 퀴즈 체력 회복 미션(책·단어 탐험·채팅)을 마치면 위에서 배너가 툭 — AI 종류마다 다른 모양 */
   (function(){ try {
-    var dk = function(){ var z = new Date(Date.now() + 9 * 3600000); return z.getUTCFullYear() * 10000 + (z.getUTCMonth() + 1) * 100 + z.getUTCDate(); };
+    var dk = function(){ var z = window.__hlD(); return z.getUTCFullYear() * 10000 + (z.getUTCMonth() + 1) * 100 + z.getUTCDate(); };
     var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
     var done = function(){ var d = dk(), o = {}; o.book = LS.getItem('yoolmi-hpq-book') === String(d); o.voc = LS.getItem('yoolmi-hpq-voc') === String(d); var c = J('yoolmi-hpq-chat'); o.chat = !!(c && c.d === d && (c.n || 0) >= 5); return o; };
     var seen = function(){ var s = J('yoolmi-hpq-shown'); return s && s.d === dk() ? s : { d: dk(), k: [] }; };
     var prev = done();
     var aiKey = function(){ try { var eq = J('yoolmi-equip') || {}, ow = J('yoolmi-owned') || []; return eq.ai && ow.indexOf(eq.ai) >= 0 ? eq.ai : 'ai_star'; } catch(e){ return 'ai_star'; } };
-    var left = function(){ try { var H = J('yoolmi-hp'); if (!H || H.d !== dk()) return null; var o = done(); return Math.max(0, H.b + (o.book ? 1 : 0) + (o.voc ? 1 : 0) + (o.chat ? 1 : 0) + (H.r || 0) - H.u); } catch(e){ return null; } };
+    var left = function(){ try { var H = J('yoolmi-hp'); if (!H || H.d !== dk()) return null; var o = done(); return Math.max(0, H.b + (o.book ? 1 : 0) + (o.voc ? 1 : 0) + (o.chat ? 1 : 0) + (H.r || 0) + (H.a || 0) - H.u); } catch(e){ return null; } };
     var CSS = '#hl-hpb{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:2147483647;width:min(360px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;box-sizing:border-box;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none;box-shadow:none}#hl-hpb b{display:block;font-weight:700;font-size:15px;line-height:1.3}#hl-hpb span.s{display:block;font-size:12.5px;line-height:1.35;font-weight:700}#hl-hpb .ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}#hl-hpb .hp{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;font:800 13px/1 Fredoka,"Noto Sans KR",sans-serif;padding:4px 9px;border-radius:999px;white-space:nowrap}'
       + '#hl-hpb.ai_star{background:#FFF4EA;border:2px solid #F2A65A;border-radius:16px;color:#5A3A1E}#hl-hpb.ai_star .ic{background:#FFE3B8}#hl-hpb.ai_star .hp{background:#FCE0E7;color:#B04A63}'
       + '#hl-hpb.ai_bubble{background:#F6F1FF;border:2px solid #C9B6FF;border-radius:999px;color:#4E3A7A;width:min(336px,calc(100vw - 48px))}#hl-hpb.ai_bubble .ic{background:#FFD8EC}#hl-hpb.ai_bubble .hp{background:#E7DDFF;color:#5A43A0}'
@@ -434,7 +434,7 @@ noZoom(document);
     var stock = function(){ var R = J('yoolmi-cafe-rec') || {}, mast = Object.keys(R).filter(function(id){ return R[id] && R[id].m && MN[id]; }); var n = 0; mast.forEach(function(id){ n += R[id].s | 0; }); return { mast: mast, n: n }; };
     var lastStock = stock().n;
     var fridgeChk = function(){ try { var st = stock(); var was = lastStock; lastStock = st.n; if (st.mast.length && st.n === 0 && was > 0 && once('fridge', String(dk()))) push(say('fridge')); } catch(e){} };
-    var menuChk = function(){ try { var st = stock(); if (!st.mast.length) return; var day = Math.floor((Date.now() + 9 * 3600000) / 86400000); var id = st.mast[day % st.mast.length]; if (!MN[id]) return; var ko = LS.getItem('yoolmi-lang') !== 'es'; if (once('menu', String(day))) push(say('menu', { m: MN[id][ko ? 0 : 1] })); } catch(e){} };
+    var menuChk = function(){ try { var st = stock(); if (!st.mast.length) return; var day = Math.floor(window.__hlD().getTime() / 86400000); var id = st.mast[day % st.mast.length]; if (!MN[id]) return; var ko = LS.getItem('yoolmi-lang') !== 'es'; if (once('menu', String(day))) push(say('menu', { m: MN[id][ko ? 0 : 1] })); } catch(e){} };
     var started = false; var startChk = function(){ if (started) return; var sp = document.getElementById('hl-sp'), fr = document.getElementById('hl-f'); if (sp || document.getElementById('hl-story') || !fr || !fr.getAttribute('src') || LS.getItem('yoolmi-onb-flow') || (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done')) { setTimeout(startChk, 1500); return; } started = true; setTimeout(menuChk, 6000); };
     setTimeout(startChk, 3000);
     W.addEventListener('storage', function(e){ if (!e.key || /^yoolmi-hpq-(book|voc|chat)$/.test(e.key)) setTimeout(check, 300); if (e.key && /^yoolmi-(hw|tg-aff)-/.test(e.key)) setTimeout(function(){ waterChk(e.key); }, 400); if (!e.key || e.key === 'yoolmi-cafe-rec') setTimeout(fridgeChk, 300); });

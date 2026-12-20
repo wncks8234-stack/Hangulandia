@@ -1,6 +1,7 @@
 /* hl-core.js — runs once in the shell (index.html) before any screen.
    1) data migrations  2) release version guard  3) error reporting  4) login + server sync
    Screens keep reading/writing localStorage; this file is the only place that talks to the server. */
+(function(){var W=window;if(W.__hlD)return;var TZ={"AR": "America/Argentina/Buenos_Aires", "BO": "America/La_Paz", "CL": "America/Santiago", "CO": "America/Bogota", "CR": "America/Costa_Rica", "CU": "America/Havana", "EC": "America/Guayaquil", "SV": "America/El_Salvador", "ES": "Europe/Madrid", "US": "America/New_York", "GT": "America/Guatemala", "HN": "America/Tegucigalpa", "MX": "America/Mexico_City", "NI": "America/Managua", "PA": "America/Panama", "PY": "America/Asuncion", "PE": "America/Lima", "PR": "America/Puerto_Rico", "DO": "America/Santo_Domingo", "UY": "America/Montevideo", "VE": "America/Caracas", "KR": "Asia/Seoul"};var C={k:-1,v:0};W.__hlD=function(ts){var t=ts||Date.now(),mk=ts?-2:Math.floor(t/60000);if(mk===C.k)return new Date(C.v);var y=0,m=0,d=0;try{var c=JSON.parse(localStorage.getItem('yoolmi-country')||'null'),tz=c&&TZ[c];if(tz){var P={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(t)).forEach(function(x){P[x.type]=x.value});y=+P.year;m=+P.month;d=+P.day}}catch(e){}if(!y){var o=new Date(t);y=o.getFullYear();m=o.getMonth()+1;d=o.getDate()}var v=Date.UTC(y,m-1,d,12);if(mk>=0){C.k=mk;C.v=v}return new Date(v)};W.__hlDk=function(){var z=W.__hlD();return z.getUTCFullYear()*10000+(z.getUTCMonth()+1)*100+z.getUTCDate()};/* owner 2026-12-20: 퀴즈 하트 저절로 채우기 — 처음 양보다 적을 때만, iv마다 1개, 하루 mx개까지 */W.__hlHpCfg={iv:3*3600000,mx:2};W.__hlHpTick=function(H,q,now){now=now||Date.now();var G=W.__hlHpCfg,a=H.a||0,L=H.b+q+(H.r||0)-H.u+a,ch=false;if(L>=H.b||a>=G.mx){if(H.t){H.t=0;ch=true}return ch}if(!H.t||H.t>now){H.t=now;return true}var k=Math.floor((now-H.t)/G.iv);if(k>0){var ad=Math.min(k,G.mx-a,H.b-L);H.a=a+ad;H.t+=ad*G.iv;L+=ad;if(L>=H.b||H.a>=G.mx)H.t=0;ch=true}return ch};W.__hlHpNext=function(H){if(!H||!H.t)return 0;return Math.max(0,H.t+W.__hlHpCfg.iv-Date.now())};})();
 (function () {
   'use strict';
   var W = window, LS, SS;
@@ -182,7 +183,7 @@
   function reloadFrame() { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
   function prune() {
     /* daily counters ('…-d20261213') are only read for today: drop the ones older than yesterday (owner 2026-12-13 데이터 정리). 'qok-d' days stay: the report counts study days. */
-    var y = new Date(Date.now() + 9 * 3600000 - 86400000), cut = y.getUTCFullYear() * 10000 + (y.getUTCMonth() + 1) * 100 + y.getUTCDate(), rm = [];
+    var y = new Date(window.__hlD().getTime() - 86400000), cut = y.getUTCFullYear() * 10000 + (y.getUTCMonth() + 1) * 100 + y.getUTCDate(), rm = [];
     for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || '', m = /^yoolmi-(?:coins-d|life-ad-d|life-d|sent-d|sent-g|qd-|vkc-[a-z]+-)(\d{8})$/.exec(k); if (m && +m[1] < cut) rm.push(k); }
     rm.forEach(function (k) { LS.removeItem(k); });
   }
