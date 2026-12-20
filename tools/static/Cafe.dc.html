@@ -2071,7 +2071,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
   <div class="rsl"><div class="rch">한글 카페 · 오늘의 영수증${early?'<small>지금까지 판 것만</small>':''}</div>
    <div class="rfc">${A.map((a,i)=>`<span class="fc ${a.r||'no'}" style="animation-delay:${T0+i*FD}ms"><img src="${a.yo?'media/cf-yoolmi_face.webp':`media/cf-${a.k}_0.webp`}"><i style="animation-delay:${T0+i*FD+140}ms">${a.r==='ok'?'✓':'✕'}</i></span>`).join('')||'<small class="rno">오늘 온 손님이 없어요</small>'}</div>
    <div class="rcn" style="animation-delay:${tF}ms"><span>번 당근 코인</span><b><span class="cc"></span>+<em class="cnt">0</em></b></div>
-   <div class="rsm" style="animation-delay:${tF+200}ms"><span>서빙 <b>${ok}${early?'':' / '+n}</b></span>${S.big?`<span>큰손 <b>${S.big}</b></span>`:''}${S.waste?`<span>버린 재료 <b class="bad">${S.waste}</b></span>`:''}${S.lost?`<span>잃은 코인 <b class="bad">-${S.lost}</b></span>`:''}${!early&&ok<n?`<span>다시 올 손님 <b>${n-ok}</b></span>`:''}</div>
+   <div class="rsm" style="animation-delay:${tF+200}ms"><span>서빙 <b>${ok}${early?'':' / '+n}</b></span>${S.big?`<span>큰손 <b>${S.big}</b></span>`:''}${S.waste?`<span>버린 재료 <b class="bad">${S.waste}</b></span>`:''}${!early&&ok<n?`<span>다시 올 손님 <b>${n-ok}</b></span>`:''}</div>
   </div>
   ${early?'':`<div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${tC+i*280}ms"></i>`).join('')}</div>`}
   ${W.length?`<button class="wrb" style="animation-delay:${tC+500}ms">틀린 문제 다시 보기 <b>${W.length}</b></button>`:''}
