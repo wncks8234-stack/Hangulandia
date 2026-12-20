@@ -358,6 +358,15 @@ button{font-family:inherit;color:inherit}
 .sp.bad img{filter:drop-shadow(0 0 5px rgba(233,90,80,.95)) sepia(.6) hue-rotate(-40deg) saturate(2)!important;opacity:.85}
 .sp.shd::before{content:'';position:absolute;left:6%;right:6%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,85,50,.32),rgba(130,85,50,0));z-index:-1}
 /* 12/17 바닥에 붙어 보이게: 그림 규격으로 놓은 물건은 바닥 기준점(--ay)에 그림자 가운데를 둠 */.sp.shd.bx::before{top:calc(var(--ay,.9)*100% - 8%);bottom:auto;height:16%;left:2%;right:2%;background:radial-gradient(closest-side,rgba(150,100,70,.42),rgba(150,100,70,.12) 70%,rgba(150,100,70,0))}
+/* owner 2026-12-20 세로 화면 주문 문제 잘림: 판 높이를 내용에 맞추고(화면 높이 안에서), 주문서는 얼굴 옆에 말, 보기는 한 줄 */
+.ph.v .sheet.qzs{top:auto;max-height:calc(100% - 64px);padding:14px 16px 16px;box-sizing:border-box;overflow-y:auto}
+.ph.v .qzs .qz{height:auto;flex:none}.ph.v .qzs .task{margin-bottom:8px}
+.ph.v .qzs .rcpt{display:grid;grid-template-columns:48px 1fr;column-gap:10px;row-gap:4px;align-items:center}
+.ph.v .qzs .rcpt>*{grid-column:1/-1}.ph.v .qzs .rcpt .face{grid-column:1;width:46px;height:46px}.ph.v .qzs .rcpt .face img{height:44px}
+.ph.v .qzs .rcpt .say2{grid-column:2;border-top:0;font-size:19px;padding:0}
+.ph.v .qzs .ask{margin:6px 0 2px}.ph.v .qzs .cup{margin:4px 0 10px}.ph.v .qzs .cup .s{min-width:58px;height:58px;font-size:28px}
+.ph.v .qzs .cup{flex-wrap:wrap;justify-content:center;gap:6px}.ph.v .qzs .cup .s{flex:none}.ph.v .qzs .cup:has(.s:nth-child(5)) .s{min-width:52px;height:52px;font-size:22px;padding:0 6px}
+.ph.v .qzs .opts{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin-top:4px}.ph.v .qzs .opt{height:62px;font-size:28px}
 </style></head>
 <body><div class="in">
 <h1>토순이 카페 · 상점 시스템 시안</h1>
@@ -651,7 +660,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
  function sky(i){skyI=Math.min(i,4);const c=SKY[skyI];if(skyEl)skyEl.style.background=c.sky;
   const p=room.querySelector('.sunp');if(p){p.setAttribute('points',c.sun);p.style.fill=c.sf;p.style.opacity=c.so}
   room.querySelector('.rk-light').style.background=c.light;room.querySelector('.g1').style.opacity=c.glow;{const lc=LAMP_HANG[(RT[S.eq.room]||RT.wood).hang];const g2=room.querySelector('.g2');g2.style.setProperty('--lampc',lc||'rgba(255,214,140,.7)');g2.style.opacity=(S.eq.lamp||lc)?Math.max(c.glow,S.eq.lamp&&lc?.25:0):0}}
- function zoom(){const z=1,open=sheet.classList.contains('on')&&mode==='h',qz=open&&sheet.classList.contains('qzs');area.style.opacity=qz?0:'';
+ function zoom(){const z=1,open=sheet.classList.contains('on')&&mode==='h',qz=open&&sheet.classList.contains('qzs');area.style.opacity=(sheet.classList.contains('on')&&sheet.classList.contains('qzs'))?0:'';
   if(qz){/* owner 2026-12-15: 문제를 풀 때도 카페가 크게 보이게, 오른쪽 문제 판 옆 남는 칸에 맞춰 키움 */const sw=sheet.offsetWidth||470,W=root.clientWidth,H=root.clientHeight,aw=W-sw,top=48,ah=H-top-118;sheet.style.setProperty('--aw',aw+'px');const rw=room.offsetWidth,rh=room.offsetHeight,sc=Math.min(1,(aw-16)/rw,ah/rh),tx=(aw-rw*sc)/2-room.offsetLeft,ty=top+(ah-rh*sc)/2-room.offsetTop;room.style.transformOrigin='0 0';room.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;return}
   room.style.transformOrigin='';room.style.transform=`scale(${open?Math.min(z,.8):z})`+(mode==='v'?` translateX(${(1-z)*50}%)`:'')}
  function look(anim){window.__cafeS=S;relayout();if(!S.busy){const ti=tos.querySelector('img'),ts=tSrc('idle');if(!ti.src.endsWith(ts.slice(1))&&/t_idle/.test(ti.src))ti.src=ts}const ov={};PARTS.forEach(k=>{if(S.eq[k])ov[k]=partOf(k,S.eq[k])});if(S.eq.kw)ov.kw='kw-'+XP.kw[S.eq.kw];const thk=S.eq.room+'|'+filt('room')+'|'+S.exp+'|'+PARTS.map(k=>S.eq[k]||'').join(',')+'|'+(S.eq.kw||'');if(room._th!==thk){room._th=thk;const c=S.own['room:'+S.eq.room]||0;skyEl=roomKit(room.querySelector('.rk-base'),S.eq.room,COLORS[c].f,GN[S.exp],ov);sky(skyI)}clipRoom();
