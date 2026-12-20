@@ -157,7 +157,7 @@ cjs = rep(cjs, ":[...Q.ans].map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last==
           ":Q.ans.map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\" style=\"${c.length>2?'min-width:auto;padding:0 8px;font-size:18px':''}\">${pk[i]?chunk(pk[i]):''}</span>`).join('');")
 cjs = rep(cjs, "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\">${o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb",
           "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>2?'font-size:17px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
-cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?`맞아요! “${Q.show}” 토순이가 만들어요`:")
+cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?(pk.shown?`정답은 “${Q.show}” 토순이가 만들어요`:`맞아요! “${Q.show}” 토순이가 만들어요`):")
 # back button -> app
 cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", " $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}saveCafe(S);goApp('Cafe.dc.html?tab=1')};")
 # settle -> save
@@ -269,7 +269,7 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
-function saveCafe(S){jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null})}
+function saveCafe(S){jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null,ah:S.ah??null})}
 function topWin(){try{if(window.top&&window.top.document)return window.top}catch(e){}return window}
 function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.screen&&T.screen.orientation;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
