@@ -220,7 +220,7 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 우리 반 -
    const lk=r.look||{};S.visitBack=JSON.parse(JSON.stringify({eq:S.eq,own:S.own,tables:S.tables,exp:S.exp,staff:S.staff,pp:S.pp||null}));S.visiting=true;
    const own={};Object.keys(lk.col||{}).forEach(k=>{if((lk.eq||{})[k])own[k+':'+lk.eq[k]]=lk.col[k]|0});
    const ex=Math.max(0,Math.min(2,lk.exp|0)),nt=Math.max(1,Math.min(2+ex,lk.tables|0||2));
-   S.eq=Object.assign({room:'wood',table:'wood',chair:'wood'},lk.eq||{});S.own=Object.assign({},S.own,own);S.exp=ex;S.tables=[0,1,2,3].map(i=>i<nt?1:null);S.staff=lk.staff||{};S.pp=null;
+   S.eq=Object.assign({room:'wood',table:'wood',chair:'wood'},lk.eq||{});S.own=Object.assign({},S.own,own);S.exp=ex;S.tables=[0,1,2,3].map(i=>i<nt?1:null);S.staff=lk.staff||{};S.pp=(lk.pp&&typeof lk.pp.x==='number')?{x:+lk.pp.x,y:+lk.pp.y}:null;
    sheet.classList.remove('on');visitDraw();root.classList.add('visiting');
    const vb=document.createElement('div');vb.className='vbar';vb.innerHTML=`<div class="vb-t"><b>${esc(r.name||(r.nick+'의 카페'))}</b><small>${esc(r.nick)}의 카페 구경 중 · Estás de visita</small></div>${(lk.shop&&lk.shop.open&&Object.keys(lk.shop.m||{}).length)?'<button class="vb-h">알바하기<i class="es">Ayudar</i></button>':''}<button class="vb-x">돌아가기 · Volver</button>`;root.appendChild(vb);
    const hb=vb.querySelector('.vb-h');if(hb)hb.onclick=()=>helpStart(id,r.name||(r.nick+'의 카페'),vb);
@@ -324,7 +324,7 @@ let __ori=LAND;addEventListener('resize',()=>{const l=innerWidth>innerHeight;if(
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function srv(fn,args){try{const Y=window.YM;if(Y&&Y.cafe)return Y.cafe(fn,args);}catch(e){}return Promise.resolve({state:'login'})}
 let __lastLook='';
-function pushClass(S,force){if(S.visiting)return Promise.resolve();const look={eq:S.eq,col:Object.fromEntries(Object.keys(S.eq||{}).filter(k=>S.eq[k]).map(k=>[k,S.own[k+':'+S.eq[k]]||0])),tables:(S.tables||[]).filter(Boolean).length,exp:S.exp|0,staff:S.staff||{},days:S.day|0,shop:{open:S.helpOpen!==false,m:(()=>{const o={};try{[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(m&&!m.hid&&m.sk>0)o[id]=Math.min(5,m.sk)})}catch(e){}return o})()}};
+function pushClass(S,force){if(S.visiting)return Promise.resolve();const look={eq:S.eq,col:Object.fromEntries(Object.keys(S.eq||{}).filter(k=>S.eq[k]).map(k=>[k,S.own[k+':'+S.eq[k]]||0])),tables:(S.tables||[]).filter(Boolean).length,exp:S.exp|0,staff:S.staff||{},days:S.day|0,pp:S.pp||null,shop:{open:S.helpOpen!==false,m:(()=>{const o={};try{[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(m&&!m.hid&&m.sk>0)o[id]=Math.min(5,m.sk)})}catch(e){}return o})()}};
  const nick=(()=>{try{return LS.getItem('yoolmi-nick')||''}catch(e){return ''}})();const name=S.cafeName||(nick?nick+'의 카페':'');
  const key=JSON.stringify([name,look,!!S.hideRank]);const jobs=[];
  if(force||key!==__lastLook){__lastLook=key;jobs.push(srv('cafe_profile_save',{p_name:name,p_look:look,p_hide:!!S.hideRank}))}
