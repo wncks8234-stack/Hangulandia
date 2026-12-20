@@ -370,7 +370,7 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
-function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null,ah:S.ah??null,helpOpen:S.helpOpen!==false})}
+function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null,spd:S.spd|0,ah:S.ah??null,helpOpen:S.helpOpen!==false})}
 function topWin(){try{if(window.top&&window.top.document)return window.top}catch(e){}return window}
 function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.screen&&T.screen.orientation;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
