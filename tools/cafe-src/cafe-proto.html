@@ -27,10 +27,10 @@ button{font-family:inherit;color:inherit}
 .ph.v .sheet:has(.fridge),.ph.h .sheet:has(.fridge){top:0;left:0;right:0;bottom:0;width:auto;border-radius:0;padding:calc(14px + env(safe-area-inset-top)) 18px 18px}
 .ph.h .sheet:has(.fridge){display:none;padding:12px 44px 12px 44px;column-gap:20px;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto auto auto 1fr auto}
 .ph.h .sheet.on:has(.fridge){display:grid}.ph.h .sheet:has(.fridge)>.shd{grid-column:1/-1}.ph.h .sheet:has(.fridge)>.fridge{grid-column:1;grid-row:2/-1}.ph.h .sheet:has(.fridge)>.spdr{grid-column:2}.ph.h .sheet:has(.fridge)>.big{grid-column:2;grid-row:5;align-self:end}
-.opc{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(28,18,10,.64);animation:opi .4s ease-out}.opc.out{opacity:0;transition:opacity .45s}@keyframes opi{from{opacity:0}}
+.opc{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;animation:opi .4s ease-out}.opc:before{content:'';position:absolute;left:0;right:0;top:50%;height:330px;transform:translateY(-50%);background:linear-gradient(180deg,rgba(28,18,10,0),rgba(28,18,10,.62) 26%,rgba(28,18,10,.62) 74%,rgba(28,18,10,0));pointer-events:none}.opc .opb{position:relative}.opc.ev .opw b{color:#FFD58A}.opc.out{opacity:0;transition:opacity .45s}@keyframes opi{from{opacity:0}}
 .opb{text-align:center;color:#FFF6EA;padding:0 20px}.opb>div{opacity:0;animation:opl .55s ease-out forwards}.opb>div:nth-child(1){animation-delay:.15s}.opb>div:nth-child(2){animation-delay:.55s}.opb>div:nth-child(3){animation-delay:.95s}.opb>div:nth-child(4){animation-delay:1.3s}.opb>div:nth-child(5){animation-delay:1.6s}@keyframes opl{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .opd{font-size:15px;font-weight:800;color:#FFD58A;letter-spacing:1px}.opd .es{font-size:12px;font-weight:500;color:#E8C9A0}
-.opw{margin:10px 0 2px;display:flex;align-items:center;justify-content:center;gap:10px}.opw span{font-size:40px;line-height:1}.opw b{font-size:28px;color:#fff}.opw .esi{font-size:13px;color:#EADBC8}
+.opw{margin:8px 0 2px;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}.opw b{font-size:28px;color:#fff}.opw .esi{font-size:13px;color:#EADBC8}
 .opg{font-size:16px;margin-top:8px}.opg b{font-size:30px;color:#FFC98A;margin:0 3px}.opg .es{font-size:12px;color:#E2D2BE}
 .opt2{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}.opt2 span{background:rgba(255,255,255,.16);color:#FFE2B0;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700}.opt2 .esi{font-size:10.5px;margin-left:3px;font-weight:500;color:#EADBC8}
 .opx{margin-top:10px;font-size:13px;color:#E8D8C6}
@@ -923,12 +923,22 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
    sheet.querySelector('.big').textContent=`고른 ${S.sel.size}가지로 가게 문 열기`});
   sheet.querySelector('.big').onclick=openShop;
   if(!MENU.some(m=>m.ok&&(m.sk>0||keeper(m)))){const bg=sheet.querySelector('.big');bg.innerHTML='재료가 다 떨어졌어요 · 연구소로 가기<i class="es">Sin ingredientes. Ve al laboratorio para hacer más.</i>';bg.onclick=()=>{if(typeof openLab==='function')openLab();else toast('마을의 레시피 연구소에서 재료를 만들어요')}}}
- function openShop(){sheet.classList.remove('on');S.open=true;S.arrived=0;S.res=[];S.earnedNow=0;S.big=0;S.guests=[];S.combo=0;S.lost=0;S.waste=0;S.wrongs=[];S.arr=[];S.dt=DAYS[S.day%DAYS.length];[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});S.spLeft=(S.dt.sp2?2:1)+(lvOf()>=3?1:0);S.specialDone=false;S.hints={juice:(stLv(STAFF[1])||{}).h||0,cookie:(stLv(STAFF[2])||{}).h||0};S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;S.queue=S.retry.splice(0);S.newWrong=[];S.spdB=0;S.rtU={};serving();openCard();sky(0);setTimeout(spawn,3900)}
+ function openShop(){sheet.classList.remove('on');S.open=true;S.arrived=0;S.res=[];S.earnedNow=0;S.big=0;S.guests=[];S.combo=0;S.lost=0;S.waste=0;S.wrongs=[];S.arr=[];S.dt=dayOf((S.day|0)+1);[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});S.spLeft=(S.dt.sp2?2:1)+(lvOf()>=3?1:0);S.specialDone=false;S.hints={juice:(stLv(STAFF[1])||{}).h||0,cookie:(stLv(STAFF[2])||{}).h||0};S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;S.queue=S.retry.splice(0);S.newWrong=[];S.spdB=0;S.rtU={};serving();openCard();sky(0);setTimeout(spawn,3900)}
  /* owner 2026-12-20: 진짜 문을 열 때 화면 가운데 오늘의 영업 카드 (영업 N일차 · 날씨 · 예상 손님) */
- function openCard(){const W=['☀️','🌧️','🎈','🎉','🍃'],i=Math.max(0,DAYS.indexOf(S.dt)),dt=S.dt,o=document.createElement('div');o.className='opc';
-  const tags=[dt.big?`큰손 +${dt.big}%<i class="esi">VIP</i>`:'',dt.hard?`어려운 주문 +${dt.hard}%<i class="esi">Difícil</i>`:'',dt.sp2?`오늘의 손님 2명<i class="esi">2 especiales</i>`:''].filter(Boolean);
-  o.innerHTML=`<div class="opb"><div class="opd">${S.helping?'친구 카페 도와주기<i class="es">Ayudando a un amigo</i>':`영업 ${(S.day|0)+1}일차<i class="es">Día ${(S.day|0)+1}</i>`}</div><div class="opw"><span>${W[i]||'☀️'}</span><b>${dt.n}</b><i class="esi">${dt.es||''}</i></div><div class="opg">예상 손님 <b>${nGuests()}</b>명<i class="es">Clientes esperados: ${nGuests()}</i></div>${tags.length?`<div class="opt2">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="opx">${dt.d}</div></div>`;
-  root.appendChild(o);const close=()=>{if(o._c)return;o._c=1;o.classList.add('out');setTimeout(()=>o.remove(),400)};o.onclick=close;setTimeout(close,3300)}
+ function openCard(){const dt=S.dt,no=(S.day|0)+1,o=document.createElement('div');o.className='opc'+(dt.ev?' ev':'');
+  const tags=[dt.big?`큰손 +${dt.big}%<i class="esi">VIP</i>`:'',dt.hard?`어려운 주문 +${dt.hard}%<i class="esi">Difícil</i>`:'',dt.sp2?`오늘의 손님 2명<i class="esi">2 especiales</i>`:'',dt.cx?`코인 ×${dt.cx}<i class="esi">monedas</i>`:'',dt.gift?`기념 선물 +${dt.gift}<i class="esi">regalo</i>`:''].filter(Boolean);
+  o.innerHTML=`<div class="opb"><div class="opd">${S.helping?'친구 카페 도와주기<i class="es">Ayudando a un amigo</i>':`영업 ${dayTxt(no)}일차<i class="es">Día ${dayTxt(no)}</i>`}</div><div class="opw"><b>${dt.n}</b><i class="esi">${dt.es||''}</i></div><div class="opg">예상 손님 <b>${nGuests()}</b>명<i class="es">Clientes esperados: ${nGuests()}</i></div>${tags.length?`<div class="opt2">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}</div>`;
+  root.appendChild(o);const close=()=>{if(o._c)return;o._c=1;o.classList.add('out');setTimeout(()=>o.remove(),450)};o.onclick=close;setTimeout(close,dt.ev?4200:3300)}
+ /* owner 2026-12-20: 영업일 이벤트. 기념일(7·30·50·100·200·300·500·1000일, 해마다 주년)과 열흘마다 감사 데이. 날짜 표시는 1000일까지, 그 뒤는 1000+ (영업일은 계속 셈) */
+ const EVS={7:{n:'일주일 기념',es:'¡Una semana!',g:1,cx:1.2,gift:30},30:{n:'한 달 기념',es:'¡Un mes!',g:1,big:10,cx:1.3,gift:50},50:{n:'50일 잔치',es:'Fiesta de 50 días',g:2,sp2:1,cx:1.3,gift:80},
+  100:{n:'100일 잔치',es:'Fiesta de 100 días',g:2,sp2:1,big:10,cx:1.5,gift:150},200:{n:'200일 잔치',es:'Fiesta de 200 días',g:2,sp2:1,big:10,cx:1.5,gift:200},300:{n:'300일 잔치',es:'Fiesta de 300 días',g:2,sp2:1,big:10,cx:1.5,gift:250},
+  500:{n:'500일 잔치',es:'Fiesta de 500 días',g:3,sp2:1,big:15,cx:1.8,gift:500},1000:{n:'천 일 축제',es:'¡Mil días!',g:3,sp2:1,big:20,cx:2,gift:1000}};
+ const dayTxt=n=>n>1000?'1000+':String(n|0);
+ function dayOf(no){let e=EVS[no];if(!e&&no%365===0)e={n:`${no/365}주년 축제`,es:`¡${no/365}.º aniversario!`,g:3,sp2:1,big:15,cx:2,gift:365};
+  if(!e&&no%10===0)e={n:'열흘 감사 데이',es:'Día de agradecimiento',sp2:1,cx:1.2};
+  const w=DAYS[(no-1)%DAYS.length];if(!e)return w;
+  const d=[e.g?`손님 +${e.g}명`:'',e.sp2?'오늘의 손님 2명':'',e.big?`큰손 +${e.big}%`:'',e.cx?`코인 ×${e.cx}`:'',e.gift?`끝나면 기념 선물 +${e.gift}`:''].filter(Boolean).join(' · ');
+  return Object.assign({},w,{n:e.n,es:e.es,g:(w.g||0)+(e.g||0),sp2:e.sp2||w.sp2,big:(w.big||0)+(e.big||0),cx:e.cx,gift:e.gift,ev:1,d})}
  function pickMenu(){const sel=[...S.sel].map(id=>MENU.find(m=>m.id===id)),hard=sel.filter(m=>m.d>=2),easy=sel.filter(m=>m.d<2);
   if(hard.length&&easy.length)return Math.random()<hardP()?pick(hard):pick(easy);return pick(sel)}
  const freeSeat=()=>SLOTS.find((s,i)=>S.tables[i]&&!S.guests.some(g=>g.seat===s));
@@ -1000,7 +1010,7 @@ const guestPrice=g=>{const p=MPRICE[g.m.id];if(p==null)return g.G.coin*(g.m.d>=2
  const SPD=[{e:'🐢',k:'느긋하게',es:'Tranquilo',t:1.5,c:1},{e:'🐰',k:'보통',es:'Normal',t:1,c:1.2},{e:'⚡',k:'빠르게',es:'Rápido',t:.65,c:1.5}];
  const hard2=()=>['ju2','ck2','ca2'].filter(id=>typeof REC!=='undefined'&&REC[id]&&REC[id].mast).length;
  const spdOK=i=>i===0||(i===1?hard2()>=1:hard2()>=3&&!!(S.staff&&S.staff.server)),curSpd=()=>{const i=S.spd|0;return spdOK(i)?i:0},spdC=()=>S.open?SPD[curSpd()].c:1;
- const base0=g=>Math.round(guestPrice(g)*(g.sp?2:1)*(1+(bonus()+staffBonus(g.m))/100));
+ const base0=g=>Math.round(guestPrice(g)*(g.sp?2:1)*(1+(bonus()+staffBonus(g.m))/100)*(S.open&&S.dt&&S.dt.cx||1));
  const basePrice=g=>g.hint?base0(g):Math.round(base0(g)*spdC());
 const tmExtra=g=>isTM(g)?Math.min(basePrice(g),tmLeft()):0;
 const tmUse=(g,f)=>{const e=Math.round(tmExtra(g)*(f||1));if(!e)return;const d=tmDay(),t=S.tm&&S.tm.d===d?S.tm:{d:d,u:0};t.u=(t.u|0)+e;S.tm=t};
@@ -1075,7 +1085,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
   <div class="rsl"><div class="rch">한글 카페 · 오늘의 영수증<small>Recibo de hoy</small>${early?'<small>· solo lo vendido</small>':''}</div>
    <div class="rfc">${A.map((a,i)=>`<span class="fc ${a.r||'no'}" style="animation-delay:${T0+i*FD}ms"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}"><i style="animation-delay:${T0+i*FD+140}ms">${a.r==='ok'?'✓':'✕'}</i></span>`).join('')||'<small class="rno">오늘 온 손님이 없어요 · Hoy no vino nadie</small>'}</div>
    <div class="rcn" style="animation-delay:${tF}ms"><span>번 당근 코인<i class="esi">Ganaste</i></span><b><span class="cc"></span>+<em class="cnt">0</em></b></div>
-   <div class="rsm" style="animation-delay:${tF+200}ms"><span>서빙<i class="esi">Servidos</i> <b>${ok}${early?'':' / '+n}</b></span>${S.big?`<span>큰손<i class="esi">Clientes VIP</i> <b>${S.big}</b></span>`:''}${S.spdB>0?`<span>${SPD[curSpd()].e} 속도 보너스<i class="esi">Bonus de velocidad</i> <b>+${S.spdB}</b></span>`:''}${S.waste?`<span>버린 재료<i class="esi">Ingredientes perdidos</i> <b class="bad">${S.waste}</b></span>`:''}${!early&&ok<n?`<span>다시 올 손님<i class="esi">Volverán mañana</i> <b>${n-ok}</b></span>`:''}</div>
+   <div class="rsm" style="animation-delay:${tF+200}ms"><span>서빙<i class="esi">Servidos</i> <b>${ok}${early?'':' / '+n}</b></span>${S.big?`<span>큰손<i class="esi">Clientes VIP</i> <b>${S.big}</b></span>`:''}${S.evG>0?`<span>기념 선물<i class="esi">Regalo</i> <b>+${S.evG}</b></span>`:''}${S.spdB>0?`<span>${SPD[curSpd()].e} 속도 보너스<i class="esi">Bonus de velocidad</i> <b>+${S.spdB}</b></span>`:''}${S.waste?`<span>버린 재료<i class="esi">Ingredientes perdidos</i> <b class="bad">${S.waste}</b></span>`:''}${!early&&ok<n?`<span>다시 올 손님<i class="esi">Volverán mañana</i> <b>${n-ok}</b></span>`:''}</div>
   </div>
   ${early?'':`<div class="stars">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${tC+i*280}ms"></i>`).join('')}</div>`}
   ${W.length?`<button class="wrb" style="animation-delay:${tC+500}ms">틀린 문제 다시 보기 <b>${W.length}</b><i class="es">Repasa tus errores</i></button>`:''}
