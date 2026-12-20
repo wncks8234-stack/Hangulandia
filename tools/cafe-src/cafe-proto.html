@@ -896,7 +896,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
   </div>
   <div class="spdr"><div class="spdh">속도<i class="esi">Velocidad</i><small>빠를수록 코인을 더 받아요 · Más rápido, más monedas</small></div><div class="spds">${SPD.map((v,i)=>`<button class="spd ${curSpd()===i?'on':''} ${spdOK(i)?'':'lk'}" data-i="${i}"><span class="se">${spdOK(i)?v.e:'🔒'}</span><b>${v.k}<i class="esi">${v.es}</i></b><small>코인 ×${v.c}</small></button>`).join('')}</div></div>
   <button class="big">고른 ${S.sel.size}가지로 가게 문 열기</button>`;
-  sheet.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!spdOK(i)){toast(i===1?'★★ 레시피 1개를 익히면 열려요 · Aprende 1 receta ★★':'★★ 레시피 3개를 다 익히면 열려요 · Aprende las 3 recetas ★★');return}S.spd=i;window.__cafeSave&&window.__cafeSave();sheet.querySelectorAll('.spd').forEach(x=>x.classList.toggle('on',+x.dataset.i===i))});
+  sheet.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!spdOK(i)){toast(i===1?'열리는 조건: ★★ 레시피 1개 · Aprende 1 receta ★★':`열리는 조건: ★★ 레시피 ${hard2()}/3 · 서빙 곰 ${S.staff&&S.staff.server?'✓':'✗'} · Recetas ★★ ${hard2()}/3 · Oso ${S.staff&&S.staff.server?'✓':'✗'}`);return}S.spd=i;window.__cafeSave&&window.__cafeSave();sheet.querySelectorAll('.spd').forEach(x=>x.classList.toggle('on',+x.dataset.i===i))});
   sheet.querySelector('.x').onclick=idle;
   sheet.querySelectorAll('.fi[data-id]').forEach(e=>e.onclick=()=>{const m=MENU.find(x=>x.id===e.dataset.id);if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}
    if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}
@@ -967,10 +967,10 @@ const tmLeft=()=>{const t=S.tm||{};return Math.max(0,TM_CAP-(t.d===tmDay()?(t.u|
 /* 히든 메뉴 = 보통의 2배 (owner 2026-12-14) */
 const MPRICE={ju1:2,ju2:3,ju3:6,ju4:6,ju5:6,ck1:4,ck2:6,ck3:12,ck4:12,ck5:12,ca1:6,ca2:9,ca3:18,ca4:18,ca5:18};
 const guestPrice=g=>{const p=MPRICE[g.m.id];if(p==null)return g.G.coin*(g.m.d>=2?1.5:1);return g.G.t===2?p*2:g.G.t===1?p+2:p};
-/* owner 2026-12-20 속도: 시간이 짧을수록 코인을 더. ★★ 레시피를 익히면 빠른 속도가 열림. 정답 보기로 맞힌 건 배수 없음 */
+/* owner 2026-12-20 속도: 시간이 짧을수록 코인을 더. 보통 = ★★ 레시피 1개, 빠르게 = ★★ 레시피 3개 + 서빙 달인 곰 고용. 정답 보기로 맞힌 건 배수 없음 */
  const SPD=[{e:'🐢',k:'느긋하게',es:'Tranquilo',t:1.5,c:1},{e:'🐰',k:'보통',es:'Normal',t:1,c:1.2},{e:'⚡',k:'빠르게',es:'Rápido',t:.65,c:1.5}];
  const hard2=()=>['ju2','ck2','ca2'].filter(id=>typeof REC!=='undefined'&&REC[id]&&REC[id].mast).length;
- const spdOK=i=>i===0||(i===1?hard2()>=1:hard2()>=3),curSpd=()=>{const i=S.spd|0;return spdOK(i)?i:0},spdC=()=>S.open?SPD[curSpd()].c:1;
+ const spdOK=i=>i===0||(i===1?hard2()>=1:hard2()>=3&&!!(S.staff&&S.staff.server)),curSpd=()=>{const i=S.spd|0;return spdOK(i)?i:0},spdC=()=>S.open?SPD[curSpd()].c:1;
  const base0=g=>Math.round(guestPrice(g)*(g.sp?2:1)*(1+(bonus()+staffBonus(g.m))/100));
  const basePrice=g=>g.hint?base0(g):Math.round(base0(g)*spdC());
 const tmExtra=g=>isTM(g)?Math.min(basePrice(g),tmLeft()):0;
