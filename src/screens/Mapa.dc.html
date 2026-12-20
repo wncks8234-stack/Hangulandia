@@ -446,15 +446,30 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
     ['g-r3', 'petal-1', 0.85, 0.64, 0.16, '문장 성분을 찾고, 문장을 이어 썼어요.', 'Encontraste las partes de la oración y las uniste.'],
     ['g-r4', 'vil-4', 0.85, 0.66, 0.18, '높임말, 시간과 부정, 사동·피동까지! 다 했어요!', '¡Honoríficos, tiempo, negación y más! ¡Lo lograste!']
   ];
+  /* owner 2026-12-20: 장면마다 함께 사는 동물(엔딩에서 같이 나타남). 마지막 1이면 엔딩 뒤 맵에도 남김(메뉴와 안 겹치는 자리만) */
+  var EX = {
+    's-w2': [['frog', .34, .82, .2, 0], ['dragonfly', .64, .38, .15, 0]],
+    's-w3': [['ducklings', .42, .88, .25, 0], ['hedgehog', .13, .66, .17, 0]],
+    's-w1': [['ladybug', .14, .69, .16, 0], ['ducklings', .62, .92, .22, 0]],
+    's-w4': [['frog', .3, .86, .2, 0], ['dragonfly', .42, .4, .15, 0]],
+    'p-w1': [['owl', .13, .36, .15, 1], ['rabbit', .17, .93, .2, 0]],
+    'p-w2': [['woodpecker', .86, .37, .15, 1], ['fox', .15, .92, .21, 0]],
+    'p-w3': [['bear', .15, .92, .21, 0], ['owl', .14, .4, .14, 0]],
+    'p-top': [['rabbit', .4, .93, .19, 0], ['bear', .62, .84, .19, 0]],
+    'g-r1': [['cat', .3, .63, .14, 0], ['tiger', .74, .68, .18, 0]],
+    'g-r2': [['koi', .46, .68, .22, 0], ['egret', .12, .63, .13, 0]],
+    'g-r3': [['tiger', .2, .67, .18, 0], ['cat', .62, .66, .13, 0]],
+    'g-r4': [['cat', .33, .68, .12, 0], ['egret', .14, .63, .12, 0]]
+  };
   var VL = [[1, .18, .64, .2], [3, .62, .60, .19], [5, .38, .62, .19], [8, .50, .84, .24]];
-  var src = function (a) { return 'media/end-' + (a.indexOf('vil-') === 0 ? a : 'an-' + a) + '.webp'; };
+  var src = function (a) { return 'media/end-' + (a.indexOf('vil-') === 0 ? a : (a.indexOf('-') < 0 ? 'an2-' + a : 'an-' + a)) + '.webp'; };
   var CSS = '#hl-ending{position:fixed;inset:0;z-index:400;overflow:hidden;background:#EAF2D6;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;-webkit-user-select:none;user-select:none;cursor:pointer}'
     + '#hl-ending .sc{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.3,1)}'
     + '#hl-ending .sc.on{opacity:1;transform:scale(1)}'
     + '#hl-ending .sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}'
     + '.hl-ea{position:absolute;transform:translate(-50%,-100%) scale(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:2}'
     + '.hl-ea.on{transform:translate(-50%,-100%) scale(1)}'
-    + '.hl-ea img{display:block;width:100%;height:auto}'
+    + '.hl-ea img{display:block;width:100%;height:auto}.hl-ea.amb.on img{animation:hlAmb 3.2s ease-in-out infinite}.hl-ea.amb:nth-of-type(odd).on img{animation-duration:3.9s;animation-delay:-1.2s}@keyframes hlAmb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}@media (prefers-reduced-motion:reduce){.hl-ea.amb.on img{animation:none}}'
     + '#hl-ending .bub{position:absolute;left:50%;transform:translateX(-50%);width:min(300px,84%);box-sizing:border-box;background:#FFFBF3;border:2px solid #8A766B;border-radius:18px;padding:12px 16px;text-align:center;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;opacity:0;transition:opacity .35s;z-index:3}'
     + '#hl-ending .bub.on{opacity:1}'
     + '#hl-ending .bub small{display:block;margin-top:6px;font-size:12.5px;color:#8A766B}'
@@ -485,6 +500,7 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
     try {
       if (g('yoolmi-end-seen') !== '1' || wrap.__hlA) return;
       ST.forEach(function (q) { if (q[0] === k) { css(); var e = animal(wrap, q[1], q[2], q[3] - .02, q[4] * .72); e.classList.add('on'); wrap.__hlA = 1; } });
+      (EX[k] || []).forEach(function (x) { if (!x[4]) return; css(); var e = animal(wrap, x[0], x[1], x[2], x[3] * .8); e.classList.add('amb'); e.classList.add('on'); });
     } catch (e) {}
   };
   function grant() {
@@ -517,6 +533,7 @@ new MutationObserver(function(){try{T()}catch(e){}}).observe(document.body,{chil
       [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === n); });
       var a = animal(sc, q[1], q[2], q[3], q[4] * 1.45);
       setTimeout(function () { a.classList.add('on'); }, 700);
+      (EX[q[0]] || []).forEach(function (x, k) { var e = animal(sc, x[0], x[1], x[2], x[3] * 1.3); e.classList.add('amb'); setTimeout(function () { e.classList.add('on'); }, 1050 + k * 260); });
       setTimeout(function () {
         bub.innerHTML = T(q[5], q[6]) + '<small>' + T('눌러서 계속', 'Toca para seguir') + '</small>';
         bub.style.top = q[3] > .45 ? 'calc(env(safe-area-inset-top) + 74px)' : 'auto';
