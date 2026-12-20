@@ -339,6 +339,22 @@
     "lv": 2,
     "mul": 1.3,
     "set": "재료가 가끔 줄지 않아요"
+   },
+   {
+    "id": "candy",
+    "name": "과자 나라",
+    "f": "",
+    "lv": 2,
+    "mul": 1.3,
+    "set": "쿠키 주문 코인 +20%"
+   },
+   {
+    "id": "space",
+    "name": "우주 정거장",
+    "f": "",
+    "lv": 3,
+    "mul": 1.5,
+    "set": "모든 주문 코인 +15%"
    }
   ],
   "extra": {
@@ -347,7 +363,17 @@
     "gingham": "baker",
     "hanok": "hanbok",
     "beach": "rain",
-    "berry": "berry"
+    "berry": "berry",
+    "space": "astro",
+    "candy": "candy",
+    "tkd": "tkd",
+    "school": "school",
+    "bearpj": "bearpj",
+    "wizard": "wizard",
+    "detective": "detective",
+    "soccer": "soccer",
+    "poncho": "poncho",
+    "painter": "painter"
    },
    "kw": {
     "wood": "sign",
@@ -357,7 +383,9 @@
     "beach": "garland",
     "mint": "cork",
     "hanok": "scroll",
-    "winter": "blocks"
+    "winter": "blocks",
+    "space": "screen",
+    "candy": "choco"
    },
    "tp": {
     "wood": "tulip",
@@ -367,7 +395,9 @@
     "beach": "succ",
     "mint": "tea",
     "hanok": "lamp",
-    "winter": "bunny"
+    "winter": "bunny",
+    "space": "spacetea",
+    "candy": "candytea"
    },
    "cp": {
     "wood": "register",
@@ -377,7 +407,9 @@
     "beach": "flower",
     "mint": "cups",
     "hanok": "book",
-    "winter": "cat"
+    "winter": "cat",
+    "space": "spacecups",
+    "candy": "candycups"
    }
   },
   "names": {
@@ -409,7 +441,23 @@
    "flower": "꽃 바구니",
    "cups": "테이크아웃 컵",
    "book": "레시피 책",
-   "cat": "손 흔드는 고양이"
+   "cat": "손 흔드는 고양이",
+   "astro": "우주복",
+   "candy": "컵케이크 드레스",
+   "screen": "별 메뉴 화면",
+   "choco": "초콜릿 메뉴판",
+   "spacetea": "별 찻잔 세트",
+   "candytea": "물방울 찻잔 세트",
+   "spacecups": "행성 컵",
+   "candycups": "스프링클 컵",
+   "tkd": "태권도복",
+   "school": "한국 교복",
+   "bearpj": "곰 잠옷",
+   "wizard": "마법사 옷",
+   "detective": "탐정 옷",
+   "soccer": "축구 유니폼",
+   "poncho": "판초와 솜브레로",
+   "painter": "화가 옷"
   },
   "gacha": [
    {
@@ -476,7 +524,7 @@
     "slots": [
      "cloth"
     ],
-    "what": "바리스타 · 제빵사 · 한복 · 우비 · 딸기",
+    "what": "바리스타 · 한복 · 우주복 · 마법사 … 15벌",
     "body": "#F6C6CF",
     "caps": [
      "#FFFFFF",
@@ -484,6 +532,64 @@
      "#FFE19A",
      "#B8DCF5"
     ]
+   }
+  ],
+  "outfits": [
+   {
+    "id": "tkd",
+    "name": "태권도복",
+    "lv": 2,
+    "mul": 1.3,
+    "f": ""
+   },
+   {
+    "id": "school",
+    "name": "한국 교복",
+    "lv": 2,
+    "mul": 1.3,
+    "f": ""
+   },
+   {
+    "id": "bearpj",
+    "name": "곰 잠옷",
+    "lv": 1,
+    "mul": 1,
+    "f": ""
+   },
+   {
+    "id": "wizard",
+    "name": "마법사 옷",
+    "lv": 3,
+    "mul": 1.5,
+    "f": ""
+   },
+   {
+    "id": "detective",
+    "name": "탐정 옷",
+    "lv": 1,
+    "mul": 1,
+    "f": ""
+   },
+   {
+    "id": "soccer",
+    "name": "축구 유니폼",
+    "lv": 1,
+    "mul": 1,
+    "f": ""
+   },
+   {
+    "id": "poncho",
+    "name": "판초와 솜브레로",
+    "lv": 2,
+    "mul": 1.3,
+    "f": ""
+   },
+   {
+    "id": "painter",
+    "name": "화가 옷",
+    "lv": 1,
+    "mul": 1,
+    "f": ""
    }
   ]
  },
@@ -499,6 +605,12 @@
    58.8,
    0.513,
    0.813
+  ],
+  "cp-candycups": [
+   58.4,
+   64.0,
+   0.5,
+   0.838
   ],
   "cp-cat": [
    60.0,
@@ -529,6 +641,12 @@
    64.0,
    0.496,
    0.839
+  ],
+  "cp-spacecups": [
+   58.8,
+   64.0,
+   0.497,
+   0.831
   ],
   "cp-tip": [
    56.0,
@@ -572,6 +690,12 @@
    0.497,
    0.861
   ],
+  "k2-chair-candy": [
+   76.8,
+   103.6,
+   0.521,
+   0.867
+  ],
   "k2-chair-gingham": [
    76.8,
    103.2,
@@ -588,6 +712,12 @@
    76.8,
    103.2,
    0.505,
+   0.862
+  ],
+  "k2-chair-space": [
+   76.8,
+   103.6,
+   0.503,
    0.862
   ],
   "k2-chair-winter": [
@@ -650,6 +780,12 @@
    0.677,
    0.938
   ],
+  "k2-lamp-candy": [
+   80.4,
+   160.0,
+   0.498,
+   0.938
+  ],
   "k2-lamp-gingham": [
    82.8,
    160.0,
@@ -667,6 +803,12 @@
    160.0,
    0.497,
    0.941
+  ],
+  "k2-lamp-space": [
+   92.0,
+   148.4,
+   0.517,
+   0.93
   ],
   "k2-lamp-winter": [
    78.0,
@@ -698,6 +840,12 @@
    0.503,
    0.896
   ],
+  "k2-plant-candy": [
+   76.0,
+   104.0,
+   0.508,
+   0.901
+  ],
   "k2-plant-gingham": [
    76.8,
    102.0,
@@ -715,6 +863,12 @@
    90.4,
    0.484,
    0.885
+  ],
+  "k2-plant-space": [
+   76.8,
+   97.2,
+   0.44,
+   0.886
   ],
   "k2-plant-winter": [
    72.8,
@@ -746,6 +900,12 @@
    0.501,
    0.836
   ],
+  "k2-show-candy": [
+   156.4,
+   168.0,
+   0.506,
+   0.832
+  ],
   "k2-show-gingham": [
    151.6,
    168.0,
@@ -762,6 +922,12 @@
    154.4,
    168.0,
    0.5,
+   0.833
+  ],
+  "k2-show-space": [
+   151.6,
+   168.0,
+   0.499,
    0.833
   ],
   "k2-show-winter": [
@@ -794,6 +960,12 @@
    0.498,
    0.883
   ],
+  "k2-table-candy": [
+   114.8,
+   110.0,
+   0.5,
+   0.882
+  ],
   "k2-table-gingham": [
    115.2,
    110.0,
@@ -811,6 +983,12 @@
    110.0,
    0.5,
    0.882
+  ],
+  "k2-table-space": [
+   116.0,
+   103.2,
+   0.502,
+   0.879
   ],
   "k2-table-winter": [
    116.0,
@@ -836,6 +1014,12 @@
    0.495,
    0.857
   ],
+  "tp-candytea": [
+   48.0,
+   38.4,
+   0.425,
+   0.795
+  ],
   "tp-cupcake": [
    46.0,
    52.0,
@@ -853,6 +1037,12 @@
    48.0,
    0.496,
    0.81
+  ],
+  "tp-spacetea": [
+   48.0,
+   43.2,
+   0.375,
+   0.838
   ],
   "tp-succ": [
    43.6,
