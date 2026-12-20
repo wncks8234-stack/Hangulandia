@@ -1027,6 +1027,16 @@ button{font-family:inherit;color:inherit}
 .lev .lvz{font:600 11.5px 'Noto Sans KR',sans-serif;color:#6B8A94;white-space:nowrap}
 .hb.nl .lev.c2 .lvt{flex:1 1 auto!important;min-width:0;align-items:center!important;text-align:center;margin-left:0}
 .hb.nl .lev.c2 .lvr{justify-content:center}
+
+/* 레버 버튼 다듬기 (owner 2026-12-20): 늘어난 그림 대신 깔끔한 캡슐 + 작은 레버 */
+.hb.nl .lev.c2{background:linear-gradient(#FFFFFF,#E2F5F8)!important;border:2.5px solid #4F6B7A!important;border-radius:26px!important;height:70px!important;padding:0 20px 0 16px!important;gap:14px!important;animation:none!important;box-shadow:none!important}
+.hb.nl .lev.c2.pull,.hb.nl .lev.c2.dn{background-image:linear-gradient(#E9FBFF,#CFF3F9)!important}
+.hb.nl .lev.c2 .lvs{position:relative!important;left:auto!important;top:auto!important;opacity:1!important;flex:none;width:16px;height:46px;border-radius:9px;border:2.5px solid #4F6B7A;background:#E3EEF1;box-sizing:border-box}
+.hb.nl .lev.c2 .lvs:before{left:4px;right:4px;top:6px;bottom:6px;background:#A9C2C8}
+.hb.nl .lev.c2 .lvk{width:26px;height:26px;margin-left:-13px;top:-9px;border:2.5px solid #4F6B7A;background:radial-gradient(circle at 35% 30%,#FFD7B8,#F49A3C 62%)}
+.hb.nl .lev.c2:not(.no):not(.pull) .lvk{animation:lvh 1.8s ease-in-out infinite}
+.hb.nl .lev.c2.pull .lvk,.hb.nl .lev.c2.dn .lvk{animation:none!important;transform:translateY(24px)}
+@media (max-height:760px){.hb.nl .lev.c2{height:62px!important}.hb.nl .lev.c2 .lvs{height:40px}}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>

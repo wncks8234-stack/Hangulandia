@@ -1510,6 +1510,16 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .hb.nl .lev.c2 .lvt{flex:1 1 auto!important;min-width:0;align-items:center!important;text-align:center;margin-left:0}
 #lab .hb.nl .lev.c2 .lvr{justify-content:center}
 
+/* 레버 버튼 다듬기 (owner 2026-12-20): 늘어난 그림 대신 깔끔한 캡슐 + 작은 레버 */
+#lab .hb.nl .lev.c2{background:linear-gradient(#FFFFFF,#E2F5F8)!important;border:2.5px solid #4F6B7A!important;border-radius:26px!important;height:70px!important;padding:0 20px 0 16px!important;gap:14px!important;animation:none!important;box-shadow:none!important}
+#lab .hb.nl .lev.c2.pull,#lab .hb.nl .lev.c2.dn{background-image:linear-gradient(#E9FBFF,#CFF3F9)!important}
+#lab .hb.nl .lev.c2 .lvs{position:relative!important;left:auto!important;top:auto!important;opacity:1!important;flex:none;width:16px;height:46px;border-radius:9px;border:2.5px solid #4F6B7A;background:#E3EEF1;box-sizing:border-box}
+#lab .hb.nl .lev.c2 .lvs:before{left:4px;right:4px;top:6px;bottom:6px;background:#A9C2C8}
+#lab .hb.nl .lev.c2 .lvk{width:26px;height:26px;margin-left:-13px;top:-9px;border:2.5px solid #4F6B7A;background:radial-gradient(circle at 35% 30%,#FFD7B8,#F49A3C 62%)}
+#lab .hb.nl .lev.c2:not(.no):not(.pull) .lvk{animation:lvh 1.8s ease-in-out infinite}
+#lab .hb.nl .lev.c2.pull .lvk,#lab .hb.nl .lev.c2.dn .lvk{animation:none!important;transform:translateY(24px)}
+@media (max-height:760px){#lab .hb.nl .lev.c2{height:62px!important}#lab .hb.nl .lev.c2 .lvs{height:40px}}
+
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FDF6EA;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px;box-sizing:border-box;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
