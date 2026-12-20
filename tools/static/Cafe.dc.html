@@ -1772,7 +1772,7 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
  function gacha_(){return dsp_()+`<div class="gmach">${GM.map((m,i)=>`<div class="gm ${m.lock?'lock':''}" data-i="${i}" role="button" tabindex="0">${gSvg(m)}<div class="gnm">${m.nm}</div><div class="gwh">${m.what}</div><div class="gpr"><span class="cc"></span>${m.p}</div>${m.lock?'':'<span class="godd">확률 보기</span>'}</div>`).join('')}</div>`}
  function gOv(){let o=root.querySelector('.gov');if(!o){o=document.createElement('div');o.className='gov';root.appendChild(o)}o.classList.add('on');return o}
  function gOdds(i){const m=GM[i],o=gOv(),nm=g=>THEMES.filter(t=>gGrade(t.id)===g).map(t=>t.name).join(' · ');
-  o.innerHTML=`<div class="godp"><h3>${m.nm} 뽑기 확률</h3>${['n','r','s'].map(g=>`<div><span>${GG[g].t} <small>${nm(g)}</small></span><b>${GG[g].w}%</b></div>`).join('')}<p>카페 단계에서 아직 열리지 않은 테마는 나오지 않아요. 이미 가진 물건이 나오면 코인 절반을 돌려받아요.</p><button class="gp">알겠어요</button></div>`;
+  o.innerHTML=`<div class="godp"><h3>${m.nm} 뽑기 확률</h3>${['n','r','s'].map(g=>`<div><span>${GG[g].t} <small>${nm(g)}</small></span><b>${GG[g].w}%</b></div>`).join('')}<p>카페 단계에서 아직 열리지 않은 테마는 나오지 않아요. 이미 가진 물건이 나오면 코인 절반을 돌려받아요. 뽑기로 안 나오는 물건은 오늘의 진열대에서 살 수 있어요.</p><button class="gp">알겠어요</button></div>`;
   o.querySelector('.gp').onclick=()=>o.classList.remove('on')}
  const gWait=t=>new Promise(r=>setTimeout(r,t));
  async function gPull(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요');return}if(S.coins<m.p){toast(`코인이 ${m.p-S.coins}개 모자라요`);return}
