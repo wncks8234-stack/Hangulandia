@@ -703,7 +703,7 @@ button{font-family:inherit;color:inherit}
 
 /* 기계 안 메뉴 = 홀로그램 (연구든 생산이든) */
 .ncap.nmc .ncm{filter:saturate(0) sepia(1) hue-rotate(150deg) saturate(2.2) brightness(1.12)!important;opacity:.78;-webkit-mask-image:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.55) 2px 4px);mask-image:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.55) 2px 4px);animation:holoF 3s ease-in-out infinite}
-@keyframes holoF{0%,100%{opacity:.78;translate:-50% 0}50%{opacity:.62;translate:-50% -3px}52%{opacity:.85}}
+@keyframes holoF{0%,100%{opacity:.78}50%{opacity:.62}52%{opacity:.85}}/* translate 애니는 마스크와 함께 그려질 때 -50%가 빠지는 문제가 있어 빼요 (12-20) */
 .ncap.nmc .ncm.lk{opacity:.4;animation:none}
 .ncap.nmc.on .ncm{opacity:.95;animation:holoF .4s ease-in-out infinite}
 /* 레버 연출 */
@@ -933,6 +933,12 @@ button{font-family:inherit;color:inherit}
 .ng2.fr .n2c i{width:24px;height:6px;border-radius:3px;background:#DCE8EB}
 .ng2.fr .n2c i.on{background:var(--q)}
 .ng2.off{opacity:.55}.ng2.off .n2c{filter:grayscale(1)}
+
+/* 히든 메뉴가 없는 날: 세 번째 자리는 빈 통 (owner 2026-12-20) */
+.nmi.c2.phd .nci img{opacity:.8}
+.nmi.c2.phd .npht{position:absolute;left:0;right:0;top:38%;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11px 'Fredoka','Noto Sans KR',sans-serif;color:#B08A3E;pointer-events:none}
+.nmi.c2.phd .npht b{font-size:20px;color:#E7B53C;line-height:1}
+.nmi.c2.phd.nope .nci{animation:pkNo .5s ease}
 </style></head><body><div class="in">
 <div class="ph" id="p"></div>
 <div class="side"><h1>레시피 연구소 · 놀아 보는 시안</h1>
@@ -1091,10 +1097,10 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  try{localStorage.setItem('yoolmi-lab-last',JSON.stringify({mac:S.mac,d:S.d}))}catch(e){}
   /* 새 구도 (owner 2026-12-17): 위 = 재료 통, 아래 = 고른 기계(완성 메뉴는 기계 안), 받침 판 = 레버 */
   const LKI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#FFFBF3" stroke="#4F6B7A" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#4F6B7A" stroke-width="2"/></svg>';
-  const items=SL(S.mac).map((d,i)=>{const x=R[S.mac+d],h=isHid(x),l=locked(x);return `<button class="nmi c2 ${d===S.d?'on':''} ${h?'hid':''} ${l?'lk':''}" data-d="${d}" aria-label="${nm(x)}" style="left:${(SL(S.mac).length>2?[21.6,49.9,78.3]:[21.6,78.3])[i]}%"><span class="nci"><img src="a/lab-cart-${S.mac}${d}.webp" alt=""><i class="ncu t"><b></b></i><i class="ncu b"><b></b></i>${l?`<i class="ncl">${LKI}</i>`:''}${h?'<i class="nch">✦</i>':''}</span></button>`}).join('');
+  const items=SL(S.mac).map((d,i)=>{const x=R[S.mac+d],h=isHid(x),l=locked(x);return `<button class="nmi c2 ${d===S.d?'on':''} ${h?'hid':''} ${l?'lk':''}" data-d="${d}" aria-label="${nm(x)}" style="left:${[21.6,49.9,78.3][i]}%"><span class="nci"><img src="a/lab-cart-${S.mac}${d}.webp" alt=""><i class="ncu t"><b></b></i><i class="ncu b"><b></b></i>${l?`<i class="ncl">${LKI}</i>`:''}${h?'<i class="nch">✦</i>':''}</span></button>`}).join('')+(SL(S.mac).length<3?`<button class="nmi c2 phd" aria-label="${T('히든 메뉴 · 다른 날 열려요','Menú oculto · se abre otro día')}" style="left:78.3%"><span class="nci"><img src="a/lab-cart-empty.webp" alt=""><i class="ncu t"><b></b></i><i class="ncu b"><b></b></i><i class="npht"><b>✦</b>${T('히든','Oculto')}</i></span></button>`:'');
   const MCH={ju:{img:'a/lab-mj-body.webp',ar:'640/994',x:47.3,b:48.5,h:31},ck:{img:'a/lab-mo-body.webp',ar:'640/687',x:42.7,b:27.5,h:25},ca:{img:'a/lab-mc-body.webp',ar:'640/954',x:50,b:34,h:31}}[S.mac];
  const sub=hd?T('히든 메뉴','Menú oculto')+' · '+HK[id][ko?0:1]:T(DN[r.d],['','Fácil','Normal'][r.d])+' · '+KES[S.mac][ko?0:1];
- const LI=lk?lockInfo(r):null;const stt=lk?'':r.mast?`<div class="nsv">${T('냉장고','Nevera')} <b>${r.stock}/${MAX[r.d]}</b></div><div class="nsv">${T('오늘 생산','Hoy')} <b>${r.pr|0}/${PLIM(r)}</b></div>`:`<div class="nsv">${T('연구','Investigación')} <b>${LPT(r)}/3</b></div>`;
+ const LI=lk?lockInfo(r):null;
  const nmr=nm(r);const LQ={ju:'#F4A24A',ck:'#E8B66A',ca:'#F48FB1'}[S.mac];const FLK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',SNW='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2.5L15 4M9 20l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const rsN=r.mast?3:LPT(r),frP=r.mast?Math.min(100,Math.round(r.stock/MAX[r.d]*100)):0,frS=Math.round(frP/10);
   const gau=lk?'':`<div class="ng2 l rs ${r.mast?'done':''}" aria-label="${T('연구','Investigación')} ${rsN}/3"><span class="n2h">${FLK}</span><span class="n2n">${T('연구','Investig.')}</span><span class="n2t"><span class="n2c">${[2,1,0].map(k=>`<i class="${k<rsN?'on':''}"></i>`).join('')}</span></span><b class="n2v">${r.mast?T('완료','Listo'):`${rsN}<small>/3</small>`}</b></div><div class="ng2 r fr ${r.mast?'':'off'}" style="--q:${LQ}" aria-label="${T('냉장고','Nevera')} ${r.mast?r.stock:0}/${MAX[r.d]}"><span class="n2h">${SNW}</span><span class="n2n">${T('냉장고','Nevera')}</span><span class="n2t"><span class="n2c">${Array.from({length:10},(_,k)=>`<i class="${9-k<frS?'on':''}"></i>`).join('')}</span></span><b class="n2v">${r.mast?`${r.stock}<small>/${MAX[r.d]}</small>`:'—'}</b>${r.mast?`<span class="n2d">${T('오늘','Hoy')} ${r.pr|0}/${PLIM(r)}</span>`:''}</div>`;
@@ -1108,7 +1114,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  <img class="tz" alt="" hidden><div class="sheet"></div><div class="toast"></div>`;S.anim=null;
   P.querySelectorAll('.cell').forEach(e=>{});
  $('.hud h2').textContent=T('레시피 연구소','Laboratorio');hook();
- P.querySelectorAll('.nmi').forEach(e=>e.onclick=()=>{if(S.busy)return;const d=+e.dataset.d;if(d===S.d&&e.classList.contains('cn'))return;S.__prevD=S.d;S.d=d;S.__plug=1;hub()});
+ P.querySelectorAll('.nmi').forEach(e=>e.onclick=()=>{if(S.busy)return;if(e.classList.contains('phd')){toast(T('히든 메뉴는 다른 날 열려요','El menú oculto se abre otro día'));e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope');return}const d=+e.dataset.d;if(d===S.d&&e.classList.contains('cn'))return;S.__prevD=S.d;S.d=d;S.__plug=1;hub()});
   nmFit();mcFx($('.ncap.nmc'),'idle');{const nb=$('.nbk');if(nb)nb.onclick=goPick}
  /* 메뉴 화면이 착착착 만들어지는 연출 (owner 2026-12-17): 기계가 선반 자리에서 날아와 앉고 → 관이 그려지고 → 통이 차례로 떨어지고 → 유리병이 아래부터 스캔되듯 생기고 → 글자·레버 */
  {const hb=$('.hb.nl'),F=S.__fly;S.__fly=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
