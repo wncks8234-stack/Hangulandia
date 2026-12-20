@@ -480,6 +480,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .rsm span .esi{margin-right:auto}
 #cafe .godp.wrv .wrr small{width:auto;min-width:78px}#cafe .godp.wrv .wrr small .es{display:inline;margin-left:4px}
 #cafe .dsph{flex-direction:column;align-items:flex-start;gap:1px}#cafe .dsph small{line-height:1.35}
+#cafe.v .sheet.rs-go{top:auto;max-height:calc(100% - 60px);overflow-y:auto}
 
 
 
@@ -1975,7 +1976,7 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
  /* owner 2026-12-13: 사기 전에 '정말 살까요?' */
  function buyAsk(o,yes){const old=document.getElementById('buy-ask');if(old)old.remove();const d=document.createElement('div');d.id='buy-ask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(63,49,41,.42);display:flex;align-items:center;justify-content:center;padding:20px';const nm=document.createElement('div');nm.innerHTML=o.nm||'';const name=(nm.textContent||'').trim();const bs='flex:1;height:48px;border-radius:999px;border:2px solid #8A766B;font:inherit;font-size:16px;font-weight:700;color:#3F3129;cursor:pointer;box-shadow:none';d.innerHTML='<div style="width:min(320px,100%);background:#FFFBF3;border:2px solid #8A766B;border-radius:22px;padding:20px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div class="im" style="width:72px;height:72px;display:flex;align-items:center;justify-content:center"></div><b style="font-size:19px">정말 살까요?</b><span class="nm" style="font-size:14px;font-weight:700;color:#6B5D52"></span><span style="font-size:15px;font-weight:700">코인 '+o.cost+'개를 써요 · 남는 코인 '+(S.coins-o.cost)+'개</span><div style="display:flex;gap:8px;width:100%;margin-top:6px"><button type="button" class="n" style="'+bs+';background:#FFFBF3">아니요</button><button type="button" class="y" style="'+bs+';background:#F4D36B">살게요</button></div></div>';d.querySelector('.nm').textContent=name;if(o.im){d.querySelector('.im').innerHTML=o.im;const ig=d.querySelector('.im img,.im svg');if(ig){ig.style.maxWidth='100%';ig.style.maxHeight='100%'}}document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.n').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});d.querySelector('.y').onclick=()=>{close();yes()}}
  // ---------- menu ----------
- function menu(){sheet.classList.add('on');
+ function menu(){sheet.classList.add('on');/* owner 2026-12-20: 틀리면 재료가 줄어서 다 떨어질 수 있음 → 재고 없는 메뉴는 고른 목록에서 빼고, 팔 게 없으면 연구소로 */[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){const f=MENU.find(m=>m.ok&&(m.sk>0||keeper(m)));if(f)S.sel.add(f.id)}
   const groups=[['ju','주스 칸','글자'],['ck','쿠키 칸','단어'],['ca','케이크 칸','문장']];
   const cell=m=>{const out=m.ok&&m.sk<=0,keep=keeper(m),lv=m.ok?(keep?1:m.sk/m.mx):0;
    return `<div class="fi ${!m.ok?'lock':out?'out':''} ${S.sel.has(m.id)?'sel':''}" data-id="${m.id}">${S.sel.has(m.id)?'<span class="tag2">오늘 팔아요</span>':''}
@@ -1994,7 +1995,8 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
    if(S.sel.has(m.id)){if(S.sel.size===1){toast('한 가지는 꼭 팔아야 해요');return}S.sel.delete(m.id)}else S.sel.add(m.id);
    sheet.querySelectorAll('.fi[data-id]').forEach(f=>{const on=S.sel.has(f.dataset.id);f.classList.toggle('sel',on);let t=f.querySelector('.tag2');if(on&&!t){t=document.createElement('span');t.className='tag2';t.textContent='오늘 팔아요';f.prepend(t)}if(!on&&t)t.remove()});
    sheet.querySelector('.big').textContent=`고른 ${S.sel.size}가지로 가게 문 열기`});
-  sheet.querySelector('.big').onclick=openShop}
+  sheet.querySelector('.big').onclick=openShop;
+  if(!MENU.some(m=>m.ok&&(m.sk>0||keeper(m)))){const bg=sheet.querySelector('.big');bg.innerHTML='재료가 다 떨어졌어요 · 연구소로 가기<i class="es">Sin ingredientes. Ve al laboratorio para hacer más.</i>';bg.onclick=()=>{if(typeof openLab==='function')openLab();else toast('마을의 레시피 연구소에서 재료를 만들어요')}}}
  function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요');return}sheet.classList.remove('on');S.open=true;S.arrived=0;S.res=[];S.earnedNow=0;S.big=0;S.guests=[];S.combo=0;S.lost=0;S.waste=0;S.wrongs=[];S.arr=[];S.dt=DAYS[S.day%DAYS.length];[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요. 연구소에서 재료를 만들어요');return}S.spLeft=(S.dt.sp2?2:1)+(lvOf()>=3?1:0);S.specialDone=false;S.hints={juice:(stLv(STAFF[1])||{}).h||0,cookie:(stLv(STAFF[2])||{}).h||0};S.yoolmi=Math.random()<(lvOf()>=3?.4:.2);S.queue=S.retry.splice(0);S.newWrong=[];serving();toast(`오늘은 ${S.dt.n} · ${S.dt.d}`);sky(0);setTimeout(spawn,1600)}
  function pickMenu(){const sel=[...S.sel].map(id=>MENU.find(m=>m.id===id)),hard=sel.filter(m=>m.d>=2),easy=sel.filter(m=>m.d<2);
   if(hard.length&&easy.length)return Math.random()<hardP()?pick(hard):pick(easy);return pick(sel)}
