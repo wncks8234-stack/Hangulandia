@@ -1395,7 +1395,6 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .n2n{font-size:12px;font-weight:700;color:#4F6B7A}
 #lab .n2t{position:relative;display:block}
 #lab .n2v{font-size:16px;line-height:1;font-weight:700}#lab .n2v small{font-size:11px;color:#6B8A94;font-weight:600}
-#lab .n2d{font-size:10px;color:#6B8A94;font-weight:600}
 #lab .nl.c2.build .ng2{opacity:0;animation:bdIn .45s 3.1s forwards}
 /* 냉장고: 화면 끝에 붙은 반쪽 캡슐 계기판, 막대 10칸(1칸 10%) */
 #lab .ng2.fr{right:-3px;width:54px;box-sizing:border-box;padding:10px 9px 10px 6px;background:#FFFFFF;border:2.5px solid #4F6B7A;border-radius:22px 0 0 22px;gap:6px}
@@ -2400,7 +2399,7 @@ function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
  const LI=lk?lockInfo(r):null;
  const nmr=nm(r);const LQ={ju:'#F4A24A',ck:'#E8B66A',ca:'#F48FB1'}[S.mac];const SNW='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2.5L15 4M9 20l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const frP=r.mast?Math.min(100,Math.round(r.stock/MAX[r.d]*100)):0,frS=Math.round(frP/10);
-  const gau=lk?'':`<div class="ng2 r fr ${r.mast?(r.stock<=0?'emp':r.stock>=MAX[r.d]?'ful':frP>=50?'hi':'lo'):'off'}" style="--q:${LQ}" aria-label="${T('냉장고','Nevera')} ${r.mast?r.stock:0}/${MAX[r.d]}"><span class="n2h">${SNW}</span><span class="n2n">${T('냉장고','Nevera')}</span><span class="n2t"><span class="n2c">${Array.from({length:10},(_,k)=>`<i class="${9-k<frS?'on':''}"></i>`).join('')}</span></span><b class="n2v">${r.mast?`${r.stock}<small>/${MAX[r.d]}</small>`:'—'}</b>${r.mast?`<span class="n2d">${T('오늘','Hoy')} ${r.pr|0}/${PLIM(r)}</span>`:''}${r.mast&&r.stock<=0?`<i class="n2tag">${T('비었어요','Vacía')}</i>`:r.mast&&r.stock>=MAX[r.d]?`<i class="n2tag">${T('가득!','¡Llena!')}</i>`:''}</div>`;
+  const gau=lk?'':`<div class="ng2 r fr ${r.mast?(r.stock<=0?'emp':r.stock>=MAX[r.d]?'ful':frP>=50?'hi':'lo'):'off'}" style="--q:${LQ}" aria-label="${T('냉장고','Nevera')} ${r.mast?r.stock:0}/${MAX[r.d]}"><span class="n2h">${SNW}</span><span class="n2n">${T('냉장고','Nevera')}</span><span class="n2t"><span class="n2c">${Array.from({length:10},(_,k)=>`<i class="${9-k<frS?'on':''}"></i>`).join('')}</span></span><b class="n2v">${r.mast?`${r.stock}<small>/${MAX[r.d]}</small>`:'—'}</b>${r.mast&&r.stock<=0?`<i class="n2tag">${T('비었어요','Vacía')}</i>`:r.mast&&r.stock>=MAX[r.d]?`<i class="n2tag">${T('가득!','¡Llena!')}</i>`:''}</div>`;
   P.innerHTML=hud+`<div class="hb nl c2 ${S.anim==='in'?'in':''}"><svg class="npipe"></svg>
    <div class="nhd"><img src="media/cf-lab-supply.webp" alt=""><b class="nhc" aria-label="${T('보유 당근','Zanahorias')} ${S.carrots}"><img src="media/cf-v-carrot.webp" alt=""><span>${S.carrots}</span></b></div>
    <div class="nmis c2">${items}</div>
@@ -2722,7 +2721,7 @@ function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');le
  $('.tz').src=master?'media/cf-c-stamp.webp':ok>=2?'media/cf-c-cheer.webp':'media/cf-c-oops.webp';
  const ko=LKO(),T=(x,y)=>ko?x:y,research=!r.mast||master;
  const h3=master?T('레시피 마스터!','¡Receta dominada!'):`${ok}/${NQ} ${T('맞혔어요','aciertos')}`;
- const sub=master?T(`냉장고에 ${MAX[r.d]}개를 채웠어요`,`Nevera llena (${MAX[r.d]})`):!r.mast?T(ok>=2?'세트 통과! 연구가 한 칸 찼어요':ok===1?'연구 반 칸을 채웠어요':'다시 도전해요',ok>=2?'¡Ronda superada! +1 casilla':ok===1?'Media casilla de investigación':'Inténtalo otra vez'):T(`냉장고 ${r.stock}/${MAX[r.d]} · 오늘 생산 ${r.pr|0}/${PLIM(r)}`,`Nevera ${r.stock}/${MAX[r.d]} · Hoy ${r.pr|0}/${PLIM(r)}`);
+ const sub=master?T(`냉장고에 ${MAX[r.d]}개를 채웠어요`,`Nevera llena (${MAX[r.d]})`):!r.mast?T(ok>=2?'세트 통과! 연구가 한 칸 찼어요':ok===1?'연구 반 칸을 채웠어요':'다시 도전해요',ok>=2?'¡Ronda superada! +1 casilla':ok===1?'Media casilla de investigación':'Inténtalo otra vez'):T(`냉장고 ${r.stock}/${MAX[r.d]}`,`Nevera ${r.stock}/${MAX[r.d]}`);
  const bon=!bonus?'':research?`<p class="rbon">${T('어려운 실험 보너스','Bonus de reto')} <img src="media/cf-v-carrot.webp" alt="">+${cb}</p>`:`<p class="rbon">${T('어려운 실험 보너스','Bonus de reto')} +${Math.min(bonus,add)}</p>`;
  const chips=(seq.length?seq:res.map(()=>null)).map((g,i)=>`<div class="rgc ${res[i]==='ok'?'ok':'no'}" style="--d:${.25+i*.3}s">${g?`<img src="media/cf-lab-gi-${g}.webp" alt=""><em>${'★'.repeat(GSTAR[g]||1)}</em>`:`<b>${i+1}</b>`}<i>${res[i]==='ok'?'✓':'✕'}</i></div>`).join('');
  const fc=(h,k)=>h>=2*k+2?'on':h===2*k+1?'half':'',h1=master?LNEED(r.d):LP(r);
