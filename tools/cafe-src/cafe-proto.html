@@ -962,7 +962,8 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
   /* 방(바닥·두 벽) 밖이면 장식을 빼서 보관함으로 */
   const inRoom=(X,Y)=>{const [u,v]=g.uv(X/12,Y/7.99);if(u>-.2&&v>-.2&&u<N+.2&&v<N+.2)return true;if(X<600){const s=(600-X)/64.2,z=g.p(0,s)[1]-Y;return s>=0&&s<=N&&z>=-10&&z<=WALLH+10}const s=(X-600)/64.2,z=g.p(s,0)[1]-Y;return s>=0&&s<=N&&z>=-10&&z<=WALLH+10};
   const pick=(cx,cy)=>{const cand=[['kw',room.querySelector('.rk-kw')],['wall',room.querySelector('.rk-wall')],['lamp',deco.lamp],['plant',deco.plant]];slotEl.forEach((a,i)=>{if(a){cand.push(['t'+i,a[1]]);cand.push(['t'+i,a[0]])}});cand.push(['rug',deco.rug]);
-   for(const [k,e] of cand){if(!e||(k[0]!=='t'&&!S.eq[k])||e.style.display==='none')continue;const r=(e.querySelector('img')||e).getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom)return k}return null};
+   const NOMV=new Set(CW.world.noMove||[]),cur=k=>k==='wall'?partSrc('wall',S.eq):k==='kw'&&S.eq.kw?'kw-'+XP.kw[S.eq.kw]:'';
+   for(const [k,e] of cand){if(!e||(k[0]!=='t'&&!S.eq[k]&&k!=='wall')||e.style.display==='none')continue;if(NOMV.has(cur(k))){const r=(e.querySelector('img')||e).getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom){toast('이 장식은 제자리에만 있어요 · Este se queda aquí');return null}continue}const r=(e.querySelector('img')||e).getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom)return k}return null};
   const at=ev=>{const r=room.getBoundingClientRect();return [(ev.clientX-r.left)/r.width*1200,(ev.clientY-r.top)/r.height*799]};
   const snapF=(X,Y)=>{const [u,v]=g.uv(X/12,Y/7.99);return [Math.round((u-.25)*2)/2+.25,Math.round((v-.25)*2)/2+.25]};
   const snapW=(X,Y,h)=>{const side=X<600?'L':'R',s=side==='L'?(600-X)/64.2:(X-600)/64.2,base=g.p(side==='L'?0:s,side==='L'?s:0)[1];const z=base-Y-h/2;return [side,Math.round((s-.25)*2)/2+.25,Math.max(100,Math.round((z-100)/40)*40+100)]};
