@@ -54,8 +54,8 @@ for th in ['space', 'candy']:
             a = np.asarray(im)[..., 3]
             # 창 안쪽(하늘 자리) 마스크: 그림 테두리 안 전체 (유리가 투명하면 하늘이 보임)
             full = cv2.morphologyEx((a > 20).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
-            ff = full.copy(); h, w = ff.shape; mm = np.zeros((h + 2, w + 2), np.uint8); cv2.floodFill(ff, mm, (0, 0), 2)
-            inner = (ff != 2).astype(np.uint8) * 255
+            h, w = full.shape; ff = np.zeros((h + 2, w + 2), np.uint8); ff[1:-1, 1:-1] = full; mm = np.zeros((h + 4, w + 4), np.uint8); cv2.floodFill(ff, mm, (0, 0), 2)
+            inner = (ff[1:-1, 1:-1] != 2).astype(np.uint8) * 255
             Image.fromarray(np.dstack([np.zeros((h, w, 3), np.uint8), inner])).save(MED + f'cf-r-win-{th}-m.webp', **Q)
 
 # ---------- 토순이 옷 3자세 + 카드 ----------

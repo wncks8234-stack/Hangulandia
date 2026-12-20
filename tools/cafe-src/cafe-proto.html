@@ -50,7 +50,8 @@ button{font-family:inherit;color:inherit}
 .ph.h .room{left:30px;top:52px;height:318px}
 .rk-base{position:absolute;inset:0;pointer-events:none}
 .rk-shell{position:absolute;inset:0;width:100%;height:100%;z-index:0}.rk{position:absolute;pointer-events:none;object-fit:fill}
-.rk-kw{transform:scaleX(-1)}.rk-kwt{position:absolute;z-index:4;overflow:visible;pointer-events:auto;cursor:pointer}
+.rk-kw:not(.wf){transform:scaleX(-1)}
+.rk-door,.rk-win,.rk-wall,.rk-kw{filter:drop-shadow(-2px 3px 1.5px rgba(120,80,50,.16))}.rk-kwt{position:absolute;z-index:4;overflow:visible;pointer-events:auto;cursor:pointer}
 .rk-sky{position:absolute;z-index:2;transition:background 3s ease}
 .rk-sun{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}.rk-sun polygon{transition:opacity 3s ease,fill 3s ease}
 .rk-light{position:absolute;inset:0;z-index:990;clip-path:polygon(1.83% 26.66%,50% 2.75%,98.17% 26.41%,98.17% 66.2%,50% 98.87%,1.83% 65.96%);pointer-events:none;mix-blend-mode:multiply;background:rgba(255,255,255,0);transition:background 3s ease}
@@ -64,11 +65,12 @@ button{font-family:inherit;color:inherit}
 .sp.flip img{transform:scaleX(-1)}
 /* owner 2026-12-20 움직임 자연스럽게: 걸을 때 들썩·흔들, 토순이는 깡충, 서 있을 땐 숨쉬기, 돌아설 때 짧게 돌기 (transform은 뒤집기용이라 translate·rotate·scale만 씀) */
 .sp.chr img{transform-origin:50% 100%;transition:transform .16s ease}
-.sp.chr:not(.walk):not(.hop) img:not(.xf){animation:brth 2.8s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.sp.chr:not(.walk):not(.hop):not(.tw) img:not(.xf){animation:brth 2.8s ease-in-out infinite;animation-delay:var(--bd,0s)}
 @keyframes brth{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
 .sp.walk img{animation:wstep .44s linear infinite}
 .sp.walk.wf img{animation:none}
-@keyframes wstep{0%{translate:0 0;rotate:-2deg}25%{translate:0 -4.5%;rotate:0deg}50%{translate:0 0;rotate:2deg}75%{translate:0 -4.5%;rotate:0deg}100%{translate:0 0;rotate:-2deg}}
+.sp.tw img{animation:tbob .5s ease-in-out infinite}@keyframes tbob{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -1.4%;rotate:1deg}}
+@keyframes wstep{0%{translate:0 0;rotate:-1.5deg}25%{translate:0 -2%;rotate:0deg}50%{translate:0 0;rotate:1.5deg}75%{translate:0 -2%;rotate:0deg}100%{translate:0 0;rotate:-1.5deg}}
 .sp.hop img{animation:hop .38s cubic-bezier(.3,0,.4,1) infinite}
 @keyframes hop{0%{translate:0 0;scale:1.05 .93}18%{translate:0 -3%;scale:.96 1.05}50%{translate:0 -13%;scale:.98 1.03}82%{translate:0 -2%;scale:1 1}100%{translate:0 0;scale:1.05 .93}}
 @media (prefers-reduced-motion:reduce){.sp.chr img{animation:none!important}}
@@ -576,6 +578,8 @@ const RT={wood:{wp:'wp-plain-cream',wn:'wn-wood-panel',tr:'tr-plain-molding',fl:
  space:{wp:'wp-space',wn:'wn-space',tr:'tr-space',fl:'fl-space',win:'win-space',door:'door-space',ctr:'counter-space',hang:'h-space',wall:'w-space'}};
 const RSZ={"wn-cream-panel":[900,95],"wn-bunsik":[900,88],"wn-pink-scallop":[900,86],"wn-brick":[900,99],"wn-none":[900,68],"wn-sage-bead":[900,81],"wn-tile":[900,78],"wn-blue-bead":[900,81],"wn-wood-panel":[900,89],"wn-hanok":[900,106],"tr-plain-molding":[900,11],"tr-snow-ledge":[900,21],"tr-flag-bunting":[900,12],"tr-ivy":[900,36],"tr-dancheong":[900,35],"tr-dried-flowers":[900,56],"tr-awning-stripe":[900,22],"tr-scallop-pink":[900,31],"tr-garland-bow":[900,23],"tr-string-lights":[900,33],"tr-rope-wave":[900,23],"tr-scallop-coral":[900,21],"win-curtain":[420,389],"win-arch":[233,420],"win-round":[411,420],"win-snow":[391,420],"win-flowerbox":[366,420],"win-shutters":[420,314],"win-hanok":[420,405],"win-awning":[420,411],"win-basic":[420,383],"win-double":[400,420],"win-bay":[382,420],"win-stained":[346,420],"door-blue":[259,420],"door-glass":[235,420],"door-curtain":[261,420],"door-red":[260,420],"door-wood-arch":[257,420],"door-green-wreath":[248,420],"door-hanok":[262,420],"door-pink":[255,420],"counter-blue":[420,279],"counter-hanok":[420,285],"counter-bunsik":[420,251],"counter-cream":[420,248],"counter-tile":[420,266],"counter-sage":[420,292],"counter-wood":[420,280],"counter-pink":[420,267],"h-dome":[167,300],"h-bulb":[117,300],"h-wicker":[164,300],"h-lantern":[152,300],"h-hanok":[119,300],"h-berry":[136,300],"h-star":[159,300],"h-cloud":[204,300],"h-plant":[154,300],"h-dried":[139,300],"h-carrot":[129,300],"h-bell":[95,300],"w-jars":[300,226],"w-clock":[253,300],"w-carrot":[244,300],"w-chalk":[290,300],"w-wreath":[269,300],"w-ring":[192,300],"w-shell":[300,298],"w-mirror":[212,300],"w-fan":[298,300],"w-plum":[216,300],"w-plants":[300,248],"w-garland":[300,118]};
 const RP=n=>'a/r-'+n+'.webp';
+/* 12/20 방 규칙: 벽 기울기(도). 왼쪽 벽 atan(23.44/64.2), 오른쪽 벽 atan(23.67/64.2) */
+const WSKL=20.05,WSKR=20.24;
 Object.assign(RSZ,{'wn-space':[900,151],'wn-candy':[900,159],'tr-space':[900,36],'tr-candy':[900,42],'win-space':[420,378],'win-candy':[420,408],'door-space':[300,387],'door-candy':[278,420],'h-space':[200,298],'h-candy':[200,217],'w-space':[300,298],'w-candy':[274,300],'kw-screen':[348,330],'kw-choco':[312,330]});
 Object.assign(RSZ,{'kw-sign':[293,330],'kw-scroll':[218,330],'kw-garland':[350,217],'kw-blocks':[360,252],'kw-cork':[285,330],'kw-mint':[299,330],'kw-poster':[269,330],'kw-slate':[311,330]});
 function rFit(n,b){const s=RSZ[n]||[300,300];const k=Math.min(b.mw/s[0],b.mh/s[1]);return [s[0]*k,s[1]*k]}
@@ -635,7 +639,7 @@ function kitSvg(G,T){const p=G.p,N=G.N,L=N<7?0:N<8.5?1:2,B=BLAY(L),c=CPAL[ctrKin
 /* 방 그림 안의 고정 물건 자리 (px, 아래 가운데 기준) */
 function RBOXN(G){const N=G.N,p=G.p,k=Math.min(1,N/9);const dv=N-1.55,wv=Math.max(2.2,.47*N),hv=(wv+dv)/2;
  const si=GN.indexOf(N)<0?2:GN.indexOf(N),BB=BLAY(si),c0=BB.c0,cL=BB.cL,cl=p(c0,BV[1]-.65),cr=p(c0+cL,BV[0]-.8),cb=p(c0+cL,BV[1]-.65);
- return {door:{x:p(0,dv)[0],y:p(0,dv,-12)[1],mw:112,mh:178},win:{x:p(0,wv)[0],y:p(0,wv,62)[1],mw:170,mh:150},wall:{x:p(0,.8)[0],y:p(0,.8,170)[1],mw:58,mh:58},kw:(()=>{const kR=BB.k0+BB.kL,u=kR+(N-kR)*.4;/* 바닥 조명(오른쪽 뒤 구석)과 안 겹치게 왼쪽으로 */return {x:p(u,0)[0],y:p(u,0,250)[1]+Math.min(130,(N-kR-.25)*64.2*1.05),mw:Math.min(150,(N-kR-.25)*64.2),mh:130}})(),
+ return {door:{x:p(0,dv)[0],y:p(0,dv,-12)[1],y0:p(0,dv)[1]+1,mw:112,mh:178},win:{x:p(0,wv)[0],y:p(0,wv,62)[1],mw:170,mh:150},wall:{x:p(0,.8)[0],y:p(0,.8,170)[1],mw:58,mh:58},kw:(()=>{const kR=BB.k0+BB.kL,u=kR+(N-kR)*.4;/* 바닥 조명(오른쪽 뒤 구석)과 안 겹치게 왼쪽으로 */return {x:p(u,0)[0],y:p(u,0,250)[1]+Math.min(130,(N-kR-.25)*64.2*1.05),mw:Math.min(150,(N-kR-.25)*64.2),mh:130}})(),
   hang:N<7?null:{x:p(0,hv)[0],y:p(0,hv,34)[1],mw:66,mh:140},ctr:{left:cl[0],y:cb[1]+8,mw:cr[0]-cl[0],mh:400,x:(cl[0]+cr[0])/2}}}
 /* owner 2026-12-13: 매다는 등은 그리지 않고 방 빛 분위기로만 (색) */
 const LAMP_HANG={'h-dome':'rgba(255,226,170,.7)','h-lantern':'rgba(255,190,120,.7)','h-bulb':'rgba(255,214,140,.75)','h-hanok':'rgba(255,170,130,.7)','h-star':'rgba(200,205,255,.7)','h-ic':'rgba(255,214,140,.7)'};
@@ -650,13 +654,18 @@ function roomKit(el,th,wallF,N,ov){const T=Object.assign({},RT[th]||RT.wood,ov||
  <polygon points="${q(L)} ${q(F)} ${q(R)} ${q(dn(R,16))} ${q(dn(F,18))} ${q(dn(L,16))}" fill="#E9BE95"/><path d="M${q(dn(L,16))} L${q(dn(F,18))} L${q(dn(R,16))}" fill="none" stroke="#C8946A" stroke-width="3" stroke-linejoin="round"/>
  <polygon points="${q(TL)} ${q(TB)} ${q(B)} ${q(L)}" fill="url(#rkWL${th})"/><polygon points="${q(TB)} ${q(TR)} ${q(R)} ${q(B)}" fill="url(#rkWR${th})"/>
  <polygon points="${q(B)} ${q(R)} ${q(F)} ${q(L)}" fill="url(#rkF${th})"/>`
+ +(()=>{/* 12/20 방 규칙: 바닥이 벽과 만나는 곳은 살짝 어둡게(0.6칸), 문 앞 바닥에 문 그림자 */const a=.6,P=(u,v)=>q(p(u,v)),dv=G.N-1.55;
+  return `<defs><linearGradient id="aoL${th}" gradientUnits="userSpaceOnUse" x1="${p(0,G.N/2)[0]}" y1="${p(0,G.N/2)[1]}" x2="${p(a,G.N/2)[0]}" y2="${p(a,G.N/2)[1]}"><stop offset="0" stop-color="#6B4630" stop-opacity=".16"/><stop offset="1" stop-color="#6B4630" stop-opacity="0"/></linearGradient><linearGradient id="aoR${th}" gradientUnits="userSpaceOnUse" x1="${p(G.N/2,0)[0]}" y1="${p(G.N/2,0)[1]}" x2="${p(G.N/2,a)[0]}" y2="${p(G.N/2,a)[1]}"><stop offset="0" stop-color="#6B4630" stop-opacity=".14"/><stop offset="1" stop-color="#6B4630" stop-opacity="0"/></linearGradient><radialGradient id="dsh${th}"><stop offset="0" stop-color="#6B4630" stop-opacity=".22"/><stop offset="1" stop-color="#6B4630" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="${P(0,0)} ${P(0,G.N)} ${P(a,G.N)} ${P(a,a)}" fill="url(#aoL${th})"/><polygon points="${P(0,0)} ${P(G.N,0)} ${P(G.N,a)} ${P(a,a)}" fill="url(#aoR${th})"/>
+  <ellipse cx="0" cy="0" rx="1" ry="1" fill="url(#dsh${th})" transform="matrix(${64.2*.55},${23.67*.55},${-64.2*.75},${23.44*.75},${p(.3,dv)[0]},${p(.3,dv)[1]})"/>`})()
  +strip(T.wn,L[0],L[1]-wnH,B[0]-L[0],B[1]-L[1],wnH)+strip(T.wn,B[0],B[1]-wnH,R[0]-B[0],R[1]-B[1],wnH)+strip(T.tr,TL[0],TL[1]-2,TB[0]-TL[0],TB[1]-TL[1],trH)+strip(T.tr,TB[0],TB[1]-2,TR[0]-TB[0],TR[1]-TB[1],trH)
  +`<path d="M${q(TB)} L${q(B)}" stroke="rgba(150,105,70,.22)" stroke-width="2"/><path d="M${q(dn(L,16))} L${q(TL)} L${q(TB)} L${q(TR)} L${q(dn(R,16))}" fill="none" stroke="#C8946A" stroke-width="3" stroke-linejoin="round"/></svg>
  <svg class="rk-sun" viewBox="0 0 1200 799" preserveAspectRatio="none"><defs><filter id="rkB"><feGaussianBlur stdDeviation="9"/></filter></defs><polygon class="sunp" points="" fill="#FFF6D8" opacity="0" filter="url(#rkB)"/></svg>`;
  const RBOX=RBOXN(G);
- const obj=(cls,n,b,z)=>{const [w,hh]=rFit(n,b),L=b.left!=null?b.left:b.x-w/2,Tp=b.top!=null?b.top:b.y-hh;return [`<img class="rk ${cls}" src="${RP(n)}" style="left:${L/12}%;top:${Tp/7.99}%;width:${w/12}%;height:${hh/7.99}%;z-index:${z}" alt="">`,L,Tp,w,hh]};
+ const WF=new Set(CW.world.wallFront||[]),wsk=(n,right)=>WF.has(n)?`transform:skewY(${right?WSKR:-WSKL}deg);transform-origin:50% 100%;`:'';
+ const obj=(cls,n,b,z)=>{if(cls==='rk-door'&&WF.has(n))b=Object.assign({},b,{y:b.y0});const [w,hh]=rFit(n,b),L=b.left!=null?b.left:b.x-w/2,Tp=b.top!=null?b.top:b.y-hh;return [`<img class="rk ${cls} ${WF.has(n)?'wf':''}" src="${RP(n)}" style="left:${L/12}%;top:${Tp/7.99}%;width:${w/12}%;height:${hh/7.99}%;z-index:${z};${wsk(n,cls==='rk-kw')}" alt="">`,L,Tp,w,hh]};
  const d=obj('rk-door',T.door,RBOX.door,3),wi=obj('rk-win',T.win,RBOX.win,3),m=RP(T.win+'-m');
- h+=d[0]+`<div class="rk-sky" style="left:${wi[1]/12}%;top:${wi[2]/7.99}%;width:${wi[3]/12}%;height:${wi[4]/7.99}%;-webkit-mask:url(${m}) center/100% 100% no-repeat;mask:url(${m}) center/100% 100% no-repeat"></div>`+wi[0]
+ h+=d[0]+`<div class="rk-sky" style="${wsk(T.win)}left:${wi[1]/12}%;top:${wi[2]/7.99}%;width:${wi[3]/12}%;height:${wi[4]/7.99}%;-webkit-mask:url(${m}) center/100% 100% no-repeat;mask:url(${m}) center/100% 100% no-repeat"></div>`+wi[0]
   +obj('rk-wall',T.wall,RBOX.wall,4)[0]+(T.kw?(()=>{const o=obj('rk-kw',T.kw,RBOX.kw,4);return o[0]+kwText(T.kw.slice(3),o[1],o[2],o[3],o[4])})():'')+(LAMP_HANG[T.hang]||!RBOX.hang?'':obj('rk-hang',T.hang,RBOX.hang,4)[0])+kitSvg(G,T);
  el.innerHTML=h;return el.querySelector('.rk-sky')}
 const SLOTK=[
@@ -744,7 +753,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>(lvOf()<2?.5:1)*Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+(S.open&&S.dt&&S.dt.big?S.dt.big:0)+((bearL()||{}).big||0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);if(lvOf()<2){w[1]=0;w[2]=0}const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
  const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[FURN_T.has(t)&&FURN_K.includes(k)?'':TH(t).f,COLORS[S.own[k+':'+t]||0].f].filter(Boolean).join(' ');return f||'none'};
- function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;if(/\/(t_|st_)|_\d\.webp/.test(img)){d.classList.add('chr');d.style.setProperty('--bd',(-Math.random()*2.8).toFixed(2)+'s')}room.appendChild(d);return d}
+ function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;if(/\/(t_|st_)|_\d\.webp/.test(img)){d.classList.add('chr','shd');d.style.setProperty('--bd',(-Math.random()*2.8).toFixed(2)+'s')}room.appendChild(d);return d}
  function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
  function sparks(x,y){for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';const a=i/8*Math.PI*2;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*26+'px');s.style.setProperty('--dy',Math.sin(a)*26+'px');room.appendChild(s);setTimeout(()=>s.remove(),850)}}
  /* owner 2026-12-13 1번 배치: 오른쪽 벽 주방 (작업대·벽 타일·선반·기계 3개), 카운터 끝 유리 진열장. 기계는 마스터한 레시피 수만큼 업그레이드 */
@@ -772,7 +781,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   {const [x,y]=pc(B.k0+B.kL*.78,0,ZC+178);setS(kit.shelf,x,y,6.5)}
   if(B.show){const z=BSZ.show;putBox(kit.show,boxPc(g,B.show[0],B.show[1],z[0],z[1],z[2]))}
   STAFF.forEach(d=>{const e=staffEl[d.id];if(e){e.style.left=d.x+'%';e.style.top=d.y+'%';e.style.height=CH+'%';e.style.zIndex=d.id==='server'?Math.round(d.y)*3+4:110}});
-  if(!S.busy){tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.height=CH+'%'}
+  if(!S.busy){tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.height=CH+'%';/* 12/20 방 규칙: 토순이 자리는 카운터 뒤(z 120 < 카운터 140). 처음부터 카운터 앞에 그려져 카운터 위에 서 있는 것처럼 보였음 */tos.style.zIndex=120}
   {const T=B.tables,[x,y]=pc(T.reduce((a,t)=>a+t[0],0)/T.length+.4,T.reduce((a,t)=>a+t[1],0)/T.length+.2);deco.rug.style.left=x+'%';deco.rug.style.top=y+'%'}
   deco.plant.style.height=(104/7.99)+'%';if(!S.pp){const p0=B.plant,[x]=pc(p0[0],p0[1]),[,y]=pc(p0[0]+.3,p0[1]+.3);deco.plant.style.left=x+'%';deco.plant.style.top=y+'%';deco.plant.style.zIndex=Math.round(y*3)}
   slotEl.forEach((e,i)=>{if(e){e.forEach(x=>x.remove());slotEl[i]=null}});markEl.forEach((m,i)=>{m.style.left=SLOTS[i].x+'%';m.style.top=(SLOTS[i].y-3)+'%';m.style.visibility=i>nSlots()?'hidden':''})}
@@ -821,6 +830,8 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
  /* 12/17 토순이 옷: 대기·따르기·쟁반 그림을 고른 옷으로 */
 const tSrc=p=>S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth]?`a/t_${p}-${XP.cloth[S.eq.cloth]}.webp`:`a/t_${p}.webp`;
 const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
+ /* 12/20 방 규칙: 걷는 동안에도 매 순간 발 위치(y)로 앞뒤를 정함. 시작·끝 중 큰 값으로 두면 테이블·손님 앞에 겹쳐 보였음 */
+ (function dz(){try{const H=room.clientHeight||1;room.querySelectorAll('.sp.walk,.sp.tw').forEach(e=>{if(e._zfix)return;const y=parseFloat(getComputedStyle(e).top)/H*100;if(y>0)e.style.zIndex=Math.round(y)*3+5})}catch(z){}requestAnimationFrame(dz)})();
  /* owner 2026-12-20 토순이 깡충 그림(기본·바리스타·제빵사·한복·우비·딸기). 쟁반·따르기 중이면 그대로 */
  const HOPC=new Set(['barista','baker','hanbok','rain','berry']),tHop=()=>{const c=S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth];return !c?'a/t_hop.webp':HOPC.has(c)?`a/t_hop-${c}.webp`:''};
  function tosHop(on){const im=tos.querySelector('img');if(on){tos.classList.add('hop');const h=tHop();if(h&&/t_idle/.test(im.src))im.src=h}else{tos.classList.remove('hop');if(/t_hop/.test(im.src))im.src=tSrc('idle')}}
@@ -1037,9 +1048,9 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
  function gRoute(L,ap){const g=GEO(GN[L]),N=GN[L],va=VAL[L],ex=ENTU(L),[au]=g.uv(ap[0],ap[1]);return [g.pc(ex,N-1.55),g.pc(ex,va),g.pc(au,va),ap]}
  function walkPts(e,k,P,done){let i=0;const nx=()=>{if(i>=P.length){done&&done();return}const q=P[i++],fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),d=Math.hypot(q[0]-fx,(q[1]-fy)*1.5);if(d<.4){nx();return}walk(e,k,q[0],q[1],nx,Math.max(260,Math.min(1600,d*55)))};nx()}
  // 토순이: 카운터 왼쪽 끝으로 돌아 나와요. 카운터 뒤에서는 카운터에 가려지고, 바닥에서는 깊이(y) 순서로 그려져요
- function tosPath(pts,done,el){const e=el||tos;let i=0;if(e===tos)tosHop(1);else e.classList.add('walk');const step=()=>{if(i>=pts.length){e.classList.remove('walk');if(e===tos)tosHop(0);e.style.transition='';done&&done();return}
+ function tosPath(pts,done,el){const e=el||tos;let i=0;e.classList.add(e===tos?'tw':'walk');const step=()=>{if(i>=pts.length){e.classList.remove('walk','tw');e._zfix=0;e.style.transition='';done&&done();return}
    const p=pts[i++],fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),ms=Math.max(280,Math.min(1100,Math.hypot(p.x-fx,(p.y-fy)*1.5)*28));
-   e.style.transition=`left ${ms}ms linear,top ${ms}ms linear,height ${ms}ms linear`;if(p.z!=null)e.style.zIndex=p.z;
+   e.style.transition=`left ${ms}ms linear,top ${ms}ms linear,height ${ms}ms linear`;e._zfix=p.z===120;if(p.z!=null)e.style.zIndex=p.z;
    requestAnimationFrame(()=>{e.style.left=p.x+'%';e.style.top=p.y+'%';e.style.height=p.h+'%'});setTimeout(()=>{if(p.z2!=null)e.style.zIndex=p.z2;step()},ms+30)};step()}
  const zY=y=>Math.round(y)*3+5;
  let AISLE=72,BH={x:44,y:59},VA=6.4;
