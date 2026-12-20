@@ -209,7 +209,7 @@ cjs = rep(cjs, "let ti=Math.floor(Math.random()*TIPS.length);tip.textContent=TIP
 cjs = rep(cjs, "if(t%2000<100&&t>500)tip.textContent=TIPS[++ti%TIPS.length];", '')
 cjs = rep(cjs, "const TIPS=['토순이가 테이블을 닦고 있어요','오늘의 레시피를 확인하고 있어요','테이블을 바꾸면 어려운 주문이 늘어요','노란 말풍선은 큰손 손님이에요','매장을 넓히면 테이블을 더 놓을 수 있어요'];", '')
 cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading();\n}",
-          "look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeSave=()=>saveCafe(S);setTimeout(()=>{try{helpClaim()}catch(e){}},5600);setTimeout(()=>{try{cafeTour()}catch(e){}},2800);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
+          "look();idle();hud();zoom();if(mode==='v'&&LS.getItem('yoolmi-cafe-ori')!=='v')rotate();else loading();STAFF.forEach(d=>{if(S.staff[d.id])staffEl[d.id].style.display=''});\n window.__cafeSave=()=>saveCafe(S);setTimeout(()=>{try{helpClaim()}catch(e){}},5600);setTimeout(()=>{try{cafeTour()}catch(e){}},2800);root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.stt');if(b){e.stopPropagation();e.preventDefault();stToggle(b)}},true);window.__cafeBack=()=>{hud();if(!S.open){if(sheet.classList.contains('on')&&sheet.querySelector('.fridge'))menu();else idle()}};\n}")
 # ---- 우리 반 (class) ----
 cjs = rep(cjs, '<div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>',
  '<button class="clsb" aria-label="카페 거리"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="#6E9A55"/><circle cx="16.5" cy="9" r="2.6" fill="#A9CB93"/><path d="M3 19a6 6 0 0 1 12 0z" fill="#6E9A55"/><path d="M13.5 19a4.6 4.6 0 0 1 8.5-1.6V19z" fill="#A9CB93"/></svg><span>카페 거리</span></button><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>')
@@ -372,7 +372,7 @@ function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
  return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
-function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null,spd:S.spd|0,ah:S.ah??null,helpOpen:S.helpOpen!==false})}
+function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,dsp:S.dsp||null,spd:S.spd|0,stOff:S.stOff||null,ah:S.ah??null,helpOpen:S.helpOpen!==false})}
 function topWin(){try{if(window.top&&window.top.document)return window.top}catch(e){}return window}
 function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.screen&&T.screen.orientation;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
