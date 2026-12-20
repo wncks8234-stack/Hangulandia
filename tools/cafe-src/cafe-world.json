@@ -1044,7 +1044,23 @@
     "c": "#7A5236"
    }
   },
-  "loose": []
+  "loose": [
+   {
+    "id": "lz-win-hangul",
+    "slot": "win",
+    "file": "r-win-hangul",
+    "sz": [
+     420,
+     383
+    ],
+    "name": "되살아난 한글란디아 창문",
+    "lv": 1,
+    "mul": 1.5,
+    "f": "",
+    "hid": 1,
+    "_doc": "owner 2026-12-20: 꽃잎 졸업 선물(숨김). 상점·뽑기에 안 나옴, yoolmi-gift-final=1이면 생김"
+   }
+  ]
  },
  "assets": {
   "cp-bell": [
