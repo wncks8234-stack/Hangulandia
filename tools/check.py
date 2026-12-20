@@ -34,6 +34,15 @@ for f in os.listdir(OUT):
     if f.endswith(('.html', '.js', '.json')):
         t = open(os.path.join(OUT, f), errors='ignore').read()
         need(not re.search(r'service_role|sb_secret_', t), f + ': server secret in client file')
+# 2026-12-20: word-mission group table (VG in Main) must follow the word data (vocData in Quiz), or learned words stop counting
+try:
+    _q = open(os.path.join(ROOT, 'src', 'screens', 'Quiz.dc.html')).read(); _m = open(os.path.join(ROOT, 'src', 'screens', 'Main.dc.html')).read()
+    _j = _q.find('\nvocData()'); _D, _ = json.JSONDecoder().raw_decode(_q[_q.find('{', _j + 12):])
+    _i = _m.find('const VG = ('); _V, _ = json.JSONDecoder().raw_decode(_m[_i + len('const VG = ('):])
+    for _c in ('LH', 'SS', 'GE'):
+        need(_V.get(_c) == [[g[4], len(g[5])] for g in _D[_c]], 'Main VG (word mission groups) out of date for ' + _c + ': regenerate from Quiz vocData')
+except Exception as _e:
+    need(False, 'VG check failed: %s' % _e)
 if a.channel == 'prod':
     need('hl-reset-ep' not in idx and 'reset=1' not in idx, 'prod: remote reset code still in index.html')
 cfg = json.load(open(os.path.join(ROOT, 'tools', 'config.json')))[a.channel]
