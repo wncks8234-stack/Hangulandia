@@ -73,6 +73,15 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .sp.bx{transform:none}#cafe .sp.bx img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}#cafe .rk-box{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cafe .room .sp.old img{filter:brightness(1.06) saturate(.88)}
 #cafe .sp.flip img{transform:scaleX(-1)}
+/* owner 2026-12-20 움직임 자연스럽게: 걸을 때 들썩·흔들, 토순이는 깡충, 서 있을 땐 숨쉬기, 돌아설 때 짧게 돌기 (transform은 뒤집기용이라 translate·rotate·scale만 씀) */
+#cafe .sp.chr img{transform-origin:50% 100%;transition:transform .16s ease}
+#cafe .sp.chr:not(.walk):not(.hop) img:not(.xf){animation:brth 2.8s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes brth{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
+#cafe .sp.walk img{animation:wstep .44s linear infinite}
+@keyframes wstep{0%{translate:0 0;rotate:-2deg}25%{translate:0 -4.5%;rotate:0deg}50%{translate:0 0;rotate:2deg}75%{translate:0 -4.5%;rotate:0deg}100%{translate:0 0;rotate:-2deg}}
+#cafe .sp.hop img{animation:hop .38s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes hop{0%{translate:0 0;scale:1.05 .93}18%{translate:0 -3%;scale:.96 1.05}50%{translate:0 -13%;scale:.98 1.03}82%{translate:0 -2%;scale:1 1}100%{translate:0 0;scale:1.05 .93}}
+@media (prefers-reduced-motion:reduce){#cafe .sp.chr img{animation:none!important}}
 #cafe .walk{transition:left 1.3s linear,top 1.3s linear,height 1.3s linear}
 #cafe .sp img.xf{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
 @keyframes sitPrep{to{transform:scale(1.03,.94) translateY(2%)}}
@@ -1607,7 +1616,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+(S.open&&S.dt&&S.dt.big?S.dt.big:0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
  const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[FURN_T.has(t)&&FURN_K.includes(k)?'':TH(t).f,COLORS[S.own[k+':'+t]||0].f].filter(Boolean).join(' ');return f||'none'};
- function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;room.appendChild(d);return d}
+ function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;if(/\/(t_|st_)|_\d\.webp/.test(img)){d.classList.add('chr');d.style.setProperty('--bd',(-Math.random()*2.8).toFixed(2)+'s')}room.appendChild(d);return d}
  function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
  function sparks(x,y){for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';const a=i/8*Math.PI*2;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*26+'px');s.style.setProperty('--dy',Math.sin(a)*26+'px');room.appendChild(s);setTimeout(()=>s.remove(),850)}}
  /* owner 2026-12-13 1번 배치: 오른쪽 벽 주방 (작업대·벽 타일·선반·기계 3개), 카운터 끝 유리 진열장. 기계는 마스터한 레시피 수만큼 업그레이드 */
@@ -1864,7 +1873,7 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,CH);
  function gRoute(L,ap){const g=GEO(GN[L]),N=GN[L],va=VAL[L],ex=ENTU(L),[au]=g.uv(ap[0],ap[1]);return [g.pc(ex,N-1.55),g.pc(ex,va),g.pc(au,va),ap]}
  function walkPts(e,k,P,done){let i=0;const nx=()=>{if(i>=P.length){done&&done();return}const q=P[i++],fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),d=Math.hypot(q[0]-fx,(q[1]-fy)*1.5);if(d<.4){nx();return}walk(e,k,q[0],q[1],nx,Math.max(260,Math.min(1600,d*55)))};nx()}
  // 토순이: 카운터 왼쪽 끝으로 돌아 나와요. 카운터 뒤에서는 카운터에 가려지고, 바닥에서는 깊이(y) 순서로 그려져요
- function tosPath(pts,done,el){const e=el||tos;let i=0;const step=()=>{if(i>=pts.length){e.classList.remove('walk');e.style.transition='';done&&done();return}
+ function tosPath(pts,done,el){const e=el||tos;let i=0;e.classList.add(e===tos?'hop':'walk');const step=()=>{if(i>=pts.length){e.classList.remove('walk','hop');e.style.transition='';done&&done();return}
    const p=pts[i++],fx=parseFloat(e.style.left),fy=parseFloat(e.style.top),ms=Math.max(280,Math.min(1100,Math.hypot(p.x-fx,(p.y-fy)*1.5)*28));
    e.style.transition=`left ${ms}ms linear,top ${ms}ms linear,height ${ms}ms linear`;if(p.z!=null)e.style.zIndex=p.z;
    requestAnimationFrame(()=>{e.style.left=p.x+'%';e.style.top=p.y+'%';e.style.height=p.h+'%'});setTimeout(()=>{if(p.z2!=null)e.style.zIndex=p.z2;step()},ms+30)};step()}
