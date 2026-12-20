@@ -182,18 +182,18 @@ cjs = rep(cjs, '<button class="btn" data-a="lab">${SVG.lab}<span>레시피 연�
 cjs = rep(cjs, " function idle(){fillTables();S.open=false;S.paused=false;root.classList.remove('playing');S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=statsCard()+",
           " function idle(){fillTables();S.open=false;S.paused=false;root.classList.remove('playing');S.inShop=false;sheet.classList.remove('on');hud();drawTables();\n  area.innerHTML=(MENU.some(m=>m.ok)?'':`<div class=\"card\"><div class=\"ct\">처음이에요?</div><div class=\"h\" style=\"font-size:13px;line-height:1.5\">레시피 연구소에서 레시피를 마스터하면 냉장고에 재료가 생기고, 그 메뉴를 팔 수 있어요.</div></div>`)+statsCard()+")
 # fridge cells: lab instead of demo shortcuts
-cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){toast('마을의 레시피 연구소에서 먼저 연구해요');return}")
-cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){toast('재료가 없어요. 마을의 레시피 연구소에서 만들어요');return}")
+cjs = rep(cjs, "if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}", "if(!m.ok){toast('연구소에서 먼저 연구해요 · Primero investígalo en el laboratorio');return}")
+cjs = rep(cjs, "if(m.sk<=0&&!keeper(m)){m.sk=m.mx;toast('연구소에서 재료를 채웠어요! (시안: 바로 회복)');menu();return}", "if(m.sk<=0&&!keeper(m)){toast('재료가 없어요 · Prepáralo en el laboratorio');return}")
 cjs = rep(cjs, '<span class="sp1"></span>', '<span class="sp1"></span><button class="rotb" aria-label="화면 돌리기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A6A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9a8 8 0 0 1 0 6M18.5 13.5L20 15l1.5-1.6"/></svg></button>')
-cjs = rep(cjs, " $('.back').onclick=", " $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요');return}if(innerWidth>innerHeight)goPort();else goLand()};\n $('.back').onclick=")
+cjs = rep(cjs, " $('.back').onclick=", " $('.rotb').onclick=()=>{if(S.open){toast('영업이 끝나면 돌릴 수 있어요 · Termina el día primero');return}if(innerWidth>innerHeight)goPort();else goLand()};\n $('.back').onclick=")
 # no demo "next day" button
 cjs = rep(cjs, "${S.tab==='오늘의 상점'?`<div class=\"dayline\">매일 6개씩 바뀌어요 <button class=\"nextday\">내일 상점 보기 (시안용)</button></div>`:''}",
           "${S.tab==='오늘의 상점'?`<div class=\"dayline\">영업할 때마다 6개씩 바뀌어요</div>`:''}")
 # open shop: guard empty menu, no hash
 cjs = rep(cjs, "[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});",
-          "[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요. 연구소에서 재료를 만들어요');return}")
+          "[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요 · No tienes nada para vender');return}")
 cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "S.yoolmi=Math.random()<(lvOf()>=3?.4:.2);")
-cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요');return}sheet.classList.remove('on');")
+cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요 · Elige qué vender');return}sheet.classList.remove('on');")
 # answer check / feedback with array answers
 cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|');")
 cjs = rep(cjs, "`아쉬워요. 정답은 ${Q.ans}`", "`아쉬워요. 정답은 “${Q.show}” · Era “${Q.show}”`+(Q.ex?`<small style=\"display:block;font-size:12px;opacity:.75;margin-top:2px\">${Q.ex}</small>`:'')")
@@ -203,7 +203,7 @@ cjs = rep(cjs, "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${u
           "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>2?'font-size:17px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
 cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?(pk.shown?`정답은 “${Q.show}” 토순이가 만들어요 · La respuesta es esta`:`맞아요! “${Q.show}” 토순이가 만들어요 · ¡Correcto!`):")
 # back button -> app
-cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", r""" $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요');return}if(sheet.classList.contains('on')){idle();return}leaveAsk()};
+cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", r""" $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요 · Termina el día primero');return}if(sheet.classList.contains('on')){idle();return}leaveAsk()};
  /* owner 2026-12-20: 뒤로가기 → 정말 닫을지 묻고, 마을로 돌아가는 로딩 화면 */
  function leaveAsk(){if(root.querySelector('.bkc'))return;const o=document.createElement('div');o.className='bkc';o.innerHTML=`<div class="bkb"><img src="media/cf-tos-barista.webp?v=2" alt=""><b>정말로 카페를 닫으시겠어요?</b><i class="es">¿Seguro que quieres cerrar el café?</i><div class="bkr"><button class="n">더 있을래요<i class="esi">Quedarme</i></button><button class="y">마을로 가기<i class="esi">Ir al pueblo</i></button></div></div>`;root.appendChild(o);
   o.querySelector('.n').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};o.querySelector('.y').onclick=()=>{saveCafe(S);o.className='bkc go';o.innerHTML=`<div class="bkw"><div class="bkt"><img src="media/tos2-w1.webp" alt=""></div><b>마을로 돌아가는 중…</b><i class="es">Volviendo al pueblo…</i><div class="bkbar"><i></i></div></div>`;
@@ -224,7 +224,7 @@ cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading()
 # ---- 우리 반 (class) ----
 cjs = rep(cjs, '<div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>',
  '<button class="clsb" aria-label="카페 거리"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="#6E9A55"/><circle cx="16.5" cy="9" r="2.6" fill="#A9CB93"/><path d="M3 19a6 6 0 0 1 12 0z" fill="#6E9A55"/><path d="M13.5 19a4.6 4.6 0 0 1 8.5-1.6V19z" fill="#A9CB93"/></svg><span>카페 거리</span></button><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>')
-cjs = rep(cjs, " $('.rotb').onclick=", " $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요');return}ourClass('street')};\n $('.rotb').onclick=")
+cjs = rep(cjs, " $('.rotb').onclick=", " $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요 · Termina el día primero');return}ourClass('street')};\n $('.rotb').onclick=")
 cjs = rep(cjs, "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');", "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');if(ok)S.okN=(S.okN||0)+1;")
 cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안내 (owner 2026-12-20: 글은 짧게, 토순이 그림과 함께) ----------
  function tour(key,steps,done){if(LS.getItem(key)||window.__tourOn)return;if(navigator.webdriver&&!/[?&]tour/.test(location.search))return;/* 자동 검사에서는 안내를 띄우지 않음 */steps=steps.filter(t=>!t.sel||(()=>{const e=root.querySelector(t.sel);return e&&e.getBoundingClientRect().width>0})());if(!steps.length)return;
