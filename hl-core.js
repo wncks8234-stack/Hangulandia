@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261221.0116-fcca912', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261221.0137-e22ce98', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -244,9 +244,9 @@
     var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn; var cfn = cafeNow(), cfd = cafeDelta();
     if (!d.n && cn === cb && !cfd && !force) return Promise.resolve();
     clearTimeout(dirtyT); dirtyT = 0;
-    pushing = sb.rpc('save_state_v3', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
+    pushing = sb.rpc('save_state_v4', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
       pushing = null;
-      if (res.error) { report('save_state_v3: ' + res.error.message, 'core'); return; }
+      if (res.error) { report('save_state_v4: ' + res.error.message, 'core'); return; }
       var r = res.data || {};
       var cafeDuring = (cafeNow() == null || cfn == null) ? 0 : cafeNow() - cfn;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};
