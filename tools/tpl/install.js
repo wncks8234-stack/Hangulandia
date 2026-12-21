@@ -73,10 +73,12 @@
   var el, shown = false;
   function hide(days){ if (el) el.classList.remove('on'); ls('hl-inst-hide', String(Date.now() + days*86400000)); setTimeout(function(){ if (el) el.remove(); }, 500); }
   function build(){
-    if (document.getElementById('hl-sp') || document.querySelector('[aria-modal="true"] video')) { setTimeout(build, 600); return; }
+    if ((!/[?&]install=1/.test(location.search) && document.getElementById('hl-sp')) || document.querySelector('[aria-modal="true"] video')) { setTimeout(build, 600); return; }
     /* wait until the whole first run (language, intro, login, Tosuni's hello, home tour) is over, then speak the chosen language */
-    if (!(ls('yoolmi-tour') === 'done' || firstRunDone)) { setTimeout(build, 1500); return; }
-    T = (ls('yoolmi-lang') || '') === 'ko' ? TK : TE;
+    /* owner 2026-12-21: 큐알코드·홈페이지 '앱 받기'(?install=1)로 온 사람은 첫 실행 전에 바로 설치 안내 */
+    var direct = /[?&]install=1/.test(location.search);
+    if (!(ls('yoolmi-tour') === 'done' || firstRunDone || direct)) { setTimeout(build, 1500); return; }
+    T = (ls('yoolmi-lang') || (direct && /^ko/i.test(navigator.language || '') ? 'ko' : '')) === 'ko' ? TK : TE;
     if (shown || !document.body) return; shown = true;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     el = document.createElement('div'); el.id = 'hl-inst'; el.setAttribute('role','dialog'); el.setAttribute('aria-label', T.title);
