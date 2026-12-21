@@ -244,9 +244,9 @@
     var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn; var cfn = cafeNow(), cfd = cafeDelta();
     if (!d.n && cn === cb && !cfd && !force) return Promise.resolve();
     clearTimeout(dirtyT); dirtyT = 0;
-    pushing = sb.rpc('save_state_v3', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
+    pushing = sb.rpc('save_state_v4', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
       pushing = null;
-      if (res.error) { report('save_state_v3: ' + res.error.message, 'core'); return; }
+      if (res.error) { report('save_state_v4: ' + res.error.message, 'core'); return; }
       var r = res.data || {};
       var cafeDuring = (cafeNow() == null || cfn == null) ? 0 : cafeNow() - cfn;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};

@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', '..', '.build', 'out');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
 const UID = 'aaaaaaaa-1111-4111-8111-111111111111';
-const DB = { state: null, at: null, carrots: 0, grant: 0, cafe: 0, cafeGrant: 0, paid: false, deleted: false, errors: [], v2: 0, lastSet: null };
+const DB = { state: null, at: null, carrots: 0, grant: 0, cafe: 0, cafeGrant: 0, items: {}, paid: false, deleted: false, errors: [], v2: 0, lastSet: null };
 let verOverride = null, tick = 0;
 const PROT = ['yoolmi-coins', 'yoolmi-paid', 'yoolmi-pay', 'yoolmi-chat-ban', 'yoolmi-chat-strike'];
 const GROW = /^yoolmi-(tg-|v3-|v3g-|v3q-|hw-|qwater-|qc-|qm-|wm-|book-|wr-|tut-|tour|level$|owned$|souvenirs$|postcards$|map-restored$|vw-tools$|dia-words$|grad|planted|map-plant|qok-d)/;
@@ -22,7 +22,7 @@ function mergeV(k, a, b) { if (a == null) return b; if (b == null || a === b) re
 function stamp() { tick++; return '2026-12-13 07:00:' + String(tick).padStart(2, '0') + '.000001+00'; }
 function rpc(name, a) {
   if (DB.deleted) return { error: { message: 'not signed in' } };
-  if (name === 'get_my_state') return { data: { state: DB.state, state_at: DB.at, state_ts: DB.at, carrots: DB.carrots, cafe_coins: DB.cafe, paid: DB.paid, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
+  if (name === 'get_my_state') return { data: { state: (DB.state || Object.keys(DB.items).length) ? Object.assign({}, DB.state || {}, DB.items) : null, state_at: DB.at, state_ts: DB.at, carrots: DB.carrots, cafe_coins: DB.cafe, paid: DB.paid, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
   if (name === 'save_state_v2') {
     DB.v2++; DB.lastSet = a.p_set || {};
     const cur = DB.state, conflict = !!(DB.at && (!a.p_base_at || DB.at > a.p_base_at));
@@ -31,6 +31,15 @@ function rpc(name, a) {
     DB.state = nd; DB.at = stamp();
     DB.carrots = Math.max(0, DB.carrots + (a.p_coins_delta || 0) + DB.grant); DB.grant = 0;
     return { data: { carrots: DB.carrots, state_at: DB.at, state: conflict ? nd : null, paid: DB.paid } };
+  }
+  if (name === 'save_state_v4') {
+    const WK = ['yoolmi-owned', 'yoolmi-equip', 'yoolmi-hp', 'yoolmi-stamps', 'yoolmi-postcards', 'yoolmi-souvenirs'], GROWW = ['yoolmi-owned', 'yoolmi-stamps', 'yoolmi-postcards', 'yoolmi-souvenirs'];
+    const set = Object.assign({}, a.p_set || {}), ws = {}; WK.forEach((k) => { if (k in set) { ws[k] = set[k]; delete set[k]; } });
+    const res = rpc('save_state_v3', Object.assign({}, a, { p_set: set, p_del: (a.p_del || []).filter((k) => !WK.includes(k)) }));
+    Object.keys(ws).forEach((k) => { let v = ws[k]; if (GROWW.includes(k) && DB.items[k] != null) { try { v = JSON.stringify(mergeJ(JSON.parse(DB.items[k]), JSON.parse(v))); } catch (e) {} } DB.items[k] = v; });
+    (a.p_del || []).forEach((k) => { if (WK.includes(k)) delete DB.items[k]; });
+    if (res.data.state) res.data.state = Object.assign({}, res.data.state, DB.items);
+    res.data.items = DB.items; return res;
   }
   if (name === 'save_state_v3') { const res = rpc('save_state_v2', a); DB.cafe = Math.max(0, DB.cafe + (a.p_cafe_delta || 0) + DB.cafeGrant); DB.cafeGrant = 0; res.data.cafe_coins = DB.cafe; return res; }
   if (name === 'save_state') return { error: { message: 'old save_state must not be used' } };
@@ -78,12 +87,13 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   const put = (p, o) => p.evaluate((o) => { const w = document.getElementById('hl-f').contentWindow; for (const k in o) { if (o[k] === null) w.localStorage.removeItem(k); else w.localStorage.setItem(k, o[k]); } }, o);
 
   // A: signed-in device with local progress -> first sync uploads it (and its carrots, no cap)
-  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-cafe': JSON.stringify({ coins: 30, cafeName: 'A' }), 'yoolmi-wr-jaeum': '[0,1,2]', 'yoolmi-vkc-run-20200101': '6', 'yoolmi-tsn-geo': '{"a":1}' }));
+  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-cafe': JSON.stringify({ coins: 30, cafeName: 'A' }), 'yoolmi-owned': '["hat"]', 'yoolmi-postcards': '["busan"]', 'yoolmi-wr-jaeum': '[0,1,2]', 'yoolmi-vkc-run-20200101': '6', 'yoolmi-tsn-geo': '{"a":1}' }));
   await A.p.goto(GO, { waitUntil: 'commit' }); await A.p.waitForTimeout(7000);
   await hide(A.p); await A.p.waitForTimeout(800);
   ok('first login uploads local progress', DB.state && DB.state['yoolmi-wr-jaeum'] === '[0,1,2]');
   ok('device carrots uploaded once', DB.carrots === 5, 'server=' + DB.carrots);
   ok('device cafe coins uploaded once (wallet)', DB.cafe === 30, 'server=' + DB.cafe);
+  ok('owned items and postcards go to the wallet, not the record', DB.items['yoolmi-owned'] === '["hat"]' && DB.items['yoolmi-postcards'] === '["busan"]' && !('yoolmi-owned' in DB.state), JSON.stringify(DB.items));
   ok('old daily counters removed (data cleanup)', (await LS(A.p, 'yoolmi-vkc-run-20200101')) === null && !('yoolmi-vkc-run-20200101' in DB.state));
   ok('screen-position keys stay on the phone', !('yoolmi-tsn-geo' in DB.state) && (await LS(A.p, 'yoolmi-tsn-geo')) !== null);
   // A: only the changed key is sent; spending/earning carrots travels as a change
@@ -112,20 +122,23 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('restored data survives screen start (no legacy wipe)', (await LS(B.p, 'yoolmi-wr-jaeum')) === '[0,1,2]');
   ok('new device restores talk cards', (await LS(B.p, 'yoolmi-tg-LH')) === '{"LH1a":["물"]}' && (await LS(B.p, 'yoolmi-tg-aff-LH-w1')) === '20');
   ok('new device gets server carrots', (await LS(B.p, 'yoolmi-coins')) === '12');
+  ok('new device gets wallet items', (await LS(B.p, 'yoolmi-owned')) === '["hat"]' && (await LS(B.p, 'yoolmi-postcards')) === '["busan"]');
   ok('new device gets wallet cafe coins', JSON.parse((await LS(B.p, 'yoolmi-cafe')) || '{}').coins === 25, await LS(B.p, 'yoolmi-cafe'));
   ok('paid status comes from server enrollment', (await LS(B.p, 'yoolmi-paid')) === '1');
   ok('onboarding not repeated on new device', JSON.parse((await LS(B.p, 'yoolmi-auth')) || '{}').done === true);
 
   // A and B both play before syncing -> nothing is lost
-  await put(B.p, { 'yoolmi-tg-LH': '{"LH1a":["물","빵"],"LH1b":["우유"]}', 'yoolmi-tg-aff-LH-w1': '60', 'yoolmi-coins': '9', 'yoolmi-nick': 'Bea', 'yoolmi-cafe': JSON.stringify({ coins: 35, cafeName: 'A' }) });
+  await put(B.p, { 'yoolmi-tg-LH': '{"LH1a":["물","빵"],"LH1b":["우유"]}', 'yoolmi-tg-aff-LH-w1': '60', 'yoolmi-coins': '9', 'yoolmi-nick': 'Bea', 'yoolmi-cafe': JSON.stringify({ coins: 35, cafeName: 'A' }), 'yoolmi-postcards': '["busan","jeju"]' });
   await hide(B.p); await B.p.waitForTimeout(800);
-  await put(A.p, { 'yoolmi-tg-LH': '{"LH1a":["물","사과"]}', 'yoolmi-tg-aff-LH-w1': '40', 'yoolmi-coins': '20', 'yoolmi-cafe': JSON.stringify({ coins: 20, cafeName: 'A' }) });
+  await put(A.p, { 'yoolmi-tg-LH': '{"LH1a":["물","사과"]}', 'yoolmi-tg-aff-LH-w1': '40', 'yoolmi-coins': '20', 'yoolmi-cafe': JSON.stringify({ coins: 20, cafeName: 'A' }), 'yoolmi-postcards': '["busan","daegu"]' });
   await hide(A.p); await A.p.waitForTimeout(1200);
   let st = DB.state; let tg = JSON.parse(st['yoolmi-tg-LH']);
   ok('two phones: talk cards merged', JSON.stringify(tg) === JSON.stringify({ LH1a: ['물', '빵', '사과'], LH1b: ['우유'] }), st['yoolmi-tg-LH']);
   ok('two phones: affinity keeps the larger', st['yoolmi-tg-aff-LH-w1'] === '60', st['yoolmi-tg-aff-LH-w1']);
   ok('two phones: carrot changes add up', DB.carrots === 12 - 3 + 8, 'server=' + DB.carrots);
   ok('two phones: other keys keep the newest', st['yoolmi-nick'] === 'Bea');
+  ok('two phones: postcards from both phones kept', JSON.stringify(JSON.parse(DB.items['yoolmi-postcards'])) === JSON.stringify(['busan', 'jeju', 'daegu']), DB.items['yoolmi-postcards']);
+  ok('phone A gets both phones postcards', JSON.parse((await LS(A.p, 'yoolmi-postcards')) || '[]').length === 3, await LS(A.p, 'yoolmi-postcards'));
   ok('two phones: cafe coin changes add up', DB.cafe === 25 + 10 - 5, 'server=' + DB.cafe);
   ok('phone A shows wallet cafe coins', JSON.parse((await LS(A.p, 'yoolmi-cafe')) || '{}').coins === DB.cafe, await LS(A.p, 'yoolmi-cafe'));
   ok('phone A gets the merged record back', (await LS(A.p, 'yoolmi-tg-LH')) === st['yoolmi-tg-LH'] && (await LS(A.p, 'yoolmi-coins')) === String(DB.carrots));
