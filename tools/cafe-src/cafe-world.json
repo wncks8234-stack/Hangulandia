@@ -118,7 +118,8 @@
    "win-cloud",
    "win-forest",
    "win-library",
-   "win-mexico"
+   "win-mexico",
+   "door-circus"
   ],
   "_wallFront": "12/20 방 규칙: 정면으로 그린 벽 물건(문·창문·벽 장식·메뉴판). 코드가 벽 기울기로 눕혀 붙임. 새 그림은 모두 정면으로 받고 여기에 이름을 더함",
   "noMove": [
