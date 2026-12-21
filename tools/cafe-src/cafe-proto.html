@@ -797,7 +797,12 @@ function Cafe(root,mode){
   const s=Math.min(aw/(x1-x0),ah/(y1-y0),1.9),rh=799*s;
   room.style.height=rh+'px';const rl=L0+(aw-(x1-x0)*s)/2-x0*s,rt=T0+(ah-(y1-y0)*s)/2-y0*s;room.style.left=rl+'px';room.style.top=rt+'px';
   {const sh=root.querySelector('.cbg-sh');if(sh){const fy=rt+(By+47.11*N-14)*s,fx0=rl+(600-64.2*N*.9)*s,fx1=rl+(600+64.2*N*.9)*s;sh.style.cssText=`left:${fx0}px;width:${fx1-fx0}px;top:${fy-24*s}px;height:${70*s}px`}}}
- fitRoom();addEventListener('resize',fitRoom);try{new MutationObserver(()=>fitRoom()).observe(sheet,{attributes:true,attributeFilter:['class']})}catch(e){}
+ fitRoom();addEventListener('resize',fitRoom);
+ /* 12/21 화면 잘림 점검: 문제 판(가로)에 보기가 두 줄이면 '정답 보기'가 아래로 넘침 → 넘치면 문제 판 내용만 줄여서 다 보이게 */
+ {let busy=0;const fitQ=()=>{if(busy||mode!=='h')return;const q=sheet.querySelector('.qz');if(!q||!sheet.classList.contains('on'))return;busy=1;const sr=sheet.getBoundingClientRect(),inS=[...q.querySelectorAll(':scope>*')].filter(c=>{const r=c.getBoundingClientRect();return r.left>=sr.left-2});inS.forEach(c=>c.style.zoom='');const pb=parseFloat(getComputedStyle(sheet).paddingBottom)||8;let mb=0;inS.forEach(c=>{const r=c.getBoundingClientRect();if(r.height)mb=Math.max(mb,r.bottom)});const qr=q.getBoundingClientRect(),need=mb-qr.top,av=sr.bottom-pb-qr.top;if(need>av+1&&need>0){const z=Math.max(.62,av/need*.98).toFixed(3);inS.forEach(c=>c.style.zoom=z)}busy=0};
+  try{new MutationObserver(()=>requestAnimationFrame(fitQ)).observe(sheet,{childList:true,subtree:true})}catch(e){}addEventListener('resize',()=>setTimeout(fitQ,60))}
+ /* 12/21 사장님: 폰에서 화면 위가 잘리고 아래가 비던 문제 = 틀(overflow:hidden)이 스크립트·포커스로 스크롤됨. 틀은 언제나 0 */
+ {const pin=()=>{if(root.scrollTop||root.scrollLeft){root.scrollTop=0;root.scrollLeft=0}if(window.scrollY||window.scrollX)window.scrollTo(0,0);const de=document.scrollingElement;if(de&&(de.scrollTop||de.scrollLeft)){de.scrollTop=0;de.scrollLeft=0}};root.addEventListener('scroll',pin,{passive:true});addEventListener('scroll',pin,{passive:true});root.addEventListener('focusin',()=>requestAnimationFrame(pin));setInterval(pin,1500)}try{new MutationObserver(()=>fitRoom()).observe(sheet,{attributes:true,attributeFilter:['class']})}catch(e){}
  const lvOf=()=>1+S.exp;
  const nSlots=()=>2+S.exp,nTables=()=>S.tables.filter(Boolean).length;
  /* owner 2026-12-20: 넓히면 테이블은 자동으로 다 놓임 (테이블 놓기 카드 없음) */
@@ -1039,7 +1044,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
   sheet.querySelectorAll('.cdots i').forEach(e=>e.onclick=ev=>{ev.stopPropagation();S.own[S.setTab+':'+e.dataset.t]=+e.dataset.c;if(S.eq[S.setTab]===e.dataset.t)look(S.setTab);decoSheet()});
   sheet.querySelectorAll('.dk-i').forEach(bt=>bt.onclick=()=>{const t=bt.dataset.eq;if(t&&S.eq[k]===t)return;const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t||undefined;look(k);
    const now=THEMES.find(x=>setOn(x.id)&&!before.includes(x.id));if(now)toast(`${now.name} 세트 완성! ${now.set}`);try{cafeFx(t?'clack':'swish')}catch(e){};decoSheet()});
-  const r=sheet.querySelector('.dk-c.on');r&&r.scrollIntoView({block:'nearest'})}
+  {/* 12/21 화면 잘림: scrollIntoView는 바깥 틀까지 밀어 올려서 씀 안 함. 종류 줄 안에서만 스크롤 */const r=sheet.querySelector('.dk-c.on'),rl=sheet.querySelector('.dk-rail');if(r&&rl){const t=r.offsetTop-rl.offsetTop,bt=t+r.offsetHeight;if(t<rl.scrollTop)rl.scrollTop=t;else if(bt>rl.scrollTop+rl.clientHeight)rl.scrollTop=bt-rl.clientHeight}}}
  function deco_(){const k=S.setTab,mine=Object.keys(S.own).filter(x=>x.startsWith(k+':')).map(x=>x.split(':')[1]);
   return `<button class="mvbtn">✥ 테이블·장식 옮기기<small>테이블 · 화분 · 조명 · 러그 · 벽 장식 · 한글 소품 · Mover</small></button><div class="slotbar">${SLOTK.map(s=>`<span class="sl2 ${s.id===k?'on':''}" data-s="${s.id}"><img src="${XP[s.id]?XIMG(s.id,S.eq[s.id]||'wood'):s.part?RP(partSrc(s.id,S.eq)):s.id==='room'?`a/rt-${S.eq.room||'wood'}.webp`:S.eq[s.id]?fImg(s.id,S.eq[s.id]):s.img}" style="filter:${s.id==='room'||s.part?'none':filt(s.id)||'none'}">${s.name}</span>`).join('')}</div>
   <div class="sets">${THEMES.map(t=>`<span class="${setOn(t.id)?'on':''}" title="${t.set}">${t.name} ${setCount(t.id)}/${SLOTK.length}${setOn(t.id)?' · '+t.set:''}</span>`).join('')}</div>
