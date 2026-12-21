@@ -1888,7 +1888,7 @@ function kitSvg(G,T){const p=G.p,N=G.N,L=N<7?0:N<8.5?1:2,B=BLAY(L),c=CPAL[ctrKin
  const a=B.k0+.3,b=B.k0+B.kL-.3,z0=110,z1=240;let t=`<polygon points="${P(a,0,z0)} ${P(b,0,z0)} ${P(b,0,z1)} ${P(a,0,z1)}" fill="#FFFDF8" stroke="#E7CFB4" stroke-width="2.5" stroke-linejoin="round"/>`;
  for(let u=a+.36;u<b-.05;u+=.36)t+=`<path d="M${P(u,0,z0)} L${P(u,0,z1)}" stroke="#EBD9C4" stroke-width="1.6"/>`;for(let z=z0+26;z<z1-4;z+=26)t+=`<path d="M${P(a,0,z)} L${P(b,0,z)}" stroke="#EBD9C4" stroke-width="1.6"/>`;
  const sv=(zi,inner)=>`<svg class="rk-box" style="z-index:${zi}" viewBox="0 0 1200 799" preserveAspectRatio="none">${inner}</svg>`;
- return sv(2,t)+sv(96,boxSvg(p,B.k0,0,B.kL,KD,ZC,CPAL.kit))+sv(140,boxSvg(p,B.c0,BV[0],B.cL,BV[1]-BV[0],ZC*1.05,c))}
+ /* 12/21 사장님: 주방 벽 흰 타일 판 없앰(떠 있는 흰 판처럼 보임). 주방 벽도 테마 벽지 */return sv(96,boxSvg(p,B.k0,0,B.kL,KD,ZC,CPAL.kit))+sv(140,boxSvg(p,B.c0,BV[0],B.cL,BV[1]-BV[0],ZC*1.05,c))}
 /* 방 그림 안의 고정 물건 자리 (px, 아래 가운데 기준) */
 function RBOXN(G){const N=G.N,p=G.p,k=Math.min(1,N/9);const dv=N-1.55,wv=Math.max(2.2,.47*N),hv=(wv+dv)/2;
  const si=GN.indexOf(N)<0?2:GN.indexOf(N),BB=BLAY(si),c0=BB.c0,cL=BB.cL,cl=p(c0,BV[1]-.65),cr=p(c0+cL,BV[0]-.8),cb=p(c0+cL,BV[1]-.65);
