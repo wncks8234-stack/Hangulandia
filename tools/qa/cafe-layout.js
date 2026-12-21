@@ -26,7 +26,7 @@ const {chromium}=require('playwright');const path=require('path');
    const sx=o=>[X(o.u0,o.v1),X(o.u1,o.v0)];
    for(const a of objs)for(const c of objs){if(a===c)continue;const [ax0,ax1]=sx(a),[cx0,cx1]=sx(c);if(ax1<=cx0||cx1<=ax0)continue;
     const front=a.u0>=c.u1-1e-6||a.v0>=c.v1-1e-6;if(front&&a.d<=c.d)bad(`그리는 순서: ${a.n}가 ${c.n}보다 앞인데 뒤에 그려짐`)}
-   if(K(...B.tos)!=='staff')bad('토순이 자리가 통로가 아님');if(K(...B.sq)!=='staff')bad('다람쥐 자리가 통로가 아님');
+   /* 12/21 사장님: 토순이는 카운터 앞에서 기다림 → 카운터 바로 앞 통로 칸이어야 함 */if(K(...B.tos)!=='path'||B.tos[1]<=2.9||B.tos[1]>=3.5||B.tos[0]<B.c0||B.tos[0]>B.c0+B.cL)bad('토순이 자리가 카운터 바로 앞이 아님');if(K(...B.sq)!=='staff')bad('다람쥐 자리가 통로가 아님');
    if(['block','out'].includes(K(...B.bear)))bad('곰 자리가 막힘');
    if(!fitsFree(L,B.plant[0],B.plant[1],.3))bad(`기본 화분 자리가 자유 칸이 아님 (${B.plant})`);
    const m=B.mach;Object.entries(m).forEach(([k,a])=>{const z=BSZ[k];if(a[0]<B.k0-.01||a[0]+z[0]>B.k0+B.kL+.01||a[1]<0||a[1]+z[1]>1.01)bad(`${k} 기계가 작업대 밖`)});

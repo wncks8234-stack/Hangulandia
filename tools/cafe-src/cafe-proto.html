@@ -623,7 +623,7 @@ function rFit(n,b){const s=RSZ[n]||[300,300];const k=Math.min(b.mw/s[0],b.mh/s[1
 const GN=CW.stages.map(x=>x.N),WALLH=278;
 function GEO(N){N=N||9;const By=373-(47.11*N-278)/2;return {N,By,p:(u,v,z)=>[600+64.2*(u-v),By+23.67*u+23.44*v-(z||0)],pc:(u,v,z)=>{const a=600+64.2*(u-v),b=By+23.67*u+23.44*v-(z||0);return [a/12,b/7.99]},uv:(x,y)=>{const a=(12*x-600)/64.2,b=(7.99*y-By)/23.55;return [(a+b)/2,(b-a)/2]}}}
 /* owner 2026-12-13 블록아웃 2판이 기준 (claude/cafe-blockout-chatgpt-steps-2026-12-13.md). 높이 1칸 = 84px, 캐릭터 키 134px. 위치·크기는 이 숫자만 씀 */
-const ZC=CW.world.ZC,CH=CW.world.charH/7.99,SITH=CH*CW.world.sitK,KD=CW.world.kitchenDepth,BV=CW.world.barV,TB=CW.world.table;
+const ZC=CW.world.ZC,CH=CW.world.charH/7.99,SITH=CH*CW.world.sitK,KD=CW.world.kitchenDepth,BV=CW.world.barV,TB=CW.world.table,TCH=CH*(CW.world.tosK||1);
 /* owner 2026-12-20 테이블 옮기기: 학생이 옮긴 테이블 자리(단계마다). 길 검사(tblOk)를 통과한 자리만 들어옴 */
 let TOV=null;
 function BLAY(L){/* 방 틀 + 자리 표 (cafe-world.json stages[L]) */const D=CW.stages[L];return {N:D.N,k0:D.kitchen[0],kL:D.kitchen[1],c0:D.bar[0],cL:D.bar[1],mach:D.machines,show:D.show,tables:(TOV&&Array.isArray(TOV[L])&&TOV[L].length===D.tables.length)?TOV[L]:D.tables,plant:D.plant,tos:D.staff.tos,sq:D.staff.sq,bear:D.staff.bear}}
@@ -856,7 +856,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   {const [x,y]=pc(B.k0+B.kL*.78,0,ZC+178);setS(kit.shelf,x,y,6.5)}
   if(B.show){const z=BSZ.show;putBox(kit.show,boxPc(g,B.show[0],B.show[1],z[0],z[1],z[2]))}
   STAFF.forEach(d=>{const e=staffEl[d.id];if(e){e.style.left=d.x+'%';e.style.top=d.y+'%';e.style.height=CH+'%';e.style.zIndex=d.id==='server'?Math.round(d.y)*3+4:110}});
-  if(!S.busy){tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.height=CH+'%';/* 12/20 방 규칙: 토순이 자리는 카운터 뒤(z 120 < 카운터 140). 처음부터 카운터 앞에 그려져 카운터 위에 서 있는 것처럼 보였음 */tos.style.zIndex=120}
+  if(!S.busy){tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.height=TCH+'%';/* 12/21 사장님: 기다릴 때 토순이는 카운터 앞(잘 보이게). 자리는 cafe-world.json stages[].staff.tos, 크기는 world.tosK */tos.style.zIndex=zY(HOME.y)}
   {const T=B.tables,[x,y]=pc(T.reduce((a,t)=>a+t[0],0)/T.length+.4,T.reduce((a,t)=>a+t[1],0)/T.length+.2);deco.rug.style.left=x+'%';deco.rug.style.top=y+'%'}
   deco.plant.style.height=(104/7.99)+'%';if(!S.pp){const p0=B.plant,[x]=pc(p0[0],p0[1]),[,y]=pc(p0[0]+.3,p0[1]+.3);deco.plant.style.left=x+'%';deco.plant.style.top=y+'%';deco.plant.style.zIndex=Math.round(y*3)}
   slotEl.forEach((e,i)=>{if(e){e.forEach(x=>x.remove());slotEl[i]=null}});markEl.forEach((m,i)=>{m.style.left=SLOTS[i].x+'%';m.style.top=(SLOTS[i].y-3)+'%';m.style.visibility=i>nSlots()?'hidden':''})}
@@ -904,7 +904,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
    const m=markEl[i];m.className=t||!S.inShop?'':(i<nSlots()?'slotmark':'lockmark');m.textContent=!t&&S.inShop&&i>=nSlots()?'넓히기':'';});}
  /* 12/17 토순이 옷: 대기·따르기·쟁반 그림을 고른 옷으로 */
 const tSrc=p=>S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth]?`a/t_${p}-${XP.cloth[S.eq.cloth]}.webp`:`a/t_${p}.webp`;
-const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
+const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
  /* 12/20 방 규칙: 걷는 동안에도 매 순간 발 위치(y)로 앞뒤를 정함. 시작·끝 중 큰 값으로 두면 테이블·손님 앞에 겹쳐 보였음 */
  (function dz(){try{const H=room.clientHeight||1;room.querySelectorAll('.sp.walk,.sp.tw').forEach(e=>{if(e._zfix)return;const y=parseFloat(getComputedStyle(e).top)/H*100;if(y>0)e.style.zIndex=Math.round(y)*3+5})}catch(z){}requestAnimationFrame(dz)})();
  /* owner 2026-12-20 토순이 깡충 그림(기본·바리스타·제빵사·한복·우비·딸기). 쟁반·따르기 중이면 그대로 */
@@ -1225,9 +1225,9 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
  const zY=y=>Math.round(y)*3+5;
  let AISLE=72,BH={x:44,y:59},VA=6.4;
  function viaAisle(x,y,h){const g=GEO(GN[S.exp]),[u,v]=g.uv(x,y);if(v>VA+.5){const [ax,ay]=g.pc(u,VA);return [{x:ax,y:ay,h,z:zY(ay)},{x,y,h,z:zY(y)}]}return [{x,y,h,z:zY(y)}]}
- function aisleFrom(e){const g=GEO(GN[S.exp]),[u,v]=g.uv(parseFloat(e.style.left),parseFloat(e.style.top));if(v>VA+.5){const [ax,ay]=g.pc(u,VA);return [{x:ax,y:ay,h:CH,z:zY(ay)}]}return []}
- function tosOut(x,y,done){tosPath([{...W1,h:CH,z:120},{...W2,h:CH,z:zY(W2.y)},...viaAisle(x,y,CH)],done)}
- function tosHome(done){const y=parseFloat(tos.style.top);tosPath([...aisleFrom(tos),{...W2,h:CH},{...W1,h:CH,z2:120},{...HOME,h:CH,z:120}],done)}
+ function aisleFrom(e,h=CH){const g=GEO(GN[S.exp]),[u,v]=g.uv(parseFloat(e.style.left),parseFloat(e.style.top));if(v>VA+.5){const [ax,ay]=g.pc(u,VA);return [{x:ax,y:ay,h,z:zY(ay)}]}return []}
+ function tosOut(x,y,done){tosPath(viaAisle(x,y,TCH),done)}
+ function tosHome(done){const y=parseFloat(tos.style.top);tosPath([...aisleFrom(tos,TCH),{...HOME,h:TCH,z:zY(HOME.y)}],done)}
  const staffBonus=m=>{const L=stLv(stOf(m));return L?L.b||0:0};
  const TM_CAP=200,tmDay=()=>Math.floor((Date.now()+9*3600000)/86400000);
 /* 주스 주문은 소리로 (owner 2026-12-13): 손님이 글자를 말하고, 못 들으면 스페인어식 발음 표기를 볼 수 있음 */
@@ -1298,7 +1298,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
   setTimeout(()=>{S.coins+=n;S.earned+=n;S.earnedNow+=n;S.res.push('ok');S.arr[g.idx].r='ok';sky(Math.floor(S.res.length/nGuests()*4));hud();bumpCoin();serving()},700);
   setTimeout(()=>{walkOut(g);if(S.open&&S.arrived<nGuests()){clearTimeout(S.spT);S.spT=setTimeout(spawn,600)}},1000)}
  function serve(g){if(g.autoServe&&S.busy){setTimeout(()=>serve(g),800);return}if(g.autoServe)S.busy=true;const B=S.staff.server?staffEl.server:null;if(B){clearTimeout(B._p);B.querySelector('img').src='a/st_server_1.webp';tos.querySelector('img').src=tSrc('idle')}else tos.querySelector('img').src=tSrc('tray');
-  (B?(x,y,cb)=>tosPath(viaAisle(x,y,CH),cb,B):tosOut)(g.seat.sv[0],g.seat.sv[1],()=>{
+  (B?(x,y,cb)=>tosPath(viaAisle(x,y,B===tos?TCH:CH),cb,B):tosOut)(g.seat.sv[0],g.seat.sv[1],()=>{
    g.el.querySelector('img').src=`a/${g.G.k}_4.webp`;if(!g.yo)g.el.classList.toggle('flip',g.G.k!=='sq');const b=g.el.querySelector('.bub');b&&b.remove();cafeFx('clink');
    const h=document.createElement('div');h.className='heart';h.style.left=g.el.style.left;h.style.top=(parseFloat(g.el.style.top)-22)+'%';room.appendChild(h);setTimeout(()=>h.remove(),1300);
    if(!g.autoServe&&!g.yo)S.spdB=(S.spdB||0)+basePrice(g)-base0(g);const n=g.autoServe?Math.max(1,Math.round(price(g)*.3)):price(g)+comboBonus(S.combo)+(g.p1||0);tmUse(g,g.autoServe?.3:1);flyCoin(g.el,n);talk(g,g.yo?['와, 진짜 잘했어요!','¡Wow, lo hiciste muy bien!']:g.re?['이번엔 딱 맞아요!','¡Ahora sí!']:pick(LINES));
