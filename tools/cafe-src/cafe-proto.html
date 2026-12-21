@@ -45,7 +45,7 @@ button{font-family:inherit;color:inherit}
 .cc.s{width:16px;height:16px}.cc.s:after{left:5px;top:3px;width:6px;height:9px}.cc.s:before{left:8px;top:1px;width:4px;height:4px}
 .bump{animation:bump .45s}@keyframes bump{50%{transform:scale(1.18)}}
 /* room */
-.room{position:absolute;aspect-ratio:1200/799;z-index:1;transition:transform .5s ease;transform-origin:0 0}
+.room{position:absolute;aspect-ratio:1200/799;z-index:1;transition:transform .5s ease,left .35s ease,top .35s ease,height .35s ease;transform-origin:0 0}
 .ph.v .room{left:4px;top:108px;width:382px}
 .ph.h .room{left:30px;top:52px;height:318px}
 .rk-base{position:absolute;inset:0;pointer-events:none}
@@ -305,7 +305,7 @@ button{font-family:inherit;color:inherit}
 .dock{position:relative}.moving .dock>*:not(.mvb){visibility:hidden}.mvb.ind{left:0;right:0;top:0;bottom:0;transform:none;flex-wrap:wrap;white-space:normal;align-content:center;justify-content:flex-end;border-radius:16px;padding:8px 10px;font-size:12px;z-index:5}.mvb.ind>span{flex-basis:100%;line-height:1.3}
 .mvb span small,.mvb button small{display:block;font-size:10px;font-weight:600;opacity:.75}.mvb button{border:0;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;background:#F2E6D8;color:#5B3A1E}.mvb .mvd{background:#F5A45D;color:#fff}
 .mvbad{filter:sepia(1) saturate(4) hue-rotate(-30deg) opacity(.75)!important}
-.sheet.dk{gap:8px}.sheet.dk .shd{display:flex;align-items:center;gap:8px}.sheet.dk .shd h3{flex:1;margin:0}
+.sheet.dk{gap:8px}.ph.h .sheet.dk{width:318px;padding:14px 26px 12px 14px}.ph.h .sheet.dk .dk-rail{width:58px}.ph.h .sheet.dk .dk-g{gap:6px}.sheet.dk .shd{display:flex;align-items:center;gap:8px}.sheet.dk .shd h3{flex:1;margin:0}
 .dk-mv{border:0;border-radius:14px;background:#F8EFE3;color:#5B3A1E;font:inherit;font-size:13px;font-weight:800;padding:7px 12px;display:flex;align-items:center;gap:5px;cursor:pointer}
 .dk-body{flex:1;min-height:0;display:flex;gap:10px}
 .dk-rail{width:64px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:2px;background:#FBF3E8;border-radius:16px;padding:6px 4px;scrollbar-width:none}
@@ -313,7 +313,9 @@ button{font-family:inherit;color:inherit}
 .dk-c img{width:32px;height:32px;object-fit:contain}.dk-c.on{background:#FCE3C9;color:#5B3A1E;font-weight:800}
 .dk-g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;padding:2px}
 .dk-i{position:relative;aspect-ratio:1;border:2px solid transparent;background:#F8EFE3;border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit}
-.dk-i.on{border-color:#F5A45D;background:#FFF6EC}.dk-i img,.dk-i svg{max-width:100%;max-height:100%;object-fit:contain}
+.dk-i.on{border:2.5px solid #F08A3C;background:#FFF1E2}
+.dk-on{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#F08A3C;color:#fff;font-size:10.5px;font-weight:800;line-height:1;padding:3px 7px 3px 5px;border-radius:9px 9px 0 0;white-space:nowrap}
+.dk-i:not(.on) img{opacity:.92}.dk-i img,.dk-i svg{max-width:100%;max-height:100%;object-fit:contain}
 .dk-i .cdots{position:absolute;left:4px;right:4px;bottom:3px;display:flex;justify-content:center;gap:3px}.dk-i .cdots i{width:10px;height:10px;border-radius:50%;display:block;border:1.5px solid #fff}.dk-i .cdots i.on{outline:2px solid #5B3A1E}
 .dk-empty{grid-column:1/-1;font-size:13px;color:#8A6A50;padding:20px 4px;text-align:center}
 .mvbtn{display:block;width:100%;border:0;border-radius:14px;background:#FFF3E6;color:#5B3A1E;font:inherit;font-weight:800;font-size:14px;padding:9px 12px;margin:0 0 8px;cursor:pointer;text-align:left}.mvbtn small{display:block;font-size:11px;font-weight:600;color:#8A6A4E}
@@ -781,8 +783,13 @@ function Cafe(root,mode){
  <div class="room"><div class="rk-base"></div><div class="rk-light"></div><div class="rk-glow g1"></div><div class="rk-glow g2"></div></div><div class="area"></div><div class="sheet"></div><div class="toast"></div><div class="combo"></div>`;
  const $=s=>root.querySelector(s),room=$('.room'),area=$('.area'),sheet=$('.sheet');
  /* owner 2026-12-13: 넓은 화면(태블릿)에서도 방이 왼쪽 위에 붙지 않게, 남는 높이 안에서 키우고 가운데로 */
- function fitRoom(){if(mode!=='h')return;const H=root.clientHeight||390,av=H-68,mw=514,rh=Math.min(av,mw/1.502);room.style.height=rh+'px';room.style.top=(52+(av-rh)/2)+'px';room.style.left=(30+(mw-rh*1.502)/2)+'px'}
- fitRoom();addEventListener('resize',fitRoom);
+ /* 12/21 사장님: 방이 작아 보임 → 지금 단계 방 그림(벽 위 ~ 바닥 앞 모서리)이 남는 자리를 꽉 채우게. 꾸미기 패널이 열리면 패널 왼쪽 자리에 맞춤 */
+ function fitRoom(){if(mode!=='h')return;const W=root.clientWidth||844,H=root.clientHeight||390,dk=sheet&&sheet.classList.contains('on')&&!root.classList.contains('playing'),
+  L0=12,T0=50,R0=dk?W-(sheet.offsetWidth||390)-10:W-44-240-14,B0=H-8,aw=Math.max(120,R0-L0),ah=Math.max(120,B0-T0);
+  const N=GN[(typeof S!=='undefined'&&S.exp)||0]||9,By=373-(47.11*N-278)/2,pad=14,x0=600-64.2*N-pad,x1=600+64.2*N+pad,y0=By-278-pad,y1=By+47.11*N+pad+10;
+  const s=Math.min(aw/(x1-x0),ah/(y1-y0),1.9),rh=799*s;
+  room.style.height=rh+'px';room.style.left=(L0+(aw-(x1-x0)*s)/2-x0*s)+'px';room.style.top=(T0+(ah-(y1-y0)*s)/2-y0*s)+'px'}
+ fitRoom();addEventListener('resize',fitRoom);try{new MutationObserver(()=>fitRoom()).observe(sheet,{attributes:true,attributeFilter:['class']})}catch(e){}
  const lvOf=()=>1+S.exp;
  const nSlots=()=>2+S.exp,nTables=()=>S.tables.filter(Boolean).length;
  /* owner 2026-12-20: 넓히면 테이블은 자동으로 다 놓임 (테이블 놓기 카드 없음) */
@@ -858,7 +865,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
   room.querySelector('.rk-light').style.background=c.light;room.querySelector('.g1').style.opacity=c.glow;{const lc=LAMP_HANG[(RT[S.eq.room]||RT.wood).hang];const g2=room.querySelector('.g2');g2.style.setProperty('--lampc',lc||'rgba(255,214,140,.7)');g2.style.opacity=(S.eq.lamp||lc)?Math.max(c.glow,S.eq.lamp&&lc?.25:0):0}}
  function zoom(){const z=1,open=sheet.classList.contains('on')&&mode==='h',qz=open&&sheet.classList.contains('qzs');area.style.opacity=(sheet.classList.contains('on')&&sheet.classList.contains('qzs'))?0:'';
   if(qz){/* owner 2026-12-15: 문제를 풀 때도 카페가 크게 보이게, 오른쪽 문제 판 옆 남는 칸에 맞춰 키움 */const sw=sheet.offsetWidth||470,W=root.clientWidth,H=root.clientHeight,aw=W-sw,top=48,ah=H-top-118;sheet.style.setProperty('--aw',aw+'px');const rw=room.offsetWidth,rh=room.offsetHeight,sc=Math.min(1,(aw-16)/rw,ah/rh),tx=(aw-rw*sc)/2-room.offsetLeft,ty=top+(ah-rh*sc)/2-room.offsetTop;room.style.transformOrigin='0 0';room.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;return}
-  room.style.transformOrigin='';room.style.transform=`scale(${open?Math.min(z,.8):z})`+(mode==='v'?` translateX(${(1-z)*50}%)`:'')}
+  room.style.transformOrigin='';room.style.transform=`scale(${open&&root.classList.contains('playing')?Math.min(z,.8):z})`+(mode==='v'?` translateX(${(1-z)*50}%)`:'')}
  function look(anim){window.__cafeS=S;if(!S.__gf){S.__gf=1;try{if(localStorage.getItem('yoolmi-gift-final')==='1'&&!('win:lz-win-hangul' in S.own)){S.own['win:lz-win-hangul']=0;setTimeout(()=>{try{toast('선물: 되살아난 한글란디아 창문이 꾸미기에 들어왔어요');window.__cafeSave&&window.__cafeSave()}catch(e){}},900)}}catch(e){}}/* owner 2026-12-20: 꽃잎 졸업 선물 창문 */relayout();if(!S.busy){const ti=tos.querySelector('img'),ts=tSrc('idle');if(!ti.src.endsWith(ts.slice(1))&&/t_idle/.test(ti.src))ti.src=ts}const ov={};PARTS.forEach(k=>{if(S.eq[k])ov[k]=partOf(k,S.eq[k])});if(S.eq.kw)ov.kw='kw-'+XP.kw[S.eq.kw];S.pos=S.pos||{};ov.__pos=S.pos;const thk=JSON.stringify([S.pos.wall,S.pos.kw])+S.eq.room+'|'+filt('room')+'|'+S.exp+'|'+PARTS.map(k=>S.eq[k]||'').join(',')+'|'+(S.eq.kw||'');if(room._th!==thk){room._th=thk;const c=S.own['room:'+S.eq.room]||0;skyEl=roomKit(room.querySelector('.rk-base'),S.eq.room,COLORS[c].f,GN[S.exp],ov);sky(skyI)}clipRoom();
   SLOTK.filter(k=>k.x).forEach(d=>{const e=deco[d.id];e.style.display=S.eq[d.id]&&d.id!=='stand'?'':'none';if(d.id==='plant'&&S.pp){e.style.left=S.pp.x+'%';e.style.top=S.pp.y+'%';e.style.zIndex=Math.round(S.pp.y*3)}{const im=e.querySelector('img'),ps=fImg(d.id,S.eq[d.id]);if(S.eq[d.id]&&!im.src.endsWith(ps.slice(1)))im.src=ps;im.style.filter=filt(d.id);/* 12/17 바닥 조명: 화분과 떨어진 자유 칸에 그림 규격대로 */if(d.id==='rug'&&S.pos.rug){const [x,y]=GEO(GN[S.exp]).pc(S.pos.rug[0],S.pos.rug[1]);e.style.left=x+'%';e.style.top=y+'%'}if(d.id==='lamp'&&S.eq.lamp){const q=S.pos.lamp||lampUV();e.classList.add('shd');placeA(e,q[0],q[1],ps,0,GN[S.exp]);e.style.zIndex=Math.round(GEO(GN[S.exp]).pc(q[0]+.3,q[1]+.3)[1])*3+4}}if(anim===d.id){e.classList.remove('new');void e.offsetWidth;e.classList.add('new');setTimeout(()=>sparks(d.x,d.y-d.h/2),350)}});
   drawTables(anim==='table'||anim==='chair'?'all':undefined);kitchen()}
@@ -884,7 +891,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
  setTimeout(()=>{const P=[...WF4].flatMap(k=>[1,2,3,4].map(i=>`a/${k}_w${i}.webp`));P.push('a/t_hop.webp');HOPC.forEach(c=>P.push(`a/t_hop-${c}.webp`));P.forEach(s=>{const i=new Image();i.src=s})},2500);
  const staffEl={};STAFF.forEach(d=>{staffEl[d.id]=sprite(`a/${d.k}_0.webp`,d.x,d.y,CH,d.id==='server'?Math.round(d.y)*3+4:110);staffEl[d.id].style.display='none';});staffEl.cookie.style.visibility='hidden';/* owner 2026-12-13: 여우는 매장에 안 보임 (효과만) */
  function pose(id,f,ms){const d=STAFF.find(x=>x.id===id),e=staffEl[id];if(!S.staff[id])return;e.querySelector('img').src=`a/${d.k}_${f}.webp`;clearTimeout(e._p);e._p=setTimeout(()=>e.querySelector('img').src=`a/${d.k}_0.webp`,ms||1500)}
- function hud(){const L=lvOf();try{fillShow()}catch(e){}$('.st').innerHTML=SVG.house;$('.nm').textContent=LVN[L-1];
+ function hud(){const L=lvOf();if(hud._L!==S.exp){hud._L=S.exp;fitRoom()}try{fillShow()}catch(e){}$('.st').innerHTML=SVG.house;$('.nm').textContent=LVN[L-1];
   $('.pb').innerHTML=[0,1,2].map(i=>`<i class="${i<L?'on':''}"></i>`).join('');$('.cv').textContent=S.coins}
  function bumpCoin(){const c=$('.pill-coin');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
  const srow=(ic,bg,main,hint,bar)=>`<div class="srow"><span class="ic" style="background:${bg}">${SVG[ic]}</span><div class="st2"><div class="m">${main}</div>${bar!=null?`<div class="sbar"><i style="width:${Math.round(bar*100)}%"></i></div>`:''}<div class="h">${hint}</div></div></div>`;
@@ -1016,7 +1023,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,CH);
   sheet.innerHTML=`<div class="shd"><h3>카페 꾸미기</h3><button class="dk-mv" aria-label="테이블·장식 옮기기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5B3A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>옮기기</button><button class="x" aria-label="닫기">✕</button></div>
   <div class="dk-body"><div class="dk-rail">${SLOTK.map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
   <div class="dk-g">${opt&&S.eq[k]?`<button class="dk-i dk-none" data-eq="" aria-label="${PARTS.includes(k)?'방 테마대로':'비워 두기'}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8A48E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></button>`:''}
-  ${mine.map(t=>{const on=S.eq[k]===t,c=S.own[k+':'+t]||0;return `<button class="dk-i ${on?'on':''}" data-eq="${t}" aria-label="${nm(t)}" title="${nm(t)}">${itemIm(k,t,c)}</button>`}).join('')}
+  ${[...mine].sort((a,b2)=>(S.eq[k]===b2)-(S.eq[k]===a)).map(t=>{const on=S.eq[k]===t,c=S.own[k+':'+t]||0;return `<button class="dk-i ${on?'on':''}" data-eq="${t}" aria-label="${nm(t)}${on?' · 놓는 중':''}" title="${nm(t)}">${itemIm(k,t,c)}${on?'<span class="dk-on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>놓는 중</span>':''}</button>`}).join('')}
   ${!mine.length?`<div class="dk-empty">뽑기에서 모아요</div>`:''}</div></div>`;
   sheet.querySelector('.x').onclick=()=>{sheet.classList.remove('dk');idle()};
   sheet.querySelector('.dk-mv').onclick=()=>{sheet.classList.remove('dk');idle();setTimeout(()=>moveMode(true),60)};
