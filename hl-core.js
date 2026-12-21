@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261221.0050-c64c375', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261221.0054-91c68ec', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -154,6 +154,18 @@
   function coinsNow() { return parseInt(LS.getItem('yoolmi-coins') || '0', 10) || 0; }
   function coinsBase() { var v = LS.getItem('hl-sync-coins'); return v == null ? null : (parseInt(v, 10) || 0); }
   function setCoins(server, extra) { LS.setItem('yoolmi-coins', String(Math.max(0, server + (extra || 0)))); LS.setItem('hl-sync-coins', String(server)); }
+  /* 2026-12-21: 당근 코인(카페 코인)도 지갑(wallets.cafe_coins)에서. 앱의 값은 'yoolmi-cafe' 안 coins, 서버에는 바뀐 양만 보냄 */
+  function cafeObj() { try { var o = JSON.parse(LS.getItem('yoolmi-cafe') || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+  function cafeNow() { var o = cafeObj(); return o ? (parseInt(o.coins, 10) || 0) : null; }
+  function cafeBase() { var v = LS.getItem('hl-sync-cafe'); return v == null ? null : (parseInt(v, 10) || 0); }
+  function cafeDelta() { var n = cafeNow(), b = cafeBase(); return (n == null || b == null) ? 0 : n - b; }
+  function setCafe(server, extra) {
+    if (typeof server !== 'number') return false;
+    LS.setItem('hl-sync-cafe', String(server));
+    var o = cafeObj(); if (!o) return false;
+    var v = Math.max(0, server + (extra || 0)); if ((parseInt(o.coins, 10) || 0) === v) return false;
+    o.coins = v; LS.setItem('yoolmi-cafe', JSON.stringify(o)); return true;
+  }
   function diff() {
     var snap = snapshot(), base = getBase() || {}, set = {}, del = [], n = 0;
     Object.keys(snap).forEach(function (k) { if (!PROT[k] && base[k] !== snap[k]) { set[k] = snap[k]; n++; } });
@@ -196,19 +208,21 @@
       var ts = LS.getItem('hl-sync-ts') || '', sts = r.state_ts || '';
       var changed = false;
       if (!mine) {
-        if (r.state) { applyState(r.state); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); changed = true; }
-        else { setBase({}); LS.removeItem('hl-sync-ts'); LS.setItem('hl-sync-coins', '0'); }   /* first sign-in: this phone's record (and carrots) go up once */
+        if (r.state) { applyState(r.state); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); setCafe(typeof r.cafe_coins === 'number' ? r.cafe_coins : (cafeNow() || 0), 0); changed = true; }
+        else { setBase({}); LS.removeItem('hl-sync-ts'); LS.setItem('hl-sync-coins', '0'); LS.setItem('hl-sync-cafe', '0'); }   /* first sign-in: this phone's record (and carrots) go up once */
         LS.setItem('hl-sync-uid', user.id);
       } else {
         /* old builds kept only 'hl-sync-at': start with an empty base, so the first v2 save sends everything once and the server merges */
         if (coinsBase() == null) setCoins(typeof r.carrots === 'number' ? r.carrots : coinsNow(), 0);
+        if (cafeBase() == null) LS.setItem('hl-sync-cafe', String(typeof r.cafe_coins === 'number' ? r.cafe_coins : (cafeNow() || 0)));   /* first time: this phone's coins minus the server's go up once */
         if (getBase() == null) setBase({});
         if (sts && sts !== ts) {
           var d = diff();
-          if (d.n || coinsNow() !== coinsBase()) return push(true).then(function () { return afterPull(r, false); });   /* both phones changed: let the server merge */
-          applyState(r.state || {}, true); setBase(strip(r.state || {})); LS.setItem('hl-sync-ts', sts); changed = true;
+          if (d.n || coinsNow() !== coinsBase() || cafeDelta()) return push(true).then(function () { return afterPull(r, false); });   /* both phones changed: let the server merge */
+          applyState(r.state || {}, true); setBase(strip(r.state || {})); LS.setItem('hl-sync-ts', sts); changed = true; LS.setItem('hl-sync-cafe', String(cafeNow() || 0));
         }
         if (coinsNow() === coinsBase() && typeof r.carrots === 'number' && r.carrots !== coinsNow()) { setCoins(r.carrots, 0); changed = true; }
+        if (!cafeDelta() && typeof r.cafe_coins === 'number' && r.cafe_coins !== cafeNow()) { if (setCafe(r.cafe_coins, 0)) { setBase(Object.assign(getBase() || {}, { 'yoolmi-cafe': LS.getItem('yoolmi-cafe') })); changed = true; } }
       }
       return afterPull(r, changed);
     });
@@ -227,13 +241,14 @@
     if (!sb || !user) return Promise.resolve();
     if (pushing) return pushing;
     if (LS.getItem('hl-sync-uid') !== user.id) return Promise.resolve();
-    var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn;
-    if (!d.n && cn === cb && !force) return Promise.resolve();
+    var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn; var cfn = cafeNow(), cfd = cafeDelta();
+    if (!d.n && cn === cb && !cfd && !force) return Promise.resolve();
     clearTimeout(dirtyT); dirtyT = 0;
-    pushing = sb.rpc('save_state_v2', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_client_ver: HL.ver }).then(function (res) {
+    pushing = sb.rpc('save_state_v3', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
       pushing = null;
-      if (res.error) { report('save_state_v2: ' + res.error.message, 'core'); return; }
+      if (res.error) { report('save_state_v3: ' + res.error.message, 'core'); return; }
       var r = res.data || {};
+      var cafeDuring = (cafeNow() == null || cfn == null) ? 0 : cafeNow() - cfn;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};
       Object.keys(d.set).forEach(function (k) { base[k] = d.set[k]; });
       d.del.forEach(function (k) { delete base[k]; });
@@ -250,6 +265,7 @@
       setBase(base);
       if (r.state_at) LS.setItem('hl-sync-ts', r.state_at);
       if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - cn);
+      if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
       if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
     }, function (e) { pushing = null; });
     return pushing;
