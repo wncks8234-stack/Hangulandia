@@ -7,6 +7,6 @@
   "prod": {
     "supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co",
     "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM",
-    "authEnabled": false
+    "authEnabled": true
   }
 }
