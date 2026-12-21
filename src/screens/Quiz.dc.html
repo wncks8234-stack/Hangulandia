@@ -1931,7 +1931,7 @@ function openRoom(c,ko,gi3){var L=LG();if(!L||!L.vocData){zoneGo(c);return}if(!D
   else h+='<p class="v7-q">'+(ko?'열린 묶음을 모두 담았거나 외웠어요!':'¡Ya guardaste o aprendiste todos los grupos abiertos!')+'</p>';
   h+='</div><div class="v7-bd dr-'+c+'">';
   DR.forEach(function(d,di){var gis=d[2],dn=gis.filter(function(gi){return st(c,gi).p>=100}).length,av=gis.filter(function(gi){return !lkG(gi)}),lk=gis.length-av.length;
-   h+='<div class="v9-sec"><div class="v9-sh"><b>'+esc(ko?d[0]:d[1])+'</b><em>'+dn+' / '+gis.length+'</em></div>';
+   h+='<div class="v9-sec"><div class="v9-sh"><b>'+esc(ko?d[0]:d[1])+'</b></div>';
    /* owner 2026-12-21: 다 외운 묶음은 공부방에서 빼고(다이어리에 있음), 잠긴 묶음도 흐리게 다 보여 줌 */av=gis.filter(function(gi){return st(c,gi).p<100});lk=0;if(!av.length)h+='<p class="v9-lk">'+(ko?'모두 외웠어요 · 다이어리에 있어요':'¡Todo aprendido! Está en tu diario')+'</p>';
    if(av.length)h+='<div class="v7-g v9-g">'+av.map(function(gi){var q2=st(c,gi),k=kind7(q2,lkG(gi)),lb=(k==='bag'||k==='done')?'<i>'+esc(lab7(k,q2))+'</i>':'';return '<button type="button" class="v7-s k-'+k+'" data-g7="'+gi+'" aria-label="'+esc((ko?q2.g[2]:q2.g[3])+' · '+lab7(k,q2))+'">'+ring(q2,60)+'<b>'+esc(ko?q2.g[2]:q2.g[3])+'</b>'+lb+'</button>'}).join('')+'</div>';
    if(lk)h+='<p class="v9-lk">'+(ko?'곧 열려요 '+lk+'개':'Pronto: '+lk)+'</p>';h+='</div>'});
