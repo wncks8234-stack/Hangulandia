@@ -324,7 +324,7 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
 _i = cjs.index(' function statsCard(){'); _j = cjs.index(' function idle(){')
 cjs = cjs[:_i] + r""" function statsCard(){const o=odds(),sets=THEMES.filter(t=>setOn(t.id)),dt=DAYS[S.day%DAYS.length];
   return `<div class="card simple"><div class="ct">오늘은 ${dt.n}<small>${dt.d}</small></div>
-  <div class="chips"><span><i>${SVG.guest}</i>손님 <b>${nGuests()}명</b></span><span><i>${SVG.crown}</i>큰손 <b>${Math.round(o[2]*100)}%</b></span><span><i>${SVG.star}</i>어려운 주문 <b>${Math.round(hardP()*100)}%</b></span></div>
+  <div class="chips"><span><i>${SVG.guest}</i>손님 <b>${nGuests()}명</b></span>${lvOf()<2?'':`<span><i>${SVG.crown}</i>큰손 <b>${Math.round(o[2]*100)}%</b></span><span><i>${SVG.star}</i>어려운 주문 <b>${Math.round(hardP()*100)}%</b></span>`}</div>
   ${sets.length?`<div class="setline">${sets.map(t=>`<span>${t.name} 세트 · ${t.set}</span>`).join('')}</div>`:''}</div>`}
 """ + cjs[_j:]
 cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
