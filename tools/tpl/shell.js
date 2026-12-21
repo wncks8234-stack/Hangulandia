@@ -623,3 +623,29 @@ noZoom(document);
     setTimeout(function(){ b.style.transform = 'translate(-50%,-140%)'; setTimeout(function(){ b.remove(); }, 500); }, 5600);
   } catch(e){} }, 600);
 })();
+/* owner 2026-12-21: 처음 한 번 "내 AI 고르기" (4가지 중 하나 무료). 학생 공간(coreanayoolmi.com/me)과 같은 기록: yoolmi-equip.ai · yoolmi-owned · yoolmi-ai-pick */
+(function(){
+  var LS = window.localStorage;
+  var J = function(k, d){ try { var v = JSON.parse(LS.getItem(k) || 'null'); return v == null ? d : v; } catch(e){ return d; } };
+  var AIS = [
+    { id: 'ai_star', img: 'media/ai-star.webp', ko: '주황 별빛', es: 'Luz naranja', sko: '차근차근 함께 갈게요', ses: 'Vamos paso a paso', c: ['#FFF4EA', '#F2A65A', '#5A3A1E'] },
+    { id: 'ai_bubble', img: 'media/ai-bubble.webp', ko: '비눗방울', es: 'Burbuja', sko: '같이 신나게 해 보자!', ses: '¡Vamos a divertirnos!', c: ['#F6F1FF', '#C9B6FF', '#4E3A7A'] },
+    { id: 'ai_firefly', img: 'media/ai-firefly.webp', ko: '별자리 반딧불', es: 'Luciérnagas', sko: '조용히 곁에서 비춰 줄게요', ses: 'Te acompaño en silencio', c: ['#26234E', '#6F68B8', '#F3EEDC'] },
+    { id: 'ai_ink', img: 'media/ai-ink.webp', ko: '먹물 번짐', es: 'Tinta coreana', sko: '꾸준함을 함께 지키겠소', ses: 'Cuidaremos la constancia', c: ['#F7F1E3', '#2E2724', '#2E2724'] }];
+  var busy = function(){ try { var sp = document.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || document.getElementById('hl-story') || document.getElementById('hl-tour') || LS.getItem('yoolmi-onb-flow')) return true; if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return true; var f = document.getElementById('hl-f'); if (!f || !f.getAttribute('src')) return true; var p = f.contentWindow.location.pathname; return !/Main/.test(p); } catch(e){ return true; } };
+  var show = function(){
+    if (document.getElementById('hl-aipick')) return;
+    var ko = LS.getItem('yoolmi-lang') !== 'es', sel = null;
+    var w = document.createElement('div'); w.id = 'hl-aipick'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    var st = document.createElement('style'); st.textContent = '#hl-aipick{position:fixed;inset:0;z-index:60;background:#FBF9F5;overflow:auto;font-family:"Noto Sans KR",system-ui,sans-serif;color:#3F3129;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px))}#hl-aipick .in{max-width:520px;margin:0 auto}#hl-aipick h1{font:400 26px/1.25 "Yoolmi Hand","Noto Sans KR",sans-serif;margin:0 0 8px}#hl-aipick p{font-size:14px;line-height:1.6;color:#6B5D52;margin:0 0 16px}#hl-aipick .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}#hl-aipick button.c{font:inherit;background:#fff;border:1px solid #E6DCCD;border-radius:16px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;cursor:pointer}#hl-aipick button.c.on{border:2px solid #3F3129;padding:13px 7px 11px}#hl-aipick img{width:80px;height:80px;object-fit:contain}#hl-aipick b{font-size:14px}#hl-aipick .s{font-size:12px;border:1px solid;border-radius:10px;padding:5px 8px;line-height:1.35}#hl-aipick .go{display:block;width:100%;margin-top:20px;font:700 16px/1 "Noto Sans KR",sans-serif;background:#F4D36B;color:#3F3129;border:0;border-radius:99px;padding:15px;cursor:pointer}#hl-aipick .go[disabled]{opacity:.4;cursor:default}#hl-aipick small{display:block;font-size:12px;color:#8A7B70;margin-top:12px;text-align:center}';
+    w.appendChild(st);
+    var inn = document.createElement('div'); inn.className = 'in';
+    inn.innerHTML = '<h1>' + (ko ? '나와 함께할 AI를 골라 주세요' : 'Elige la IA que te acompañará') + '</h1><p>' + (ko ? '처음 한 번은 4가지 중 아무거나 무료로 고를 수 있어요. 학생 공간(웹)에서도 같은 AI가 함께해요.' : 'La primera vez puedes elegir cualquiera de las 4 gratis. En tu espacio web te acompañará la misma IA.') + '</p><div class="g"></div><button class="go" type="button" disabled>' + (ko ? '이 AI로 시작하기' : 'Empezar con esta IA') + '</button><small>' + (ko ? '나머지 AI는 나중에 상점에서 당근으로 열 수 있어요.' : 'Las demás se abren después en la tienda con zanahorias.') + '</small>';
+    var g = inn.querySelector('.g'), go = inn.querySelector('.go');
+    AIS.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.innerHTML = '<img alt="" src="' + a.img + '"><b>' + (ko ? a.ko : a.es) + '</b><span class="s" style="background:' + a.c[0] + ';border-color:' + a.c[1] + ';color:' + a.c[2] + '">' + (ko ? a.sko : a.ses) + '</span>'; b.onclick = function(){ sel = a.id; [].forEach.call(g.children, function(x){ x.classList.toggle('on', x === b); }); go.disabled = false; try { if (window.__hlSfx) window.__hlSfx('tap'); } catch(e){} }; g.appendChild(b); });
+    go.onclick = function(){ if (!sel) return; var ow = J('yoolmi-owned', []); if (!Array.isArray(ow)) ow = []; if (ow.indexOf('ai_star') < 0) ow.push('ai_star'); if (ow.indexOf(sel) < 0) ow.push(sel); var eq = J('yoolmi-equip', {}) || {}; eq.ai = sel; LS.setItem('yoolmi-owned', JSON.stringify(ow)); LS.setItem('yoolmi-equip', JSON.stringify(eq)); LS.setItem('yoolmi-ai-pick', '1'); w.remove(); try { document.getElementById('hl-f').contentWindow.location.reload(); } catch(e){} };
+    w.appendChild(inn); document.body.appendChild(w);
+  };
+  var chk = function(){ if (LS.getItem('yoolmi-ai-pick') === '1') return; if (busy()) { setTimeout(chk, 2000); return; } show(); };
+  setTimeout(chk, 3000);
+})();
