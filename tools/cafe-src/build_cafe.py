@@ -350,7 +350,7 @@ ljs = ljs.replace("  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick
 # persist after every finished round / spend
 ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();")
 # 12/22 온보딩: 첫 레시피(당근 주스) 연구는 바리스타 토순이가 당근을 대신 냄, 마스터하면 "카페로 가요!"
-ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r))&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
+ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
 ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
 ljs = rep(ljs, "<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>", "${master&&window.__onbMaster&&window.__onbMaster()?`<button class=\"go onbgo\">${T('카페로 가요!','¡Al café!')}</button>`:`<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>`}")
 ljs = rep(ljs, "sh.querySelector('.go').onclick=()=>{S.view='home';sh.className='sheet';hub()}}", "sh.querySelector('.go').onclick=()=>{if(sh.querySelector('.onbgo')){window.__onbGoCafe&&window.__onbGoCafe();return}S.view='home';sh.className='sheet';hub()}}")
@@ -454,7 +454,8 @@ window.__onbGoCafe=()=>{if(document.getElementById('onbdoor'))return;try{window.
  const d=document.createElement('div');d.id='onbdoor';d.innerHTML='<i class="odl"></i><i class="odr"></i><div class="odt"><img src="media/cf-sr-clap.webp" alt=""><b>'+(ko?'카페 운영을 시작해요!':'¡Abre tu café!')+'</b><small>'+(ko?'당근 주스로 첫 손님을 맞아요':'Recibe a tus primeros clientes')+'</small></div>';document.body.appendChild(d);
  try{hlSfx&&hlSfx('win')}catch(e){}requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>d.classList.add('open'),1300);setTimeout(()=>location.replace('Cafe.dc.html?onb=1'),3000)};
 function onbAuto(){/* 마스터 결과가 뜨면 3초 뒤 저절로 문 열기 */const t=setInterval(()=>{if(document.querySelector('.onbgo')){clearInterval(t);setTimeout(()=>window.__onbGoCafe(),3000)}},500)}
-function onbLabSay(){const o=onbS();if(o.st!=='lab')return;const nd=window.__labNeed?window.__labNeed('ju1'):'';let e=document.getElementById('onbl');if(!e){e=document.createElement('div');e.id='onbl';document.body.appendChild(e);e.onclick=()=>e.classList.add('off')}
+function onbLabSay(){const o=onbS();if(o.st!=='lab')return;if(window.HLOnb){const HO=window.HLOnb,nd=window.__labNeed?window.__labNeed('ju1'):'';if(nd){HO.coach([{c:'lab',p:'think',k:'흠흠, 아직 실험 재료가 모자라.\n1챕터 밭을 수확하면 당근 주스 연구가 열려!',e:'Mmm, aún faltan ingredientes.\nCosecha el capítulo 1 y se abre el jugo.'},{c:'lab',p:'point',k:nd+'\n다 하고 다시 와!',e:'¡Vuelve cuando termines!'}],{noSkip:true});return}
+HO.coach([{c:'lab',p:'hi',k:'반가워! 드디어 연구소 문이 열렸네.\n흠흠, 같이 첫 레시피를 만들어 보자.',e:'¡Hola! Por fin se abrió el laboratorio.\nHagamos juntas la primera receta.'},{c:'lab',p:'talk',k:'레시피를 얻으면 냉장고에 음료가 채워져.\n그걸 카페에서 파는 거야!',e:'Con la receta se llena la nevera.\n¡Y lo vendes en el café!'},{c:'lab',p:'think',k:'한 세트는 실험 3개. 2개 이상 맞히면 연구 칸 하나,\n세 칸을 채우면 레시피 완성!',e:'Cada serie tiene 3 experimentos. Acierta 2 y llenas una casilla;\n¡con tres tienes la receta!'},{c:'lab',p:'joy',k:'첫 연구 당근은 내가 낼게.\n레버를 내려서 시작해 봐! 유레카!',e:'Yo pongo las zanahorias de la primera.\n¡Baja la palanca y empieza! ¡Eureka!'}],{noSkip:true});return}const nd=window.__labNeed?window.__labNeed('ju1'):'';let e=document.getElementById('onbl');if(!e){e=document.createElement('div');e.id='onbl';document.body.appendChild(e);e.onclick=()=>e.classList.add('off')}
  e.innerHTML=nd?'<img src="media/cf-sr-think.webp" alt=""><div><b>먼저 퀴즈 텃밭에서 문제를 풀어요!</b><small>'+nd+' · 다 풀면 당근 주스 연구가 열려요</small></div>':'<img src="media/cf-sr-point.webp" alt=""><div><b>당근 주스부터 배워 봐요!</b><small>세트 3번을 통과하면 레시피가 생겨요 · 첫 연구 당근은 제가 낼게요</small></div>'}
 /* 12/21 사장님: 폰(가로)에서 위가 잘리고 아래가 빔 → 화면 크기는 보이는 영역(visualViewport) + 안전 영역(노치·내비 바) 기준으로 맞춤 */
 function vbox(){const vv=window.visualViewport;let W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight,X=vv?vv.offsetLeft:0,Y=vv?vv.offsetTop:0;
@@ -473,7 +474,7 @@ function labLoading(){const lab=document.getElementById('lab');if(!lab)return;co
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
 
 PAGE = """<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>
 <style>%s
 %s
