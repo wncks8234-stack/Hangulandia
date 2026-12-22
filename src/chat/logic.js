@@ -107,7 +107,7 @@ ctSend() {
   this.ctSay(b, D.fallback, D.fallnext.concat(['__all']));
 }
 ctVoice() { try { const vs = window.speechSynthesis.getVoices() || []; return vs.find((v) => /ko[-_]KR/i.test(v.lang)) || vs.find((v) => /^ko/i.test(v.lang)) || null; } catch (e) { return null; } }
-ctSpeak(text) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(text)); u.lang = 'ko-KR'; u.rate = 0.82; const v = this.ctVoice(); if (v) u.voice = v; ss.speak(u); } catch (e) {} }
+ctSpeak(text) { try { const ss = window.speechSynthesis; if (!ss) return; ss.cancel(); const u = new SpeechSynthesisUtterance(String(text)); u.lang = 'ko-KR'; u.rate = 0.72; const v = this.ctVoice(); if (v) u.voice = v; ss.speak(u); } catch (e) {} }
 componentDidMount() {
   this._pop = () => { const S = this.state || {}; if (S.room) { this._pushed = false; this.ctFlush(); const o = this.ctLoad(); o[S.room].seen = o[S.room].m.length; this.ctSave(); this._room = null; this.setState({ room: null, clrOn: false, typing: null }); } };
   try { window.addEventListener('popstate', this._pop); } catch (e) {}
