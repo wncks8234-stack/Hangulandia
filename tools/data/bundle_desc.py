@@ -48,7 +48,7 @@ SS = [
  ("약국, 은행, 편의점처럼 동네 가게예요.", "\"편의점에 가요\"를 말할 수 있어요.", "Farmacia, banco, tiendita.", "Podrás decir a dónde vas."),
  ("오늘, 내일, 생일처럼 때를 말하는 핵심 낱말이에요.", "\"내일이 내 생일이에요\"를 말할 수 있어요.", "Hoy, mañana, cumpleaños.", "Podrás hablar de tu cumple."),
  ("몇 시, 몇 분, 언제처럼 시간을 묻는 말이에요.", "\"몇 시예요?\"에 대답할 수 있어요.", "¿Qué hora es? ¿Cuándo?", "Podrás decir la hora."),
- ("주말, 다음날, 모레처럼 날짜 이야기예요.", "언제 만날지 정할 수 있어요.", "Fin de semana, pasado mañana.", "Podrás quedar un día."),
+ ("주말, 다음 날, 모레처럼 날짜 이야기예요.", "언제 만날지 정할 수 있어요.", "Fin de semana, pasado mañana.", "Podrás quedar un día."),
  ("매일, 매주, 새해처럼 되풀이되는 때예요.", "\"매일 한국어를 공부해요\"를 말할 수 있어요.", "Cada día, cada semana, año nuevo.", "Podrás decir qué haces cada día."),
  ("붕어빵, 호떡, 군고구마처럼 길에서 파는 간식이에요.", "한국 길거리 간식을 골라 말할 수 있어요.", "Botanas de la calle coreana.", "Podrás pedir una botana coreana."),
  ("녹차, 콜라, 아이스크림처럼 음료와 디저트예요.", "마시고 싶은 것을 고를 수 있어요.", "Té, refresco, helado.", "Podrás escoger qué tomar."),
