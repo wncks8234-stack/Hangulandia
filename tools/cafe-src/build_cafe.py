@@ -308,15 +308,15 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
    vb.querySelector('.vb-x').onclick=()=>{vb.remove();root.classList.remove('visiting');const B=S.visitBack;S.visiting=false;S.visitBack=null;Object.assign(S,B);visitDraw();idle();ourClass('street')};
    done(true)},()=>{done(false);toast('지금은 갈 수 없어요 · Ahora no se puede')})}
  /* owner 2026-12-20 친구 카페 일일 알바: 손님 3명 미니 영업, 친구 재고로 팔고 번 코인 반은 친구에게. 친구마다 하루 1번, 동시에 여러 명 가능 */
- function helpStart(id,nm,vb){srv('cafe_help_start',{p_host:id}).then(r=>{if(!r||r.state!=='ok'){toast(r&&r.state==='done'?'오늘은 이미 도와줬어요 · Ya ayudaste hoy':r&&r.state==='closed'?'지금은 도움을 안 받아요 · Ahora no busca ayuda':'인터넷을 확인하고 다시 해 봐요 · Revisa tu internet');return}
+ function helpStart(id,nm,vb){/* 12/22 점검: 두 번 눌러 영업이 두 번 시작되던 것 */if(helpStart.busy||S.helping||S.open)return;helpStart.busy=1;const hb0=vb.querySelector('.vb-h');if(hb0)hb0.disabled=true;srv('cafe_help_start',{p_host:id}).then(r=>{helpStart.busy=0;if(hb0)hb0.disabled=false;if(!r||r.state!=='ok'){toast(r&&r.state==='done'?'오늘은 이미 도와줬어요 · Ya ayudaste hoy':r&&r.state==='closed'?'지금은 도움을 안 받아요 · Ahora no busca ayuda':'인터넷을 확인하고 다시 해 봐요 · Revisa tu internet');return}
    const M=r.menus||{},ids=Object.keys(M).filter(k=>REC[k]&&MENU.some(x=>x.id===k)&&(M[k]|0)>0);if(!ids.length){toast('친구 카페에 팔 재료가 없어요 · No hay ingredientes');return}
    S.helping={host:id,nm,cap:Object.fromEntries(ids.map(k=>[k,Math.min(5,M[k]|0)])),rec:JSON.stringify(REC),sel:[...S.sel],retry:S.retry.slice(),coins0:S.coins};window.__helping=true;
    Object.keys(REC).forEach(k=>{const on=ids.includes(k);REC[k].stock=on?S.helping.cap[k]:0;if(!REC[k].hid)REC[k].mast=on||REC[k].mast&&false});S.sel=new Set(ids);S.retry=[];
-   vb.style.display='none';root.classList.remove('visiting');toast(`${nm} 도와주기 시작! 손님 3명 · ¡A ayudar!`);openShop()})}
+   vb.style.display='none';root.classList.remove('visiting');toast(`${nm} 도와주기 시작! 손님 3명 · ¡A ayudar!`);openShop()},()=>{helpStart.busy=0;if(hb0)hb0.disabled=false;toast('인터넷을 확인하고 다시 해 봐요 · Revisa tu internet')})}
  function helpDone(early){const H=S.helping;S.open=false;S.paused=false;root.classList.remove('playing');clearTimeout(S.spT);(S.guests||[]).forEach(g=>{g.gone=1;g.onTimeout=null;if(g.el)g.el.remove()});S.guests=[];S.busy=false;S.cur=null;sheet.classList.remove('on','qzs');
   const served=S.res.filter(x=>x==='ok').length,earned=Math.max(0,S.earnedNow|0),give=Math.floor(earned/2),used={};Object.keys(H.cap).forEach(k=>{const u=H.cap[k]-(REC[k].stock|0);if(u>0)used[k]=u});
   const back=JSON.parse(H.rec);Object.keys(back).forEach(k=>Object.assign(REC[k],back[k]));S.sel=new Set(H.sel);S.retry=H.retry;window.__helping=false;S.helping=null;
-  S.coins=Math.max(0,S.coins-give);S.visiting=false;saveCafe(S);S.visiting=true;hud();root.classList.add('visiting');
+  S.coins=Math.max(0,S.coins-give);/* 12/22 점검: 코인만 저장하려다 친구 카페 모습(방·물건·단계·테이블)이 내 저장에 들어가던 것 → 내 모습으로 잠깐 바꿔 저장하고 다시 친구 카페로 */{const B=S.visitBack||{},cur={};Object.keys(B).forEach(k=>cur[k]=S[k]);Object.assign(S,JSON.parse(JSON.stringify(B)));S.visiting=false;saveCafe(S);S.visiting=true;Object.assign(S,cur)}hud();root.classList.add('visiting');
   srv('cafe_help_finish',{p_host:H.host,p_served:served,p_coins:give,p_used:used});
   const o=gOv();o.innerHTML=`<div class="godp cerc"><div class="cerh">${esc(H.nm)}</div><h3>도와주기 끝!<i class="es">¡Gracias por ayudar!</i></h3><ul><li>받은 손님 ${served}명<i class="es">Clientes atendidos</i></li><li>내 코인 +${earned-give}<i class="es">Para ti</i></li><li>친구 몫 코인 +${give}<i class="es">Para tu amigo</i></li></ul><button class="gp">좋아요 · ¡Genial!</button></div>`;
   o.querySelector('.gp').onclick=()=>{o.classList.remove('on');o.innerHTML='';const vb=root.querySelector('.vbar');if(vb){vb.style.display='';const hb=vb.querySelector('.vb-h');if(hb)hb.remove()}}}
@@ -324,6 +324,7 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
    r.rows.forEach(x=>{add+=x.coins|0;Object.keys(x.used||{}).forEach(k=>{if(REC[k])REC[k].stock=Math.max(0,(REC[k].stock|0)-(x.used[k]|0))})});saveRec();S.coins+=add;saveCafe(S);hud();try{bumpCoin()}catch(e){}
    const o=gOv();o.innerHTML=`<div class="godp cerc"><div class="cerh">도움 소식 · Ayuda</div><h3>친구들이 내 카페를 도와줬어요!<i class="es">¡Tus amigos ayudaron en tu café!</i></h3><ul>${r.rows.map(x=>`<li>${esc(x.nick)} · 손님 ${x.served|0}명 · 코인 +${x.coins|0}<i class="es">${esc(x.nick)} atendió a ${x.served|0} · +${x.coins|0} monedas</i></li>`).join('')}</ul><button class="gp">고마워요 · ¡Gracias!</button></div>`;o.querySelector('.gp').onclick=()=>{o.classList.remove('on');o.innerHTML=''}})}
  function visitDraw(){try{relayout._n=-1}catch(e){}look();drawTables();hud();zoom();STAFF.forEach(d=>{staffEl[d.id].style.display=S.staff[d.id]?'':'none'})}
+ if(/dbg/.test(location.search)){window.__vc=visitCafe;window.__REC=REC}
  // ---------- shop ----------""")
 # ---- simpler idle card ----
 _i = cjs.index(' function statsCard(){'); _j = cjs.index(' function idle(){')
