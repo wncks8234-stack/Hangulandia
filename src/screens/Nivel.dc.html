@@ -265,7 +265,6 @@ HT.run([
 ], { single: true, skip: true, base: 3, total: TOT, onEnd: (el, sk) => { this.setState({ ltV: null }); if (sk) { HT.flow.done(); return; } HT.flow.set('map'); setTimeout(() => { try { (window.parent.__hlGo || ((u) => window.location.replace(u)))('Mapa.dc.html'); } catch (e) {} }, 300); } }); } catch (e) {} }
 componentDidMount() { setTimeout(() => this.onbFlow(0), 1100); try { this.hlLocalFx(); } catch (e) {} this.bgmInit(); this._sync = () => this.forceUpdate(); try { window.addEventListener('storage', this._sync); window.addEventListener('focus', this._sync); document.addEventListener('visibilitychange', this._sync); } catch (e) {} }
 componentWillUnmount() { this.bgmDestroy(); (this._gt || []).forEach((x) => clearTimeout(x)); try { window.removeEventListener('storage', this._sync); window.removeEventListener('focus', this._sync); document.removeEventListener('visibilitychange', this._sync); } catch (e) {} }
-navPvInfo() { return false; }
 bgmIsOn() { try { return window.localStorage.getItem('yoolmi-bgm') !== '0'; } catch (e) { return true; } }
 bgmLoad() {
 const W = window;
