@@ -3,7 +3,7 @@
      step: { t: () => element|null, c: 'ai'|'exp'|'farm'|'lab'|'bar', p: 'hi'|'point'|'talk'|'wow'|'joy'|'think',
              k: koText, e: esText, tap: true (사용자가 조명 안을 눌러야 넘어감, 그 요소를 눌러 줌),
              anim: (layer, rect) => cleanup, pre: fn, wait: ms }
-     opt:  { prog: 0..4 (위 '첫 여행' 칸), onEnd(skipped) }
+     opt:  { prog: 0..4 (말풍선 아래 '첫 여행' 점 5개), onEnd(skipped) }
    HLOnb.get() / set(v) : 진행 단계 (yoolmi-app-onb)
    HLOnb.lightSeed(plantEl, done) : 빛 알갱이 → 빛줄기 → 씨앗
    HLOnb.walkIn(el, delay) : 마을 토순이가 옆에서 걸어 나옴 */
@@ -24,11 +24,6 @@
     + '#hl-onb .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 200vmax rgba(40,28,22,.58);transition:all .35s ease;pointer-events:none}'
     + '#hl-onb .hole.no{box-shadow:0 0 0 200vmax rgba(40,28,22,.42)}'
     + '#hl-onb .ring{position:absolute;inset:-6px;border-radius:inherit;border:3px solid #FFE58A;animation:hoR 1.6s ease-in-out infinite}@keyframes hoR{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}}'
-    + '#hl-onb .strip{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:420px;margin:0 auto;background:rgba(255,251,243,.97);border:2px solid #8A766B;border-radius:18px;padding:6px 10px 8px;box-sizing:border-box}'
-    + '#hl-onb .strip .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6B5D52}'
-    + '#hl-onb .strip .ic{display:flex;justify-content:space-between;gap:6px;margin-top:5px}'
-    + '#hl-onb .strip .ic span{flex:1;height:28px;border-radius:14px;border:2px solid #D9CCBD;background:#fff;font-size:13px;font-weight:700;color:#B5A698;display:flex;align-items:center;justify-content:center;transition:all .3s}'
-    + '#hl-onb .strip .ic span.d{background:#DCEFD2;border-color:#7CC28D;color:#3E7D4E}#hl-onb .strip .ic span.n{background:#F4D36B;border-color:#8A766B;color:#3F3129;transform:scale(1.06)}'
     + '#hl-onb .sk{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 76px);background:transparent;border:0;color:#fff;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.9;padding:6px;cursor:pointer}'
     + '#hl-onb .who{position:absolute;left:10px;width:132px;height:150px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .who img{max-height:150px;max-width:132px;display:block}'
@@ -37,7 +32,14 @@
     + '#hl-onb .bub{position:absolute;left:138px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
     + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line}'
-    + '#hl-onb .bub .h{margin-top:6px;font-size:13px;color:#A08B7C;font-weight:700}'
+    + '#hl-onb .bub .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:6px}'
+    + '#hl-onb .bub .h{font-size:13px;color:#A08B7C;font-weight:700;margin-left:auto;text-align:right}'
+    + '#hl-onb .pg{display:flex;align-items:center;gap:5px;flex:none}'
+    + '#hl-onb .pg i{width:7px;height:7px;border-radius:50%;border:1.5px solid #CDBFB0;background:transparent;box-sizing:border-box}'
+    + '#hl-onb .pg i.d{background:#7CC28D;border-color:#7CC28D}'
+    + '#hl-onb .pg i.n{width:10px;height:10px;background:#F4C84E;border-color:#C9A13A}'
+    + '#hl-onb .pg i.go{animation:hoD .9s ease .35s both}@keyframes hoD{0%{background:transparent;border-color:#CDBFB0;transform:scale(1)}45%{transform:scale(1.9);background:#FFE58A;border-color:#F4C84E;box-shadow:0 0 10px 3px rgba(255,214,120,.9)}100%{background:#7CC28D;border-color:#7CC28D;transform:scale(1)}}'
+    + '#hl-onb .pg b{font-size:12px;color:#8A766B;margin-left:2px}'
     + '#hl-onb .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}';
   function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function rectOf(ov, el) {
@@ -49,9 +51,9 @@
     opt = opt || {}; var KO = ko();
     var old = D.getElementById('hl-onb'); if (old) old.remove();
     var ov = D.createElement('div'); ov.id = 'hl-onb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    var strip = '';
-    if (opt.prog != null) strip = '<div class="strip"><div class="t"><span>' + (KO ? '한글 나라 첫 여행' : 'Primer viaje') + '</span><span>' + (Math.min(opt.prog, 4) + 1) + ' / 5</span></div><div class="ic">' + PROG.map(function (w, k) { return '<span class="' + (k < opt.prog ? 'd' : k === opt.prog ? 'n' : '') + '">' + (KO ? w[0] : w[1]) + '</span>'; }).join('') + '</div></div>';
-    ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + strip + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="h"></div></div>';
+    var pg = '';
+    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글 나라 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
+    ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="f">' + pg + '<div class="h"></div></div></div>';
     D.body.appendChild(ov);
     var hole = ov.querySelector('.hole'), who = ov.querySelector('.who'), bub = ov.querySelector('.bub'), fx = ov.querySelector('.fx');
     ['touchmove', 'wheel'].forEach(function (ev) { ov.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
@@ -60,7 +62,7 @@
       var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
       if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 140; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
       else { hole.className = 'hole no'; hole.style.left = (vw / 2) + 'px'; hole.style.top = (vh / 2) + 'px'; hole.style.width = '0px'; hole.style.height = '0px'; hole.firstChild.style.display = 'none'; }
-      var bh = bub.offsetHeight, top0 = 110, bot = vh - 20, h = Math.max(150, bh + 20), top;
+      var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(150, bh + 20), top;
       if (!R) top = Math.round(vh * 0.52);
       else if (R.bottom + 16 + h <= bot) top = R.bottom + 16;
       else if (R.top - 16 - h >= top0) top = R.top - 16 - h;
