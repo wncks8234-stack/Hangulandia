@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261222.1248-0257b6e', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261222.1339-4c8c379', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -335,7 +335,11 @@
     },
     deleteAccount: function () {
       if (!sb || !user) return Promise.reject(new Error('not signed in'));
-      return sb.rpc('delete_my_account').then(function (res) {
+      /* 2026-12-22: 구독 중이면 계정·회원권은 두고 기록만 처음으로 (reset_or_delete_my_account). 함수가 없으면 예전 삭제 */
+      return sb.rpc('reset_or_delete_my_account').then(function (res) {
+        if (res.error && /reset_or_delete_my_account|PGRST202/.test(String(res.error.message || '') + String(res.error.code || ''))) return sb.rpc('delete_my_account');
+        return res;
+      }).then(function (res) {
         if (res.error) throw res.error;
         return sb.auth.signOut().catch(function () {}).then(function () {
           applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins', 'yoolmi-auth'].forEach(function (k) { LS.removeItem(k); });
