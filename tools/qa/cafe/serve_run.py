@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
     pg.goto('file://'+root+'/Cafe.dc.html?dbg'); pg.wait_for_timeout(600)
-    pg.evaluate("st=>{localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ck1:{l:10,m:1,s:30},ca1:{l:10,m:1,s:30}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:500,exp:2,tables:[1,1,1,1],staff:st?{server:3}:{},sel:['ck1','ca1']}))}",staff=='1')
+    pg.evaluate("st=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ck1:{l:10,m:1,s:30},ca1:{l:10,m:1,s:30}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:500,exp:2,tables:[1,1,1,1],staff:st?{server:3}:{},sel:['ck1','ca1']}))}",staff=='1')
     pg.reload(); pg.wait_for_timeout(6500)
     pg.locator('text=영업 시작').click(); pg.wait_for_timeout(600); pg.locator('text=가게 문 열기').click()
     shots=0

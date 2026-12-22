@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda x:errs.append(str(x)))
     pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
     pg.goto('file://'+root+'/Cafe.dc.html'+('?box' if len(sys.argv)<5 else '?x')+''); pg.wait_for_timeout(600)
-    pg.evaluate("([e,x])=>{localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:30},ju2:{l:10,m:1,s:30},ck1:{l:10,m:1,s:30},ck2:{l:10,m:1,s:30},ca1:{l:10,m:1,s:30}}));localStorage.setItem('yoolmi-cafe',JSON.stringify(Object.assign({coins:500,exp:e,tables:[1,1,1,1]},JSON.parse(x))))}",[e,extra])
+    pg.evaluate("([e,x])=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:30},ju2:{l:10,m:1,s:30},ck1:{l:10,m:1,s:30},ck2:{l:10,m:1,s:30},ca1:{l:10,m:1,s:30}}));localStorage.setItem('yoolmi-cafe',JSON.stringify(Object.assign({coins:500,exp:e,tables:[1,1,1,1]},JSON.parse(x))))}",[e,extra])
     pg.reload(); pg.wait_for_timeout(5000); (len(sys.argv)<5) and pg.evaluate("typeof drawBoxDbg==='function'&&drawBoxDbg()")
     pg.screenshot(path=out,clip={'x':40,'y':50,'width':500,'height':320})
     print('errors',errs[:3]); b.close()
