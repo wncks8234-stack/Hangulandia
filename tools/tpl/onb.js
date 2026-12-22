@@ -152,6 +152,43 @@
     }
     function end() { try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; } if (done) done(); }
   }
+  /* 레벨이 오를 때: 새싹 = 봄비, 꽃잎 = 꽃바람 (12/22 사장님 확정) */
+  function levelGift(kind, plant, done) {
+    var KO = ko();
+    var ov = D.createElement('div'); ov.id = 'hl-seed';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:rgba(30,40,60,0);transition:background 1s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
+    D.body.appendChild(ov);
+    var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, vw = ov.offsetWidth, vh = ov.offsetHeight;
+    var r = plant ? plant.getBoundingClientRect() : null, S = r ? r.width / z : vw * .6;
+    var sx = r ? (r.left + r.width / 2 - o.left) / z : vw / 2, sy = r ? (r.top + r.height * 0.6 - o.top) / z : vh * 0.6;
+    if (plant) plant.style.opacity = '0';
+    var mk = function (css) { var e = D.createElement('i'); e.style.cssText = 'position:absolute;display:block;' + css; ov.appendChild(e); return e; };
+    var cap = D.createElement('div');
+    cap.style.cssText = 'position:absolute;left:24px;right:24px;top:30%;text-align:center;color:#FFF6DC;font-size:20px;font-weight:700;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.45);opacity:0;transition:opacity .8s ease;word-break:keep-all';
+    ov.appendChild(cap);
+    var say = function (t) { cap.style.opacity = '0'; setTimeout(function () { cap.textContent = t; cap.style.opacity = '1'; }, 350); };
+    setTimeout(function () { ov.style.background = kind === 'rain' ? 'rgba(40,52,78,.5)' : 'rgba(70,40,70,.38)'; }, 30);
+    var reveal = function () { if (!plant) return; plant.style.transition = 'opacity .6s ease'; plant.style.opacity = '1'; try { plant.animate([{ transform: 'scale(.2) translateY(30px)', filter: 'brightness(1.8)' }, { transform: 'scale(1.1)', filter: 'brightness(1.3)', offset: .6 }, { transform: 'none', filter: 'none' }], { duration: 1100, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {} };
+    var flash = function (t) { var f = mk('left:' + (sx - S * .55) + 'px;top:' + (sy - S * .55) + 'px;width:' + (S * 1.1) + 'px;height:' + (S * 1.1) + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95) 0,rgba(255,232,150,.5) 40%,rgba(255,232,150,0) 70%);opacity:0'); f.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)', offset: .35 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 1500, delay: t, fill: 'forwards' }); };
+    if (kind === 'rain') {
+      say(KO ? '산 위로 구름이 몰려와요.' : 'Las nubes llegan sobre la montaña.');
+      for (var c = 0; c < 4; c++) { var cl = mk('left:' + (sx - S * .5 + c * S * .25) + 'px;top:' + (sy - S * 1.1) + 'px;width:' + (S * .5) + 'px;height:' + (S * .22) + 'px;border-radius:999px;background:#F2F6FB;box-shadow:0 6px 0 rgba(160,180,210,.6);opacity:0'); cl.animate([{ opacity: 0, transform: 'translateX(' + (c < 2 ? -120 : 120) + 'px)' }, { opacity: .95, transform: 'none' }], { duration: 1400, delay: 300 + c * 150, easing: 'ease-out', fill: 'forwards' }); }
+      for (var k = 0; k < 26; k++) (function (k) { var x = sx - S * .5 + Math.random() * S, d = mk('left:' + x + 'px;top:' + (sy - S * .95) + 'px;width:3px;height:12px;border-radius:3px;background:rgba(170,210,240,.85);opacity:0'); d.animate([{ opacity: 0, transform: 'translateY(0)' }, { opacity: 1, transform: 'translateY(' + (S * .4) + 'px)', offset: .5 }, { opacity: 0, transform: 'translateY(' + (S * .9) + 'px)' }], { duration: 800, delay: 1700 + (k % 13) * 120, iterations: 2 }); })(k);
+      var big = mk('left:' + (sx - 9) + 'px;top:' + (sy - S * .95) + 'px;width:18px;height:26px;border-radius:50% 50% 50% 50% / 62% 62% 40% 40%;background:radial-gradient(circle at 40% 35%,#FFFFFF,#BFE6FF 60%,#8CCBF0);box-shadow:0 0 14px 5px rgba(200,235,255,.9);opacity:0');
+      big.animate([{ opacity: 0, transform: 'translateY(0) scale(.5)' }, { opacity: 1, transform: 'translateY(0) scale(1)', offset: .2 }, { opacity: 1, transform: 'translateY(' + (S * .92) + 'px) scale(1)', offset: .9 }, { opacity: 0, transform: 'translateY(' + (S * .95) + 'px) scale(2,.3)' }], { duration: 1600, delay: 3600, easing: 'ease-in', fill: 'forwards' });
+      for (var j = 0; j < 8; j++) (function (j) { var a = Math.PI + (j / 7) * Math.PI, sp = mk('left:' + (sx - 4) + 'px;top:' + (sy - 4) + 'px;width:8px;height:8px;border-radius:50%;background:#BFE6FF;opacity:0'); sp.animate([{ opacity: 0, transform: 'translate(0,0)' }, { opacity: 1, transform: 'translate(' + (Math.cos(a) * 30) + 'px,' + (Math.sin(a) * 26) + 'px)', offset: .5 }, { opacity: 0, transform: 'translate(' + (Math.cos(a) * 46) + 'px,' + (Math.sin(a) * 10) + 'px)' }], { duration: 700, delay: 5150, fill: 'forwards' }); })(j);
+      flash(5200); setTimeout(function () { say(KO ? '따뜻한 봄비가 씨앗을 깨웠어요. 이제 새싹이 되었어요!' : 'La lluvia de primavera despertó la semilla. ¡Ahora es un brote!'); reveal(); }, 5300);
+    } else {
+      say(KO ? '하늘에서 꽃바람이 불어와요.' : 'Sopla un viento de flores desde el cielo.');
+      var C = ['#F9C9D6', '#FBD9E2', '#FFE3A8', '#F6B8C8', '#FFFFFF'];
+      for (var k2 = 0; k2 < 30; k2++) (function (k) { var a0 = Math.random() * 6.28, R0 = S * (1.2 + Math.random() * .6), p = mk('left:' + (sx - 7) + 'px;top:' + (sy - 5) + 'px;width:14px;height:10px;border-radius:70% 0 70% 0;background:' + C[k % C.length] + ';box-shadow:0 0 4px rgba(255,255,255,.7);opacity:0'); var fr = []; for (var t = 0; t <= 6; t++) { var f = t / 6, rr = R0 * (1 - f) + 6, ang = a0 + f * 5.5; fr.push({ transform: 'translate(' + (Math.cos(ang) * rr) + 'px,' + (Math.sin(ang) * rr * .6 - (1 - f) * S * .7) + 'px) rotate(' + (f * 540) + 'deg)', opacity: t === 0 ? 0 : (t === 6 ? 0 : 1) }); } p.animate(fr, { duration: 3200, delay: 400 + k * 70, easing: 'ease-in-out', fill: 'forwards' }); })(k2);
+      var bud = mk('left:' + (sx - 18) + 'px;top:' + (sy - 22) + 'px;width:36px;height:44px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 45% 35%,#FFF0F4,#F6B8C8 60%,#E98AA6);box-shadow:0 0 18px 6px rgba(255,210,225,.8);opacity:0');
+      bud.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)', offset: .5 }, { opacity: 1, transform: 'scale(1.15,.9)', offset: .8 }, { opacity: 0, transform: 'scale(2.2)' }], { duration: 1800, delay: 3800, fill: 'forwards' });
+      flash(5300); setTimeout(function () { say(KO ? '꽃바람이 꽃씨를 데려왔어요. 이제 꽃을 피워 봐요!' : 'El viento de flores trajo una semilla. ¡Ahora hazla florecer!'); reveal(); }, 5400);
+    }
+    setTimeout(function () { ov.style.background = 'rgba(0,0,0,0)'; }, 7800);
+    setTimeout(function () { try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; } if (done) done(); }, 8800);
+  }
   /* 마을 토순이: 카드 옆에서 걸어 나와 제자리에 섬 */
   function walkIn(el, delay, fromRight) {
     if (!el || !el.animate) return; var dx = fromRight ? 90 : -90;
@@ -177,5 +214,5 @@
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
   function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if (!st || st === 'done') return; fn(); } catch (e) {} }, 1500); }
-  W.HLOnb = { blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, src: src, ko: ko };
+  W.HLOnb = { levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, src: src, ko: ko };
 })();
