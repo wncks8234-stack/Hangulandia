@@ -26,6 +26,15 @@ def bank_from_quiz():
         else: row = [b['es'], b['ch'], b['ds'], (b.get('x') or [''])[0]]
         out.setdefault(p, []).append(row)
     return out
+def au_maps():
+    """12/22 사장님: 카페·연구소도 앱과 같은 녹음 목소리(Sulafat). 단어 vs-, 글자·문장 ss- 표를 Quiz에서 가져옴"""
+    q = open(os.path.join(H, '..', '..', 'src', 'screens', 'Quiz.dc.html')).read()
+    i = q.index('vocAuMap() { return ') + len('vocAuMap() { return ')
+    W, _ = json.JSONDecoder().raw_decode(q[i:])
+    i = q.index('this._auS = ') + len('this._auS = ')
+    S, _ = json.JSONDecoder().raw_decode(q[i:])
+    return W, S
+AUW, AUS = au_maps()
 QB = bank_from_quiz()
 QB['juX'] = QB0['juX']
 # owner 2026-12-14: 주스 문제 늘리기 (쉬움 = 기본 자모 + 쉬운 받침, 보통 = 쌍자음·복합 모음). 연구소 전용, 퀴즈 텃밭과 별개.
@@ -473,6 +482,17 @@ function labLoading(){const lab=document.getElementById('lab');if(!lab)return;co
  const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,4000)}
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
 
+AU_JS = ("/* 12/22 사장님: 카페·연구소 한국어 소리 = 앱과 같은 녹음(Sulafat). 없으면 기기 음성 */"
+ "var AUW=" + json.dumps(AUW, ensure_ascii=False, separators=(',',':')) + ",AUS=" + json.dumps(AUS, ensure_ascii=False, separators=(',',':')) + ";"
+ "(function(){var A=null,un=false;function el(){if(!A){A=new Audio();A.preload='auto'}return A}"
+ r"function tts(t,r){try{var ss=window.speechSynthesis;if(!ss)return;var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';var v=ss.getVoices().find(function(x){return /^ko/i.test(x.lang)});if(v)u.voice=v;u.rate=r||.8;ss.cancel();ss.speak(u)}catch(e){}}"
+ r"function file(t){var k=String(t||'').replace(/\u2060/g,'').replace(/\s+/g,' ').trim();if(!k)return '';var k2=k.replace(/[.!?~,]+$/,'');var id=AUW[k]||AUW[k2];if(id)return 'vs-'+id;id=AUS[k]||AUS[k2]||AUS[k2+'.'];return id?'ss-'+id:''}"
+ "/* 아이폰: 첫 터치 때 같은 소리 칸을 한 번 깨워 두면 뒤에 오는 재생이 막히지 않음 */"
+ "function unlock(){if(un)return;un=true;try{var a=el();a.muted=true;a.src='media/ss-0001.mp3?v=2';var p=a.play();if(p&&p.then)p.then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false;un=false});else{a.pause();a.muted=false}}catch(e){un=false}}"
+ "['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});"
+ r"window.hlKo=function(t,r){var f=file(t);try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(!f){tts(t,r);return false}var a=el(),fb=false,back=function(){if(fb)return;fb=true;tts(t,r)};try{a.pause();a.muted=false;a.onerror=back;a.src='media/'+f+'.mp3?v=2';var p=a.play();if(p&&p.catch)p.catch(function(er){if(!er||er.name!=='AbortError')back()})}catch(e){back()}return true};"
+ "window.hlKoHas=function(t){return !!file(t)}})();")
+SHARED = AU_JS + SHARED
 PAGE = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>

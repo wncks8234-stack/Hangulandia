@@ -1481,7 +1481,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  const staffBonus=m=>{const L=stLv(stOf(m));return L?L.b||0:0};
  const TM_CAP=200,tmDay=()=>Math.floor((Date.now()+9*3600000)/86400000);
 /* 주스 주문은 소리로 (owner 2026-12-13): 손님이 글자를 말하고, 못 들으면 스페인어식 발음 표기를 볼 수 있음 */
-const sayKo=t=>{try{const ss=window.speechSynthesis;if(!ss)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=ss.getVoices().find(x=>/^ko/i.test(x.lang));if(v)u.voice=v;u.rate=.7;ss.cancel();ss.speak(u)}catch(e){}};
+const sayKo=t=>{try{if(window.hlKo){window.hlKo(t,.7);return}const ss=window.speechSynthesis;if(!ss)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=ss.getVoices().find(x=>/^ko/i.test(x.lang));if(v)u.voice=v;u.rate=.7;ss.cancel();ss.speak(u)}catch(e){}};
 const RES_C=['g','kk','n','d','tt','r','m','b','pp','s','ss','','ch','cch',"ch'","k'","t'","p'",'j'],RES_V=['a','e','ya','ye','eo','e','yeo','ye','o','wa','we','we','yo','u','wo','we','wi','yu','eu','ui','i'],RES_J=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
 const romEs=w=>[...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;const i=Math.floor(c/588),v=Math.floor(c/28)%21,j=c%28;let a=RES_C[i],b=RES_V[v];if(a==='g'&&/^[ei]/.test(b))a='gu';return a+b+RES_J[j]}).join('-');
 /* 문제 안내 스페인어 (owner 2026-12-13) */
