@@ -1,6 +1,7 @@
-# 문장·글자 음성(천천히) 만들기: Cloud Shell에서  python3 gs.py <voice> <outdir> <rate>
+# 문장·글자 음성(천천히) 만들기: Cloud Shell에서  python3 gs.py <voice> <outdir> <rate> [목록.tsv]
 import json,os,sys,base64,subprocess,urllib.request as U,time,concurrent.futures as cf
-L=[l.rstrip('\n').split('\t') for l in U.urlopen('https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/sent-list.tsv').read().decode().splitlines() if '\t' in l]
+LST=sys.argv[4] if len(sys.argv)>4 else 'sent-list.tsv'
+L=[l.rstrip('\n').split('\t') for l in U.urlopen('https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/'+LST).read().decode().splitlines() if '\t' in l]
 P=subprocess.check_output(['gcloud','config','get-value','project']).decode().strip()
 T=subprocess.check_output(['gcloud','auth','print-access-token']).decode().strip()
 V,OUT,R=sys.argv[1],sys.argv[2],float(sys.argv[3]);os.makedirs(OUT,exist_ok=True)
