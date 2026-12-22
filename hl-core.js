@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261222.0957-7adc338', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261222.1129-a6706ad', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -24,9 +24,21 @@
   /* ---------- 1) data migrations ----------
      Baseline is yoolmi-data-v=6. Add a step here whenever a stored value changes shape.
      Never delete user data in a step; rename/convert instead. Each step must be idempotent. */
-  var LATEST = 6;
+  var LATEST = 7;
+  /* 7 (2026-12-22): four words renamed (spacing/spelling). Records keep working: every stored value that holds the old word as a whole JSON string
+     gets the new one. Word ids like "ckE-vw다음날" are not whole strings and stay as they are (the quiz keeps those ids). Safe to run twice. */
+  var WREN = { '안되다': '안 되다', '다음날': '다음 날', '큰소리': '큰 소리', '가디건': '카디건' };
+  function renameWords(ls) {
+    var ks = [];
+    for (var i = 0; i < ls.length; i++) { var k = ls.key(i) || ''; if (k.indexOf('yoolmi-') === 0) ks.push(k); }
+    ks.forEach(function (k) {
+      var v = ls.getItem(k); if (v == null) return; var nv = v;
+      Object.keys(WREN).forEach(function (o) { if (nv.indexOf(o) >= 0) nv = nv.split('"' + o + '"').join('"' + WREN[o] + '"'); });
+      if (nv !== v) ls.setItem(k, nv);
+    });
+  }
   var STEPS = {
-    // 7: function (ls) { /* example: ls.setItem('new-key', convert(ls.getItem('old-key'))); */ },
+    7: renameWords,
   };
   function migrate() {
     var hasData = false;
@@ -177,6 +189,7 @@
     for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || ''; if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k])) keep[k] = 1; }
     Object.keys(keep).forEach(function (k) { LS.removeItem(k); });
     Object.keys(state || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k]) && typeof state[k] === 'string') LS.setItem(k, state[k]); });
+    try { renameWords(LS); } catch (e) {}  /* a server copy saved by an older app still has the old words */
     LS.setItem('yoolmi-data-v', String(LATEST));
   }
   /* class from the student's enrollment (LH/SS/GE): the app opens at that level by itself (owner 2026-12-05) */
