@@ -309,27 +309,74 @@ noZoom(document);
 
   /* study reminder while the app is open or in the background (needs notification permission) */
   (function(){ function due(){ try { if (LS.getItem('yoolmi-rm-on') !== '1') return; if (!W.Notification || Notification.permission !== 'granted') return; var t = String(LS.getItem('yoolmi-rm-t') || '19').split(':'); var h = +t[0], m = +(t[1] || 0); var d = new Date(); var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (LS.getItem('yoolmi-rm-last') === day) return; var now = d.getHours() * 60 + d.getMinutes(), at = h * 60 + m; if (now < at || now > at + 30) return; LS.setItem('yoolmi-rm-last', day); var es = LS.getItem('yoolmi-lang') === 'es'; var ti = es ? '¡Hora de estudiar coreano!' : '한국어 공부할 시간이에요!', bo = es ? 'Tosuni te espera en Hangulandia.' : '토순이가 한글 나라에서 기다리고 있어요.'; navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification(ti, { body: bo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'hl-study' }); else new Notification(ti, { body: bo }); }) : new Notification(ti, { body: bo }); } catch(e){} } setInterval(due, 30000); setTimeout(due, 4000); })();
+  /* 12/22 사장님: 인터넷이 없으면 앱을 쓸 수 없게. 처음부터 없으면 들어가지 않고, 쓰다가 끊기면 바로 막고 다시 연결되면 이어서 */
+  (function(){
+    var off = false, launch = !navigator.onLine, fails = 0, tmr = 0;
+    var es = function(){ return LS.getItem('yoolmi-lang') === 'es'; };
+    var ping = function(cb){ var done = false, t = setTimeout(function(){ if (!done) { done = true; cb(false); } }, 6000);
+      try { fetch('version.json?ping=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (done) return; done = true; clearTimeout(t); cb(!!(r && r.ok)); }, function(){ if (done) return; done = true; clearTimeout(t); cb(false); }); } catch(e){ clearTimeout(t); cb(false); } };
+    var frameOff = function(on){ try { var w = F() && F().contentWindow; if (w && w.__hlOffline) w.__hlOffline(on); } catch(e){} };
+    var show = function(){ if (document.getElementById('hl-off')) return; off = true; frameOff(true);
+      var o = document.createElement('div'); o.id = 'hl-off'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true');
+      o.innerHTML = '<style>#hl-off{position:fixed;inset:0;z-index:2147483646;background:#FBF6EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;box-sizing:border-box;text-align:center;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;animation:hlOffF .25s ease}@keyframes hlOffF{from{opacity:0}}#hl-off img{width:150px;height:auto;margin-bottom:6px;animation:hlOffB 2.4s ease-in-out infinite}@keyframes hlOffB{50%{transform:translateY(-6px) rotate(-3deg)}}#hl-off svg{display:block;margin:0 auto 4px}#hl-off b{font-size:22px;line-height:1.3;word-break:keep-all}#hl-off p{margin:0;font-size:15px;line-height:1.5;color:#8A766B;max-width:300px;word-break:keep-all}#hl-off button{margin-top:14px;width:min(260px,80vw);height:50px;border:0;border-radius:16px;background:#F4D36B;color:#3F3129;font:inherit;font-size:17px;font-weight:700;cursor:pointer}#hl-off small{font-size:13px;color:#A08C7C;min-height:18px}</style>'
+        + '<svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 14a33 33 0 0 1 46 0M11 21a23 23 0 0 1 32 0M18 28a13 13 0 0 1 18 0" fill="none" stroke="#C9B8A6" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="35" r="3.5" fill="#C9B8A6"/><path d="M8 4l38 32" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/></svg>'
+        + '<img src="media/onb-exp-think.webp" alt=""><b></b><p></p><button type="button"></button><small aria-live="polite"></small>';
+      o.querySelector('b').textContent = es() ? 'No hay conexión a internet' : '인터넷에 연결되어 있지 않아요';
+      o.querySelector('p').textContent = launch ? (es() ? 'Hangulandia necesita internet. Activa el wifi o los datos y vuelve a intentarlo.' : '한글란디아는 인터넷이 있어야 쓸 수 있어요. 와이파이나 데이터를 켜고 다시 시도해 주세요.') : (es() ? 'Lo que hiciste hasta ahora está guardado. Seguirás donde lo dejaste al volver la conexión.' : '지금까지 한 공부는 저장되어 있어요. 다시 연결되면 하던 곳에서 이어서 해요.');
+      var bt = o.querySelector('button'), sm = o.querySelector('small'); bt.textContent = es() ? 'Reintentar' : '다시 시도';
+      bt.onclick = function(){ sm.textContent = es() ? 'Comprobando…' : '연결을 확인하는 중…'; check(function(ok){ if (!ok) sm.textContent = es() ? 'Todavía sin conexión' : '아직 연결되지 않았어요'; }); };
+      document.body.appendChild(o); clearInterval(tmr); tmr = setInterval(function(){ check(); }, 5000); };
+    var hide = function(){ var o = document.getElementById('hl-off'); clearInterval(tmr); if (!o) return; off = false; fails = 0; if (launch) { location.reload(); return; } o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); }, 260); frameOff(false); };
+    var check = function(cb){ if (!navigator.onLine) { cb && cb(false); return; } ping(function(ok){ if (ok) hide(); cb && cb(ok); }); };
+    W.__hlIsOffline = function(){ return off; };
+    W.addEventListener('offline', function(){ show(); });
+    W.addEventListener('online', function(){ check(); });
+    if (launch) show(); else ping(function(ok){ if (!ok) ping(function(ok2){ if (!ok2) { launch = true; show(); } }); });
+    /* 와이파이는 켜져 있지만 인터넷이 안 될 때: 화면을 보는 동안 가끔 확인 */
+    setInterval(function(){ if (off || document.hidden || !navigator.onLine) return; ping(function(ok){ fails = ok ? 0 : fails + 1; if (fails >= 2) show(); }); }, 45000);
+  })();
   /* back gesture / back button: close what is open, then go home, then ask once before leaving */
   var hlArmed = false, hlBye = 0;
   function hlArm(){ if (hlArmed) return; try { history.pushState({ hlTrap: 1 }, '', location.href); hlArmed = true; } catch(e){} }
   document.addEventListener('pointerdown', hlArm, true);
   function hlVis(e){ var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; var v = e.ownerDocument.defaultView; if (r.bottom < 0 || r.top > v.innerHeight || r.right < 0 || r.left > v.innerWidth) return false; var x = Math.min(v.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(v.innerHeight - 1, Math.max(0, r.top + r.height / 2)); var t = e.ownerDocument.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e)); }
   var HL_BK = /^(닫기|뒤로|홈으로|홈으로 나가기|채팅 목록으로|단계 선택으로|.+ 닫기|Cerrar.*|Atrás|Volver.*|Salir al inicio|일시정지|Pausa|Pausar|그만하기|Salir)$/;
+  /* 12/22 사장님: 뒤로 가기 확인 창 (앱 공통 모양, 버튼 그림자 없음) */
+  function hlAsk(title, sub, yes, no, onYes, onNo){ var o = document.getElementById('hl-ask'); if (o) o.remove(); o = document.createElement('div'); o.id = 'hl-ask'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+    o.innerHTML = '<style>#hl-ask{position:fixed;inset:0;z-index:2147483600;background:rgba(40,28,22,.5);display:flex;align-items:center;justify-content:center;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;animation:hlAskF .2s ease}@keyframes hlAskF{from{opacity:0}}#hl-ask .b{width:min(320px,calc(100vw - 40px));background:#FFFBF3;border-radius:22px;padding:22px 18px 16px;box-sizing:border-box;text-align:center;color:#3F3129;animation:hlAskP .28s cubic-bezier(.3,1.4,.5,1)}@keyframes hlAskP{from{transform:scale(.88);opacity:0}}#hl-ask b{display:block;font-size:20px;line-height:1.3;word-break:keep-all}#hl-ask p{margin:6px 0 16px;font-size:14px;color:#8A766B;line-height:1.4;word-break:keep-all}#hl-ask .r{display:flex;gap:8px}#hl-ask button{flex:1;height:46px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}#hl-ask .n{background:#F2E6D8;color:#5B3A1E}#hl-ask .y{background:#F4D36B;color:#3F3129}</style><div class="b"><b></b><p></p><div class="r"><button type="button" class="y"></button><button type="button" class="n"></button></div></div>';
+    o.querySelector('b').textContent = title; o.querySelector('p').textContent = sub || ''; if (!sub) o.querySelector('p').style.display = 'none'; o.querySelector('.y').textContent = yes; o.querySelector('.n').textContent = no;
+    var done = false; var close = function(){ if (done) return; done = true; o.remove(); };
+    o.__no = function(){ close(); onNo && onNo(); };
+    o.querySelector('.n').onclick = o.__no; o.onclick = function(e){ if (e.target === o) o.__no(); };
+    o.querySelector('.y').onclick = function(){ close(); onYes && onYes(); };
+    document.body.appendChild(o); }
+  W.__hlAsk = hlAsk;
   function hlBack(){
     var f = F(), d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
     if (!d || f.style.display === 'none') return false;
+    /* 처음 쓰는 사람 안내 중 → 건너뛸지 물어봄 */
+    var ob = d.getElementById('hl-onb'); if (ob) { var es0 = LS.getItem('yoolmi-lang') === 'es'; hlAsk(es0 ? '¿Saltar la guía?' : '안내를 건너뛸까요?', es0 ? 'Puedes volver a verla desde los personajes.' : '나중에 토순이를 누르면 다시 들을 수 있어요.', es0 ? 'Saltar' : '건너뛰기', es0 ? 'Seguir' : '계속 보기', function(){ var sk = ob.querySelector('.sk'); if (sk) sk.click(); else ob.remove(); }); return true; }
+    /* 화면이 직접 정한 뒤로 가기 (하는 중이면 '그만둘까요?' 등) */
+    try { if (w.__hlBack) { hlBackAnim = Date.now(); var r0 = w.__hlBack(); if (r0) return r0; hlBackAnim = 0; } } catch(e){}
     var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
+    /* 12/22 사장님: 열린 창이 있으면 먼저 그 창을 닫음 (닫기·×·취소·나중에 순서, 없으면 확인) */
+    var MD = [].slice.call(d.querySelectorAll('[role=dialog],[role=alertdialog],[aria-modal="true"],details[open].mp-chat')).filter(function(e){ if (e.id === 'hl-onb') return false; var r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return false; var cs = w.getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; });
+    if (MD.length && !(w.__hlLastMd === MD[MD.length - 1] && Date.now() - (w.__hlLastMdT || 0) < 5000)) { var md = MD[MD.length - 1]; w.__hlLastMd = md; w.__hlLastMdT = Date.now(); var PR = [/^(닫기|×|✕|✖|x|X|Cerrar)$/, /닫기|접기|Cerrar|Plegar/, /^(취소|아니요|아니오|Cancelar|No)$/, /나중에|Más tarde|더 있을래요|Quedarme|계속 (읽기|보기|할래요)|Seguir|돌아가기|Volver/, /^(확인|좋아요|알겠어요|OK|Entendido|Vale)$/];
+      var cands = [].slice.call(md.querySelectorAll('button,a,[role=button]')).filter(function(b){ return hlVis(b); });
+      for (var pi = 0; pi < PR.length; pi++) { var hit = cands.filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim(); return PR[pi].test(l); }).pop(); if (hit) { setTimeout(function(){ hit.click(); }, 30); return true; } }
+      if (md.tagName === 'DETAILS') { md.removeAttribute('open'); return true; }
+      /* 닫기 버튼이 없는 말풍선 창: 바깥(바탕)을 누른 것처럼 */ var mr = md.getBoundingClientRect(), full = mr.width >= w.innerWidth * 0.9 && mr.height >= w.innerHeight * 0.85, bgEl = full ? md : md.parentElement; if (bgEl) { try { bgEl.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); bgEl.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true })); } catch(e){} return true; } }
     var bs = [].slice.call(d.querySelectorAll('button,a,[role=button]')).filter(function(b){ var l = (b.getAttribute('aria-label') || b.textContent || '').trim(); return HL_BK.test(l) && !b.closest('nav') && hlVis(b); });
     if (bs.length) { var bb = bs[bs.length - 1]; setTimeout(function(){ bb.click(); }, 30); return true; }
     var dm = [].slice.call(d.querySelectorAll('[data-hl-back]')).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).pop();
     if (dm) { setTimeout(function(){ dm.click(); }, 30); return true; }
     var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
-    if (nm && nm !== 'Main.dc.html') { hlLoadArm = true; show('Main.dc.html'); return 'nav'; }
+    if (nm && nm !== 'Main.dc.html') { hlBackAnim = Date.now(); show('Main.dc.html'); return 'nav'; }
     return false;
   }
   function hlToast(){ var es = LS.getItem('yoolmi-lang') === 'es'; var t = document.getElementById('hl-bye'); if (!t) { t = document.createElement('div'); t.id = 'hl-bye'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:86vw;padding:10px 18px;border-radius:999px;background:rgba(63,49,41,.9);color:#FFFBF3;font:700 14px/1.3 "Yoolmi Hand","Fredoka","Noto Sans KR",sans-serif;text-align:center;pointer-events:none;transition:opacity .3s'; document.body.appendChild(t); } t.textContent = es ? 'Desliza atrás otra vez para salir' : '한 번 더 뒤로 가면 앱을 닫아요'; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2000); }
   /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
-  var hlNav = null, hlLoadArm = false;
+  var hlNav = null, hlLoadArm = false, hlBackAnim = 0;
   /* Screen pool (owner 2026-12-06: switching tabs must not stutter). The main tabs stay loaded in their own
      frames; switching shows the kept frame at once. A screen that is not loaded yet loads behind the current
      one and swaps in only when ready, so there is never a blank or half-drawn screen. The visible frame always
@@ -355,7 +402,7 @@ noZoom(document);
     fr.addEventListener('load', function(){ onLoad(fr); }); try { W.__hlOnNewFrame && W.__hlOnNewFrame(fr); } catch(e){} return fr; }
   function swapTo(fr){ var cur = F(); if (fr === cur) { afterShow(fr); return; }
     /* owner 2026-12-10: 새 화면이 준비될 때까지 지금 화면을 그대로 두고, 그 위로 새 화면을 페이드인 (빈 화면 깜빡임 없음) */ [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== cur && x !== fr && x.style.display !== 'none' && (x.id === 'hl-f' || x.hasAttribute('data-hl-frame'))) { x.style.display = 'none'; x.style.zIndex = ''; } }); /* owner 2026-12-10: 단어 탐험(퀴즈 화면)은 나갈 때 스스로 마을 화면으로 바뀌어서 겹쳐 보이면 이상함 → 퀴즈에서 나갈 때는 바로 숨김 */ if (cur && /^Quiz/.test(cur.__key || '')) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; cur.style.zIndex = ''; setHidden(cur, true); cur = null; } if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.zIndex = ''; try { var cw = cur.contentWindow; cw.speechSynthesis && cw.speechSynthesis.cancel(); [].forEach.call(cur.contentDocument.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
-    fr.id = 'hl-f'; /* owner 2026-12-10: 화면 전환 때 새 화면이 자리 잡은 뒤 부드럽게 나타나기 (맵 위치 튐·단어 탐험 버퍼링·홈 AI 버벅임 가림) */ clearTimeout(fr.__fadeT); fr.style.transition = 'none'; fr.style.opacity = '0'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); var fk = fr.__key || ''; fr.style.zIndex = '3'; var fin = function(){ fr.style.transition = 'opacity .22s ease'; fr.style.opacity = '1'; setTimeout(function(){ if (cur && cur !== F()) { cur.style.display = 'none'; setHidden(cur, true); } if (F() === fr) fr.style.zIndex = ''; }, 240); };
+    fr.id = 'hl-f'; /* owner 2026-12-10: 화면 전환 때 새 화면이 자리 잡은 뒤 부드럽게 나타나기 (맵 위치 튐·단어 탐험 버퍼링·홈 AI 버벅임 가림) */ clearTimeout(fr.__fadeT); fr.style.transition = 'none'; fr.style.opacity = '0'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); var fk = fr.__key || ''; fr.style.zIndex = '3'; var fin = function(){ fr.style.transition = 'opacity .22s ease'; fr.style.opacity = '1'; if (Date.now() - hlBackAnim < 1500) { hlBackAnim = 0; try { fr.animate([{ transform: 'translateX(-28%)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); if (cur) cur.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(30%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function(){ try { this.cancel(); } catch(e){} }; } catch(e){} } setTimeout(function(){ if (cur && cur !== F()) { cur.style.display = 'none'; setHidden(cur, true); } if (F() === fr) fr.style.zIndex = ''; }, 240); };
     if (/Mapa/.test(fk)) { /* owner 2026-12-10: 맵은 현재 챕터로 자리 잡은 뒤에만 보여 주기 (시간 대신 맵이 알려 줄 때까지 기다림) */ var t0 = Date.now(); try { fw.__mpReady = false; } catch(e){} var poll = function(){ if (F() !== fr) return; var w2 = null; try { w2 = fr.contentWindow; } catch(e){} var el = Date.now() - t0; if ((w2 && w2.__mpReady && el >= 120) || (w2 && !w2.__mpBusy && !w2.__mpReady && el >= 350) || el >= 2500) { fin(); return; } fr.__fadeT = setTimeout(poll, 40); }; fr.__fadeT = setTimeout(poll, 40); }
     else fr.__fadeT = setTimeout(fin, /Main/.test(fk) ? 380 : 160); }
   function afterShow(fr){ try { var ws = 'main'; try { ws = (fr.contentWindow && fr.contentWindow.__hlWantScene) || 'main'; } catch(e2){} W.__hlScene(ws); } catch(e){} /* 12/22: 화면이 원하는 노래(카페 등)를 덮어쓰지 않게 */
@@ -471,14 +518,16 @@ noZoom(document);
     } catch(e){} }
   W.__hlWarm = function(){ if (warmOn) return; warmOn = true; var go = function(){ setTimeout(warmNext, 700); }; if (document.readyState === 'complete') go(); else W.addEventListener('load', go); };
   W.__hlDropCache = function(){ var cur = F(); Object.keys(frames).forEach(function(k){ var fr = frames[k]; if (fr !== cur) { try { fr.remove(); } catch(e){} delete frames[k]; } }); lru = cur && cur.__key ? [cur.__key] : []; };
-  W.__hlGo = function(u){ if (hlArmed && !hlNav) { hlNav = u; history.back(); setTimeout(function(){ if (hlNav === u) { hlNav = null; show(u); } }, 700); return; } show(u); };
+  W.__hlGo = function(u){ /* 12/22 사장님: 뒤로 가기가 엉뚱한 화면으로 가던 것 → 화면 이동은 기록을 건드리지 않음(location.replace) */ show(u); };
   W.addEventListener('popstate', function(){
-    if (hlNav) { var u = hlNav; hlNav = null; hlArmed = false; hlLoadArm = true; show(u); return; }
     if (!hlArmed) return; hlArmed = false;
     if (document.getElementById('hl-sp')) { history.back(); return; }
-    var hb = hlBack(); if (hb === 'nav') return; if (hb) { hlArm(); return; }
-    if (Date.now() - hlBye < 2200) { history.back(); return; }
-    hlBye = Date.now(); hlToast(); hlArm();
+    if (document.getElementById('hl-off')) { hlArm(); return; } /* 인터넷 끊김 화면에서는 그대로 */
+    var ask = document.getElementById('hl-ask'); if (ask) { ask.__no && ask.__no(); hlArm(); return; }
+    var hb = hlBack(); if (hb === 'nav') { hlArm(); return; } if (hb) { hlArm(); return; }
+    /* 12/22 사장님: 홈에서 뒤로 → '앱을 닫을까요?' 창 */
+    var es = LS.getItem('yoolmi-lang') === 'es';
+    hlAsk(es ? '¿Cerrar la app?' : '앱을 닫을까요?', es ? 'Tu progreso ya está guardado.' : '오늘 한 공부는 저장되어 있어요.', es ? 'Cerrar' : '닫기', es ? 'Seguir' : '더 할래요', function(){ hlBye = Date.now(); try { history.back(); } catch(e){} setTimeout(function(){ try { W.close(); } catch(e){} }, 300); }, function(){ hlArm(); });
   });
   /* frame management */
   var f = F(); f.__key = null;
