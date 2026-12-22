@@ -2976,14 +2976,15 @@ const LP=r=>r.lp|0,LPT=r=>{const h=LP(r);return ((h>>1)||(h%2?'':'0'))+(h%2?'½'
 /* 열림 조건 (owner 2026-12-14, claude/lab-learning-goals-2026-12-14.md). 묶음 = 단어 탐험 묶음 퀴즈 통과 수(반 상관없이) */
 const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const RANK=()=>{try{const v=JSON.parse(LSG('yoolmi-level')||'null');if(v&&v.level>=0&&v.level<=2)return v.level}catch(e){}return 0};
+/* owner 2026-12-23: 연구소 잠금도 퀴즈 텃밭 수확(챕터당 30문제)과 같은 숫자 */ const HV=30;
 const QCW=w=>parseInt(LSG('yoolmi-qc-LH-w'+w)||'0',10)||0;
 const BUN=()=>['LH','SS','GE'].reduce((n,c)=>{try{const o=JSON.parse(LSG('yoolmi-v3q-'+c)||'{}')||{};return n+Object.keys(o).filter(k=>o[k]).length}catch(e){return n}},0);
 function needs(r){const id=r.k+r.d,rk=RANK(),b=BUN(),ko=LKO(),T=(a,c)=>ko?a:c,out=[];
  const rec=x=>{if(!R[x].mast)out.push(T(MN[x.slice(0,2)][+x[2]]+' 레시피',`Receta: ${MNE[x]}`))};
  const bun=n=>{if(b<n)out.push(T(`묶음 ${b} / ${n}`,`Grupos ${b} / ${n}`))};
  const cls=(n,a,c)=>{if(rk<n)out.push(T(a,c))};
- if(id==='ju1'){if(rk<1&&QCW(1)<20)out.push(T(`씨앗 1차시 퀴즈 ${QCW(1)} / 20`,`Semilla lección 1: ${QCW(1)} / 20`))}
- else if(id==='ju2'){rec('ju1');if(rk<1&&QCW(2)<20)out.push(T(`씨앗 2차시 퀴즈 ${QCW(2)} / 20`,`Semilla lección 2: ${QCW(2)} / 20`))}
+ if(id==='ju1'){if(rk<1&&QCW(1)<HV)out.push(T(`챕터 1 수확 ${QCW(1)} / ${HV}`,`Cosecha del capítulo 1: ${QCW(1)} / ${HV}`))}
+ else if(id==='ju2'){rec('ju1');if(rk<1&&QCW(2)<HV)out.push(T(`챕터 2 수확 ${QCW(2)} / ${HV}`,`Cosecha del capítulo 2: ${QCW(2)} / ${HV}`))}
  else if(id==='ck1')bun(5);
  else if(id==='ck2'){rec('ck1');bun(10)}
  else if(id==='ca1'){cls(1,'새싹반부터','Desde Brote');bun(25)}
@@ -2993,7 +2994,7 @@ function needs(r){const id=r.k+r.d,rk=RANK(),b=BUN(),ko=LKO(),T=(a,c)=>ko?a:c,ou
 const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};
 /* 잠긴 메뉴의 첫 조건을 받침 판에 크게 (owner 2026-12-17: "퀴즈 20개 풀어야 연구" 강조) */
 function lockInfo(r){const s0=needs(r)[0]||'',ko=LKO(),m=s0.match(/^(.*?)[:\s]*(\d+) \/ (\d+)$/);if(!m)return {t:s0};const a=+m[2],n=+m[3],L=m[1].trim();
- const t=ko?(/퀴즈/.test(L)?L.replace(/\s*퀴즈$/,'')+` 퀴즈를 ${n}개 풀면 열려요`:/묶음/.test(L)?`단어 묶음 ${n}개를 모으면 열려요`:L):(/Semilla/.test(L)?`${L}: resuelve ${n} retos del huerto`:/Grupos/.test(L)?`Reúne ${n} grupos de palabras`:L);
+ const t=ko?(/수확/.test(L)?`퀴즈 텃밭 ${L.replace(/\s*수확$/,'')} 수확(${n}문제)을 마치면 열려요`:/묶음/.test(L)?`단어 묶음 ${n}개를 모으면 열려요`:L):(/Cosecha/.test(L)?`${L.replace(/^Cosecha del /,'Cosecha el ')} del huerto (${n} preguntas) y se abre`:/Grupos/.test(L)?`Reúne ${n} grupos de palabras`:L);
  return {t,a:Math.min(a,n),n}}
 const lockMsg=r=>needs(r).join(' · ');
 const QB=window.__QB;
