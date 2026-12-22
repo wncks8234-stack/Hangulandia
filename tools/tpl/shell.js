@@ -632,7 +632,7 @@ noZoom(document);
     { id: 'ai_bubble', img: 'media/ai-bubble.webp', ko: '비눗방울', es: 'Burbuja', sko: '같이 신나게 해 보자!', ses: '¡Vamos a divertirnos!', c: ['#F6F1FF', '#C9B6FF', '#4E3A7A'] },
     { id: 'ai_firefly', img: 'media/ai-firefly.webp', ko: '별자리 반딧불', es: 'Luciérnagas', sko: '조용히 곁에서 비춰 줄게요', ses: 'Te acompaño en silencio', c: ['#26234E', '#6F68B8', '#F3EEDC'] },
     { id: 'ai_ink', img: 'media/ai-ink.webp', ko: '먹물 번짐', es: 'Tinta coreana', sko: '꾸준함을 함께 지키겠소', ses: 'Cuidaremos la constancia', c: ['#F7F1E3', '#2E2724', '#2E2724'] }];
-  var busy = function(){ try { var sp = document.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || document.getElementById('hl-story') || document.getElementById('hl-tour') || LS.getItem('yoolmi-onb-flow')) return true; if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return true; var f = document.getElementById('hl-f'); if (!f || !f.getAttribute('src')) return true; var p = f.contentWindow.location.pathname; return !/Main/.test(p); } catch(e){ return true; } };
+  var busy = function(){ try { var sp = document.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || document.getElementById('hl-story') || document.getElementById('hl-tour') || LS.getItem('yoolmi-onb-flow')) return true; var onbS = LS.getItem('yoolmi-app-onb'); /* 12/22 새 온보딩: 빛의 씨앗 전에 AI부터 고름 */ if (onbS && onbS !== 'done' && onbS !== 'seed') return true; if (!onbS && LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return true; var f = document.getElementById('hl-f'); if (!f || !f.getAttribute('src')) return true; var p = f.contentWindow.location.pathname; return !/Main/.test(p); } catch(e){ return true; } };
   var show = function(){
     if (document.getElementById('hl-aipick')) return;
     var ko = LS.getItem('yoolmi-lang') !== 'es', sel = null;
@@ -647,5 +647,5 @@ noZoom(document);
     w.appendChild(inn); document.body.appendChild(w);
   };
   var chk = function(){ if (LS.getItem('yoolmi-ai-pick') === '1') return; if (busy()) { setTimeout(chk, 2000); return; } show(); };
-  setTimeout(chk, 3000);
+  setTimeout(chk, LS.getItem('yoolmi-app-onb') === 'seed' ? 600 : 3000);
 })();

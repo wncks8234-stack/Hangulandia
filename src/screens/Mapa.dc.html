@@ -133,7 +133,7 @@ const chBtn = Array.from(D.querySelectorAll('button')).filter((x) => x.getBoundi
 if (s2 === 'book' && chBtn) { HO.coach([{ c: 'exp', p: 'point', k: '자음 책부터 읽어 보자!\n옆으로 밀면 다른 책도 보여.', e: '¡Empecemos con el libro de consonantes!\nDesliza para ver otros.', t: () => chBtn, tap: true }], { prog: 2, onEnd: (sk) => { if (sk) HO.set('done'); } }); return true; }
 if (s2 === 'book') { HO.coach([
 { c: 'exp', p: 'joy', k: '한글이 이렇게 생겨났구나! 멋지다!', e: '¡Así nació el hangul! ¡Genial!' },
-{ c: 'exp', p: 'point', k: '이제 첫 책을 읽어 볼까?\n다 읽으면 마을이 열려.', e: '¿Leemos el primer libro?\nAl terminar se abre la aldea.', t: () => { const e = Array.from(D.querySelectorAll('button.jrs')).filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= (W.innerWidth || 9999) && r.top > 0; })[0]; return e || cur(); }, tap: true }
+{ c: 'exp', p: 'point', k: '이제 첫 책을 읽어 볼까?\n다 읽으면 마을이 열려.', e: '¿Leemos el primer libro?\nAl terminar se abre la aldea.', t: () => { const e = Array.from(D.querySelectorAll('button.jrs')).filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= (W.innerWidth || 9999) && r.top > 0; })[0]; return e || cur(); }, tap: true, pre: () => { try { const V = this.jrVisList(); this.jrGoTo(this.jrCurIdx(V)); } catch (e) {} }, wait: 1100 }
 ], { prog: 2, onEnd: (sk) => { if (sk) HO.set('done'); } }); return true; }
 if (s2 === 'vil') { HO.coach([
 { c: 'exp', p: 'joy', k: '잘했어! 첫 책을 다 읽었네.\n벌써 땅이 조금 살아났어!', e: '¡Muy bien! Terminaste tu primer libro.\n¡La tierra ya revivió un poco!' },
