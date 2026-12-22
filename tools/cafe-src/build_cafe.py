@@ -541,7 +541,17 @@ AU_JS = ("/* 12/22 사장님: 카페·연구소 한국어 소리 = 앱과 같은
  "['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});"
  r"window.hlKo=function(t,r){var f=file(t);try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(!f){tts(t,r);return false}var a=el(),fb=false,back=function(){if(fb)return;fb=true;tts(t,r)};try{a.pause();a.muted=false;a.onerror=back;a.src='media/'+f+'.mp3?v=2';var p=a.play();if(p&&p.catch)p.catch(function(er){if(!er||er.name!=='AbortError')back()})}catch(e){back()}return true};"
  "window.hlKoHas=function(t){return !!file(t)}})();")
-SHARED = AU_JS + SHARED
+def _rr_js():
+    """12/22 사장님: 카페·연구소 듣기 문제 밑 로마자 발음 = 앱(Carta)과 같은 국립국어원 표기"""
+    c = open(os.path.join(H, '..', '..', 'src', 'screens', 'Carta.dc.html')).read()
+    i = c.index('hlRR(s, LEX, NOUN) {'); j = c.index('{', i); d = 0
+    for k in range(j, len(c)):
+        if c[k] == '{': d += 1
+        elif c[k] == '}':
+            d -= 1
+            if d == 0: break
+    return 'window.hlRR=function(s,LEX,NOUN)' + c[j:k+1] + ';'
+SHARED = AU_JS + _rr_js() + SHARED
 PAGE = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>
