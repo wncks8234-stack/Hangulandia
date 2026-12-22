@@ -32,7 +32,7 @@
     var hasData = false;
     for (var i = 0; i < LS.length; i++) { if ((LS.key(i) || '').indexOf('yoolmi-') === 0) { hasData = true; break; } }
     var cur = Number(LS.getItem('yoolmi-data-v')) || 0;
-    if (!hasData) return;                    // fresh install: screens set up their own defaults
+    if (!hasData) { LS.setItem('yoolmi-data-v', String(LATEST)); return; }  // fresh install: mark as current so the screens' legacy guard never wipes a sign-in that arrives first (QA 2026-12-22)
     if (cur < 6) return;                     // pre-6 data is reset by the screens' legacy guard
     for (var v = cur + 1; v <= LATEST; v++) {
       if (STEPS[v]) { try { STEPS[v](LS); } catch (e) { report('migrate ' + v + ': ' + e.message, 'core'); return; } }

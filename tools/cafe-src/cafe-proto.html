@@ -828,7 +828,7 @@ const nGuests=()=>S.helping?3:Math.max(3,4+lvOf()+(S.open&&S.dt?S.dt.g:0)+((bear
 const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>(lvOf()<2?.5:1)*Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+SB('big')+(S.open&&S.dt&&S.dt.big?S.dt.big:0)+((bearL()||{}).big||0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);if(lvOf()<2){w[1]=0;w[2]=0}const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
- const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[FURN_T.has(t)&&FURN_K.includes(k)?'':TH(t).f,COLORS[S.own[k+':'+t]||0].f].filter(Boolean).join(' ');return f||'none'};
+ const filt=(k)=>{const t=S.eq[k];if(!t)return '';const f=[FURN_T.has(t)&&FURN_K.includes(k)?'':(TH(t)||{}).f,(COLORS[S.own[k+':'+t]||0]||{}).f].filter(Boolean).join(' ');return f||'none'};
  function sprite(img,x,y,h,z){const d=document.createElement('div');d.className='sp';d.style.left=x+'%';d.style.top=y+'%';d.style.height=h+'%';d.style.zIndex=z??Math.round(y*3);d.innerHTML=`<img src="${img}">`;if(/\/(t_|st_)|_\d\.webp/.test(img)){d.classList.add('chr','shd');d.style.setProperty('--bd',(-Math.random()*2.8).toFixed(2)+'s')}room.appendChild(d);return d}
  function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
  function sparks(x,y){for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';const a=i/8*Math.PI*2;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*26+'px');s.style.setProperty('--dy',Math.sin(a)*26+'px');room.appendChild(s);setTimeout(()=>s.remove(),850)}}
