@@ -1,58 +1,57 @@
-# 카페 노래 4 · 한국 찻집 (12/22 다시): 굿거리 느낌 12/8 박자, 계면조(라·도·레·미·솔) 선율.
-# 따뜻한 피아노 셋잇단 반주 + 대금 느낌 피리(떨고 꺾는 음) + 가야금은 가끔 한 음씩 농현. 64bpm(점4분), 38마디 ≈ 2분 22초
+# 카페 노래 4 · 한국 찻집 (12/22 세 번째: 밝은 한국 느낌). 세마치장단처럼 3박(길게-짧게-길게) 흥, G장조.
+# 밝은 피아노 + 대금 느낌 피리 선율(아래에서 밀어 올려 들어가는 시김새) + 장구(덩·덕·쿵) + 가야금은 꾸밈으로만. 104마디(3/4) ≈ 2분 22초
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__))
-from synth import Song, ks, flute2, piano, pad, bass, kick, noise_hit
+from synth import Song, ks, flute2, piano, pad, bass, kick, noise_hit, bell
 
-S = Song(64, 38, seed=41); rng = S.rng; B, BAR = S.BEAT, S.BAR; T3 = B / 3
-CH = {'Am': ([57, 60, 64], 45), 'F': ([57, 60, 65], 41), 'G': ([59, 62, 67], 43), 'C': ([60, 64, 67], 48),
-      'Em': ([59, 64, 67], 40), 'Dm': ([57, 62, 65], 38)}
-SEQ = ['Am', 'Am', 'F', 'G', 'Am', 'Em', 'Dm', 'Am'] * 2 + ['F', 'C', 'Dm', 'Am', 'F', 'G', 'Am', 'Am'] * 2 + ['Dm', 'G', 'Am', 'Em', 'F', 'G']
-gcache = {}
-def gaya(m, dur, v, bend):
-    k = (m, dur, v, bend)
-    if k not in gcache: gcache[k] = ks(m, dur, v, damp=0.9975, bright=0.4, rng=rng, bend=bend)
-    return gcache[k]
+S = Song(132, 104, seed=44); rng = S.rng; B = S.BEAT
+BAR = 3 * B; S.BAR = BAR; S.T = 104 * BAR; S.N = int(S.T * 32000)
+S.L = np.zeros(S.N + 32000 * 4); S.R = np.zeros(S.N + 32000 * 4)
+C = {'G': ([55, 59, 62], 43), 'Em': ([55, 59, 64], 40), 'C': ([55, 60, 64], 48), 'D': ([54, 57, 62], 50), 'Bm': ([54, 59, 62], 47),
+     'Am': ([57, 60, 64], 45), 'D7': ([54, 57, 60], 50)}
+TONES = {k: sorted(set(m % 12 for m in v[0])) for k, v in C.items()}
+P1 = ['G', 'G', 'Em', 'Em', 'C', 'C', 'D', 'D', 'G', 'G', 'Bm', 'Bm', 'C', 'D', 'G', 'G']
+P2 = ['C', 'C', 'G', 'G', 'Am', 'Am', 'D', 'D', 'C', 'C', 'G', 'Em', 'Am', 'D7', 'G', 'G']
+SEQ = P1 + P1 + P2 + P1 + P2 + P1 + ['C', 'D', 'G', 'G', 'Am', 'D7', 'G', 'D']
+gc = {}
+def gaya(m, d, v, bend):
+    k = (m, d, v, bend)
+    if k not in gc: gc[k] = ks(m, d, v, damp=0.9975, bright=0.4, rng=rng, bend=bend)
+    return gc[k]
 for b, nm in enumerate(SEQ):
-    t0 = b * BAR; vo, root = CH[nm]
-    # 피아노: 박마다 셋잇단 (낮은 음 - 화음 - 화음), 둘째 박부터 조금 약하게
-    for bt in range(4):
-        tb = t0 + bt * B
-        S.add(piano(root + (12 if bt % 2 else 0), B * 0.9, 0.16 if bt == 0 else 0.11), tb, pan=-0.15)
-        for k, m in enumerate(vo[:2] if bt % 2 else vo[1:]):
-            S.add(piano(m + 12, T3 * 1.5, 0.07), tb + (k + 1) * T3, pan=-0.25)
-    S.add(pad([x + 12 for x in vo], BAR, 0.05), t0, pan=0.0)
-    S.add(bass(root - 12 + 12, B * 1.8, 0.28, decay=0.9), t0)
-    # 장구 굿거리 느낌(아주 작게): 덩 · 기덕 · 쿵 · 더러러러
-    S.add(kick(0.16), t0); S.add(noise_hit(rng, 0.07, 2000, 6000, 45, 0.04), t0, pan=0.25)
-    for k in (1, 2): S.add(noise_hit(rng, 0.05, 2200, 6500, 55, 0.025), t0 + B + k * T3, pan=0.25)
-    S.add(kick(0.12), t0 + 2 * B)
-    for k in range(4): S.add(noise_hit(rng, 0.04, 2500, 7000, 70, 0.012 + 0.004 * k), t0 + 3 * B + k * T3 * 0.75, pan=0.25)
-# 대금 느낌 피리: 계면조. 긴 음은 떨고(농음), 레→도, 미→레로 꺾어 내림. (마디, 박, [(박 단위 시각, 음)...])
-A, C5, D, E, G, A5, C6 = 69, 72, 74, 76, 79, 81, 84
-PH = [
- (2, 0, [(0, E), (2.6, E), (3, D), (3.4, D)]), (3, 0, [(0, D), (1.8, D), (2.2, C5), (3.6, C5)]),
- (4, 0, [(0, A), (3.7, A)]), (5, 0, [(0, G - 12 + 12), (1.5, G), (2, E), (3.6, E)]),
- (6, 0, [(0, D), (1.6, D), (2, E), (2.4, D), (2.8, C5), (3.7, C5)]), (7, 0, [(0, A), (3.6, A)]),
- (10, 0, [(0, A5), (2.4, A5), (2.8, G), (3.7, G)]), (11, 0, [(0, E), (1.5, E), (2, G), (3.6, G)]),
- (12, 0, [(0, A5), (1.2, A5), (1.6, C6), (2.4, C6), (2.8, A5), (3.7, A5)]), (13, 0, [(0, G), (1.6, G), (2, E), (3.6, E)]),
- (14, 0, [(0, D), (1.6, D), (2, E), (2.3, D), (2.6, C5), (3.7, C5)]), (15, 0, [(0, A), (3.6, A)]),
- (16, 0, [(0, C6), (2.6, C6), (3, A5), (3.7, A5)]), (17, 0, [(0, G), (2.6, G), (3, E), (3.7, E)]),
- (18, 0, [(0, D), (1.4, D), (1.8, E), (2.6, E), (3, G), (3.7, G)]), (19, 0, [(0, E), (2.4, E), (2.8, D), (3.7, D)]),
- (20, 0, [(0, C6), (1.6, C6), (2, A5), (3.6, A5)]), (21, 0, [(0, G), (1.6, G), (2, A5), (2.4, G), (2.8, E), (3.7, E)]),
- (22, 0, [(0, A), (3.7, A)]),
- (26, 0, [(0, E), (2.6, E), (3, G), (3.7, G)]), (27, 0, [(0, A5), (2.6, A5), (3, G), (3.7, G)]),
- (28, 0, [(0, E), (1.6, E), (2, D), (3.6, D)]), (29, 0, [(0, D), (1.4, D), (1.8, E), (2.3, D), (2.8, C5), (3.7, C5)]),
- (30, 0, [(0, A), (3.7, A)]),
- (32, 0, [(0, D), (2.6, D), (3, E), (3.7, E)]), (33, 0, [(0, D), (1.6, D), (2, C5), (3.6, C5)]),
- (34, 0, [(0, A), (3.7, A)]), (36, 0, [(0, C5), (1.6, C5), (2, D), (3.6, D)]), (37, 0, [(0, E), (2, E), (2.5, D), (3.6, D)]),
-]
-for bar, bt, path in PH:
-    S.add(flute2([(x * B, m) for x, m in path], 0.12, rng=rng, breath=0.025, vib=0.012, vib_rate=4.2), bar * BAR + bt * B, pan=0.3)
-# 가야금: 프레이즈 끝에 한 음씩, 농현(떨림)·추성(밀어 올림)
-for bar, m in [(3, 64), (7, 57), (11, 67), (15, 57), (19, 62), (23, 57), (27, 67), (31, 57), (35, 64), (37, 62)]:
-    S.add(gaya(m, B * 2.5, 0.2, (0.9, 4.0, 0.25)), bar * BAR + 2 * B, pan=-0.35)
-for bar in (9, 25):
-    for k, m in enumerate([57, 60, 62, 64]):
-        S.add(gaya(m, B * 0.9, 0.12, None), bar * BAR + 3 * B + k * T3 * 0.8, pan=-0.35)
-print(S.render(sys.argv[1], rev_mix=0.30, rev_len=1.8, rev_decay=2.8, lp=8500))
+    t0 = b * BAR; vo, root = C[nm]
+    # 피아노: 1박 베이스, 2·3박 화음 (왈츠가 아니라 길게-짧게 흥이 나게 2박은 반 박 늦게)
+    S.add(piano(root, B * 1.4, 0.17), t0, pan=-0.1)
+    S.add(piano(vo[1] + 12, B * 0.4, 0.07), t0 + 1.5 * B, pan=-0.2); S.add(piano(vo[2] + 12, B * 0.4, 0.06), t0 + 1.5 * B + 0.01, pan=-0.2)
+    for j, m in enumerate(vo): S.add(piano(m + 12, B * 0.9, 0.07), t0 + 2 * B + j * 0.012, pan=-0.2)
+    if b % 2 == 0: S.add(pad([x + 12 for x in vo], BAR * 2, 0.035), t0)
+    S.add(bass(root - 12 + 12 if root > 47 else root, B * 1.3, 0.3, decay=1.6), t0)
+    # 장구 세마치: 덩(1) · 덕(2박 뒤) · 쿵(3) · 기덕(끝)
+    S.add(kick(0.2), t0); S.add(noise_hit(rng, 0.06, 1800, 6500, 50, 0.05), t0, pan=0.25)
+    S.add(noise_hit(rng, 0.05, 2200, 7000, 60, 0.035), t0 + 1.5 * B, pan=0.25)
+    S.add(kick(0.13), t0 + 2 * B)
+    S.add(noise_hit(rng, 0.04, 2500, 7500, 70, 0.022), t0 + 2.5 * B, pan=0.25); S.add(noise_hit(rng, 0.04, 2500, 7500, 70, 0.02), t0 + 2.75 * B, pan=0.25)
+# 피리 선율: 2마디(6박) 단위, 길게-짧게-길게. 강박은 화음 음, 들어갈 때 아래에서 밀어 올림
+RH = [[(0, 1.5), (1.5, 0.5), (2, 1)], [(0, 3)]]
+def mel(start, n, seed, lo=67, hi=83, v=0.12):
+    r = np.random.default_rng(seed); prev = 74
+    for k in range(n):
+        nm = SEQ[start + k]
+        for bt, d in RH[k % 2] if k % 4 != 3 else [(0, 2), (2, 1)]:
+            pool = TONES[nm] if bt == 0 else [0, 2, 4, 7, 9, 11]
+            cand = [m for m in range(lo, hi + 1) if m % 12 in pool]
+            c = min(cand, key=lambda c: abs(c - prev) + r.uniform(0, 4) - (2 if c > prev and k % 4 == 0 else 0)); prev = c
+            dd = d * B * 0.96
+            path = [(0, c - 1), (0.09, c), (dd, c)] if d >= 1.5 else [(0, c), (dd, c)]
+            S.add(flute2(path, v, rng=rng, breath=0.025, vib=0.009 if d >= 1.5 else 0.003, vib_rate=5.2), (start + k) * BAR + bt * B, pan=0.25)
+for st, sd in [(4, 2), (8, 3), (12, 2), (20, 4), (24, 5), (28, 4), (32, 7), (40, 8), (44, 7), (52, 2), (56, 3), (60, 2), (64, 7), (72, 8), (76, 7), (84, 4), (88, 5), (92, 4), (96, 9)]:
+    mel(st, 4, sd)
+# 가야금: 프레이즈 끝에 두 음 꾸밈, 긴 음은 살짝 농현
+for b in range(7, 104, 8):
+    nm = SEQ[b]; t = TONES[nm]
+    ms = [m for m in range(62, 76) if m % 12 in t][:2]
+    S.add(gaya(ms[0], B * 0.6, 0.12, None), b * BAR + 1.5 * B, pan=-0.35)
+    S.add(gaya(ms[-1], B * 1.4, 0.14, (0.5, 5.0, 0.2)), b * BAR + 2 * B, pan=-0.35)
+# 밝은 반짝이: 큰 단락 시작마다
+for b in (16, 32, 48, 64, 80, 96): S.add(bell(86, B * 2, 0.05), b * BAR, pan=0.5)
+print(S.render(sys.argv[1], rev_mix=0.22, rev_len=1.4, rev_decay=3.6, lp=9500))
