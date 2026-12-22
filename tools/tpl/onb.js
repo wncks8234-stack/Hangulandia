@@ -24,7 +24,7 @@
     + '#hl-onb .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 200vmax rgba(40,28,22,.58);transition:all .35s ease;pointer-events:none}'
     + '#hl-onb .hole.no{box-shadow:0 0 0 200vmax rgba(40,28,22,.42)}'
     + '#hl-onb .ring{position:absolute;inset:-6px;border-radius:inherit;border:3px solid #FFE58A;animation:hoR 1.6s ease-in-out infinite}@keyframes hoR{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}}'
-    + '#hl-onb .sk{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 76px);background:transparent;border:0;color:#fff;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.9;padding:6px;cursor:pointer}'
+    + '#hl-onb .sk{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;background:rgba(40,30,24,.55);border:0;border-radius:999px;color:#fff;font:inherit;font-size:14px;text-decoration:none;opacity:1;padding:7px 14px;cursor:pointer}/* 12/23 시연: 건너뛰기가 하트·탭·책 쪽수 위에 겹쳐 보이던 것 → 맨 위 모서리, 어두운 알약 바탕 */'
     + '#hl-onb .who{position:absolute;left:6px;width:148px;height:172px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .who img{max-height:172px;max-width:148px;display:block}'
     + '#hl-onb .who img.pop{animation:hoP .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes hoP{0%{transform:scale(.7) translateY(12px);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}'
