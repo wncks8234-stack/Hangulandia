@@ -305,7 +305,8 @@ button{font-family:inherit;color:inherit}
 .nextday{border:0;background:#F3E8D9;border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer}
 .ph.h .slotbar .sl2{width:50px}.ph.h .sl2 img{height:24px}
 /* yoolmi */
-.mvl{position:absolute;inset:0;z-index:2000;touch-action:none;cursor:grab}.mvl.dr{cursor:grabbing}.mvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mvl{position:absolute;inset:0;z-index:2000;touch-action:none;cursor:grab}.mvl.dr{cursor:grabbing}.mvgt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mvg .mvc{fill:rgba(255,255,255,.22);stroke:rgba(140,110,80,.45);stroke-width:1.2}
 .moving .rk-wall,.moving .rk-kw,.moving .sp.mvable img{filter:drop-shadow(0 0 3px #F5A45D) drop-shadow(0 0 2px #F5A45D)!important}.mvg .mvsg{display:flex;background:#F2E6D8;border-radius:12px;padding:2px}.mvb .mvsg button{background:transparent;padding:5px 12px;border-radius:10px;color:#8A6A50}.mvb .mvsg button.on{background:#fff;color:#E0823A}
 .mvok{fill:rgba(110,195,100,.34);stroke:rgba(255,255,255,.85);stroke-width:1.5;stroke-linejoin:round}.mvg .mvt{fill:rgba(255,255,255,.25);stroke:#fff;stroke-width:3;stroke-linejoin:round}.mvg .mvt.no{fill:rgba(229,96,79,.18);stroke:#E5604F}
@@ -1002,7 +1003,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   
   return mvSeen(k,side,s,z)}
  if(/dbg/.test(location.search))window.__mvWhy=k=>{MVC=mvFix(k);const L=S.exp,N=GN[L],h=mvH(k),out=[];for(const side of ['L','R'])for(let s=.75;s<N-.4;s+=.5)for(let z=96;z<WALLH-20;z+=24){if(s<.55||s>N-.55||z<90||z+h>WALLH-14){continue}const r=mvRect(k,side,s,z);const fi=MVC.F.map((f,i)=>mvOv(r,f)>.04?i:-1).filter(i=>i>=0);const mi=Object.keys(MVC.M).filter(x=>mvOv(r,MVC.M[x])>=.06);out.push([side,s,z,fi.join('.'),mi.join('.')])}MVC=null;return {h,F:mvFix(k).F.map(f=>f.map(Math.round)),out}};
- function moveMode(on,md){let ov=root.querySelector('.mvl');if(!on){if(ov)ov.remove();root.querySelectorAll('.mvb').forEach(e=>e.remove());root.classList.remove('moving');room.querySelectorAll('.mvable').forEach(e=>e.classList.remove('mvable'));window.__cafeSave&&window.__cafeSave();return}
+ function moveMode(on,md){let ov=root.querySelector('.mvl');if(!on){if(ov)ov.remove();room.querySelectorAll('.mvgt').forEach(e=>e.remove());root.classList.remove('mv-wall');root.querySelectorAll('.mvb').forEach(e=>e.remove());root.classList.remove('moving');room.querySelectorAll('.mvable').forEach(e=>e.classList.remove('mvable'));window.__cafeSave&&window.__cafeSave();return}
   if(S.open||ov)return;S.pos=S.pos||{};root.classList.add('moving');ov=document.createElement('div');ov.className='mvl';
   /* 12/22 사장님: 벽 꾸미기 / 바닥 꾸미기를 나눔. 그 모드의 격자와 물건만 보이고 집힘. 문·창문은 언제나 고정 */
   let MODE=md==='wall'?'wall':'floor';
@@ -1022,7 +1023,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    else{MVC=k&&k[0]!=='t'?mvFix(k):null;
     if(k&&k[0]==='t')(drag.spots||[]).forEach(([u,v])=>{o+=`<polygon points="${fPoly(u-.35,v,.21)}" class="mvok"/>`});
     else{/* 처음 화면: 지금 방에 있는 화분·조명이 갈 수 있는 칸을 합쳐서 보여 줌(집으면 그 물건 것만) */const ks=k?[k]:['plant','lamp'].filter(x=>S.eq[x]),Cs=ks.map(x=>mvFix(x));for(let u=.25;u<N;u+=.5)for(let v=.25;v<N;v+=.5){if(ks.some((x,i)=>{MVC=Cs[i];return mvFloorOk(x,u,v)}))o+=`<polygon points="${fPoly(u,v,.21)}" class="mvok"/>`}MVC=k?Cs[0]:null}}
-   sv.innerHTML=o+'<polygon class="mvt" points=""/>'};
+   /* 12/22 사장님: 초록 칸은 가구·장식 뒤(바닥·벽 바로 위)에 깔리고, 집은 물건의 자리 테두리만 맨 위 */let tl=room.querySelector('.mvgt');if(!tl){tl=document.createElementNS('http://www.w3.org/2000/svg','svg');tl.setAttribute('class','mvgt');tl.setAttribute('viewBox','0 0 1200 799');tl.setAttribute('preserveAspectRatio','none');room.appendChild(tl)}tl.innerHTML=o;sv.innerHTML='<polygon class="mvt" points=""/>'};
   const setMode=m=>{MODE=m;root.querySelectorAll('.mvb .mvsg button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
    root.querySelector('.mvb .mvtx').innerHTML=m==='wall'?'벽 장식을 꾹 눌러 초록 칸으로 옮겨요<small>방 밖에 놓으면 보관함으로 · Arrastra a lo verde</small>':'테이블·바닥 장식을 꾹 눌러 초록 칸으로<small>장식은 방 밖에 놓으면 보관함으로 · Arrastra a lo verde</small>';
    room.querySelectorAll('.mvable').forEach(e=>e.classList.remove('mvable'));(m==='wall'?[room.querySelector('.rk-wall'),S.eq.kw?room.querySelector('.rk-kw'):null]:['plant','lamp','rug'].map(x=>deco[x])).forEach(e=>e&&e.classList.add('mvable'));
