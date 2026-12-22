@@ -5,8 +5,11 @@ from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 M=os.path.join(R,'assets/media');LEN=[4.0,4.6,5.2];BASE=3.3
 PX=64.2*2.5;PY=23.555*2.5
+import sys
+ONLY=set(sys.argv[1:])
 for f in sorted(glob.glob(M+'/cf-k2-back-*.webp')):
   th=os.path.basename(f)[11:-5]
+  if ONLY and th not in ONLY:continue
   a=Image.open(f).convert('RGBA');w,h=a.size
   for L,ln in enumerate(LEN):
     d=ln-BASE;dx=int(round(PX*d));dy=int(round(PY*d))
@@ -21,5 +24,5 @@ for f in sorted(glob.glob(M+'/cf-k2-back-*.webp')):
       t+=k
     out.alpha_composite(right,(xm+dx,dy))
     out=out.crop(out.getchannel('A').getbbox())
-    out.save(os.path.join(M,f'cf-k2-back{L}-{th}.webp'),quality=90,method=6)
+    out.save(os.path.join(M,f'cf-k2-back{L}-{th}.webp'),quality=90,method=4)
   print(th,end=' ')

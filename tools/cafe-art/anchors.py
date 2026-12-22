@@ -16,6 +16,9 @@ for f in sorted(glob.glob(os.path.join(ROOT,'assets/media/cf-k2-*.webp'))+glob.g
         xs_=np.nonzero(row)[0]
         if len(xs_) and xs_.max()-xs_.min()>W:W=xs_.max()-xs_.min();xa,xb=xs_.min(),xs_.max()
     ax=(xa+xb)/2/w; ay=(y1-W*.367/2)/h
+    # 12/22 상자형 고정 물건(아일랜드·뒤 작업대·계산대·기계): 전체 폭 = 바닥 마름모 폭, 맨 아래 = 앞 모서리
+    if re.match(r'k2-(isl-|back|cash-|drink|oven|cakec)',k):
+        x0,x1=xs.min(),xs.max();W=x1-x0;ax=(x0+x1)/2/w;ay=(y1-W*.367/2)/h
     out[k]=[round(w/2.5,1),round(h/2.5,1),round(ax,3),round(ay,3)]
 p=os.path.join(ROOT,'tools/cafe-src/cafe-world.json');W=json.load(open(p))
 W['assets']=out;json.dump(W,open(p,'w'),ensure_ascii=False,indent=1);print(len(out),'items -> cafe-world.json assets')
