@@ -61,6 +61,11 @@ for _k,_new in (('juE',_jE),('juH',_jH)):
     QB[_k]=QB[_k]+[x for x in _new if x[0] not in _have][:max(0,150-len(QB[_k]))]
 print('bank', {k: len(v) for k, v in QB.items()})
 
+# owner 2026-12-22: 카페 화면 언어 (cafe-i18n.js + cafe-es.json)
+_es = json.load(open(os.path.join(H,'cafe-es.json'))); _es.pop('_doc', None)
+I18N = open(os.path.join(H,'cafe-i18n.js')).read().replace('__CAFE_ES__', json.dumps(_es, ensure_ascii=False, separators=(',',':')), 1)
+assert '__CAFE_ES__' not in I18N
+
 def rep(s, a, b, cnt=1):
     n = s.count(a)
     if n != cnt:
@@ -483,7 +488,8 @@ PAGE = """<!DOCTYPE html>
 fit();if(TABMODE){cafeLobby()}else if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
 <script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'));labLoading()}})();</script>
-</body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs)
+<script>%s</script>
+</body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs, I18N)
 
 open(os.path.join(H,'..','static','Cafe.dc.html'), 'w').write(PAGE)
 print('ok', len(PAGE))
