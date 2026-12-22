@@ -1,0 +1,26 @@
+"""학생 공간 /me 만들기: python3 build_me.py <출력 폴더>
+me.src.html + 손글씨 글꼴(쓰는 글자만) → <출력>/me.html, <출력>/_me/yh-<hash>.woff"""
+import sys, os, re, hashlib
+from fontTools import subset
+HERE = os.path.dirname(os.path.abspath(__file__))
+PUBKEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'  # 공개 키(publishable). 비밀 키 아님.
+FONT = os.environ.get('YL_HAND_TTF', os.path.join(HERE, 'omyu_es2.ttf'))
+def build(out):
+    src = open(os.path.join(HERE, 'me.src.html'), encoding='utf-8').read()
+    chars = set(re.sub(r'<[^>]+>', '', src)) | set('0123456789US$·,.!¡¿?()- ')
+    chars = ''.join(sorted(c for c in chars if not c.isspace() or c == ' '))
+    o = subset.Options(); o.flavor = 'woff'; o.layout_features = ['*']
+    f = subset.load_font(FONT, o); s = subset.Subsetter(o); s.populate(text=chars); s.subset(f)
+    os.makedirs(os.path.join(out, '_me'), exist_ok=True)
+    tmp = os.path.join(out, '_me', 'yh.woff'); subset.save_font(f, tmp, o)
+    h = hashlib.sha256(open(tmp, 'rb').read()).hexdigest()[:10]
+    name = f'yh-{h}.woff'; os.replace(tmp, os.path.join(out, '_me', name))
+    html = src.replace('__HAND__', '/_me/' + name).replace('__PUBKEY__', PUBKEY)
+    open(os.path.join(out, 'me.html'), 'w', encoding='utf-8').write(html)
+    import shutil
+    shutil.copytree(os.path.join(HERE, 'pdfjs'), os.path.join(out, '_me', 'pdfjs'), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(HERE, 'img'), os.path.join(out, '_me', 'img'), dirs_exist_ok=True)
+    shutil.copy(os.path.join(HERE, 'pdfjs-LICENSE.txt'), os.path.join(out, '_me', 'pdfjs-LICENSE.txt'))
+    return name
+if __name__ == '__main__':
+    print(build(sys.argv[1]))
