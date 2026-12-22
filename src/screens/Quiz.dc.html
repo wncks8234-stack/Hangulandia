@@ -1865,7 +1865,7 @@ function openRoom(c,ko,gi3){var L=LG();if(!L||!L.vocData){zoneGo(c);return}if(!D
  function lab7(k,s){return {new:ko?'새 묶음':'Nuevo',bag:ko?'배낭 속':'En mochila',rest:s.kn+' / '+s.n,done:ko?'다 외움':'¡Listo!',lock:ko?'잠김':'Cerrado'}[k]}
  function lk7(n){var my=(L.myCls&&L.myCls())||c,D1=chData();return c===my&&!unl(c,n)&&!D1.cst(n).all}
  var od7=null,dn7=false;
- function lkG(gi){var my=(L.myCls&&L.myCls())||c,g=(D0[c]||[])[gi];if(!g||c!==my)return false;return !unl(c,g[4]||1)&&st(c,gi).p<100}
+ function lkG(gi){return false/* 12/22 사장님: 공부방에서 지금 레벨의 주제(묶음)는 모두 마음대로 고름. 예전: 앞 구역 60% 외워야 열림 */}
  function render7(){css7();var RB={LH:['tent','#E29756'],SS:['tree','#E4914E'],GE:['petal','#E69155']}[c]||['tent','#E29756'];
   ov.classList.add('vr7');ov.style.background=RB[1]+' url(media/room-'+RB[0]+'.webp?v=1) 50% 0/cover no-repeat';ov.style.setProperty('--hc',({LH:'#E8A562',SS:'#7DB487',GE:'#E596A3'})[c]||'#E8A562');
   var hb=ov.querySelector('.vrm-h b');if(hb&&RT7[c])hb.textContent=RT7[c][ko?0:1];
