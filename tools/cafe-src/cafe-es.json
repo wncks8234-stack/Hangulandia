@@ -462,7 +462,15 @@
 "영업 중": "Abierto",
 "기본": "Normal",
 "코인 ×1.5": "Monedas ×1.5",
-"다음에": "La próxima"
+"다음에": "La próxima",
+"벽": "Pared",
+"분위기": "Ambiente",
+"음악": "Música",
+"듣는 중": "Sonando",
+"뽑기 · 오늘의 진열대에서 모아요": "Del sorteo y la vitrina de hoy",
+"여행 엽서로 받아요": "Con postales de viaje",
+"여행 기념품으로 받아요": "Con recuerdos de viaje",
+"카페가 자라고 레시피를 외우면 받아요": "Al crecer tu café y aprender recetas"
 },
 "rx": [
 [
@@ -544,6 +552,18 @@
 [
 "^콤보 (\\d+)!( \\+\\d+)?$",
 "¡Combo $1!$2"
+],
+[
+"^엽서 (\\d+)장$",
+"$1 postales"
+],
+[
+"^여행 엽서 (\\d+)장 · 다음 배경까지 (\\d+)장$",
+"$1 postales · faltan $2 para otro fondo"
+],
+[
+"^여행 엽서 (\\d+)장 · 모두 받았어요$",
+"$1 postales · ¡todos los fondos!"
 ]
 ]
 }
