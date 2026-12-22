@@ -1,7 +1,7 @@
 #!/bin/bash
 # 연구소 녹음 (Cloud Shell): curl -s https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/lab.sh | bash
 pkill -f gs.py 2>/dev/null
-PJ=project-bffa557f-c4e9-48c0-a1f
+PJ=project-0b44b47a-3d32-424f-b6d
 gcloud config set project $PJ >/dev/null 2>&1
 mkdir -p ~/hl-voice && cd ~/hl-voice
 curl -sO https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/gs.py
