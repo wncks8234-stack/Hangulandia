@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
     pg.goto('file://'+root+'/Cafe.dc.html'); pg.wait_for_timeout(600)
-    pg.evaluate("()=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:20},ck1:{l:10,m:1,s:20},ca1:{l:10,m:1,s:20}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:500,exp:2,tables:[1,1,1,1],own:{'room:dome':0,'room:wood':0,'plant:wood':0},eq:{room:'wood',table:'wood',chair:'wood',plant:'wood',lamp:'wood'},sel:['ju1']}))}")
+    pg.evaluate("()=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cafe-onb',JSON.stringify({st:'done'}));localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:20},ck1:{l:10,m:1,s:20},ca1:{l:10,m:1,s:20}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:500,exp:2,tables:[1,1,1,1],own:{'room:dome':0,'room:wood':0,'plant:wood':0},eq:{room:'wood',table:'wood',chair:'wood',plant:'wood',lamp:'wood'},sel:['ju1']}))}")
     pg.reload(); pg.wait_for_timeout(6500); pg.screenshot(path=out+'-0.png')
     room=pg.locator('#cafe .room').bounding_box()
     pl=pg.evaluate("()=>{const e=[...document.querySelectorAll('#cafe .sp')].find(x=>x.querySelector('img').src.includes('k2-plant'));const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height-6, e.style.display]}")

@@ -197,7 +197,7 @@ cjs = rep(cjs, "${S.tab==='오늘의 상점'?`<div class=\"dayline\">매일 6개
 # open shop: guard empty menu, no hash
 cjs = rep(cjs, "[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});",
           "[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요 · No tienes nada para vender');return}")
-cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "S.yoolmi=Math.random()<(lvOf()>=3?.4:.2);")
+cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "S.yoolmi=Math.random()<(lvOf()>=3?.4:.2)&&!(typeof obSt==='function'&&obSt()===1);")
 cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요 · Elige qué vender');return}sheet.classList.remove('on');")
 # answer check / feedback with array answers
 cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|');")
@@ -244,7 +244,7 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
    B.querySelector('.tnx').innerHTML=k<steps.length-1?'다음<i>Siguiente</i>':'좋아요<i>¡Vale!</i>';B.querySelector('.tsk').style.visibility=k<steps.length-1?'':'hidden';
    const bh=B.offsetHeight||120;let y=r.y+r.h/2<R.height/2?r.y+r.h+12:r.y-bh-12;if(!e)y=R.height/2-bh/2;B.style.top=Math.max(10,Math.min(R.height-bh-10,y))+'px'}
   o.querySelector('.tnx').onclick=()=>{k++;if(k>=steps.length)end();else show()};o.querySelector('.tsk').onclick=end;window.addEventListener('resize',show);show();requestAnimationFrame(show)}
- function cafeTour(){if(document.querySelector('.load,.lload')){setTimeout(()=>{try{cafeTour()}catch(e){}},700);return}if(S.open||S.visiting||root.querySelector('.cst.on')||sheet.classList.contains('on'))return;
+ function cafeTour(){{const _o=jget('yoolmi-cafe-onb',null);if(!_o||_o.st!=='done')return}/* 12/22 온보딩이 대신 안내 */if(document.querySelector('.load,.lload')){setTimeout(()=>{try{cafeTour()}catch(e){}},700);return}if(S.open||S.visiting||root.querySelector('.cst.on')||sheet.classList.contains('on'))return;
   tour('hl-cafe-tour1',[{ko:'내 카페에 온 걸 환영해요!',es:'¡Bienvenido a tu café! Aquí aprendes coreano atendiendo a clientes.'},
    {sel:'.dock [data-a="menu"]',ko:'영업 시작! 손님 주문을 맞혀요',es:'Abre el café y responde los pedidos en coreano.'},
    {sel:'.dock [data-a="lab"]',ko:'재료는 연구소에서 만들어요',es:'¿Sin ingredientes? Prepáralos en el laboratorio.'},
@@ -349,6 +349,11 @@ ljs = rep(ljs, "const hud=`<div class=\"hud\"><span class=\"b\">‹</span>",
 ljs = ljs.replace("  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick=()=>closeLab();\n  P.querySelectorAll('.cell').forEach(")
 # persist after every finished round / spend
 ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();")
+# 12/22 온보딩: 첫 레시피(당근 주스) 연구는 선배가 당근을 대신 냄, 마스터하면 "카페로 가요!"
+ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r))&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
+ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
+ljs = rep(ljs, "<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>", "${master&&window.__onbMaster&&window.__onbMaster()?`<button class=\"go onbgo\">${T('카페로 가요!','¡Al café!')}</button>`:`<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>`}")
+ljs = rep(ljs, "sh.querySelector('.go').onclick=()=>{S.view='home';sh.className='sheet';hub()}}", "sh.querySelector('.go').onclick=()=>{if(sh.querySelector('.onbgo')){window.__onbGoCafe&&window.__onbGoCafe();return}S.view='home';sh.className='sheet';hub()}}")
 ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.step='menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
 ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
 lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
@@ -440,6 +445,17 @@ function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')
  try{srv('cafe_help_pending').then(r=>{if(r&&r.n>0){const p=el.querySelector('.clb-pic');if(p)p.insertAdjacentHTML('beforeend','<em class="clb-hp">'+(ko?'도와준 친구 '+r.n+'명':'Te ayudaron '+r.n)+'</em>')}})}catch(e){}}
 
 function closeLab(){if(FROMCAFE){location.replace('Cafe.dc.html');return}goApp()}
+/* 12/22 온보딩(연구소 쪽): 단계 'lab'이면 당근 주스 첫 연구는 무료, 마스터하면 1일차로 바꾸고 카페로 */
+const ONBK='yoolmi-cafe-onb';function onbS(){const o=jget(ONBK,null);if(o)return o;const C=jget('yoolmi-cafe',{})||{},has=Object.keys(REC).some(id=>REC[id].mast&&!REC[id].hid);const n={st:(C.day|0)>0?'done':has?1:'lab',m:{},c:{}};jset(ONBK,n);return n}
+window.__onbFree=r=>onbS().st==='lab'&&r.k==='ju'&&r.d===1&&!r.mast;
+window.__onbMaster=()=>{const o=onbS();if(o.st!=='lab')return false;o.st=1;o.m={};o.c={};jset(ONBK,o);return true};
+window.__onbGoCafe=()=>{if(document.getElementById('onbdoor'))return;try{window.__cafeSave&&window.__cafeSave()}catch(e){}const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}})();
+ /* 12/22 사장님: 레시피를 얻고 냉장고를 채우면 카페 문이 열리는 장면 → 카페로 */
+ const d=document.createElement('div');d.id='onbdoor';d.innerHTML='<i class="odl"></i><i class="odr"></i><div class="odt"><img src="media/cf-sr-clap.webp" alt=""><b>'+(ko?'카페 운영을 시작해요!':'¡Abre tu café!')+'</b><small>'+(ko?'당근 주스로 첫 손님을 맞아요':'Recibe a tus primeros clientes')+'</small></div>';document.body.appendChild(d);
+ try{hlSfx&&hlSfx('win')}catch(e){}requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>d.classList.add('open'),1300);setTimeout(()=>location.replace('Cafe.dc.html?onb=1'),3000)};
+function onbAuto(){/* 마스터 결과가 뜨면 3초 뒤 저절로 문 열기 */const t=setInterval(()=>{if(document.querySelector('.onbgo')){clearInterval(t);setTimeout(()=>window.__onbGoCafe(),3000)}},500)}
+function onbLabSay(){const o=onbS();if(o.st!=='lab')return;const nd=window.__labNeed?window.__labNeed('ju1'):'';let e=document.getElementById('onbl');if(!e){e=document.createElement('div');e.id='onbl';document.body.appendChild(e);e.onclick=()=>e.classList.add('off')}
+ e.innerHTML=nd?'<img src="media/cf-sr-think.webp" alt=""><div><b>먼저 퀴즈 텃밭에서 문제를 풀어요!</b><small>'+nd+' · 다 풀면 당근 주스 연구가 열려요</small></div>':'<img src="media/cf-sr-point.webp" alt=""><div><b>당근 주스부터 배워 봐요!</b><small>세트 3번을 통과하면 레시피가 생겨요 · 첫 연구 당근은 제가 낼게요</small></div>'}
 /* 12/21 사장님: 폰(가로)에서 위가 잘리고 아래가 빔 → 화면 크기는 보이는 영역(visualViewport) + 안전 영역(노치·내비 바) 기준으로 맞춤 */
 function vbox(){const vv=window.visualViewport;let W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight,X=vv?vv.offsetLeft:0,Y=vv?vv.offsetTop:0;
  let pr=document.getElementById('safe-probe');if(!pr){pr=document.createElement('div');pr.id='safe-probe';pr.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(pr)}
@@ -482,13 +498,15 @@ PAGE = """<!DOCTYPE html>
 .clb-nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#F3FAF6;border-top:1.3px solid #8A766B;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
 .clb-nav a svg{width:25px;height:25px}.clb-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;font:700 14.4px 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#9A8576;text-decoration:none}
 .clb-nav a.on{background:#CDEBDD;color:#3F3129}
+#onbl{position:fixed;left:10px;top:calc(64px + env(safe-area-inset-top));z-index:9000;display:flex;align-items:flex-end;gap:6px;max-width:calc(100%% - 20px);pointer-events:auto}#onbl.off{display:none}#onbl img{height:96px;transform:scaleX(-1)}#onbl div{background:#FFFDF6;border:1.5px solid #E8D9C6;border-radius:16px 16px 16px 4px;padding:9px 13px;margin-bottom:40px;color:#5B3A1E;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}#onbl b{display:block;font-size:17px;line-height:1.3}#onbl small{display:block;font-size:12px;color:#9C8670;margin-top:3px;font-family:'Noto Sans KR',sans-serif}
+#onbdoor{position:fixed;inset:0;z-index:99999;background:#FFF6E6;opacity:0;transition:opacity .45s;overflow:hidden}#onbdoor.on{opacity:1}#onbdoor .odl,#onbdoor .odr{position:absolute;top:0;bottom:0;width:50%%;background:repeating-linear-gradient(90deg,#E9B57E 0 46px,#DDA46B 46px 50px);transition:transform 1.1s cubic-bezier(.6,0,.3,1);z-index:2}#onbdoor .odl{left:0;border-right:3px solid #B9834E}#onbdoor .odr{right:0;border-left:3px solid #B9834E}#onbdoor.open .odl{transform:translateX(-100%%)}#onbdoor.open .odr{transform:translateX(100%%)}#onbdoor .odt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#5B3A1E;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;background:radial-gradient(circle at 50%% 45%%,#FFF2C9,#FFE3B0 60%%,#F7CF95)}#onbdoor .odt img{height:34vh;max-height:240px}#onbdoor .odt b{font-size:26px}#onbdoor .odt small{font-size:14px;color:#9C8670}
 </style></head><body>
 <div class="ph v" id="cafe"></div><div class="ph" id="lab"></div>
 <script>%s</script>
 <script>%s
 fit();if(TABMODE){cafeLobby()}else if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
-<script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';openLab(QS.get('r'));labLoading()}})();</script>
+<script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';const _o=onbS();openLab(QS.get('r')||(_o.st==='lab'?'ju1':null));labLoading();setTimeout(onbLabSay,2600);if(_o.st==='lab')onbAuto()}})();</script>
 <script>%s</script>
 </body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs, I18N)
 

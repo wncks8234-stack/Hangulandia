@@ -357,6 +357,20 @@ button{font-family:inherit;color:inherit}
 /* staff hint */
 .hintb{border:0;background:#EAF5E2;color:#4E7A3A;border-radius:999px;padding:5px 12px 5px 5px;display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;align-self:center;margin:-4px 0 8px}
 .hintb img{width:24px;height:24px;object-fit:contain;border-radius:50%;background:#fff}
+.ph.v .obsr{display:none!important}
+.obsr{position:absolute;left:.6%;bottom:.5%;width:44%;height:52%;z-index:850;pointer-events:none;display:none}.obsr.on{display:block;animation:obIn .35s ease-out}
+.obsr img{position:absolute;left:0;bottom:0;height:96%;transform:scaleX(-1);transform-origin:center}
+.obb{position:absolute;left:26%;bottom:72%;max-width:74%;background:#FFFDF6;border:1.5px solid #E8D9C6;border-radius:16px 16px 16px 4px;padding:8px 13px;color:#5B3A1E;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}
+.obb b{display:block;font-size:19px;font-weight:800;line-height:1.28}.obb small{display:block;font-size:12.5px;color:#9C8670;margin-top:3px;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.obsr.play{height:34%;width:40%}.obsr.play .obb{left:30%;bottom:64%}.obsr.play .obb b{font-size:15px}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.obc{background:#FFFDF6;border:1.5px solid #E8D9C6;border-radius:18px;padding:11px 14px 6px;color:#5B3A1E;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;margin-bottom:8px}
+.obh{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #EFE3D3;padding-bottom:7px;margin-bottom:2px}.obh b{font-size:16px}.obh span{font-size:12px;color:#A08A72}
+.obr{display:flex;align-items:center;gap:9px;padding:6px 0;color:#B4A390;font-size:13px;font-weight:600}.obr i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #D9C8B4;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.obr span{flex:1}.obr em{font-style:normal;font-size:13px;font-weight:800;color:#C77A2C;display:inline-flex;align-items:center;gap:3px}.obr em img{width:16px;height:16px}
+.obr.now{color:#5B3A1E;font-weight:800}.obr.now i{border:2.5px solid #F08A3C}.obr.dn{color:#8E7B66}.obr.dn i{background:#8BC48A;border:none}.obr.dn span{text-decoration:line-through;text-decoration-color:rgba(142,123,102,.5)}
+.obsk{display:block;margin:2px 0 0 auto;background:none;border:0;padding:4px 0;font:600 11px 'Noto Sans KR',sans-serif;color:#B4A390;cursor:pointer}
+.onb-hl{outline:4px solid #FFC27A;outline-offset:4px;animation:obP 1.4s ease-in-out infinite}@keyframes obP{0%,100%{outline-offset:3px;outline-color:#FFC27A}50%{outline-offset:8px;outline-color:rgba(255,194,122,.35)}}
 /* combo, talk, special */
 .combo{position:absolute;z-index:40;left:50%;transform:translateX(-50%);font-weight:700;color:#fff;background:#F08A3E;border-radius:999px;padding:4px 14px;font-size:15px;display:none}
 .ph.v .combo{top:62px}.ph.h .combo{top:14px}
@@ -843,7 +857,7 @@ function Cafe(root,mode){
  const bonus=()=>setOn('beach')?10:0;
  /* 테이블을 늘려도 손님 수는 그대로, 대신 기다려 주는 시간이 늘어남 (owner 2026-12-13) */
 /* owner 2026-12-20 카페 단계마다 다르게: 손님 5·6·7명, 작은 가게는 쉬운 메뉴 위주·보통 손님만, 아늑한 카페부터 큰손·단골·직원, 소문난 카페는 특별 손님 더 자주·진열대 3칸 */
-const nGuests=()=>S.helping?3:Math.max(3,4+lvOf()+(S.open&&S.dt?S.dt.g:0)+((bearL()||{}).g||0)+SB('guests'));
+const nGuests=()=>S.helping?3:(typeof obSt==='function'&&obSt()===1)?2:Math.max(3,4+lvOf()+(S.open&&S.dt?S.dt.g:0)+((bearL()||{}).g||0)+SB('guests'));
 const tableWait=()=>Math.max(0,nTables()-2)*4;
  const hardP=()=>(lvOf()<2?.5:1)*Math.min(.75,.25+(setOn('hanok')?.15:0)+(S.open&&S.dt&&S.dt.hard?S.dt.hard/100:0));
  function odds(){const p=popv(),b=(setOn('berry')?5:0)+SB('big')+(S.open&&S.dt&&S.dt.big?S.dt.big:0)+((bearL()||{}).big||0);let w=[70-7*p-b,25+3*p,5+4*p+b];w[0]=Math.max(20,w[0]);if(lvOf()<2){w[1]=0;w[2]=0}const t=w.reduce((a,c)=>a+c);return w.map(x=>x/t)}
@@ -962,7 +976,55 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   area.innerHTML=statsCard()+(0?`<div class="card"><div class="ct">오늘 올 손님</div><div class="odds">${[0,1,2].map(i=>`<div class="od ${i==2?'big':''}"><img src="a/${TIERK[i]}_0.webp"><b>${Math.round(odds()[i]*100)}%</b><span>${TIERN[i]} ${[3,5,10][i]}코인</span></div>`).join('')}</div></div>`:'')+
    `<div class="dock"><button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button><button class="btn" data-a="deco">${SVG.deco}<span>꾸미기</span></button><button class="btn" data-a="shop">${SVG.shop}<span>상점</span></button><button class="btn main" data-a="menu">영업 시작</button></div>`;
   area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');
-  area.querySelector('[data-a=shop]').onclick=shop;area.querySelector('[data-a=deco]').onclick=decoSheet;area.querySelector('[data-a=menu]').onclick=menu}
+  area.querySelector('[data-a=shop]').onclick=shop;area.querySelector('[data-a=deco]').onclick=decoSheet;area.querySelector('[data-a=menu]').onclick=menu;try{obDerived();obApply()}catch(e){}}
+ /* ===== 12/22 사장님: 카페 온보딩 — 선배 토순이의 영업 수업(1~5일차, 시안 A) =====
+    단계: 'lab'(레시피 없음 → 연구소로) → 1~5(그날 미션 3개를 다 해야 다음 단계) → 'done'. 저장: yoolmi-cafe-onb {st,m,c}
+    실수·중간 이탈: 끝낸 미션·받은 코인은 바로 저장, 단계는 미션 기준이라 다시 들어오면 그 단계부터. 1일차는 손님 2명. */
+ const OBD=[{t:'첫 영업',es:'Primer día',ms:[['open','냉장고에서 메뉴 고르고 문 열기',10],['ok1','첫 손님 주문 맞히기',10],['close','손님 2명 받고 마감',20]],
+   say:['카페 문을 열었어요! 오늘은 손님 두 명만 받아 봐요','¡Tu café está abierto! Hoy, solo dos clientes.'],hl:'menu'},
+  {t:'재료 늘리기',es:'Ingredientes',ms:[['learn2','연구소에서 새 레시피 배우기',15],['menu2','메뉴 2개 골라 영업',10],['combo3','콤보 3번',15]],
+   say:['연구소에서 메뉴를 하나 더 배워 봐요','Aprende una receta más en el laboratorio.'],hl:'lab'},
+  {t:'카페 꾸미기',es:'Decorar',ms:[['gacha','상점에서 뽑기 1번',10],['deco','꾸미기에서 물건 놓기',10],['table','테이블 옮겨 보기',10]],
+   say:['이제 카페를 내 스타일로 꾸며요','Ahora decora tu café.'],hl:'shop'},
+  {t:'속도 올리기',es:'Velocidad',ms:[['star2','★★ 레시피 1개 배우기',20],['speed','속도 "보통"으로 영업',15],['today2','오늘의 메뉴 2번 팔기',15]],
+   say:['익숙해졌으면 속도를 올려 봐요','Sube la velocidad: ganas más.'],hl:'lab'},
+  {t:'친구와 알바',es:'Amigos',ms:[['street','카페 거리 둘러보기',10],['staff','상점에서 알바 카드 보기',5],['perfect','손님 모두 맞히고 마감',30]],
+   say:['친구 카페도 구경하고, 알바도 알아봐요','Visita a tus amigos y mira el personal.'],hl:'street'}];
+ const OBG=50;
+ function obGet(){let o=jget('yoolmi-cafe-onb',null);if(!o||typeof o!=='object'){const has=Object.keys(REC).some(id=>REC[id].mast&&!REC[id].hid);o={st:(S.day|0)>0?'done':has?1:'lab',m:{},c:{}};jset('yoolmi-cafe-onb',o)}if(!o.m)o.m={};if(!o.c)o.c={};return o}
+ function obSt(){if(S.visiting||S.helping||window.__helping)return 0;const o=obGet();return o.st==='lab'?'lab':(typeof o.st==='number'&&o.st>=1&&o.st<=5)?o.st:0}
+ const obShow=k=>{const s=obSt();if(!s)return true;if(s==='lab')return false;return ({lab:2,deco:3,shop:3,speed:4,street:5,weather:9})[k]<=s};
+ /* 상태로 알 수 있는 미션(연구소에서 배운 레시피)은 카페에 올 때 확인 */
+ function obDerived(){const st=obSt();if(typeof st!=='number')return;const n=Object.keys(REC).filter(id=>REC[id].mast&&!REC[id].hid).length;if(st===2&&n>=2)obEv('learn2');if(st===4&&Object.keys(REC).some(id=>REC[id].mast&&!REC[id].hid&&REC[id].d===2))obEv('star2')}
+ function obEv(id,info){const st=obSt();if(typeof st!=='number')return;const o=obGet(),D=OBD[st-1],m=D.ms.find(x=>x[0]===id);if(!m||o.m[id])return;o.m[id]=1;S.coins+=m[2];jset('yoolmi-cafe-onb',o);try{hud();window.__cafeSave&&window.__cafeSave()}catch(e){}
+  try{cafeFx('coin')}catch(e){}obSay(['미션 완료! +'+m[2]+'코인','¡Misión cumplida! +'+m[2]],'thumb',2600);
+  if(D.ms.every(x=>o.m[x[0]])){o.st=st+1;o.m={};o.c={};jset('yoolmi-cafe-onb',o);const fin=()=>{if(S.open||sheet.classList.contains('on')){setTimeout(fin,1200);return}if(o.st>5)obGrad();else{idle();obSay([`${st}일차 수업 끝! 새 미션이 열렸어요`,'¡Lección completa! Nuevas misiones.'],'clap',3600)}};setTimeout(fin,2800)}
+  else if(!S.open&&!sheet.classList.contains('on'))setTimeout(()=>{if(!S.open&&!sheet.classList.contains('on'))idle()},2700)}
+ function obGrad(){const o=obGet();o.st='done';jset('yoolmi-cafe-onb',o);S.coins+=OBG;try{hud();window.__cafeSave&&window.__cafeSave()}catch(e){}obHide();
+  try{cheer('a/sr-clap.webp','이제 혼자서도 잘하겠어요!','¡Ya eres un gran dueño!',`선배 토순이의 수업 졸업 · 보너스 ${OBG}코인`)}catch(e){toast('수업 졸업! +'+OBG)}setTimeout(()=>{if(!S.open)idle()},600)}
+ /* 선배 토순이(왼쪽 아래) + 말풍선 */
+ function obEl(){let e=root.querySelector('.obsr');if(!e){e=document.createElement('div');e.className='obsr';e.innerHTML='<img alt=""><div class="obb"><b></b><small></small></div>';root.appendChild(e)}return e}
+ function obSay(t,face,ms){const st=obSt();if(!st)return;const e=obEl();e.querySelector('img').src='a/sr-'+(face||'point')+'.webp';e.querySelector('b').textContent=t[0];e.querySelector('small').textContent=t[1]||'';e.classList.add('on');e.classList.toggle('play',!!S.open);clearTimeout(e._t);if(ms)e._t=setTimeout(()=>{if(S.open)e.classList.remove('on');else obIdleSay()},ms)}
+ function obHide(){const e=root.querySelector('.obsr');if(e)e.classList.remove('on')}
+ function obIdleSay(){const st=obSt();if(!st){obHide();return}if(st==='lab'){obSay(['카페를 열려면 재료가 필요해요. 연구소로 가요!','Necesitas ingredientes: ¡al laboratorio!'],'point');return}
+  const o=obGet(),D=OBD[st-1],left=D.ms.find(x=>!o.m[x[0]]);let t=D.say,f='point';
+  if(st===1&&o.m.open&&!o.m.ok1)t=['괜찮아요! 다음 영업에서 다시 해 봐요','¡Tranquilo! Inténtalo otra vez.'],f='think';
+  else if(left&&D.ms.indexOf(left)>0&&!(st===1&&left[0]==='close'))t=[left[1]+'!','¡Tú puedes!'],f='wave';
+  obSay(t,f)}
+ function obCard(){const st=obSt();if(typeof st!=='number')return '';const o=obGet(),D=OBD[st-1],n=D.ms.filter(x=>o.m[x[0]]).length,cur=D.ms.find(x=>!o.m[x[0]]);
+  return `<div class="obc"><div class="obh"><b>${st}일차 · ${D.t}</b><span>${n} / 3</span></div>${D.ms.map(x=>`<div class="obr ${o.m[x[0]]?'dn':x===cur?'now':''}"><i>${o.m[x[0]]?'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span>${x[1]}</span><em><img src="a/coin.webp" alt="">${x[2]}</em></div>`).join('')}<button class="obsk">안내 건너뛰기</button></div>`}
+ function obSkip(){const o=obGet();o.st='done';jset('yoolmi-cafe-onb',o);obHide();idle()}
+ /* 연구소 단계: 카페 안에 들어오면 선배가 연구소로 안내(연구소 버튼만) */
+ function obLabGate(){const b=area.querySelector('.dock');if(!b)return;b.innerHTML=`<button class="btn main onb-hl" data-a="golab">${SVG.lab}<span>레시피 연구소로</span></button>`;b.querySelector('[data-a=golab]').onclick=()=>{try{openLab('ju1')}catch(e){toast('레시피 연구소로 가요')}}}
+ function obApply(){const st=obSt();const clsb=$('.clsb');if(clsb)clsb.style.display=obShow('street')?'':'none';if(!st){obHide();return}
+  if(st==='lab'){area.querySelectorAll('.card').forEach(c=>c.remove());obLabGate();obIdleSay();return}
+  const dk=area.querySelector('.dock');if(dk){[['lab','lab'],['deco','deco'],['shop','shop']].forEach(([a,k])=>{const b=dk.querySelector(`[data-a=${a}]`);if(b)b.style.display=obShow(k)?'':'none'})}
+  if(!obShow('weather'))area.querySelectorAll('.card.simple,.card').forEach(c=>{if(!c.classList.contains('obc'))c.remove()});
+  area.insertAdjacentHTML('afterbegin',obCard());const sk=area.querySelector('.obsk');if(sk)sk.onclick=obSkip;
+  const D=OBD[st-1],o=obGet(),cur=D.ms.find(x=>!o.m[x[0]]);let hl=D.hl;if(cur){if(['open','ok1','close','menu2','combo3','speed','today2','perfect'].includes(cur[0]))hl='menu';else if(['learn2','star2'].includes(cur[0]))hl='lab';else if(['gacha','staff'].includes(cur[0]))hl='shop';else if(['deco','table'].includes(cur[0]))hl='deco';else if(cur[0]==='street')hl='street'}
+  area.querySelectorAll('.onb-hl').forEach(e=>e.classList.remove('onb-hl'));if(clsb)clsb.classList.remove('onb-hl');
+  const tg=hl==='street'?clsb:area.querySelector(`[data-a=${hl}]`);if(tg)tg.classList.add('onb-hl');obIdleSay()}
+ window.__obEv=(id)=>{try{obEv(id)}catch(e){}};
  function serving(){const n=nGuests(),A=S.arr||[],done=A.filter(x=>x&&x.r).length;root.classList.toggle('playing',!!S.open);{const gl=$('.gleft');if(gl)gl.innerHTML=`${SPD[curSpd()].e} 남은 손님 <b>${Math.max(0,n-done)}</b>명<i class="esi">quedan</i>`}
   area.innerHTML=`<div class="card sv"><div class="svtop"><div><div class="svl">${S.helping?'친구 카페 도와주기 · '+String(S.helping.nm||'').replace(/[<>&"]/g,''):'영업 중 · '+(S.dt?S.dt.n:'')}</div><div class="svn"><b>${done}</b> / ${n}명 서빙</div></div><div class="svc"><span class="cc"></span>+${S.earnedNow||0}${S.lost?`<small>-${S.lost}</small>`:''}</div></div>
    <div class="faces">${Array.from({length:n},(_,i)=>{const a=A[i];return a?`<span class="fc ${a.r||'wait'}"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}">${a.r==='ok'?'<i>✓</i>':a.r==='no'?'<i>✕</i>':''}</span>`:`<span class="fc empty"></span>`}).join('')}</div>
@@ -1081,7 +1143,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    if(MVF[k]){let [u,v]=snapF(X,Y);ok=same([u,v])||mvFloorOk(k,u,v);if(!ok){const c=near([u,v],(a,w)=>Math.hypot(a[0]-w[0],a[1]-w[1])/.6);if(c){[u,v]=c;ok=true}}if(k==='plant'){const a=g.pc(u,v),b2=g.pc(u+.3,v+.3);S.pp={x:a[0],y:b2[1]}}else S.pos[k]=[u,v];drag.cur=[u,v];tgt(k,[u,v],ok&&!drag.out)}
    else{let w=snapW(X,Y,mvH(k),k);ok=same(w)||mvWallOk(k,...w);if(!ok){const c=near(w,(a,b2)=>a[0]!==b2[0]?9:Math.hypot(a[1]-b2[1],(a[2]-b2[2])/RH)/1.1);if(c){w=c;ok=true}}S.pos[k]=w;tgt(k,w,ok&&!drag.out)}
    drag.ok=ok&&!drag.out;look();const e=k==='wall'?room.querySelector('.rk-wall'):k==='kw'?room.querySelector('.rk-kw'):deco[k];if(e){e.classList.toggle('mvbad',!drag.ok&&!drag.out);e.classList.toggle('mvout',!!drag.out)}});
-  ov.addEventListener('pointerup',()=>{if(!drag)return;const k=drag.k;if(k[0]==='t'){if(!drag.ok){S.tlay=Object.assign({},S.tlay||{},{[L]:drag.T0});look();toast('테이블은 초록 자리에만 놓아요 · Solo en verde')}else{mvFixDeco();window.__cafeSave&&window.__cafeSave();const s=SLOTS[drag.i];sparks(s.x,s.y-6)}drag=null;ov.classList.remove('dr');grid();return}
+  ov.addEventListener('pointerup',()=>{if(!drag)return;const k=drag.k;if(k[0]==='t'){if(!drag.ok){S.tlay=Object.assign({},S.tlay||{},{[L]:drag.T0});look();toast('테이블은 초록 자리에만 놓아요 · Solo en verde')}else{mvFixDeco();window.__cafeSave&&window.__cafeSave();const s=SLOTS[drag.i];sparks(s.x,s.y-6);try{obEv('table')}catch(e){}}drag=null;ov.classList.remove('dr');grid();return}
    if(drag.out){/* 방 밖에 놓으면 방에서 빼서 꾸미기 보관함으로 */S.eq[k]=undefined;if(k==='plant')S.pp=null;else delete S.pos[k];room._th='';look(k);toast('방에서 빼서 꾸미기에 넣었어요 · Guardado');window.__cafeSave&&window.__cafeSave()}
    else if(drag.ok===false){if(k==='plant')S.pp=drag.old||null;else if(drag.old)S.pos[k]=drag.old;else delete S.pos[k];toast('여기에는 놓을 수 없어요 · Aquí no se puede');look()}
    else if(drag.ok){cafeFx('clack');window.__cafeSave&&window.__cafeSave();sparks(...(()=>{const e=k==='wall'?room.querySelector('.rk-wall'):k==='kw'?room.querySelector('.rk-kw'):deco[k],r=e.getBoundingClientRect(),R0=room.getBoundingClientRect();return [(r.left+r.width/2-R0.left)/R0.width*100,(r.top+r.height/2-R0.top)/R0.height*100]})())}
@@ -1106,7 +1168,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   sheet.querySelector('.dk-mv').onclick=()=>{sheet.classList.remove('dk');idle();setTimeout(()=>moveMode(true,['wall','kw','door','win'].includes(S.setTab)?'wall':'floor'),60)};
   sheet.querySelectorAll('.dk-c').forEach(e=>e.onclick=()=>{S.setTab=e.dataset.s;decoSheet()});
   sheet.querySelectorAll('.cdots i').forEach(e=>e.onclick=ev=>{ev.stopPropagation();S.own[S.setTab+':'+e.dataset.t]=+e.dataset.c;if(S.eq[S.setTab]===e.dataset.t)look(S.setTab);decoSheet()});
-  sheet.querySelectorAll('.dk-i').forEach(bt=>bt.onclick=()=>{const t=bt.dataset.eq;if(t&&S.eq[k]===t)return;const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t||undefined;look(k);
+  sheet.querySelectorAll('.dk-i').forEach(bt=>bt.onclick=()=>{const t=bt.dataset.eq;if(t&&S.eq[k]===t)return;const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t||undefined;look(k);if(t)try{obEv('deco')}catch(e){}
    const now=THEMES.find(x=>setOn(x.id)&&!before.includes(x.id));if(now)toast(`${now.name} 세트 완성! ${now.set}`);try{cafeFx(t?'clack':'swish')}catch(e){};decoSheet()});
   {/* 12/21 화면 잘림: scrollIntoView는 바깥 틀까지 밀어 올려서 씀 안 함. 종류 줄 안에서만 스크롤 */const r=sheet.querySelector('.dk-c.on'),rl=sheet.querySelector('.dk-rail');if(r&&rl){const t=r.offsetTop-rl.offsetTop,bt=t+r.offsetHeight;if(t<rl.scrollTop)rl.scrollTop=t;else if(bt>rl.scrollTop+rl.clientHeight)rl.scrollTop=bt-rl.clientHeight}}}
  /* 계산대 칸: 열린 것은 바로 고르고, 잠긴 것은 흐리게 + 필요한 기념품 수 */
@@ -1117,7 +1179,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   <div class="dk-empty" style="grid-column:1/-1">여행 기념품 ${sv}개${nx!=null?` · 다음 계산대까지 ${nx-sv}개`:' · 모두 열었어요'}</div></div></div>`;
   sheet.querySelector('.x').onclick=()=>{sheet.classList.remove('dk');idle()};
   sheet.querySelectorAll('.dk-c').forEach(e=>e.onclick=()=>{S.setTab=e.dataset.s;decoSheet()});
-  sheet.querySelectorAll('.dk-i[data-c]').forEach(bt=>bt.onclick=()=>{const c=bt.dataset.c;if(!cashOpen(c)||cur===c)return;S.eq.cash=c;try{kitchen()}catch(e){}try{saveCafe(S)}catch(e){}try{cafeFx('clack')}catch(e){}decoSheet()})}
+  sheet.querySelectorAll('.dk-i[data-c]').forEach(bt=>bt.onclick=()=>{const c=bt.dataset.c;if(!cashOpen(c)||cur===c)return;S.eq.cash=c;try{kitchen()}catch(e){}try{obEv('deco')}catch(e){}try{saveCafe(S)}catch(e){}try{cafeFx('clack')}catch(e){}decoSheet()})}
  function deco_(){const k=S.setTab,mine=Object.keys(S.own).filter(x=>x.startsWith(k+':')).map(x=>x.split(':')[1]);
   return `<button class="mvbtn">✥ 테이블·장식 옮기기<small>테이블 · 화분 · 조명 · 러그 · 벽 장식 · 한글 소품 · Mover</small></button><div class="slotbar">${SLOTK.map(s=>`<span class="sl2 ${s.id===k?'on':''}" data-s="${s.id}"><img src="${XP[s.id]?XIMG(s.id,S.eq[s.id]||'wood'):s.part?RP(partSrc(s.id,S.eq)):s.id==='room'?`a/rt-${S.eq.room||'wood'}.webp`:S.eq[s.id]?fImg(s.id,S.eq[s.id]):s.img}" style="filter:${s.id==='room'||s.part?'none':filt(s.id)||'none'}">${s.name}</span>`).join('')}</div>
   <div class="sets">${THEMES.map(t=>`<span class="${setOn(t.id)?'on':''}" title="${t.set}">${t.name} ${setCount(t.id)}/${SLOTK.length}${setOn(t.id)?' · '+t.set:''}</span>`).join('')}</div>
@@ -1154,7 +1216,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
  const gWait=t=>new Promise(r=>setTimeout(r,t));
  async function gPull(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}if(S.coins<m.p){toast(`코인이 ${m.p-S.coins}개 모자라요 · Te faltan ${m.p-S.coins} monedas`);return}
   if(gPull.busy)return;gPull.busy=1;S.coins-=m.p;hud();bumpCoin();
-  const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own,G0=GG[R0.g];if(!dup)S.own[key]=0;else S.coins+=Math.floor(m.p/2);hud();
+  const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own,G0=GG[R0.g];try{setTimeout(()=>obEv('gacha'),2500)}catch(e){}if(!dup)S.own[key]=0;else S.coins+=Math.floor(m.p/2);hud();
   const o=gOv();o.innerHTML=`<div class="gbig">${gSvg(m)}</div><div class="gcap"><img class="gc0" src="a/cap-${CAPC[m.id]||'peach'}.webp" alt=""><img class="gc1" src="a/cap-open.webp" alt=""></div><div class="gres"></div>`;
   const big=o.querySelector('.gbig'),cp=o.querySelector('.gcap');await gWait(250);big.querySelector('.ghd').classList.add('go');cafeFx('crank');big.querySelector('.gmw').classList.add('shake');
   await gWait(750);cp.classList.add('drop');setTimeout(()=>cafeFx('drop'),250);await gWait(800);cp.classList.remove('drop');cp.style.display='block';cp.classList.add('wig');await gWait(500);
@@ -1169,7 +1231,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
  /* owner 2026-12-21: 소문난 카페(3단계)부터 5번 한꺼번에 뽑기. 값은 5배, 확률·중복 돌려받기는 한 번 뽑기와 같음 */
  async function gPull5(i){const m=GM[i],P=m.p*5;if(m.lock||lvOf()<3)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
   if(gPull.busy)return;gPull.busy=1;S.coins-=P;hud();bumpCoin();
-  const out=[];let back=0;for(let n=0;n<5;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup})}
+  try{setTimeout(()=>obEv('gacha'),2500)}catch(e){}const out=[];let back=0;for(let n=0;n<5;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup})}
   S.coins+=back;hud();const top=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n',GT=GG[top];
   const o=gOv();o.innerHTML=`<div class="gbig">${gSvg(m)}</div><div class="gcap"><img class="gc0" src="a/cap-${CAPC[m.id]||'peach'}.webp" alt=""><img class="gc1" src="a/cap-open.webp" alt=""></div><div class="gres g5"></div>`;
   const big=o.querySelector('.gbig'),cp=o.querySelector('.gcap');await gWait(250);big.querySelector('.ghd').classList.add('go');cafeFx('crank');big.querySelector('.gmw').classList.add('shake');
@@ -1180,7 +1242,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   rs.innerHTML=`<div class="g5l">${out.map((x,n)=>{const G=GG[x.g];return `<div class="g5i" style="animation-delay:${n*.12}s"><div class="g5im" style="background:radial-gradient(circle,${G.r},transparent 70%)">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="g5n">${itNm(x.k,x.t)}</div>${x.dup?'<div class="g5d">이미 있어요</div>':''}</div>`}).join('')}</div><div class="gdup">${back?`겹친 물건은 코인 ${back}개로 돌려받았어요`:''}</div><div class="gact"><button class="gp" data-a="keep">꾸미기에 넣기</button></div>`;
   gPull.busy=0;
   rs.querySelector('button').onclick=()=>{o.classList.remove('on');o.innerHTML='';if(out.some(x=>!x.dup))toast('꾸미기에 넣었어요');hud();shop()}}
- function shop(){sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
+ function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
   <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
   ${S.tab==='뽑기'?gacha_():S.tab==='꾸미기'?deco_():`${S.tab==='오늘의 상점'?`<div class="dayline">매일 6개씩 바뀌어요 <button class="nextday">내일 상점 보기 (시안용)</button></div>`:''}<div class="grid">${items.map(card).join('')}</div>`}`;
@@ -1213,6 +1275,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   ${STAFF.some(d=>d.menu&&S.staff[d.id])?`<div class="spdr"><div class="spdh">오늘의 알바생<i class="esi">Ayudantes</i><small>쉬게 하면 그 음료는 내가 직접 만들어요 · Si descansan, lo preparas tú</small></div><div class="stts">${STAFF.filter(d=>d.menu&&S.staff[d.id]).map(d=>{const n=d.id==='juice'?'다람쥐':'여우',off=(S.stOff||{})[d.id];return `<button class="stt sti ${off?'':'on'}" data-st="${d.id}" data-n="${n}"><img src="a/${d.k}_0.webp" alt=""><span>${n} ${off?'쉬는 중 · Descansa':'일하는 중 · Trabaja'}</span></button>`}).join('')}</div></div>`:''}
   <div class="spdr"><div class="spdh">속도<i class="esi">Velocidad</i><small>빠를수록 코인을 더 받아요 · Más rápido, más monedas</small></div><div class="spds">${SPD.map((v,i)=>`<button class="spd ${curSpd()===i?'on':''} ${spdOK(i)?'':'lk'}" data-i="${i}"><span class="se">${spdOK(i)?v.e:'🔒'}</span><b>${v.k}<i class="esi">${v.es}</i></b><small>코인 ×${v.c}</small></button>`).join('')}</div></div>
   <button class="big">고른 ${S.sel.size}가지로 가게 문 열기</button>`;
+  try{if(obSt()&&!obShow('speed'))sheet.querySelectorAll('.spdr').forEach(e=>{if(e.querySelector('.spd'))e.style.display='none'});if(typeof obSt()==='number'){const bg=sheet.querySelector('.big');if(bg)bg.classList.add('onb-hl');obHide()}}catch(e){}
   sheet.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!spdOK(i)){toast(i===1?'열리는 조건: ★★ 레시피 1개 · Aprende 1 receta ★★':`열리는 조건: ★★ 레시피 ${hard2()}/3 · 서빙 곰 ${S.staff&&S.staff.server?'✓':'✗'} · Recetas ★★ ${hard2()}/3 · Oso ${S.staff&&S.staff.server?'✓':'✗'}`);return}S.spd=i;window.__cafeSave&&window.__cafeSave();sheet.querySelectorAll('.spd').forEach(x=>x.classList.toggle('on',+x.dataset.i===i))});
   sheet.querySelector('.x').onclick=idle;
   sheet.querySelectorAll('.fi[data-id]').forEach(e=>e.onclick=()=>{const m=MENU.find(x=>x.id===e.dataset.id);if(!m.ok){toast('레시피 연구소로 가요 (앱에서 연결)');return}
@@ -1222,7 +1285,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    sheet.querySelector('.big').textContent=`고른 ${S.sel.size}가지로 가게 문 열기`});
   sheet.querySelector('.big').onclick=openShop;
   if(!MENU.some(m=>m.ok&&(m.sk>0||keeper(m)))){const bg=sheet.querySelector('.big'),nw=!MENU.some(m=>m.ok);bg.innerHTML=nw?'레시피를 연구하면 재료가 생겨요 · 연구소로 가기<i class="es">Investiga una receta y tendrás ingredientes.</i>':'재료가 다 떨어졌어요 · 연구소로 가기<i class="es">Sin ingredientes. Ve al laboratorio para hacer más.</i>';bg.onclick=()=>{if(typeof openLab==='function')openLab();else toast('연구소에서 재료를 만들어요 · Prepáralo en el laboratorio')}}}
- function openShop(){sheet.classList.remove('on');try{wkStop();if(tos._wk){tos._wk=0;tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.zIndex=zY(HOME.y)}}catch(e){}S.open=true;S.so=0;S.sk0={};['ju','ck','ca'].forEach(p=>S.sk0[p]=MENU.filter(m=>m.id.startsWith(p)&&m.ok).reduce((s,m)=>s+(m.sk|0),0));S.sid=(S.sid|0)+1;S.arrived=0;S.res=[];S.earnedNow=0;S.big=0;S.guests=[];S.combo=0;S.lost=0;S.waste=0;S.wrongs=[];S.arr=[];S.dt=dayOf((S.day|0)+1);[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});S.spLeft=(S.dt.sp2?2:1)+(lvOf()>=3?1:0);S.specialDone=false;S.hints={juice:(stLv(STAFF[1])||{}).h||0,cookie:(stLv(STAFF[2])||{}).h||0};S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;S.queue=S.retry.splice(0);S.newWrong=[];S.spdB=0;S.rtU={};serving();openCard();sky(0);setTimeout(spawn,3900)}
+ function openShop(){sheet.classList.remove('on');try{obHide();obEv('open');if(S.sel.size>=2)obEv('menu2');if(curSpd()>=1)obEv('speed')}catch(e){}try{wkStop();if(tos._wk){tos._wk=0;tos.style.left=HOME.x+'%';tos.style.top=HOME.y+'%';tos.style.zIndex=zY(HOME.y)}}catch(e){}S.open=true;S.so=0;S.sk0={};['ju','ck','ca'].forEach(p=>S.sk0[p]=MENU.filter(m=>m.id.startsWith(p)&&m.ok).reduce((s,m)=>s+(m.sk|0),0));S.sid=(S.sid|0)+1;S.arrived=0;S.res=[];S.earnedNow=0;S.big=0;S.guests=[];S.combo=0;S.lost=0;S.waste=0;S.wrongs=[];S.arr=[];S.dt=dayOf((S.day|0)+1);[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});S.spLeft=(S.dt.sp2?2:1)+(lvOf()>=3?1:0);S.specialDone=false;S.hints={juice:(stLv(STAFF[1])||{}).h||0,cookie:(stLv(STAFF[2])||{}).h||0};S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;S.queue=S.retry.splice(0);S.newWrong=[];S.spdB=0;S.rtU={};serving();openCard();sky(0);setTimeout(spawn,3900)}
  /* owner 2026-12-20: 진짜 문을 열 때 화면 가운데 오늘의 영업 카드 (영업 N일차 · 날씨 · 예상 손님) */
  /* 12/22 사장님: 오늘의 영업 카드 → 시안 B '위쪽 알림 띠'. 화면을 어둡게 하지 않고, 위에서 내려와 잠깐 보이고 사라짐(누르면 바로 닫힘) */
  function openCard(){const dt=S.dt,no=(S.day|0)+1,es=(()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')!=='ko'}catch(e){return true}})(),o=document.createElement('div');o.className='opc'+(dt.ev?' ev':'');o.setAttribute('data-noi18n','');
@@ -1372,8 +1435,8 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
     if(pk.length<(Q.type==='mc'?1:Q.ans.length)){draw('','',pk.length-1);return}fin()});
    const ab=sheet.querySelector('.ansb');if(ab)ab.onclick=()=>{if(pk.done)return;S.ah=S.day;window.__cafeSave&&window.__cafeSave();pk.length=0;used.clear();(Array.isArray(Q.ans)?Q.ans:Q.type==='mc'?[Q.ans]:[...Q.ans]).forEach(a=>{const i=Q.opts.findIndex((o,j)=>o===a&&!used.has(j));if(i>=0)used.add(i);pk.push(a)});g.hint=1;pk.shown=1;fin()};
    function fin(){g.solved=1;{const bb=g.el.querySelector('.bub');bb&&bb.classList.add('sv')}g.qdone=1;pk.done=true;const ok=pk.join('')===Q.ans;g.Q=Q;if(!ok){const d=stOf(g.m),L=stLv(d);S.rtU=S.rtU||{};if(L&&L.rt&&!S.rtU[d.id]&&!pk.shown){S.rtU[d.id]=1;g.qdone=0;pk.done=false;g.solved=0;{const bb=g.el.querySelector('.bub');bb&&bb.classList.remove('sv')}pk.length=0;used.clear();draw(`${d.id==='juice'?'다람쥐':'여우'}가 한 번 더 기회를 줬어요! · ¡Otra oportunidad!`,'no');return}}if(!ok)wrongRec(g,Q,pk,0);
-    cafeFx(ok?'ok':'no');if(ok&&S.combo>=1)setTimeout(()=>cafeFx('combo'),380);draw(ok?'맞아요! 토순이가 만들어요':`아쉬워요. 정답은 ${Q.ans}`+(wastes(g)?' · 재료 1개를 버렸어요 (Perdiste 1 ingrediente)':''),ok?'ok':'no',pk.length-1);if(!ok)lose(g);S.combo=ok?S.combo+1:0;showCombo();serving();if(ok){const sh=STAFF.find(d=>d.menu&&g.m.id.startsWith(d.menu));if(sh)pose(sh.id,2,1400)}setTimeout(()=>{sheet.classList.remove('on','qzs');ok?(g.m2&&!g.got1?next1(g):make(g)):leave(g,false)},ok?(pk.shown?1600:800):1700)}}
-  S.cur=g;g.qdone=0;if(/dbg/.test(location.search))window.__q=Q;g.onTimeout=()=>{if(g.qdone)return;g.qdone=1;pk.done=true;g.solved=1;{const bb=g.el.querySelector('.bub');bb&&bb.classList.add('sv')}g.Q=Q;wrongRec(g,Q,pk,1);cafeFx('no');draw('시간이 다 됐어요 · ¡Se acabó el tiempo!','no');lose(g);S.combo=0;showCombo();serving();setTimeout(()=>{sheet.classList.remove('on','qzs');leave(g,false)},1500)};
+    cafeFx(ok?'ok':'no');if(ok&&S.combo>=1)setTimeout(()=>cafeFx('combo'),380);draw(ok?'맞아요! 토순이가 만들어요':`아쉬워요. 정답은 ${Q.ans}`+(wastes(g)?' · 재료 1개를 버렸어요 (Perdiste 1 ingrediente)':''),ok?'ok':'no',pk.length-1);if(!ok)lose(g);S.combo=ok?S.combo+1:0;showCombo();try{if(ok){obEv('ok1');if(S.combo>=3)obEv('combo3');if(typeof todayMenuId==='function'&&g.m&&g.m.id===todayMenuId()){const o=obGet();o.c.td=(o.c.td|0)+1;jset('yoolmi-cafe-onb',o);if(o.c.td>=2)obEv('today2')}}else obSay(['괜찮아요! 다음 손님에서 다시 해요','¡Tranquilo! Sigue con el siguiente.'],'think',2400)}catch(e){}serving();if(ok){const sh=STAFF.find(d=>d.menu&&g.m.id.startsWith(d.menu));if(sh)pose(sh.id,2,1400)}setTimeout(()=>{sheet.classList.remove('on','qzs');ok?(g.m2&&!g.got1?next1(g):make(g)):leave(g,false)},ok?(pk.shown?1600:800):1700)}}
+  S.cur=g;g.qdone=0;if(/dbg/.test(location.search))window.__q=Q;g.onTimeout=()=>{if(g.qdone)return;g.qdone=1;pk.done=true;g.solved=1;{const bb=g.el.querySelector('.bub');bb&&bb.classList.add('sv')}g.Q=Q;wrongRec(g,Q,pk,1);cafeFx('no');try{obSay(['괜찮아요! 다음 손님은 조금 빨리!','¡Un poco más rápido!'],'think',2400)}catch(e){}draw('시간이 다 됐어요 · ¡Se acabó el tiempo!','no');lose(g);S.combo=0;showCombo();serving();setTimeout(()=>{sheet.classList.remove('on','qzs');leave(g,false)},1500)};
   draw();if(Q.listen)setTimeout(()=>sayKo(Q.listen),350)}
  function next1(g){try{rummage(0);tos.querySelector('img').src=tSrc('idle')}catch(e){}g.got1=1;g.solved=0;{const bb=g.el.querySelector('.bub');bb&&bb.classList.remove('sv')}if(!g.yo)S.spdB=(S.spdB||0)+basePrice(g)-base0(g);g.p1=price(g);use(g.m);g.m=g.m2;g.m2=null;g.Q=null;S.busy=false;const b=g.el.querySelector('.bub');if(b){const i=b.querySelector('img');i&&i.remove();const m2=b.querySelector('.m2');m2&&m2.classList.remove('m2')}
   talk(g,['하나 더 주세요!','¡Y otro, por favor!']);setTimeout(()=>order(g),700)}
@@ -1422,7 +1485,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
   setTimeout(()=>{e.style.transition='height .18s ease';e.style.height=CH+'%';swapImg(e,`a/${k}_0.webp`,140)},540);
   setTimeout(()=>{e.style.transition='';done()},720)}
  function walkOut(g){const go=()=>walkPts(g.el,g.G.k,[...gRoute(S.exp,g.seat&&g.seat.ap?g.seat.ap:[parseFloat(g.el.style.left),parseFloat(g.el.style.top)]).slice(0,3).reverse(),[DOOR.x,DOOR.y]],()=>{g.el.remove();S.guests=S.guests.filter(x=>x!==g);if(S.arrived>=nGuests()&&!S.guests.length)settle()});if(g.seat&&g.seat.ap)standUp(g,g.yo?()=>{/* 율미 선생님은 손 흔들고 나감 */g.el.querySelector('img').src='a/ym_wave.webp';talk(g,['또 만나요!','¡Hasta pronto!']);setTimeout(go,1100)}:go);else{g.el.style.height=CH+'%';go()}}
- function settle(early){S.open=false;S.paused=false;if(!early)S.day++;if(!early)wmAdd('biz');root.classList.remove('playing');const n=S.so?Math.max(1,S.res.length):nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
+ function settle(early){S.open=false;S.paused=false;if(!early)S.day++;try{if(!early){const st0=obSt(),n0=S.so?Math.max(1,S.res.length):nGuests(),ok0=S.res.filter(x=>x==='ok').length;setTimeout(()=>{try{const had1=st0===1&&(ok0>0||!!obGet().m.ok1);obEv('close');if(ok0>=n0)obEv('perfect');if(st0===1&&!had1)setTimeout(()=>obSay(['괜찮아요! 다음 영업에서 한 번 더 해 봐요','¡Otra vez mañana!'],'think',3200),400)}catch(e){}},2600)}}catch(e){}if(!early)wmAdd('biz');root.classList.remove('playing');const n=S.so?Math.max(1,S.res.length):nGuests(),ok=S.res.filter(x=>x==='ok').length,st=ok===n?3:ok>=n-1?2:ok>=Math.ceil(n/2)?1:0;sheet.classList.add('on');
   /* owner 2026-12-20 영업 결과 애니: 영수증이 내려오고 → 손님 도장 → 코인 세기 → 별. 누르면 건너뜀. 틀린 문제 다시 보기 */
   const A=(S.arr||[]).filter(Boolean),W=S.wrongs||[],T0=600,FD=260,tF=T0+A.length*FD+200,tC=tF+900;
   sheet.innerHTML=`<div class="shd"><h3>${early?'오늘 영업을 일찍 끝냈어요<i class="es">Cerraste el café antes de tiempo</i>':S.so?'재료가 다 떨어져서 영업을 마감했어요<i class="es">Se acabaron los ingredientes</i>':'오늘의 영업 결과<i class="es">Resultados de hoy</i>'}</h3></div>

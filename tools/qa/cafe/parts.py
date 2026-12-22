@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*',lambda r:r.abort() if not r.request.url.startswith('file:') else r.continue_())
     pg.goto('file://'+root+'/Cafe.dc.html');pg.wait_for_timeout(500)
-    pg.evaluate("()=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:900,exp:1,tables:[1,1,1],own:{'room:wood':0,'door:hanok':0,'win:berry':0,'wall:winter':0,'door:wood':0},eq:{room:'wood',door:'hanok',win:'berry',wall:'winter'}}))}")
+    pg.evaluate("()=>{localStorage.setItem('yoolmi-lang','ko');localStorage.setItem('yoolmi-cafe-onb',JSON.stringify({st:'done'}));localStorage.setItem('yoolmi-cls','GE');localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:900,exp:1,tables:[1,1,1],own:{'room:wood':0,'door:hanok':0,'win:berry':0,'wall:winter':0,'door:wood':0},eq:{room:'wood',door:'hanok',win:'berry',wall:'winter'}}))}")
     pg.reload();pg.wait_for_timeout(5000);pg.screenshot(path=os.path.join(OUT,'parts-room.png'))
     pg.evaluate("()=>{const b=[...document.querySelectorAll('button,div,span')].find(e=>e.innerText&&e.innerText.trim()==='상점');b&&b.click()}");pg.wait_for_timeout(800)
     pg.evaluate("()=>{const b=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.innerText&&e.innerText.trim()==='꾸미기');b&&b.click()}");pg.wait_for_timeout(500)
