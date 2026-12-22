@@ -43,6 +43,7 @@ function rpc(name, a) {
   }
   if (name === 'save_state_v3') { const res = rpc('save_state_v2', a); DB.cafe = Math.max(0, DB.cafe + (a.p_cafe_delta || 0) + DB.cafeGrant); DB.cafeGrant = 0; res.data.cafe_coins = DB.cafe; return res; }
   if (name === 'save_state') return { error: { message: 'old save_state must not be used' } };
+  if (name === 'reset_or_delete_my_account') { DB.deleted = true; DB.state = null; DB.carrots = 0; return { data: { ok: true, mode: 'deleted' } }; }
   if (name === 'delete_my_account') { DB.deleted = true; DB.state = null; DB.carrots = 0; return { data: null }; }
   if (name === 'log_client_error') { DB.errors.push(a.p_msg); return { data: null }; }
   return { error: { message: 'unknown rpc ' + name } };
