@@ -987,7 +987,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   area.innerHTML=statsCard()+(0?`<div class="card"><div class="ct">오늘 올 손님</div><div class="odds">${[0,1,2].map(i=>`<div class="od ${i==2?'big':''}"><img src="a/${TIERK[i]}_0.webp"><b>${Math.round(odds()[i]*100)}%</b><span>${TIERN[i]} ${[3,5,10][i]}코인</span></div>`).join('')}</div></div>`:'')+
    `<div class="dock"><button class="btn" data-a="lab">${SVG.lab}<span>레시피 연구소</span></button><button class="btn" data-a="deco">${SVG.deco}<span>꾸미기</span></button><button class="btn" data-a="shop">${SVG.shop}<span>상점</span></button><button class="btn main" data-a="menu">영업 시작</button></div>`;
   area.querySelector('[data-a=lab]').onclick=()=>toast('레시피 연구소로 가요 (앱에서 연결)');
-  area.querySelector('[data-a=shop]').onclick=shop;area.querySelector('[data-a=deco]').onclick=decoSheet;area.querySelector('[data-a=menu]').onclick=menu;try{obDerived();obApply()}catch(e){}}
+  area.querySelector('[data-a=shop]').onclick=shop;area.querySelector('[data-a=deco]').onclick=decoSheet;area.querySelector('[data-a=menu]').onclick=menu;try{obDerived();obApply()}catch(e){}try{obGrown()}catch(e){}}
  /* ===== 12/22 사장님: 카페 온보딩 — 바리스타 토순이의 영업 수업(1~5일차, 시안 A) =====
     단계: 'lab'(레시피 없음 → 연구소로) → 1~5(그날 미션 3개를 다 해야 다음 단계) → 'done'. 저장: yoolmi-cafe-onb {st,m,c}
     실수·중간 이탈: 끝낸 미션·받은 코인은 바로 저장, 단계는 미션 기준이라 다시 들어오면 그 단계부터. 1일차는 손님 2명. */
@@ -1036,6 +1036,8 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   area.querySelectorAll('.onb-hl').forEach(e=>e.classList.remove('onb-hl'));if(clsb)clsb.classList.remove('onb-hl');
   const tg=hl==='street'?clsb:area.querySelector(`[data-a=${hl}]`);if(tg)tg.classList.add('onb-hl');obIdleSay()}
  window.__obEv=(id)=>{try{obEv(id)}catch(e){}};
+ function obGrown(){/* 12/22 자라면서 열리는 것 (바리스타 토순이) */const HO=window.HLOnb;if(!HO||!HO.grown||S.open)return;try{if(obSt())return}catch(e){}let lv=0,g=false;try{lv=(JSON.parse(localStorage.getItem('yoolmi-level')||'{}')||{}).level||0;g=localStorage.getItem('yoolmi-grad-LH')==='1'}catch(e){}
+HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친구가 여기서 일하고 싶대요!\n계산을 맡겨 볼까요?',e:'¡Oh, alguien quiere trabajar aquí!\n¿Le dejamos la caja?'},{c:'bar',p:'point',k:'상점의 직원 칸에서 고용할 수 있어요.\n손님을 더 빨리 받을 수 있어요.',e:'Contrátalo en la tienda, en Personal.\nAtenderás más rápido.'}]},{id:'cafe-expand1',when:()=>lv>=1,steps:[{c:'bar',p:'joy',k:'축하해요, 이제 가게를 넓힐 수 있어요!\n자리가 늘면 손님도 늘어요.',e:'¡Felicidades! Ya puedes ampliar el local.\nMás mesas, más clientes.'}]},{id:'cafe-expand2',when:()=>lv>=2,steps:[{c:'bar',p:'joy',k:'소문난 카페가 될 수 있어요!\n이제 한 번에 5개 뽑기도 할 수 있어요. 오늘 장사도 맛있게!',e:'¡Tu café puede ser famoso!\nYa puedes sacar 5 de una vez.'}]}])}
  function serving(){const n=nGuests(),A=S.arr||[],done=A.filter(x=>x&&x.r).length;root.classList.toggle('playing',!!S.open);{const gl=$('.gleft');if(gl)gl.innerHTML=`${SPD[curSpd()].e} 남은 손님 <b>${Math.max(0,n-done)}</b>명<i class="esi">quedan</i>`}
   area.innerHTML=`<div class="card sv"><div class="svtop"><div><div class="svl">${S.helping?'친구 카페 도와주기 · '+String(S.helping.nm||'').replace(/[<>&"]/g,''):'영업 중 · '+(S.dt?S.dt.n:'')}</div><div class="svn"><b>${done}</b> / ${n}명 서빙</div></div><div class="svc"><span class="cc"></span>+${S.earnedNow||0}${S.lost?`<small>-${S.lost}</small>`:''}</div></div>
    <div class="faces">${Array.from({length:n},(_,i)=>{const a=A[i];return a?`<span class="fc ${a.r||'wait'}"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}">${a.r==='ok'?'<i>✓</i>':a.r==='no'?'<i>✕</i>':''}</span>`:`<span class="fc empty"></span>`}).join('')}</div>
