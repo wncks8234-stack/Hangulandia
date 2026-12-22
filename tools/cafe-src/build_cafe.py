@@ -349,7 +349,7 @@ ljs = rep(ljs, "const hud=`<div class=\"hud\"><span class=\"b\">‹</span>",
 ljs = ljs.replace("  P.querySelectorAll('.cell').forEach(", "  $('#lbk').onclick=()=>closeLab();\n  P.querySelectorAll('.cell').forEach(")
 # persist after every finished round / spend
 ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[r.d],r.stock+add);saveRec();")
-# 12/22 온보딩: 첫 레시피(당근 주스) 연구는 선배가 당근을 대신 냄, 마스터하면 "카페로 가요!"
+# 12/22 온보딩: 첫 레시피(당근 주스) 연구는 바리스타 토순이가 당근을 대신 냄, 마스터하면 "카페로 가요!"
 ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r))&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
 ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
 ljs = rep(ljs, "<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>", "${master&&window.__onbMaster&&window.__onbMaster()?`<button class=\"go onbgo\">${T('카페로 가요!','¡Al café!')}</button>`:`<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>`}")
