@@ -564,6 +564,14 @@
 [
 "^여행 엽서 (\\d+)장 · 모두 받았어요$",
 "$1 postales · ¡todos los fondos!"
+],
+[
+"^새 노래가 생겼어요: 「(.+)」 · 꾸미기 › 음악$",
+"Nueva canción · Decorar › Ambiente › Música"
+],
+[
+"^(.+)로 넓힐 수 있어요! 상점 › 매장$",
+"¡Ya puedes agrandar tu café! Tienda › Local"
 ]
 ]
 }
