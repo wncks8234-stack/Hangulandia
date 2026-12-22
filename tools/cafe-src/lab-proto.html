@@ -1323,16 +1323,27 @@ const GPOOL={ju:['crane','scan','pipe','catch','dict','dial'],ck:['pipe','swap',
 const GP=r=>GPOOL[r.k].filter(g=>!((g==='dial'&&r.k==='ju')||(g==='dict'&&r.k==='ck'))||r.d>=2);
 const GNAME={swap:['바뀐 재료 찾기','Pieza cambiada'],dict:['받아쓰기','Dictado'],dial:['다이얼 금고','Caja fuerte'],fix:['문장 수리공','Repara la frase'],crane:['조립 크레인','Grúa'],scan:['스캐너 레버','Escáner'],pipe:['파이프 연결','Tuberías'],catch:['컨베이어 캐치','Cinta'],stack:['케이크 층 쌓기','Pisos del pastel'],train:['시험관 줄 세우기','Tubos de ensayo']};
 const GHOW={swap:['뜻과 다르게 바뀐 조각을 찾아 눌러요. 그다음 맞는 조각으로 바꿔요','Toca la pieza cambiada y cámbiala por la buena'],dict:['소리만 듣고 자판을 눌러 써요','Escucha y escribe con el teclado'],dial:['소리를 듣고 다이얼을 돌려 맞는 글자에서 열어요','Escucha, gira el dial y abre'],fix:['문장에서 고장 난 조각을 찾아 고쳐요','Busca la pieza rota y arréglala'],crane:['떠다니는 조각을 눌러 순서대로 틀에 넣어요','Toca las piezas en orden'],scan:['소리만 들어요. 맞는 조각이 창에 오면 레버!','Escucha. ¡Palanca cuando la pieza esté en la ventana!'],pipe:['왼쪽을 눌러 짝인 오른쪽까지 끌어요','Arrastra de izquierda a su pareja'],catch:['다음 조각이 지나갈 때 눌러 잡아요','Toca la siguiente pieza cuando pase'],stack:['동사 층 위에 나머지 층을 알맞은 자리에 끼워요','Coloca cada piso en su lugar'],train:['문장 앞부터 시험관에 차례로 넣어요','Pon las piezas en los tubos, en orden']};
-const SWAPV={0:4,4:0,8:13,13:8,1:5,5:1,2:6,6:2,12:17,17:12,18:20,20:18};
+const SWAPV={0:4,4:0,8:13,13:8,1:0,5:4,3:2,7:6,10:9,15:14,11:16,2:6,6:2,12:17,17:12,18:20,20:18};/* 12/22 사장님: 해/헤·예/얘처럼 소리가 같은 짝은 가짜 조각으로 안 씀 */
 function sylAlt(c){const n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;const L=Math.floor(n/588),V=Math.floor(n%588/28),T=n%28;const v2=SWAPV[V];if(v2==null)return String.fromCharCode(0xAC00+L*588+((V+1)%21)*28+T);return String.fromCharCode(0xAC00+L*588+v2*28+T)}
 const isHan=w=>/^[가-힣]{2,4}$/.test(w);
 function diaWords(){try{const a=JSON.parse(localStorage.getItem('yoolmi-dia-words')||'[]')||[];return a.filter(x=>Array.isArray(x)&&isHan(String(x[0]))&&x[1])}catch(e){return []}}
 function multisetMinus(a,b){const c=a.slice();b.forEach(x=>{const i=c.indexOf(x);if(i>=0)c.splice(i,1)});return c}
 /* 문제 하나: {ko, es, p:[조각], d:[가짜], au:소리, see:보여줄 글자, ex} */
+/* 12/22 사장님: 조립 크레인 조각이 4개뿐이라 허전 → 가짜 조각을 더해 7~9개. 소리가 같은 짝(ㅐ/ㅔ·ㅒ/ㅖ·ㅙ/ㅞ/ㅚ)은 넣지 않음 */
+const CONFV=[['ㅐ','ㅔ'],['ㅒ','ㅖ'],['ㅙ','ㅞ','ㅚ']];
+const confV=(a,b)=>a!==b&&CONFV.some(g=>g.includes(a)&&g.includes(b));
+const sylLVT=c=>{const n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;return [Math.floor(n/588),Math.floor(n%588/28),n%28]};
+const VJ='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const confS=(a,b)=>{const x=sylLVT(a),y=sylLVT(b);return !!(x&&y&&a!==b&&x[0]===y[0]&&x[2]===y[2]&&confV(VJ[x[1]],VJ[y[1]]))};
+function craneExtra(r,it){const have=[...it.p,...it.d],want=Math.max(0,(r.k==='ca'?6:8)-have.length),out=[];if(!want)return out;
+ const bad=t=>have.includes(t)||out.includes(t)||it.p.some(p=>confV(p,t)||confS(p,t));
+ if(r.k==='ju'){const C='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ',V=r.d===1?'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ':'ㅏㅓㅗㅜㅡㅣㅐㅘㅝㅟㅢ';for(let i=0;i<40&&out.length<want;i++){const src=i%2?V:C,t=src[Math.floor(Math.random()*src.length)];if(!bad(t))out.push(t)}return out}
+ if(r.k==='ck'){for(let i=0;i<40&&out.length<want;i++){const b=it.p[Math.floor(Math.random()*it.p.length)],x=sylLVT(b);if(!x)continue;const L2=Math.floor(Math.random()*19),c=String.fromCharCode(0xAC00+(i%2?L2:x[0])*588+(i%2?x[1]:[0,4,8,13,18,20][Math.floor(Math.random()*6)])*28+x[2]);if(!bad(c))out.push(c)}return out}
+ return out}
 function gItem(r){const k=r.k,d=r.d;
- if(k==='ju'){const x=drawFrom(d===1?'juE':'juH');return {ko:x[0],p:x[1],d:multisetMinus(x[2],x[1]),au:x[0],see:x[3]==='see'?x[0]:''}}
+ if(k==='ju'){const x=drawFrom(d===1?'juE':'juH');return {ko:x[0],p:x[1],d:multisetMinus(x[2],x[1]).filter(t=>!x[1].some(p=>confV(p,t))),au:x[0],see:x[3]==='see'?x[0]:''}}
  if(k==='ck'){if(d===1){const W=diaWords();if(W.length>=4){const w=W[Math.floor(Math.random()*W.length)],sy=[...w[0]];const ds=[];shuf(sy).forEach(c=>{const a=sylAlt(c);if(a&&ds.length<2&&!sy.includes(a)&&!ds.includes(a))ds.push(a)});return {ko:w[0],es:String(w[1]),p:sy,d:ds,au:w[0]}}}
-  const x=drawFrom(d===1?'ckE':(Math.random()<.5?'ckE':'ckH'));return {ko:x[1].join(''),es:x[0],p:x[1],d:x[2],au:x[1].join('')}}
+  const x=drawFrom(d===1?'ckE':(Math.random()<.5?'ckE':'ckH'));return {ko:x[1].join(''),es:x[0],p:x[1],d:x[2].filter(t=>!x[1].some(p=>confS(p,t))),au:x[1].join('')}}
  const x=drawFrom(d===1?'caE':'caH');
  /* 케이크: 조사(+이)는 앞 낱말에 붙여 한 조각으로. 가짜 조사는 문장 속 낱말에 잘못 붙인 조각으로 (owner 2026-12-14) */
  const p=[];x[1].forEach(c=>{if(c[0]==='+'&&p.length)p[p.length-1]+=c.slice(1);else p.push(c[0]==='+'?c.slice(1):c)});
@@ -1374,7 +1385,7 @@ function quiz(r){if(isHid(r))return quizH(r);const sh=$('.sheet'),res=[];let n=0
   sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false});try{hlSfx&&hlSfx('swish')}catch(e){}
   const strips=[...sh.querySelectorAll('.lgrs')];strips.forEach((st,i)=>{/* 더 천천히 (owner 2026-12-17): 1.8초·2.5초·3.3초에 차례로 멈춤, 마지막 칸은 더 뜸 들임 */const d=[1800,2500,3300][i];st.animate([{transform:'translateY(0)'},{transform:`translateY(-${24*RH}px)`}],{duration:d,easing:i===2?'cubic-bezier(.1,.75,.15,1)':'cubic-bezier(.15,.65,.25,1)',fill:'forwards'});setTimeout(()=>{st.parentNode.classList.add('stop');if((GSTAR[seq[i]]||1)>=3)st.parentNode.classList.add('hard');{const z=sh.querySelectorAll('.lgss span')[i];if(z)z.classList.add('on')}try{hlSfx&&hlSfx('pop')}catch(e){}},d)});
   setTimeout(()=>{if(!alive)return;const nm=sh.querySelector('.lgsn');if(lucky){S.carrots+=cost(r);{const pl=$('.cpill');if(pl){pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump')}}sh.querySelector('.lgsw').classList.add('lucky');nm.innerHTML=`${T('777 보너스!','¡Bonus 777!')} <img src="a/v-carrot.webp" alt="">+${cost(r)}`;try{hlSfx&&hlSfx('coin')}catch(e){}}else if(seq.some(g=>(GSTAR[g]||1)>=3)){nm.classList.add('hard');nm.textContent=T('어려운 실험이 나왔어요! 맞히면 보너스','¡Reto difícil! Bonus si aciertas')}else nm.textContent=seq.map(g=>GNAME[g][ko?0:1]).join(' · ');setTimeout(()=>{if(alive)next()},lucky?2200:seq.some(g=>(GSTAR[g]||1)>=3)?1900:1300)},3400)}
- function next(){if(!alive)return;if(n>=3){finish(r,res);return}const g=seq[n];frame(g);let it=g==='pipe'?null:gItem(r);if(g==='crane'&&r.k==='ca'){for(let t=0;t<20&&it.p.length>4;t++)it=gItem(r)}
+ function next(){if(!alive)return;if(n>=3){finish(r,res);return}const g=seq[n];frame(g);let it=g==='pipe'?null:gItem(r);if(g==='crane'&&r.k==='ca'){for(let t=0;t<20&&it.p.length>4;t++)it=gItem(r)}/* 12/22 사장님: 소리만 듣고 푸는 게임은 녹음이 있는 문제로 (기기 음성은 불분명) */if(it&&window.hlKoHas&&(g==='scan'||g==='dict'||(g==='catch'&&r.k==='ju'))){for(let t=0;t<25&&!window.hlKoHas(it.au);t++)it=gItem(r)}
   const done=(ok,show)=>{if(!alive||sh.dataset.end)return;sh.dataset.end=1;{const st0=$('#lgst');if(st0)st0.style.pointerEvents='none'}res.push(ok?'ok':'no');make(r,ok);try{hlSfx&&hlSfx(ok?'ok':'no')}catch(e){}
    const d=sh.querySelectorAll('.lghd .dots i')[n];if(d)d.className=ok?'ok':'no';
    const s=show||it;if(s&&s.au)setTimeout(()=>say(s.au),250);
@@ -1406,7 +1417,7 @@ function dialOpts(s){const n=s.charCodeAt(0)-0xAC00;if(n<0||n>11171)return [s];c
 function lgFit(el){if(!el)return;el.style.transform='';const p=el.parentNode;if(!p)return;const v=Math.min(1,p.clientWidth/Math.max(1,el.offsetWidth),p.clientHeight/Math.max(1,el.offsetHeight));if(v<1){el.style.transformOrigin='50% 100%';el.style.transform=`scale(${v})`}}
 const GAMES={
  crane(r,it,done){tgt(it);slots(it.p.length,r.k!=='ju');if(!it.see)setTimeout(()=>say(it.au),350);let k=0,miss=0;const st=$('#lgst'),W=st.clientWidth,H=st.clientHeight;st.classList.add('liq');
-  const parts=shuf([...it.p,...it.d]);const cols=Math.max(2,Math.min(4,Math.floor(W/90)));const top0=st.closest('.st-cap')?86:14;
+  const parts=shuf([...it.p,...it.d,...craneExtra(r,it)]);const cols=Math.max(2,Math.min(4,Math.floor(W/90)));const top0=st.closest('.st-cap')?86:14;
   const C3=3,R3=Math.max(2,Math.ceil(parts.length/C3)),cells=shuf(Array.from({length:C3*R3},(_,j)=>j));parts.forEach((t,i)=>{const e=piece(t,'float'),c=cells[i],cx=c%C3,cy=Math.floor(c/C3);e.style.left=Math.max(6,Math.min(W-70,(cx+.5)*(W/C3)-32+(Math.random()-.5)*24))+'px';e.style.top=Math.max(top0,Math.min(H-66,top0+(cy+.5)*((H-top0-20)/R3)-28+(Math.random()-.5)*24))+'px';e.style.animationDelay=(-Math.random()*2)+'s';st.appendChild(e);
    e.onclick=()=>{if(e.dataset.u)return;if(t===it.p[k]){e.dataset.u=1;e.classList.add('got');fillSlot(k,t);k++;if(k===it.p.length)done(miss<2)}else{shake(e);miss++;msg(miss>=2?(LKO()?'두 번 틀렸어요':'Dos fallos'):(LKO()?'순서가 아니에요':'No es esa'),'no');if(miss>=2)done(false)}}})},
  catch(r,it,done){tgt(it,r.k==='ju'?'audio':'');slots(it.p.length,r.k!=='ju');if(r.k==='ju')setTimeout(()=>say(it.au),350);let k=0,miss=0,last=0,sp0=0,seq=0,raf=0,items=[];const st=$('#lgst');
@@ -1425,13 +1436,13 @@ const GAMES={
    else{miss++;if(hit)shake(hit.e);msg(hit?(LKO()?'들은 조각이 아니에요':'No es esa'):(LKO()?'창 안에 조각이 없어요':'No hay pieza'),'no');if(miss>=3){cancelAnimationFrame(raf);done(false)}}};
   const tick=ts=>{if(!last)last=ts;const dt=(ts-last)/1000;last=ts;items.forEach(o=>{o.x-=sp*dt;o.e.style.left=o.x+'px'});items=items.filter(o=>{if(o.x<-160){o.e.remove();return false}return true});
    if(!sp0||ts-sp0>gap){sp0=ts;spawn()}if(ts-t0>45000){done(false);return}if(k<it.p.length&&$('#lgst')===st)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)},
- pipe(r,_,done){const ko=LKO(),k=r.k;const its=[];let g=0;while(its.length<4&&g++<40){const x=gItem(r);if(!its.some(y=>y.ko===x.ko))its.push(x)}
+ pipe(r,_,done){const ko=LKO(),k=r.k;const its=[];let g=0;while(its.length<4&&g++<60){const x=gItem(r);if(k==='ju'&&window.hlKoHas&&g<45&&!window.hlKoHas(x.au))continue;if(!its.some(y=>y.ko===x.ko))its.push(x)}
   const L=its.slice(0,3),Rt=shuf(its);$('#lgsl').remove();window.__lgCur={g:'pipe',L};const pT=setTimeout(()=>{if(got<3)done(false,{ko:L.map(z=>z.ko+(z.es?'='+z.es:'')).join(' · ')})},60000);
   $('#lgt').innerHTML=`<div class="es">${k==='ju'?(ko?'글자와 소리를 이어요':'Une letra y sonido'):(ko?'단어와 뜻을 이어요':'Une palabra y significado')}<small>${k==='ju'?(ko?'오른쪽 🔊을 눌러 들어 봐요 · 하나는 짝이 없어요':'Toca 🔊 para oír · uno sobra'):(ko?'오른쪽 하나는 짝이 없어요':'Uno de la derecha sobra')}</small></div>`;
   const st=$('#lgst');st.innerHTML='<svg class="lgsv"></svg>'+L.map((x,i)=>`<div class="lgp w nd" data-s="L" data-i="${i}" style="left:8px;top:${Math.max(4,(i+.5)*(st.clientHeight-8)/3-30)}px">${k==='ju'?x.ko:x.ko}</div>`).join('')+Rt.map((x,i)=>`<div class="lgp w nd" data-s="R" data-k="${x.ko}" style="right:8px;top:${Math.max(4,(i+.5)*(st.clientHeight-8)/4-30)}px">${k==='ju'?'🔊':x.es}</div>`).join('');
   const sv=st.querySelector('.lgsv'),sc=labScale();let got=0,miss=0;const B=()=>st.getBoundingClientRect();
   const ctr=(e,side)=>{const a=e.getBoundingClientRect(),b=B();return [((side==='L'?a.right:a.left)-b.left)/sc,(a.top-b.top+a.height/2)/sc]};
-  st.querySelectorAll('.nd[data-s=R]').forEach(e=>{if(k==='ju')e.addEventListener('click',()=>say(e.dataset.k))/* 12/22 아이폰: 터치를 뗄 때 재생해야 소리가 막히지 않음 */});
+  st.querySelectorAll('.nd[data-s=R]').forEach(e=>{if(k!=='ju')return;let lt=0;const pl=()=>{const n=Date.now();if(n-lt<400)return;lt=n;say(e.dataset.k)};/* 12/22 사장님: 아이폰에서 선 연결 소리가 가끔 안 남 → 손을 뗄 때(pointerup·touchend) 바로 재생, click은 예비 */e.addEventListener('pointerup',pl);e.addEventListener('touchend',pl,{passive:true});e.addEventListener('click',pl)});
   st.querySelectorAll('.nd[data-s=L]').forEach(e=>{let ln=null;const x=L[+e.dataset.i];
    e.onpointerdown=v=>{if(e.dataset.u)return;try{e.setPointerCapture(v.pointerId)}catch(z){}const [x1,y1]=ctr(e,'L');ln=document.createElementNS('http://www.w3.org/2000/svg','line');[['x1',x1],['y1',y1],['x2',x1],['y2',y1]].forEach(([a,b])=>ln.setAttribute(a,b));ln.setAttribute('class','lgln');sv.appendChild(ln)};
    e.onpointermove=v=>{if(!ln)return;const b=B();ln.setAttribute('x2',(v.clientX-b.left)/sc);ln.setAttribute('y2',(v.clientY-b.top)/sc)};

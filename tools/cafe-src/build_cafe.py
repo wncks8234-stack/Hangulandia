@@ -68,6 +68,55 @@ _jE,_jH=_ju_gen()
 for _k,_new in (('juE',_jE),('juH',_jH)):
     _have={x[0] for x in QB[_k]}
     QB[_k]=QB[_k]+[x for x in _new if x[0] not in _have][:max(0,150-len(QB[_k]))]
+# 12/22 사장님: 해/헤 · 예/얘처럼 소리가 같은 짝은 한 문제에 같이 넣지 않음 (카페·연구소 가짜 조각)
+def _deconf():
+    VJ='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'; G=[set('ㅐㅔ'),set('ㅒㅖ'),set('ㅙㅞㅚ')]
+    SAFE={'ㅐ':'ㅏ','ㅔ':'ㅓ','ㅒ':'ㅑ','ㅖ':'ㅕ','ㅙ':'ㅘ','ㅞ':'ㅝ','ㅚ':'ㅟ'}
+    cv=lambda a,b:a!=b and any(a in g and b in g for g in G)
+    def lvt(c):
+        n=ord(c)-0xAC00
+        return (n//588,n%588//28,n%28) if 0<=n<=11171 else None
+    def cs(a,b):
+        x,y=lvt(a) if len(a)==1 else None, lvt(b) if len(b)==1 else None
+        return bool(x and y and a!=b and x[0]==y[0] and x[2]==y[2] and cv(VJ[x[1]],VJ[y[1]]))
+    n=0
+    for k in ('juE','juH','juX'):
+        for row in QB.get(k,[]):
+            parts=row[1]; tiles=row[2]; out=[]
+            for t in tiles:
+                if t not in parts and any(cv(p,t) for p in parts):
+                    t2=SAFE.get(t)
+                    n+=1
+                    if t2 and t2 not in parts and t2 not in out and t2 not in tiles: out.append(t2)
+                    continue
+                out.append(t)
+            row[2]=out
+    for k in ('ckE','ckH'):
+        for row in QB.get(k,[]):
+            parts=row[1]; ds=[]
+            for d in row[2]:
+                if any(cs(p,d) for p in parts):
+                    x=lvt(d); n+=1
+                    v2=SAFE.get(VJ[x[1]])
+                    if v2:
+                        d2=chr(0xAC00+x[0]*588+VJ.index(v2)*28+x[2])
+                        if d2 not in parts and d2 not in ds: ds.append(d2)
+                    continue
+                ds.append(d)
+            row[2]=ds
+    print('deconf', n)
+_deconf()
+# 12/22 사장님: 듣기만으로 푸는 문제는 녹음이 없으면(기기 음성) 소리가 불분명 → 녹음 없는 글자는 보고 만드는 문제로
+def _no_rec_listen():
+    def has(t):
+        k=str(t).strip(); k2=k.rstrip('.!?~,')
+        return bool(AUW.get(k) or AUW.get(k2) or AUS.get(k) or AUS.get(k2) or AUS.get(k2+'.'))
+    n=0
+    for k in ('juE','juH','juX'):
+        for row in QB.get(k,[]):
+            if len(row)>3 and row[3]=='listen' and not has(row[0]): row[3]='see'; n+=1
+    print('listen->see (no recording)', n)
+_no_rec_listen()
 print('bank', {k: len(v) for k, v in QB.items()})
 
 # owner 2026-12-22: 카페 화면 언어 (cafe-i18n.js + cafe-es.json)
@@ -488,7 +537,7 @@ AU_JS = ("/* 12/22 사장님: 카페·연구소 한국어 소리 = 앱과 같은
  r"function tts(t,r){try{var ss=window.speechSynthesis;if(!ss)return;var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';var v=ss.getVoices().find(function(x){return /^ko/i.test(x.lang)});if(v)u.voice=v;u.rate=r||.8;ss.cancel();ss.speak(u)}catch(e){}}"
  r"function file(t){var k=String(t||'').replace(/\u2060/g,'').replace(/\s+/g,' ').trim();if(!k)return '';var k2=k.replace(/[.!?~,]+$/,'');var id=AUW[k]||AUW[k2];if(id)return 'vs-'+id;id=AUS[k]||AUS[k2]||AUS[k2+'.'];return id?'ss-'+id:''}"
  "/* 아이폰: 첫 터치 때 같은 소리 칸을 한 번 깨워 두면 뒤에 오는 재생이 막히지 않음 */"
- "function unlock(){if(un)return;un=true;try{var a=el();a.muted=true;a.src='media/ss-0001.mp3?v=2';var p=a.play();if(p&&p.then)p.then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false;un=false});else{a.pause();a.muted=false}}catch(e){un=false}}"
+ "function unlock(){if(un)return;un=true;try{var ss=window.speechSynthesis;if(ss){var u0=new SpeechSynthesisUtterance(' ');u0.volume=0;ss.speak(u0)}}catch(e){}try{var a=el();a.muted=true;a.src='media/ss-0001.mp3?v=2';var p=a.play();if(p&&p.then)p.then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false;un=false});else{a.pause();a.muted=false}}catch(e){un=false}}"
  "['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});"
  r"window.hlKo=function(t,r){var f=file(t);try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(!f){tts(t,r);return false}var a=el(),fb=false,back=function(){if(fb)return;fb=true;tts(t,r)};try{a.pause();a.muted=false;a.onerror=back;a.src='media/'+f+'.mp3?v=2';var p=a.play();if(p&&p.catch)p.catch(function(er){if(!er||er.name!=='AbortError')back()})}catch(e){back()}return true};"
  "window.hlKoHas=function(t){return !!file(t)}})();")
