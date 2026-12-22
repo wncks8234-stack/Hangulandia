@@ -551,7 +551,7 @@ def _rr_js():
             d -= 1
             if d == 0: break
     return 'window.hlRR=function(s,LEX,NOUN)' + c[j:k+1] + ';'
-SHARED = AU_JS + _rr_js() + SHARED
+SHARED = AU_JS + _rr_js() + "window.__hlBack=function(){try{var lab=document.getElementById('lab');if(lab&&lab.offsetParent!==null&&window.__hlBackLab)return window.__hlBackLab();if(window.__hlBackCafe)return window.__hlBackCafe()}catch(e){}return false};" + SHARED
 PAGE = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>

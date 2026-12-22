@@ -1373,6 +1373,11 @@ function gdOpen(g0){const ko=LKO(),T=(a,c)=>ko?a:c,P=$('#lab')||document.body;le
  if(g0){const b=el.querySelector(`.gdg button[data-g="${g0}"]`);if(b)requestAnimationFrame(()=>show(b))}}
 function lgOpen(sh,cls){sh.className='sheet on lgs '+cls;const lm=$('.nstg'),cp=$('.ncap');sh.style.transformOrigin=lm&&cp?`${cp.offsetLeft+cp.offsetWidth/2}px ${64+lm.offsetTop+cp.offsetTop+cp.offsetHeight/2}px`:'50% 40%';sh.classList.add('zoom');setTimeout(()=>sh.classList.remove('zoom'),520)}
 function lgHead(r,res,n,ko,seq){const T=(a,b)=>ko?a:b;return `<div class="lghd"><button class="lgxb" aria-label="${T('그만하기','Salir')}">✕</button><b>${ko?MN[r.k][r.d]+' '+(isHid(r)||r.mast?'생산':'연구'):(isHid(r)||r.mast?'Producir · ':'Investigar · ')+(MNE[r.k+r.d]||'')}</b><span class="dots${seq?' gs':''}">${[0,1,2].map(i=>`<i class="${res[i]||(i===n?'now':'')}">${seq?`<img src="a/lab-gi-${seq[i]}.webp" alt="">`:''}</i>`).join('')}</span></div>`}
+/* 12/22 사장님: 기기 뒤로 가기 → 게임 중이면 '그만할까요?', 설명 창은 닫기, 아니면 연구소의 ‹ 버튼과 같게 */
+window.__hlBackLab=()=>{const q=document.querySelector('.lgq');if(q){const k=q.querySelector('.k');if(k)k.click();else q.remove();return true}
+ const x=document.querySelector('.sheet.on .lgxb');if(x&&x.offsetParent!==null){x.click();return true}
+ const gd=document.querySelector('.gd');if(gd){gd.remove();return true}
+ const b=document.querySelector('.hud .b');if(b&&b.offsetParent!==null){b.click();return true}return false};
 function lgQuit(r,res,stop){const sh=$('.sheet'),ko=LKO();const o=document.createElement('div');o.className='lgq';
  o.innerHTML=`<div><b>${ko?'그만할까요?':'¿Salir?'}</b><p>${ko?'남은 문제는 틀린 것으로 쳐요':'Los retos que faltan cuentan como fallos'}</p><button class="k">${ko?'계속하기':'Seguir'}</button><button class="q">${ko?'그만하기':'Salir'}</button></div>`;sh.appendChild(o);
  o.querySelector('.k').onclick=()=>o.remove();o.querySelector('.q').onclick=()=>{o.remove();stop();while(res.length<3)res.push('no');finish(r,res)}}
