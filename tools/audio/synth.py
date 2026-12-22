@@ -182,3 +182,16 @@ def piano(m, dur, vel=0.3):
         s += amp * np.sin(2 * np.pi * f * k * 1.0005 ** (k - 1) * t) * np.exp(-t * dec)
     e = np.minimum(1, t / 0.004) * np.where(t < dur, 1, np.clip((dur + 0.5 - t) / 0.5, 0, 1))
     return s * e * vel / 1.8
+
+
+def bowed(path, vel=0.2, vib=0.012, vib_rate=5.5, bright=0.5):
+    """해금 느낌 (활로 켜는 줄): path=[(초, midi)...]"""
+    dur = path[-1][0]
+    n = int((dur + 0.3) * SR); t = np.arange(n) / SR
+    m = np.interp(t, [p[0] for p in path], [p[1] for p in path])
+    f = 440 * 2 ** ((m - 69) / 12) * (1 + vib * np.sin(2 * np.pi * vib_rate * t) * np.clip((t - 0.2) / 0.5, 0, 1))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = sum((bright ** (k - 1)) / k * np.sin(k * ph) for k in range(1, 9))
+    e = np.minimum(1, t / 0.18) * np.where(t < dur, 1, np.clip((dur + 0.3 - t) / 0.3, 0, 1))
+    b, a = sg.butter(2, 4500 / (SR / 2)); s = sg.lfilter(b, a, s)
+    return s * e * vel
