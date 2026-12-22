@@ -1990,7 +1990,7 @@ const MUS=[{id:'cafe',name:'토순이 카페',es:'Café de Tosuni'},{id:'cafe2',
 const MUSK={id:'music',name:'음악',img:'media/cf-mu-cafe.webp'};
 const recAll=()=>{try{return ['ju1','ju2','ck1','ck2','ca1','ca2'].every(id=>REC[id]&&REC[id].mast)}catch(e){return false}};
 const _MS=()=>window.__cafeS||{};const musOpen=m=>!m.need||(m.need==='exp1'?(_MS().exp|0)>=1:m.need==='exp2'?(_MS().exp|0)>=2:recAll());
-const musNeed=m=>m.need==='exp1'?['아늑한 카페가 되면','Al tener el Café acogedor']:m.need==='exp2'?['소문난 카페가 되면','Al tener el Café famoso']:['레시피 6개 완성하면','Al completar las 6 recetas'];
+const musNeed=m=>m.need==='exp1'?['아늑한 카페가 되면','Al tener el Café acogedor']:m.need==='exp2'?['소문난 카페가 되면','Al tener el Café famoso']:['고정 메뉴 6개를 외우면','Al aprender los 6 menús fijos'];
 const musCur=()=>{const S0=_MS();const m=MUS.find(x=>x.id===(S0.eq&&S0.eq.music));return m&&musOpen(m)?m.id:'cafe'};
 const playMus=()=>{try{const sc=(window.parent&&window.parent.__hlScene)||window.__hlScene;sc&&sc(musCur())}catch(e){}};
 /* 12/21 사장님: 카페 배경(방 바깥 풍경). 테마마다 하나 + 낱개(당근밭). 기본은 우드(마을 언덕), 배경 뽑기에서만 나옴 */
