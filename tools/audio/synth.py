@@ -195,3 +195,32 @@ def bowed(path, vel=0.2, vib=0.012, vib_rate=5.5, bright=0.5):
     e = np.minimum(1, t / 0.18) * np.where(t < dur, 1, np.clip((dur + 0.3 - t) / 0.3, 0, 1))
     b, a = sg.butter(2, 4500 / (SR / 2)); s = sg.lfilter(b, a, s)
     return s * e * vel
+
+
+def piano_soft(m, dur, vel=0.3, rng=None):
+    """더 부드러운 피아노: 높은 배음을 줄이고, 시작을 둥글게, 해머 소리 대신 살짝 펠트 느낌"""
+    rng = rng or np.random.default_rng(5)
+    n = int((dur + 1.8) * SR); t = np.arange(n) / SR; f = hz(m)
+    s = np.zeros(n)
+    for k, (amp, dec) in enumerate([(1, 0.9), (0.30, 1.6), (0.10, 2.6), (0.035, 4.0)], 1):
+        s += amp * np.sin(2 * np.pi * f * k * 1.0004 ** (k - 1) * t + rng.uniform(0, 6.28)) * np.exp(-t * dec)
+    e = np.clip(t / 0.012, 0, 1) ** 1.5 * np.where(t < dur, 1, np.clip((dur + 0.8 - t) / 0.8, 0, 1))
+    b, a = sg.butter(2, min(3200, f * 6) / (SR / 2)); s = sg.lfilter(b, a, s)
+    return s * e * vel / 1.3
+
+
+def flute_soft(path, vel=0.12, rng=None):
+    """더 부드러운 대금 느낌: 숨소리·배음 줄이고 천천히 들어오고 떨림을 얕게"""
+    rng = rng or np.random.default_rng(6)
+    dur = path[-1][0]
+    n = int((dur + 0.6) * SR); t = np.arange(n) / SR
+    m = np.interp(t, [p[0] for p in path], [p[1] for p in path])
+    v = 1 + 0.005 * np.sin(2 * np.pi * 4.3 * t) * np.clip((t - 0.5) / 0.8, 0, 1)
+    f = 440 * 2 ** ((m - 69) / 12) * v
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = np.sin(ph) + 0.05 * np.sin(2 * ph) + 0.015 * np.sin(3 * ph)
+    nz = rng.normal(0, 1, n); b, a = sg.butter(2, [1500 / (SR / 2), 4500 / (SR / 2)], 'band'); nz = sg.lfilter(b, a, nz)
+    s = s + 0.012 * nz * np.exp(-t * 3)
+    e = np.clip(t / 0.28, 0, 1) ** 2 * np.where(t < dur, 1, np.clip((dur + 0.6 - t) / 0.6, 0, 1))
+    b, a = sg.butter(2, 3800 / (SR / 2)); s = sg.lfilter(b, a, s)
+    return s * e * vel
