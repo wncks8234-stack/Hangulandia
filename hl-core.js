@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261222.0505-357a229', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261222.0622-696cc6e', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -118,7 +118,6 @@
             logout: function () { AUTH.signOut(); },
             memberCode: function () { return AUTH.memberCode(); },
             account: function () { var u = AUTH.user(); if (!u) return null; var m = u.user_metadata || {}; return { email: u.email || '', name: m.full_name || m.name || '', pic: m.avatar_url || m.picture || '' }; },
-            meet: function (cls) { return AUTH.meet(cls); },
             cafe: function (fn, args) { return AUTH.cafe(fn, args); }
           };
         } catch (e) {}
@@ -227,7 +226,26 @@
       return afterPull(r, changed);
     });
   }
+  /* owner 2026-12-22: no account deletion. 3 months after every class/subscription has ended, the study record, carrots and cafe coins reset (the server checks the dates again) */
+  function expiredLong(r) {
+    var E = r.enrollments || [], last = '', today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    if (!E.length) return false;
+    for (var i = 0; i < E.length; i++) { var e = E[i] || {}; if (e.status === 'active' && (!e.ends_on || e.ends_on >= today)) return false; if (e.ends_on && e.ends_on > last) last = e.ends_on; }
+    if (!last) return false;
+    var d = new Date(last + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 3);
+    return today >= d.toISOString().slice(0, 10);
+  }
   function afterPull(r, changed) {
+    if (expiredLong(r) && ((r.state && Object.keys(r.state).length) || r.carrots > 0 || r.cafe_coins > 0)) {
+      return sb.rpc('expire_my_progress').then(function (res) {
+        var x = (res && res.data) || {};
+        if (x.ok) { applyState({}); setBase({}); LS.removeItem('hl-sync-ts'); setCoins(0, 0); setCafe(0, 0); LS.setItem('yoolmi-acct-expired', '1'); r = Object.assign({}, r, { state: {}, carrots: 0, cafe_coins: 0 }); changed = true; }
+        return afterPull2(r, changed);
+      }, function () { return afterPull2(r, changed); });
+    }
+    return afterPull2(r, changed);
+  }
+  function afterPull2(r, changed) {
     if (!LS.getItem('yoolmi-auth')) {  /* owner 2026-12-11: 로그인돼 있는데 서버 기록에 로그인 표시가 없으면(초기화 등) 다시 로그인 버튼이 뜨지 않게 */
       LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
       changed = true;
@@ -294,11 +312,6 @@
       if (!sb) { fin(); return Promise.resolve(); }
       push(true);
       return sb.auth.signOut().then(fin, fin);
-    },
-    /* class Meet link: the server hands it out only to an enrolled student, from 5 minutes before class */
-    meet: function (cls) {
-      if (!sb || !user) return Promise.resolve({ state: 'login' });
-      return sb.rpc('my_meet_link', { p_class: cls }).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
     },
     /* 우리 반 (cafe): only these server functions, only for a signed-in student */
     cafe: function (fn, args) {
