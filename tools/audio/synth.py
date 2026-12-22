@@ -154,3 +154,31 @@ def pad(ms, dur, vel=0.08, rng=None):
             s += np.sin(2 * np.pi * f * (1 + d / 100) * t)
     e = np.minimum(1, t / 0.8) * np.where(t < dur, 1, np.clip((dur + 1.0 - t) / 1.0, 0, 1))
     return s * e * vel / len(ms)
+
+
+def flute2(path, vel=0.25, rng=None, breath=0.07, vib=0.008, vib_rate=4.6):
+    """피리·대금 느낌: path=[(초, 음높이 midi)...] 로 음을 미끄러지듯 이음 (꺾는 음·밀어 올리는 음)"""
+    rng = rng or np.random.default_rng(3)
+    dur = path[-1][0]
+    n = int((dur + 0.4) * SR); t = np.arange(n) / SR
+    ts = [p[0] for p in path]; ms = [p[1] for p in path]
+    m = np.interp(t, ts, ms)
+    f = 440 * 2 ** ((m - 69) / 12)
+    v = 1 + vib * np.sin(2 * np.pi * vib_rate * t) * np.clip((t - 0.35) / 0.6, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f * v) / SR
+    s = np.sin(ph) + 0.10 * np.sin(2 * ph) + 0.04 * np.sin(3 * ph)
+    nz = rng.normal(0, 1, n)
+    b, a = sg.butter(2, [1200 / (SR / 2), 6000 / (SR / 2)], 'band')
+    nz = sg.lfilter(b, a, nz)
+    e = np.minimum(1, t / 0.15) * np.where(t < dur, 1, np.clip((dur + 0.4 - t) / 0.4, 0, 1))
+    return (s + breath * nz) * e * vel
+
+
+def piano(m, dur, vel=0.3):
+    """부드러운 피아노 (배음 몇 개 + 느린 감쇠)"""
+    n = int((dur + 1.5) * SR); t = np.arange(n) / SR; f = hz(m)
+    s = np.zeros(n)
+    for k, (amp, dec) in enumerate([(1, 1.2), (0.45, 2.0), (0.2, 3.0), (0.1, 4.5), (0.05, 6)], 1):
+        s += amp * np.sin(2 * np.pi * f * k * 1.0005 ** (k - 1) * t) * np.exp(-t * dec)
+    e = np.minimum(1, t / 0.004) * np.where(t < dur, 1, np.clip((dur + 0.5 - t) / 0.5, 0, 1))
+    return s * e * vel / 1.8
