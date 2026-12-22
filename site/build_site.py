@@ -22,10 +22,10 @@ BOARDS = [
 # 검색·공유에 쓰는 페이지 정보: (제목, 설명, 공유 그림, 주소, 언어)
 OG = {
     'Main': ('Clases de coreano en vivo por Google Meet · Coreana Yoolmi',
-             'Clases de coreano en vivo por Google Meet para hispanohablantes: grupos de máximo 6 personas, material PDF en cada clase y una app para practicar cada día. Asesoría gratis.',
+             'Clases de coreano en vivo por Google Meet para hispanohablantes: grupos de máximo 6 personas, material PDF en cada clase y una app para practicar cada día.',
              'og-es.jpg', DOMAIN + '/', 'es'),
     'DetailKoH': ('스페인어권 학생을 위한 라이브 한국어 수업 · Coreana Yoolmi',
-                  '구글 미트 라이브 한국어 수업. 최대 6명 반, 수업마다 PDF 교재, 매일 연습하는 앱. 첫 상담은 무료예요.',
+                  '구글 미트 라이브 한국어 수업. 최대 6명 반, 수업마다 PDF 교재, 매일 연습하는 앱.',
                   'og-ko.jpg', DOMAIN + '/ko', 'ko'),
     # 약관 페이지는 처음에 한국어로 열리므로 lang=ko (스페인어 버튼으로 바뀜)
     'Privacy': ('개인정보 처리방침 · Política de privacidad · Coreana Yoolmi',
