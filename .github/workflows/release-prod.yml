@@ -1,8 +1,13 @@
 # Manual: build the production channel (no test hooks, no remote reset), run all gates, keep the bundle as an artifact
-# for the Android wrapper / production hosting. Does not touch the test site.
+# for the Android wrapper, and publish it to main/app/ (the student app). The test site at the root is untouched.
 name: release-prod
 on:
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-test
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-24.04  # pinned: Playwright 1.56 supports this image
@@ -27,3 +32,15 @@ jobs:
           name: hangulandia-prod
           path: .build/out
           retention-days: 90
+      - name: Publish student app to main/app (coreanayoolmi.com/app -> github.io/Hangulandia/app/)
+        run: |
+          git fetch --depth 1 origin main
+          git worktree add ../site origin/main
+          cd ../site
+          git checkout -B main
+          rm -rf app && mkdir app
+          cp -a "$GITHUB_WORKSPACE/.build/out/." app/
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git -c user.name="hl-ci" -c user.email="hl-ci@users.noreply.github.com" commit -m "release student app $(python3 -c "import json;print(json.load(open('app/version.json'))['version'])")"
+          git push origin main

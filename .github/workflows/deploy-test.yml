@@ -43,7 +43,7 @@ jobs:
           git worktree add ../site origin/main
           cd ../site
           git checkout -B main
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name app -exec rm -rf {} +  # app/ = student (prod) app, published by release-prod
           cp -a "$GITHUB_WORKSPACE/.build/out/." .
           git add -A
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
