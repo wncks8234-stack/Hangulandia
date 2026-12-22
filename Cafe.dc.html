@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#000!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light">
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#000!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>
 <style>@font-face{font-family:'Yoolmi Hand';src:url(media/cf-yoolmi_hand.woff) format('woff');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -408,7 +408,8 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .dk-g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;padding:2px}
 #cafe .dk-i{position:relative;aspect-ratio:1;border:2px solid transparent;background:#F8EFE3;border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit}
 #cafe .dk-i.on{border:2.5px solid #F08A3C;background:#FFF1E2}
-#cafe .dk-lock img{opacity:.35;filter:grayscale(.7)}#cafe .dk-need{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#8A6F55;background:#FFFDF6;border-radius:999px;padding:2px 7px}
+#cafe .dk-lock img{opacity:.35;filter:grayscale(.7)}
+#cafe .dk-mu{flex-direction:column;justify-content:flex-start;gap:6px;aspect-ratio:auto;padding:10px 6px}#cafe .dk-mu img{width:82%;height:auto}#cafe .dk-mn{font-size:12px;font-weight:800;color:#5B3A1E;text-align:center;line-height:1.25;word-break:keep-all}#cafe .dk-mu .dk-need{position:static;transform:none;white-space:normal;word-break:keep-all;text-align:center;line-height:1.25}#cafe .dk-mu .dk-on{position:static;transform:none}#cafe .dk-need{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#8A6F55;background:#FFFDF6;border-radius:999px;padding:2px 7px}
 #cafe .dk-on{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#F08A3C;color:#fff;font-size:10.5px;font-weight:800;line-height:1;padding:3px 7px 3px 5px;border-radius:9px 9px 0 0;white-space:nowrap}
 #cafe .dk-i:not(.on) img{opacity:.92}#cafe .dk-i img,#cafe .dk-i svg{max-width:100%;max-height:100%;object-fit:contain}
 #cafe .dk-i .cdots{position:absolute;left:4px;right:4px;bottom:3px;display:flex;justify-content:center;gap:3px}#cafe .dk-i .cdots i{width:10px;height:10px;border-radius:50%;display:block;border:1.5px solid #fff}#cafe .dk-i .cdots i.on{outline:2px solid #5B3A1E}
@@ -1708,7 +1709,8 @@ window.__onbGoCafe=()=>{if(document.getElementById('onbdoor'))return;try{window.
  const d=document.createElement('div');d.id='onbdoor';d.innerHTML='<i class="odl"></i><i class="odr"></i><div class="odt"><img src="media/cf-sr-clap.webp" alt=""><b>'+(ko?'카페 운영을 시작해요!':'¡Abre tu café!')+'</b><small>'+(ko?'당근 주스로 첫 손님을 맞아요':'Recibe a tus primeros clientes')+'</small></div>';document.body.appendChild(d);
  try{hlSfx&&hlSfx('win')}catch(e){}requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>d.classList.add('open'),1300);setTimeout(()=>location.replace('Cafe.dc.html?onb=1'),3000)};
 function onbAuto(){/* 마스터 결과가 뜨면 3초 뒤 저절로 문 열기 */const t=setInterval(()=>{if(document.querySelector('.onbgo')){clearInterval(t);setTimeout(()=>window.__onbGoCafe(),3000)}},500)}
-function onbLabSay(){const o=onbS();if(o.st!=='lab')return;const nd=window.__labNeed?window.__labNeed('ju1'):'';let e=document.getElementById('onbl');if(!e){e=document.createElement('div');e.id='onbl';document.body.appendChild(e);e.onclick=()=>e.classList.add('off')}
+function onbLabSay(){const o=onbS();if(o.st!=='lab')return;if(window.HLOnb){const HO=window.HLOnb,nd=window.__labNeed?window.__labNeed('ju1'):'';if(nd){HO.coach([{c:'lab',p:'think',k:'흠흠, 아직 실험 재료가 모자라.\n1챕터 밭을 수확하면 당근 주스 연구가 열려!',e:'Mmm, aún faltan ingredientes.\nCosecha el capítulo 1 y se abre el jugo.'},{c:'lab',p:'point',k:nd+'\n다 하고 다시 와!',e:'¡Vuelve cuando termines!'}],{noSkip:true});return}
+HO.coach([{c:'lab',p:'hi',k:'반가워! 드디어 연구소 문이 열렸네.\n흠흠, 같이 첫 레시피를 만들어 보자.',e:'¡Hola! Por fin se abrió el laboratorio.\nHagamos juntas la primera receta.'},{c:'lab',p:'talk',k:'레시피를 얻으면 냉장고에 음료가 채워져.\n그걸 카페에서 파는 거야!',e:'Con la receta se llena la nevera.\n¡Y lo vendes en el café!'},{c:'lab',p:'think',k:'한 세트는 실험 3개. 2개 이상 맞히면 연구 칸 하나,\n세 칸을 채우면 레시피 완성!',e:'Cada serie tiene 3 experimentos. Acierta 2 y llenas una casilla;\n¡con tres tienes la receta!'},{c:'lab',p:'joy',k:'첫 연구 당근은 내가 낼게.\n레버를 내려서 시작해 봐! 유레카!',e:'Yo pongo las zanahorias de la primera.\n¡Baja la palanca y empieza! ¡Eureka!'}],{noSkip:true});return}const nd=window.__labNeed?window.__labNeed('ju1'):'';let e=document.getElementById('onbl');if(!e){e=document.createElement('div');e.id='onbl';document.body.appendChild(e);e.onclick=()=>e.classList.add('off')}
  e.innerHTML=nd?'<img src="media/cf-sr-think.webp" alt=""><div><b>먼저 퀴즈 텃밭에서 문제를 풀어요!</b><small>'+nd+' · 다 풀면 당근 주스 연구가 열려요</small></div>':'<img src="media/cf-sr-point.webp" alt=""><div><b>당근 주스부터 배워 봐요!</b><small>세트 3번을 통과하면 레시피가 생겨요 · 첫 연구 당근은 제가 낼게요</small></div>'}
 /* 12/21 사장님: 폰(가로)에서 위가 잘리고 아래가 빔 → 화면 크기는 보이는 영역(visualViewport) + 안전 영역(노치·내비 바) 기준으로 맞춤 */
 function vbox(){const vv=window.visualViewport;let W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight,X=vv?vv.offsetLeft:0,Y=vv?vv.offsetTop:0;
@@ -1898,6 +1900,14 @@ const SLOTK=[
  {id:'rug',name:'러그',base:20,img:'media/cf-f_rug.webp',x:50,y:93,h:15,z:1},
  {id:'door',name:'문',base:50,part:1},{id:'win',name:'창문',base:50,part:1},{id:'wall',name:'벽 장식',base:30,part:1},
  {id:'kw',name:'한글 소품',base:60,part:1,opt:1},{id:'cloth',name:'토순이 옷',base:100,part:1,opt:1},{id:'tp',name:'테이블 소품',base:40,part:1,opt:1},{id:'cp',name:'카운터 소품',base:40,part:1,opt:1},{id:'bg',name:'배경',base:80,part:1,bgk:1}];
+/* 12/22 사장님: 카페 노래 4곡. 기본 1곡 + 아늑한 카페 · 소문난 카페 · 레시피 6개 완성으로 하나씩. 꾸미기 › 음악에서 고름 (SLOTK에 넣지 않음: 뽑기·세트 계산에 섞이지 않게) */
+const MUS=[{id:'cafe',name:'토순이 카페',es:'Café de Tosuni'},{id:'cafe2',name:'비 오는 오후',es:'Tarde de lluvia',need:'exp1'},{id:'cafe3',name:'햇살 테라스',es:'Terraza soleada',need:'exp2'},{id:'cafe4',name:'한국 찻집',es:'Casa de té coreana',need:'rec'}];
+const MUSK={id:'music',name:'음악',img:'media/cf-mu-cafe.webp'};
+const recAll=()=>{try{return ['ju1','ju2','ck1','ck2','ca1','ca2'].every(id=>REC[id]&&REC[id].mast)}catch(e){return false}};
+const _MS=()=>window.__cafeS||{};const musOpen=m=>!m.need||(m.need==='exp1'?(_MS().exp|0)>=1:m.need==='exp2'?(_MS().exp|0)>=2:recAll());
+const musNeed=m=>m.need==='exp1'?['아늑한 카페가 되면','Al tener el Café acogedor']:m.need==='exp2'?['소문난 카페가 되면','Al tener el Café famoso']:['레시피 6개 완성하면','Al completar las 6 recetas'];
+const musCur=()=>{const S0=_MS();const m=MUS.find(x=>x.id===(S0.eq&&S0.eq.music));return m&&musOpen(m)?m.id:'cafe'};
+const playMus=()=>{try{const sc=(window.parent&&window.parent.__hlScene)||window.__hlScene;sc&&sc(musCur())}catch(e){}};
 /* 12/21 사장님: 카페 배경(방 바깥 풍경). 테마마다 하나 + 낱개(당근밭). 기본은 우드(마을 언덕), 배경 뽑기에서만 나옴 */
 const bgFile=t=>{const z=LZF(t);return z?z.file:'bg-'+(t||'wood')};
 /* owner 2026-12-16: 방 세트를 문·창문·벽 장식 낱개로도 뽑아 섞어 꾸밈. 비워 두면 방 테마 것을 씀 */
@@ -2172,16 +2182,17 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,TCH);
  /* 12/21 사장님: 카페 효과음 (앱 셸 소리, 효과음 끄기 설정을 따름) */
  window.cafeFx=k=>{try{hlSfx(k)}catch(e){}};
  /* 카페 전용 노래(media/bgm-cafe.m4a). 파일이 없으면 셸이 원래 노래로 둠 */
- try{const sc=(window.parent&&window.parent.__hlScene)||window.__hlScene;sc&&sc('cafe')}catch(e){}
+ try{window.__cafeS=window.__cafeS||S}catch(e){}playMus();
  function confetti(){cafeFx('tada');const c=document.createElement('div');c.className='cft';const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];
   c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.1).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');root.appendChild(c);setTimeout(()=>c.remove(),3200)}
  function tosSay(t){const e=document.createElement('div');e.className='talk';e.innerHTML=`${t[0]}<small>${t[1]}</small>`;tos.appendChild(e);tosHop(1);setTimeout(()=>{e.remove();tosHop(0)},1800)}
  function cheer(img,ko,es,sub){try{const oe=root.querySelector('.obsr.on');if(oe){oe.classList.remove('on');const tw=()=>{if(root.querySelector('.gov.on'))setTimeout(tw,700);else{try{obIdleSay()}catch(x){}}};setTimeout(tw,1200)}}catch(e){}confetti();tosSay(['축하해요!','¡Felicidades!']);const o=gOv();o.innerHTML=`<div class="godp cerc"><div class="chim"><img src="${img}" alt=""></div><h3>${ko}<i class="es">${es}</i></h3>${sub?`<p class="chsub">${sub}</p>`:''}<button class="gp">좋아요 · ¡Genial!</button></div>`;o.querySelector('.gp').onclick=()=>{o.classList.remove('on');o.innerHTML=''}}
  function unlockList(){const L=[];if(spdOK(1))L.push({k:'spd1',ko:'🐰 보통 속도가 열렸어요!',es:'Nueva velocidad: Normal · más monedas'});if(spdOK(2))L.push({k:'spd2',ko:'⚡ 빠르게 속도가 열렸어요!',es:'Nueva velocidad: Rápido · ×1.5 monedas'});
   EXP.forEach(e=>{if(S.exp===e.n-1&&CLS>=e.cls)L.push({k:'exp'+e.n,ko:`${e.name}로 넓힐 수 있어요! 상점 › 매장`,es:'¡Ya puedes agrandar tu café!'})});
+  MUS.forEach(m=>{if(m.need&&musOpen(m))L.push({k:'mu:'+m.id,ko:`새 노래가 생겼어요: 「${m.name}」 · 꾸미기 › 음악`,es:'¡Nueva canción para tu café!',img:`media/cf-mu-${m.id}.webp`})});
   STAFF.forEach(d=>{const cur=S.staff[d.id]||0,nx=d.lv[cur];if(!nx)return;const need=Math.max(d.cls,nx.cls||0),lock=CLS<need||(d.id==='server'&&!cur&&CLS<2)||(d.id!=='server'&&!cur&&S.exp<1)||!!stNeed(nx);
    if(!lock)L.push({k:'st:'+d.id+':'+(cur+1),ko:cur?`${d.name} 레벨을 올릴 수 있어요!`:`${d.name}를 고용할 수 있어요!`,es:cur?'¡Puedes subir de nivel a tu ayudante!':'¡Nuevo ayudante disponible!',img:`media/cf-${d.k}_0.webp`})});return L}
- function unlockCheck(){if(S.open||S.visiting||S.helping||window.__tourOn||sheet.classList.contains('on')||root.querySelector('.unl,.cst.on,.gov.on,.bkc,.opc'))return;
+ function unlockCheck(){if(S.open||S.visiting||S.helping||window.__tourOn||sheet.classList.contains('on')||root.querySelector('.unl,.cst.on,.gov.on,.bkc,.opc'))return;if(document.querySelector('.load')){clearTimeout(S._unlT);S._unlT=setTimeout(()=>{try{unlockCheck()}catch(e){}},1200);return}/* 12/22: 로딩 화면 뒤에서 알림이 뜨고 사라지지 않게 */
   const L=unlockList();if(!S.unl){S.unl={};L.forEach(x=>S.unl[x.k]=1);window.__cafeSave&&window.__cafeSave();return}
   const x=L.find(y=>!S.unl[y.k]);if(!x)return;S.unl[x.k]=1;window.__cafeSave&&window.__cafeSave();
   const e=document.createElement('div');e.className='unl';e.innerHTML=`<img src="${x.img||'media/cf-t_idle.webp'}" alt=""><div><b>${x.ko}</b><small>${x.es}</small></div>`;root.appendChild(e);sparks(HOME.x,HOME.y-10);tosHop(1);setTimeout(()=>tosHop(0),1400);
@@ -2373,13 +2384,14 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,TCH);
   function mvFixDeco(){if(S.pp){const [u,v]=g.uv(S.pp.x,S.pp.y);if(!fitsFree(L,u,v,.2))S.pp=null}if(S.pos.lamp&&!fitsFree(L,S.pos.lamp[0],S.pos.lamp[1],.2))delete S.pos.lamp;look()}
   root.querySelector('.mvb .mvr').onclick=()=>{S.pos={};S.pp=null;S.tlay=null;relayout._n=-1;look();setMode(MODE);toast('처음 자리로 돌렸어요 · Reiniciado')}}
  /* 12/21 사장님: 꾸미기는 상점과 따로(시안 B). 왼쪽 세로 줄 = 종류, 오른쪽 3칸 = 가진 물건. 누르면 바로 놓임 */
- const slotImg=s=>s.id==='bg'?`media/cf-${bgFile(S.eq.bg).replace('bg-','bgt-')}.webp`:XP[s.id]?XIMG(s.id,S.eq[s.id]||'wood'):s.part?RP(partSrc(s.id,S.eq)):s.id==='room'?`media/cf-rt-${S.eq.room||'wood'}.webp`:S.eq[s.id]?fImg(s.id,S.eq[s.id]):s.img;
+ const slotImg=s=>s.id==='music'?`media/cf-mu-${musCur()}.webp`:s.id==='bg'?`media/cf-${bgFile(S.eq.bg).replace('bg-','bgt-')}.webp`:XP[s.id]?XIMG(s.id,S.eq[s.id]||'wood'):s.part?RP(partSrc(s.id,S.eq)):s.id==='room'?`media/cf-rt-${S.eq.room||'wood'}.webp`:S.eq[s.id]?fImg(s.id,S.eq[s.id]):s.img;
  function decoSheet(){sheet.classList.add('on','dk');if(!S.inShop){S.inShop=true;drawTables()}const k=S.setTab||'room';S.setTab=k;
   if(k==='cash')return cashSheet();
+  if(k==='music')return musicSheet();
   const mine=Object.keys(S.own).filter(x=>x.startsWith(k+':')).map(x=>x.split(':')[1]),opt=!['room','table','chair','bg'].includes(k);
   const nm=t=>XP[k]?XNM[XP[k][t]]:TH(t).name;
   sheet.innerHTML=`<div class="shd"><h3>카페 꾸미기</h3><button class="dk-mv" aria-label="테이블·장식 옮기기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5B3A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>옮기기</button><button class="x" aria-label="닫기">✕</button></div>
-  <div class="dk-body"><div class="dk-rail">${SLOTK.map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
+  <div class="dk-body"><div class="dk-rail">${SLOTK.concat([MUSK]).map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part||s.id==='music'?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
   <div class="dk-g">${opt&&S.eq[k]?`<button class="dk-i dk-none" data-eq="" aria-label="${PARTS.includes(k)?'방 테마대로':'비워 두기'}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8A48E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></button>`:''}
   ${[...mine].sort((a,b2)=>(S.eq[k]===b2)-(S.eq[k]===a)).map(t=>{const on=S.eq[k]===t,c=S.own[k+':'+t]||0;return `<button class="dk-i ${on?'on':''}" data-eq="${t}" aria-label="${nm(t)}${on?' · 놓는 중':''}" title="${nm(t)}">${itemIm(k,t,c)}${on?'<span class="dk-on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>놓는 중</span>':''}</button>`}).join('')}
   ${k==='bg'?`<div class="dk-empty" style="grid-column:1/-1">여행 도장을 받을 때마다 배경이 하나씩 와요</div>`:!mine.length?`<div class="dk-empty">뽑기에서 모아요</div>`:''}</div></div>`;
@@ -2390,10 +2402,19 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,TCH);
   sheet.querySelectorAll('.dk-i').forEach(bt=>bt.onclick=()=>{const t=bt.dataset.eq;if(t&&S.eq[k]===t)return;const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t||undefined;look(k);if(t)try{obEv('deco')}catch(e){}
    const now=THEMES.find(x=>setOn(x.id)&&!before.includes(x.id));if(now)toast(`${now.name} 세트 완성! ${now.set}`);try{cafeFx(t?'clack':'swish')}catch(e){};decoSheet()});
   {/* 12/21 화면 잘림: scrollIntoView는 바깥 틀까지 밀어 올려서 씀 안 함. 종류 줄 안에서만 스크롤 */const r=sheet.querySelector('.dk-c.on'),rl=sheet.querySelector('.dk-rail');if(r&&rl){const t=r.offsetTop-rl.offsetTop,bt=t+r.offsetHeight;if(t<rl.scrollTop)rl.scrollTop=t;else if(bt>rl.scrollTop+rl.clientHeight)rl.scrollTop=bt-rl.clientHeight}}}
+ /* 12/22 음악 칸: LP 4장. 받은 곡은 누르면 바로 바뀌고, 못 받은 곡은 흐리게 + 받는 방법 */
+ function musicSheet(){const k='music',cur=musCur();
+  sheet.innerHTML=`<div class="shd"><h3>카페 꾸미기</h3><button class="x" aria-label="닫기">✕</button></div>
+  <div class="dk-body"><div class="dk-rail">${SLOTK.concat([MUSK]).map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part||s.id==='cash'||s.id==='music'?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
+  <div class="dk-g">${MUS.map(m=>{const o=musOpen(m),on=cur===m.id,nd=musNeed(m);return `<button class="dk-i dk-mu ${on?'on':''} ${o?'':'dk-lock'}" data-m="${m.id}" ${o?'':'disabled'} aria-label="${m.name}${o?'':' · '+nd[0]}"><img src="media/cf-mu-${m.id}.webp" alt=""><span class="dk-mn">${m.name}<i class="es">${m.es}</i></span>${on?'<span class="dk-on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>듣는 중</span>':''}${o?'':`<span class="dk-need">${nd[0]}<i class="es">${nd[1]}</i></span>`}</button>`}).join('')}
+  <div class="dk-empty" style="grid-column:1/-1">카페가 자라고 레시피를 완성하면 새 노래가 와요</div></div></div>`;
+  sheet.querySelector('.x').onclick=()=>{sheet.classList.remove('dk');idle()};
+  sheet.querySelectorAll('.dk-c').forEach(e=>e.onclick=()=>{S.setTab=e.dataset.s;decoSheet()});
+  sheet.querySelectorAll('.dk-i[data-m]').forEach(bt=>bt.onclick=()=>{const m=MUS.find(x=>x.id===bt.dataset.m);if(!m||!musOpen(m)||cur===m.id)return;S.eq.music=m.id;try{saveCafe(S)}catch(e){}playMus();try{cafeFx('clack')}catch(e){}musicSheet()})}
  /* 계산대 칸: 열린 것은 바로 고르고, 잠긴 것은 흐리게 + 필요한 기념품 수 */
  function cashSheet(){const k='cash',cur=S.eq.cash&&cashOpen(S.eq.cash)?S.eq.cash:CASH[0],sv=souvN(),nx=CASHN.find(n=>n>sv);
   sheet.innerHTML=`<div class="shd"><h3>카페 꾸미기</h3><button class="x" aria-label="닫기">✕</button></div>
-  <div class="dk-body"><div class="dk-rail">${SLOTK.map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part||s.id==='cash'?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
+  <div class="dk-body"><div class="dk-rail">${SLOTK.concat([MUSK]).map(s=>`<button class="dk-c ${s.id===k?'on':''}" data-s="${s.id}"><img src="${slotImg(s)}" alt="" style="filter:${s.id==='room'||s.part||s.id==='cash'||s.id==='music'?'none':filt(s.id)||'none'}"><span>${s.name}</span></button>`).join('')}</div>
   <div class="dk-g">${CASH.map((c,i)=>{const o=cashOpen(c),on=cur===c;return `<button class="dk-i ${on?'on':''} ${o?'':'dk-lock'}" data-c="${c}" ${o?'':'disabled'} aria-label="${CASHNM[c]||c}${o?'':' · 여행 기념품 '+CASHN[i]+'개'}"><img src="media/cf-k2-cash-${c}.webp" alt="">${on?'<span class="dk-on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>놓는 중</span>':''}${o?'':`<span class="dk-need">기념품 ${CASHN[i]}개</span>`}</button>`}).join('')}
   <div class="dk-empty" style="grid-column:1/-1">여행 기념품 ${sv}개${nx!=null?` · 다음 계산대까지 ${nx-sv}개`:' · 모두 열었어요'}</div></div></div>`;
   sheet.querySelector('.x').onclick=()=>{sheet.classList.remove('dk');idle()};
@@ -2804,7 +2825,7 @@ function needs(r){const id=r.k+r.d,rk=RANK(),b=BUN(),ko=LKO(),T=(a,c)=>ko?a:c,ou
  else if(id==='ca2'){cls(2,'꽃잎반부터','Desde Pétalo');rec('ca1');bun(40)}
  else if(isHid(r)){if(!Object.keys(R).some(x=>!isHid(R[x])&&R[x].mast))out.push(T('레시피 1개 이상','Al menos 1 receta'))}
  return out}
-const locked=r=>!(window.__onbFree&&window.__onbFree(r))&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};
+const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};
 /* 잠긴 메뉴의 첫 조건을 받침 판에 크게 (owner 2026-12-17: "퀴즈 20개 풀어야 연구" 강조) */
 function lockInfo(r){const s0=needs(r)[0]||'',ko=LKO(),m=s0.match(/^(.*?)[:\s]*(\d+) \/ (\d+)$/);if(!m)return {t:s0};const a=+m[2],n=+m[3],L=m[1].trim();
  const t=ko?(/퀴즈/.test(L)?L.replace(/\s*퀴즈$/,'')+` 퀴즈를 ${n}개 풀면 열려요`:/묶음/.test(L)?`단어 묶음 ${n}개를 모으면 열려요`:L):(/Semilla/.test(L)?`${L}: resuelve ${n} retos del huerto`:/Grupos/.test(L)?`Reúne ${n} grupos de palabras`:L);
