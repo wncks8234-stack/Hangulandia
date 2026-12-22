@@ -1,0 +1,98 @@
+// Paddle 결제 알림 받기 (2026-12-23)
+// - Paddle-Signature(ts, h1)를 비밀값으로 다시 계산해 맞을 때만 처리해요.
+// - 비밀값은 Supabase 설정(Edge Function Secrets)에만 둬요:
+//   PADDLE_WEBHOOK_SECRET (실제), PADDLE_WEBHOOK_SECRET_SANDBOX (테스트)
+// - 결제 완료(transaction.completed) → pay_grant, 환불·차지백 승인(adjustment.*) → pay_refund
+const URL_ = Deno.env.get("SUPABASE_URL")!;
+const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const SECRETS: [string, string | undefined][] = [
+  ["live", Deno.env.get("PADDLE_WEBHOOK_SECRET")],
+  ["sandbox", Deno.env.get("PADDLE_WEBHOOK_SECRET_SANDBOX")],
+];
+const enc = new TextEncoder();
+
+async function hmacHex(secret: string, msg: string) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(msg));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function same(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function which(header: string, body: string): Promise<string | null> {
+  const parts = Object.fromEntries(header.split(";").map((p) => p.split("=", 2) as [string, string]));
+  const ts = parts["ts"], h1s = header.split(";").filter((p) => p.startsWith("h1=")).map((p) => p.slice(3));
+  if (!ts || !h1s.length) return null;
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 3600) return null; // 1시간 넘은 알림은 거절
+  for (const [env, s] of SECRETS) {
+    if (!s) continue;
+    const want = await hmacHex(s, ts + ":" + body);
+    if (h1s.some((h) => same(h, want))) return env;
+  }
+  return null;
+}
+async function rpc(fn: string, args: Record<string, unknown>) {
+  const r = await fetch(URL_ + "/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: { apikey: SRK, Authorization: "Bearer " + SRK, "Content-Type": "application/json" },
+    body: JSON.stringify(args),
+  });
+  const t = await r.text();
+  if (!r.ok) throw new Error(fn + " " + r.status + " " + t);
+  return t;
+}
+// 돈 금액: Paddle은 가장 작은 단위 문자열("2900")로 보내요
+const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "COP", "HUF", "TWD", "ISK"]);
+function money(v: unknown, cur: string) {
+  const n = Number(v ?? 0);
+  return ZERO_DEC.has(cur) ? n : n / 100;
+}
+// 저장은 필요한 것만 (이메일·주소·카드 정보는 저장하지 않아요)
+function slim(ev: any) {
+  const d = ev.data ?? {};
+  return {
+    event_type: ev.event_type, occurred_at: ev.occurred_at, id: d.id, status: d.status, action: d.action,
+    transaction_id: d.transaction_id, origin: d.origin, currency_code: d.currency_code,
+    totals: d.details?.totals ? { grand_total: d.details.totals.grand_total, tax: d.details.totals.tax } : undefined,
+    items: (d.items ?? []).map((i: any) => ({ price_id: i.price?.id ?? i.price_id, quantity: i.quantity })),
+    custom_data: d.custom_data ? { level: d.custom_data.level } : undefined,
+  };
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return new Response("ok");
+  const body = await req.text();
+  const env = await which(req.headers.get("paddle-signature") ?? "", body);
+  if (!env) return new Response("bad signature", { status: 401 });
+  let ev: any;
+  try { ev = JSON.parse(body); } catch { return new Response("bad json", { status: 400 }); }
+  const type: string = ev.event_type ?? "";
+  const id: string = ev.event_id ?? ev.notification_id ?? crypto.randomUUID();
+  const d = ev.data ?? {};
+  try {
+    if (type === "transaction.completed") {
+      const cur = d.currency_code ?? "USD";
+      const out = await rpc("pay_grant", {
+        p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id,
+        p_user: d.custom_data?.user_id ?? null,
+        p_price: d.items?.[0]?.price?.id ?? d.items?.[0]?.price_id ?? null,
+        p_amount: money(d.details?.totals?.grand_total, cur), p_currency: cur,
+        p_country: d.address?.country_code ?? null, p_payload: slim(ev),
+      });
+      return new Response(out, { headers: { "Content-Type": "application/json" } });
+    }
+    if ((type === "adjustment.created" || type === "adjustment.updated") &&
+        (d.action === "refund" || d.action === "chargeback") && d.status === "approved") {
+      const out = await rpc("pay_refund", { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.transaction_id, p_payload: slim(ev) });
+      return new Response(out, { headers: { "Content-Type": "application/json" } });
+    }
+    await rpc("pay_note", { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id ?? d.transaction_id ?? null, p_payload: slim(ev) });
+    return new Response("noted");
+  } catch (e) {
+    console.error(String(e));
+    return new Response("error", { status: 500 }); // Paddle이 다시 보내요
+  }
+});
