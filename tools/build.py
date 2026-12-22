@@ -70,6 +70,7 @@ def main():
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + stamp, 1)
         open(p, 'w').write(s)
     shutil.copy(os.path.join(T, 'tpl', 'tour.js'), os.path.join(out, 'tour.js'))
+    shutil.copy(os.path.join(T, 'tpl', 'vgrp.js'), os.path.join(out, 'vgrp.js'))  # word-group record moves, shared by Main + Quiz
     for n in SCREENS:
         p = os.path.join(out, n + '.dc.html')
         s = open(p).read()
@@ -89,7 +90,7 @@ def main():
             sys.exit('prod build: TEST-ONLY block not found in index.html')
     open(p, 'w').write(s)
     sw = os.path.join(out, 'sw.js')
-    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js'].map")
+    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','vgrp.js'].map")
     w = w.replace("const B=new URL", "/* app " + ver + " */const B=new URL", 1)
     w = w.replace("const APP='__APP__'", "const APP='" + ver + "'", 1)
     open(sw, 'w').write(w)
