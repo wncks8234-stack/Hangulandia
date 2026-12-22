@@ -1006,6 +1006,9 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
   {t:'친구와 알바',es:'Amigos',ms:[['street','카페 거리 둘러보기',10],['staff','상점에서 알바 카드 보기',5],['perfect','손님 모두 맞히고 마감',30]],
    say:['친구 카페도 구경하고, 알바도 알아봐요','Visita a tus amigos y mira el personal.'],hl:'street'}];
  const OBG=50;
+ /* 12/23 시연: 스페인어 화면에서 미션 카드가 한국어로만 나오던 것 */
+ const OBL=()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')!=='ko'}catch(e){return true}};
+ const OBES={open:'Elige el menú en la nevera y abre',ok1:'Acierta el pedido del primer cliente',close:'Atiende a 2 clientes y cierra',learn2:'Aprende una receta nueva en el laboratorio',menu2:'Abre con 2 menús',combo3:'Haz 3 combos',gacha:'Usa el sorteo 1 vez en la tienda',deco:'Coloca un objeto en Decorar',table:'Mueve una mesa',star2:'Aprende 1 receta ★★',speed:'Abre en velocidad «Normal»',today2:'Vende 2 veces el menú del día',street:'Visita la calle de cafés',staff:'Mira las cartas de personal en la tienda',perfect:'Acierta a todos y cierra'};
  function obGet(){let o=jget('yoolmi-cafe-onb',null);if(!o||typeof o!=='object'){const has=Object.keys(REC).some(id=>REC[id].mast&&!REC[id].hid);o={st:(S.day|0)>0?'done':has?1:'lab',m:{},c:{}};jset('yoolmi-cafe-onb',o)}if(!o.m)o.m={};if(!o.c)o.c={};return o}
  function obSt(){if(S.visiting||S.helping||window.__helping)return 0;const o=obGet();return o.st==='lab'?'lab':(typeof o.st==='number'&&o.st>=1&&o.st<=5)?o.st:0}
  const obShow=k=>{const s=obSt();if(!s)return true;if(s==='lab')return false;return ({lab:2,deco:3,shop:3,speed:4,street:5,weather:9})[k]<=s};
@@ -1024,13 +1027,13 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
  function obIdleSay(){const st=obSt();if(!st){obHide();return}{let p=null;try{p=obPlan()}catch(e){}if(p&&p.say){obSay(p.say,p.face||'point');return}}if(st==='lab'){obSay(['카페를 열려면 재료가 필요해요. 연구소로 가요!','Necesitas ingredientes: ¡al laboratorio!'],'point');return}
   const o=obGet(),D=OBD[st-1],left=D.ms.find(x=>!o.m[x[0]]);let t=D.say,f='point';
   if(st===1&&o.m.open&&!o.m.ok1)t=['괜찮아요! 다음 영업에서 다시 해 봐요','¡Tranquilo! Inténtalo otra vez.'],f='think';
-  else if(left&&D.ms.indexOf(left)>0&&!(st===1&&left[0]==='close'))t=[left[1]+'!','¡Tú puedes!'],f='wave';
+  else if(left&&D.ms.indexOf(left)>0&&!(st===1&&left[0]==='close'))t=[left[1]+'!',(OBES[left[0]]||'¡Tú puedes')+'!'],f='wave';
   obSay(t,f)}
  function obCard(){const st=obSt();if(typeof st!=='number')return '';const o=obGet(),D=OBD[st-1],n=D.ms.filter(x=>o.m[x[0]]).length,cur=D.ms.find(x=>!o.m[x[0]]);
-  return `<div class="obc"><div class="obh"><b>${st}일차 · ${D.t}</b><span>${n} / 3</span></div>${D.ms.map(x=>`<div class="obr ${o.m[x[0]]?'dn':x===cur?'now':''}"><i>${o.m[x[0]]?'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span>${x[1]}</span><em><img src="a/coin.webp" alt="">${x[2]}</em></div>`).join('')}<button class="obsk">안내 건너뛰기</button></div>`}
+  const es=OBL();return `<div class="obc" data-noi18n><div class="obh"><b>${es?`Día ${st} · ${D.es}`:`${st}일차 · ${D.t}`}</b><span>${n} / 3</span></div>${D.ms.map(x=>`<div class="obr ${o.m[x[0]]?'dn':x===cur?'now':''}"><i>${o.m[x[0]]?'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span>${es?(OBES[x[0]]||x[1]):x[1]}</span><em><img src="a/coin.webp" alt="">${x[2]}</em></div>`).join('')}<button class="obsk">${es?'Saltar la guía':'안내 건너뛰기'}</button></div>`}
  function obSkip(){const o=obGet();o.st='done';jset('yoolmi-cafe-onb',o);obHide();idle()}
  /* 연구소 단계: 카페 안에 들어오면 바리스타 토순이가 연구소로 안내(연구소 버튼만) */
- function obLabGate(){const b=area.querySelector('.dock');if(!b)return;b.innerHTML=`<button class="btn main onb-hl" data-a="golab">${SVG.lab}<span>레시피 연구소로</span></button>`;b.querySelector('[data-a=golab]').onclick=()=>{try{openLab('ju1')}catch(e){toast('레시피 연구소로 가요')}}}
+ function obLabGate(){const b=area.querySelector('.dock');if(!b)return;b.innerHTML=`<button class="btn main onb-hl" data-a="golab">${SVG.lab}<span>${OBL()?'Al laboratorio de recetas':'레시피 연구소로'}</span></button>`;b.querySelector('[data-a=golab]').onclick=()=>{try{openLab('ju1')}catch(e){toast('레시피 연구소로 가요')}}}
  function obApply(){const st=obSt();const clsb=$('.clsb');if(clsb)clsb.style.display=obShow('street')?'':'none';if(!st){obHide();return}
   if(st==='lab'){area.querySelectorAll('.card').forEach(c=>c.remove());obLabGate();obIdleSay();return}
   const dk=area.querySelector('.dock');if(dk){[['lab','lab'],['deco','deco'],['shop','shop']].forEach(([a,k])=>{const b=dk.querySelector(`[data-a=${a}]`);if(b)b.style.display=obShow(k)?'':'none'})}

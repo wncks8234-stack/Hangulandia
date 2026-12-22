@@ -1153,7 +1153,7 @@ function weekRow(){
   for(var i=0;i<7;i++){var d=new Date(d0);d.setDate(d0.getDate()-dow+i);var iso=localISO(d),lv=lvlOfDay(daySec(iso)),fut=d>d0;
     out+='<span class="wd lv'+lv+(iso===todayISO()?' td':'')+(fut?' fu':'')+'"><small>'+(ko?'월화수목금토일':'LMXJVSD').charAt(i)+'</small><i></i></span>';}
   var sk=0,dd=new Date(d0);if(!daySec(todayISO()))dd.setDate(dd.getDate()-1);while(daySec(localISO(dd))){sk++;dd.setDate(dd.getDate()-1);}
-  return '<section class="hcard hwk"><div class="wkh"><b>'+t('thisWeek')+'</b><span class="sm">'+(sk?(ko?sk+'일 연속 공부 중 · ':sk+' días seguidos · '):'')+'<a class="lk" href="#/ai">'+t('calendar')+' →</a></span></div><div class="wds">'+out+'</div></section>';
+  return '<section class="hcard hwk"><div class="wkh"><b>'+t('thisWeek')+'</b><span class="sm">'+(sk?(ko?sk+'일 연속 공부 중 · ':sk+(sk===1?' día seguido · ':' días seguidos · ')):'')+'<a class="lk" href="#/ai">'+t('calendar')+' →</a></span></div><div class="wds">'+out+'</div></section>';
 }
 function vHome(){
   var L=contLesson(),lv=curLevel(),m=mine(),p=pct(L),ko=lang==='ko',pk=todayPick(),done=m.length&&lvDone(lv);
