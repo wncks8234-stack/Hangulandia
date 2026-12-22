@@ -1,0 +1,12 @@
+#!/bin/bash
+# 연구소 녹음 (Cloud Shell): curl -s https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/lab.sh | bash
+pkill -f gs.py 2>/dev/null
+PJ=project-bffa557f-c4e9-48c0-a1f
+gcloud config set project $PJ >/dev/null 2>&1
+mkdir -p ~/hl-voice && cd ~/hl-voice
+curl -sO https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/voice/gs.py
+echo "TEST:"; curl -s -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: $PJ" -H "Content-Type: application/json" -d '{"input":{"text":"test"},"voice":{"languageCode":"ko-KR","name":"ko-KR-Chirp3-HD-Sulafat"},"audioConfig":{"audioEncoding":"MP3"}}' https://texttospeech.googleapis.com/v1/text:synthesize | head -c 200; echo
+python3 gs.py ko-KR-Chirp3-HD-Sulafat lab 0.8 lab-list.tsv 2>&1 | tail -3
+find lab -size 0 -delete; echo "FILES: $(ls lab | wc -l)"
+rm -f lab-voice.zip; zip -qr lab-voice.zip lab && ls -la lab-voice.zip
+echo DONE
