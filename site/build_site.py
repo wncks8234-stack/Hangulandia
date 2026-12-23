@@ -3,6 +3,7 @@
 
 사용: python3 build_site.py <캔버스에서 받은 .html> <출력 폴더>
 """
+import shutil
 import base64, gzip, json, os, re, sys, zipfile
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -21,18 +22,18 @@ BOARDS = [
 ]
 # 검색·공유에 쓰는 페이지 정보: (제목, 설명, 공유 그림, 주소, 언어)
 OG = {
-    'Main': ('Clases de coreano en vivo por Google Meet · Coreana Yoolmi',
-             'Clases de coreano en vivo por Google Meet para hispanohablantes: grupos de máximo 6 personas, material PDF en cada clase y una app para practicar cada día.',
+    'Main': ('Clases de coreano grabadas para hispanohablantes · Coreana Yoolmi',
+             'Aprende coreano con las clases grabadas de Yoolmi (unos 50 min), material PDF en cada clase y una app para practicar cada día. La clase 1 es gratis.',
              'og-es.jpg', DOMAIN + '/', 'es'),
-    'DetailKoH': ('스페인어권 학생을 위한 라이브 한국어 수업 · Coreana Yoolmi',
-                  '구글 미트 라이브 한국어 수업. 최대 6명 반, 수업마다 PDF 교재, 매일 연습하는 앱.',
+    'DetailKoH': ('스페인어권 학생을 위한 녹화 한국어 강의 · Coreana Yoolmi',
+                  '율미가 찍은 녹화 강의(약 50분), 강의마다 PDF 교재, 매일 연습하는 앱. 1강은 무료예요.',
                   'og-ko.jpg', DOMAIN + '/ko', 'ko'),
     # 약관 페이지는 처음에 한국어로 열리므로 lang=ko (스페인어 버튼으로 바뀜)
     'Privacy': ('개인정보 처리방침 · Política de privacidad · Coreana Yoolmi',
                 '학생 개인정보를 어떻게 모으고 지키는지 안내해요. Cómo Coreana Yoolmi recoge, usa y protege los datos de sus estudiantes.',
                 'og-ko.jpg', DOMAIN + '/privacy', 'ko'),
     'Terms': ('이용약관 · Términos de uso · Coreana Yoolmi',
-              '수업·결제·환불·앱 이용 조건이에요. Condiciones de las clases, pagos, reembolsos y uso de la app de Coreana Yoolmi.',
+              '강의·결제·환불·앱 이용 조건이에요. Condiciones de las clases, pagos, reembolsos y uso de la app de Coreana Yoolmi.',
               'og-ko.jpg', DOMAIN + '/terms', 'ko'),
 }
 SOCIAL = ['https://www.instagram.com/coreano.con.yoolmi_', 'https://www.youtube.com/@coreano.con.yoolmi',
@@ -50,11 +51,11 @@ LD = {
     ]}
 # 자바스크립트를 못 돌리는 검색 로봇·미리보기용 짧은 본문
 NOSCRIPT = {
-    'Main': ('Clases de coreano en vivo por Google Meet',
-             'Para hispanohablantes. Grupos de máximo 6 personas, material PDF en cada clase y una app para practicar cada día.',
+    'Main': ('Clases de coreano grabadas para hispanohablantes',
+             'Clases grabadas de Yoolmi (unos 50 min), material PDF en cada clase y una app para practicar cada día. La clase 1 es gratis.',
              [('/ko', '한국어'), ('/privacy', 'Política de privacidad'), ('/terms', 'Términos de uso')]),
-    'DetailKoH': ('스페인어권 학생을 위한 라이브 한국어 수업',
-                  '구글 미트 라이브 수업, 최대 6명 반, 수업마다 PDF 교재, 매일 연습하는 앱.',
+    'DetailKoH': ('스페인어권 학생을 위한 녹화 한국어 강의',
+                  '율미가 찍은 녹화 강의(약 50분), 강의마다 PDF 교재, 매일 연습하는 앱. 1강은 무료예요.',
                   [('/', 'Español'), ('/privacy', '개인정보 처리방침'), ('/terms', '이용약관')]),
 }
 PATHS = {'Main': '/', 'DetailKoH': '/ko', 'Privacy': '/privacy', 'Terms': '/terms'}
@@ -186,6 +187,11 @@ jpgs.sort(key=lambda k: spt.find(k))  # 템플릿에 나오는 순서
 if len(jpgs) >= 2:
     open(os.path.join(OUT, 'og-es.jpg'), 'wb').write(unpack(spm[jpgs[0]]))
     open(os.path.join(OUT, 'og-ko.jpg'), 'wb').write(unpack(spm[jpgs[1]]))
+# 2026-12-23: 녹화 강의로 바뀐 공유 그림(site/og/)이 있으면 그것을 씀
+for _n in ['og-es.jpg', 'og-ko.jpg']:
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'og', _n)
+    if os.path.exists(_p):
+        shutil.copyfile(_p, os.path.join(OUT, _n))
 
 find_loader_assets(unpack(man[found['Main']]).decode('utf-8'))
 

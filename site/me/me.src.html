@@ -893,6 +893,7 @@ var T={
   giftT:'선물하기',giftP:'카드가 없는 가족이나 친구에게 사 줄 수 있어요. 받는 사람의 구글 메일로 열려요.',giftTo:'받는 사람 구글 메일',giftCheck:'받는 사람이 그 레벨을 공부할 수 있는지 확인해 주세요.',giftBtn:'선물 결제하기',giftSent:'보낸 선물',gift_waiting:'첫 로그인 기다리는 중',gift_granted:'열렸어요',gift_refunded:'환불됨',
   giftDone:'{e}님에게 {l}을(를) 선물했어요!',giftTell:'받는 사람에게 “coreanayoolmi.com/me 에서 이 구글 계정으로 로그인하면 열려요”라고 알려 주세요.',giftBad:'구글 메일 주소를 다시 확인해 주세요.',giftSelf:'내 계정은 위의 레벨 카드에서 바로 살 수 있어요.',
   chHi:'{n}, 안녕하세요! 율미예요. 궁금한 거 편하게 물어봐요. 아래에서 고르거나 직접 써 줘도 돼요.',chHand:'이건 제가 직접 볼게요! WhatsApp으로 보내 주세요. 필요한 정보는 미리 적어 뒀어요.',chWa:'WhatsApp으로 보내기',ch48:'보통 48시간 안에 답해요',chOk:'다행이에요! 또 궁금한 거 있으면 언제든 물어봐요. 오늘도 화이팅!',chYes:'해결됐어요',chNo:'아니요, 다른 문제예요',chAgain:'처음으로',chAuto:'자동 답변 · 직접 답이 필요하면 WhatsApp으로 이어져요',chType:'궁금한 걸 써 주세요',chSend:'보내기',chFoot:'바로 율미에게 쓰고 싶으면',
+  vidSoonT:'영상은 곧 올라와요',vidSoonP:'그동안 교재와 앱으로 먼저 시작해요. 영상이 올라오면 여기서 바로 볼 수 있어요.',
   helpT:'질문하기',helpP:'궁금한 게 있으면 WhatsApp으로 편하게 물어봐요. 보통 48시간 안에 답해요.',email:'이메일',wa:'WhatsApp',
   loginT:'내 공간에 들어가기',loginP:'구글 계정으로 로그인하면 영상, 교재, 앱을 한곳에서 이어서 볼 수 있어요.',google:'Google로 계속하기',backHome:'홈페이지로 돌아가기',
   loginErr:'로그인하지 못했어요. 다시 시도해 주세요.',netErr:'연결이 잠깐 끊겼어요. 다시 시도해 주세요.',retry:'다시 시도',saved:'저장했어요',
@@ -913,6 +914,7 @@ var T={
   giftT:'Regalar',giftP:'Puedes comprarle un nivel a un familiar o amigo sin tarjeta. Se abre con su correo de Google.',giftTo:'Correo de Google de quien recibe',giftCheck:'Revisa que esa persona pueda estudiar ese nivel.',giftBtn:'Pagar el regalo',giftSent:'Regalos enviados',gift_waiting:'Esperando su primer inicio de sesión',gift_granted:'Abierto',gift_refunded:'Reembolsado',
   giftDone:'¡Regalaste {l} a {e}!',giftTell:'Dile: “Entra en coreanayoolmi.com/me con esta cuenta de Google y ya estará abierto”.',giftBad:'Revisa el correo de Google.',giftSelf:'Para tu cuenta, compra directo en las tarjetas de arriba.',
   chHi:'¡Hola, {n}! Soy Yoolmi. Pregúntame con confianza: elige abajo o escríbeme.',chHand:'¡Esto lo reviso yo! Mándame un WhatsApp; ya dejé escrita la información que necesito.',chWa:'Escribir por WhatsApp',ch48:'Normalmente respondo en 48 horas',chOk:'¡Qué bueno! Si tienes otra duda, aquí estoy. ¡Ánimo con tu coreano!',chYes:'Ya se resolvió',chNo:'No, es otro problema',chAgain:'Volver al inicio',chAuto:'Respuestas rápidas · si hace falta, sigues por WhatsApp',chType:'Escribe tu duda',chSend:'Enviar',chFoot:'Si prefieres escribirme directo',
+  vidSoonT:'El video llega pronto',vidSoonP:'Mientras tanto, empieza con el material y la app. Cuando suba el video, lo verás aquí.',
   helpT:'Preguntas',helpP:'Pregúntanos lo que quieras por WhatsApp. Normalmente respondemos en 48 horas.',email:'Correo',wa:'WhatsApp',
   loginT:'Entra a tu espacio',loginP:'Inicia sesión con Google para ver tus videos, tu material y la app en un solo lugar.',google:'Continuar con Google',backHome:'Volver a la página principal',
   loginErr:'No pudimos iniciar sesión. Inténtalo otra vez.',netErr:'Se perdió la conexión. Inténtalo otra vez.',retry:'Reintentar',saved:'Guardado',
@@ -1201,17 +1203,22 @@ var HB={anim:false};
 function pickMin(lv,k){return Math.max(5,Math.round(baseMin(lv)*MULT[k]/5)*5);}
 function todoList(L,k){
   var ko=lang==='ko',r=L.duration?Math.max(1,Math.round((L.duration-L.seconds)/60)):(L.minutes||15),out=[];
+  var bk={ic:bookThumb(L).replace('class="bk"','class="bk tdi"'),b:(ko?L.no+'강 교재 풀기':'Material de la clase '+L.no),s:(ko?'교재':'Material')+(bookPages(L)?' · '+bookPages(L):''),a:L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir')+'</button>':'<span class="sm">'+t('pdfSoon')+'</span>'};
+  var ap={ic:img('tosuni-music','','tdi'),b:(ko?'앱에서 '+L.no+'강 연습':'Practica la clase '+L.no+' en la app'),s:(ko?'앱 · 10~20분':'App · 10–20 min'),a:'<a class="lk" href="#/app">'+(ko?'앱 열기':'Abrir la app')+'</a>'};
+  /* 영상이 아직 없으면(2026-12-23): 영상 칸 대신 교재와 앱으로 먼저 */
+  if(!L.video){out.push(bk);out.push(ap);return out;}
   out.push({ic:lvIcon(L.level,'tdi'),b:ko?L.no+'강 영상'+(L.seconds&&!L.done?' 이어 보기':''):(L.seconds&&!L.done?'Sigue el video de la clase ':'Video de la clase ')+L.no,s:(ko?'강의 · ':'Clase · ')+t('mins',{m:r}),a:'<a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'});
-  if(k!=='low')out.push({ic:bookThumb(L).replace('class="bk"','class="bk tdi"'),b:(ko?L.no+'강 교재 풀기':'Material de la clase '+L.no),s:(ko?'교재':'Material')+(bookPages(L)?' · '+bookPages(L):''),a:L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir')+'</button>':'<span class="sm">'+t('pdfSoon')+'</span>'});
-  if(k==='high')out.push({ic:img('tosuni-music','','tdi'),b:(ko?'앱에서 '+L.no+'강 연습':'Practica la clase '+L.no+' en la app'),s:(ko?'앱 · 약 5분':'App · unos 5 min'),a:'<a class="lk" href="#/app">'+(ko?'앱 열기':'Abrir la app')+'</a>'});
+  if(k!=='low')out.push(bk);
+  if(k==='high')out.push(ap);
   return out;
 }
 function homeIntro(lv){
   var a=myAI(),ko=lang==='ko',L=contLesson(),c=lvCount(lv),g=plan().goal,b=baseMin(lv);
-  var l1=L.seconds&&!L.done?(ko?'지난번에 '+L.no+'강을 '+pct(L)+'%까지 봤어요.':'La última vez viste la clase '+L.no+' hasta el '+pct(L)+'%.'):(ko?'이제 '+L.no+'강을 시작할 차례예요.':'Ahora toca empezar la clase '+L.no+'.');
+  var l1=!L.video?(ko?L.no+'강 영상은 곧 올라와요. 그동안 교재와 앱으로 먼저 시작해요.':'El video de la clase '+L.no+' llega pronto. Mientras tanto, empieza con el material y la app.'):L.seconds&&!L.done?(ko?'지난번에 '+L.no+'강을 '+pct(L)+'%까지 봤어요.':'La última vez viste la clase '+L.no+' hasta el '+pct(L)+'%.'):(ko?'이제 '+L.no+'강을 시작할 차례예요.':'Ahora toca empezar la clase '+L.no+'.');
   var l2=(ko?lvName(lv)+' '+c[1]+'강 중 '+c[0]+'강을 마쳤어요.':'Terminaste '+c[0]+' de '+c[1]+' clases de '+lvName(lv)+'.');
   var f=finishFor(lv,b);if(f)l2+=' '+(ko?'이 속도면 '+fmtShort(f)+'에 마쳐요.':'A este ritmo terminas el '+fmtShort(f)+'.');
   var inc={low:ko?'영상만':'Solo video',mid:ko?'영상 + 교재':'Video + material',high:ko?'영상 + 교재 + 앱':'Video + material + app'};
+  if(!L.video)inc={low:ko?'교재':'Material',mid:ko?'교재 + 앱':'Material + app',high:ko?'교재 + 앱 많이':'Material + más app'};
   var opts=['low','mid','high'].map(function(k){var m=pickMin(lv,k),fi=finishFor(lv,m);
     return '<button class="opt'+(k==='mid'?' rec':'')+'" data-pick="'+k+'"><span class="ol">'+t('pk_'+k)+(k==='mid'?'<em>'+t('recommended')+'</em>':'')+'</span><b>'+t('mins',{m:m})+'</b><small>'+inc[k]+(fi?' · '+t('finishOn',{d:fmtShort(fi)}):'')+'</small></button>';}).join('');
   var bub=function(txt,i){return '<p class="hib hand" style="'+aiCss(a)+';animation-delay:'+(0.15+i*0.55)+'s">'+esc(txt)+'</p>';};
@@ -1237,7 +1244,9 @@ function vHome(){
   if(!pk&&!done)return shell('home',lvRing(lv,true)+homeIntro(lv)+note);
   var an=HB.anim;HB.anim=false;
   var r=L.duration?Math.max(1,Math.round((L.duration-L.seconds)/60)):(L.minutes||null);
-  var hero='<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+(L.done?t('watched'):L.seconds?t('cont'):t('start'))+'</small><b>'+esc(title(L))+'</b>'+
+  var hero=!L.video?'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+t('vidSoonT')+'</small><b>'+esc(title(L))+'</b><p class="sm">'+t('vidSoonP')+'</p>'+
+    '<p class="hca">'+(L.pdf&&L.open?'<button class="pill" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button><a class="lk" href="#/app">'+t('appOpen')+'</a>':'<a class="pill" href="#/app">'+t('appOpen')+'</a>')+'</p></div></section>'
+   :'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+(L.done?t('watched'):L.seconds?t('cont'):t('start'))+'</small><b>'+esc(title(L))+'</b>'+
     '<div class="nwb"><span class="bar'+(L.done?' dn':'')+'"><i style="width:'+p+'%"></i></span><span class="sm">'+p+'%'+(r&&!L.done?' · '+t(L.seconds?'minLeft':'mins',{m:r}):'')+'</span></div>'+
     '<p class="hca"><a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'+(L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button>':'')+'</p></div></section>';
   var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'</b><ul>'+todoList(L,pk).map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
