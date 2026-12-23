@@ -563,6 +563,102 @@ button{font-family:inherit;color:inherit}
 .unl{position:absolute;left:50%;top:62px;transform:translateX(-50%);z-index:94;display:flex;align-items:center;gap:10px;background:#FFFBF3;border-radius:20px;padding:8px 16px 8px 8px;max-width:calc(100% - 32px);width:max-content;animation:unlin .4s cubic-bezier(.3,1.4,.5,1);cursor:pointer;outline:2px solid #FFE2B0}.unl.out{opacity:0;transform:translate(-50%,-10px);transition:all .3s}@keyframes unlin{from{opacity:0;transform:translate(-50%,-16px)}}
 .unl img{width:44px;height:44px;object-fit:contain;flex:none}.unl b{display:block;font-size:14px;color:#4A3628;line-height:1.3}.unl small{display:block;font-size:12px;color:#8A766B;margin-top:1px}
 .rthb{display:flex;flex-direction:column;width:168px;max-width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid rgba(140,110,80,.25);margin:0 auto;box-sizing:border-box}.rthb i{display:block}.rthb .rw{flex:1.25;background-size:56px 56px;background-repeat:repeat}.rthb .rn{height:16%;background-size:auto 100%;background-repeat:repeat-x}.rthb .rf{flex:1;background-size:56px 56px;background-repeat:repeat}
+
+/* 12/23 사장님: 뽑기 화면 */
+.gov.gsc{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.gsw{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#FFF4E6 0 70%,#F4DCC0 70% 71.5%,#F7E3CB 71.5%);font-family:inherit;color:#5B3A1E}
+.gsw:before{content:'';position:absolute;left:0;right:0;top:0;height:34px;background:repeating-linear-gradient(90deg,#F6A98C 0 34px,#FFF4E6 34px 68px);border-bottom:3px solid #E58C6C;border-radius:0 0 14px 14px}
+.gsx{position:absolute;left:14px;top:44px;z-index:30;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#8A6A50;font-size:16px;cursor:pointer}
+.gscn{position:absolute;right:16px;top:46px;z-index:30;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 14px 5px 8px;font-weight:800;font-size:16px}
+.gscn .cc{width:22px;height:22px}
+.gsm{position:absolute;left:16%;top:15%;bottom:8%;width:22%;display:flex;align-items:flex-end;justify-content:center;transition:opacity .4s,transform .4s}
+.gsm .gmw{width:100%;height:100%}
+.gsi{position:absolute;left:48%;right:5%;top:24%;display:flex;flex-direction:column;gap:5px;transition:opacity .3s}
+.gsi h3{margin:0;font-size:24px;font-weight:800}
+.gsi p{margin:0;font-size:13px;color:#8A6A50;line-height:1.4}
+.gsi .gso{font-weight:700;color:#A07A55}
+.gsb{display:flex;gap:10px;margin-top:12px}
+.gsb button{flex:1;max-width:190px;border-radius:18px;padding:10px 12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gsb em{font-style:normal;display:flex;align-items:center;gap:4px;font-size:14px}
+.gsb .cc{width:16px;height:16px}
+.gs1{background:#F5A45D;color:#fff;border:2px solid #F5A45D}
+.gs5{background:#fff;color:#D9782F;border:2px solid #F3C9A2}
+.gsw.pull .gsb button{opacity:.45;pointer-events:none}
+.gtray{position:absolute;left:19%;bottom:4%;display:flex;gap:6px;z-index:6}
+.gtc{animation:gtcd .45s cubic-bezier(.3,1.5,.5,1) backwards}.gsw.one.stage .gtray{display:none!important}
+.gtc.up{opacity:.25;transform:scale(.85);transition:.3s}
+@keyframes gtcd{0%{transform:translateY(-120px) scale(.6);opacity:0}70%{transform:translateY(6px)}100%{transform:none;opacity:1}}
+.gsw.stage .gsm{opacity:0;transform:translateX(-40px)}
+.gsw.stage .gsi{opacity:0;pointer-events:none}
+.gsw.stage .gtray{left:50%;transform:translateX(-50%);bottom:3%;z-index:25}
+.gstg{position:absolute;inset:0;display:none;z-index:20;background:radial-gradient(ellipse at 50% 88%,#FFE7C2,#F2D2AE 45%,#C9A27E)}
+.gsw.stage .gstg{display:block;animation:gfade .3s}
+.gbgx{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.gbgx{background:url(a/r-wn-wood-panel.webp) 0 72%/auto 13% repeat-x,linear-gradient(transparent 0 76%,rgba(120,80,40,.05) 76%),url(a/r-fl-wood-light.webp) 0 100%/96px 96px repeat-x,url(a/r-wp-plain-cream.webp) 0 0/84px 84px repeat;background-color:#FFF4E6}
+.gbgx:before{content:'';position:absolute;left:0;right:0;bottom:0;height:24%;background:url(a/r-fl-wood-light.webp) 0 0/96px 96px repeat}
+.gbgx:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,250,240,.0) 30%,rgba(110,70,35,.28));transition:background .4s}
+.gstg.opened .gbgx,.gstg.sum .gbgx{opacity:1}
+.gstg.bg-r .gbgx:after{background:radial-gradient(ellipse at 50% 46%,rgba(255,246,220,.55) 0 24%,rgba(110,70,35,.18) 75%)}
+.gstg.bg-s .gbgx:after{background:radial-gradient(ellipse at 50% 44%,rgba(255,236,170,.75) 0 28%,rgba(255,200,120,.12) 60%,rgba(110,70,35,.14))}
+.gcrowd{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.gcrowd img{position:absolute;bottom:3%;height:42%;transform:translateX(var(--from)) scaleX(var(--fx));opacity:0}
+.gcrowd img.in{transform:translateX(0) scaleX(var(--fx));opacity:1}
+.gcrowd img.bk{bottom:19%;height:31%;filter:brightness(.96);z-index:-1}
+.gcrowd img.clap{animation:gclap .42s ease-in-out infinite alternate}
+.gcrowd img.clap:nth-child(2n){animation-delay:.2s}
+@keyframes gclap{from{translate:0 0}to{translate:0 -10px}}
+.gcrowd .say{position:absolute;opacity:0;transform:translateY(6px) scale(.8);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1);background:#fff;border-radius:14px;padding:3px 10px;font-weight:800;font-size:13px;color:#8A6A50;white-space:nowrap}
+.gcrowd .say.on{opacity:1;transform:none}
+.gcrowd .say:after{content:'';position:absolute;left:14px;bottom:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.gcrowd .say.rt:after{left:auto;right:14px}
+.gconf{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.gstg.bg-s .gconf{opacity:1}
+.gconf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:gcf 2.8s linear infinite}
+@keyframes gcf{to{transform:translateY(440px) rotate(540deg)}}
+.gpd{position:absolute;left:50%;top:78%;width:200px;height:34px;margin-left:-100px;border-radius:50%;background:#B07A4E;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.gstg.opened .gpd,.gstg.sum .gpd{opacity:0;transition:.3s}
+.gcw{position:absolute;left:50%;top:44%;width:0;height:0}
+.gcw .gcp{position:absolute;left:-75px;top:-60px}
+.ghint{position:absolute;left:0;right:0;top:15%;text-align:center;font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(90,50,20,.45);display:flex;justify-content:center;align-items:center;gap:8px}
+.gdt{display:inline-flex;gap:5px}.gdt b{width:10px;height:10px;border-radius:50%;border:2px solid #fff;display:block}.gdt b.on{background:#fff}
+.gcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#fff;border-radius:22px;padding:14px 22px 12px;text-align:center;min-width:200px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.gcard.on{opacity:1;transform:translate(-50%,-58%) scale(1);pointer-events:auto}
+.gcard .gim{height:128px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px}
+.gcard .gim img{max-height:124px;max-width:190px;object-fit:contain}
+.gcard .grn2{font-weight:800;font-size:19px;margin-top:6px}
+.gcard .gdup{font-size:12.5px;color:#8A6A50;margin-top:4px}
+.gcard.g5c{padding:14px 16px;transform:translate(-50%,-50%) scale(1)}
+.gcard.g5c .g5n{font-size:12.5px;font-weight:700;color:#5B3A1E}.gcard.g5c{top:47%}
+.gcard.g5c .g5d{font-size:11px;color:#A07A55}
+.gbtn{position:absolute;left:0;right:0;bottom:6%;display:flex;gap:12px;justify-content:center;z-index:26}
+.gbtn button{font:inherit;font-weight:800;font-size:15px;border-radius:99px;padding:10px 26px;cursor:pointer;border:0}
+.gbtn .gp{margin:0;display:inline-flex;align-items:center;gap:6px}
+.gbtn .gp small{font-size:12px;opacity:.85}
+.gt3{background:rgba(255,255,255,.92)!important;color:#D9782F;border:2px solid #F3C9A2!important}
+.gstg.opened .gbtn{bottom:5%}
+.gsw.stage .gtray{left:16px;transform:none;bottom:14px;gap:4px}.gsw.stage .gtray .gcp{width:30px;height:30px}.gsw.stage .gtray .gcp .t,.gsw.stage .gtray .gcp .b{border-width:2px}.gsw.stage .gtc.up{opacity:0;transform:scale(.6)}
+.gstg:not(.opened):not(.sum) .gbtn{bottom:5%}
+/* 캡슐 */
+.gcp{position:relative;width:44px;height:44px;flex:none}
+.gcp .t,.gcp .b{position:absolute;left:0;right:0;height:50%;box-sizing:border-box;border:2.5px solid rgba(110,70,40,.38);transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .5s}
+.gcp .t{top:0;border-radius:999px 999px 0 0;border-bottom:0;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.gcp .b{bottom:0;border-radius:0 0 999px 999px;background:linear-gradient(rgba(255,255,255,.95),rgba(232,238,243,.9));border-top:2.5px solid rgba(110,70,40,.3)}
+.gcp .sh{position:absolute;left:17%;top:11%;width:27%;height:15%;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-28deg);transition:opacity .3s}
+.gcp .ck{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gcp .ck path{fill:none;stroke:#6B4A2E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset .2s}
+.gcp.c1 .ck path{stroke-dashoffset:85}.gcp.c2 .ck path{stroke-dashoffset:0}
+.gcp.g-n{--c1:#F7EDE0;--c2:#E2CBAE}.gcp.g-r{--c1:#C6E5FC;--c2:#6FA8DC}.gcp.g-s{--c1:#FFF2B0;--c2:#F2B53A}
+.gcp.g-r{filter:drop-shadow(0 0 6px rgba(142,195,238,.8))}.gcp.g-s{filter:drop-shadow(0 0 8px rgba(247,201,72,.95))}
+.gcp.big{width:150px;height:150px}
+.gcp.big .t,.gcp.big .b{border-width:5px}
+.gcp.big .ck path{stroke-width:3.5}
+.gcp.rise{animation:grise .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes grise{0%{transform:translateY(90px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.gcp.wob{animation:gwob .28s}
+@keyframes gwob{0%,100%{rotate:0deg}25%{rotate:-9deg}75%{rotate:9deg}}
+.gcp.open .t{transform:translate(-46px,-70px) rotate(-28deg);opacity:0}
+.gcp.open .b{transform:translate(40px,60px) rotate(18deg);opacity:0}
+.gcp.open .ck,.gcp.open .sh{opacity:0}
 </style></head>
 <body><div class="in">
 <h1>토순이 카페 · 상점 시스템 시안</h1>
@@ -1309,34 +1405,77 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
   o.querySelector('.gp').onclick=()=>o.classList.remove('on')}
  /* 2026-12-21 받침에 맞는 조사 (러그를, 의자를, 배경이) */const jo=(w,a,c)=>{const ch=(w||'').charCodeAt(w.length-1);return w+((ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28)?a:c)};
  const gWait=t=>new Promise(r=>setTimeout(r,t));
- async function gPull(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}if(S.coins<m.p){toast(`코인이 ${m.p-S.coins}개 모자라요 · Te faltan ${m.p-S.coins} monedas`);return}
-  if(gPull.busy)return;gPull.busy=1;S.coins-=m.p;hud();bumpCoin();
-  const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own,G0=GG[R0.g];try{setTimeout(()=>obEv('gacha'),2500)}catch(e){}if(!dup)S.own[key]=0;else S.coins+=Math.floor(m.p/2);hud();
-  const o=gOv();o.innerHTML=`<div class="gbig">${gSvg(m)}</div><div class="gcap"><img class="gc0" src="a/cap-${CAPC[m.id]||'peach'}.webp" alt=""><img class="gc1" src="a/cap-open.webp" alt=""></div><div class="gres"></div>`;
-  const big=o.querySelector('.gbig'),cp=o.querySelector('.gcap');await gWait(250);big.querySelector('.ghd').classList.add('go');cafeFx('crank');big.querySelector('.gmw').classList.add('shake');
-  await gWait(750);cp.classList.add('drop');setTimeout(()=>cafeFx('drop'),250);await gWait(800);cp.classList.remove('drop');cp.style.display='block';cp.classList.add('wig');await gWait(500);
-  big.style.opacity='0';cp.classList.add('open');cafeFx(R0.g==='s'?'tada':R0.g==='r'?'combo':'pop');
-  for(let n=0;n<16;n++){const sp=document.createElement('i');sp.className='gsp';const a=n/16*6.28,d=70+Math.random()*50;sp.style.cssText=`background:${n%2?G0.c:'#fff'};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px`;o.appendChild(sp)}
-  await gWait(300);const rs=o.querySelector('.gres');rs.classList.add('on');
-  rs.innerHTML=`<div class="grays" style="background:radial-gradient(circle,${G0.r},transparent 68%)"></div><div class="git">${itemIm(k,t,0)}</div><span class="ggr" style="background:${G0.c}">${G0.t}</span><div class="grn">${itNm(k,t)}</div><div class="gdup">${dup?`이미 있어요 · 코인 ${Math.floor(m.p/2)}개를 돌려받았어요`:''}</div><div class="gact">${dup?'':'<button class="gp" data-a="put">바로 놓기</button>'}<button class="${dup?'gp':'gt2'}" data-a="keep">${dup?'확인':'꾸미기에 넣기'}</button></div>`;
-  gPull.busy=0;
-  rs.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.classList.remove('on');o.innerHTML='';
-   if(b.dataset.a==='put'){const before=THEMES.filter(x=>setOn(x.id)).map(x=>x.id);S.eq[k]=t;look(k);const now=THEMES.find(x=>setOn(x.id)&&!before.includes(x.id));toast(now?`${now.name} 세트 완성! ${now.set}`:`${jo(SK(k).name,'을','를')} 바꿨어요`)}
-   else if(!dup)toast('꾸미기에 넣었어요');hud();shop()})}
- /* owner 2026-12-21: 소문난 카페(3단계)부터 5번 한꺼번에 뽑기. 값은 5배, 확률·중복 돌려받기는 한 번 뽑기와 같음 */
- async function gPull5(i){const m=GM[i],P=m.p*5;if(m.lock)return/* 12/23 사장님: 5번 뽑기는 처음(작은 가게)부터 */;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
-  if(gPull.busy)return;gPull.busy=1;S.coins-=P;hud();bumpCoin();
-  try{setTimeout(()=>obEv('gacha'),2500)}catch(e){}const out=[];let back=0;for(let n=0;n<5;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup})}
-  S.coins+=back;hud();const top=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n',GT=GG[top];
-  const o=gOv();o.innerHTML=`<div class="gbig">${gSvg(m)}</div><div class="gcap"><img class="gc0" src="a/cap-${CAPC[m.id]||'peach'}.webp" alt=""><img class="gc1" src="a/cap-open.webp" alt=""></div><div class="gres g5"></div>`;
-  const big=o.querySelector('.gbig'),cp=o.querySelector('.gcap');await gWait(250);big.querySelector('.ghd').classList.add('go');cafeFx('crank');big.querySelector('.gmw').classList.add('shake');
-  await gWait(750);cp.classList.add('drop');setTimeout(()=>cafeFx('drop'),250);await gWait(800);cp.classList.remove('drop');cp.style.display='block';cp.classList.add('wig');await gWait(500);
-  big.style.opacity='0';cp.classList.add('open');cafeFx(top==='s'?'tada':top==='r'?'combo':'pop');
-  for(let n=0;n<16;n++){const sp=document.createElement('i');sp.className='gsp';const a=n/16*6.28,d=70+Math.random()*50;sp.style.cssText=`background:${n%2?GT.c:'#fff'};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px`;o.appendChild(sp)}
-  await gWait(300);cp.style.display='none';const rs=o.querySelector('.gres');rs.classList.add('on');
-  rs.innerHTML=`<div class="g5l">${out.map((x,n)=>{const G=GG[x.g];return `<div class="g5i" style="animation-delay:${n*.12}s"><div class="g5im" style="background:radial-gradient(circle,${G.r},transparent 70%)">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="g5n">${itNm(x.k,x.t)}</div>${x.dup?'<div class="g5d">이미 있어요</div>':''}</div>`}).join('')}</div><div class="gdup">${back?`겹친 물건은 코인 ${back}개로 돌려받았어요`:''}</div><div class="gact"><button class="gp" data-a="keep">꾸미기에 넣기</button></div>`;
-  gPull.busy=0;
-  rs.querySelector('button').onclick=()=>{o.classList.remove('on');o.innerHTML='';if(out.some(x=>!x.dup))toast('꾸미기에 넣었어요');hud();shop()}}
+ /* 12/23 사장님: 뽑기 전용 화면 — 문방구 캡슐 뽑기(시안 1) + 캡슐 깨기 무대(시안 3). 화면은 모든 뽑기가 같이 씀.
+    캡슐은 등급 색(보통 크림 · 희귀 하늘 · 특별 금), 톡톡 두 번 금 가고 세 번째에 '뽁!', 열리면 무대 배경이 등급마다 다름. 5번 뽑기는 처음부터. */
+ let GAC=null;const gac=()=>{try{if(!GAC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;GAC=new C()}if(GAC.state==='suspended')GAC.resume();return GAC}catch(e){return null}};
+ const gVol=()=>{try{if(localStorage.getItem('yoolmi-sfx')==='0')return 0;const n=parseInt(localStorage.getItem('yoolmi-sfx-v100'),10);return n>=0&&n<=100?Math.min(1.4,1.6*Math.pow(n/100,1.3)):.8}catch(e){return .8}};
+ function gTone(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03)}
+ function gNoise(c,t0,d,fr,q,v){const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const sr=c.createBufferSource();sr.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;sr.connect(f);f.connect(g);g.connect(c.destination);sr.start(t0)}
+ function gsfx(k){const v=gVol();if(!v)return;const c=gac();if(!c)return;const t=c.currentTime+.01;try{
+  if(k==='crank'){for(let n=0;n<7;n++){gNoise(c,t+n*.1,.035,2400,6,.5*v);gTone(c,t+n*.1,900,700,.03,'square',.04*v)}}
+  else if(k==='drop'){gTone(c,t,190,70,.16,'sine',.5*v);gNoise(c,t,.06,900,2,.25*v);gTone(c,t+.12,240,120,.08,'sine',.18*v)}
+  else if(k==='tik'){gTone(c,t,2200,1500,.045,'triangle',.28*v);gNoise(c,t,.03,3500,5,.35*v)}
+  else if(k==='ppok'){gTone(c,t,1100,260,.11,'sine',.7*v);gNoise(c,t,.05,1800,1.5,.4*v);gTone(c,t+.03,520,180,.09,'triangle',.2*v)}
+  else if(k==='n'){[660,880].forEach((f,n)=>gTone(c,t+.08+n*.09,f,f,.25,'sine',.18*v))}
+  else if(k==='r'){[660,830,990,1320].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.3,'triangle',.16*v))}
+  else if(k==='s'){[523,659,784,1047,1319].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.4,'triangle',.17*v));for(let n=0;n<10;n++)gTone(c,t+.5+n*.05,1800+Math.random()*1600,2400,.12,'sine',.06*v)}}catch(e){}}
+ const gCap=(g,big)=>`<div class="gcp g-${g}${big?' big':''}"><i class="t"></i><i class="b"></i><i class="sh"></i><svg class="ck" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 50 L20 44 L28 57 L40 41 L51 59 L62 43 L72 57 L83 45 L94 51"/></svg></div>`;
+ const GPT=(m)=>`보통 ${GG.n.w}% · 희귀 ${GG.r.w}% · 특별 ${GG.s.w}%`;
+ /* 12/23 사장님: 무대 뒤 = 카페. 보통은 조용한 카페, 희귀는 손님들이 소곤소곤, 특별은 손님들이 몰려와 박수 */
+ function gCrowd(){const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];
+  return `<div class="gcrowd"></div><div class="gconf">${Array.from({length:22},(_,k)=>`<i style="left:${(k*4.6+Math.random()*3).toFixed(1)}%;background:${C[k%C.length]};animation-delay:${(Math.random()*2.8).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.4).toFixed(2)}s"></i>`).join('')}</div>`}
+ /* 12/23 사장님: 영상처럼 — 희귀는 손님 몇 명이 걸어 들어와 보고 소곤소곤, 특별은 손님들이 우르르 몰려와 박수 */
+ const GCR={r:[['cat','L',4,0,0],['fox','R',4,1,0],['duck','L',18,2,1],['panda','R',18,3,1]],
+  s:[['bear','L',1,0,0],['fox','R',1,0,0],['duck','L',10,1,0],['sq','R',10,1,0],['cat','L',14,2,1],['panda','R',14,2,1],['dg','L',25,3,1],['peng','R',25,3,1]]};
+ function gCrowdPlay(stg,g){const box=stg.querySelector('.gcrowd');if(!box)return;box.innerHTML='';clearInterval(box._t);const L=GCR[g];if(!L)return;const a=(n,p)=>`a/${n}_${p}.webp`;let f=0;const walkers=[];
+  L.forEach(([n,sd,pos,ord,bk])=>{const e=document.createElement('img');e.alt='';e.className='gw'+(bk?' bk':'');e.src=a(n,'w1');e.style[sd==='L'?'left':'right']=pos+'%';e.style.setProperty('--fx',sd==='L'?-1:1);e.style.setProperty('--from',(sd==='L'?-1:1)*(g==='s'?520:440)+'px');e.dataset.n=n;box.appendChild(e);
+   const go=(g==='s'?120:380)+ord*(g==='s'?140:420),dur=g==='s'?850:1300;walkers.push(e);
+   setTimeout(()=>{e.style.transition=`transform ${dur}ms cubic-bezier(.25,.6,.4,1),opacity .2s`;e.classList.add('in')},go);
+   setTimeout(()=>{e.dataset.stop=1;e.src=a(n,g==='s'?4:5);if(g==='s')e.classList.add('clap');const t=document.createElement('span');t.className='say';t.textContent=g==='s'?(['짝짝짝!','대박!','와아~','최고!'][ord%4]):(['소곤소곤','우와…?','저거 뭐야?','오~'][ord%4]);t.style[sd==='L'?'left':'right']=(pos+1)+'%';t.style.bottom=(bk?60:50)+'%';if(sd==='R')t.classList.add('rt');box.appendChild(t);requestAnimationFrame(()=>t.classList.add('on'));if(g==='r')setTimeout(()=>t.classList.remove('on'),1900)},go+dur)});
+  box._t=setInterval(()=>{f=(f+1)%4;walkers.forEach(e=>{if(!e.dataset.stop)e.src=a(e.dataset.n,'w'+(f+1))})},g==='s'?110:150);setTimeout(()=>clearInterval(box._t),4500)}
+ function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gsc');o.innerHTML=''}gPull.busy=0;hud();shop()}
+ window.__gscClose=gClose;
+ function gScreen(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}gac();const o=gOv();o.classList.add('gsc');
+  o.innerHTML=`<div class="gsw"><button class="gsx" aria-label="닫기">✕</button><div class="gscn"><span class="cc"></span><b>${S.coins}</b></div>
+   <div class="gsm">${gSvg(m)}</div>
+   <div class="gsi"><h3>${m.nm} 뽑기</h3><p class="gsw2">${m.what}</p><p class="gso">${GPT(m)}</p>
+    <div class="gsb"><button class="gs1" data-n="1"><span>1번 뽑기</span><em><span class="cc"></span>${m.p}</em></button><button class="gs5" data-n="5"><span>5번 뽑기</span><em><span class="cc"></span>${m.p*5}</em></button></div></div>
+   <div class="gtray"></div>
+   <div class="gstg"><div class="gbgx"></div>${gCrowd()}<div class="gpd"></div><div class="gcw"></div><div class="ghint"></div><div class="gcard"></div><div class="gbtn"></div></div></div>`;
+  o.querySelector('.gsx').onclick=gClose;o.querySelectorAll('.gsb button').forEach(b=>b.onclick=()=>gGo(i,+b.dataset.n))}
+ function gPull(i){gScreen(i)}
+ function gPull5(i){gScreen(i)}
+ async function gGo(i,cnt){const m=GM[i],P=m.p*cnt,o=root.querySelector('.gov.gsc');if(!o||gPull.busy)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
+  gPull.busy=1;gac();S.coins-=P;hud();bumpCoin();const out=[];let back=0;
+  for(let n=0;n<cnt;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup,bk:dup?Math.floor(m.p/2):0})}
+  S.coins+=back;window.__cafeSave&&window.__cafeSave();try{setTimeout(()=>obEv('gacha'),400)}catch(e){}
+  const w=o.querySelector('.gsw'),cn=()=>{const b=o.querySelector('.gscn b');if(b)b.textContent=S.coins};cn();
+  const alive=()=>root.querySelector('.gov.gsc')===o&&o.contains(w);
+  w.classList.add('pull');w.classList.toggle('one',cnt===1);const mw=w.querySelector('.gmw');mw.querySelector('.ghd').classList.add('go');mw.classList.add('shake');gsfx('crank');await gWait(800);if(!alive())return;mw.classList.remove('shake');
+  const tray=w.querySelector('.gtray');tray.innerHTML='';for(const x of out){const d=document.createElement('div');d.className='gtc';d.innerHTML=gCap(x.g);tray.appendChild(d);gsfx('drop');await gWait(cnt>1?240:420);if(!alive())return}
+  await gWait(350);if(!alive())return;w.classList.add('stage');
+  const stg=w.querySelector('.gstg'),cw=stg.querySelector('.gcw'),hint=stg.querySelector('.ghint'),card=stg.querySelector('.gcard'),btn=stg.querySelector('.gbtn');
+  let skip=false;
+  const summary=()=>{const tg=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n';stg.className='gstg sum bg-'+tg;gCrowdPlay(stg,tg);cw.innerHTML='';hint.innerHTML='';tray.innerHTML='';
+   card.className='gcard on g5c';card.innerHTML=`<div class="g5l">${out.map((x,n)=>{const G=GG[x.g];return `<div class="g5i" style="animation-delay:${n*.1}s"><div class="g5im" style="background:radial-gradient(circle,${G.r},transparent 70%)">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="g5n">${itNm(x.k,x.t)}</div>${x.dup?'<div class="g5d">이미 있어요</div>':''}</div>`}).join('')}</div>${back?`<div class="gdup">겹친 물건은 코인 ${back}개로 돌려받았어요</div>`:''}`;
+   btn.innerHTML=`<button class="gp" data-a="ok">확인</button>`;btn.querySelector('button').onclick=()=>gDone(i,o)};
+  for(let n=0;n<out.length;n++){if(!alive())return;if(skip)break;const x=out[n],G=GG[x.g];const tc=tray.children[n];if(tc)tc.classList.add('up');
+   stg.className='gstg';{const cb=stg.querySelector('.gcrowd');if(cb){clearInterval(cb._t);cb.innerHTML=''}}card.className='gcard';card.innerHTML='';btn.innerHTML=out.length>1?`<button class="gt3" data-a="all">모두 열기</button>`:'';
+   const ab=btn.querySelector('[data-a=all]');if(ab)ab.onclick=()=>{skip=true;gsfx('ppok');summary()};
+   cw.innerHTML=gCap(x.g,1);const cp=cw.firstChild;cp.classList.add('rise');hint.innerHTML=`<span>톡톡 눌러서 열어요</span> <i class="gdt"><b></b><b></b><b></b></i>`;
+   await new Promise(res=>{let taps=0;const tap=ev=>{if(ev&&ev.target.closest('.gbtn,.gsx'))return;if(skip){stg.removeEventListener('pointerdown',tap);res();return}taps++;const dts=hint.querySelectorAll('.gdt b');if(dts[taps-1])dts[taps-1].classList.add('on');
+     if(taps<3){cp.classList.remove('wob');void cp.offsetWidth;cp.classList.add('wob','c'+taps);gsfx('tik');return}
+     stg.removeEventListener('pointerdown',tap);cp.classList.add('open');gsfx('ppok');setTimeout(()=>gsfx(x.g),120);if(x.g!=='n')try{cafeFx(x.g==='s'?'tada':'combo')}catch(e){}
+     stg.classList.add('bg-'+x.g,'opened');hint.innerHTML='';gCrowdPlay(stg,x.g);
+     card.innerHTML=`<div class="gim">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="grn2">${itNm(x.k,x.t)}</div>${x.dup?`<div class="gdup">이미 있어요 · 코인 ${x.bk}개를 돌려받았어요</div>`:''}`;setTimeout(()=>card.classList.add('on'),180);
+     const last=n===out.length-1;
+     setTimeout(()=>{if(!alive()||skip)return;if(!last){btn.innerHTML=`<button class="gt3" data-a="all">모두 열기</button><button class="gp" data-a="next"><span>다음 캡슐</span> <small>${n+2}/${out.length}</small></button>`;btn.querySelector('[data-a=next]').onclick=()=>res();btn.querySelector('[data-a=all]').onclick=()=>{skip=true;summary();res()}}
+      else if(out.length>1){btn.innerHTML=`<button class="gp" data-a="sum">모아 보기</button>`;btn.querySelector('button').onclick=()=>{summary();res()}}
+      else{btn.innerHTML=x.dup?`<button class="gp" data-a="ok">확인</button>`:`<button class="gt3" data-a="keep">꾸미기에 넣기</button><button class="gp" data-a="put">바로 놓기</button>`;
+       btn.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='put'){const before=THEMES.filter(y=>setOn(y.id)).map(y=>y.id);S.eq[x.k]=x.t;look(x.k);const now=THEMES.find(y=>setOn(y.id)&&!before.includes(y.id));o.classList.remove('on','gsc');o.innerHTML='';gPull.busy=0;hud();toast(now?`${now.name} 세트 완성! ${now.set}`:`${jo(SK(x.k).name,'을','를')} 바꿨어요`);window.__cafeSave&&window.__cafeSave();return}if(b.dataset.a==='keep')toast('꾸미기에 넣었어요');gDone(i,o)});res()}},650)};
+    stg.addEventListener('pointerdown',tap)});
+  }}
+ function gDone(i,o){gPull.busy=0;hud();if(!o.isConnected||!o.classList.contains('gsc'))return;gScreen(i)}
  function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
   <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
@@ -1614,7 +1753,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  $('.pzb').onclick=()=>{if(!S.open||S.paused)return;pauseDay()};/* 12/22 사장님: 기기 뒤로 가기 → 영업 중이면 '잠깐 쉬어요'(계속/끝내기), 창은 닫기, 옮기기는 끝내기, 아니면 '카페를 닫으시겠어요?' */
  window.__hlOffline=on=>{try{if(on&&S.open&&!S.paused)pauseDay()}catch(e){}};/* 12/22: 인터넷이 끊기면 영업을 잠깐 멈춤 */
  window.__hlBackCafe=()=>{const bk=root.querySelector('.bkc');if(bk){const n=bk.querySelector('.n');if(n)n.click();else bk.remove();return true}
-  const gv=root.querySelector('.gov.on');if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
+  const gv=root.querySelector('.gov.on');if(gv&&gv.classList.contains('gsc')){gClose();return true}if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
   if(S.open){if(!S.paused)pauseDay();return true}
   if(root.querySelector('.mvl')){const d=root.querySelector('.mvb .mvd');if(d)d.click();else moveMode(false);return true}
   if(sheet.classList.contains('on')){const x=sheet.querySelector('.x');if(x){x.click();return true}idle();return true}
