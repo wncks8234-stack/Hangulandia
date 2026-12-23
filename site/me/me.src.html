@@ -1651,7 +1651,7 @@ function vBilling(){
         '<li>'+bookThumb({id:rec+'-1'}).replace('class="bk"','class="bk pb-bk"').replace('class="bk bk0"','class="bk bk0 pb-bk"')+'<span><b>'+lc('PDF 교재 '+n+'권','Material PDF: '+n)+'</b> · '+lc('인쇄해도 돼요','puedes imprimirlo')+'</span></li>'+
         '<li>'+img('tosuni-music','','pb-ai')+'<span><b>'+lc('한글란디아 앱','App Hangulandia')+'</b> · '+(rec==='LH'?lc('매일 10~20분 연습','10–20 min de práctica al día'):lc('앱은 씨앗부터 시작해요','la app empieza en Semilla'))+'</span></li>'+
         '<li>'+PBI.cal+'<span><b>'+(ko?PMON[rec]+'개월':PMON[rec]+(PMON[rec]>1?' meses':' mes'))+'</b> '+lc('동안 몇 번이든','para verlo las veces que quieras')+'</span></li></ul>'+
-      '<div class="pb-pr"><div>'+(LOC[rec]?'':'<s class="reg">US$'+PREG[rec]+'</s>')+pbPrice(rec,1)+(LOC[rec]?'<small>'+lc('세금 포함','Impuestos incluidos')+'</small>':'')+'</div><span class="pb-pm">'+lc('오픈 가격','Precio de lanzamiento')+'<br>'+lc('1월 31일까지','hasta el 31 de enero')+'</span></div>'+
+      '<div class="pb-pr"><div><s class="reg" data-reg'+(LOC[rec]?' hidden':'')+'>US$'+PREG[rec]+'</s>'+pbPrice(rec,1)+'<small data-tax'+(LOC[rec]?'':' hidden')+'>'+lc('세금 포함','Impuestos incluidos')+'</small></div><span class="pb-pm">'+lc('오픈 가격','Precio de lanzamiento')+'<br>'+lc('1월 31일까지','hasta el 31 de enero')+'</span></div>'+
       '<button class="pill pb-go" data-buy="'+rec+'">'+esc(lc(lvName(rec)+' 시작하기','Empezar '+lvName(rec)))+'</button><p class="buymsg" id="buy-'+rec+'" role="status" hidden></p>'+
       '<p class="pb-tr">'+PBI.ok+lc('14일 안에는 이유 없이 전액 환불 · Paddle 안전 결제','Reembolso total en 14 días, sin preguntas · Pago seguro con Paddle')+'</p></div></div>'+
       '<a class="pb-free lk" href="#/lesson/'+rec+'-1">'+lc('결제 전에 1강 무료로 보기','Mira la clase 1 gratis antes de pagar')+' →</a></section>';
@@ -1794,6 +1794,7 @@ function payLocal(){
       ids.forEach(function(l){var x=li.filter(function(i){return i.price&&i.price.id===p[l].id;})[0];
         var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&r.data.currencyCode!=='USD'?' '+r.data.currencyCode:'');});
       document.querySelectorAll('[data-amt]').forEach(function(e){e.innerHTML=priceHtml(e.dataset.amt,1);});
+      document.querySelectorAll('[data-reg]').forEach(function(e){e.hidden=true;});document.querySelectorAll('[data-tax]').forEach(function(e){e.hidden=false;});
     });
   }).catch(function(){PAY.loc=false;});
 }
