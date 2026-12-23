@@ -142,8 +142,8 @@ button{font-family:inherit;color:inherit}
 .gmw{position:relative;display:block}.gmw img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
 .gmw .ghd{position:absolute;left:50%;top:79%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,250,220,.95) 18%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 50%,rgba(255,250,220,.95) 68%,rgba(255,255,255,0) 86%)}
 .gmw.shake{animation:gjig2 .12s 6 alternate}@keyframes gjig2{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(2px,-2px) rotate(1.4deg)}}.gm .gnm{font-weight:800;font-size:14px;color:#5B3A1E}.gm .gwh{font-size:10.5px;color:#8A6A4E;line-height:1.25}
-.gm .gpr{display:inline-flex;justify-self:start;align-items:center;gap:4px;margin-top:4px;background:#F5A45D;color:#fff;border-radius:99px;padding:2px 12px 2px 4px;font-weight:800;font-size:14px}
-.gm .gpr .cc{width:18px;height:18px}.gm .godd{font-size:10.5px;color:#8A6A4E;text-decoration:underline;justify-self:start;position:relative;padding:2px 14px 8px 2px;margin:4px -14px -8px -2px}/* 12/23: 위쪽 누름 영역이 5번 뽑기 버튼을 덮지 않게 */.gm .godd:before{content:'';position:absolute;inset:-6px -10px -6px -8px}/* 12/22 사장님: 확률 보기를 눌렀는데 뽑기가 되던 것 → 누르는 자리 넓힘 */
+.gm .gpr{display:inline-flex;justify-self:start;align-items:center;gap:4px;margin-top:4px;background:#F5A45D;color:#fff;border-radius:99px;gap:3px;padding:2px 9px 2px 9px;font-weight:800;font-size:12px;white-space:nowrap}/* 12/23: 앞에 '1개 주문' 글자 */
+.gm .gpr .cc{width:15px;height:15px}.gm .godd{font-size:10.5px;color:#8A6A4E;text-decoration:underline;justify-self:start;position:relative;padding:2px 14px 8px 2px;margin:4px -14px -8px -2px}/* 12/23: 위쪽 누름 영역이 5번 뽑기 버튼을 덮지 않게 */.gm .godd:before{content:'';position:absolute;inset:-6px -10px -6px -8px}/* 12/22 사장님: 확률 보기를 눌렀는데 뽑기가 되던 것 → 누르는 자리 넓힘 */
 .gm.lock{opacity:.55;cursor:default}.gm.lock .gpr{background:#C9B8A6}
 .ghd{transform-origin:50% 50%}
 .gov{position:absolute;inset:0;z-index:300;display:none;background:rgba(70,44,22,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -1234,7 +1234,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    say:['카페 문을 열었어요! 오늘은 손님 두 명만 받아 봐요','¡Tu café está abierto! Hoy, solo dos clientes.'],hl:'menu'},
   {t:'재료 늘리기',es:'Ingredientes',ms:[['learn2','연구소에서 새 레시피 배우기',15],['menu2','메뉴 2개 골라 영업',10],['combo3','콤보 3번',15]],
    say:['연구소에서 메뉴를 하나 더 배워 봐요','Aprende una receta más en el laboratorio.'],hl:'lab'},
-  {t:'카페 꾸미기',es:'Decorar',ms:[['gacha','상점에서 뽑기 1번',10],['deco','꾸미기에서 물건 놓기',10],['table','테이블 옮겨 보기',10]],
+  {t:'카페 꾸미기',es:'Decorar',ms:[['gacha','상점에서 캡슐 1개 주문',10],['deco','꾸미기에서 물건 놓기',10],['table','테이블 옮겨 보기',10]],
    say:['이제 카페를 내 스타일로 꾸며요','Ahora decora tu café.'],hl:'shop'},
   {t:'속도 올리기',es:'Velocidad',ms:[['star2','★★ 레시피 1개 배우기',20],['speed','속도 "보통"으로 영업',15],['today2','오늘의 메뉴 2번 팔기',15]],
    say:['익숙해졌으면 속도를 올려 봐요','Sube la velocidad: ganas más.'],hl:'lab'},
@@ -1297,7 +1297,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    if(id==='speed'){const sp=obQ('.spd[data-i="1"]',sheet);if(sp&&curSpd()<1)return P(sp,['속도 줄에서 [보통]을 눌러요. 코인을 더 받아요','Elige velocidad «Normal».']);return P(big,['좋아요! 이 속도로 문을 열어요','¡Abre la tienda!'])}
    if(id==='today2'){const td=[...sheet.querySelectorAll('.fi')].find(x=>/오늘의 메뉴/.test(x.textContent));if(td&&!td.classList.contains('sel')&&!td.classList.contains('out'))return P(td,['\'오늘의 메뉴\'를 눌러서 같이 팔아요','Elige el menú del día.']);return P(big,['좋아요! 문을 열어요','¡Abre la tienda!'])}
    return null}
-  if(sh){if(id==='gacha'){const tb=obQ('.tab[data-t="뽑기"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[뽑기] 칸을 눌러요','Toca «Sorteo».']);const g=obQ('.gm:not(.lock)',sheet);if(g)return P(g,['뽑기를 눌러 한 번 뽑아 봐요','Toca un sorteo para probar.'])}
+  if(sh){if(id==='gacha'){const tb=obQ('.tab[data-t="뽑기"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[캡슐 배달] 칸을 눌러요','Toca «Cápsulas».']);const g=obQ('.gm:not(.lock)',sheet);if(g)return P(g,['캡슐을 하나 주문해 봐요','Pide una cápsula.'])}
    if(id==='staff'){const tb=obQ('.tab[data-t="직원"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[직원] 칸을 눌러 알바 카드를 봐요','Toca «Personal».'])}return null}
   if(dk){if(id==='table'){const b=obQ('.dk-mv',sheet);if(b)return P(b,['위의 [옮기기]를 눌러요','Toca «Mover».'])}
    if(id==='deco'){const it=obQ('.dk-g .dk-i[data-eq]:not(.on):not(.dk-none):not(.dk-lock)',sheet);if(it)return P(it,['가진 물건을 눌러 카페에 놓아 봐요','Toca un objeto para colocarlo.']);
@@ -1323,7 +1323,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
  setInterval(obTick,350);
  window.__obEv=(id)=>{try{obEv(id)}catch(e){}};
  function obGrown(){/* 12/22 자라면서 열리는 것 (바리스타 토순이) */const HO=window.HLOnb;if(!HO||!HO.grown||S.open)return;try{if(obSt())return}catch(e){}let lv=0,g=false;try{lv=(JSON.parse(localStorage.getItem('yoolmi-level')||'{}')||{}).level||0;g=localStorage.getItem('yoolmi-grad-LH')==='1'}catch(e){}
-HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친구가 여기서 일하고 싶대요!\n계산을 맡겨 볼까요?',e:'¡Oh, alguien quiere trabajar aquí!\n¿Le dejamos la caja?'},{c:'bar',p:'point',k:'상점의 직원 칸에서 고용할 수 있어요.\n손님을 더 빨리 받을 수 있어요.',e:'Contrátalo en la tienda, en Personal.\nAtenderás más rápido.'}]},{id:'cafe-expand1',when:()=>lv>=1,steps:[{c:'bar',p:'joy',k:'축하해요, 이제 가게를 넓힐 수 있어요!\n자리가 늘면 손님도 늘어요.',e:'¡Felicidades! Ya puedes ampliar el local.\nMás mesas, más clientes.'}]},{id:'cafe-expand2',when:()=>lv>=2,steps:[{c:'bar',p:'joy',k:'소문난 카페가 될 수 있어요!\n이제 한 번에 5개 뽑기도 할 수 있어요. 오늘 장사도 맛있게!',e:'¡Tu café puede ser famoso!\nYa puedes sacar 5 de una vez.'}]}])}
+HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친구가 여기서 일하고 싶대요!\n계산을 맡겨 볼까요?',e:'¡Oh, alguien quiere trabajar aquí!\n¿Le dejamos la caja?'},{c:'bar',p:'point',k:'상점의 직원 칸에서 고용할 수 있어요.\n손님을 더 빨리 받을 수 있어요.',e:'Contrátalo en la tienda, en Personal.\nAtenderás más rápido.'}]},{id:'cafe-expand1',when:()=>lv>=1,steps:[{c:'bar',p:'joy',k:'축하해요, 이제 가게를 넓힐 수 있어요!\n자리가 늘면 손님도 늘어요.',e:'¡Felicidades! Ya puedes ampliar el local.\nMás mesas, más clientes.'}]},{id:'cafe-expand2',when:()=>lv>=2,steps:[{c:'bar',p:'joy',k:'소문난 카페가 될 수 있어요!\n새 테마 캡슐도 배달 와요. 오늘 장사도 맛있게!',e:'¡Tu café puede ser famoso!\nLlegan cápsulas de temas nuevos.'}]}])}
  function serving(){const n=nGuests(),A=S.arr||[],done=A.filter(x=>x&&x.r).length;root.classList.toggle('playing',!!S.open);{const gl=$('.gleft');if(gl)gl.innerHTML=`${SPD[curSpd()].e} 남은 손님 <b>${Math.max(0,n-done)}</b>명<i class="esi">quedan</i>`}
   area.innerHTML=`<div class="card sv"><div class="svtop"><div><div class="svl">${S.helping?'친구 카페 도와주기 · '+String(S.helping.nm||'').replace(/[<>&"]/g,''):'영업 중 · '+(S.dt?S.dt.n:'')}</div><div class="svn"><b>${done}</b> / ${n}명 서빙</div></div><div class="svc"><span class="cc"></span>+${S.earnedNow||0}${S.lost?`<small>-${S.lost}</small>`:''}</div></div>
    <div class="faces">${Array.from({length:n},(_,i)=>{const a=A[i];return a?`<span class="fc ${a.r||'wait'}"><img src="${a.yo?'a/yoolmi_face.webp':`a/${a.k}_0.webp`}">${a.r==='ok'?'<i>✓</i>':a.r==='no'?'<i>✕</i>':''}</span>`:`<span class="fc empty"></span>`}).join('')}</div>
@@ -1463,7 +1463,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  const slotImg=s=>s.id==='music'?`a/mu-${musCur()}.webp`:s.id==='bg'?`a/${bgFile(S.eq.bg).replace('bg-','bgt-')}.webp`:XP[s.id]?XIMG(s.id,S.eq[s.id]||'wood'):s.part?RP(partSrc(s.id,S.eq)):s.id==='room'?RP((RT[S.eq.room]||RT.wood).wp):S.eq[s.id]?fImg(s.id,S.eq[s.id]):s.img;
  /* 12/22 사장님(시안 1): 꾸미기 종류 17칸 → 위에 4묶음 탭 + 그 묶음의 칸 + 얻는 곳 한 줄 */
  const DKG=[{id:'furn',n:'가구',s:['room','table','chair','stand','rug']},{id:'wall',n:'벽',s:['door','win','wall','lamp','plant']},{id:'prop',n:'소품',s:['kw','tp','cp','cloth']},{id:'mood',n:'분위기',s:['bg','cash','music']}];
- const dkSrc=k=>k==='bg'?'여행 엽서로 받아요':k==='cash'?'여행 기념품으로 받아요':k==='music'?'카페가 자라고 레시피를 외우면 받아요':'뽑기 · 오늘의 진열대에서 모아요';
+ const dkSrc=k=>k==='bg'?'여행 엽서로 받아요':k==='cash'?'여행 기념품으로 받아요':k==='music'?'카페가 자라고 레시피를 외우면 받아요':'캡슐 배달 · 오늘의 진열대에서 모아요';
  function dkNav(k){const g=DKG.find(x=>x.s.includes(k))||DKG[0];const SL=id=>id==='music'?MUSK:SK(id);
   return `<div class="dk-tabs" role="tablist">${DKG.map(x=>`<button type="button" role="tab" aria-selected="${x===g}" class="dk-t ${x===g?'on':''}" data-g="${x.id}">${x.n}</button>`).join('')}</div>
   <div class="dk-chips">${g.s.map(id=>{const s0=SL(id);return `<button type="button" class="dk-c dk-ch ${id===k?'on':''}" data-s="${id}"><img src="${slotImg(s0)}" alt="" style="filter:${id==='room'||s0.part||id==='cash'||id==='music'?'none':filt(id)||'none'}"><span>${s0.name}</span></button>`}).join('')}</div>
@@ -1479,7 +1479,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
   <div class="dk-body dk-v">${dkNav(k)}
   <div class="dk-g">${opt&&S.eq[k]?`<button class="dk-i dk-none" data-eq="" aria-label="${PARTS.includes(k)?'방 테마대로':'비워 두기'}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B8A48E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></button>`:''}
   ${[...mine].sort((a,b2)=>(S.eq[k]===b2)-(S.eq[k]===a)).map(t=>{const on=S.eq[k]===t,c=S.own[k+':'+t]||0;return `<button class="dk-i ${on?'on':''}" data-eq="${t}" aria-label="${nm(t)}${on?' · 놓는 중':''}" title="${nm(t)}">${itemIm(k,t,c)}${on?'<span class="dk-on"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>놓는 중</span>':''}</button>`}).join('')}
-  ${k==='bg'?BGORD.map((id,i)=>('bg:'+id) in S.own?'':`<button class="dk-i dk-lock" disabled aria-label="${TH(id).name} · 엽서 ${BGN[i]}장">${itemIm('bg',id,0)}<span class="dk-need">엽서 ${BGN[i]}장</span></button>`).join('')+`<div class="dk-empty" style="grid-column:1/-1">여행 엽서 ${pcN()}장${(()=>{const n=pcN(),nx=BGN.find(x=>x>n);return nx!=null?` · 다음 배경까지 ${nx-n}장`:' · 모두 받았어요'})()}</div>`:!mine.length?`<div class="dk-empty">뽑기에서 모아요</div>`:''}</div></div>`;
+  ${k==='bg'?BGORD.map((id,i)=>('bg:'+id) in S.own?'':`<button class="dk-i dk-lock" disabled aria-label="${TH(id).name} · 엽서 ${BGN[i]}장">${itemIm('bg',id,0)}<span class="dk-need">엽서 ${BGN[i]}장</span></button>`).join('')+`<div class="dk-empty" style="grid-column:1/-1">여행 엽서 ${pcN()}장${(()=>{const n=pcN(),nx=BGN.find(x=>x>n);return nx!=null?` · 다음 배경까지 ${nx-n}장`:' · 모두 받았어요'})()}</div>`:!mine.length?`<div class="dk-empty">캡슐 배달로 모아요</div>`:''}</div></div>`;
   sheet.querySelector('.x').onclick=()=>{sheet.classList.remove('dk');idle()};
   sheet.querySelector('.dk-mv').onclick=()=>{sheet.classList.remove('dk');idle();setTimeout(()=>moveMode(true,['wall','kw','door','win'].includes(S.setTab)?'wall':'floor'),60)};
   sheet.querySelectorAll('.dk-c').forEach(e=>e.onclick=()=>{S.setTab=e.dataset.s;decoSheet()});dkNavBind();
@@ -1515,7 +1515,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
    ${PARTS.includes(k)||XP[k]?'':`<div class="cdots">${COLORS.map((cl,i)=>`<i data-t="${t}" data-c="${i}" class="${i===c?'on':''}" style="background:${cl.c}" title="${cl.n}"></i>`).join('')}</div>`}
    <button class="buy" data-eq="${t}">${on?'놓는 중':'놓기'}</button></div>`}).join('')}
    ${!['room','table','chair'].includes(k)&&S.eq[k]?`<div class="it"><div class="im" style="font-size:12px;opacity:.6;align-items:center">${PARTS.includes(k)?'방 테마대로':'비워 두기'}</div><button class="buy" data-eq="">${PARTS.includes(k)?'되돌리기':'치우기'}</button></div>`:''}
-   ${!mine.length?`<div class="it" style="grid-column:1/-1"><div class="ds">아직 가진 ${jo(SK(k).name,'이','가')} 없어요. 뽑기에서 뽑아 보세요</div></div>`:''}</div>`}
+   ${!mine.length?`<div class="it" style="grid-column:1/-1"><div class="ds">아직 가진 ${jo(SK(k).name,'이','가')} 없어요. 캡슐 배달로 받아 보세요</div></div>`:''}</div>`}
  /* owner 2026-12-16: 상점은 캡슐 뽑기 (12/13 결정). 소품 50 · 가구 80 · 벽지·바닥 120 · 토순이 옷 100(그림 오면 열림). 등급 보통 50 · 희귀 40 · 특별 10 (테마 mul 기준, 12-21부터 단계마다 세 등급이 다 열림), 카페 단계에서 열린 테마만, 중복은 절반 돌려줌. 코인은 진짜 돈으로 못 삼. */
  const GM=CW.items.gacha;
  const GG={n:{t:'보통',c:'#B8A48E',r:'rgba(255,240,220,.55)',w:50},r:{t:'희귀',c:'#6FA8DC',r:'rgba(170,214,255,.6)',w:40},s:{t:'특별',c:'#E7A93B',r:'rgba(255,214,120,.75)',w:10}};
@@ -1536,10 +1536,10 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  function dBuy(i){const x=dShow()[i];if(!x)return;const key=x.k+':'+x.t;if(key in S.own)return;if(S.coins<x.p){toast(`코인이 ${x.p-S.coins}개 모자라요 · Te faltan ${x.p-S.coins} monedas`);return}
   const o=gOv();o.innerHTML=`<div class="godp dbuy"><div class="dbim">${itemIm(x.k,x.t,0)}</div><h3>${itNm(x.k,x.t)}</h3><p>코인 ${x.p}개로 살까요?<i class="es">¿Lo compras por ${x.p} monedas?</i></p><div class="dbb"><button class="dno" data-a="n">안 살래요 · No</button><button class="gp" data-a="y">살게요 · Sí</button></div></div>`;
   o.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.classList.remove('on');o.innerHTML='';if(b.dataset.a!=='y')return;if(S.coins<x.p)return;S.coins-=x.p;S.own[key]=0;hud();bumpCoin();window.__cafeSave&&window.__cafeSave();toast('꾸미기에 넣었어요 · Guardado en decorar');shop()})}
- function gacha_(){return dsp_()+`<div class="gmach">${GM.map((m,i)=>`<div class="gm ${m.lock?'lock':''}" data-i="${i}" role="button" tabindex="0">${gSvg(m)}<div class="gnm">${m.nm}</div><div class="gwh">${m.what}</div><div class="gpr"><span class="cc"></span>${m.p}</div>${m.lock?'':`<span class="g5b" role="button">5번 뽑기 <span class="cc"></span>${m.p*5}</span>`}${m.lock?'':'<span class="godd">확률 보기</span>'}</div>`).join('')}</div>`}
+ function gacha_(){return dsp_()+`<div class="gmach">${GM.map((m,i)=>`<div class="gm ${m.lock?'lock':''}" data-i="${i}" role="button" tabindex="0">${gSvg(m)}<div class="gnm">${m.nm}</div><div class="gwh">${m.what}</div><div class="gpr">1개 주문 <span class="cc"></span>${m.p}</div>${m.lock?'':`<span class="g5b" role="button">5개 주문 <span class="cc"></span>${m.p*5}</span>`}${m.lock?'':'<span class="godd">확률 보기</span>'}</div>`).join('')}</div>`}
  function gOv(){let o=root.querySelector('.gov');if(!o){o=document.createElement('div');o.className='gov';root.appendChild(o)}o.classList.add('on');return o}
  function gOdds(i){const m=GM[i],o=gOv(),nm=g=>m.slots.includes('cloth')?TS('cloth').filter(t=>t.lv<=lvOf()&&XP.cloth[t.id]&&gGrade(t.id)===g).map(t=>XNM[XP.cloth[t.id]]).join(' · '):THEMES.filter(t=>t.lv<=lvOf()&&gGrade(t.id)===g).map(t=>t.name).join(' · ');
-  o.innerHTML=`<div class="godp"><h3>${m.nm} 뽑기 확률</h3>${['n','r','s'].map(g=>`<div><span>${GG[g].t} <small>${nm(g)}</small></span><b>${GG[g].w}%</b></div>`).join('')}<p>지금 카페 단계에서 나오는 테마예요. 카페가 커지면 새 테마가 더 열려요. 이미 가진 물건이 나오면 코인 절반을 돌려받아요. 뽑기로 안 나오는 물건은 오늘의 진열대에서 살 수 있어요.<i class="es">Si algo no te sale, búscalo en la vitrina de hoy.</i></p><button class="gp">알겠어요</button></div>`;
+  o.innerHTML=`<div class="godp"><h3>${m.nm} 캡슐 확률</h3>${['n','r','s'].map(g=>`<div><span>${GG[g].t} <small>${nm(g)}</small></span><b>${GG[g].w}%</b></div>`).join('')}<p>지금 카페 단계에서 나오는 테마예요. 카페가 커지면 새 테마가 더 열려요. 이미 가진 물건이 나오면 코인 절반을 돌려받아요. 캡슐로 안 오는 물건은 오늘의 진열대에서 살 수 있어요.<i class="es">Si algo no te sale, búscalo en la vitrina de hoy.</i></p><button class="gp">알겠어요</button></div>`;
   o.querySelector('.gp').onclick=()=>o.classList.remove('on')}
  /* 2026-12-21 받침에 맞는 조사 (러그를, 의자를, 배경이) */const jo=(w,a,c)=>{const ch=(w||'').charCodeAt(w.length-1);return w+((ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28)?a:c)};
  const gWait=t=>new Promise(r=>setTimeout(r,t));
@@ -1624,7 +1624,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  window.__gscClose=gClose;
  function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
-  <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
+  <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t==='뽑기'?'캡슐 배달':t}</span>`).join('')}</div>
   ${S.tab==='뽑기'?gacha_():S.tab==='꾸미기'?deco_():`${S.tab==='오늘의 상점'?`<div class="dayline">매일 6개씩 바뀌어요 <button class="nextday">내일 상점 보기 (시안용)</button></div>`:''}<div class="grid">${items.map(card).join('')}</div>`}`;
   sheet.querySelector('.x').onclick=idle;{const mb=sheet.querySelector('.mvbtn');if(mb)mb.onclick=()=>{idle();setTimeout(()=>moveMode(true),60)}}sheet.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.tab=t.dataset.t;shop()});
   const nd=sheet.querySelector('.nextday');if(nd)nd.onclick=()=>{S.day++;shop()};
