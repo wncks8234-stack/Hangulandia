@@ -1,6 +1,8 @@
 {
 "_doc": "카페 화면 스페인어 (owner 2026-12-22: 버튼·안내만 번역, 손님 말·문제는 한국어 그대로). 화면 글자 한 덩어리가 이 표의 한국어와 똑같을 때만 바뀌어요. 숫자가 들어간 글은 rx에서.",
 "t": {
+"한 번 더 눌러요": "Toca otra vez",
+"바닥": "Suelo",
 "작은 가게": "Tiendita",
 "아늑한 카페": "Café acogedor",
 "소문난 카페": "Café famoso",
@@ -236,8 +238,8 @@
 "큰손 손님 확률 (인기 +1 · +2 · +3)": "Probabilidad de VIP (popularidad +1 · +2 · +3)",
 "손님 머리 위 말풍선을 눌러 주문을 받아요": "Toca el globo sobre el cliente para tomar el pedido",
 "같은 테마 물건 3개를 놓으면 세트 효과가 생겨요": "Pon 3 cosas del mismo tema para activar su efecto",
-"벽 장식을 꾹 눌러 초록 칸으로 옮겨요": "Mantén presionado un adorno de pared y llévalo a lo verde",
-"테이블·바닥 장식을 꾹 눌러 초록 칸으로": "Mantén presionada una mesa o adorno y llévalo a lo verde",
+"벽 장식을 꾹 눌러 초록 칸으로 옮겨요": "Arrastra un adorno de pared a lo verde",
+"테이블·바닥 장식을 꾹 눌러 초록 칸으로": "Arrastra una mesa o adorno a lo verde",
 "화분을 옮겼어요": "Moviste la maceta",
 "꾸미기에 넣기": "Guardar en decorar",
 "꾸미기에 넣었어요": "Guardado en decorar",
