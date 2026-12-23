@@ -138,7 +138,7 @@ button{font-family:inherit;color:inherit}
 .gmach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;padding-bottom:4px}
 .ph.v .gmach{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gm{background:#FFF3E6;border-radius:18px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:6px;align-items:center;padding:8px 8px 8px 4px;cursor:pointer}.gm .gmw{grid-row:1/6}.gm .godd{grid-column:2}
-.gm .gmw{width:44px;height:78px}
+.gm .gmw{width:50px;height:90px}/* 12/23: 우체부 + 캡슐 그림이라 조금 크게 */
 .gmw{position:relative;display:block}.gmw img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
 .gmw .ghd{position:absolute;left:50%;top:79%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,250,220,.95) 18%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 50%,rgba(255,250,220,.95) 68%,rgba(255,255,255,0) 86%)}
 .gmw.shake{animation:gjig2 .12s 6 alternate}@keyframes gjig2{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(2px,-2px) rotate(1.4deg)}}.gm .gnm{font-weight:800;font-size:14px;color:#5B3A1E}.gm .gwh{font-size:10.5px;color:#8A6A4E;line-height:1.25}
@@ -1297,7 +1297,7 @@ const tos=sprite('a/t_idle.webp',HOME.x,HOME.y,TCH);
    if(id==='speed'){const sp=obQ('.spd[data-i="1"]',sheet);if(sp&&curSpd()<1)return P(sp,['속도 줄에서 [보통]을 눌러요. 코인을 더 받아요','Elige velocidad «Normal».']);return P(big,['좋아요! 이 속도로 문을 열어요','¡Abre la tienda!'])}
    if(id==='today2'){const td=[...sheet.querySelectorAll('.fi')].find(x=>/오늘의 메뉴/.test(x.textContent));if(td&&!td.classList.contains('sel')&&!td.classList.contains('out'))return P(td,['\'오늘의 메뉴\'를 눌러서 같이 팔아요','Elige el menú del día.']);return P(big,['좋아요! 문을 열어요','¡Abre la tienda!'])}
    return null}
-  if(sh){if(id==='gacha'){const tb=obQ('.tab[data-t="뽑기"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[뽑기] 칸을 눌러요','Toca «Sorteo».']);const g=obQ('.gm:not(.lock)',sheet);if(g)return P(g,['뽑기 기계를 눌러 한 번 뽑아 봐요','Toca una máquina para sortear.'])}
+  if(sh){if(id==='gacha'){const tb=obQ('.tab[data-t="뽑기"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[뽑기] 칸을 눌러요','Toca «Sorteo».']);const g=obQ('.gm:not(.lock)',sheet);if(g)return P(g,['뽑기를 눌러 한 번 뽑아 봐요','Toca un sorteo para probar.'])}
    if(id==='staff'){const tb=obQ('.tab[data-t="직원"]',sheet);if(tb&&!tb.classList.contains('on'))return P(tb,['[직원] 칸을 눌러 알바 카드를 봐요','Toca «Personal».'])}return null}
   if(dk){if(id==='table'){const b=obQ('.dk-mv',sheet);if(b)return P(b,['위의 [옮기기]를 눌러요','Toca «Mover».'])}
    if(id==='deco'){const it=obQ('.dk-g .dk-i[data-eq]:not(.on):not(.dk-none):not(.dk-lock)',sheet);if(it)return P(it,['가진 물건을 눌러 카페에 놓아 봐요','Toca un objeto para colocarlo.']);
