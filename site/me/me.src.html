@@ -914,10 +914,46 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
 .exg{margin:22px 0 0}
 .exr a{display:flex;align-items:center;gap:10px;width:100%;color:inherit;text-decoration:none}.exr .t{flex:1;min-width:0}
 .exnote{margin:8px 0 0;font-size:14px;max-width:1180px}
+
+/* 2026-12-23 단어장 만들기 · 인쇄 */
+.dkw{margin:16px 0 0;font-size:14px;line-height:1.6}
+.wbg{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}
+.wbs .st{font-size:15px;margin:18px 0 8px}.wbch{margin:0 0 10px}.wbch p{margin:0 0 6px;font-size:14px}.wbch.off{opacity:.55}.wbch svg{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
+.wbgs{display:flex;flex-wrap:wrap;gap:6px}.wbgs .chip{font-size:13px;padding:7px 11px}.wbgs .chip small{color:var(--mute);font-size:11px;margin-left:2px}.wbgs .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.wbgs .chip.on small{color:#E8DED3}
+.wbgo{margin:22px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wbv{position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto;background:#EFE8DE;border-radius:14px;padding:16px}
+.wbpv{display:flex;flex-direction:column;align-items:center;gap:14px;zoom:.62}
+.wbp{width:210mm;height:297mm;background:#fff;padding:14mm 14mm 12mm;display:flex;flex-direction:column;color:#2E2520;font-family:'Noto Sans KR',system-ui,sans-serif;overflow:hidden;box-sizing:border-box}
+.wbp header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #2E2520;padding-bottom:3mm;margin-bottom:5mm;font-size:10pt;color:#5A4D44}
+.wbname{display:inline-block;min-width:40mm;border-bottom:1px solid #9C8F84;font-style:normal;color:#2E2520;text-align:center}
+.wbp footer{margin-top:auto;text-align:center;font-size:9pt;color:#9C8F84}
+.wbt{display:flex;flex-direction:column}
+.wbr{display:flex;align-items:center;gap:4mm;padding:3mm 0;border-bottom:1px solid #E4DBD0;min-height:24mm}
+.wbr img,.wbni{width:18mm;height:18mm;object-fit:contain;flex:none}
+.wbw{width:46mm;flex:none;display:flex;flex-direction:column;gap:.6mm}.wbw b{font-size:17pt;line-height:1.15}.wbw small{font-size:9pt;color:#7A6D63}.wbw span{font-size:10pt}.wbw em,.wbk em{font-style:normal;font-size:9pt;color:#5A4D44;line-height:1.35}
+.wbw em u,.wbk em u{text-decoration:none;border-bottom:1.5px solid #E7B84A}
+.wbtr{display:flex;flex-wrap:nowrap;flex:1;min-width:0}
+.wbtr i{width:10mm;height:10mm;border:1px solid #CFC3B6;margin:0 -1px -1px 0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt;line-height:1;background:linear-gradient(#EFE7DD,#EFE7DD) center/100% 1px no-repeat,linear-gradient(#EFE7DD,#EFE7DD) center/1px 100% no-repeat;color:transparent}
+.wbtr i.dk{color:#2E2520}.wbtr i.ft{color:#D4CBC1}
+.wbc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:4mm;flex:1;min-height:0}
+.wbk{border:1px solid #D9CEC2;border-radius:4mm;padding:5mm;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1mm;overflow:hidden}
+.wbk img{width:30mm;height:26mm;object-fit:contain}.wbk b{font-size:20pt;line-height:1.15;margin-top:1mm}.wbk small{font-size:9pt;color:#7A6D63}.wbk span{font-size:10.5pt}
+.wbk .wbtr{flex:none;justify-content:center;margin-top:auto}.wbk .wbtr i{width:9mm;height:9mm;font-size:14pt}
+#wbprint{display:none}
+.wbtr i{flex:none}
+@media print{
+  @page{size:A4;margin:0}
+  html.wbprinting body>*:not(#wbprint){display:none!important}
+  html.wbprinting #wbprint{display:block!important}
+  html.wbprinting .wbp{page-break-after:always;break-after:page}
+  html.wbprinting .wbp:last-child{page-break-after:auto;break-after:auto}
+  html.wbprinting *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:760px){.wbg{grid-template-columns:1fr}.wbv{position:static;max-height:none;padding:10px}.wbpv{zoom:.42}}
 </style>
 </head>
 <body>
-<div id="root"><div class="loading">…</div></div>
+<div id="root"><div class="loading">…</div></div><div id="wbprint"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -1414,7 +1450,8 @@ function vRoom(id){
   var wins={
     v:'<div class="player" id="player">'+cover(L,true)+lock+'</div>',
     b:'<div class="bkpane" id="bkpane"><p class="bkmsg">…</p></div>'+(L.open&&L.pdf?'<button class="lk bkbig" data-pdf="'+esc(L.pdf)+'">'+t('viewDl')+'</button>':''),
-    a:'<div class="dka">'+img('tosuni-wave','','')+'<b>'+(ko?'한글 나라':'Hangulandia')+'</b><p>'+(ko?'같은 구글 계정으로 앱에서 이어서 연습해요.':'Sigue practicando en la app con la misma cuenta de Google.')+'</p><a class="pill" href="#/app">'+(ko?'앱 받기 · 열기':'Descargar · abrir')+'</a></div>',
+    a:'<div class="dka">'+img('tosuni-wave','','')+'<b>'+(ko?'한글 나라':'Hangulandia')+'</b><p>'+(ko?'같은 구글 계정으로 앱에서 이어서 연습해요.':'Sigue practicando en la app con la misma cuenta de Google.')+'</p>'+'<a class="pill" href="#/app">'+(ko?'앱 받기 · 열기':'Descargar · abrir')+'</a>'+
+      '<p class="dkw"><a class="lk" href="#/words">'+(ko?'단어장 만들기 · 인쇄':'Crear vocabulario para imprimir')+' →</a><br><span class="sm">'+(ko?'단어 탐험 단어로 나만의 PDF 단어장을 만들어요.':'Haz tu propio vocabulario en PDF con las palabras de la app.')+'</span></p></div>',
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>',
     q:'<div class="dkq"><p>'+(ko?'강의나 교재에서 궁금한 점을 율미에게 물어봐요.':'Pregúntale a Yoolmi lo que no entiendas de la clase o del material.')+'</p><a class="pill" href="#/help">'+(ko?'질문하러 가기':'Ir a preguntar')+'</a></div>'};
   var order=['v','b','a','ai','q'],h='<h1 class="hi hand">'+t('study')+'</h1>'+
@@ -2352,18 +2389,82 @@ function exTab(l,curLv){
   var tl=open?exName(EXK[l].kind):lc('강의를 다 들으면 열려요','Se abre al terminar las clases');
   return '<a class="ext '+(on?'on ':'')+(open||ok?'':'lock')+'" href="'+(open||ok?(ok?'#/cert/'+l:href):'#/lessons')+'" title="'+esc(tl)+'"'+(on?' aria-current="page"':'')+'>'+(ok?'<i class="dn"></i>':(open?'':LOCKI))+'<span>'+lc(l==='SS'?'올라가기':'시험',l==='SS'?'Subir':'Examen')+'</span></a>';}
 function lsHead(l){setTimeout(function(){var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;},0);return '<h1 class="hi hand">'+t('study')+'</h1>'+dTabs(null,l)+'<div class="exw">';}
+
+/* ---------- 단어장 만들기 · 인쇄 (2026-12-23 율미 결정) ----------
+   유료 학생만. 앱 단어 탐험에서 열린 만큼(앱과 같은 규칙: 졸업 · 숙제 · 그림책 · 1장). 그림 · 뜻 · 발음 · 예문 · 따라 쓰기를 넣고 빼고, 표 / 카드 모양. 인쇄 → PDF로 저장 */
+var WB={d:null,st:null,busy:false,err:'',lv:null,sel:{},opt:{img:1,es:1,rom:1,ex:1,tr:1},lay:'tbl'};
+var WBIMG='https://coreanayoolmi.com/app/_blob/';
+try{var _wbo=JSON.parse(localStorage.getItem('yoolmi-wb-opt')||'null');if(_wbo){WB.opt=_wbo.opt||WB.opt;WB.lay=_wbo.lay||WB.lay;}}catch(e){}
+function wbSave(){try{localStorage.setItem('yoolmi-wb-opt',JSON.stringify({opt:WB.opt,lay:WB.lay}));}catch(e){}}
+function wbLoad(){if(WB.busy)return;WB.busy=true;
+  Promise.all([fetch(DEMO?'voc.json':'/_me/voc.json').then(function(r){if(!r.ok)throw 0;return r.json();}),DEMO?Promise.resolve({state:{'yoolmi-level':'{"level":0}','yoolmi-book-cons':'1','yoolmi-book-story':'1','yoolmi-hw-LH-w1':'1'}}):rpc('get_my_state')])
+  .then(function(a){WB.d=a[0];WB.st=(a[1]&&a[1].state)||{};WB.busy=false;route();}).catch(function(){WB.busy=false;WB.err='net';route();});}
+function wbOn(v){return v===1||v===true||v==='1'||v==='true';}
+function wbMy(){var v=WB.st['yoolmi-level'],o=null;try{o=typeof v==='string'?JSON.parse(v):v;}catch(e){}var n=o&&o.level>=0&&o.level<=2?o.level:null;return n==null?null:['LH','SS','GE'][n];}
+var WBBK={LH:[['cons','vow','make'],['dcons','cvow','make2'],['bat','gyeop','brule'],['sim4','sign4','word4']]};
+function wbUnl(c,n){var g=function(k){return wbOn(WB.st[k]);},my=wbMy()||curLevel();
+  if(c===curLevel()&&n===1)return true; /* 웹에서 산 레벨의 1장은 늘 열어 줘요 */
+  if(g('yoolmi-grad-'+c))return true;if(c!==my)return false;if(g('yoolmi-hw-'+c+'-w'+n))return true;
+  var B=c==='LH'?WBBK.LH[n-1]:[c.toLowerCase()+n+'a',c.toLowerCase()+n+'b',c.toLowerCase()+n+'c'];if(B&&B.some(function(k){return g('yoolmi-book-'+k);}))return true;
+  if(c==='LH'&&n===1&&!g('yoolmi-book-story'))return false;return n===1||g('yoolmi-hw-'+c+'-w'+(n-1));}
+function wbLvs(){return ['LH','SS','GE'].filter(function(c){return (WB.d[c]||[]).some(function(g){return wbUnl(c,g[4]||1);});});}
+function wbUnit(c,n){return c==='LH'?lc(n+'단계','Etapa '+n):lc(n+'장','Capítulo '+n);}
+function wbWords(){var out=[];['LH','SS','GE'].forEach(function(c){(WB.d[c]||[]).forEach(function(g,gi){if(WB.sel[c+':'+gi])g[5].forEach(function(w){out.push({w:w,g:g,c:c});});});});return out;}
+function wbEx(ex){return esc(ex).replace(/\[([^\]]+)\]/g,'<u>$1</u>');}
+function wbBoxes(w,n){var sy=w[0].replace(/\s/g,'').split(''),per=Math.max(1,Math.floor(n/Math.max(1,sy.length))),h='';
+  for(var r=0;r<per;r++)sy.forEach(function(ch){h+='<i class="'+(r===0?'dk':r<3?'ft':'')+'">'+(r<3?esc(ch):'')+'</i>';});
+  for(var k=per*sy.length;k<n;k++)h+='<i></i>';return '<span class="wbtr">'+h+'</span>';}
+function wbImg(w){return w[4]?'<img src="'+WBIMG+w[4]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span class="wbni"></span>';}
+function wbPages(){var W=wbWords(),o=WB.opt,per=WB.lay==='tbl'?(o.tr||o.ex?8:12):6,pages=[],nm=esc(S.name||'');
+  for(var i=0;i<W.length;i+=per)pages.push(W.slice(i,i+per));if(!pages.length)return '';
+  var lvn=W.map(function(x){return x.c;}).filter(function(v,i,a){return a.indexOf(v)===i;}).map(lvName).join(' · ');
+  return pages.map(function(pg,pi){var body=WB.lay==='tbl'?
+      '<div class="wbt">'+pg.map(function(x){var w=x.w;return '<div class="wbr">'+(o.img?wbImg(w):'')+
+        '<div class="wbw"><b>'+esc(w[0])+'</b>'+(o.rom?'<small>'+esc(w[2])+'</small>':'')+(o.es?'<span>'+esc(w[1])+'</span>':'')+(o.ex&&w[7]?'<em>'+wbEx(w[7])+'</em>':'')+'</div>'+(o.tr?wbBoxes(w,10):'')+'</div>';}).join('')+'</div>'
+     :'<div class="wbc">'+pg.map(function(x){var w=x.w;return '<div class="wbk">'+(o.img&&w[4]?wbImg(w):'')+
+        '<b>'+esc(w[0])+'</b>'+(o.rom?'<small>'+esc(w[2])+'</small>':'')+(o.es?'<span>'+esc(w[1])+'</span>':'')+(o.ex&&w[7]?'<em>'+wbEx(w[7])+'</em>':'')+(o.tr?wbBoxes(w,8):'')+'</div>';}).join('')+'</div>';
+    return '<section class="wbp"><header><span>Coreana Yoolmi · '+esc(lvn)+' '+lc('단어장','vocabulario')+'</span><span>'+lc('이름','Nombre')+' <i class="wbname">'+nm+'</i></span></header>'+body+'<footer>'+(pi+1)+' / '+pages.length+'</footer></section>';}).join('');}
+function wbPrint(){var el=document.getElementById('wbprint');if(!el)return;el.innerHTML=wbPages();if(!el.innerHTML){toast(lc('묶음을 먼저 골라요','Primero elige grupos'));return;}
+  var ims=[].slice.call(el.querySelectorAll('img')),left=ims.length,done=false,go=function(){if(done)return;done=true;document.documentElement.classList.add('wbprinting');setTimeout(function(){window.print();},60);};
+  if(!left)return go();var one=function(){if(--left<=0)go();};ims.forEach(function(im){if(im.complete)one();else{im.onload=one;im.onerror=one;}});setTimeout(go,6000);}
+window.addEventListener('afterprint',function(){document.documentElement.classList.remove('wbprinting');var el=document.getElementById('wbprint');if(el)el.innerHTML='';});
+function vWords(){var ko=lang==='ko',h='<p><a class="lk" href="#/lessons">← '+t('study')+'</a></p><h1 class="hi hand">'+lc('단어장 만들기','Crear mi vocabulario')+'</h1>';
+  if(!mine().length&&!S.admin)return shell('lessons',h+'<p class="prose">'+lc('레벨을 결제한 학생이 쓸 수 있어요.','Disponible para estudiantes con un nivel pagado.')+'</p><p><a class="pill" href="#/billing">'+t('buy')+'</a></p>');
+  if(!WB.d){if(!WB.err)wbLoad();return shell('lessons',h+(WB.err?'<p class="prose">'+t('netErr')+'</p>':'<p class="loading">…</p>'));}
+  var lvs=wbLvs();if(!lvs.length)return shell('lessons',h+'<p class="prose">'+lc('앱 단어 탐험에서 열린 단어로 만들어요. 앱에서 먼저 시작해 봐요.','Se hace con las palabras abiertas en la app. Empieza primero en la app.')+'</p><p><a class="pill" href="#/app">'+t('appOpen')+'</a></p>');
+  if(!WB.lv||lvs.indexOf(WB.lv)<0)WB.lv=lvs[lvs.length-1];var c=WB.lv,G=WB.d[c]||[],chs={},ord=[];
+  G.forEach(function(g,gi){var n=g[4]||1;if(!chs[n]){chs[n]=[];ord.push(n);}chs[n].push(gi);});ord.sort(function(a,b){return a-b;});
+  var o=WB.opt,cnt=wbWords().length;
+  h+='<p class="prose">'+lc('앱 단어 탐험에서 열린 단어로 나만의 단어장을 만들어요. 고르고 인쇄하거나 PDF로 저장해요.','Haz tu vocabulario con las palabras abiertas en la app. Elige, imprime o guarda en PDF.')+'</p><div class="wbg"><div class="wbs">';
+  if(lvs.length>1)h+='<div class="lvtabs">'+lvs.map(function(l){return '<button data-wbl="'+l+'" class="'+(l===c?'on':'')+'">'+esc(lvName(l))+'</button>';}).join('')+'</div>';
+  h+='<h2 class="st">'+lc('1. 묶음 고르기','1. Elige grupos')+'</h2>'+ord.map(function(n){var op=wbUnl(c,n),ids=chs[n];
+    return '<div class="wbch'+(op?'':' off')+'"><p><b>'+esc(wbUnit(c,n))+'</b>'+(op?' <button class="lk" data-wba="'+n+'">'+(ids.every(function(gi){return WB.sel[c+':'+gi];})?lc('모두 빼기','Quitar todos'):lc('모두 넣기','Elegir todos'))+'</button>':' <span class="sm">'+LOCKI+lc('앱에서 열면 쓸 수 있어요','Se abre al avanzar en la app')+'</span>')+'</p>'+
+      (op?'<div class="wbgs">'+ids.map(function(gi){var g=G[gi],on=WB.sel[c+':'+gi];return '<button class="chip'+(on?' on':'')+'" data-wbg="'+gi+'" aria-pressed="'+!!on+'">'+esc(ko?g[2]:g[3])+' <small>'+g[5].length+'</small></button>';}).join('')+'</div>':'')+'</div>';}).join('');
+  h+='<h2 class="st">'+lc('2. 넣을 것','2. Qué incluir')+'</h2><div class="wbgs">'+[['img',lc('그림','Imagen')],['es',lc('뜻','Significado')],['rom',lc('발음','Pronunciación')],['ex',lc('예문','Ejemplo')],['tr',lc('따라 쓰기','Escritura')]].map(function(x){return '<button class="chip'+(o[x[0]]?' on':'')+'" data-wbo="'+x[0]+'" aria-pressed="'+!!o[x[0]]+'">'+x[1]+'</button>';}).join('')+'</div>';
+  h+='<h2 class="st">'+lc('3. 모양','3. Formato')+'</h2><div class="wbgs">'+[['tbl',lc('표 · 한 줄에 한 단어','Lista · una palabra por línea')],['card',lc('카드 · 한 장에 6개','Tarjetas · 6 por hoja')]].map(function(x){return '<button class="chip'+(WB.lay===x[0]?' on':'')+'" data-wby="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+  h+='<p class="wbgo"><button class="pill" data-wbp="1"'+(cnt?'':' aria-disabled="true"')+'>'+lc('인쇄 · PDF로 저장','Imprimir · guardar PDF')+'</button> <span class="sm">'+lc('단어 '+cnt+'개','Palabras: '+cnt)+'</span></p><p class="sm">'+lc('인쇄 창에서 "PDF로 저장"을 고르면 파일로 받아요. A4 크기예요.','En la ventana de impresión elige "Guardar como PDF". Tamaño A4.')+'</p></div>';
+  h+='<div class="wbv">'+(cnt?'<div class="wbpv">'+wbPages()+'</div>':'<p class="pvmsg">'+lc('묶음을 고르면 여기에 미리 보여요.','Elige grupos para ver la vista previa.')+'</p>')+'</div></div>';
+  return shell('lessons',h);}
+function wbClick(el){var d=el.dataset,c=WB.lv;
+  if(d.wbl){WB.lv=d.wbl;route();return true;}
+  if(d.wbg){var k=c+':'+d.wbg;if(WB.sel[k])delete WB.sel[k];else WB.sel[k]=1;route();return true;}
+  if(d.wba){var n=+d.wba,ids=[];(WB.d[c]||[]).forEach(function(g,gi){if((g[4]||1)===n)ids.push(gi);});var all=ids.every(function(gi){return WB.sel[c+':'+gi];});ids.forEach(function(gi){if(all)delete WB.sel[c+':'+gi];else WB.sel[c+':'+gi]=1;});route();return true;}
+  if(d.wbo){WB.opt[d.wbo]=WB.opt[d.wbo]?0:1;wbSave();route();return true;}
+  if(d.wby){WB.lay=d.wby;wbSave();route();return true;}
+  if(d.wbp){wbPrint();return true;}
+  return false;}
 /* ---------- router ---------- */
 function route(){
   if(!S)return;
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
-  var v={home:vHome,lessons:function(){return vRoom(BD.id);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
+  var v={home:vHome,lessons:function(){return vRoom(BD.id);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:vWords,exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   $root.innerHTML=needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
@@ -2377,6 +2478,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
   if(el.dataset.xgo){exGo(el.dataset.xgo);route();return;}
+  if(wbClick(el))return;
   if(el.dataset.bkd){BK.day=el.dataset.bkd;BK.pick=null;route();return;}
   if(el.dataset.bks){BK.pick=+el.dataset.bks;route();var g=document.querySelector('.bkg');if(g)g.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
   if(el.dataset.bkok){bkBook(+el.dataset.bkok);return;}
