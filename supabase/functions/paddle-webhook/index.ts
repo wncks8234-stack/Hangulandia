@@ -3,6 +3,7 @@
 // - 비밀값은 Supabase 설정(Edge Function Secrets)에만 둬요:
 //   PADDLE_WEBHOOK_SECRET (실제), PADDLE_WEBHOOK_SECRET_SANDBOX (테스트)
 // - 결제 완료(transaction.completed) → pay_grant (선물이면 pay_gift), 환불·차지백 승인(adjustment.*) → pay_refund
+// - 2026-12-23: 결제 완료 때 먼저 결제표(ticket)를 확인해요(pay_ticket_check). 맞지 않으면 레벨을 열지 않고 pay_block으로 남겨요.
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SECRETS: [string, string | undefined][] = [
@@ -75,6 +76,18 @@ Deno.serve(async (req) => {
   try {
     if (type === "transaction.completed") {
       const cur = d.currency_code ?? "USD";
+      const price = d.items?.[0]?.price?.id ?? d.items?.[0]?.price_id ?? null;
+      const chk = JSON.parse(await rpc("pay_ticket_check", {
+        p_env: env, p_txn: d.id, p_user: d.custom_data?.user_id ?? null, p_price: price,
+        p_ticket: d.custom_data?.ticket ?? null, p_gift_to: d.custom_data?.gift_to ?? null,
+      }));
+      if (!chk?.ok) {
+        const out = await rpc("pay_block", {
+          p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id,
+          p_user: d.custom_data?.user_id ?? null, p_why: String(chk?.why ?? "no_ticket"), p_payload: slim(ev),
+        });
+        return new Response(out, { headers: { "Content-Type": "application/json" } });
+      }
       if (d.custom_data?.gift_to) {
         // 선물: 사는 사람(user_id)이 결제하고, 받는 사람 메일(gift_to) 앞으로 열어요
         const out = await rpc("pay_gift", {
