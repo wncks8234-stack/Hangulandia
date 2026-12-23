@@ -904,6 +904,16 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
 
 /* 2026-12-23 휴대폰 강의실: 위 로고 · 언어 줄 없앰(언어는 더보기에) */
 @media (max-width:760px){.rmain .mtop{display:none}.rmain .wrap>h1.hi{margin-top:14px}}
+
+/* 2026-12-23 시험 화면 다듬기: 시작 화면, 가운데, 진행 표시, 다시 볼 강의 */
+.exw .tq,.exw .tres{margin-left:auto;margin-right:auto}
+.tqn{font-size:14px;color:var(--sub)}.tqn b{font-size:18px;color:var(--ink)}
+.tq .bar{height:8px}
+.exi small{display:block;color:var(--sub);font-size:13px}
+.exl{list-style:none;margin:18px 0 14px;padding:0;display:flex;gap:28px;flex-wrap:wrap}.exl li{display:flex;flex-direction:column;gap:2px}.exl b{font-size:28px;font-weight:700;line-height:1.1}.exl span{font-size:13px;color:var(--sub)}
+.exg{margin:22px 0 0}
+.exr a{display:flex;align-items:center;gap:10px;width:100%;color:inherit;text-decoration:none}.exr .t{flex:1;min-width:0}
+.exnote{margin:8px 0 0;font-size:14px;max-width:1180px}
 </style>
 </head>
 <body>
@@ -1411,6 +1421,7 @@ function vRoom(id){
     dTabs(L.id,null)+
     '<div class="rhd"><h2 class="hand"><small>'+esc(lvName(L.level)+' · '+t('lessonN',{n:L.no}))+'</small>'+esc(title(L))+'</h2>'+
     '<p class="rmeta">'+[L.minutes?t('mins',{m:L.minutes}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb" data-dfull aria-pressed="false">'+DKI.fs+'<span>'+(ko?'전체 화면':'Pantalla completa')+'</span></button></div>'+
+    (EXK[L.level]&&lvDone(L.level)&&!luCert(L.level)?'<p class="exnote">'+lc('강의를 모두 들었어요!','¡Terminaste todas las clases!')+' <a class="lk" href="'+(L.level==='SS'?'#/up':'#/exam/'+EXK[L.level].kind)+'">'+esc(L.level==='SS'?lc('꽃잎으로 올라가기','Subir a Pétalo'):exName(EXK[L.level].kind))+' →</a></p>':'')+
     '<div class="desk" id="desk">'+
     order.map(function(k){var tl=dkName(k);
       return '<section class="dwin" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'||k==='b'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
@@ -2220,17 +2231,24 @@ function exName(kind){return kind==='LH_FIN'?lc('씨앗 수료 시험','Examen f
 function vExam(kind){
   var ko=lang==='ko',lvX=exLv(kind),isUp=kind!=='GE_FIN',name=exName(kind),back=kind==='SS_UP'?'#/up':'#/lessons';
   var shell0=shell;shell=function(r,x){return shell0('lessons',lsHead(lvX)+x+'</div>');};try{
-  if(EX.kind!==kind){exGo(kind);return shell('home','<p class="loading">…</p>');}
+  if(EX.kind!==kind){
+    if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
+    var st=LU[kind]||{},tot=st.total||({LH_FIN:12,SS_UP:15,GE_FIN:16})[kind],nd=st.need||({LH_FIN:8,SS_UP:10,GE_FIN:10})[kind],cont=st.last&&st.last.open;
+    if(luCert(lvX))return shell('home','<div class="tq"><h1 class="hi hand">'+esc(name)+'</h1><p class="prose">'+lc('이미 합격했어요!','¡Ya aprobaste!')+'</p><p><a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a></p></div>');
+    return shell('home','<div class="tq exi"><small>'+esc(lvName(lvX))+'</small><h1 class="hi hand">'+esc(name)+'</h1>'+
+      '<ul class="exl"><li><b>'+tot+'</b><span>'+lc('문제','preguntas')+'</span></li><li><b>'+nd+'</b><span>'+lc('개 맞히면 합격','para aprobar')+'</span></li><li><b>'+lc('내일','Mañana')+'</b><span>'+lc('떨어지면 다시 · 횟수 제한 없음','si no apruebas · sin límite')+'</span></li></ul>'+
+      '<p class="sm">'+lc('강의마다 골고루 나와요. 나갔다 와도 오늘은 이어서 풀 수 있어요.','Salen preguntas de todas las clases. Si sales, hoy puedes seguir donde quedaste.')+'</p>'+
+      (st.wait?'<p class="prose"><b>'+lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.')+'</b></p>':'<p class="exg"><button class="pill" data-xgo="'+kind+'">'+(cont?lc('이어서 풀기','Continuar'):lc('시작하기','Empezar'))+'</button></p>')+'</div>');}
   if(EX.busy)return shell('home','<p class="loading">…</p>');
   if(EX.res){var r=EX.res,ok=r.passed;
     return shell('home','<div class="tres">'+img(ok?'tosuni-wave':'yoolmi-smile','','tri')+'<small>'+esc(name)+'</small><h1 class="hi hand">'+(ok?lc('합격이에요!','¡Aprobaste!'):lc('아쉬워요, 내일 다시 해 봐요','Casi. Inténtalo mañana'))+'</h1>'+
       '<ul class="tbl"><li><span class="t">'+lc('맞힌 문제','Correctas')+'</span><b>'+r.score+' / '+r.total+'</b></li><li><span class="t">'+lc('합격선','Para aprobar')+'</span><b>'+r.need+'</b></li></ul>'+
       (ok?'<p class="prose">'+(kind==='LH_FIN'?lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.'):isUp?lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.'):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p><p class="trb"><a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':'')+'</p>'
-        :'<p class="prose">'+lc('틀린 문제: ','Falladas: ')+(r.wrong||[]).join(', ')+'</p><p class="sm">'+lc('내일은 다른 문제가 나와요. 틀린 부분의 강의를 한 번 더 보고 오면 좋아요.','Mañana salen otras preguntas. Repasa las clases de lo que fallaste.')+'</p><p class="trb"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>')+'</div>');}
+        :exReview(r)+'<p class="sm">'+lc('내일은 다른 문제가 나와요. 이 강의를 한 번 더 보고 오면 좋아요.','Mañana salen otras preguntas. Repasa estas clases antes.')+'</p><p class="trb"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>')+'</div>');}
   if(EX.err){var m={not_done:lc('강의를 다 들어야 볼 수 있어요.','Primero termina todas las clases.'),tomorrow:lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.'),passed:lc('이미 합격했어요!','¡Ya aprobaste!')}[EX.err]||t('netErr');
     return shell('home','<h1 class="hi hand">'+esc(name)+'</h1><p class="prose">'+esc(m)+'</p><p><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>');}
   var d=EX.d,i=EX.i,q=d.qs[i],w=Math.round(i/d.total*100),all=EX.a.filter(function(x){return x!=null;}).length;
-  var h='<div class="tq"><div class="tqh"><a class="lk" href="'+back+'">← '+lc('나가기','Salir')+'</a><span class="sm">'+t('lessonN',{n:q.ch})+' · '+(i+1)+' / '+d.total+'</span></div>'+
+  var h='<div class="tq"><div class="tqh"><a class="lk" href="'+back+'">← '+lc('나가기','Salir')+'</a><span class="tqn"><b>'+(i+1)+'</b> / '+d.total+'</span></div>'+
     '<span class="bar"><i style="width:'+w+'%"></i></span>'+
     '<p class="tqe">'+esc(q.ask[ko?0:1])+'</p>'+(q.stem?'<h1 class="tqk">'+esc(q.stem)+'</h1>':'')+(q.hint?'<p class="tqe">'+esc(q.hint)+'</p>':'')+
     '<div class="tqo">'+q.op.map(function(o,k){return '<button class="'+(EX.a[i]===k?'on':'')+'" data-xa="'+k+'">'+esc(o)+'</button>';}).join('')+'</div>'+
@@ -2240,6 +2258,10 @@ function vExam(kind){
   return shell('home',h);
   }finally{shell=shell0;}
 }
+function exReview(r){var qs=(EX.d&&EX.d.qs)||[],n={};(r.wrong||[]).forEach(function(i){var q=qs[i-1];if(q)n[q.ch]=(n[q.ch]||0)+1;});
+  var lv=exLv(EX.kind),ks=Object.keys(n).sort(function(a,b){return a-b;});if(!ks.length)return '';
+  return '<h2 class="st">'+lc('다시 보면 좋은 강의','Clases para repasar')+'</h2><ul class="tbl exr">'+ks.map(function(c){var L=byId(lv+'-'+c);
+    return '<li><a href="#/lesson/'+lv+'-'+c+'"><span class="t"><b>'+esc(t('lessonN',{n:c}))+'</b> '+esc(L?title(L):'')+'</span><span class="sm">'+lc(n[c]+'개 틀림',n[c]+(n[c]>1?' falladas':' fallada'))+'</span><span class="lk">→</span></a></li>';}).join('')+'</ul>';}
 function exAnswer(k){EX.a[EX.i]=k;try{localStorage.setItem('yoolmi-exam-'+EX.d.id,JSON.stringify(EX.a.concat(new Array(Math.max(0,EX.d.total-EX.a.length)).fill(null)).slice(0,EX.d.total)));}catch(e){}
   if(EX.i<EX.d.total-1)EX.i++;route();}
 function exSubmit(){var d=EX.d,a=[];for(var i=0;i<d.total;i++)a.push(EX.a[i]==null?-1:EX.a[i]);
@@ -2341,7 +2363,7 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
@@ -2354,6 +2376,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.xa){exAnswer(+el.dataset.xa);return;}
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
+  if(el.dataset.xgo){exGo(el.dataset.xgo);route();return;}
   if(el.dataset.bkd){BK.day=el.dataset.bkd;BK.pick=null;route();return;}
   if(el.dataset.bks){BK.pick=+el.dataset.bks;route();var g=document.querySelector('.bkg');if(g)g.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
   if(el.dataset.bkok){bkBook(+el.dataset.bkok);return;}
