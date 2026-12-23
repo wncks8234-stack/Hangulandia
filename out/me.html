@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Yoolmi Hand';src:url(/_me/yh-1196cda977.woff) format('woff');font-display:swap}
+@font-face{font-family:'Yoolmi Hand';src:url(/_me/yh-7c9407d0b3.woff) format('woff');font-display:swap}
 :root{--bg:#FBF9F5;--side:#F7F2EA;--ink:#3F3129;--sub:#6B5D52;--mute:#8A7B70;--line:#EFE6D8;--line2:#E6DCCD;--yel:#F4D36B;--yel2:#FBE7A6;--grn:#A9D69A;--grn2:#E3EFD9;--pdf:#FAD3CF;--app:#DCEFD2;--lav:#F1E5F0;--gold:#82601C}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -1039,6 +1039,99 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .wbopt .wbsws{justify-content:center;gap:4px 14px}
 .wbok{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:6px 0 0}
 .wbmt{display:flex;margin-top:6px}.wbmt i{width:22px;height:22px;border:1px solid #D9CEC2;margin-right:-1px;font-style:normal;font-size:14px;line-height:21px;color:transparent;background:linear-gradient(#F1EAE0,#F1EAE0) center/100% 1px no-repeat,linear-gradient(#F1EAE0,#F1EAE0) center/1px 100% no-repeat}.wbmt i.dk{color:var(--ink)}.wbmt i.ft{color:#D4CBC1}
+
+/* 2026-12-23 강의실: 위 큰 제목 없앰, 전체 화면 버튼 강조 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rmain .wrap>h1.sr+.dtabs,.wrap>h1.sr+.dtabs{margin-top:0}
+.fsb{background:var(--ink);color:#fff;border-color:var(--ink);padding:9px 16px;font-size:14px}
+.fsb:hover{background:#2E2520}
+.fsb .ic{width:18px;height:18px;fill:none!important;stroke:#fff!important;background:none!important}
+
+/* 강의실: 맥 아이콘 독, AI 한 줄 */
+.dock .dki{display:block;width:40px;height:40px}.dock .dki img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .18s}
+.dock button:hover .dki img{transform:translateY(-3px) scale(1.06)}
+.dock button{color:var(--ink);font-weight:500;gap:4px}.dock button:hover{background:transparent}
+.rai{flex-basis:100%;order:-1;margin:0 0 8px;position:relative}
+.rai-b{display:flex;align-items:center;gap:10px;width:100%;max-width:640px;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:8px 14px 8px 8px}
+.rai-f{width:38px;height:38px;flex:none;object-fit:contain}
+.rai-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.rai-t b{font-size:14px;font-weight:700;line-height:1.35}.rai-t small{font-size:12px;color:var(--sub)}
+.rai-c{width:8px;height:8px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none;transition:transform .2s}.rai.on .rai-c{transform:rotate(-135deg);margin-top:6px}
+.rai-a{display:inline-block;margin:6px 0 0 54px;font-size:13px}
+.rai-l{max-width:640px;margin-top:6px;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:12px 14px}.rai-l>b{font-size:13px;color:var(--sub)}
+.rai-l ul{list-style:none;margin:8px 0;padding:0}.rai-l li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.rai-l li span{flex:1;min-width:0;display:flex;flex-direction:column}.rai-l li small{font-size:12px;color:var(--mute)}
+.rai-l .tdi{width:30px;height:30px;object-fit:contain;flex:none}.rai-l .pill{padding:6px 12px;font-size:12px;min-height:0}
+
+.sb .ft .sbapp{font-weight:700;color:var(--gold)}.sb .ft .sbapp.on{color:var(--ink)}
+
+/* 2026-12-23 율미 결정: 결제한 학생은 레벨 색 배경(옅게) + 구석 빛, 결제 전은 크림색 */
+html[data-tint=LH]{--bg:#FBF7EC;--side:#F7F0E2}
+html[data-tint=SS]{--bg:#F7F9F1;--side:#F0F3E7}
+html[data-tint=GE]{--bg:#FBF5F4;--side:#F6EDEC}
+html[data-tint=LH],html[data-tint=SS],html[data-tint=GE]{transition:background-color .6s}
+html[data-tint]:not([data-tint=""]) body::before{content:'';position:fixed;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;opacity:.4;pointer-events:none;z-index:0}
+html[data-tint=LH] body::before{background:radial-gradient(circle,#FBE7A6 0,transparent 68%)}
+html[data-tint=SS] body::before{background:radial-gradient(circle,#CFE6C2 0,transparent 68%)}
+html[data-tint=GE] body::before{background:radial-gradient(circle,#F9D3DE 0,transparent 68%)}
+html[data-tint]:not([data-tint=""]) body::after{content:'';position:fixed;right:28px;top:18px;width:150px;height:150px;opacity:.06;pointer-events:none;z-index:0;background:center/contain no-repeat}
+html[data-tint=LH] body::after{background-image:url(/_me/img/lv-LH.webp)}
+html[data-tint=SS] body::after{background-image:url(/_me/img/lv-SS.webp)}
+html[data-tint=GE] body::after{background-image:url(/_me/img/lv-GE.webp)}
+html[data-tint]:not([data-tint=""]) #root{position:relative;z-index:1}
+@media (max-width:760px){html[data-tint]:not([data-tint=""]) body::after{width:96px;height:96px;right:12px;top:60px}}
+@media print{html[data-tint] body::before,html[data-tint] body::after{display:none}}
+/* AI 목표 대화 다듬기 */
+.ax-st{list-style:none;display:flex;gap:6px;margin:0 0 18px;padding:0}.ax-st li{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;opacity:.55;transition:opacity .4s}
+.ax-st li i{height:4px;border-radius:9px;background:currentColor;opacity:.25;transition:opacity .4s,background .4s}.ax-st li.d,.ax-st li.n{opacity:1}.ax-st li.d i{background:var(--a2);opacity:1}.ax-st li.n i{background:var(--a2);opacity:.55}.ax-st li.n span{font-weight:700}
+.ax-hint{display:block;margin-top:4px;font-size:12px;opacity:.72}
+.ax-ch.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.ax-c{position:relative}.ax-c b{font-size:16px}.ax-c span{font-weight:400;font-size:12px;opacity:.8}
+.ax-c em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:700;white-space:nowrap;background:var(--a2);color:#fff;border-radius:99px;padding:2px 8px}.ax-c em.t{background:#B4472A}
+.ax.dark .ax-c em{background:var(--a3);color:#1E1B3F}.ax[style*="#F2A65A"] .ax-c em{color:#3F2A14}
+.ax-c.tight{border-style:dashed}
+.ax-u{border:0;cursor:pointer;font:inherit;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.ax-u small{font-size:11px;opacity:.8;text-decoration:underline}
+.ax-tl{display:flex;gap:5px;margin-top:12px}
+.ax-wk{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:8px 4px;animation:axIn .4s both}
+.ax.dark .ax-wk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.ax-wk:nth-child(2){animation-delay:.05s}.ax-wk:nth-child(3){animation-delay:.1s}.ax-wk:nth-child(4){animation-delay:.15s}.ax-wk:nth-child(5){animation-delay:.2s}.ax-wk:nth-child(n+6){animation-delay:.25s}
+.ax-wk small{font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ax-wk b{font-size:12px;background:var(--a1);border-radius:6px;padding:2px 6px}.ax.dark .ax-wk b{background:rgba(255,255,255,.12)}.ax-wk em{font-style:normal;font-size:11px;opacity:.6}
+.ax-wk.now{border-color:var(--a2)}.ax-wk.goal{background:none;border-style:dashed}.ax-wk.rv{flex-grow:1.6}.ax-wk.goal img{width:30px;height:30px}
+.ax-bar{display:flex;gap:3px;height:34px;margin-top:12px;border-radius:10px;overflow:hidden}
+.ax-bar i{display:flex;align-items:center;justify-content:center;min-width:0;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;animation:axGrow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.ax-bar i.v{background:var(--a2);color:#fff}.ax-bar i.b{background:color-mix(in srgb,var(--a2) 55%,#fff);color:var(--ai)}.ax-bar i.a{background:color-mix(in srgb,var(--a2) 25%,#fff);color:var(--ai)}
+.ax.dark .ax-bar i.v{background:var(--a3);color:#1E1B3F}.ax.dark .ax-bar i.b{background:color-mix(in srgb,var(--a3) 60%,#26234E);color:#F3EEDC}.ax.dark .ax-bar i.a{background:color-mix(in srgb,var(--a3) 30%,#26234E);color:#F3EEDC}
+.ax-bar span{padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+@keyframes axGrow{from{transform:scaleX(0)}}
+@media (max-width:760px){.ax-ch.g{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-ch .ax-c{flex:1 1 30%;min-width:0}}
+/* 2026-12-23 홈 글(관리자 → 모든 학생) */
+.hf{display:flex;flex-direction:column;gap:18px;margin:0 0 22px}
+.hfw{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px}
+.hfwi{width:84px;height:84px;object-fit:contain;flex:none;border-radius:16px}
+.hfw>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hfw small{font-size:12px;font-weight:700;color:var(--gold)}
+.hfw b{font-size:28px;line-height:1.25;font-weight:400}
+.hfw p{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.hfs .st{margin:0 0 10px}
+.hfc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hfcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
+a.hfcard:hover{transform:translateY(-2px)}
+.hfci{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--side)}
+.hfct{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.hfct b{font-size:16px;line-height:1.35}.hfct span{font-size:13px;line-height:1.55;color:var(--sub)}.hfct em{font-style:normal;font-size:13px;margin-top:2px}
+@media (max-width:760px){.hfw{padding:16px;gap:14px;border-radius:20px}.hfwi{width:64px;height:64px}.hfw b{font-size:23px}.hfc{grid-template-columns:1fr}}
+.hafm{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.hafm label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--sub)}
+.hafm input:not([type=checkbox]):not([type=file]),.hafm textarea,.hafm select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff}
+.hafm textarea{resize:vertical}
+.haim{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:700;color:var(--sub)}.haim img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.hadt{display:flex;gap:12px;flex-wrap:wrap}.hadt label{flex:1;min-width:200px}
+.hack{display:flex;gap:18px;flex-wrap:wrap}.hack label{flex-direction:row;align-items:center;gap:6px;font-weight:400;color:var(--ink);font-size:14px}
+.hago{margin:6px 0 0;display:flex;align-items:center;gap:14px}
+.hal{list-style:none;margin:0;padding:0;max-width:760px}
+.hal li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.halim{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+.halt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.halt small{font-size:12px;color:var(--mute)}.halt b{font-size:15px}.halt span{font-size:13px;color:var(--sub)}
+.halb{display:flex;gap:12px;flex:none}.halb .lk{font-size:13px}
+
+.htd .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhai{font-size:13px}
 </style>
 </head>
 <body>
@@ -1059,7 +1152,7 @@ function priceHtml(l,reg){return LOC[l]?esc(LOC[l]):'US$'+PRICE[l]+(reg&&PREG[l]
 var LV={LH:{ko:'씨앗',es:'Semilla',c:'#FBE7A6'},SS:{ko:'새싹',es:'Brote',c:'#E3EFD9'},GE:{ko:'꽃잎',es:'Pétalo',c:'#F9DCE4'}};
 var GLYPH={'LH-1':'ㄱ ㅏ','LH-2':'ㄲ ㅐ','LH-3':'받침','LH-4':'안녕'};
 var T={
- ko:{hello:'{n}, 어서 와요',home:'홈',study:'강의 · 교재',lessons:'강의',books:'교재',app:'앱',billing:'결제·기간',help:'질문하기',logout:'로그아웃',space:'{n}의 공간',
+ ko:{hello:'{n}, 어서 와요',home:'홈',study:'강의 · 교재',lessons:'강의',books:'교재',app:'앱',billing:'결제 관리',help:'질문하기',logout:'로그아웃',space:'{n}의 공간',
   daysLeft:'{d}일 남음',noLevel:'무료 맛보기',cont:'이어 보기',start:'시작하기',minLeft:'{m}분 남았어요',mins:'{m}분',watched:'다 봤어요',
   left:'남은 기간',until:'{d}까지',thisPdf:'이번 강의 교재',appPractice:'앱에서 연습',appOpen:'HANGULANDIA 열기',viewDl:'보기 · 받기 · 인쇄',
   soon:'영상 준비 중',pdfSoon:'교재 준비 중',free:'무료',locked:'구매 후 열려요',lessonN:'{n}강',lvLessons:'{l} 강의',
@@ -1068,7 +1161,7 @@ var T={
   prev:'이전 강의',next:'다음 강의',ofN:'{a}/{b}강',pdfOpen:'PDF 열기',done:'다 봤어요',
   booksT:'교재',booksP:'강의마다 PDF 교재가 하나씩 있어요. 받은 파일은 기간이 끝나도 계속 쓸 수 있어요.',
   appT:'앱 HANGULANDIA',appP:'산 레벨은 앱에서도 같은 기간 동안 열려요. 앱은 스토어에서 받지 않고, 휴대폰이나 컴퓨터의 <b>홈 화면에 추가</b>해서 써요. 1분이면 돼요. 앱에서도 <b>이 구글 계정</b>으로 로그인해요.',appBtn:'앱 받기',
-  billT:'결제 · 기간',myPk:'내 패키지',none:'아직 없어요',until2:'{a} ~ {b}',pkT:'레벨 패키지',pkP:'녹화 영상 + PDF 교재 + 앱 · 오픈 기념 가격',payNo:'이 레벨은 아직 결제할 수 없어요. 결제 화면을 새로고침해 주세요.',taxNote:'내 나라 돈으로 보여요 · 그 나라 세금 기준이에요. 결제창에서 세금이 따로 한 줄 보여요.',
+  billT:'결제 관리',myPk:'내 패키지',none:'아직 없어요',until2:'{a} ~ {b}',pkT:'레벨 패키지',pkP:'녹화 영상 + PDF 교재 + 앱 · 오픈 기념 가격',payNo:'이 레벨은 아직 결제할 수 없어요. 결제 화면을 새로고침해 주세요.',taxNote:'내 나라 돈으로 보여요 · 그 나라 세금 기준이에요. 결제창에서 세금이 따로 한 줄 보여요.',
   have:'이용 중',buyNow:'구매하기',buySoon:'온라인 결제를 준비하고 있어요. 지금은 질문하기로 알려 주시면 율미가 결제 방법을 안내해요.',
   refund:'결제 후 14일 안에 말씀하시면 이유를 묻지 않고 전액 환불해요. 결제는 판매 대행사 Paddle이 처리해요.',paying:'결제 창을 여는 중…',payWait:'결제를 확인하고 있어요. 잠시만 기다려 주세요.',payDone:'결제가 끝났어요! {l} 레벨이 열렸어요.',payLate:'결제는 끝났어요. 여는 데 조금 더 걸리고 있어요. 1~2분 뒤 새로고침해 주세요.',payErr:'결제 창을 열지 못했어요. 잠시 뒤 다시 해 보거나 질문하기로 알려 주세요.',payHelp:'카드 결제가 안 되면 은행 앱에서 해외 · 온라인 결제를 켜고 다시 해 보세요. 결제 창 안의 PayPal, 애플페이, 구글페이로도 낼 수 있어요. 그래도 안 되면 질문하기로 알려 주세요.',
   appSeed:'앱은 모두 씨앗 단계부터 시작해요. 강의는 고른 레벨부터 들어요.',testWas:'레벨 테스트 결과: {l}.',testAgain:'다시 보기',testAsk:'처음이라면 씨앗부터 시작해요. 한글과 기초가 가장 중요해요.',testGo:'레벨 테스트 보기',lockT:'씨앗 수료 시험에 합격하면 열려요',lockP:'한글을 이미 잘 읽는다면 레벨 테스트를 보고 상담으로 새싹부터 시작할 수 있어요.',lockSS:'새싹부터 시작하려면 먼저 율미와 짧게 상담해요',lockSSP:'상담이 끝나면 율미가 새싹 결제를 열어 드려요.',lockGE:'새싹을 마치고 꽃잎 올라가기에 합격하면 열려요',lockGEP:'꽃잎은 새싹을 다 들은 학생만 들을 수 있어요. 레벨 테스트로는 열리지 않아요.',waSS:'WhatsApp으로 상담하기',
@@ -1079,8 +1172,8 @@ var T={
   helpT:'질문하기',helpP:'궁금한 게 있으면 WhatsApp으로 편하게 물어봐요. 보통 48시간 안에 답해요.',email:'이메일',wa:'WhatsApp',
   loginT:'내 공간에 들어가기',loginP:'구글 계정으로 로그인하면 영상, 교재, 앱을 한곳에서 이어서 볼 수 있어요.',google:'Google로 계속하기',backHome:'홈페이지로 돌아가기',
   loginErr:'로그인하지 못했어요. 다시 시도해 주세요.',netErr:'연결이 잠깐 끊겼어요. 다시 시도해 주세요.',retry:'다시 시도',saved:'저장했어요',
-  levels:'레벨',aiNav:'AI',more:'더보기',admin:'관리자 화면',aiT:'AI 관리',aiP:'앱과 학생 공간에 같은 AI가 함께해요. 여기서 바꾸면 앱에서도 바뀌어요.',myAI:'내 AI',aiNow:'지금 함께하는 AI',aiUse:'이 AI로 바꾸기',aiShop:'앱 상점에서 당근 {n}개로 열 수 있어요',myGoal:'나의 목표',goalDate:'끝낼 날짜',dayMin:'하루 공부 시간',weeks:'{n}주 뒤',todayGoal:'오늘의 목표',notPicked:'아직 고르지 않았어요',attend:'출석 달력',calendar:'출석 달력',thisWeek:'이번 주',daysStudied:'{n}일 공부했어요',totalDays:'지금까지 {n}일 출석',pk_low:'적게',pk_mid:'보통',pk_high:'많이',recommended:'추천',finishOn:'{d}에 끝나요',toGoal:'{d}까지 끝내려면 보통이 딱 맞아요',noGoal:'끝낼 날짜를 정하면 더 정확해져요',pickHint:'덜 해도 되고 더 해도 돼요. 오늘 컨디션에 맞게 골라요.',minOf:'{a}/{b}분',changePick:'바꾸기',goStudy:'공부하러 가기',obStep:'{a}/{b}',obAiT:'나와 함께할 AI를 골라 주세요',obAiP:'처음 한 번은 4가지 중 아무거나 무료로 고를 수 있어요. 앱에서도 같은 AI가 함께해요.',obAiNote:'나머지 AI는 나중에 앱 상점에서 당근으로 열 수 있어요.',obGoalT:'목표를 정해 볼까요?',obGoalP:'끝낼 날짜를 정하면 하루 평균 공부량을 알려 줄게요. 매일 얼마나 할지는 그날그날 골라요. 나중에 AI 메뉴에서 바꿀 수 있어요.',avgDay:'하루 평균 {m}분이면 {d}까지 끝나요',next:'다음',prev2:'이전',chS:'공부',chL:'마지막 공부',chE:'남음',nowT:'지금 진행 상황',studied:'공부한 시간',lastSeen:'마지막 공부',never:'아직 없어요',today:'오늘',yday:'어제',dago:'{d}일 전',nextCont:'다음: {n}강 이어 보기',nextStart:'다음: {n}강 시작',nextDone:'레벨 완료',doneOf:'{b}강 중 {a}강 완료',celeT:'{l}을 다 마쳤어요!',celeP:'마지막 강의까지 해낸 걸 축하해요.',celeGo:'{l} 1강 시작하기',celeFree:'{l} 1강 무료로 보기',days:'{d}일',whatLH:'한글 읽기 · 쓰기',whatSS:'자기소개부터 주문 · 여행까지 생활 표현',whatGE:'조사 · 어미 · 높임 같은 문법',skip:'한글을 이미 읽을 수 있다면 새싹 1강부터 들어 보세요.',skipGo:'새싹 1강 무료로 보기',legal:'개인정보 처리방침',download:'받기',print:'인쇄',close:'닫기',preparing:'준비 중…',terms:'이용약관'},
- es:{hello:'¡Hola, {n}!',home:'Inicio',study:'Clases y material',lessons:'Clases',books:'Material',app:'App',billing:'Pagos',help:'Preguntas',logout:'Cerrar sesión',space:'El espacio de {n}',
+  levels:'레벨',aiNav:'AI 코치',more:'더보기',admin:'관리자 화면',aiT:'AI 관리',aiP:'앱과 학생 공간에 같은 AI가 함께해요. 여기서 바꾸면 앱에서도 바뀌어요.',myAI:'내 AI',aiNow:'지금 함께하는 AI',aiUse:'이 AI로 바꾸기',aiShop:'앱 상점에서 당근 {n}개로 열 수 있어요',myGoal:'나의 목표',goalDate:'끝낼 날짜',dayMin:'하루 공부 시간',weeks:'{n}주 뒤',todayGoal:'오늘의 목표',notPicked:'아직 고르지 않았어요',attend:'출석 달력',calendar:'출석 달력',thisWeek:'이번 주',daysStudied:'{n}일 공부했어요',totalDays:'지금까지 {n}일 출석',pk_low:'적게',pk_mid:'보통',pk_high:'많이',recommended:'추천',finishOn:'{d}에 끝나요',toGoal:'{d}까지 끝내려면 보통이 딱 맞아요',noGoal:'끝낼 날짜를 정하면 더 정확해져요',pickHint:'덜 해도 되고 더 해도 돼요. 오늘 컨디션에 맞게 골라요.',minOf:'{a}/{b}분',changePick:'바꾸기',goStudy:'공부하러 가기',obStep:'{a}/{b}',obAiT:'나와 함께할 AI를 골라 주세요',obAiP:'처음 한 번은 4가지 중 아무거나 무료로 고를 수 있어요. 앱에서도 같은 AI가 함께해요.',obAiNote:'나머지 AI는 나중에 앱 상점에서 당근으로 열 수 있어요.',obGoalT:'목표를 정해 볼까요?',obGoalP:'끝낼 날짜를 정하면 하루 평균 공부량을 알려 줄게요. 매일 얼마나 할지는 그날그날 골라요. 나중에 AI 메뉴에서 바꿀 수 있어요.',avgDay:'하루 평균 {m}분이면 {d}까지 끝나요',next:'다음',prev2:'이전',chS:'공부',chL:'마지막 공부',chE:'남음',nowT:'지금 진행 상황',studied:'공부한 시간',lastSeen:'마지막 공부',never:'아직 없어요',today:'오늘',yday:'어제',dago:'{d}일 전',nextCont:'다음: {n}강 이어 보기',nextStart:'다음: {n}강 시작',nextDone:'레벨 완료',doneOf:'{b}강 중 {a}강 완료',celeT:'{l}을 다 마쳤어요!',celeP:'마지막 강의까지 해낸 걸 축하해요.',celeGo:'{l} 1강 시작하기',celeFree:'{l} 1강 무료로 보기',days:'{d}일',whatLH:'한글 읽기 · 쓰기',whatSS:'자기소개부터 주문 · 여행까지 생활 표현',whatGE:'조사 · 어미 · 높임 같은 문법',skip:'한글을 이미 읽을 수 있다면 새싹 1강부터 들어 보세요.',skipGo:'새싹 1강 무료로 보기',legal:'개인정보 처리방침',download:'받기',print:'인쇄',close:'닫기',preparing:'준비 중…',terms:'이용약관'},
+ es:{hello:'¡Hola, {n}!',home:'Inicio',study:'Clases y material',lessons:'Clases',books:'Material',app:'App',billing:'Mis pagos',help:'Preguntas',logout:'Cerrar sesión',space:'El espacio de {n}',
   daysLeft:'Quedan {d} días',noLevel:'Prueba gratis',cont:'Seguir viendo',start:'Empezar',minLeft:'Faltan {m} min',mins:'{m} min',watched:'Vista',
   left:'Tiempo restante',until:'Hasta el {d}',thisPdf:'Material de esta clase',appPractice:'Practica en la app',appOpen:'Abrir HANGULANDIA',viewDl:'Ver · Descargar · Imprimir',
   soon:'Video en preparación',pdfSoon:'Material en preparación',free:'Gratis',locked:'Se abre al comprar',lessonN:'Clase {n}',lvLessons:'Clases de {l}',
@@ -1089,7 +1182,7 @@ var T={
   prev:'Clase anterior',next:'Clase siguiente',ofN:'Clase {a} de {b}',pdfOpen:'Abrir PDF',done:'Vista',
   booksT:'Material',booksP:'Cada clase tiene su PDF. Lo que descargues es tuyo, también después de que termine tu acceso.',
   appT:'App HANGULANDIA',appP:'Tu nivel también se abre en la app durante el mismo tiempo. La app no se descarga de una tienda: la <b>agregas a la pantalla de inicio</b> de tu teléfono o computadora. Toma un minuto. En la app, inicia sesión con <b>esta misma cuenta de Google</b>.',appBtn:'Descargar la app',
-  billT:'Pagos y acceso',myPk:'Mis paquetes',none:'Todavía no tienes',until2:'{a} – {b}',pkT:'Paquetes por nivel',pkP:'Videos grabados + material PDF + app · precio de lanzamiento',payNo:'Todavía no puedes pagar este nivel. Recarga la página de pagos.',taxNote:'Precios en la moneda de tu país, con los impuestos de tu país. En la ventana de pago verás el impuesto en una línea aparte.',
+  billT:'Mis pagos',myPk:'Mis paquetes',none:'Todavía no tienes',until2:'{a} – {b}',pkT:'Paquetes por nivel',pkP:'Videos grabados + material PDF + app · precio de lanzamiento',payNo:'Todavía no puedes pagar este nivel. Recarga la página de pagos.',taxNote:'Precios en la moneda de tu país, con los impuestos de tu país. En la ventana de pago verás el impuesto en una línea aparte.',
   have:'Activo',buyNow:'Comprar',buySoon:'Estamos preparando el pago en línea. Por ahora escríbenos en Preguntas y Yoolmi te explica cómo pagar.',
   refund:'Si nos avisas dentro de los 14 días posteriores al pago, te devolvemos todo sin preguntas. El pago lo procesa nuestro revendedor Paddle.',paying:'Abriendo el pago…',payWait:'Estamos confirmando tu pago. Espera un momento.',payDone:'¡Pago listo! Ya tienes abierto {l}.',payLate:'El pago se completó. Abrir tu acceso está tardando un poco más. Recarga la página en 1–2 minutos.',payErr:'No pudimos abrir el pago. Inténtalo de nuevo o escríbenos en Preguntas.',payHelp:'Si tu tarjeta no pasa, activa las compras internacionales y en línea en la app de tu banco y vuelve a intentarlo. En la misma ventana de pago también puedes usar PayPal, Apple Pay o Google Pay. Si aun así no funciona, escríbenos en Preguntas.',
   appSeed:'La app siempre empieza desde el nivel Semilla. Las clases empiezan en el nivel que elijas.',testWas:'Resultado de tu test: {l}.',testAgain:'Repetir',testAsk:'Si es tu primera vez, empieza por Semilla. El hangul y las bases son lo más importante.',testGo:'Hacer el test de nivel',lockT:'Se abre al aprobar el examen final de Semilla',lockP:'Si ya lees hangul muy bien, haz el test de nivel y, tras una charla corta, puedes empezar por Brote.',lockSS:'Para empezar por Brote, primero charla un momento con Yoolmi',lockSSP:'Después de la charla, Yoolmi te abre el pago de Brote.',lockGE:'Se abre al terminar Brote y aprobar el paso a Pétalo',lockGEP:'Pétalo es solo para quien terminó Brote. El test de nivel no lo abre.',waSS:'Hablar por WhatsApp',
@@ -1100,7 +1193,7 @@ var T={
   helpT:'Preguntas',helpP:'Pregúntanos lo que quieras por WhatsApp. Normalmente respondemos en 48 horas.',email:'Correo',wa:'WhatsApp',
   loginT:'Entra a tu espacio',loginP:'Inicia sesión con Google para ver tus videos, tu material y la app en un solo lugar.',google:'Continuar con Google',backHome:'Volver a la página principal',
   loginErr:'No pudimos iniciar sesión. Inténtalo otra vez.',netErr:'Se perdió la conexión. Inténtalo otra vez.',retry:'Reintentar',saved:'Guardado',
-  levels:'Nivel',aiNav:'IA',more:'Más',admin:'관리자 화면',aiT:'Tu IA',aiP:'La misma IA te acompaña en la app y aquí. Si la cambias aquí, también cambia en la app.',myAI:'Mi IA',aiNow:'Tu IA actual',aiUse:'Usar esta IA',aiShop:'Se abre en la tienda de la app con {n} zanahorias',myGoal:'Mi meta',goalDate:'Terminar el',dayMin:'Tiempo al día',weeks:'En {n} semanas',todayGoal:'Meta de hoy',notPicked:'Todavía no elegiste',attend:'Calendario de estudio',calendar:'Calendario',thisWeek:'Esta semana',daysStudied:'{n} días de estudio',totalDays:'{n} días en total',pk_low:'Poco',pk_mid:'Normal',pk_high:'Mucho',recommended:'Recomendado',finishOn:'Terminas el {d}',toGoal:'Para terminar el {d}, «Normal» es justo',noGoal:'Si eliges una fecha final, será más exacto',pickHint:'Puedes hacer menos o más. Elige según cómo te sientas hoy.',minOf:'{a}/{b} min',changePick:'Cambiar',goStudy:'Ir a estudiar',obStep:'{a}/{b}',obAiT:'Elige la IA que te acompañará',obAiP:'La primera vez puedes elegir cualquiera de las 4 gratis. En la app te acompañará la misma IA.',obAiNote:'Las demás se abren después en la tienda de la app con zanahorias.',obGoalT:'¿Ponemos una meta?',obGoalP:'Elige cuándo terminar y te diré cuánto estudiar al día en promedio. Cada día eliges cuánto hacer. Puedes cambiarlo en el menú IA.',avgDay:'Con {m} min al día en promedio, terminas el {d}',next:'Siguiente',prev2:'Atrás',chS:'de estudio',chL:'última vez',chE:'restantes',nowT:'Tu progreso',studied:'Tiempo de estudio',lastSeen:'Última vez',never:'Todavía no',today:'Hoy',yday:'Ayer',dago:'Hace {d} días',nextCont:'Sigue: clase {n}',nextStart:'Sigue: empezar la clase {n}',nextDone:'Nivel completado',doneOf:'{a} de {b} clases',celeT:'¡Terminaste {l}!',celeP:'¡Felicidades por llegar hasta la última clase!',celeGo:'Empezar la clase 1 de {l}',celeFree:'Ver gratis la clase 1 de {l}',days:'{d} días',whatLH:'Leer y escribir hangul',whatSS:'Frases para la vida diaria: presentarte, pedir, viajar',whatGE:'Gramática: partículas, terminaciones, cortesía',skip:'Si ya lees hangul, empieza por la clase 1 de Brote.',skipGo:'Ver gratis la clase 1 de Brote',legal:'Política de privacidad',download:'Descargar',print:'Imprimir',close:'Cerrar',preparing:'Preparando…',terms:'Términos de uso'}
+  levels:'Nivel',aiNav:'Coach IA',more:'Más',admin:'관리자 화면',aiT:'Tu IA',aiP:'La misma IA te acompaña en la app y aquí. Si la cambias aquí, también cambia en la app.',myAI:'Mi IA',aiNow:'Tu IA actual',aiUse:'Usar esta IA',aiShop:'Se abre en la tienda de la app con {n} zanahorias',myGoal:'Mi meta',goalDate:'Terminar el',dayMin:'Tiempo al día',weeks:'En {n} semanas',todayGoal:'Meta de hoy',notPicked:'Todavía no elegiste',attend:'Calendario de estudio',calendar:'Calendario',thisWeek:'Esta semana',daysStudied:'{n} días de estudio',totalDays:'{n} días en total',pk_low:'Poco',pk_mid:'Normal',pk_high:'Mucho',recommended:'Recomendado',finishOn:'Terminas el {d}',toGoal:'Para terminar el {d}, «Normal» es justo',noGoal:'Si eliges una fecha final, será más exacto',pickHint:'Puedes hacer menos o más. Elige según cómo te sientas hoy.',minOf:'{a}/{b} min',changePick:'Cambiar',goStudy:'Ir a estudiar',obStep:'{a}/{b}',obAiT:'Elige la IA que te acompañará',obAiP:'La primera vez puedes elegir cualquiera de las 4 gratis. En la app te acompañará la misma IA.',obAiNote:'Las demás se abren después en la tienda de la app con zanahorias.',obGoalT:'¿Ponemos una meta?',obGoalP:'Elige cuándo terminar y te diré cuánto estudiar al día en promedio. Cada día eliges cuánto hacer. Puedes cambiarlo en el menú IA.',avgDay:'Con {m} min al día en promedio, terminas el {d}',next:'Siguiente',prev2:'Atrás',chS:'de estudio',chL:'última vez',chE:'restantes',nowT:'Tu progreso',studied:'Tiempo de estudio',lastSeen:'Última vez',never:'Todavía no',today:'Hoy',yday:'Ayer',dago:'Hace {d} días',nextCont:'Sigue: clase {n}',nextStart:'Sigue: empezar la clase {n}',nextDone:'Nivel completado',doneOf:'{a} de {b} clases',celeT:'¡Terminaste {l}!',celeP:'¡Felicidades por llegar hasta la última clase!',celeGo:'Empezar la clase 1 de {l}',celeFree:'Ver gratis la clase 1 de {l}',days:'{d} días',whatLH:'Leer y escribir hangul',whatSS:'Frases para la vida diaria: presentarte, pedir, viajar',whatGE:'Gramática: partículas, terminaciones, cortesía',skip:'Si ya lees hangul, empieza por la clase 1 de Brote.',skipGo:'Ver gratis la clase 1 de Brote',legal:'Política de privacidad',download:'Descargar',print:'Imprimir',close:'Cerrar',preparing:'Preparando…',terms:'Términos de uso'}
 };
 var lang=(function(){try{var v=localStorage.getItem(LANGK);if(v==='ko'||v==='es')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'es';})();
 function t(k,o){var s=(T[lang][k]||k);if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
@@ -1162,7 +1255,7 @@ var DEMO_ST=null;
 function demoRpc(n,b){
   var none=/[?&]none=1/.test(location.search),alld=/[?&]done=1/.test(location.search);
   if(n==='my_space'){
-    var end=new Date(Date.now()+162*86400000).toISOString(),st=new Date(Date.now()-21*86400000).toISOString();
+    var end=new Date(Date.now()+23*86400000).toISOString(),st=new Date(Date.now()-7*86400000).toISOString(); /* 데모: 씨앗 30일 중 7일째 */
     var ls=DEMO_LESSONS.map(function(r){var id=r[0]+'-'+r[1];var own=!none&&r[0]==='LH';
       var p=(alld&&r[0]==='LH')?{s:900,d:900,done:true,at:st}:id==='LH-1'&&!none?{s:900,d:900,done:true,at:st}:id==='LH-2'&&!none?{s:520,d:1000,done:false,at:new Date().toISOString()}:null;
       return {id:id,level:r[0],no:r[1],title_ko:r[2],title_es:r[3],minutes:r[0]==='LH'?16:null,free:!!r[4],video:false,pdf:r[0]==='LH'?r[0]+'/'+id+'.pdf':null,open:own||!!r[4],seconds:p?p.s:0,duration:p?p.d:null,done:p?p.done:false,seen_at:p?p.at:null};});
@@ -1186,6 +1279,10 @@ function demoRpc(n,b){
   if(n==='iv_cancel'){DEMO_ST.lu.iv.booked=null;return Promise.resolve({ok:true});}
   if(n==='admin_iv_list'){var d0=new Date(Date.now()+86400000);return Promise.resolve({meet:'https://meet.google.com/abc-defg-hij',slots:[{id:1,at:d0.toISOString(),min:15,user:'u1',email:'sofia@example.com',name:'Sofía',used:0,late:1},{id:2,at:new Date(d0.getTime()+900000).toISOString(),min:15}]});}
   if(n==='my_app_today'){var tdp=String(localISO(new Date())).split('-'),dn=Math.round(Date.UTC(+tdp[0],+tdp[1]-1,+tdp[2])/86400000);return Promise.resolve({LH:{snap:JSON.stringify({vv:3,day:dn,n:2,lk:1,it:{book:{t:1,b:0},quiz:{t:1,b:0},vocab:{t:1,b:0}}}),ok:null}});}
+  if(n==='home_feed')return Promise.resolve({word:{id:1,kind:'word',title_es:'¡Hoy también, poco a poco!',body_es:'Diez minutos al día bastan. 오늘도 조금씩!',title_ko:'오늘도 조금씩!',body_ko:'하루 10분이면 충분해요.'},pick:[{id:2,kind:'pick',title_es:'Una canción para practicar',body_es:'Escucha y busca las palabras que ya sabes.',title_ko:'',body_ko:'',link:'https://example.com'}],now:[{id:3,kind:'now',title_es:'En Seúl hace frío: -5°C',body_es:'La gente dice 추워요 todo el día.',title_ko:'서울은 지금 영하 5도',body_ko:'다들 하루 종일 "추워요"라고 해요.'}]});
+  if(n==='admin_home_list')return Promise.resolve(DEMO_ST.hm||(DEMO_ST.hm=[{id:1,kind:'word',title_es:'¡Hoy también, poco a poco!',title_ko:'오늘도 조금씩!',starts_at:new Date().toISOString(),pinned:false,hidden:false}]));
+  if(n==='admin_home_save'){var L0=DEMO_ST.hm||(DEMO_ST.hm=[]);var q=b.p;if(!q.title_es)return Promise.resolve({ok:false,why:'title_es'});if(q.id){L0.forEach(function(x,i){if(String(x.id)===String(q.id))L0[i]=Object.assign({},x,q);});}else{q.id=Date.now();q.starts_at=q.starts_at||new Date().toISOString();L0.unshift(q);}return Promise.resolve({ok:true,id:q.id});}
+  if(n==='admin_home_remove'){DEMO_ST.hm=(DEMO_ST.hm||[]).filter(function(x){return x.id!==b.p_id;});return Promise.resolve({ok:true});}
   if(n==='web_play')return Promise.resolve({ok:false,why:'not_ready'});
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
   if(n==='admin_pay_list'){var d=new Date();return Promise.resolve([{at:d.toISOString(),level:'LH',status:'active',amount:9,currency:'USD',env:'sandbox',ends_at:new Date(Date.now()+31*86400000).toISOString(),email:'sofia@example.com'}]);}
@@ -1212,7 +1309,7 @@ function contLesson(){
 function endOf(l){var m=mine().filter(function(p){return p.level===l;});return m.length?m[0].ends_at:null;}
 
 /* ---------- views ---------- */
-var NAV=[['home','home'],['lessons','study'],['ai','aiNav'],['app','app'],['billing','billing'],['help','help']];
+var NAV=[['home','home'],['lessons','study'],['ai','aiNav'],['billing','billing'],['help','help']]; /* 2026-12-23 율미 결정: AI → AI 코치, 결제 → 결제 관리, 앱은 메뉴에서 빼고 AI 코치 · 강의실 앱 창 · 계정 칸에서 */
 function lvRing(lv,mob){
   var c=lvCount(lv),w=c[1]?Math.round(c[0]/c[1]*100):0,end=endOf(lv),ls=lessonsOf(lv),m=mine();
   var sec=ls.reduce(function(a,x){return a+(x.seconds||0);},0),last=ls.reduce(function(a,x){return x.seen_at&&(!a||x.seen_at>a)?x.seen_at:a;},null);
@@ -1343,29 +1440,46 @@ function vAI(){
   var out='<div class="ax'+(dark?' dark':'')+(AX.anim&&!axReduce()?' in':'')+'" style="'+cssv+'">'+h+'</div>';AX.anim=false;
   return shell('ai',bg+out);
 }
+function axGoalMin(lv,iso){return avgMin(lv,iso);}
+function axSteps(n){var L=[lc('목표','Meta'),lc('오늘 양','Hoy'),lc('확인','Listo')];return '<ol class="ax-st" aria-label="'+lc('단계','Pasos')+'">'+L.map(function(x,i){return '<li class="'+(i<n?'d':i===n?'n':'')+'"><i></i><span>'+x+'</span></li>';}).join('')+'</ol>';}
+function axTimeline(lv,iso){
+  var w=axWeeks(iso),ls=lessonsOf(lv).filter(function(x){return !x.done;}),per=Math.max(1,Math.ceil(ls.length/w)),cells=[],used=Math.min(w,Math.ceil(ls.length/per));
+  var wl=function(i){return i===0?lc('이번 주','Esta sem.'):lc((i+1)+'주','Sem. '+(i+1));};
+  for(var i=0;i<used;i++){var part=ls.slice(i*per,(i+1)*per);cells.push('<div class="ax-wk'+(i===0?' now':'')+'"><small>'+wl(i)+'</small>'+part.map(function(x){return '<b>'+esc(lc(x.no+'강','C'+x.no))+'</b>';}).join('')+'</div>');}
+  if(w>used)cells.push('<div class="ax-wk rv"><small>'+(w-used>1?lc((used+1)+'~'+w+'주','Sem. '+(used+1)+'–'+w):wl(used))+'</small><em>'+lc('복습','Repaso')+'</em></div>');
+  return '<div class="ax-tl">'+cells.join('')+'<div class="ax-wk goal"><small>'+fmtShort(iso)+'</small>'+lvIcon(lv,'')+'</div></div>';
+}
+function axSplit(m){var cl=contLesson()||{},v=cl.video?Math.round(m*.45):0,bk=Math.round(m*(cl.video?.25:.45)),ap=Math.max(0,m-v-bk);
+  var seg=function(c,x,lab){return x?'<i class="'+c+'" style="flex:'+x+'"><span>'+lab+' '+x+lc('분','′')+'</span></i>':'';};
+  return '<div class="ax-bar">'+seg('v',v,lc('영상','Video'))+seg('b',bk,lc('교재','Material'))+seg('a',ap,lc('앱','App'))+'</div>';}
 function axChat(a,lv,b,mm,orb){
-  var ko=lang==='ko',G=AX.g,P=AX.p,bub=[],bA=function(txt,nw){return '<div class="ax-b'+(nw?' nw':'')+'"><span class="ax-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ax-bt">'+txt+'</span></div>';},bU=function(txt){return '<div class="ax-u">'+esc(txt)+'</div>';};
-  var base=G?Math.max(10,avgMin(lv,G)):b,nwI=0;
-  var startGoal=AX.chat==='goal';
+  var ko=lang==='ko',G=AX.g,P=AX.p,bub=[],bA=function(txt,nw,extra){return '<div class="ax-b'+(nw?' nw':'')+'"><span class="ax-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ax-bt">'+txt+(extra||'')+'</span></div>';},
+    bU=function(txt,k){return '<button class="ax-u" data-axe="'+k+'" title="'+lc('눌러서 바꾸기','Toca para cambiar')+'">'+esc(txt)+'<small>'+lc('바꾸기','cambiar')+'</small></button>';};
+  var base=G?axGoalMin(lv,G):b,startGoal=AX.chat==='goal';
+  var step=startGoal?(G?(P?2:1):0):(P?2:1);
+  var pref=plan().min||20;
   if(startGoal){
-    bub.push(bA(esc(lc(lvName(lv)+'을 몇 주 만에 마칠까요?','¿En cuántas semanas terminas '+lvName(lv)+'?')),!G));
-    if(!G)bub.push('<div class="ax-ch">'+axGoalOpts().map(function(o){return '<button class="ax-c" data-axg="'+o.iso+'">'+lc(o.w+'주',o.w+' semanas')+'<small>'+fmtShort(o.iso)+'</small></button>';}).join('')+'</div>');
-    else{bub.push(bU(lc(axWeeks(G)+'주',axWeeks(G)+' semanas')));bub.push(bA(esc(lc('좋아요! '+fmtShort(G)+'까지예요. 하루 평균 '+base+'분이면 돼요.','¡Muy bien! Hasta el '+fmtShort(G)+'. Unos '+base+' min al día.')),!P));}
+    bub.push(bA(esc(lc(lvName(lv)+'을 몇 주 만에 마칠까요?','¿En cuántas semanas terminas '+lvName(lv)+'?')),!G,'<small class="ax-hint">'+lc('남은 강의 '+lessonsOf(lv).filter(function(x){return !x.done;}).length+'개 · 하루 시간은 제가 계산해요','Te quedan '+lessonsOf(lv).filter(function(x){return !x.done;}).length+' clases · yo calculo el tiempo diario')+'</small>'));
+    if(!G){var op=axGoalOpts(),best=op.reduce(function(acc,o){var d=Math.abs(axGoalMin(lv,o.iso)-pref);return d<acc.d?{d:d,iso:o.iso}:acc;},{d:1e9,iso:''}).iso;
+      bub.push('<div class="ax-ch g">'+op.map(function(o){var mn=axGoalMin(lv,o.iso),tight=mn>45;return '<button class="ax-c'+(o.iso===best?' rec':'')+(tight?' tight':'')+'" data-axg="'+o.iso+'"><b>'+lc(o.w+'주',o.w+' sem.')+'</b><small>'+fmtShort(o.iso)+'</small><span>'+lc('하루 '+mn+'분',mn+' min/día')+'</span>'+(o.iso===best?'<em>'+lc('추천','Recomendado')+'</em>':tight?'<em class="t">'+lc('빠듯해요','Exigente')+'</em>':'')+'</button>';}).join('')+'</div>');}
+    else{var tight=base>45;bub.push(bU(lc(axWeeks(G)+'주 · '+fmtShort(G)+'까지',axWeeks(G)+' semanas · hasta el '+fmtShort(G)),'g'));
+      bub.push(bA(esc(tight?lc('조금 빠듯해요. 하루 '+base+'분이 필요해요. 여유 있게 하려면 고른 답을 눌러 바꿔요.','Es exigente: necesitas '+base+' min al día. Si quieres ir más tranquilo, toca tu respuesta para cambiarla.'):lc('좋아요! '+fmtShort(G)+'까지 하루 평균 '+base+'분이면 돼요. 이렇게 나눠서 가요.','¡Muy bien! Hasta el '+fmtShort(G)+', unos '+base+' min al día. Lo repartimos así.')),!P,axTimeline(lv,G)));}
   }
   if(!startGoal||G){
-    bub.push(bA(esc(aiLine(a,'ask')),!startGoal&&!P));
-    if(!P)bub.push('<div class="ax-ch">'+['low','mid','high'].map(function(k){return '<button class="ax-c'+(k==='mid'?' rec':'')+'" data-axp="'+k+'">'+t('pk_'+k)+'<small>'+t('mins',{m:mm(k,base)})+'</small></button>';}).join('')+'</div>');
-    else{
-      bub.push(bU(t('pk_'+P)+' · '+t('mins',{m:mm(P,base)})));
-      bub.push(bA(esc(lc('그럼 오늘은 이렇게 해요','Entonces hoy hacemos esto'))+'<ul class="ax-ul sm">'+axWebItems(P)+axAppItems()+'</ul>',true));
+    bub.push(bA(esc(aiLine(a,'ask')),!P&&(!startGoal||!!G),'<small class="ax-hint">'+lc('많이 할수록 더 빨리 끝나요','Mientras más haces, antes terminas')+'</small>'));
+    if(!P)bub.push('<div class="ax-ch">'+['low','mid','high'].map(function(k){var m=mm(k,base),f=finishFor(lv,m);return '<button class="ax-c'+(k==='mid'?' rec':'')+'" data-axp="'+k+'"><b>'+t('pk_'+k)+'</b><small>'+t('mins',{m:m})+'</small>'+(f?'<span>'+lc(fmtShort(f)+' 끝','Terminas el '+fmtShort(f))+'</span>':'')+(k==='mid'?'<em>'+lc('추천','Recomendado')+'</em>':'')+'</button>';}).join('')+'</div>');
+    else{var m=mm(P,base),f=finishFor(lv,m);
+      bub.push(bU(t('pk_'+P)+' · '+t('mins',{m:m}),'p'));
+      bub.push(bA(esc(lc('좋아요! 오늘 '+m+'분은 이렇게 나눠요.','¡Listo! Tus '+m+' min de hoy quedan así.'))+(f?'<small class="ax-hint">'+lc('이 속도면 '+fmtShort(f)+'에 '+lvName(lv)+'을 마쳐요','A este ritmo terminas '+lvName(lv)+' el '+fmtShort(f))+'</small>':''),true,axSplit(m)+'<ul class="ax-ul sm">'+axWebItems(P)+axAppItems()+'</ul>'));
       bub.push('<button class="pill ax-ok" data-axok="1">'+lc('이렇게 할게요','Hagámoslo así')+'</button><p class="ax-sync">'+lc('앱에도 같이 적용돼요','También se aplica en la app')+'</p>');
     }
   }
-  return '<section class="ax-chat"><div class="ax-ct">'+orb('sm')+'<div><b class="hand">'+esc(a[lang])+'</b><small>'+(startGoal?lc('AI와 목표 정하기','Tu meta con la IA'):lc('AI와 오늘 양 정하기','Lo de hoy con la IA'))+'</small></div><button class="lk ax-x" data-axx="1">'+lc('닫기','Cerrar')+'</button></div><div class="ax-log" aria-live="polite">'+bub.join('')+'</div></section>';
+  return '<section class="ax-chat"><div class="ax-ct">'+orb('sm')+'<div><b class="hand">'+esc(a[lang])+'</b><small>'+(startGoal?lc('AI와 목표 정하기','Tu meta con la IA'):lc('AI와 오늘 양 정하기','Lo de hoy con la IA'))+'</small></div><button class="lk ax-x" data-axx="1">'+lc('닫기','Cerrar')+'</button></div>'+axSteps(step)+'<div class="ax-log" aria-live="polite">'+bub.join('')+'</div></section>';
 }
 function axClick(el){
   if(el.dataset.axo){var k=el.dataset.axo;axGo(function(){AX.chat=k;AX.g=null;AX.p=null;route();});return true;}
   if(el.dataset.axx){axGo(function(){AX.chat=null;AX.g=null;AX.p=null;route();});return true;}
+  if(el.dataset.axe){if(el.dataset.axe==='g'){AX.g=null;AX.p=null;}else AX.p=null;route();axScroll();return true;}
   if(el.dataset.axg){AX.g=el.dataset.axg;route();axScroll();return true;}
   if(el.dataset.axp){AX.p=el.dataset.axp;route();axScroll();return true;}
   if(el.dataset.axok){el.disabled=true;var g=AX.g,pv=AX.p;var done=function(){axGo(function(){AX.chat=null;AX.g=null;AX.p=null;AX.anim=true;route();});toast(t('saved'));};
@@ -1375,7 +1489,7 @@ function axClick(el){
 }
 function axScroll(){setTimeout(function(){var l=document.querySelector('.ax-log > :last-child');if(l)l.scrollIntoView({block:'end',behavior:axReduce()?'auto':'smooth'});},40);}
 function vMore(){
-  var items=[['app','app'],['billing','billing'],['help','help']].concat(S.admin?[['admin','admin']]:[]).map(function(n){return '<li><a href="#/'+n[0]+'"><span class="t">'+t(n[1])+'</span><span class="lk">→</span></a></li>';}).join('');
+  var items=[['app','app'],['billing','billing'],['help','help']].concat(S.admin?[['admin','admin']]:[]).map(function(n){return '<li><a href="#/'+n[0]+'"><span class="t">'+(n[0]==='app'?(lang==='ko'?'앱 받기':'Descargar la app'):t(n[1]))+'</span><span class="lk">→</span></a></li>';}).join('');
   return shell('more','<h1 class="hi hand">'+t('more')+'</h1><ul class="tbl more">'+items+'<li><span class="t">'+(lang==='ko'?'언어':'Idioma')+'</span><div class="lang"><button data-lang="ko" class="'+(lang==='ko'?'on':'')+'">한국어</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">Español</button></div></li><li><button class="lk" data-act="logout">'+t('logout')+'</button></li></ul>');
 }
 /* 처음 들어왔을 때: AI 고르기 → 나의 목표 */
@@ -1406,7 +1520,7 @@ function shell(route,inner){
   var langs='<div class="lang"><button data-lang="ko" class="'+(lang==='ko'?'on':'')+'">한국어</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">Español</button></div>';
   return '<div class="app"><aside class="sb" aria-label="menu"><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a>'+
    lvRing(lv)+
-   '<nav>'+nav+'</nav><div class="ft">'+langs+'<span>'+esc(S.email||'')+'</span>'+(S.admin?'<a class="lk adgo'+(route==='admin'?' on':'')+'" href="#/admin">'+t('admin')+' →</a>':'')+'<button class="lk" data-act="logout" style="text-align:left">'+t('logout')+'</button></div></aside>'+
+   '<nav>'+nav+'</nav><div class="ft"><a class="lk sbapp'+(route==='app'?' on':'')+'" href="#/app">'+(lang==='ko'?'앱 받기':'Descargar la app')+'</a>'+langs+'<span>'+esc(S.email||'')+'</span>'+(S.admin?'<a class="lk adgo'+(route==='admin'?' on':'')+'" href="#/admin">'+t('admin')+' →</a>':'')+'<button class="lk" data-act="logout" style="text-align:left">'+t('logout')+'</button></div></aside>'+
    '<main class="main'+(route==='lessons'?' rmain':'')+'"><div class="mtop"><div><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a><p class="mlv">'+(m.length?esc(lvName(lv))+(end?' · '+t('daysLeft',{d:daysTo(end)}):''):t('noLevel'))+'</p></div>'+langs+'</div><div class="wrap">'+inner+'</div></main>'+
    '<nav class="tabs" aria-label="menu">'+tabs+'</nav></div>';
 }
@@ -1469,10 +1583,11 @@ function weekRow(){
   var sk=0,dd=new Date(d0);if(!daySec(todayISO()))dd.setDate(dd.getDate()-1);while(daySec(localISO(dd))){sk++;dd.setDate(dd.getDate()-1);}
   return '<section class="hcard hwk"><div class="wkh"><b>'+t('thisWeek')+'</b><span class="sm">'+(sk?(ko?sk+'일 연속 공부 중 · ':sk+(sk===1?' día seguido · ':' días seguidos · ')):'')+'<a class="lk" href="#/ai">'+t('calendar')+' →</a></span></div><div class="wds">'+out+'</div></section>';
 }
-function vHome(){
+function vHome(){var shell0=shell;shell=function(r,x){return shell0(r,r==='home'?homeFeed()+x:x);};try{return vHome0();}finally{shell=shell0;}}
+function vHome0(){
   var L=contLesson(),lv=curLevel(),m=mine(),p=pct(L),ko=lang==='ko',pk=todayPick(),done=m.length&&lvDone(lv);
   var note=m.length?'':'<div class="note">'+img('yoolmi-smile','','ny')+'<div><b>'+t('noBuyT')+'</b><p>'+t('noBuyP')+'</p><p>'+t('skip')+' <a class="lk" href="#/lesson/SS-1">'+t('skipGo')+' →</a></p></div><a class="lk" href="#/billing">'+t('seePrice')+'</a></div>';
-  if(!pk&&!done)return shell('home',lvRing(lv,true)+homeIntro(lv)+note);
+  /* 2026-12-23 율미 결정: 홈은 율미 콘텐츠 공간 → AI 인사 · 오늘 양 고르기는 AI 코치로 옮김 */
   var an=HB.anim;HB.anim=false;
   var r=L.duration?Math.max(1,Math.round((L.duration-L.seconds)/60)):(L.minutes||null);
   var hero=!L.video?'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+t('vidSoonT')+'</small><b>'+esc(title(L))+'</b><p class="sm">'+t('vidSoonP')+'</p>'+
@@ -1480,9 +1595,9 @@ function vHome(){
    :'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+(L.done?t('watched'):L.seconds?t('cont'):t('start'))+'</small><b>'+esc(title(L))+'</b>'+
     '<div class="nwb"><span class="bar'+(L.done?' dn':'')+'"><i style="width:'+p+'%"></i></span><span class="sm">'+p+'%'+(r&&!L.done?' · '+t(L.seconds?'minLeft':'mins',{m:r}):'')+'</span></div>'+
     '<p class="hca"><a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'+(L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button>':'')+'</p></div></section>';
-  var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'</b><ul>'+todoList(L,pk).map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
+  var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'<a class="lk hhai" href="#/ai">'+(ko?'AI 코치':'Coach IA')+' →</a></b><ul>'+todoList(L,pk||'mid').map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
   var app='<a class="hcard happ" href="#/app">'+img('tosuni-music','','am')+'<span><small>'+t('appPractice')+'</small><b>'+esc(lvName(L.level)+' '+t('lessonN',{n:L.no}))+'</b><span class="lk">'+t('appOpen')+'</span></span></a>';
-  var h=lvRing(lv,true)+(done?'':homeBar(lv))+note+(done?celebrate(lv):'')+
+  var h=lvRing(lv,true)+note+(done?celebrate(lv):'')+
     '<div class="hgrid'+(an?' build':'')+'">'+hero+todo+((m.length||(S.days||[]).length)?weekRow():'<span></span>')+app+'</div>';
   return shell('home',h);
 }
@@ -1585,17 +1700,17 @@ function vRoom(id){
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>',
     w:'<div class="dkwd" id="dkwd"><p class="bkmsg">…</p></div>',
     q:'<div class="dkq"><p>'+(ko?'강의나 교재에서 궁금한 점을 율미에게 물어봐요.':'Pregúntale a Yoolmi lo que no entiendas de la clase o del material.')+'</p><a class="pill" href="#/help">'+(ko?'질문하러 가기':'Ir a preguntar')+'</a></div>'};
-  var order=['v','b','w','a','ai','q'],h='<h1 class="hi hand">'+t('study')+'</h1>'+
+  var order=['v','b','w','a','ai','q'],h='<h1 class="sr">'+t('study')+'</h1>'+
     dTabs(L.id,null)+
     '<div class="rhd"><h2 class="hand"><small>'+esc(lvName(L.level)+' · '+t('lessonN',{n:L.no}))+'</small>'+esc(title(L))+'</h2>'+
-    '<p class="rmeta">'+[L.minutes?t('mins',{m:L.minutes}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb" data-dfull aria-pressed="false">'+DKI.fs+'<span>'+(ko?'전체 화면':'Pantalla completa')+'</span></button></div>'+
+    rmAI(L)+'<p class="rmeta">'+[L.minutes?t('mins',{m:L.minutes}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb" data-dfull aria-pressed="false">'+DKI.fs+'<span>'+(ko?'전체 화면':'Pantalla completa')+'</span></button></div>'+
     (EXK[L.level]&&lvDone(L.level)&&!luCert(L.level)?'<p class="exnote">'+lc('강의를 모두 들었어요!','¡Terminaste todas las clases!')+' <a class="lk" href="'+(L.level==='SS'?'#/up':'#/exam/'+EXK[L.level].kind)+'">'+esc(L.level==='SS'?lc('꽃잎으로 올라가기','Subir a Pétalo'):exName(EXK[L.level].kind))+' →</a></p>':'')+
     '<div class="desk" id="desk">'+
     order.map(function(k){var tl=dkName(k);
       return '<section class="dwin" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
-    '<div class="mtabs" role="tablist">'+['b','w','ai','q','a'].map(function(k){return '<button role="tab" data-mt="'+k+'">'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
-      '<span class="sp"></span><button class="mvb" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock">'+order.map(function(k){return '<button data-dw="'+k+'"><span>'+DKI[k]+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
-      '<span class="sep"></span><button class="lay" data-dl="side"><span>'+DKI.side+'</span>'+(ko?'나란히':'En paralelo')+'</button><button class="lay" data-dl="stack"><span>'+DKI.stack+'</span>'+(ko?'겹치기':'Apilar')+'</button></div></div>'+
+    '<div class="mtabs" role="tablist">'+['b','w','q','a'].map(function(k){return '<button role="tab" data-mt="'+k+'">'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
+      '<span class="sp"></span><button class="mvb" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock">'+order.filter(function(k){return k!=='ai';}).map(function(k){return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
+      '<span class="sep"></span><button class="lay" data-dl="reset" title="'+(ko?'강의와 교재를 나란히, 처음 배치로':'Volver a clase y material lado a lado')+'"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>'+(ko?'처음 배치':'Reordenar')+'</button></div></div>'+
     othersBlock('lessons');
   setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);mountBook(L);mountWords(L);},0);
   return shell('lessons',h);
@@ -1657,6 +1772,7 @@ function dkInit(){
   });
   d.addEventListener('click',function(e){var b=e.target.closest('[data-dw],[data-dx],[data-dl],[data-mt],[data-mv],[data-mfs],[data-dfs]');if(!b)return;
     if(b.dataset.dfs){var fw=dkW(b.dataset.dfs);wfsSet(fw,!fw.classList.contains('wfs'));return;}
+    if(b.dataset.dl==='reset'){DK.open={v:1,b:1};DK.pos={};[].forEach.call(d.querySelectorAll('.dwin'),function(w){if(w.classList.contains('wfs'))wfsSet(w,false);w.removeAttribute('style');});dkSync();dkLayout('side',true);return;} /* 2026-12-23 율미: 나란히가 기본, 헷갈리면 처음 배치로 */
     if(b.dataset.dl){dkLayout(b.dataset.dl,true);return;}
     if(b.dataset.mt){DK.mt=b.dataset.mt;dkMobApply();return;}
     if(b.hasAttribute('data-mv')){DK.mv=!DK.mv;dkMobApply();return;}
@@ -1831,7 +1947,7 @@ function vBilling(){
         '<li>'+PBI.vid+'<span><b>'+lc('율미 녹화 강의 '+n+'개','Clases grabadas de Yoolmi: '+n)+'</b> · '+lc('강의마다 약 50분','unos 50 min cada una')+'</span></li>'+
         '<li>'+bookThumb({id:rec+'-1'}).replace('class="bk"','class="bk pb-bk"').replace('class="bk bk0"','class="bk bk0 pb-bk"')+'<span><b>'+lc('PDF 교재 '+n+'권','Material PDF: '+n)+'</b> · '+lc('인쇄해도 돼요','puedes imprimirlo')+'</span></li>'+
         '<li>'+img('tosuni-music','','pb-ai')+'<span><b>'+lc('한글란디아 앱','App Hangulandia')+'</b> · '+(rec==='LH'?lc('매일 10~20분 연습','10–20 min de práctica al día'):lc('앱은 씨앗부터 시작해요','la app empieza en Semilla'))+'</span></li>'+
-        '<li>'+PBI.cal+'<span><b>'+(ko?PMON[rec]+'개월':PMON[rec]+(PMON[rec]>1?' meses':' mes'))+'</b> '+lc('동안 몇 번이든','para verlo las veces que quieras')+'</span></li></ul>'+
+        '<li>'+PBI.cal+'<span><b>'+(ko?(PMON[rec]*30)+'일':(PMON[rec]*30)+' días')+'</b> '+lc('동안 몇 번이든','para verlo las veces que quieras')+'</span></li></ul>'+
       '<div class="pb-pr"><div><s class="reg" data-reg'+(LOC[rec]?' hidden':'')+'>US$'+PREG[rec]+'</s>'+pbPrice(rec,1)+'<small data-tax'+(LOC[rec]?'':' hidden')+'>'+lc('세금 포함','Impuestos incluidos')+'</small></div><span class="pb-pm">'+lc('오픈 가격','Precio de lanzamiento')+'<br>'+lc('1월 31일까지','hasta el 31 de enero')+'</span></div>'+
       '<button class="pill pb-go" data-buy="'+rec+'">'+esc(lc(lvName(rec)+' 시작하기','Empezar '+lvName(rec)))+'</button><p class="buymsg" id="buy-'+rec+'" role="status" hidden></p>'+
       '<p class="pb-tr">'+PBI.ok+lc('14일 안에는 이유 없이 전액 환불 · Paddle 안전 결제','Reembolso total en 14 días, sin preguntas · Pago seguro con Paddle')+'</p></div></div>'+
@@ -1841,7 +1957,7 @@ function vBilling(){
   h+='<h2 class="st">'+(rec?lc('다른 레벨','Otros niveles'):lc('레벨','Niveles'))+'</h2><div class="pb-rows">'+rest.map(function(l){
     var o=own(l),ok=canBuy(l),k=o||ok?null:pbLock(l);
     var side=o?'<span class="mine">'+t('have')+'</span>':ok?'<button class="lk" data-buy="'+l+'">'+t('buyNow')+'</button>':'<span class="pb-lk">'+PBI.lock+'</span>';
-    return '<div class="pb-row'+(o||ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+' <span>· '+priceHtml(l)+' · '+(ko?PMON[l]+'개월':PMON[l]+(PMON[l]>1?' meses':' mes'))+'</span></b><small>'+(k?esc(k.t)+(k.a?' · '+k.a:''):t('what'+l))+'</small></div>'+side+(ok&&!o?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+'</div>';
+    return '<div class="pb-row'+(o||ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+' <span>· '+priceHtml(l)+' · '+(ko?(PMON[l]*30)+'일':(PMON[l]*30)+' días')+'</span></b><small>'+(k?esc(k.t)+(k.a?' · '+k.a:''):t('what'+l))+'</small></div>'+side+(ok&&!o?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+'</div>';
   h+='<p class="sm pb-tl">'+(ts?t('testWas',{l:esc(lvName(ts.level))})+' <a class="lk" href="#/test" data-tr="1">'+t('testAgain')+' →</a>':lc('한글을 이미 잘 읽나요?','¿Ya lees hangul muy bien?')+' <a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>')+'</p>';
   payLocal();
   h+='<details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'</summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>';
@@ -1866,7 +1982,8 @@ function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
 function vAdmin(){
   if(!S.admin)return shell('admin','<h1 class="hi hand">관리자 화면</h1><p class="prose">관리자 계정만 들어올 수 있어요.</p>');
   if(AD.list===null&&!AD.busy&&!AD.err)adLoad();
-  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button></div>';
+  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button></div>';
+  if(AD.tab==='hm')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdHome());
   if(AD.tab==='iv')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdIv());
   if(AD.tab==='pay')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdPay());
   var L=AD.list||[],paid=L.filter(function(x){return !x.staff&&LVS.some(function(l){return adOpen(x,l);});}).length;
@@ -1897,7 +2014,7 @@ function vAdPay(){
     return '<tr><th>'+c[0]+' <small>세금 '+Math.round(c[1]*100)+'%</small></th><td>−'+a[0]+'</td><td>−'+a[1]+'</td><td><b>'+a[2]+'</b></td><td>−'+b[0]+'</td><td>−'+b[1]+'</td><td><b>'+b[2]+'</b></td></tr>';}).join('');
   var money='<div class="pyt"><table><thead><tr><th></th><th colspan="3">씨앗 US$9.99</th><th colspan="3">새싹 · 꽃잎 US$32.99</th></tr><tr><th></th><th>세금</th><th>수수료</th><th>받는 돈</th><th>세금</th><th>수수료</th><th>받는 돈</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<p class="sm">달러 기준(멕시코는 199 · 649페소로 받아서 거의 같아요) · 가격에 세금이 들어 있어요(미국 등은 세금을 따로 붙여요) · 수수료는 건마다 5% + 0.5달러 · 세금은 Paddle이 학생 나라(한국 국세청, 멕시코 SAT 등)에 대신 내요</p>';
-  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 1개월 · 새싹 · 꽃잎 2개월)</li><li>다시 사면 끝나는 날 뒤로 이어 붙이기</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
+  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 30일 · 새싹 · 꽃잎 60일)</li><li>다시 사면 끝나는 날 뒤로 이어 붙이기</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
     '<div><h3>사장님이 하는 것</h3><ul><li>환불 요청이 오면 Paddle에서 환불 누르기</li><li>정산 받은 돈의 한국 세금 신고 (종합소득세)</li><li>결제가 안 된다는 학생 연락 답하기 (WhatsApp)</li></ul></div></div>';
   var P=AD.pay,list;
   if(P===null)list='<p class="sm">불러오는 중…</p>';
@@ -2538,7 +2655,7 @@ function lsHead(l){setTimeout(function(){var tb=document.querySelector('.dtabs')
    유료 학생만. 앱 단어 탐험에서 열린 만큼(앱과 같은 규칙: 졸업 · 숙제 · 그림책 · 1장). 그림 · 뜻 · 발음 · 예문 · 따라 쓰기를 넣고 빼고, 표 / 카드 모양. 인쇄 → PDF로 저장 */
 var WB={d:null,st:null,busy:false,err:'',lv:null,sel:{},opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'};
 var WBDEF={opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'}; /* 기본 세팅 */
-var WBIMG='https://coreanayoolmi.com/app/_blob/';
+var WBIMG='https://wncks8234-stack.github.io/Hangulandia/app/_blob/'; /* /app 은 GitHub Pages 로 302, 바로 그쪽에서 받아요 */
 try{var _wbo=JSON.parse(localStorage.getItem('yoolmi-wb-opt')||'null');if(_wbo){WB.opt=_wbo.opt||WB.opt;WB.lay=_wbo.lay||WB.lay;}}catch(e){}
 function wbSave(){try{localStorage.setItem('yoolmi-wb-opt',JSON.stringify({opt:WB.opt,lay:WB.lay}));}catch(e){}}
 function wbLoad(){if(WB.busy)return;WB.busy=true;
@@ -2637,19 +2754,104 @@ function wbWin(L){var ko=lang==='ko',c=L.level,o=WB.opt,bg=LV[c].c;
       '<button class="wbgh" data-wbx="'+gi+'" aria-pressed="'+on+'" title="'+lc('인쇄에 넣기','Incluir al imprimir')+'"><i class="wbck"></i>'+lc('인쇄','Imprimir')+'</button></header>'+
       '<ul class="wbcards">'+g[5].map(function(w){return wbCard(w,o,bg);}).join('')+'</ul></section>';}).join('');
   return h;}
+
+/* 강의실 AI 한 줄 (2026-12-23 율미 결정): 지금 진도 · 다 했으면 축하 · 다음 할 일. 누르면 오늘 할 일(웹 + 앱)이 펼쳐져요. 홈페이지 AI는 강의 · 교재 진도가 먼저, 다 끝나면 앱으로 */
+var RA={open:false};
+function rmAIMsg(L){var ko=lang==='ko',q=pct(L),lv=L.level,ls=lessonsOf(lv),nx=ls.filter(function(x){return x.no===L.no+1;})[0];
+  var today=Math.round(daySec(todayISO())/60),pk=todayPick(),goal=pk?Math.max(5,Math.round(baseMin(lv)*MULT[pk]/5)*5):null,m,a='';
+  if(!L.open)return {m:lc(lvName(lv)+'을 시작하면 진도를 같이 챙겨 줄게요.','Cuando empieces '+lvName(lv)+', te acompaño con tu avance.'),a:'<a class="lk" href="#/billing">'+t('buy')+' →</a>'};
+  if(lvDone(lv)&&EXK[lv]&&!luCert(lv)){m=lc('강의를 모두 들었어요! 이제 '+exName(EXK[lv].kind)+'만 남았어요.','¡Terminaste todas las clases! Solo falta el examen.');a='<a class="lk" href="'+(lv==='SS'?'#/up':'#/exam/'+EXK[lv].kind)+'">'+lc('보러 가기','Ir')+' →</a>';}
+  else if(!L.done&&L.video){m=q?lc(L.no+'강을 '+q+'%까지 봤어요. 이어서 볼까요?','Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):lc('오늘은 '+L.no+'강부터 시작해요.','Hoy empezamos con la clase '+L.no+'.');}
+  else if(!L.done){m=lc(L.no+'강 영상은 곧 올라와요. 먼저 교재를 풀어 볼까요?','El video de la clase '+L.no+' llega pronto. ¿Empezamos con el material?');}
+  else if(nx){m=lc(L.no+'강을 다 봤어요! 다음은 '+nx.no+'강이에요.','¡Terminaste la clase '+L.no+'! Sigue la clase '+nx.no+'.');a='<a class="lk" href="#/lesson/'+nx.id+'">'+lc(nx.no+'강 보기',' Ver clase '+nx.no)+' →</a>';}
+  else m=lc(L.no+'강을 다 봤어요!','¡Terminaste la clase '+L.no+'!');
+  var g='';if(goal){g=today>=goal?lc('오늘 목표 '+goal+'분 달성! 앱에서 재밌게 복습해 볼까요?','¡Meta de hoy ('+goal+' min) cumplida! ¿Repasamos jugando en la app?'):lc('오늘 목표까지 '+(goal-today)+'분 남았어요.','Te faltan '+(goal-today)+' min para tu meta de hoy.');}
+  else if(L.done&&!nx)g=lc('앱에서 재밌게 복습해 볼까요?','¿Repasamos jugando en la app?');
+  return {m:m,g:g,a:a};}
+function rmAI(L){var ai=myAI(),r=rmAIMsg(L),ko=lang==='ko';
+  var list='';if(RA.open){var A=appToday(),cl=L;list='<div class="rai-l"><b>'+lc('오늘 할 일','Para hoy')+'</b><ul>'+todoList(cl,todayPick()||'mid').map(function(x){return '<li>'+x.ic+'<span>'+esc(x.b)+'<small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+
+    (A&&A.it&&A.it.length?'<li>'+img('tosuni-music','','tdi')+'<span>'+lc('앱 오늘 미션','Misión de hoy en la app')+'<small>'+(A.done?lc('다 했어요','listo'):lc('아직이에요','pendiente'))+'</small></span><a class="lk" href="#/app">'+lc('앱 열기','Abrir')+'</a></li>':'')+'</ul><a class="lk" href="#/ai">'+lc('목표 · 기록 자세히','Metas y registro')+' →</a></div>';}
+  return '<div class="rai'+(RA.open?' on':'')+'"><button class="rai-b" data-rai="1" aria-expanded="'+RA.open+'">'+aiFace(ai,'rai-f')+'<span class="rai-t"><b>'+esc(r.m)+'</b>'+(r.g?'<small>'+esc(r.g)+'</small>':'')+'</span><i class="rai-c" aria-hidden="true"></i></button>'+(r.a?'<span class="rai-a">'+r.a+'</span>':'')+list+'</div>';}
+
+/* ---------- 홈 글 (2026-12-23 율미 결정): 관리자 화면에서 쓴 글이 모든 학생 홈에 보여요 ----------
+   칸: word 오늘의 한마디 · pick 율미 추천 · now 한국은 지금. 스페인어 필수, 한국어 화면에서 한국어가 없으면 스페인어. */
+var HF={d:null,busy:false};
+var HFK={word:['율미의 오늘의 한마디','La frase de hoy de Yoolmi'],pick:['율미 추천','Yoolmi recomienda'],now:['한국은 지금','Corea ahora']};
+var HFIMG=SB+'/storage/v1/object/public/home-img/';
+function hfLoad(){if(HF.busy)return;HF.busy=true;rpc('home_feed').then(function(r){HF.d=r||{};HF.busy=false;if(/^#\/?(home)?$/.test(location.hash)||!location.hash)route();}).catch(function(){HF.d={};HF.busy=false;});}
+function hfT(p,k){return lang==='ko'&&p[k+'_ko']?p[k+'_ko']:p[k+'_es'];}
+function hfImg(p,cls){return p.img?'<img class="'+cls+'" src="'+esc(/^https:/.test(p.img)?p.img:HFIMG+p.img)+'" alt="" loading="lazy" onerror="this.remove()">':'';}
+function hfBody(x){return esc(x||'').replace(/\n/g,'<br>');}
+function homeFeed(){
+  if(!HF.d){hfLoad();return '';}
+  var d=HF.d,ko=lang==='ko',h='';
+  if(d.word)h+='<section class="hfw">'+(d.word.img?hfImg(d.word,'hfwi'):img('yoolmi-smile','','hfwi'))+'<div><small>'+lc(HFK.word[0],HFK.word[1])+'</small><b class="hand">'+esc(hfT(d.word,'title'))+'</b>'+(hfT(d.word,'body')?'<p>'+hfBody(hfT(d.word,'body'))+'</p>':'')+(d.word.link?'<a class="lk" href="'+esc(d.word.link)+'" target="_blank" rel="noopener">'+lc('더 보기','Ver más')+' →</a>':'')+'</div></section>';
+  ['pick','now'].forEach(function(k){var a=d[k]||[];if(!a.length)return;
+    h+='<section class="hfs"><h2 class="st">'+lc(HFK[k][0],HFK[k][1])+'</h2><div class="hfc">'+a.map(function(p){var inner=hfImg(p,'hfci')+'<span class="hfct"><b>'+esc(hfT(p,'title'))+'</b>'+(hfT(p,'body')?'<span>'+hfBody(hfT(p,'body'))+'</span>':'')+(p.link?'<em class="lk">'+lc('보러 가기','Ver')+' →</em>':'')+'</span>';
+      return p.link?'<a class="hfcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="hfcard">'+inner+'</div>';}).join('')+'</div></section>';});
+  return h?'<div class="hf">'+h+'</div>':'';
+}
+/* 관리자: 홈 탭 */
+var HA={list:null,busy:false,ed:null};
+function haLoad(){HA.busy=true;rpc('admin_home_list').then(function(r){HA.list=r||[];HA.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){HA.list=[];HA.busy=false;});}
+function haLocal(iso){if(!iso)return '';var d=new Date(iso),z=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes());}
+function haStat(p){var n=Date.now(),s=new Date(p.starts_at).getTime(),e=p.ends_at?new Date(p.ends_at).getTime():0;
+  return p.hidden?'숨김':s>n?'예약 · '+adDate(p.starts_at):e&&e<=n?'끝남':'학생에게 보이는 중';}
+function vAdHome(){
+  if(!HA.list&&!HA.busy)haLoad();
+  var e=HA.ed||{kind:'word'},KN={word:'오늘의 한마디',pick:'율미 추천',now:'한국은 지금'};
+  var h='<p class="sm" style="margin:0 0 14px">여기에 쓴 글은 로그인한 <b>모든 학생의 홈</b>에 보여요. 스페인어는 꼭 쓰고, 한국어는 쓰면 한국어 화면에 나와요(없으면 스페인어). 한마디는 최근 글 1개, 추천 · 한국은 지금은 최근 3개까지 보여요. 고정하면 맨 앞에 와요.</p>';
+  h+='<h2 class="adh">'+(e.id?'글 고치기':'새 글 쓰기')+'</h2><form class="hafm" data-hm="1">'+(e.id?'<input type="hidden" name="id" value="'+e.id+'">':'')+
+    '<label>칸<select name="kind">'+['word','pick','now'].map(function(k){return '<option value="'+k+'"'+(e.kind===k?' selected':'')+'>'+KN[k]+'</option>';}).join('')+'</select></label>'+
+    '<label>제목 (스페인어) *<input name="title_es" required maxlength="120" value="'+esc(e.title_es||'')+'"></label>'+
+    '<label>내용 (스페인어)<textarea name="body_es" rows="3" maxlength="1200">'+esc(e.body_es||'')+'</textarea></label>'+
+    '<label>제목 (한국어)<input name="title_ko" maxlength="120" value="'+esc(e.title_ko||'')+'"></label>'+
+    '<label>내용 (한국어)<textarea name="body_ko" rows="3" maxlength="1200">'+esc(e.body_ko||'')+'</textarea></label>'+
+    '<label>링크 (선택, https://…)<input name="link" type="url" placeholder="https://" value="'+esc(e.link||'')+'"></label>'+
+    '<div class="haim"><span>그림 (선택)</span>'+(e.img?'<img src="'+esc(/^https:/.test(e.img)?e.img:HFIMG+e.img)+'" alt=""><button type="button" class="lk" data-hai="0">그림 빼기</button>':'')+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-hup="1" aria-label="그림 올리기"><input type="hidden" name="img" value="'+esc(e.img||'')+'"></div>'+
+    '<div class="hadt"><label>보이기 시작<input type="datetime-local" name="starts_at" value="'+haLocal(e.starts_at)+'"></label><label>끝 (선택)<input type="datetime-local" name="ends_at" value="'+haLocal(e.ends_at)+'"></label></div>'+
+    '<p class="sm">시작을 비우면 지금 바로 보여요. 이 기기 시간(한국이면 한국 시간)으로 정해요.</p>'+
+    '<div class="hack"><label><input type="checkbox" name="pinned"'+(e.pinned?' checked':'')+'> 맨 앞에 고정</label><label><input type="checkbox" name="hidden"'+(e.hidden?' checked':'')+'> 숨겨 두기</label></div>'+
+    '<p class="hago"><button class="pill" type="submit">'+(e.id?'고친 내용 저장':'올리기')+'</button>'+(e.id?' <button type="button" class="lk" data-hae="">새 글 쓰기로</button>':'')+'</p></form>';
+  h+='<h2 class="adh">올린 글</h2>';
+  if(!HA.list)return h+'<p class="sm">불러오는 중…</p>';
+  if(!HA.list.length)return h+'<p class="sm">아직 올린 글이 없어요.</p>';
+  h+='<ul class="hal">'+HA.list.map(function(p){return '<li>'+hfImg(p,'halim')+'<span class="halt"><small>'+KN[p.kind]+(p.pinned?' · 고정':'')+' · '+haStat(p)+'</small><b>'+esc(p.title_es)+'</b>'+(p.title_ko?'<span>'+esc(p.title_ko)+'</span>':'')+'</span>'+
+    '<span class="halb"><button class="lk" data-hae="'+p.id+'">고치기</button><button class="lk" data-hah="'+p.id+'">'+(p.hidden?'보이기':'숨기기')+'</button><button class="lk" data-har="'+p.id+'">지우기</button></span></li>';}).join('')+'</ul>';
+  return h;
+}
+function haSave(f){var g=function(n){return f[n]?f[n].value:'';},toISO=function(v){return v?new Date(v).toISOString():'';};
+  var p={id:g('id'),kind:g('kind'),title_es:g('title_es'),body_es:g('body_es'),title_ko:g('title_ko'),body_ko:g('body_ko'),link:g('link').trim(),img:g('img'),starts_at:toISO(g('starts_at')),ends_at:toISO(g('ends_at')),pinned:f.pinned.checked,hidden:f.hidden.checked};
+  var isNew=!p.id;rpc('admin_home_save',{p:p}).then(function(r){if(!r||!r.ok){toast({title_es:'스페인어 제목을 써 주세요',link:'링크는 https:// 로 시작해야 해요'}[r&&r.why]||'저장하지 못했어요');return;}
+    toast(isNew?'올렸어요. 학생 홈에 보여요':'고쳤어요');HA.ed=null;HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});}
+function haUpload(inp){var fl=inp.files&&inp.files[0];if(!fl)return;if(fl.size>5242880){toast('5MB보다 작은 그림을 올려 주세요');return;}
+  var ext=(fl.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')||'png',name=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  toast('그림 올리는 중…');
+  token().then(function(at){return fetch(SB+'/storage/v1/object/home-img/'+name,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':fl.type||'image/png','x-upsert':'false'},body:fl});})
+  .then(function(r){if(!r.ok)throw 0;var f=inp.form;HA.ed=haForm(f);HA.ed.img=name;route();toast('그림을 올렸어요');}).catch(function(){toast('그림을 올리지 못했어요');});}
+function haForm(f){var g=function(n){return f[n]?f[n].value:'';};return {id:g('id')||null,kind:g('kind'),title_es:g('title_es'),body_es:g('body_es'),title_ko:g('title_ko'),body_ko:g('body_ko'),link:g('link'),img:g('img'),starts_at:g('starts_at')?new Date(g('starts_at')).toISOString():null,ends_at:g('ends_at')?new Date(g('ends_at')).toISOString():null,pinned:f.pinned.checked,hidden:f.hidden.checked};}
+function haClick(el){var d=el.dataset;
+  if(d.hae!==undefined){HA.ed=d.hae?JSON.parse(JSON.stringify((HA.list||[]).filter(function(p){return String(p.id)===d.hae;})[0]||null)):null;route();window.scrollTo(0,0);return true;}
+  if(d.hai!==undefined){var f=document.querySelector('form[data-hm]');if(f){HA.ed=haForm(f);HA.ed.img='';route();}return true;}
+  if(d.hah){var p=(HA.list||[]).filter(function(x){return String(x.id)===d.hah;})[0];if(!p)return true;var q=JSON.parse(JSON.stringify(p));q.hidden=!p.hidden;
+    rpc('admin_home_save',{p:q}).then(function(){toast(q.hidden?'숨겼어요':'다시 보여요');HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});return true;}
+  if(d.har){if(!confirm('이 글을 지울까요? 학생 홈에서 바로 사라져요.'))return true;
+    rpc('admin_home_remove',{p_id:+d.har}).then(function(){toast('지웠어요');HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});return true;}
+  return false;}
 /* ---------- router ---------- */
 function route(){
   if(!S)return;
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
   var v={home:vHome,lessons:function(){return vRoom(BD.id);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:vWords,exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
+  try{var tn=S&&mine().length&&parts[0]!=='ai'?curLevel():'';document.documentElement.setAttribute('data-tint',tn);}catch(x){}
   $root.innerHTML=needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-axo],[data-axx],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
-  if((el.dataset.axo||el.dataset.axx||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
+  var el=e.target.closest('[data-act],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
@@ -2663,6 +2865,8 @@ document.addEventListener('click',function(e){
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
   if(el.dataset.xgo){exGo(el.dataset.xgo);route();return;}
+  if(haClick(el))return;
+  if(el.dataset.rai){RA.open=!RA.open;var rr=document.querySelector('.rai'),L1=byId(BD.id);if(rr&&L1){var tmp=document.createElement('div');tmp.innerHTML=rmAI(L1);rr.replaceWith(tmp.firstChild);}return;}
   if(el.dataset.xj){EX.i=+el.dataset.xj;route();return;}
   if(wbClick(el))return;
   if(el.dataset.bkd){BK.day=el.dataset.bkd;BK.pick=null;route();return;}
@@ -2694,7 +2898,9 @@ document.addEventListener('click',function(e){
   else if(el.dataset.pdf){openPdf(el.dataset.pdf,el);}
   else if(el.dataset.buy){buy(el.dataset.buy);}
 });
+document.addEventListener('change',function(e){var t0=e.target;if(t0&&t0.dataset&&t0.dataset.hup)haUpload(t0);});
 document.addEventListener('submit',function(e){var f=e.target;
+  if(f.dataset&&f.dataset.hm){e.preventDefault();haSave(f);return;}
   if(f.dataset&&f.dataset.iva){e.preventDefault();IVA.day=f.d.value;IVA.start=f.t.value;IVA.n=+f.n.value;
     rpc('admin_iv_add',{p_day:f.d.value,p_start:f.t.value,p_count:+f.n.value,p_minutes:15}).then(function(r){toast((r&&r.added||0)+'칸 올렸어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(f.dataset&&f.dataset.ivm){e.preventDefault();var u=f.u.value.trim()||null;
