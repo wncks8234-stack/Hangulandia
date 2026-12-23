@@ -994,7 +994,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-cap .lgst:before,#lab .st-cap .lgst:after{display:none}
 #lab .st-cap .lgbody{padding:10px 26px 0}
 #lab .st-cap .lgsl{margin-bottom:-64px;padding-top:14px}
-#lab .st-cap .lghd{padding-top:20px}
+#lab .st-cap .lghd{padding-top:20px}#lab .st-cap .lghd b{text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 12px #fff}
 /* 실험대: 아래 52%가 책상 */
 #lab .st-bench .lgbody{padding:6px 30px 0}
 #lab .st-bench .lgst{flex:none!important;height:52%;margin:auto -30px 0!important;background:none!important;border:0!important;padding:18px 22px 8px}
@@ -1023,7 +1023,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #lab .st-mach.mk-ca .lgt .es,#lab .st-mach.mk-ca .lgt .es small,#lab .st-mach.mk-ju .lgt .es,#lab .st-mach.mk-ju .lgt .es small,#lab .st-mach.mk-ck .lgt .es,#lab .st-mach.mk-ck .lgt .es small{color:#fff!important}
 #lab .st-mach.mk-ju .lgsl,#lab .st-mach.mk-ck .lgsl,#lab .st-mach.mk-ca .lgsl{top:calc(var(--wt) + 1.6%);left:var(--wx);right:var(--wx)}
 #lab .st-mach.mk-ju .lgst,#lab .st-mach.mk-ck .lgst,#lab .st-mach.mk-ca .lgst{top:calc(var(--wt) + 8%);bottom:calc(var(--wb) + 1.5%);left:var(--wx);right:var(--wx)}
-#lab .st-mach.mk-ju .lgm,#lab .st-mach.mk-ck .lgm,#lab .st-mach.mk-ca .lgm{bottom:var(--mb)}
+#lab .st-mach.mk-ju .lgm,#lab .st-mach.mk-ck .lgm,#lab .st-mach.mk-ca .lgm{bottom:calc(var(--mb) + 2.2%);font-size:13px;line-height:1.25}/* 12/23 점검: 안내 글이 기계 받침의 홈 선에 걸려서, 불빛 줄 높이로 올림 */
 #lab .st-mach.mk-ca .lgm{left:37%;right:13%}
 #lab .st-mach.mk-ju .lghd,#lab .st-mach.mk-ck .lghd,#lab .st-mach.mk-ca .lghd{background:none}
 /* 게임 아이콘·소품 그림 (2026-12-14) */
@@ -3264,18 +3264,18 @@ const GAMES={
   draw();msg(ko?'고장 난 조각을 찾아 눌러요':'Toca la pieza rota')},
  dict(r,it,done){/* 받아쓰기 (★★★): 소리만 듣고 자판으로 씀. 주스 = 자모가 바로 글자로 합쳐짐 */tgt(it,'audio');$('#lgsl').remove();setTimeout(()=>say(it.au),350);const ko=LKO(),ju=r.k==='ju';let k=0,miss=0;const st=$('#lgst');
   const keys=shuf([...it.p,...it.d]);const typed=[];
-  st.innerHTML=`<div class="lgpad"><div class="lgscr"><span></span><i></i></div><div class="lgkeys" style="--c:${keys.length>6?4:3}">${keys.map((c,i)=>`<button class="lgkey" data-i="${i}">${chipT(c)}</button>`).join('')}</div></div>`;
+  st.innerHTML=`<div class="lgpad"><div class="lgscr"><span></span><i></i></div><div class="lgkeys" style="--c:${keys.length>6?4:keys.length===4?2:3}">${keys.map((c,i)=>`<button class="lgkey" data-i="${i}">${chipT(c)}</button>`).join('')}</div></div>`;
   const scr=st.querySelector('.lgscr span');
   st.querySelectorAll('.lgkey').forEach(b=>b.onclick=()=>{if(b.dataset.u||k>=it.p.length)return;const c=keys[+b.dataset.i];
    if(c===it.p[k]){b.dataset.u=1;b.classList.add('used');typed.push(c);k++;scr.textContent=ju?jcomp(typed):joinC(typed);try{hlSfx&&hlSfx('pop')}catch(e){}if(k===it.p.length){st.querySelector('.lgscr').classList.add('ok');done(miss<2)}}
-   else{miss++;shake(b);msg(ko?'소리를 다시 들어 봐요':'Escucha otra vez','no');say(it.au);if(miss>=3)done(false)}})},
+   else{miss++;shake(b);msg(ko?'소리를 다시 들어 봐요':'Escucha otra vez','no');say(it.au);if(miss>=2)done(false)}})},/* 12/23 점검: 두 번 틀리면 바로 끝(다 쓰고 나서 '틀렸어요'가 나오던 것 정리) */
  dial(r,it,done){/* 다이얼 금고 (★★★, 주스 보통): 비슷한 소리(ㄱ/ㄲ/ㅋ, ㅘ/ㅝ) 중 들은 글자에 맞춰 열기 */tgt(it,'audio');$('#lgsl').remove();setTimeout(()=>say(it.au),350);const ko=LKO();const s=[...it.ko][0];const op=shuf(dialOpts(s)),N=op.length;let at=Math.floor(Math.random()*N),miss=0,busy=false;if(op[at]===s)at=(at+1)%N;const st=$('#lgst');
   st.innerHTML=`<div class="lgsafe"><div class="lgdial"><div class="lgwheel">${op.map((c,i)=>`<b style="--a:${i*360/N}deg">${c}</b>`).join('')}</div><i class="lgptr"></i></div><div class="lgdb"><button class="lgarr" data-d="-1" aria-label="${ko?'왼쪽으로':'Izquierda'}">‹</button><button class="lgopen">${ko?'열기':'Abrir'}</button><button class="lgarr" data-d="1" aria-label="${ko?'오른쪽으로':'Derecha'}">›</button></div></div>`;
   const wh=st.querySelector('.lgwheel'),bs=[...wh.querySelectorAll('b')];let rot=-at*360/N;const set=()=>{wh.style.setProperty('--r',rot+'deg');bs.forEach((b,i)=>b.classList.toggle('on',i===at))};set();
   const turn=dd=>{at=(at+dd+N)%N;rot-=dd*360/N;set();try{hlSfx&&hlSfx('pop')}catch(e){}};
   st.querySelectorAll('.lgarr').forEach(b=>b.onclick=()=>{if(!busy)turn(+b.dataset.d)});
   bs.forEach((b,i)=>b.onclick=()=>{if(busy)return;let dd=i-at;if(dd>N/2)dd-=N;if(dd<-N/2)dd+=N;if(dd)turn(dd)});
-  st.querySelector('.lgopen').onclick=()=>{if(busy)return;if(op[at]===s){busy=true;st.querySelector('.lgsafe').classList.add('open');done(miss<1)}else{miss++;const dl=st.querySelector('.lgdial');dl.classList.remove('bad');void dl.offsetWidth;dl.classList.add('bad');msg(ko?'다른 소리예요. 다시 들어 봐요':'Suena distinto. Escucha otra vez','no');say(it.au);if(miss>=2){busy=true;done(false)}}}},
+  st.querySelector('.lgopen').onclick=()=>{if(busy)return;if(op[at]===s){busy=true;st.querySelector('.lgsafe').classList.add('open');done(miss<2)}else{miss++;const dl=st.querySelector('.lgdial');dl.classList.remove('bad');void dl.offsetWidth;dl.classList.add('bad');msg(ko?'다른 소리예요. 다시 들어 봐요':'Suena distinto. Escucha otra vez','no');say(it.au);if(miss>=2){busy=true;done(false)}}}},
  stack(r,it,done){tgt(it);const n=it.p.length,ko=LKO();let miss=0;$('#lgsl').remove();
   const placed=[n-1];let sel=null;const st=$('#lgst');
   const draw=()=>{const tiers=placed.slice().sort((a,b)=>a-b);const left=shuf2.filter(c=>!c.u);
