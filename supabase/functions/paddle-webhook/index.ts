@@ -2,7 +2,7 @@
 // - Paddle-Signature(ts, h1)를 비밀값으로 다시 계산해 맞을 때만 처리해요.
 // - 비밀값은 Supabase 설정(Edge Function Secrets)에만 둬요:
 //   PADDLE_WEBHOOK_SECRET (실제), PADDLE_WEBHOOK_SECRET_SANDBOX (테스트)
-// - 결제 완료(transaction.completed) → pay_grant, 환불·차지백 승인(adjustment.*) → pay_refund
+// - 결제 완료(transaction.completed) → pay_grant (선물이면 pay_gift), 환불·차지백 승인(adjustment.*) → pay_refund
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SECRETS: [string, string | undefined][] = [
@@ -58,7 +58,7 @@ function slim(ev: any) {
     transaction_id: d.transaction_id, origin: d.origin, currency_code: d.currency_code,
     totals: d.details?.totals ? { grand_total: d.details.totals.grand_total, tax: d.details.totals.tax } : undefined,
     items: (d.items ?? []).map((i: any) => ({ price_id: i.price?.id ?? i.price_id, quantity: i.quantity })),
-    custom_data: d.custom_data ? { level: d.custom_data.level } : undefined,
+    custom_data: d.custom_data ? { level: d.custom_data.level, gift: !!d.custom_data.gift_to } : undefined,
   };
 }
 
@@ -75,6 +75,17 @@ Deno.serve(async (req) => {
   try {
     if (type === "transaction.completed") {
       const cur = d.currency_code ?? "USD";
+      if (d.custom_data?.gift_to) {
+        // 선물: 사는 사람(user_id)이 결제하고, 받는 사람 메일(gift_to) 앞으로 열어요
+        const out = await rpc("pay_gift", {
+          p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id,
+          p_buyer: d.custom_data?.user_id ?? null, p_to_email: String(d.custom_data.gift_to),
+          p_price: d.items?.[0]?.price?.id ?? d.items?.[0]?.price_id ?? null,
+          p_amount: money(d.details?.totals?.grand_total, cur), p_currency: cur,
+          p_country: d.address?.country_code ?? null, p_payload: slim(ev),
+        });
+        return new Response(out, { headers: { "Content-Type": "application/json" } });
+      }
       const out = await rpc("pay_grant", {
         p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id,
         p_user: d.custom_data?.user_id ?? null,
