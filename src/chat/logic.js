@@ -131,7 +131,7 @@ const sns = SN.map((x) => { const on = /^https:\/\//.test(x[1]); return { name: 
 const hp = String(this.props.homeUrl ?? '').trim(); const hpOn = /^https:\/\//.test(hp);
 const rid = S.room && D[S.room] ? S.room : null; const R0 = rid || 'ym'; const RD = D[R0]; const rav = AV[R0];
 const r = { name: L(RD.name), role: L(RD.role), color: RD.color || LC[R0], tint: RD.tint || '#FFF8F0', img: !!rav.img, mono: !rav.img, src: rav.src || '', imgW: rav.imgW || '', imgMb: rav.imgMb || '', imgMbS: rav.imgMb || '', mt: rav.mt, ph: L(RD.ph), mx: String({ ym: 50, da: 30, so: 30, to: 30 }[R0] || 50) };
-const MXN = { ym: 50, da: 30, so: 30, to: 30 }[R0] || 50; const LIMM = S.ctLim === 'quota' ? ['무료 이용은 친구마다 하루 3번까지 직접 질문할 수 있어요. 아래 질문 버튼은 계속 쓸 수 있고, 유료 수강생은 무제한이에요.', 'En la versión gratis puedes escribir 3 preguntas al día a cada personaje. Los botones de abajo siguen disponibles y con clases pagadas no hay límite.'] : S.ctLim === 'len' ? ['최대 ' + MXN + '글자까지 쓸 수 있어요. 짧게 물어봐 주세요.', 'Máximo ' + MXN + ' caracteres. Pregunta en pocas palabras.'] : ['한글은 9글자까지만 쓸 수 있어요.', 'Puedes escribir hasta 9 letras en coreano.'];
+const MXN = { ym: 50, da: 30, so: 30, to: 30 }[R0] || 50; const LIMM = S.ctLim === 'quota' ? ['무료 이용은 친구마다 하루 3번까지 직접 질문할 수 있어요. 아래 질문 버튼은 계속 쓸 수 있고, 강의를 산 학생은 무제한이에요.', 'En la versión gratis puedes escribir 3 preguntas al día a cada personaje. Los botones de abajo siguen disponibles y, si compraste un curso, no hay límite.'] : S.ctLim === 'len' ? ['최대 ' + MXN + '글자까지 쓸 수 있어요. 짧게 물어봐 주세요.', 'Máximo ' + MXN + ' caracteres. Pregunta en pocas palabras.'] : ['한글은 9글자까지만 쓸 수 있어요.', 'Puedes escribir hasta 9 letras en coreano.'];
 let msgs = [], chips = [];
 if (rid) {
   const ms = st[rid].m; const now = Date.now();
