@@ -1130,6 +1130,8 @@ a.hfcard:hover{transform:translateY(-2px)}
 .halim{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
 .halt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.halt small{font-size:12px;color:var(--mute)}.halt b{font-size:15px}.halt span{font-size:13px;color:var(--sub)}
 .halb{display:flex;gap:12px;flex:none}.halb .lk{font-size:13px}
+
+.htd .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhai{font-size:13px}
 </style>
 </head>
 <body>
@@ -1585,7 +1587,7 @@ function vHome(){var shell0=shell;shell=function(r,x){return shell0(r,r==='home'
 function vHome0(){
   var L=contLesson(),lv=curLevel(),m=mine(),p=pct(L),ko=lang==='ko',pk=todayPick(),done=m.length&&lvDone(lv);
   var note=m.length?'':'<div class="note">'+img('yoolmi-smile','','ny')+'<div><b>'+t('noBuyT')+'</b><p>'+t('noBuyP')+'</p><p>'+t('skip')+' <a class="lk" href="#/lesson/SS-1">'+t('skipGo')+' →</a></p></div><a class="lk" href="#/billing">'+t('seePrice')+'</a></div>';
-  if(!pk&&!done)return shell('home',lvRing(lv,true)+homeIntro(lv)+note);
+  /* 2026-12-23 율미 결정: 홈은 율미 콘텐츠 공간 → AI 인사 · 오늘 양 고르기는 AI 코치로 옮김 */
   var an=HB.anim;HB.anim=false;
   var r=L.duration?Math.max(1,Math.round((L.duration-L.seconds)/60)):(L.minutes||null);
   var hero=!L.video?'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+t('vidSoonT')+'</small><b>'+esc(title(L))+'</b><p class="sm">'+t('vidSoonP')+'</p>'+
@@ -1593,9 +1595,9 @@ function vHome0(){
    :'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+(L.done?t('watched'):L.seconds?t('cont'):t('start'))+'</small><b>'+esc(title(L))+'</b>'+
     '<div class="nwb"><span class="bar'+(L.done?' dn':'')+'"><i style="width:'+p+'%"></i></span><span class="sm">'+p+'%'+(r&&!L.done?' · '+t(L.seconds?'minLeft':'mins',{m:r}):'')+'</span></div>'+
     '<p class="hca"><a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'+(L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button>':'')+'</p></div></section>';
-  var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'</b><ul>'+todoList(L,pk).map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
+  var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'<a class="lk hhai" href="#/ai">'+(ko?'AI 코치':'Coach IA')+' →</a></b><ul>'+todoList(L,pk||'mid').map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
   var app='<a class="hcard happ" href="#/app">'+img('tosuni-music','','am')+'<span><small>'+t('appPractice')+'</small><b>'+esc(lvName(L.level)+' '+t('lessonN',{n:L.no}))+'</b><span class="lk">'+t('appOpen')+'</span></span></a>';
-  var h=lvRing(lv,true)+(done?'':homeBar(lv))+note+(done?celebrate(lv):'')+
+  var h=lvRing(lv,true)+note+(done?celebrate(lv):'')+
     '<div class="hgrid'+(an?' build':'')+'">'+hero+todo+((m.length||(S.days||[]).length)?weekRow():'<span></span>')+app+'</div>';
   return shell('home',h);
 }
