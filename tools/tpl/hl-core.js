@@ -109,7 +109,7 @@
         var k = 'hl-vfix-' + HL.ver + '-' + v;
         if (!SS.getItem(k)) {
           SS.setItem(k, '1');
-          var done = function () { if (W.__hlAuthBusy) { setTimeout(done, 500); return; } try { SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
+          var done = function () { if (W.__hlAuthBusy) { setTimeout(done, 500); return; } try { /* owner 2026-12-24: 앱을 새로 켰을 때 업데이트로 다시 읽어도 시작 화면은 그대로 보여 줌(전엔 시작 화면이 건너뛰어졌음) */ var sp = document.getElementById('hl-sp'); if (sp && !sp.classList.contains('in') && !sp.classList.contains('out') && !W.__hlQK) SS.setItem('hl-sp-left', String(Math.round(Math.max(0, 5300 - performance.now())))); else SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
           try { navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).then(done, done); } catch (e) { done(); }
           return;
         }

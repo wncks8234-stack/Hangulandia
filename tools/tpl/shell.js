@@ -81,7 +81,7 @@ noZoom(document);
   function scStop(){ if (!SC.P) return; var s = SC.P.src, g = SC.P.g; SC.P = null; try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 1.4); s.stop(ac.currentTime + 1.5); } catch(e){ try { s.stop(); } catch(e2){} } }
   function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || SC.P || !isOn()) return; var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(scTarget(), c.currentTime + 1.6); g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls); SC.P = { src: s, g: g }; SC.hold = false; bgmRamp(1.6); /* 12/22 사장님: 새 곡이 준비된 뒤에 지금 곡과 겹치며 바뀜 (빈 틈 없음) */ }).catch(function(){ SC.hold = false; if (SC.cur === n) { SC.cur = 'main'; bgmRamp(0.6); } }); }
   W.__hlScene = function(n){ n = (n === 'calm' || n === 'explore' || /^cafe[234]?$/.test(n)) ? n : 'main'; if (n === SC.cur) return; SC.hold = !!SC.P && n !== 'main'; SC.cur = n; scStop(); bgmRamp(1.4); if (n !== 'main') scPlay(n); };
-  function gesture(){ var c = ctx(); try { if (c && c.state === 'suspended') c.resume(); } catch(e){} if (isOn() && !P && !(ari && !ari.paused) && !ov) start(); }
+  function gesture(){ var c = ctx(); try { if (c && c.state === 'suspended') c.resume(); } catch(e){} if (isOn() && !P && !(ari && !ari.paused) && !ov) { if (!buf && document.getElementById('hl-sp')) { if (!gesture._w) { gesture._w = setInterval(function(){ if (buf || !document.getElementById('hl-sp')) { clearInterval(gesture._w); gesture._w = null; if (isOn() && !P && !ov) start(); } }, 250); } try { load(); } catch(e){} return; } start(); } }
 
   /* ---- intro video (full screen) + Arirang that keeps going after the video ---- */
   var ari = null, ariG = null, ariSrc = null;
@@ -303,7 +303,7 @@ noZoom(document);
   document.addEventListener('pointerdown', tap, true);
   /* warm up the decode early so the first screen starts quickly */
   /* but never while the loading screen animates: decoding the music blocks the page for a moment */
-  var warm = function(){ if (document.getElementById('hl-sp')) { setTimeout(warm, 400); return; } if (isOn()) { try { load(); } catch(e){} } };
+  var warm = function(){ var sp = document.getElementById('hl-sp'); /* owner 2026-12-24: 음악은 시작 화면에서 '눌러서 시작'을 기다리는 동안 미리 풀어 둠 — 누를 때 화면이 버벅이거나 소리가 지직거리지 않게 */ if (sp && !sp.classList.contains('rdy')) { setTimeout(warm, 400); return; } if (isOn()) { try { load(); } catch(e){} } };
   try { if (navigator.serviceWorker && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', warm, { once: true }); else warm(); } catch(e){ warm(); }
 
 
