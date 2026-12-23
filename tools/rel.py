@@ -28,7 +28,7 @@ w=w.replace("if(u.pathname.startsWith('/_blob/'))","if(u.pathname.startsWith(B+'
 w=w.replace("p.put(u.pathname==='/'?'/':u.pathname,r.clone())","p.put(u.pathname,r.clone())").replace("(await p.match('/Main.dc.html'))","(await p.match(B+'Main.dc.html'))")
 assert w.count('B+')>=6
 open(O+'sw.js','w').write(w)
-m=json.load(open(O+'manifest.webmanifest'));m.update(start_url='./Main.dc.html',scope='./');m['icons']=[dict(i,src=i['src'].lstrip('/')) for i in m['icons']]
+m=json.load(open(O+'manifest.webmanifest'));m.update(start_url='./',scope='./');m['icons']=[dict(i,src=i['src'].lstrip('/')) for i in m['icons']]
 json.dump(m,open(O+'manifest.webmanifest','w'),ensure_ascii=False)
 shutil.copy('tpl/install.js',O+'install.js')
 if os.path.isdir('media'): shutil.copytree('media',O+'media',dirs_exist_ok=True)
