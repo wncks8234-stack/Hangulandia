@@ -672,7 +672,7 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){.aichat .aif{width:44px;height:44px}.aib p{font-size:19px}}
 /* 관리자 화면 */
-.adtab{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:0 0 16px;max-width:980px}.adtab button{padding:10px 2px;min-height:44px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}.adtab button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.adtab{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:0 0 16px;max-width:980px;overflow-x:auto;scrollbar-width:none}.adtab::-webkit-scrollbar{display:none}/* 12/24 고양이: 좁은 폰에서 탭 글자가 두 줄로 접히던 것 → 한 줄, 넘치면 옆으로 밀기 */.adtab button{flex:none;white-space:nowrap;padding:10px 2px;min-height:44px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}.adtab button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 .adh{font-size:16px;margin:26px 0 10px}
 .pyf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;max-width:980px;counter-reset:s}
 .pyf li{position:relative;display:flex;flex-direction:column;gap:3px;padding:0 16px 0 0}.pyf li+li{padding-left:16px;border-left:1px solid var(--line)}
@@ -684,7 +684,7 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .ok{color:#3E7B4F}
 @media (max-width:760px){.pyf{grid-template-columns:1fr;gap:14px}.pyf li,.pyf li+li{padding:0 0 0 14px;border-left:2px solid var(--line)}.pyw{grid-template-columns:1fr;gap:0}}
 .adgo{font-size:13px;display:inline-flex;align-items:center;min-height:32px}.adgo.on{text-decoration:underline}
-.adq{display:flex;gap:8px;max-width:520px;margin:0 0 14px}.adq input{flex:1;min-height:44px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.adq{display:flex;gap:8px;max-width:520px;margin:0 0 14px}.adq button{flex:none;white-space:nowrap}/* 12/24 고양이: 좁은 폰에서 '찾기'가 두 줄로 접히던 것 */.adq input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line2);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
 .adl{list-style:none;margin:0;padding:0;max-width:980px}.adl>li{border-bottom:1px solid var(--line)}.adl>li.sel{background:#fff;border:1px solid var(--line2);border-radius:14px;margin:6px 0}
 .adr{display:grid;grid-template-columns:minmax(180px,1.2fr) 2fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 10px;min-height:56px}
 .adn{display:flex;flex-direction:column;gap:2px;min-width:0}.adn b{font-size:15px}.adn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
