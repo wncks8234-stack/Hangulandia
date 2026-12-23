@@ -429,7 +429,7 @@ noZoom(document);
       if (isMain && !document.getElementById('hl-sp') && !document.getElementById('hl-story') && cd.visibilityState !== 'hidden' && (LS.getItem('yoolmi-tour-main') === 'done' || LS.getItem('yoolmi-tour') === 'done') && !LS.getItem('yoolmi-onb-flow') && !(function(){ var ins = document.getElementById('hl-inst'); return ins && ins.offsetParent !== null && !ins.hidden; })()) { var now = Date.now();
         if (n > 0 && cw.__sunPlay && cd.querySelector('.ws-sd') && (!cd.__hlAuto || now - cd.__hlAuto > 6000)) { cd.__hlAuto = now; setTimeout(function(){ try { cw.__sunPlay(); } catch(e){} }, 500); /* owner 2026-12-23: 홈에 오면 햇빛을 더 빨리(1초 → 0.5초) */ }
         else if (n === 0 && cw.__aiHello && (!cd.__hlAuto || now - cd.__hlAuto > 4000) && !cd.__hlHello) { cd.__hlHello = 1; setTimeout(function(){ try { if (!cw.__aiHello()) cd.__hlHello = 0; } catch(e){} }, 1200); } }
-      if (isMain && n > 0) { var pl = +(LS.getItem('yoolmi-sun-play') || 0); if (pl && Date.now() - pl < 60000 && cw.__sunPlay && cd.querySelector('.ws-sd')) { LS.removeItem('yoolmi-sun-play'); setTimeout(function(){ try { cw.__sunPlay(); } catch(e){} }, 600); } }
+      if (isMain && n === 0) { var af = +(LS.getItem('yoolmi-td-after') || 0); if (af && Date.now() - af > 2500 && Date.now() - af < 120000 && cw.__tdOpen) { LS.removeItem('yoolmi-td-after'); try { cw.__tdOpen(); } catch(e){} } } if (isMain && n > 0) { var pl = +(LS.getItem('yoolmi-sun-play') || 0); if (pl && Date.now() - pl < 60000 && cw.__sunPlay && cd.querySelector('.ws-sd')) { LS.removeItem('yoolmi-sun-play'); setTimeout(function(){ try { cw.__sunPlay(); } catch(e){} }, 600); } }
     } catch(e){} };
     setInterval(tick, 500); })();
   /* owner 2026-12-13: 퀴즈 체력 회복 미션(책·단어 탐험·채팅)을 마치면 위에서 배너가 툭 — AI 종류마다 다른 모양 */
@@ -652,25 +652,56 @@ noZoom(document);
   setInterval(render, 400); W.__hlTsnRender = function(){ try { var w0 = FR().contentWindow; if (!w0.__hlTsnPh) { w0.__hlTsnPh = 1; w0.addEventListener('pagehide', function(){ try { LS.setItem('yoolmi-tsn-open', '0'); } catch(e){} }); } } catch(e){} setTimeout(render, 30); }; /* owner 2026-12-06: moving to another screen folds the scroll */
 } catch(e){} })();
 
-/* owner 2026-12-10: 미션을 하고 다른 화면으로 넘어가면 한글란디아 AI가 2~3초 말풍선으로 칭찬 (홈·3D 카페 게임 중엔 안 뜸) */
-(function aiPing(){ var W = window, LS = W.localStorage, pend = null;
-  var K = [[/^yoolmi-qc-/, '퀴즈 텃밭', 'Huerto'], [/^yoolmi-wm-.*-lab$/, '레시피 연구', 'Laboratorio'], [/^yoolmi-wm-.*-biz$/, '카페 영업', 'Café'], [/^yoolmi-book-/, '그림책', 'Libros'], [/^yoolmi-wr-/, '글자 쓰기', 'Escritura'], [/^yoolmi-v3-/, '단어 탐험', 'Palabras']];
-  var sz = function(v){ if (v == null) return 0; var n = parseFloat(v); if (!isNaN(n) && /^[\d.]+$/.test(v)) return n; try { var j = JSON.parse(v); if (Array.isArray(j)) return j.length; if (j && typeof j === 'object') return Object.keys(j).length; } catch(e){} return v.length; };
-  var path = function(){ try { var f = document.getElementById('hl-f'); return f.contentWindow.location.pathname + f.contentWindow.location.search; } catch(e){ return ''; } };
-  W.addEventListener('storage', function(e){ try { if (!e.key) return; for (var i = 0; i < K.length; i++) { if (K[i][0].test(e.key) && sz(e.newValue) > sz(e.oldValue)) { pend = { k: K[i], at: path(), t: Date.now() }; return; } } } catch(x){} });
-  setInterval(function(){ try { if (!pend) return; if (Date.now() - pend.t > 30 * 60000) { pend = null; return; } var p = path(); if (!p || p === pend.at) return;
-    if (/Main\.dc\.html/.test(p)) { pend = null; return; } if (/Cafe\.dc\.html/.test(p) && !/[?&](tab|lab)=1/.test(p)) return;
-    var cd = document.getElementById('hl-f').contentWindow.document; if (!cd || !cd.body || cd.readyState !== 'complete') return; if (document.getElementById('hl-hpb')) return;
-    var k = pend.k; pend = null; var ko = (LS.getItem('yoolmi-lang') || 'es') === 'ko';
-    var old = cd.getElementById('hl-aip'); if (old) old.remove();
-    var b = cd.createElement('button'); b.id = 'hl-aip'; b.type = 'button';
-    b.setAttribute('style', "position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-140%);z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:9px 16px 9px 9px;border-radius:999px;border:1.6px solid #8A766B;background:#FFFBF3;color:#3F3129;font:700 14px 'Noto Sans KR',sans-serif;text-align:left;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.3,.4,1)");
-    b.innerHTML = '<span style="flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FFE3B8,#F6C3D0);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg></span><span><b style="display:block;font-family:\'Yoolmi Hand\',\'Noto Sans KR\',sans-serif;font-size:15px">' + (ko ? k[1] + ' 미션을 했어요!' : '¡Misión de ' + k[2] + '!') + '</b><small style="display:block;font-size:12px;color:#C07A2C">' + (ko ? '햇빛이 모였어요 · 눌러서 미션 보기' : 'Ganaste sol · toca para ver') + '</small></span>';
-    b.onclick = function(){ try { (W.__hlGo || function(u){ document.getElementById('hl-f').contentWindow.location.replace(u); })('Main.dc.html'); } catch(e){} };
-    try { var eq0 = JSON.parse(LS.getItem('yoolmi-equip') || '{}') || {}, ow0 = JSON.parse(LS.getItem('yoolmi-owned') || '[]') || [], sk = eq0.ai && ow0.indexOf(eq0.ai) >= 0 ? eq0.ai : 'ai_star'; var SK = { ai_star: ['#FFF4EA', '2px solid #F2A65A', '16px', '#5A3A1E', '#C07A2C', '#FFE3B8', '50%'], ai_bubble: ['#F6F1FF', '2px solid #C9B6FF', '999px', '#4E3A7A', '#8A5AAE', '#FFD8EC', '50%'], ai_firefly: ['#26234E', '1.5px solid #6F68B8', '14px', '#F3EEDC', '#C9C3F0', '#3A3474', '50%'], ai_ink: ['#F7F1E3', '2px solid #2E2724', '4px', '#2E2724', '#5E544C', '#C4483A', '6px'] }[sk]; var ICN = { ai_bubble: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#B05A94" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>', ai_firefly: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#FFE98A"/></svg>', ai_ink: '<b style="font:800 15px/1 \'Noto Sans KR\',sans-serif;color:#F7F1E3">' + (ko ? '잘' : '✓') + '</b>' }[sk]; if (SK) { b.style.background = SK[0]; b.style.border = SK[1]; b.style.borderRadius = SK[2]; b.style.color = SK[3]; var sp0 = b.firstElementChild; if (sp0) { sp0.style.background = SK[5]; sp0.style.borderRadius = SK[6]; if (ICN) sp0.innerHTML = ICN; } var sm = b.querySelector('small'); if (sm) sm.style.color = SK[4]; } } catch(e){} cd.body.appendChild(b); requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.transform = 'translate(-50%,0)'; }); });
-    try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){}
-    setTimeout(function(){ b.style.transform = 'translate(-50%,-140%)'; setTimeout(function(){ b.remove(); }, 500); }, 5600);
-  } catch(e){} }, 600);
+/* owner 2026-12-23: 오늘 미션 칸이 실제로 다 찬 순간, 지금 화면 위에 AI 완료 카드 → [홈에서 햇빛 받기] 누르면 홈에서 바로 햇빛 애니 → 다음 미션 카드. (예전: 진도가 조금만 올라도 2~3초 말풍선) */
+(function aiPing(){ var W = window, LS = W.localStorage;
+  var KEY = /^yoolmi-(qc-|qr-day|wm-|book-|wr-|v3-|v4|hw-|tg-|sent|cafe-rec)/;
+  var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
+  var dk = function(){ return new Date().toDateString(); };
+  var mainW = function(){ var fs = document.querySelectorAll('iframe'); for (var i = 0; i < fs.length; i++) { try { var w0 = fs[i].contentWindow; if (/Main\.dc\.html/.test(w0.location.pathname)) return w0; } catch(e){} } return null; };
+  var cur = function(){ return document.getElementById('hl-f'); };
+  var rec = function(){ var o = J('yoolmi-tddone'); return o && o.d === dk() ? o : null; };
+  var queue = null, tmr = 0;
+  var onb = function(){ try { if (LS.getItem('yoolmi-onb-flow')) return true; var a = LS.getItem('yoolmi-app-onb'); if (a && a !== 'done') return true; } catch(e){} return false; };
+  var chk = function(){ try { var mw = mainW(); if (!mw || !mw.__tdNow) return; var r = mw.__tdNow(); if (!r || !r.rows || !r.rows.length) return;
+      var dn = r.rows.filter(function(x){ return x.c >= x.t; }).map(function(x){ return x.k; });
+      var o = rec(); if (!o) { LS.setItem('yoolmi-tddone', JSON.stringify({ d: dk(), k: dn })); return; }
+      var nw = dn.filter(function(k){ return o.k.indexOf(k) < 0; }); if (!nw.length) return;
+      o.k = o.k.concat(nw); LS.setItem('yoolmi-tddone', JSON.stringify(o));
+      if (onb()) return;
+      var it = r.rows.filter(function(x){ return x.k === nw[nw.length - 1]; })[0];
+      var sun = 0; r.rows.forEach(function(x){ if (nw.indexOf(x.k) >= 0) sun += x.sun || 1; });
+      queue = { nm: it ? it.nm : '', sun: sun, all: r.rows.every(function(x){ return x.c >= x.t; }), t: Date.now() };
+    } catch(e){} };
+  W.addEventListener('storage', function(e){ try { if (!e.key || !KEY.test(e.key)) return; clearTimeout(tmr); tmr = setTimeout(chk, 700); } catch(x){} });
+  var show = function(q){ var fr = cur(); var cd = fr && fr.contentWindow && fr.contentWindow.document; if (!cd || !cd.body) return false;
+    var ko = (LS.getItem('yoolmi-lang') || 'es') === 'ko'; var old = cd.getElementById('hl-aip'); if (old) old.remove();
+    var eq = J('yoolmi-equip') || {}, ow = J('yoolmi-owned') || [], sk = eq.ai && ow.indexOf(eq.ai) >= 0 ? eq.ai : 'ai_star';
+    var SK = { ai_star: ['#FFF8EC', '#F2A65A', '20px', '#3F3129', '#8A4A00', '#FFE3B8', '50%'], ai_bubble: ['#F6F1FF', '#C9B6FF', '24px', '#3B2D63', '#6B3E8E', '#FFD8EC', '50%'], ai_firefly: ['#26234E', '#6F68B8', '18px', '#F3EEDC', '#E8D86A', '#3A3474', '50%'], ai_ink: ['#F7F1E3', '#2E2724', '6px', '#2E2724', '#5E544C', '#C4483A', '6px'] }[sk] || ['#FFF8EC', '#F2A65A', '20px', '#3F3129', '#8A4A00', '#FFE3B8', '50%'];
+    var ICN = { ai_star: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/></svg>', ai_bubble: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#B05A94" stroke-width="2"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>', ai_firefly: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#FFE98A"/></svg>', ai_ink: '<b style="font:800 16px/1 \'Noto Sans KR\',sans-serif;color:#F7F1E3">' + (ko ? '잘' : '✓') + '</b>' }[sk];
+    var t1 = q.all ? (ko ? '오늘 미션 끝!' : '¡Misión de hoy cumplida!') : (ko ? q.nm + ' 미션 완료!' : '¡Misión cumplida: ' + q.nm + '!');
+    var t2 = ko ? '햇빛 ' + q.sun + '개를 받았어요' : (q.sun === 1 ? 'Ganaste 1 sol' : 'Ganaste ' + q.sun + ' soles');
+    var bA = ko ? '홈에서 햇빛 받기' : 'Recibir el sol en Inicio', bB = ko ? '계속하기' : 'Seguir aquí';
+    var RM = false; try { RM = W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+    var ov = cd.createElement('div'); ov.id = 'hl-aip'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t1);
+    ov.setAttribute('style', 'position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(env(safe-area-inset-bottom) + 96px);box-sizing:border-box;background:rgba(40,30,20,.28);opacity:0;transition:opacity .25s ease');
+    ov.innerHTML = '<div style="width:min(340px,100%);box-sizing:border-box;padding:18px 18px 14px;border-radius:' + SK[2] + ';border:2px solid ' + SK[1] + ';background:' + SK[0] + ';color:' + SK[3] + ';font-family:\'Noto Sans KR\',sans-serif;transform:translateY(24px);transition:transform .35s cubic-bezier(.2,1.2,.4,1)">'
+      + '<div style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:44px;height:44px;border-radius:' + SK[6] + ';background:' + SK[5] + ';display:grid;place-items:center">' + ICN + '</span>'
+      + '<span style="min-width:0"><b style="display:block;font-family:\'Yoolmi Hand\',\'Noto Sans KR\',sans-serif;font-size:19px;line-height:1.25;word-break:keep-all">' + t1 + '</b><span style="display:flex;align-items:center;gap:6px;margin-top:3px;font-size:14px;font-weight:700;color:' + SK[4] + '"><i aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid #E0A21A;background:radial-gradient(circle at 36% 34%,#FFFDF0 0 22%,#FFD866 30%)"></i>' + t2 + '</span></span></div>'
+      + '<button type="button" data-a="home" style="display:block;width:100%;min-height:48px;margin-top:14px;border:0;border-radius:14px;background:' + SK[3] + ';color:' + SK[0] + ';font:700 16px \'Noto Sans KR\',sans-serif;cursor:pointer">' + bA + '</button>'
+      + '<button type="button" data-a="stay" style="display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:transparent;color:' + SK[3] + ';font:700 14px \'Noto Sans KR\',sans-serif;opacity:.8;cursor:pointer">' + bB + '</button></div>';
+    var close = function(){ ov.style.opacity = '0'; setTimeout(function(){ ov.remove(); }, RM ? 0 : 260); };
+    ov.addEventListener('click', function(ev){ ev.stopPropagation(); var a = ev.target.closest && ev.target.closest('[data-a]'); if (!a && ev.target !== ov) return; if (a && a.getAttribute('data-a') === 'home') { try { var n0 = Date.now(); LS.setItem('yoolmi-sun-play', String(n0)); LS.setItem('yoolmi-td-after', String(n0)); } catch(e){} close(); try { (W.__hlGo || function(u){ cur().contentWindow.location.replace(u); })('Main.dc.html'); } catch(e){} return; } close(); }, true);
+    cd.body.appendChild(ov); requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.style.opacity = '1'; ov.firstChild.style.transform = 'none'; }); });
+    try { if (W.__hlSfx) W.__hlSfx('ok'); } catch(e){} try { if (navigator.vibrate) navigator.vibrate(30); } catch(e){}
+    setTimeout(function(){ try { var b = ov.querySelector('[data-a="home"]'); b && b.focus({ preventScroll: true }); } catch(e){} }, 400);
+    return true; };
+  setInterval(function(){ try { if (!queue) return; if (Date.now() - queue.t > 30 * 60000) { queue = null; return; } var fr = cur(); if (!fr) return; var p = ''; try { p = fr.contentWindow.location.pathname + fr.contentWindow.location.search; } catch(e){ return; }
+      if (/Main\.dc\.html/.test(p)) { queue = null; return; } /* 홈이면 햇빛 애니가 바로 나와요 */
+      if (/Cafe\.dc\.html/.test(p) && !/[?&](tab|lab)=1/.test(p)) return; /* 3D 카페 영업 중에는 기다렸다가 */
+      if (document.getElementById('hl-hpb') || document.getElementById('hl-sp') || document.getElementById('hl-tour')) return; var ins = document.getElementById('hl-inst'); if (ins && !ins.hidden && ins.offsetParent !== null) return; /* 설치 안내가 떠 있으면 닫힌 뒤에 */
+      var cd = fr.contentWindow.document; if (!cd || cd.readyState !== 'complete') return;
+      var q = queue; queue = null; if (!show(q)) queue = q;
+    } catch(e){} }, 500);
 })();
 /* owner 2026-12-21: 처음 한 번 "내 AI 고르기" (4가지 중 하나 무료). 학생 공간(coreanayoolmi.com/me)과 같은 기록: yoolmi-equip.ai · yoolmi-owned · yoolmi-ai-pick */
 (function(){
@@ -692,7 +723,7 @@ noZoom(document);
     inn.innerHTML = '<h1>' + (ko ? '나와 함께할 AI를 골라 주세요' : 'Elige la IA que te acompañará') + '</h1><p>' + (ko ? '처음 한 번은 4가지 중 아무거나 무료로 고를 수 있어요. 학생 공간(웹)에서도 같은 AI가 함께해요.' : 'La primera vez puedes elegir cualquiera de las 4 gratis. En tu espacio web te acompañará la misma IA.') + '</p><div class="g"></div><button class="go" type="button" disabled>' + (ko ? '이 AI로 시작하기' : 'Empezar con esta IA') + '</button><small>' + (ko ? '나머지 AI는 나중에 상점에서 당근으로 열 수 있어요.' : 'Las demás se abren después en la tienda con zanahorias.') + '</small>';
     var g = inn.querySelector('.g'), go = inn.querySelector('.go');
     AIS.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.innerHTML = '<img alt="" src="' + a.img + '"><b>' + (ko ? a.ko : a.es) + '</b><span class="s" style="background:' + a.c[0] + ';border-color:' + a.c[1] + ';color:' + a.c[2] + '">' + (ko ? a.sko : a.ses) + '</span>'; b.onclick = function(){ sel = a.id; [].forEach.call(g.children, function(x){ x.classList.toggle('on', x === b); }); go.disabled = false; try { if (window.__hlSfx) window.__hlSfx('tap'); } catch(e){} }; g.appendChild(b); });
-    go.onclick = function(){ if (!sel) return; var ow = J('yoolmi-owned', []); if (!Array.isArray(ow)) ow = []; if (ow.indexOf('ai_star') < 0) ow.push('ai_star'); if (ow.indexOf(sel) < 0) ow.push(sel); var eq = J('yoolmi-equip', {}) || {}; eq.ai = sel; LS.setItem('yoolmi-owned', JSON.stringify(ow)); LS.setItem('yoolmi-equip', JSON.stringify(eq)); LS.setItem('yoolmi-ai-pick', '1'); w.remove(); try { document.getElementById('hl-f').contentWindow.location.reload(); } catch(e){} };
+    go.onclick = function(){ if (!sel) return; var ow = J('yoolmi-owned', []); if (!Array.isArray(ow)) ow = []; /* owner 2026-12-23: 기본 AI 없음 — 처음에 고른 AI 하나만 가져요 */ if (ow.indexOf(sel) < 0) ow.push(sel); var eq = J('yoolmi-equip', {}) || {}; eq.ai = sel; LS.setItem('yoolmi-owned', JSON.stringify(ow)); LS.setItem('yoolmi-equip', JSON.stringify(eq)); LS.setItem('yoolmi-ai-pick', '1'); w.remove(); try { document.getElementById('hl-f').contentWindow.location.reload(); } catch(e){} };
     w.appendChild(inn); document.body.appendChild(w);
   };
   var chk = function(){ if (LS.getItem('yoolmi-ai-pick') === '1') return; if (busy()) { setTimeout(chk, 2000); return; } show(); };
