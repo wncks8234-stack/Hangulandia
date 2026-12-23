@@ -210,12 +210,12 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .gmach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;padding-bottom:4px}
 #cafe.v .gmach{grid-template-columns:repeat(2,minmax(0,1fr))}
 #cafe .gm{background:#FFF3E6;border-radius:18px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:6px;align-items:center;padding:8px 8px 8px 4px;cursor:pointer}#cafe .gm .gmw{grid-row:1/6}#cafe .gm .godd{grid-column:2}
-#cafe .gm .gmw{width:50px;height:90px}/* 12/23: 우체부 + 캡슐 그림이라 조금 크게 */
+#cafe .gm .gmw{width:50px;height:90px}/* 12/23: 꼬리표 단 캡슐 그림(세로로 김) */
 #cafe .gmw{position:relative;display:block}#cafe .gmw img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
 #cafe .gmw .ghd{position:absolute;left:50%;top:79%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,250,220,.95) 18%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 50%,rgba(255,250,220,.95) 68%,rgba(255,255,255,0) 86%)}
 #cafe .gmw.shake{animation:gjig2 .12s 6 alternate}@keyframes gjig2{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(2px,-2px) rotate(1.4deg)}}#cafe .gm .gnm{font-weight:800;font-size:14px;color:#5B3A1E}#cafe .gm .gwh{font-size:10.5px;color:#8A6A4E;line-height:1.25}
 #cafe .gm .gpr{display:inline-flex;justify-self:start;align-items:center;gap:4px;margin-top:4px;background:#F5A45D;color:#fff;border-radius:99px;padding:2px 12px 2px 4px;font-weight:800;font-size:14px}
-#cafe .gm .gpr .cc{width:18px;height:18px}#cafe .gm .godd{font-size:10.5px;color:#8A6A4E;text-decoration:underline;margin-top:2px;justify-self:start;position:relative;padding:8px 14px 8px 2px;margin:-6px -14px -8px -2px}#cafe .gm .godd:before{content:'';position:absolute;inset:-6px -10px -6px -8px}/* 12/22 사장님: 확률 보기를 눌렀는데 뽑기가 되던 것 → 누르는 자리 넓힘 */
+#cafe .gm .gpr .cc{width:18px;height:18px}#cafe .gm .godd{font-size:10.5px;color:#8A6A4E;text-decoration:underline;justify-self:start;position:relative;padding:2px 14px 8px 2px;margin:4px -14px -8px -2px}/* 12/23: 위쪽 누름 영역이 5번 뽑기 버튼을 덮지 않게 */#cafe .gm .godd:before{content:'';position:absolute;inset:-6px -10px -6px -8px}/* 12/22 사장님: 확률 보기를 눌렀는데 뽑기가 되던 것 → 누르는 자리 넓힘 */
 #cafe .gm.lock{opacity:.55;cursor:default}#cafe .gm.lock .gpr{background:#C9B8A6}
 #cafe .ghd{transform-origin:50% 50%}
 #cafe .gov{position:absolute;inset:0;z-index:300;display:none;background:rgba(70,44,22,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -241,7 +241,7 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .git img{max-height:150px;max-width:220px}@keyframes gpop{from{transform:scale(.2);opacity:0}}
 #cafe .ggr{display:inline-block;margin-top:10px;padding:2px 14px;border-radius:99px;font-weight:800;font-size:14px;color:#fff}
 #cafe .grn{font-weight:800;font-size:20px;color:#fff;margin-top:4px}#cafe .gdup{color:#FFE7C7;font-size:13px;margin-top:2px;min-height:18px}
-#cafe .gm .g5b{grid-column:2;justify-self:start;margin-top:4px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;background:#fff;color:#E0823A;border:1.5px solid #F5A45D;border-radius:99px;padding:1px 10px 1px 9px;font-weight:800;font-size:12.5px;cursor:pointer}#cafe .gm .g5b .cc{width:14px;height:14px}
+#cafe .gm .g5b{grid-column:2;justify-self:start;margin-top:4px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;background:#fff;color:#E0823A;border:1.5px solid #F5A45D;border-radius:99px;padding:1px 10px 1px 9px;font-weight:800;font-size:12.5px;cursor:pointer;position:relative;z-index:1}#cafe .gm .g5b .cc{width:14px;height:14px}
 #cafe .gres.g5{width:min(640px,94vw);margin-left:calc(min(640px,94vw)/-2);top:12%}
 #cafe .g5l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #cafe .g5i{width:112px;display:flex;flex-direction:column;align-items:center;gap:3px;animation:gpop .45s both}
