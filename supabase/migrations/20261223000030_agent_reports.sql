@@ -34,3 +34,16 @@ revoke all on function public.admin_agent_reports() from public, anon;
 revoke all on function public.admin_agent_report_add(jsonb) from public, anon;
 grant execute on function public.admin_agent_reports() to authenticated;
 grant execute on function public.admin_agent_report_add(jsonb) to authenticated;
+
+-- 보고 기록(아카이브): 담당별 · 날짜 거슬러 읽기
+create or replace function public.admin_agent_reports_page(p_agent text default null, p_before timestamptz default null, p_limit int default 30)
+returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+begin
+  if not public.is_admin() then raise exception 'admin only' using errcode = '42501'; end if;
+  return coalesce((select jsonb_agg(to_jsonb(r) order by r.at desc) from (
+    select * from public.agent_reports
+    where (p_agent is null or agent = p_agent) and (p_before is null or at < p_before)
+    order by at desc limit least(greatest(coalesce(p_limit,30),1),100)) r), '[]'::jsonb);
+end $$;
+revoke all on function public.admin_agent_reports_page(text,timestamptz,int) from public, anon;
+grant execute on function public.admin_agent_reports_page(text,timestamptz,int) to authenticated;

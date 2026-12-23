@@ -24,6 +24,7 @@ insert into public.agent_reports(agent,status,lines,notes,ask) values
 - agent: yoolmi · tosuni · cat · meeting
 - status: ok(괜찮음) · warn(주의) · bad(고칠 것)
 - lines: 쉬운 한국어, 6줄 이내. notes: 코르크판 메모 4개(t 이름, n 숫자). ask: 사장님이 정할 것.
+- 지난 보고는 관리자 → 오피스 → "보고 기록 보기"에서 담당별 · 날짜별로 다시 볼 수 있어요(admin_agent_reports_page). 지우지 않아요.
 - 날짜별 자세한 내용은 프로젝트 문서 `claude/office-report-YYYY-MM-DD.md`에 이어서 적어요(셋이 같은 문서, 담당별 제목).
 
 ## 언제
