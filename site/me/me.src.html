@@ -901,6 +901,9 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
 .dtabs a.ext.on{background:#FFFBF3}
 .dtabs+.exw{border-top:1px solid #8A766B;padding-top:14px;max-width:1180px}
 .exw h1.hi{font-size:22px;font-weight:400;margin:6px 0 12px}
+
+/* 2026-12-23 휴대폰 강의실: 위 로고 · 언어 줄 없앰(언어는 더보기에) */
+@media (max-width:760px){.rmain .mtop{display:none}.rmain .wrap>h1.hi{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -1197,7 +1200,7 @@ function tnAnim(){
 }
 function vMore(){
   var items=[['app','app'],['billing','billing'],['help','help']].concat(S.admin?[['admin','admin']]:[]).map(function(n){return '<li><a href="#/'+n[0]+'"><span class="t">'+t(n[1])+'</span><span class="lk">→</span></a></li>';}).join('');
-  return shell('more','<h1 class="hi hand">'+t('more')+'</h1><ul class="tbl more">'+items+'<li><button class="lk" data-act="logout">'+t('logout')+'</button></li></ul>');
+  return shell('more','<h1 class="hi hand">'+t('more')+'</h1><ul class="tbl more">'+items+'<li><span class="t">'+(lang==='ko'?'언어':'Idioma')+'</span><div class="lang"><button data-lang="ko" class="'+(lang==='ko'?'on':'')+'">한국어</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">Español</button></div></li><li><button class="lk" data-act="logout">'+t('logout')+'</button></li></ul>');
 }
 /* 처음 들어왔을 때: AI 고르기 → 나의 목표 */
 var OB={step:1,ai:null,goal:null,min:20,anim:false};
@@ -1228,7 +1231,7 @@ function shell(route,inner){
   return '<div class="app"><aside class="sb" aria-label="menu"><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a>'+
    lvRing(lv)+
    '<nav>'+nav+'</nav><div class="ft">'+langs+'<span>'+esc(S.email||'')+'</span>'+(S.admin?'<a class="lk adgo'+(route==='admin'?' on':'')+'" href="#/admin">'+t('admin')+' →</a>':'')+'<button class="lk" data-act="logout" style="text-align:left">'+t('logout')+'</button></div></aside>'+
-   '<main class="main"><div class="mtop"><div><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a><p class="mlv">'+(m.length?esc(lvName(lv))+(end?' · '+t('daysLeft',{d:daysTo(end)}):''):t('noLevel'))+'</p></div>'+langs+'</div><div class="wrap">'+inner+'</div></main>'+
+   '<main class="main'+(route==='lessons'?' rmain':'')+'"><div class="mtop"><div><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a><p class="mlv">'+(m.length?esc(lvName(lv))+(end?' · '+t('daysLeft',{d:daysTo(end)}):''):t('noLevel'))+'</p></div>'+langs+'</div><div class="wrap">'+inner+'</div></main>'+
    '<nav class="tabs" aria-label="menu">'+tabs+'</nav></div>';
 }
 var IMG='/_me/img/';
