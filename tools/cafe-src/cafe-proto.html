@@ -767,7 +767,7 @@ button{font-family:inherit;color:inherit}
 .dbx2.open img.c{opacity:0}.dbx2.open img.o{opacity:1}
 .dwave{position:absolute;right:-30%;bottom:6%;height:62%;z-index:4;transition:right .5s cubic-bezier(.3,1.3,.5,1)}
 .dwave.in{right:3%}.dwave.bye{right:-32%;transition:right .6s ease-in}
-.dhint{position:absolute;left:0;right:0;top:9%;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 4px rgba(80,45,20,.55);opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
+.dhint{position:absolute;left:50%;transform:translateX(-50%);top:8%;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#7A4A26;background:rgba(255,253,248,.94);border-radius:99px;padding:7px 18px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
 .dhint.on{opacity:1}
 .dcl{position:absolute;top:0;bottom:0;width:34.7%;background-size:auto 100%;background-repeat:no-repeat;opacity:0;z-index:2;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s;pointer-events:none}
 .dcl.l{left:0;background-position:left bottom;transform:translateX(-40%)}
@@ -796,6 +796,7 @@ button{font-family:inherit;color:inherit}
 @keyframes dlcap{0%{opacity:1;transform:translateY(-170%) rotate(-120deg)}62%{opacity:1;transform:translateY(0) rotate(12deg) scale(1.06,.92)}78%{transform:translateY(-9%) rotate(-7deg)}90%{transform:translateY(0) rotate(3deg)}100%{opacity:1;transform:none}}
 .dbx2.open img.o{height:117%}
 .dbx2.open img.stk{top:74%}
+.dhint .gdt b{border-color:#E0A36C}.dhint .gdt b.on{background:#E0823A;border-color:#E0823A}
 </style></head>
 <body><div class="in">
 <h1>토순이 카페 · 상점 시스템 시안</h1>
@@ -1600,14 +1601,14 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
   at(2750,()=>{s1.classList.add('flash')});
   at(3000,()=>toTable(false));
   /* ④ 톡톡 */
-  function tapStage(){phase=4;let taps=0;hint.innerHTML=`<span>${ko?'톡톡 눌러서 열어요':'Toca para abrir'}</span><i class="gdt"><b></b><b></b><b></b></i>`;hint.classList.add('on');
+  function tapStage(){phase=4;let taps=0;o.__open=()=>{if(phase!==4)return;s3.removeEventListener('pointerdown',tap);hint.classList.remove('on');openAll()};hint.innerHTML=`<span>${ko?'톡톡 눌러서 열어요':'Toca para abrir'}</span><i class="gdt"><b></b><b></b><b></b></i>`;hint.classList.add('on');
    const bx=[...s3.querySelectorAll('.dbx2')];
    const tap=ev=>{if(ev.target.closest('.dbtn'))return;taps++;const d=hint.querySelectorAll('.gdt b');if(d[taps-1])d[taps-1].classList.add('on');
     if(taps<3){bx.forEach((b,n)=>{b.classList.remove('wob','hop');void b.offsetWidth;b.classList.add(taps===1?'wob':'hop')});gsfx(taps===1?'rip':'tik');return}
     s3.removeEventListener('pointerdown',tap);hint.classList.remove('on');openAll()};
    s3.addEventListener('pointerdown',tap)}
   /* ⑤ 열림 + 반응 */
-  function openAll(){phase=5;const bx=[...s3.querySelectorAll('.dbx2')];bx.forEach(b=>b.classList.add('open'));gsfx('ppok');setTimeout(()=>gsfx(top),140);if(top!=='n')try{cafeFx(top==='s'?'tada':'combo')}catch(e){}
+  function openAll(){phase=5;o.__open=null;const bx=[...s3.querySelectorAll('.dbx2')];bx.forEach(b=>b.classList.add('open'));gsfx('ppok');setTimeout(()=>gsfx(top),140);if(top!=='n')try{cafeFx(top==='s'?'tada':'combo')}catch(e){}
    s3.classList.add('g-'+top);
    if(top!=='n'){const src=top==='s'?'a/dl-crowd-clap.webp':'a/dl-crowd-whisper.webp';s3.querySelectorAll('.dcl').forEach(e=>e.style.backgroundImage=`url(${src})`);setTimeout(()=>s3.classList.add('crowd'),350)}
    if(top==='s'){const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];s3.querySelector('.dconf').innerHTML=Array.from({length:26},(_,k)=>`<i style="left:${(k*3.9+Math.random()*3).toFixed(1)}%;background:${C[k%C.length]};animation-delay:${(Math.random()*1.8).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.3).toFixed(2)}s"></i>`).join('')}
@@ -1619,7 +1620,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  }
  function gPull(i){gAnim(i,1)}
  function gPull5(i){gAnim(i,5)}
- function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gdl','dla');o.innerHTML=''}room.querySelectorAll('.dfl,.dlv').forEach(e=>e.remove());const c=root.querySelector('.dlcv');if(c)c.remove();gPull.busy=0;hud()}
+ function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gdl','dla');o.innerHTML='';o.__open=null}if(sheet.classList.contains('on')&&S.tab==='뽑기')setTimeout(()=>{try{shop()}catch(e){}},0);room.querySelectorAll('.dfl,.dlv').forEach(e=>e.remove());const c=root.querySelector('.dlcv');if(c)c.remove();gPull.busy=0;hud()}
  window.__gscClose=gClose;
  function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
@@ -1898,7 +1899,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  $('.pzb').onclick=()=>{if(!S.open||S.paused)return;pauseDay()};/* 12/22 사장님: 기기 뒤로 가기 → 영업 중이면 '잠깐 쉬어요'(계속/끝내기), 창은 닫기, 옮기기는 끝내기, 아니면 '카페를 닫으시겠어요?' */
  window.__hlOffline=on=>{try{if(on&&S.open&&!S.paused)pauseDay()}catch(e){}};/* 12/22: 인터넷이 끊기면 영업을 잠깐 멈춤 */
  window.__hlBackCafe=()=>{const bk=root.querySelector('.bkc');if(bk){const n=bk.querySelector('.n');if(n)n.click();else bk.remove();return true}
-  const gv=root.querySelector('.gov.on');if(gv&&(gv.classList.contains('gdl')||gv.classList.contains('dla'))){const sk=gv.querySelector('.dskip');if(sk){sk.click();return true}if(gv.querySelector('.dbtn button')){gv.querySelector('.dbtn button:last-child').click();return true}return true}if(root.querySelector('.dlcv'))return true;if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
+  const gv=root.querySelector('.gov.on');if(gv&&(gv.classList.contains('gdl')||gv.classList.contains('dla'))){/* 12/23 점검: 뒤로 = 건너뛰기 → (톡톡 단계면) 바로 열기 → 결과면 '꾸미기에 넣기'(방을 바꾸지 않음) */const sk=gv.querySelector('.dskip');if(sk){sk.click();return true}const kb=gv.querySelector('.dbtn [data-a=keep],.dbtn [data-a=ok]');if(kb){kb.click();return true}if(gv.__open){gv.__open();return true}return true}if(root.querySelector('.dlcv'))return true;if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
   if(S.open){if(!S.paused)pauseDay();return true}
   if(root.querySelector('.mvl')){const d=root.querySelector('.mvb .mvd');if(d)d.click();else moveMode(false);return true}
   if(sheet.classList.contains('on')){const x=sheet.querySelector('.x');if(x){x.click();return true}idle();return true}
