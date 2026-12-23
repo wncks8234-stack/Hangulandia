@@ -121,7 +121,8 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   await B.p.goto(GO, { waitUntil: 'commit' }); await B.p.waitForTimeout(9000);
   ok('new device restores progress', (await LS(B.p, 'yoolmi-wr-moeum')) === '[0]');
   ok('restored data survives screen start (no legacy wipe)', (await LS(B.p, 'yoolmi-wr-jaeum')) === '[0,1,2]');
-  ok('new device restores talk cards', (await LS(B.p, 'yoolmi-tg-LH')) === '{"LH1a":["물"]}' && (await LS(B.p, 'yoolmi-tg-aff-LH-w1')) === '20');
+  /* owner 2026-12-23: talk cards & affinity removed; the home screen deletes these old records on purpose */
+  ok('new device: removed talk-card records stay removed', (await LS(B.p, 'yoolmi-tg-LH')) === null && (await LS(B.p, 'yoolmi-tg-aff-LH-w1')) === null);
   ok('new device gets server carrots', (await LS(B.p, 'yoolmi-coins')) === '12');
   ok('new device gets wallet items', (await LS(B.p, 'yoolmi-owned')) === '["hat"]' && (await LS(B.p, 'yoolmi-postcards')) === '["busan"]');
   ok('new device gets wallet cafe coins', JSON.parse((await LS(B.p, 'yoolmi-cafe')) || '{}').coins === 25, await LS(B.p, 'yoolmi-cafe'));
@@ -142,9 +143,9 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('phone A gets both phones postcards', JSON.parse((await LS(A.p, 'yoolmi-postcards')) || '[]').length === 3, await LS(A.p, 'yoolmi-postcards'));
   ok('two phones: cafe coin changes add up', DB.cafe === 25 + 10 - 5, 'server=' + DB.cafe);
   ok('phone A shows wallet cafe coins', JSON.parse((await LS(A.p, 'yoolmi-cafe')) || '{}').coins === DB.cafe, await LS(A.p, 'yoolmi-cafe'));
-  ok('phone A gets the merged record back', (await LS(A.p, 'yoolmi-tg-LH')) === st['yoolmi-tg-LH'] && (await LS(A.p, 'yoolmi-coins')) === String(DB.carrots));
+  ok('phone A gets the merged record back', (await LS(A.p, 'yoolmi-coins')) === String(DB.carrots));
   await show(B.p); await B.p.waitForTimeout(1500);
-  ok('phone B picks it up when opened again', (await LS(B.p, 'yoolmi-tg-LH')) === st['yoolmi-tg-LH'] && (await LS(B.p, 'yoolmi-coins')) === String(DB.carrots));
+  ok('phone B picks it up when opened again', (await LS(B.p, 'yoolmi-coins')) === String(DB.carrots));
   ok('phone B shows wallet cafe coins', JSON.parse((await LS(B.p, 'yoolmi-cafe')) || '{}').coins === DB.cafe, await LS(B.p, 'yoolmi-cafe'));
   // after growing, the affinity goes back to 0 on purpose (no conflict -> not merged)
   await put(B.p, { 'yoolmi-tg-aff-LH-w1': '0' }); await hide(B.p); await B.p.waitForTimeout(800);
