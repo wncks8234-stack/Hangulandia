@@ -1593,6 +1593,33 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 @property --hy{syntax:'<length>';inherits:false;initial-value:0px}
 #lab .ncap.nmc .ncm{bottom:calc(var(--b) + var(--hy))!important}
 @keyframes holoF{0%,100%{opacity:.78;--hy:0px}50%{opacity:.62;--hy:4px}52%{opacity:.85}}
+/* 12/23 사장님(새 방식): 책상 게임 — 위 '만들어야 해요' 카드, 가운데 '토순이가 만든 것' + ①찾기 ②바꾸기, 케이크는 문장 칸을 앞부터 채움 */
+#lab .lggt{display:none}
+#lab .st-bench:not(.g-pipe) .lgt{top:62px!important;bottom:auto!important;left:16px!important;right:16px!important;background:#fff;border:2px solid #CFE3E7;border-radius:20px;padding:12px 14px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;gap:10px!important}
+#lab .st-bench:not(.g-pipe) .lgt .es{font-size:21px!important;line-height:1.25;text-align:left}
+#lab .st-bench:not(.g-pipe) .lgt .es small{font-size:12px!important}
+#lab .st-bench:not(.g-pipe) .lgt .spk{order:2;flex:none}
+#lab .st-bench:not(.g-pipe) .lggt{display:block;width:max-content;font:800 11px 'Noto Sans KR',sans-serif;color:#3E9A63;background:#E7F6EC;border-radius:8px;padding:2px 7px;margin-bottom:3px}
+#lab .lgfx{flex-direction:column!important;justify-content:flex-start!important;align-items:center!important;gap:0;padding-top:16px!important}#lab .st-bench.g-stack .lgst{top:24%!important}#lab .st-bench.g-stack .lgfx{padding-top:0!important}
+#lab .lgstep{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+#lab .lgstep span{font:700 12.5px 'Noto Sans KR',sans-serif;color:#9FB2B8;border:1.5px solid #DCE8EB;border-radius:20px;padding:3px 11px;background:#fff}
+#lab .lgstep span.on{color:#fff;background:#3E9A63;border-color:#3E9A63}
+#lab .lgstep span.dn{color:#3E9A63;border-color:#9ED3B0}
+#lab .lgmade{font:800 12.5px 'Noto Sans KR',sans-serif;color:#8A6A50;margin-bottom:6px}
+#lab .lgbadge{font:800 12.5px 'Noto Sans KR',sans-serif;color:#C8473A;background:#FFF1EE;border-radius:10px;padding:3px 10px;margin-bottom:10px}
+#lab .lgbadge.hid{visibility:hidden}
+#lab .lgjar.bad2,#lab .lgword.bad2{border-color:#E5604F!important;background:#FFF1EE!important;color:#C8473A!important;transform:translateY(-8px);transition:transform .15s}
+#lab .lgarw{color:#E5604F;font-size:20px;line-height:1;margin:4px 0 2px;text-align:center}
+#lab .lgfx .lgtray{min-height:0!important;padding:4px 2px!important}
+#lab .lgsents{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 8px;margin:2px 0 6px}
+#lab .lgss{min-width:54px;height:44px;border:2.5px dashed #9FB9C0;border-radius:12px;display:grid;place-items:center;font:800 17px 'Noto Sans KR',sans-serif;color:#2F4A52;background:rgba(255,255,255,.7);padding:0 9px;box-sizing:border-box}
+#lab .lgss.f{border:2.5px solid #3E9A63;background:#EAF7EF;color:#2F7E4F;animation:bump .3s}
+#lab .lgss.base{border:2.5px solid #E0A35E;background:#FFF4E4;color:#9A5B1E}
+#lab .lgss.cur{border-color:#3E9A63}
+#lab .lgcake2{display:flex;flex-direction:column;align-items:center}
+#lab .lgcake2 .lgtier{animation:lgdrop .35s ease-out}
+#lab .lgcake2 .lgtier.base{animation:none}
+@keyframes lgdrop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
 .cc{width:24px;height:24px;border-radius:50%;background:url(media/cf-coin.webp) center/contain no-repeat;display:inline-block;position:relative;flex:none}.cc:after{content:none}.cc:before{content:none}.cc.s{width:16px;height:16px}.fly{position:fixed;z-index:999;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.4,-.6,.6,1),opacity .2s .65s}
 #clb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#FDF6EA;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129}
 .clb-in{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px;box-sizing:border-box;overflow:hidden;overscroll-behavior:none;transition:opacity .4s,transform .45s}
@@ -3117,7 +3144,7 @@ const GPOOL={ju:['crane','scan','pipe','catch','dict','dial'],ck:['pipe','swap',
 /* 쉬움·보통은 같은 게임, 보통에서 새 게임 1개를 더해요 (주스 보통 = 다이얼 금고, 쿠키 보통 = 받아쓰기) */
 const GP=r=>GPOOL[r.k].filter(g=>!((g==='dial'&&r.k==='ju')||(g==='dict'&&r.k==='ck'))||r.d>=2);
 const GNAME={swap:['바뀐 재료 찾기','Pieza cambiada'],dict:['받아쓰기','Dictado'],dial:['다이얼 금고','Caja fuerte'],fix:['문장 수리공','Repara la frase'],crane:['조립 크레인','Grúa'],scan:['스캐너 레버','Escáner'],pipe:['파이프 연결','Tuberías'],catch:['컨베이어 캐치','Cinta'],stack:['케이크 층 쌓기','Pisos del pastel'],train:['시험관 줄 세우기','Tubos de ensayo']};
-const GHOW={swap:['뜻과 다르게 바뀐 조각을 찾아 눌러요. 그다음 맞는 조각으로 바꿔요','Toca la pieza cambiada y cámbiala por la buena'],dict:['소리만 듣고 자판을 눌러 써요','Escucha y escribe con el teclado'],dial:['소리를 듣고 다이얼을 돌려 맞는 글자에서 열어요','Escucha, gira el dial y abre'],fix:['문장에서 고장 난 조각을 찾아 고쳐요','Busca la pieza rota y arréglala'],crane:['떠다니는 조각을 눌러 순서대로 틀에 넣어요','Toca las piezas en orden'],scan:['소리만 들어요. 맞는 조각이 창에 오면 레버!','Escucha. ¡Palanca cuando la pieza esté en la ventana!'],pipe:['왼쪽을 눌러 짝인 오른쪽까지 끌어요','Arrastra de izquierda a su pareja'],catch:['다음 조각이 지나갈 때 눌러 잡아요','Toca la siguiente pieza cuando pase'],stack:['동사 층 위에 나머지 층을 알맞은 자리에 끼워요','Coloca cada piso en su lugar'],train:['문장 앞부터 시험관에 차례로 넣어요','Pon las piezas en los tubos, en orden']};
+const GHOW={swap:['틀린 조각 1개를 찾아 눌러요. 그다음 맞는 조각으로 바꿔요','Toca la pieza cambiada y cámbiala por la buena'],dict:['소리만 듣고 자판을 눌러 써요','Escucha y escribe con el teclado'],dial:['소리를 듣고 다이얼을 돌려 맞는 글자에서 열어요','Escucha, gira el dial y abre'],fix:['틀린 조각 1개를 찾아 눌러요. 그다음 맞는 조각으로 바꿔요','Busca la pieza que está mal y cámbiala'],crane:['떠다니는 조각을 눌러 순서대로 틀에 넣어요','Toca las piezas en orden'],scan:['소리만 들어요. 맞는 조각이 창에 오면 레버!','Escucha. ¡Palanca cuando la pieza esté en la ventana!'],pipe:['왼쪽을 눌러 짝인 오른쪽까지 끌어요','Arrastra de izquierda a su pareja'],catch:['다음 조각이 지나갈 때 눌러 잡아요','Toca la siguiente pieza cuando pase'],stack:['끝말은 받침에 있어요. 문장 앞부터 차례로 눌러요','El final ya está abajo. Toca en orden desde el principio'],train:['문장 앞부터 시험관에 차례로 넣어요','Pon las piezas en los tubos, en orden']};
 const SWAPV={0:4,4:0,8:13,13:8,1:0,5:4,3:2,7:6,10:9,15:14,11:16,2:6,6:2,12:17,17:12,18:20,20:18};/* 12/22 사장님: 해/헤·예/얘처럼 소리가 같은 짝은 가짜 조각으로 안 씀 */
 function sylAlt(c){const n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;const L=Math.floor(n/588),V=Math.floor(n%588/28),T=n%28;const v2=SWAPV[V];if(v2==null)return String.fromCharCode(0xAC00+L*588+((V+1)%21)*28+T);return String.fromCharCode(0xAC00+L*588+v2*28+T)}
 const isHan=w=>/^[가-힣]{2,4}$/.test(w);
@@ -3195,7 +3222,7 @@ function msg(t,c){const m=$('#lgm');if(m){m.innerHTML=t;m.className='lgm '+(c||'
 function intro(g,n,go){/* owner 2026-12-15: 게임 사이 아이콘 카드·기다림 없음. 바로 시작하고, 처음 하는 게임이면 아래 안내 줄에 방법 한 줄 */let seen=[];try{seen=JSON.parse(localStorage.getItem('yoolmi-labg-seen')||'[]')||[]}catch(e){}
  const ko=LKO(),first=!seen.includes(g);go();if(first){try{seen.push(g);localStorage.setItem('yoolmi-labg-seen',JSON.stringify(seen))}catch(e){}const m=$('#lgm');if(m&&!m.textContent.trim())msg(GHOW[g][ko?0:1])}}
 function tgt(it,mode){const t=$('#lgt'),ko=LKO();if(!t)return;
- const rr=it.au&&window.hlRR?`<em class="lgrr hid">[${window.hlRR(it.au)}]</em><button class="lgrrb" type="button">${ko?'발음 보기':'Ver pronunciación'}</button>`:'';/* 12/23 사장님: 발음이 정답을 알려 줘서, 처음엔 가리고 '발음 보기'나 한 번 틀리면 보여 줌 *//* 12/22 사장님: 듣기 문제 밑에 로마자 발음 */const txt=mode==='audio'?`${rr}<small>${ko?'소리를 잘 들어요':'Escucha bien'}</small>`:it.see?`<span class="lgbig">${it.see}</span><small>${ko?'자모로 나눠 만들어요':'Fórmala con letras'}</small>`:it.es?`${it.es}<small>${ko?(it.ko.includes(' ')?'한국어 문장으로':'한국어 단어로'):'En coreano'}</small>`:`${rr}<small>${ko?'소리를 듣고 만들어요':'Escucha y forma'}</small>`;
+ const rr=it.au&&window.hlRR?`<em class="lgrr hid">[${window.hlRR(it.au)}]</em><button class="lgrrb" type="button">${ko?'발음 보기':'Ver pronunciación'}</button>`:'';/* 12/23 사장님: 발음이 정답을 알려 줘서, 처음엔 가리고 '발음 보기'나 한 번 틀리면 보여 줌 *//* 12/22 사장님: 듣기 문제 밑에 로마자 발음 */const txt=mode==='audio'?`${rr}<small>${ko?'소리를 잘 들어요':'Escucha bien'}</small>`:it.see?`<span class="lgbig">${it.see}</span><small>${ko?'자모로 나눠 만들어요':'Fórmala con letras'}</small>`:it.es?`<span class="lggt">${ko?'만들어야 해요':'Hay que formar'}</span>${it.es}<small>${ko?(it.ko.includes(' ')?'한국어 문장으로':'한국어 단어로'):'En coreano'}</small>`:`${rr}<small>${ko?'소리를 듣고 만들어요':'Escucha y forma'}</small>`;
  t.innerHTML=`${it.au?'<button class="spk" aria-label="듣기">🔊</button>':''}<div class="es">${txt}</div>`;const b=t.querySelector('.spk');if(b)b.onclick=()=>say(it.au);const rb=t.querySelector('.lgrrb');if(rb)rb.onclick=()=>rrShow()}
 function rrShow(){const e=document.querySelector('#lgt .lgrr.hid'),b=document.querySelector('#lgt .lgrrb');if(e)e.classList.remove('hid');if(b)b.remove()}
 function slots(n,wide){$('#lgsl').innerHTML=Array.from({length:n},()=>`<span class="lgslot ${wide?'w':''}"></span>`).join('')}
@@ -3216,6 +3243,8 @@ function dialOpts(s){const n=s.charCodeAt(0)-0xAC00;if(n<0||n>11171)return [s];c
 function lgFit(el){if(!el)return;el.style.transform='';const p=el.parentNode;if(!p)return;const v=Math.min(1,p.clientWidth/Math.max(1,el.offsetWidth),p.clientHeight/Math.max(1,el.offsetHeight));if(v<1){el.style.transformOrigin='50% 100%';el.style.transform=`scale(${v})`}}
 /* 12/23 사장님: 시간 제한이 보이게 — 남은 시간 막대, 10초 남으면 한 번 알림 */
 function lgTick(st,el,T){const b=st.querySelector('.lgtime'),left=T-el;if(b){b.firstChild.style.transform=`scaleX(${Math.max(0,left/T)})`;if(left<10000&&!b.classList.contains('low')){b.classList.add('low');msg(LKO()?'10초 남았어요':'Quedan 10 s')}}return left<=0}
+function fxArw(st){const a=st.querySelector('.lgarw'),b=st.querySelector('.bad2');if(!a||!b)return;const P=a.parentNode.getBoundingClientRect(),r=b.getBoundingClientRect(),sc=P.width/Math.max(1,a.parentNode.offsetWidth);a.style.alignSelf='flex-start';a.style.marginLeft=((r.left+r.width/2-P.left)/sc-8)+'px'}
+function fxHead(stage,ko){return `<div class="lgstep"><span class="${stage===0?'on':'dn'}">① ${ko?'찾기':'Busca'}${stage>0?' ✓':''}</span><span class="${stage===1?'on':stage===2?'dn':''}">② ${ko?'바꾸기':'Cambia'}${stage>1?' ✓':''}</span></div><div class="lgmade">${ko?'토순이가 만든 것':'Lo que hizo Tosuni'}</div><div class="lgbadge ${stage?'hid':''}">${ko?'조각 1개가 틀렸어요':'Una pieza está mal'}</div>`}
 const GAMES={
  crane(r,it,done){tgt(it);slots(it.p.length,r.k!=='ju');if(!it.see)setTimeout(()=>say(it.au),350);let k=0,miss=0;const st=$('#lgst'),W=st.clientWidth,H=st.clientHeight;st.classList.add('liq');
   const parts=shuf([...it.p,...it.d,...craneExtra(r,it)]);const cols=Math.max(2,Math.min(4,Math.floor(W/90)));const top0=st.closest('.st-cap')?86:14;
@@ -3253,18 +3282,18 @@ const GAMES={
  swap(r,it,done){/* 바뀐 재료 찾기 (★★, 쿠키): 뜻을 보고 잘못 바뀐 글자 조각을 찾아 맞는 조각으로 바꿈 */tgt(it);$('#lgsl').remove();const ko=LKO(),n=it.p.length;let miss=0,stage=0;const st=$('#lgst');
   const at=Math.floor(Math.random()*n),right=it.p[at];const cand=[...(it.d||[]),sylAlt(right)].filter(x=>x&&x!==right&&!it.p.includes(x));const bad=cand[0]||sylAlt(sylAlt(right));
   const pool=[...new Set([...(it.d||[]),sylAlt(right),sylAlt(bad)].filter(x=>x&&x!==right&&x!==bad&&!it.p.includes(x)))];const opts=shuf([right,...pool.slice(0,2)]);/* 12/23 사장님: 방금 찾은 틀린 조각은 다시 보기에 넣지 않음 */
-  const draw=()=>{st.innerHTML=`<div class="lgshow"><div class="lgjars">${it.p.map((c,i)=>`<button class="lgjar ${i===at&&stage===1?'sel':''} ${i===at&&stage===2?'ok':''}" data-i="${i}">${i===at&&stage<2?bad:c}</button>`).join('')}</div></div><div class="lgtray">${stage===1?opts.map(c=>`<button class="lgp w" data-c="${c}">${c}</button>`).join(''):''}</div>`;lgFit(st.querySelector('.lgjars'));
-   st.querySelectorAll('.lgjar').forEach(b=>b.onclick=()=>{if(stage!==0)return;if(+b.dataset.i===at){stage=1;draw();msg(ko?'맞는 조각으로 바꿔요':'Cámbiala por la pieza correcta','ok')}else{miss++;shake(b);msg(ko?'그 조각은 맞아요. 다른 조각을 찾아요':'Esa está bien. Busca otra','no');if(miss>=2)done(false)}});
+  const draw=()=>{st.innerHTML=`<div class="lgshow lgfx">${fxHead(stage,ko)}<div class="lgjars">${it.p.map((c,i)=>`<button class="lgjar ${i===at&&stage===1?'bad2':''} ${i===at&&stage===2?'ok':''}" data-i="${i}">${i===at&&stage<2?bad:c}</button>`).join('')}</div>${stage===1?'<div class="lgarw">▼</div>':''}<div class="lgtray">${stage===1?opts.map(c=>`<button class="lgp w" data-c="${c}">${c}</button>`).join(''):''}</div></div>`;lgFit(st.querySelector('.lgjars'));fxArw(st);
+   st.querySelectorAll('.lgjar').forEach(b=>b.onclick=()=>{if(stage!==0)return;if(+b.dataset.i===at){stage=1;draw();msg(ko?'맞는 조각으로 바꿔요':'Cámbiala por la buena','ok')}else{miss++;shake(b);msg(ko?'그 조각은 맞아요. 다른 조각을 찾아요':'Esa está bien. Busca otra','no');if(miss>=2)done(false)}});
    st.querySelectorAll('.lgtray .lgp').forEach(b=>b.onclick=()=>{if(stage!==1)return;if(b.dataset.c===right){stage=2;draw();done(miss<2)}else{miss++;shake(b);msg(ko?'그 조각이 아니에요':'Esa no es','no');if(miss>=2)done(false)}})};
-  draw();msg(ko?'뜻과 다르게 바뀐 조각을 눌러요':'Toca la pieza que no encaja')},
+  draw();msg(ko?'틀린 조각을 눌러요':'Toca la pieza que está mal')},
  fix(r,it,done){/* 문장 수리공 (★★★, 케이크): 문장 속 고장 난 조각(틀린 조사·활용)을 찾아 고침 */tgt(it);$('#lgsl').remove();const ko=LKO(),n=it.p.length;let miss=0,stage=0;const st=$('#lgst');
   const fk=(it.d||[]).filter(x=>x&&!it.p.includes(x));let bad=fk.length?pick(fk):null,at=0;
   if(bad){let best=-1;it.p.forEach((c,i)=>{const v=jsim(c,bad)-Math.abs(c.length-bad.length)*.1;if(v>best){best=v;at=i}})}else{at=Math.floor(Math.random()*n);bad=(sylAlt(it.p[at][0])||'')+it.p[at].slice(1)}
-  const right=it.p[at];const opts=shuf([right,bad,...fk.filter(x=>x!==bad&&x!==right).slice(0,1)]);
-  const draw=()=>{st.innerHTML=`<div class="lgshow"><div class="lgsent">${it.p.map((c,i)=>`<button class="lgword ${i===at&&stage===1?'sel':''} ${i===at&&stage===2?'ok':''}" data-i="${i}">${chipT(i===at&&stage<2?bad:c)}</button>`).join('')}</div></div><div class="lgtray">${stage===1?opts.map(c=>`<button class="lgp w" data-c="${c}">${chipT(c)}</button>`).join(''):''}</div>`;lgFit(st.querySelector('.lgsent'));
-   st.querySelectorAll('.lgword').forEach(b=>b.onclick=()=>{if(stage!==0)return;if(+b.dataset.i===at){stage=1;draw();msg(ko?'고칠 조각을 골라요':'Elige la pieza buena','ok')}else{miss++;shake(b);msg(ko?'그 조각은 괜찮아요':'Esa está bien','no');if(miss>=2)done(false)}});
+  const right=it.p[at];const oth=[...new Set([...fk.filter(x=>x!==bad&&x!==right),(sylAlt(right[0])||'')+right.slice(1),(sylAlt(bad[0])||'')+bad.slice(1)].filter(x=>x&&x!==bad&&x!==right&&!it.p.includes(x)))];const opts=shuf([right,...oth.slice(0,2)]);/* 12/23: 방금 찾은 틀린 조각은 보기에서 뺌 */
+  const draw=()=>{st.innerHTML=`<div class="lgshow lgfx">${fxHead(stage,ko)}<div class="lgsent">${it.p.map((c,i)=>`<button class="lgword ${i===at&&stage===1?'bad2':''} ${i===at&&stage===2?'ok':''}" data-i="${i}">${chipT(i===at&&stage<2?bad:c)}</button>`).join('')}</div>${stage===1?'<div class="lgarw">▼</div>':''}<div class="lgtray">${stage===1?opts.map(c=>`<button class="lgp w" data-c="${c}">${chipT(c)}</button>`).join(''):''}</div></div>`;lgFit(st.querySelector('.lgsent'));fxArw(st);
+   st.querySelectorAll('.lgword').forEach(b=>b.onclick=()=>{if(stage!==0)return;if(+b.dataset.i===at){stage=1;draw();msg(ko?'맞는 조각으로 바꿔요':'Cámbiala por la buena','ok')}else{miss++;shake(b);msg(ko?'그 조각은 괜찮아요':'Esa está bien','no');if(miss>=2)done(false)}});
    st.querySelectorAll('.lgtray .lgp').forEach(b=>b.onclick=()=>{if(stage!==1)return;if(b.dataset.c===right){stage=2;draw();done(miss<2)}else{miss++;shake(b);msg(ko?'아직 고장 났어요':'Sigue rota','no');if(miss>=2)done(false)}})};
-  draw();msg(ko?'고장 난 조각을 찾아 눌러요':'Toca la pieza rota')},
+  draw();msg(ko?'틀린 조각을 눌러요':'Toca la pieza que está mal')},
  dict(r,it,done){/* 받아쓰기 (★★★): 소리만 듣고 자판으로 씀. 주스 = 자모가 바로 글자로 합쳐짐 */tgt(it,'audio');$('#lgsl').remove();setTimeout(()=>say(it.au),350);const ko=LKO(),ju=r.k==='ju';let k=0,miss=0;const st=$('#lgst');
   const keys=shuf([...it.p,...it.d]);const typed=[];
   st.innerHTML=`<div class="lgpad"><div class="lgscr"><span></span><i></i></div><div class="lgkeys" style="--c:${keys.length>6?4:keys.length===4?2:3}">${keys.map((c,i)=>`<button class="lgkey" data-i="${i}">${chipT(c)}</button>`).join('')}</div></div>`;
@@ -3279,17 +3308,13 @@ const GAMES={
   st.querySelectorAll('.lgarr').forEach(b=>b.onclick=()=>{if(!busy)turn(+b.dataset.d)});
   bs.forEach((b,i)=>b.onclick=()=>{if(busy)return;let dd=i-at;if(dd>N/2)dd-=N;if(dd<-N/2)dd+=N;if(dd)turn(dd)});
   st.querySelector('.lgopen').onclick=()=>{if(busy)return;if(op[at]===s){busy=true;st.querySelector('.lgsafe').classList.add('open');done(miss<2)}else{miss++;const dl=st.querySelector('.lgdial');dl.classList.remove('bad');void dl.offsetWidth;dl.classList.add('bad');msg(ko?'다른 소리예요. 다시 들어 봐요':'Suena distinto. Escucha otra vez','no');say(it.au);if(miss>=2){busy=true;done(false)}}}},
- stack(r,it,done){tgt(it);const n=it.p.length,ko=LKO();let miss=0;$('#lgsl').remove();
-  const placed=[n-1];let sel=null;const st=$('#lgst');
-  const draw=()=>{const tiers=placed.slice().sort((a,b)=>a-b);const left=shuf2.filter(c=>!c.u);
-   st.innerHTML=`<div class="lgshow"><div class="lgcake">${tiers.map((ix,j)=>`<button class="lggap" data-at="${j}">＋</button><div class="lgtier ${ix===n-1?'base':''}">${chipT(it.p[ix])}</div>`).join('')}</div></div><div class="lgtray">${left.map(c=>`<button class="lgp w ${sel===c?'sel':''}" data-c="${c.id}">${chipT(c.t)}</button>`).join('')}</div>`;lgFit(st.querySelector('.lgcake'));
-   st.querySelectorAll('.lgtray .lgp').forEach(b=>b.onclick=()=>{sel=shuf2[+b.dataset.c];draw();msg(ko?'끼울 자리(＋)를 눌러요':'Toca dónde va (＋)')});
-   st.querySelectorAll('.lggap').forEach(b=>b.onclick=()=>{if(!sel)return msg(ko?'먼저 층을 골라요':'Elige un piso','no');const at=+b.dataset.at;const tiers2=placed.slice().sort((a,b)=>a-b);
-    const ok=sel.ix>=0&&(at===0||tiers2[at-1]<sel.ix)&&tiers2[at]>sel.ix;
-    if(ok){placed.push(sel.ix);sel.u=1;sel=null;if(placed.length===n){draw();done(miss<2)}else{draw();msg(ko?'좋아요! 다음 층':'¡Bien! Siguiente','ok')}}
-    else{miss++;msg(sel.ix<0?(ko?'이 층은 이 케이크에 안 들어가요':'Ese piso no va'):(ko?'그 자리가 아니에요':'Ahí no va'),'no');if(sel.ix<0){sel.u=1}sel=null;draw();if(miss>=2)done(false)}})};
-  const shuf2=shuf([...it.p.slice(0,n-1).map((t,ix)=>({t,ix})),...it.d.map(t=>({t,ix:-1}))]).map((c,i)=>Object.assign(c,{id:i}));
-  draw();msg(ko?'맨 아래 층은 문장의 끝이에요':'Abajo va el final de la frase')},
+ stack(r,it,done){/* 12/23 사장님(새 방식): 끝말은 받침에 미리, 문장 칸을 앞부터 한 번씩 눌러 채우면 케이크가 한 층씩 올라감 */tgt(it);const n=it.p.length,ko=LKO();let miss=0,k=0;$('#lgsl').remove();const st=$('#lgst');
+  const pcs=shuf([...it.p.slice(0,n-1).map((t,ix)=>({t,ix})),...it.d.map(t=>({t,ix:-1}))]).map((c,i)=>Object.assign(c,{id:i}));
+  const draw=()=>{const W=i=>Math.round(120+(i+1)*(110/n));
+   st.innerHTML=`<div class="lgshow lgfx"><div class="lgsents">${it.p.map((c,i)=>i===n-1?`<div class="lgss base">${chipT(c)}</div>`:`<div class="lgss ${i<k?'f':''} ${i===k?'cur':''}">${i<k?chipT(c):''}</div>`).join('')}</div><div class="lgcake2">${it.p.map((c,i)=>i<k?`<div class="lgtier" style="min-width:${W(i)}px">${chipT(c)}</div>`:'').join('')}<div class="lgtier base">${chipT(it.p[n-1])}</div></div><div class="lgtray">${pcs.filter(c=>!c.u).map(c=>`<button class="lgp w" data-c="${c.id}">${chipT(c.t)}</button>`).join('')}</div></div>`;lgFit(st.querySelector('.lgcake2'));
+   st.querySelectorAll('.lgtray .lgp').forEach(b=>b.onclick=()=>{const c=pcs[+b.dataset.c];if(c.ix===k){c.u=1;k++;draw();try{hlSfx&&hlSfx('pop')}catch(e){}if(k>=n-1)done(miss<2);else msg(ko?'좋아요! 다음 칸':'¡Bien! Siguiente','ok')}
+    else{miss++;shake(b);if(c.ix<0){c.u=1;setTimeout(draw,360)}msg(c.ix<0?(ko?'이 조각은 이 문장에 안 들어가요':'Esa pieza no va'):(ko?'문장 앞부터 차례로 눌러요':'En orden, desde el principio'),'no');if(miss>=2)done(false)}})};
+  draw();msg(ko?'문장 앞부터 차례로 눌러요':'Toca en orden, desde el principio')},
  train(r,it,done){/* owner 2026-12-15: 기차 → 시험관 줄 세우기. 문장 앞부터 시험관에 차례로 */tgt(it);const n=it.p.length,ko=LKO();let miss=0,k=0;$('#lgsl').remove();const st=$('#lgst');
   const cars=shuf([...it.p,...it.d]);const used=new Set();const TC=['#C9B6F2','#9FE0D2','#FFD18A','#F7B6C8','#AEDCF7','#CFE8A6','#FFC7A3','#D9C7F5'];
   const draw=()=>{st.innerHTML=`<div class="lgshow"><div class="lgrack">${it.p.map((c,i)=>`<div class="lgtube ${i<k?'on':''} ${i===k?'cur':''}" style="--tc:${TC[i%TC.length]}"><span>${i<k?chipT(c):''}</span></div>`).join('')}</div></div><div class="lgtray">${cars.map((c,i)=>used.has(i)?'':`<button class="lgp w" data-i="${i}">${chipT(c)}</button>`).join('')}</div>`;lgFit(st.querySelector('.lgrack'));
