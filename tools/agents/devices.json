@@ -1,0 +1,7 @@
+{
+ "_note": "사장님 확정 지원 기기 (claude/screen-frame-rules-2026-12-21.md). tier1 = 매번 전부, tier2 = 깨지지만 않게, cafe = tier1을 돌린 가로 화면, web = 학생 공간·홈페이지 PC",
+ "tier1": [["iPhone 12 Pro",390,844],["iPhone SE",375,667],["iPhone 14 Pro Max",430,932],["Pixel 7",412,915],["Galaxy S8+",360,740]],
+ "tier2": [["Galaxy Z Fold 5",344,882],["iPad Mini",768,1024],["iPad Air",820,1180]],
+ "cafe":  [["iPhone 12 Pro 가로",844,390],["iPhone SE 가로",667,375],["iPhone 14 Pro Max 가로",932,430],["Pixel 7 가로",915,412],["Galaxy S8+ 가로",740,360]],
+ "web":   [["PC",1280,800]]
+}

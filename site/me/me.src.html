@@ -1133,24 +1133,32 @@ a.hfcard:hover{transform:translateY(-2px)}
 
 .htd .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhai{font-size:13px}
 
-/* 관리자 미니 오피스 */
-.of{margin:4px 0 8px}.of-sc{position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:1501/998;user-select:none}
-.of-rm{position:absolute;inset:0;width:100%;height:100%}.of-it{position:absolute;height:auto;pointer-events:none}
-.of-ym{position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:30;transition:left .7s cubic-bezier(.3,.8,.3,1),bottom .7s cubic-bezier(.3,.8,.3,1)}
-.of-ym img{width:100%;display:block;transform-origin:50% 100%;animation:ofBob 3.2s ease-in-out infinite}.of-ym.p1 img{animation-duration:1.6s}
-.of-ym:focus-visible{outline:2px solid var(--a2,#E8A33D);outline-offset:4px;border-radius:12px}
-@keyframes ofBob{50%{transform:translateY(-1.5%) scaleY(1.01)}}
-.of-bd{position:absolute;left:53.4%;top:11.8%;width:16.4%;height:21%;transform:skewY(18.4deg);transform-origin:0 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.9% 1%;padding:1.5% 1.6%;box-sizing:border-box}
-.of-nt{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:3px;color:#5B3A1E;line-height:1.1;text-align:center;animation:axIn .5s both}
-.of-nt b{font-size:clamp(10px,1.7vw,19px)}.of-nt small{font-size:clamp(6px,.85vw,11px);opacity:.8;white-space:nowrap;transform:scale(.9)}
-.of-nt:nth-child(2){animation-delay:.08s}.of-nt:nth-child(3){animation-delay:.16s}.of-nt:nth-child(4){animation-delay:.24s}
-.of-wb{position:absolute;left:72.6%;top:25.5%;width:21%;line-height:1.35;transform:skewY(18.4deg);transform-origin:0 0;text-align:center;color:#6B8A4E;font-size:clamp(12px,1.8vw,22px)}
-.of-bb{position:absolute;z-index:40;transform:translateX(-50%);width:min(320px,62vw);background:#fff;border:1.5px solid #E7C9A0;border-radius:16px;padding:12px 14px;color:#4A3420;animation:axUp .35s both}
-.of-bb:after{content:'';position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1.5px solid #E7C9A0;border-bottom:1.5px solid #E7C9A0;transform:translateX(-50%) rotate(45deg)}
-.of-bb b{display:block;font-size:17px;margin-bottom:4px}.of-bb ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.of-bb small{display:block;margin-top:6px;font-size:11px;opacity:.6}
-.of-hint{text-align:center;margin:6px 0 0}
-@media (max-width:760px){.of-bb{position:relative;left:auto!important;bottom:auto!important;transform:none;width:auto;margin-top:10px}.of-bb:after{display:none}.of-bb ul{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.of-ym,.of-ym img,.of-nt,.of-bb{animation:none;transition:none}}
+/* 관리자 오피스 v2 */
+.of{margin:4px 0 8px;max-width:900px}.of-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 4px}.of-hd b{font-size:20px}
+.of-sc{position:relative;width:100%;aspect-ratio:1202/798;user-select:none}
+.of-rm{position:absolute;inset:0;width:100%;height:100%}
+.of-ch{position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:5}
+.of-ch img{width:100%;display:block;transform-origin:50% 100%;animation:ofBob 3.2s ease-in-out infinite}
+.of-ch.on img{animation:ofHop .5s ease-out both}.of-ch:focus-visible{outline:2px solid #E8A33D;outline-offset:4px;border-radius:12px}
+@keyframes ofBob{50%{transform:translateY(-1.5%)}}@keyframes ofHop{40%{transform:translateY(-6%)}}
+.of-bd{position:absolute;transform:skewY(17.2deg);transform-origin:0 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.9% 1%;padding:1.4% 1.5%;box-sizing:border-box}
+.of-nt{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:3px;color:#5B3A1E;line-height:1.1;text-align:center;overflow:hidden;animation:axIn .5s both}
+.of-nt b{font-size:clamp(9px,1.7vw,17px)}.of-nt small{font-size:clamp(6px,.85vw,10px);opacity:.8;white-space:nowrap}
+.of-seat{position:absolute;transform:translate(-50%,-50%);font-size:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 8px;color:#8A6A4A;white-space:nowrap}
+.of-talk{min-height:56px;margin:8px 0 14px}.of-call{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+.of-bb{background:#fff;border:1.5px solid var(--c);border-radius:16px;padding:12px 14px;color:#4A3420;animation:axUp .35s both}
+.of-who{display:flex;align-items:center;gap:8px;margin-bottom:6px}.of-who img{width:30px;height:30px;object-fit:contain;object-position:top}.of-who b{font-size:16px}.of-who small{opacity:.6;font-size:12px}
+.of-st{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#E3F0D6;color:#3F6B2A}.of-st.warn{background:#FFF0C2;color:#8A5B00}.of-st.bad{background:#FBDDE2;color:#A2303E}
+.of-bb ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.of-ask{margin:8px 0 0;font-size:13px}.of-ask b{display:block;margin-bottom:2px}.of-ask span{display:block}
+.of-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.of-tile{border:0;background:none;padding:0;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.of-mini{display:block;position:relative;aspect-ratio:1202/798;border-radius:12px;background:#FFF8EE;overflow:hidden;outline:1px solid rgba(0,0,0,.06);transition:outline-color .2s}
+.of-tile:hover .of-mini{outline-color:#E8A33D}.of-mini .of-ch{pointer-events:none}.of-mini .of-ch img{animation:none}.of-mini .of-nt small,.of-mini .of-seat{display:none}.of-mini .of-nt b{font-size:6px}
+.of-lab{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:4px}
+.of-dot{width:8px;height:8px;border-radius:50%;background:#7FB86A}.of-dot.warn{background:#E8B23D}.of-dot.bad{background:#D9534F}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+@media (max-width:760px){.of-tiles{gap:6px}.of-lab{font-size:12px}.of-bb ul{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.of-ch img,.of-nt,.of-bb{animation:none}}
 </style>
 </head>
 <body>
@@ -2020,43 +2028,74 @@ function vAdmin(){
   return shell('admin',h);
 }
 
-/* 관리자 미니 오피스 (2026-12-23) — 그림: ChatGPT, site/me/img/of-*.webp · ym-1~4.webp */
-var OF={pose:0,say:0};
-var OFW=1501,OFH=998;
-var OFI=[['rug',470,930,330,98/170],['plant',330,640,150,149/133],['shelf',600,560,230,192/151],['books',770,600,120,96/114],['sofa',450,860,300,134/179],
- ['chair',1010,700,140,163/110],['desk',1030,790,330,143/206],['laptop',985,615,120,110/130],['lamp',1120,600,85,124/96],['mug',1170,622,55,112/83],
- ['coffee',1300,770,95,138/102],['cabinet',1290,915,250,121/162]];
+/* 관리자 오피스 (2026-12-23 v2) — 방 4개: 회의실 mt · 율미 ym · 토순이 ts · 고양이 ct. 그림: ChatGPT, site/me/img/rm-*.webp, ym/ts/ct-1~4.webp
+   큰 화면 = 지금 보는 방, 아래 줄 = 다른 방(줌 회의처럼), 누르면 그 방이 커져요. 보고는 서버 agent_reports(관리자만). */
+var OF={room:'mt',say:'',meet:false,rep:null,busy:false};
+var OFW=1202,OFH=798;
+var OFA={ym:{n:'율미',job:'학생 경험',c:'#F6C9A0',img:'ym',s:0.30,w:398},ts:{n:'토순이',job:'서버 · 앱',c:'#BFE3C8',img:'ts',s:0.30,w:335},ct:{n:'고양이',job:'디자인',c:'#D9CBF0',img:'ct',s:0.30,w:363}};
+var OFR={mt:{n:'회의실',bd:[60.7,13.2,18.8,18.6]},ym:{n:'율미 방',bd:[66.6,16.3,17,15.7]},ts:{n:'토순이 서버실',bd:[67.4,14.8,17.2,15.5]},ct:{n:'고양이 디자인실',bd:[66.6,15.8,17.5,15.7]}};
+var OFK={ym:'yoolmi',ts:'tosuni',ct:'cat'};
 function ofPos(cx,by,w){return 'left:'+((cx-w/2)/OFW*100).toFixed(2)+'%;bottom:'+((OFH-by)/OFH*100).toFixed(2)+'%;width:'+(w/OFW*100).toFixed(2)+'%';}
+function ofLoad(){if(OF.rep||OF.busy)return;OF.busy=true;(DEMO?Promise.resolve([]):rpc('admin_agent_reports',{})).then(function(r){OF.rep=r||[];OF.busy=false;if(/^#\/?admin/.test(location.hash)&&AD.tab==='of')route();}).catch(function(){OF.rep=[];OF.busy=false;});}
+function ofLast(k){var r=(OF.rep||[]).filter(function(x){return x.agent===OFK[k];});return r[0]||null;}
 function ofStats(){
   var L=(AD.list||[]).filter(function(x){return !x.staff;}),now=Date.now(),D=86400000;
   var act=L.filter(function(x){return LVS.some(function(l){return adOpen(x,l);});});
-  var nw=L.filter(function(x){return x.joined&&now-new Date(x.joined)<7*D;}).length;
-  var away=act.filter(function(x){return !x.last_seen||now-new Date(x.last_seen)>7*D;}).length;
-  var soon=act.filter(function(x){return LVS.some(function(l){var v=x.levels&&x.levels[l];return v&&v.ends_at&&new Date(v.ends_at)-now>0&&new Date(v.ends_at)-now<7*D;});}).length;
-  return {all:L.length,act:act.length,nw:nw,away:away,soon:soon};
+  return {all:L.length,act:act.length,nw:L.filter(function(x){return x.joined&&now-new Date(x.joined)<7*D;}).length,
+    away:act.filter(function(x){return !x.last_seen||now-new Date(x.last_seen)>7*D;}).length,
+    soon:act.filter(function(x){return LVS.some(function(l){var v=x.levels&&x.levels[l];return v&&v.ends_at&&new Date(v.ends_at)-now>0&&new Date(v.ends_at)-now<7*D;});}).length};
 }
-function ofLines(st){
-  var a=[];
-  if(st.nw)a.push('이번 주에 새 학생이 '+st.nw+'명 왔어요.');
-  if(st.away)a.push('이용 중인데 일주일 넘게 안 온 학생이 '+st.away+'명이에요. 학생 탭에서 한번 봐 주세요.');
-  if(st.soon)a.push('7일 안에 이용이 끝나는 학생이 '+st.soon+'명이에요.');
-  if(!a.length)a.push('오늘은 챙길 일이 없어요. 커피 한잔해요.');
-  return a;
+function ofInfo(k){
+  var r=ofLast(k),st=ofStats();
+  if(k==='ym'){var a=[];if(st.nw)a.push('이번 주에 새 학생이 '+st.nw+'명 왔어요.');if(st.away)a.push('이용 중인데 일주일 넘게 안 온 학생이 '+st.away+'명이에요.');if(st.soon)a.push('7일 안에 이용이 끝나는 학생이 '+st.soon+'명이에요.');
+    var lines=(r?r.lines:[]).concat(a);return {lines:lines.length?lines:['오늘은 챙길 일이 없어요.'],status:r?r.status:(a.length?'warn':'ok'),at:r&&r.at,ask:r?r.ask:[],
+      notes:[['새 학생',st.nw],['이용 중',st.act],['쉬는 중',st.away],['곧 끝남',st.soon]]};}
+  if(!r)return {lines:['아직 점검 보고가 없어요. 첫 점검이 끝나면 여기에 보여요.'],status:'ok',at:null,ask:[],notes:[['점검','-'],['주의','-'],['고칠 것','-'],['물어볼 것','-']]};
+  var nt=(r.notes||[]).slice(0,4).map(function(x){return [x.t,x.n];});while(nt.length<4)nt.push(['','']);
+  return {lines:r.lines.length?r.lines:['괜찮아요. 이상 없어요.'],status:r.status,at:r.at,ask:r.ask||[],notes:nt};
 }
+function ofChar(k,pose,cx,by,extra,big){var A=OFA[k],w=A.w*A.s,im='<img src="'+IMG+A.img+'-'+pose+'.webp" alt="" draggable="false">';return big===false?'<span class="of-ch" style="'+ofPos(cx,by,w)+'">'+im+'</span>':'<button class="of-ch'+(extra||'')+'" data-ofc="'+k+'" aria-label="'+A.n+' 보고 듣기" style="'+ofPos(cx,by,w)+'">'+im+'</button>';}
+function ofBoard(rm,notes){var b=OFR[rm].bd,C=['#FFF3B8','#E3F0D6','#FBDDE2','#DDEBF7'];
+  return '<div class="of-bd" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%">'+notes.map(function(n,i){return '<span class="of-nt" style="background:'+C[i]+'"><b>'+esc(String(n[1]))+'</b><small>'+esc(n[0])+'</small></span>';}).join('')+'</div>';}
+function ofWhen(at){if(!at)return '';var d=new Date(at);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function ofScene(rm,big){
+  var h='<img class="of-rm" src="'+IMG+'rm-'+rm+'.webp" alt="" draggable="false">';
+  if(rm==='mt'){
+    var spots={ym:[400,470,3],ts:[805,470,3],ct:[800,700,3]};
+    if(OF.meet){h+=['ym','ts','ct'].map(function(k){var p=spots[k];return ofChar(k,OF.say===k?2:p[2],p[0],p[1],OF.say===k?' on':'',big);}).join('');
+      h+='<span class="of-seat" style="left:'+(330/OFW*100)+'%;top:'+(560/OFH*100)+'%">사장님 자리</span>';}
+    var bad=['ym','ts','ct'].map(function(k){var i=ofInfo(k);return [OFA[k].n,i.status==='ok'?'괜찮음':i.status==='warn'?'주의':'고칠 것'];});
+    h+=ofBoard('mt',bad);
+  }else{
+    var i=ofInfo(rm),A=OFA[rm],speak=OF.say===rm,quiet=i.status==='ok';
+    var pose=speak?2:quiet?4:1,pos=speak?[600,690]:quiet?[560,640]:{ym:[900,505],ts:[860,500],ct:[880,515]}[rm];
+    h+=ofBoard(rm,i.notes)+ofChar(rm,pose,pos[0],pos[1],speak?' on':'',big);
+  }
+  return h;
+}
+function ofBubble(k){var i=ofInfo(k),A=OFA[k];
+  return '<div class="of-bb" role="status" style="--c:'+A.c+'"><span class="of-who"><img src="'+IMG+A.img+'-3.webp" alt=""><b>'+A.n+'</b><small>'+A.job+(i.at?' · '+ofWhen(i.at)+' 점검':'')+'</small><em class="of-st '+i.status+'">'+(i.status==='ok'?'괜찮음':i.status==='warn'?'주의':'고칠 것')+'</em></span>'+
+    '<ul>'+i.lines.slice(0,6).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+    (i.ask&&i.ask.length?'<p class="of-ask"><b>사장님 결정이 필요해요</b>'+i.ask.slice(0,3).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>':'')+'</div>';}
 function vAdOffice(){
-  var st=ofStats(),ln=ofLines(st),quiet=!st.nw&&!st.away&&!st.soon;
-  var pose=OF.pose||(quiet?4:1);
-  var items=OFI.map(function(it){return '<img class="of-it" src="'+IMG+'of-'+it[0]+'.webp" alt="" style="'+ofPos(it[1],it[2],it[3])+'" draggable="false">';}).join('');
-  var Y={1:[450,800,150],2:[840,840,150],3:[700,800,150],4:[700,800,150]}[pose];
-  var notes=[['새 학생',st.nw,'#FFF3B8'],['이용 중',st.act,'#E3F0D6'],['쉬는 중',st.away,'#FBDDE2'],['곧 끝남',st.soon,'#DDEBF7']].map(function(n){return '<span class="of-nt" style="background:'+n[2]+'"><b>'+n[1]+'</b><small>'+n[0]+'</small></span>';}).join('');
-  var bubble=OF.pose===2?'<div class="of-bb" role="status" style="left:'+(Y[0]/OFW*100).toFixed(1)+'%;bottom:'+((OFH-Y[1]+340)/OFH*100).toFixed(1)+'%"><b class="hand">율미의 오늘 보고</b><ul>'+ln.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><small>자동 점검 보고는 율미 에이전트를 만들면 여기에 쌓여요</small></div>':'';
-  var me='<button class="of-ym p'+pose+'" data-ofy="1" aria-label="율미에게 오늘 보고 듣기" style="'+ofPos(Y[0],Y[1],Y[2])+'"><img src="'+IMG+'ym-'+pose+'.webp" alt="" draggable="false"></button>';
-  return '<section class="of" aria-label="율미 오피스"><div class="of-sc"><img class="of-rm" src="'+IMG+'of-room.webp" alt="" draggable="false">'+
-    '<div class="of-bd" aria-label="코르크판">'+notes+'</div>'+
-    '<div class="of-wb hand" aria-hidden="true">'+(AD.list?(new Date().getMonth()+1)+'월 '+new Date().getDate()+'일<br>학생 '+st.all+'명':'…')+'</div>'+items+me+(innerWidth>760?bubble:'')+'</div>'+(innerWidth>760?'':bubble)+
-    '<p class="of-hint sm">'+(OF.pose===2?'율미를 한 번 더 누르면 다시 일해요':'율미를 누르면 오늘 보고를 들려줘요')+'</p></section>';
+  ofLoad();var rm=OF.room,R=OFR[rm];
+  var tiles=['mt','ym','ts','ct'].filter(function(x){return x!==rm;}).map(function(x){var lab=x==='mt'?'회의실':OFA[x].n;var st=x==='mt'?'':ofInfo(x).status;
+    return '<button class="of-tile" data-ofr="'+x+'" style="view-transition-name:of-'+x+'"><span class="of-mini">'+ofScene(x,false)+'</span><span class="of-lab">'+(st?'<i class="of-dot '+st+'"></i>':'')+lab+'</span></button>';}).join('');
+  var talk='';
+  if(rm==='mt'){
+    talk=OF.meet?'<div class="of-talk">'+(OF.say?ofBubble(OF.say):'<p class="sm">셋이 모였어요. 한 명씩 눌러서 보고를 들어 보세요. 채팅에서 "소집"이라고 하시면 셋이 각자 관점으로 사장님과 회의해요.</p>')+'</div>'
+      :'<p class="of-call"><button class="pill" data-ofm="1">소집하기</button><span class="sm">율미 · 토순이 · 고양이를 회의실로 불러요</span></p>';
+  }else talk='<div class="of-talk">'+(OF.say===rm?ofBubble(rm):'<p class="sm">'+OFA[rm].n+'를 누르면 오늘 보고를 들려줘요</p>')+'</div>';
+  return '<section class="of" aria-label="오피스"><div class="of-hd"><b class="hand">'+R.n+'</b>'+(rm==='mt'&&OF.meet?'<button class="lk" data-ofm="0">회의 끝내기</button>':'')+'</div>'+
+    '<div class="of-sc" style="view-transition-name:of-'+rm+'">'+ofScene(rm,true)+'</div>'+talk+
+    '<div class="of-tiles" role="tablist" aria-label="다른 방">'+tiles+'</div></section>';
 }
-function ofClick(){OF.pose=OF.pose===2?0:2;route();}
+function ofGo(fn){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(function(){fn();route();});else{fn();route();}}
+function ofClick(el){
+  if(el.dataset.ofr){var r=el.dataset.ofr;ofGo(function(){OF.room=r;OF.say='';});return;}
+  if(el.dataset.ofm){var m=el.dataset.ofm==='1';ofGo(function(){OF.meet=m;OF.say='';});return;}
+  if(el.dataset.ofc){var k=el.dataset.ofc;OF.say=OF.say===k?'':k;route();}
+}
 function vAdPay(){
   if(AD.pay===null&&!AD.payBusy){AD.payBusy=true;payCfg().then(function(){return Promise.all([rpc('admin_pay_list',{p_limit:30}),rpc('admin_pay_blocked',{p_limit:30}).catch(function(){return [];})]);}).then(function(a){var r=a[0];AD.blk=a[1]||[];AD.pay=r||[];AD.payBusy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.pay=[];AD.payBusy=false;AD.payErr=1;if(/^#\/?admin/.test(location.hash))route();});}
   var env=PAY.cfg&&PAY.cfg.env,st=env==='live'?'<b class="ok">실제 결제 중</b>':env==='sandbox'?'<b>테스트 모드</b> · 관리자 계정에만 결제창이 떠요':'<b>결제 꺼짐</b> · 학생에게는 "질문하기로 알려 주세요"가 보여요';
@@ -2908,8 +2947,8 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-ofy],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
-  if(el.dataset.ofy){ofClick();return;}
+  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofc],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofc){ofClick(el);return;}
   if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
