@@ -1195,7 +1195,7 @@ div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;
 .tabs .tshort{display:none}
 .rail,.mscr{display:none}
 @media (max-width:760px){
-  .rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:10px;top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom));width:56px;padding:8px 0;z-index:6}
+  .rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:10px;top:calc(12px + env(safe-area-inset-top));bottom:auto;width:56px;padding:8px 0 14px;z-index:6} /* 2026-12-24 율미: 기둥은 아이콘까지만, 아래로 길게 내리지 않음 */
   .rail .rbg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
   .rail .rbg path{fill:#3F3129}
   .rail a,.rail button{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#E9DCCB}
@@ -1620,7 +1620,7 @@ function railSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RAILI[
 function navOpen(on){var d=document.documentElement;d.classList.toggle('mnav',!!on);var b=document.querySelector('.rail .rmenu');if(b)b.setAttribute('aria-expanded',on?'true':'false');}
 function railNav(route){var ai=-1,pop=route!==railNav._r;railNav._r=route;
   var items=NAV.map(function(n,i){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons')||(route==='books'&&n[0]==='lessons');if(on)ai=i;return '<a class="'+(on?'on'+(pop?' pop':''):'')+'" href="#/'+n[0]+'" aria-label="'+esc(t(n[1]))+'"'+(on?' aria-current="page"':'')+'>'+railSvg(n[0])+'</a>';}).join('');
-  var H=RAILH||Math.max(200,(window.innerHeight||700)-24),W=56;
+  var H=RAILH||320,W=56;
   setTimeout(railShape,0);
   return '<nav class="rail" aria-label="menu"><svg class="rbg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+railPath(W,H,ai<0?null:91+48*ai)+'"/></svg><button class="rmenu" data-act="mnav" aria-label="'+(lang==='ko'?'메뉴 열기':'Abrir menú')+'" aria-expanded="false">'+railSvg('menu')+'</button>'+items+'</nav>';}
 function shell(route,inner){
