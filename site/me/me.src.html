@@ -1193,6 +1193,31 @@ div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;
   .tabs .tlong{display:none}.tabs .tshort{display:inline!important}
 }
 .tabs .tshort{display:none}
+.rail,.mscr{display:none}
+@media (max-width:760px){
+  .rail{display:flex;flex-direction:column;align-items:center;gap:2px;position:fixed;left:0;top:0;bottom:0;width:60px;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));background:var(--side);border-right:1px solid var(--line);z-index:6}
+  .rail a,.rail button{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:var(--mute)}
+  .rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rail .rmenu{margin-bottom:10px;color:var(--ink)}
+  .rail a.on{color:var(--ink);background:#fff}
+  .rail a.on::before{content:'';position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--yel)}
+  .rail a:active,.rail button:active{opacity:.6}
+  .main{padding:0 16px 40px 76px}
+  .hfc{margin:0 -16px 0 0!important;padding:0 16px 4px 0!important}
+  .tabs{display:none!important}
+  .sb{display:flex;position:fixed;left:0;top:0;bottom:0;height:auto;width:min(272px,82vw);padding:calc(22px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)) 26px;overflow-y:auto;z-index:8;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s}
+  .sb .nv{padding:12px 0;font-size:15px}
+  .mscr{display:block;position:fixed;inset:0;background:rgba(63,49,41,.28);z-index:7;opacity:0;pointer-events:none;transition:opacity .28s ease}
+  html.mnav .sb{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+  html.mnav .mscr{opacity:1;pointer-events:auto}
+  html.mnav body{overflow:hidden}
+}
+body.fsm .rail,body.fsm .mscr{display:none!important}
+body.fsm .main{padding:0!important}
+body:has(.aibg.dark) .rail{background:rgba(30,27,63,.92);border-color:rgba(255,255,255,.12)}
+body:has(.aibg.dark) .rail a,body:has(.aibg.dark) .rail button{color:#F3EEDC}
+body:has(.aibg.dark) .rail a.on{background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.sb,.mscr{transition:none!important}}
 .desk.mob .mtabs .mvb1{margin-left:auto}
 .desk.mob .dwin:not([data-k="v"]){height:min(62vh,560px)!important;min-height:300px}
 .ax-lcol{display:flex;flex-direction:column;gap:20px;min-width:0}.ax-lcol .ax-hero{position:static}
@@ -1581,6 +1606,9 @@ function needOnboard(){return S&&S.ai&&!S.ai.picked;}
 function saveAI(id,cb){rpc('web_set_ai',{p_ai:id}).then(function(r){if(r&&r.ok===false){toast(t('aiShop',{n:aiOf(id).price}));return;}if(r&&r.ai){S.ai={ai:r.ai,owned:r.owned,picked:r.picked};}cb&&cb();}).catch(function(){toast(t('netErr'));});}
 function savePlan(p,cb){rpc('web_plan_set',{p:p}).then(function(r){if(r)S.plan=r;cb&&cb();}).catch(function(){toast(t('netErr'));});}
 
+var RAILI={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',home:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',lessons:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',ai:'<path d="M12 4l1.8 4.6L18.5 10l-4.7 1.6L12 16l-1.8-4.4L5.5 10l4.7-1.4z"/><path d="M18 16l.7 1.6 1.6.6-1.6.6L18 20.4l-.7-1.6-1.6-.6 1.6-.6z"/>',billing:'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 14.5h4"/>',help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 16.6v.1"/>'};
+function railSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RAILI[k]+'</svg>';}
+function navOpen(on){var d=document.documentElement;d.classList.toggle('mnav',!!on);var b=document.querySelector('.rail .rmenu');if(b)b.setAttribute('aria-expanded',on?'true':'false');}
 function shell(route,inner){
   var lv=curLevel(),end=endOf(lv),m=mine();
   var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+t(n[1])+'</a>';}).join('');
@@ -1590,7 +1618,9 @@ function shell(route,inner){
    lvRing(lv)+
    '<nav>'+nav+'</nav><div class="ft"><a class="lk sbapp'+(route==='app'?' on':'')+'" href="#/app">'+(lang==='ko'?'앱 받기':'Descargar la app')+'</a>'+langs+'<span>'+esc(S.email||'')+'</span>'+(S.admin?'<a class="lk adgo'+(route==='admin'?' on':'')+'" href="#/admin">'+t('admin')+' →</a>':'')+'<button class="lk" data-act="logout" style="text-align:left">'+t('logout')+'</button></div></aside>'+
    '<main class="main'+(route==='lessons'?' rmain':'')+'"><div class="mtop"><div><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a><p class="mlv">'+(m.length?esc(lvName(lv))+(end?' · '+t('daysLeft',{d:daysTo(end)}):''):t('noLevel'))+'</p></div>'+langs+'</div><div class="wrap">'+inner+'</div></main>'+
-   '<nav class="tabs" aria-label="menu">'+tabs+'</nav></div>';
+   '<nav class="tabs" aria-label="menu">'+tabs+'</nav>'+
+   '<nav class="rail" aria-label="menu"><button class="rmenu" data-act="mnav" aria-label="'+(lang==='ko'?'메뉴 열기':'Abrir menú')+'" aria-expanded="false">'+railSvg('menu')+'</button>'+NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons')||(route==='books'&&n[0]==='lessons');return '<a class="'+(on?'on':'')+'" href="#/'+n[0]+'" aria-label="'+esc(t(n[1]))+'"'+(on?' aria-current="page"':'')+'>'+railSvg(n[0])+'</a>';}).join('')+'</nav>'+
+   '<div class="mscr" data-act="mclose" aria-hidden="true"></div></div>';
 }
 var IMG='/_me/img/';
 var BOOK={'LH-1':17,'LH-2':10,'LH-3':10,'LH-4':10};  /* 교재 쪽수 · 미리보기 그림이 있는 강의 */
@@ -3103,7 +3133,9 @@ document.addEventListener('click',function(e){
   if(el.dataset.min){savePlan({min:+el.dataset.min},function(){route();toast(t('saved'));});return;}
   if(el.dataset.pick!==undefined){if(!el.dataset.pick){S.plan=Object.assign({},S.plan,{pick:null});route();return;}var pk0=el.dataset.pick;savePlan({pick:pk0},function(){HB.anim=true;route();});return;}
   if(el.dataset.act==='login'){login();}
-  else if(el.dataset.act==='logout'){logout();}
+  else if(el.dataset.act==='mnav'){navOpen(!document.documentElement.classList.contains('mnav'));}
+  else if(el.dataset.act==='mclose'){navOpen(false);}
+  else if(el.dataset.act==='logout'){navOpen(false);logout();}
   else if(el.dataset.lang){lang=el.dataset.lang;try{localStorage.setItem(LANGK,lang);}catch(x){}S?route():boot();}
   else if(el.dataset.lv){tabLv=el.dataset.lv;route();}
   else if(el.dataset.pdf){openPdf(el.dataset.pdf,el);}
@@ -3123,6 +3155,13 @@ document.addEventListener('submit',function(e){var f=e.target;
   if(f.dataset.adk){e.preventDefault();var n=parseInt(f.n.value,10),note=f.note.value.trim(),uid=f.dataset.adk;if(!n||!note)return;
     rpc('admin_adjust_carrots',{p_user:uid,p_delta:n,p_note:note}).then(function(){toast('당근을 바꿨어요');adLoad();adLog(uid);}).catch(function(){toast(t('netErr'));});}
 });
+window.addEventListener('hashchange',function(){navOpen(false);});
+document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]'))navOpen(false);});
+(function(){var sx=null,sy=0,op=false,mob=function(){return window.matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('fsm');};
+  document.addEventListener('touchstart',function(e){if(e.touches.length!==1||!mob()){sx=null;return;}var x=e.touches[0].clientX;op=document.documentElement.classList.contains('mnav');if(!op&&x>88){sx=null;return;}sx=x;sy=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchmove',function(e){if(sx===null)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)+6){sx=null;return;}if(!op&&dx>36){sx=null;navOpen(true);}else if(op&&dx<-36){sx=null;navOpen(false);}},{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('mnav'))navOpen(false);});
+})();
 window.addEventListener('hashchange',function(){var d=document.documentElement;d.classList.add('pgnav');route();clearTimeout(route._t);route._t=setTimeout(function(){d.classList.remove('pgnav');},600);});
 
 function load(){
