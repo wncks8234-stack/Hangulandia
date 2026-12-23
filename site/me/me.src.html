@@ -1719,14 +1719,19 @@ function tuneZone(x,y){if(Math.abs(x-.5)<.17&&Math.abs(y-.5)<.17)return 'mid';re
 var TZ={wl:['수다쟁이 응원단장','Animadora parlanchina'],ws:['다정한 단짝','Amiga cariñosa'],cl:['꼼꼼한 교수님','Profesora detallista'],cs:['쿨한 코치','Coach directa'],mid:['균형 잡힌 선생님','Maestra equilibrada']};
 var TST=[['복습형','De repaso'],['기본형','Normal'],['도전형','Retadora']];
 function tuneName(){var z=TZ[tuneZone(TUNE.x,TUNE.y)];return lang==='ko'?z[0]:z[1];}
-function tuneLine(n){var z=tuneZone(TUNE.x,TUNE.y),ko=lang==='ko',L={
-  wl:['또 왔네요, 정말 반가워요! 오늘은 천천히 '+n+'강부터 하고, 끝나면 앱에서 조금 놀아 봐요.','¡Volviste, qué alegría! Hoy vamos con calma: primero la clase '+n+' y después jugamos un rato en la app.'],
-  ws:['안녕! 오늘은 '+n+'강. 할 수 있어요.','¡Hola! Hoy, clase '+n+'. Tú puedes.'],
-  cl:['오늘은 '+n+'강이에요. 교재를 먼저 풀고, 새 단어는 앱에서 한 번 더 복습해서 굳혀요.','Hoy toca la clase '+n+'. Primero el material; luego repasa las palabras nuevas en la app para fijarlas.'],
-  cs:[n+'강. 시작해요.','Clase '+n+'. Empieza.'],
-  mid:['오늘은 '+n+'강을 이어가요. 한 걸음씩 가요.','Hoy seguimos con la clase '+n+'. Paso a paso.']}[z][ko?0:1];
-  var ex=[lc(' 먼저 어제 단어를 5개만 복습해요.',' Antes, repasa 5 palabras de ayer.'),'',lc(' 시간이 남으면 도전 문제도 풀어 봐요.',' Si te sobra tiempo, prueba un reto extra.')][TUNE.st];
-  return L+(TUNE.y<.35?'':ex);}
+/* 2026-12-24 율미: 튜닝 말투 = AI 고유 말투(별빛 해요체 · 비눗방울 반말 퐁! · 반딧불 조용한 별 비유 · 먹물 하오체) × 성격 5가지. {n}=강 번호 */
+var TL={
+ ai_star:{wl:['또 왔네요, 정말 반가워요! 오늘은 천천히 {n}강부터 하고, 끝나면 앱에서 조금 놀아 봐요.','¡Volviste, qué alegría! Hoy vamos con calma: primero la clase {n} y después jugamos un rato en la app.'],ws:['안녕하세요! 오늘은 {n}강. 할 수 있어요.','¡Hola! Hoy, clase {n}. Tú puedes.'],cl:['오늘은 {n}강이에요. 교재를 먼저 풀고, 새 단어는 앱에서 한 번 더 복습해서 굳혀요.','Hoy toca la clase {n}. Primero el material; luego repasa las palabras nuevas en la app.'],cs:['{n}강. 시작해요.','Clase {n}. Empieza.'],mid:['오늘은 {n}강을 이어가요. 한 걸음씩 가요.','Hoy seguimos con la clase {n}. Paso a paso.']},
+ ai_bubble:{wl:['퐁! 또 왔구나, 완전 반가워! 오늘은 {n}강부터 둥실둥실 해 보고, 끝나면 앱에서 같이 놀자!','¡Pop! ¡Volviste, qué emoción! Hoy flotamos con la clase {n} y luego jugamos juntos en la app.'],ws:['퐁! 오늘은 {n}강. 가자!','¡Pop! Hoy, clase {n}. ¡Vamos!'],cl:['오늘은 {n}강이야. 교재 먼저 풀고, 새 단어는 앱에서 한 번 더 톡톡 복습하자.','Hoy es la clase {n}. Primero el material; luego repasamos las palabras nuevas en la app.'],cs:['{n}강. 고고.','Clase {n}. Vamos.'],mid:['퐁! 오늘은 {n}강 이어서 해 보자. 한 방울씩!','¡Pop! Seguimos con la clase {n}. Gota a gota.']},
+ ai_firefly:{wl:['다시 와 줘서 고마워요. 오늘 밤엔 {n}강에 별 하나를 켜고, 다 켜면 앱에서 별자리를 이어 봐요.','Gracias por volver. Esta noche encendemos una estrella con la clase {n}, y luego unimos la constelación en la app.'],ws:['오늘은 {n}강. 별 하나 켜요.','Hoy, clase {n}. Una estrella.'],cl:['오늘은 {n}강이에요. 교재로 별빛을 모으고, 새 단어는 앱에서 한 번 더 비춰 봐요.','Hoy toca la clase {n}. Reúne luz con el material y vuelve a iluminar las palabras nuevas en la app.'],cs:['{n}강.','Clase {n}.'],mid:['오늘은 {n}강을 조용히 이어가요. 별 하나씩.','Hoy seguimos en calma con la clase {n}. Una estrella a la vez.']},
+ ai_ink:{wl:['다시 와 주었구려, 반갑소! 오늘은 {n}강부터 차근차근 하고, 마치면 앱에서 잠시 쉬어 가도 좋소.','¡Qué gusto verle de nuevo! Hoy avance con calma en la clase {n}; al terminar, puede descansar un rato en la app.'],ws:['반갑소. 오늘은 {n}강이오.','Bienvenido. Hoy, clase {n}.'],cl:['오늘은 {n}강이오. 교재를 먼저 풀고, 새 낱말은 앱에서 한 번 더 익히시오.','Hoy corresponde la clase {n}. Primero el material; luego repase las palabras nuevas en la app.'],cs:['{n}강. 시작하시오.','Clase {n}. Comience.'],mid:['오늘은 {n}강을 이어 가오. 한 획씩.','Hoy seguimos con la clase {n}. Trazo a trazo.']}};
+var TLX={ai_star:[['먼저 어제 단어를 5개만 복습해요.','Antes, repasa 5 palabras de ayer.'],['시간이 남으면 도전 문제도 풀어 봐요.','Si te sobra tiempo, prueba un reto extra.']],
+ ai_bubble:[['먼저 어제 단어 5개 퐁퐁 복습!','¡Antes, 5 palabras de ayer, pop pop!'],['남으면 도전 퀴즈도 한 판 하자!','¡Si sobra tiempo, un reto de quiz!']],
+ ai_firefly:[['먼저 어제 켠 단어 5개를 다시 비춰 봐요.','Antes, vuelve a iluminar 5 palabras de ayer.'],['남은 시간엔 도전 별도 하나 켜 봐요.','Con el tiempo que sobre, enciende una estrella de reto.']],
+ ai_ink:[['먼저 어제 낱말 다섯을 다시 익히시오.','Antes, repase 5 palabras de ayer.'],['틈이 나면 도전 문제도 풀어 보시오.','Si le sobra tiempo, intente un reto.']]};
+function tuneLine(n){var z=tuneZone(TUNE.x,TUNE.y),ko=lang==='ko',id=myAI().id,T=TL[id]||TL.ai_star,X=TLX[id]||TLX.ai_star;
+  var L=T[z][ko?0:1].split('{n}').join(n),ex=TUNE.st===0?X[0][ko?0:1]:TUNE.st===2?X[1][ko?0:1]:'';
+  return L+(TUNE.y<.35||!ex?'':' '+ex);}
 /* AI 4개마다 냉정↔따뜻 색이 달라요 */
 var TPAL={ai_star:{g:[[127,178,255],[255,150,110]],m0:[[200,205,255],[255,215,180]],m1:[[190,215,255],[255,200,220]]},
  ai_bubble:{g:[[140,185,255],[235,140,220]],m0:[[205,220,255],[240,210,255]],m1:[[190,235,255],[255,205,235]]},
