@@ -813,6 +813,14 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
 .tqo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .tqo button{border:1px solid var(--line2);background:#fff;border-radius:14px;padding:16px;font-size:19px;text-align:left;min-height:60px;color:var(--ink)}
 @media (hover:hover){.tqo button:hover{border-color:var(--ink)}}.tqo button.on{background:var(--yel2);border-color:var(--yel)}
+.upc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;max-width:760px}.upo{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.upo>small{font-size:12px;font-weight:700;color:var(--sub)}.upo>b{font-size:18px}.upb{margin:4px 0}
+@media (max-width:640px){.upc{grid-template-columns:1fr}}
+.exn{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.exn [aria-disabled=true]{opacity:.5}
+.bkn{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:520px}.bkn small{color:var(--sub);font-size:12px}.bkn b{font-size:17px}.bkw{color:#9A4B2F;font-size:14px;line-height:1.55;max-width:560px}
+.bkd{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.bkd button{flex:none;border:1px solid var(--line2);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;display:flex;flex-direction:column;align-items:center;min-width:72px}.bkd button small{font-size:11px;color:var(--sub)}.bkd button[aria-selected=true]{background:var(--yel2);border-color:var(--yel);font-weight:700}
+.bkt{display:flex;flex-wrap:wrap;gap:8px}.bkt .chip{color:var(--ink)}.bkt .chip.on{background:var(--yel2);border-color:var(--yel);font-weight:700;color:var(--ink)}.bkg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.cert{max-width:560px;margin:10px auto;border:2px solid var(--ink);border-radius:20px;padding:30px 24px;text-align:center;background:#FFFBF3}.cert small{color:var(--sub);letter-spacing:.08em}.cert h1{font-size:34px;margin:6px 0 10px}.certi{width:72px;height:72px}.certn{font-size:24px;font-weight:700;margin:14px 0 6px}.certs{font-size:22px;margin-top:18px}
+.ivd{font-size:14px;margin:16px 0 4px}
 .tres{max-width:640px}.tres small{display:block;color:var(--sub);font-size:13px;margin-top:8px}.tri{width:64px;height:64px}
 .tres .tbl{max-width:420px;margin:14px 0}.trb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
 .appseed{font-size:13px;line-height:1.55;color:var(--ink);background:var(--grn2);border-radius:10px;padding:8px 12px;margin:10px 0}
@@ -995,6 +1003,14 @@ function demoRpc(n,b){
   if(n==='web_plan_set'){var q=b.p||{},P=Object.assign({},DEMO_ST.plan);if(q.goal)P.goal=q.goal;if(q.min)P.min=q.min;if(q.pick)P.pick={d:localISO(new Date()).replace(/-/g,''),v:q.pick};DEMO_ST.plan=P;return Promise.resolve(P);}
   if(n==='level_test_submit'){var K=[1,2,3,1,0,1,3,1,0,0,3,1,2,2,0,2,2,3,2,0,1,1,1,1,2],h=0,l2=0,g2=0,w=[];b.p_answers.forEach(function(x,i){if(x===K[i]){if(i<6)h++;else if(i<13)l2++;else g2++;}else w.push(i+1);});
     var v=h===6&&l2>=5?'SS':'LH';DEMO_ST.test={level:v,best:v};return Promise.resolve({level:v,best:v,h:h,l:l2,g:g2,wrong:w});}
+  /* 데모: 올라가기 · 시험 · 면담 (?demo=1&ssdone=1) */
+  if(n==='levelup_state'){var sd=/[?&]ssdone=1/.test(location.search);DEMO_ST.lu=DEMO_ST.lu||{SS_UP:{done:sd,last:null,wait:false,tries:0},GE_FIN:{done:false,last:null,wait:false,tries:0},certs:{},iv:{used:0,max:2,late:0,booked:null,results:[]}};return Promise.resolve(JSON.parse(JSON.stringify(DEMO_ST.lu)));}
+  if(n==='exam_start'){var tot=b.p_kind==='SS_UP'?24:32,qs=[];for(var qi=0;qi<tot;qi++)qs.push({ch:Math.floor(qi/(tot/8))+1,ask:['빈칸에 알맞은 것은?','¿Qué va en el hueco?'],stem:'저는 학생 ___ .',hint:'Soy estudiante.',op:['이에요','예요','을 해요']});return Promise.resolve({ok:true,id:7,total:tot,need:b.p_kind==='SS_UP'?20:28,qs:qs});}
+  if(n==='exam_submit'){var sc=b.p_answers.filter(function(x){return x===0;}).length,nd=b.p_answers.length===24?20:28,ok=sc>=nd,lu=DEMO_ST.lu;if(ok)lu.certs[nd===20?'SS':'GE']={at:new Date().toISOString(),via:'exam'};else lu[nd===20?'SS_UP':'GE_FIN'].wait=true;return Promise.resolve({ok:true,score:sc,total:b.p_answers.length,need:nd,passed:ok,wrong:b.p_answers.map(function(x,i){return x===0?0:i+1;}).filter(Boolean)});}
+  if(n==='iv_open_slots'){var out=[],base=new Date();base.setMinutes(0,0,0);[2,2,3,5].forEach(function(dd,k){[0,15,30].forEach(function(mm){var d=new Date(base.getTime()+dd*86400000);d.setHours(10+k,mm);out.push({id:dd*100+k*10+mm/15,at:d.toISOString(),min:15});});});return Promise.resolve(out);}
+  if(n==='iv_book'){DEMO_ST.lu.iv.booked={id:b.p_slot,at:new Date(Date.now()+2*86400000).toISOString(),min:15,meet:null};return Promise.resolve({ok:true});}
+  if(n==='iv_cancel'){DEMO_ST.lu.iv.booked=null;return Promise.resolve({ok:true});}
+  if(n==='admin_iv_list'){var d0=new Date(Date.now()+86400000);return Promise.resolve({meet:'https://meet.google.com/abc-defg-hij',slots:[{id:1,at:d0.toISOString(),min:15,user:'u1',email:'sofia@example.com',name:'Sofía',used:0,late:1},{id:2,at:new Date(d0.getTime()+900000).toISOString(),min:15}]});}
   if(n==='web_play')return Promise.resolve({ok:false,why:'not_ready'});
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
   if(n==='admin_pay_list'){var d=new Date();return Promise.resolve([{at:d.toISOString(),level:'LH',status:'active',amount:9,currency:'USD',env:'sandbox',ends_at:new Date(Date.now()+31*86400000).toISOString(),email:'sofia@example.com'}]);}
@@ -1196,7 +1212,7 @@ function ago(iso){if(!iso)return t('never');var d=Math.floor((Date.now()-new Dat
 function celebrate(l){
   var nx=NEXT[l];
   return '<div class="cele">'+img('yoolmi-smile','','cy')+img('tosuni-wave','','ct')+'<div><small>'+esc(lvName(l))+'</small><b class="hand">'+t('celeT',{l:lvName(l)})+'</b><p>'+t('celeP')+'</p>'+
-    (nx?'<p class="cl">'+(mine().some(function(x){return x.level===nx;})?'<a class="pill" href="#/lesson/'+nx+'-1">'+t('celeGo',{l:lvName(nx)})+'</a>':'<a class="pill" href="#/lesson/'+nx+'-1">'+t('celeFree',{l:lvName(nx)})+'</a> <a class="lk" href="#/billing">'+t('seePrice')+'</a>')+'</p>':'')+'</div></div>';
+    ((l==='SS'||l==='GE')?luCard(l):nx?'<p class="cl">'+(mine().some(function(x){return x.level===nx;})?'<a class="pill" href="#/lesson/'+nx+'-1">'+t('celeGo',{l:lvName(nx)})+'</a>':'<a class="pill" href="#/lesson/'+nx+'-1">'+t('celeFree',{l:lvName(nx)})+'</a> <a class="lk" href="#/billing">'+t('seePrice')+'</a>')+'</p>':'')+'</div></div>';
 }
 /* 2026-12-22 율미 결정(홈 시안 A + AI 먼저): 그날 처음엔 AI가 진도를 알려 주고 오늘 양을 물음 → 고르면 홈이 차례로 짜임 */
 var HB={anim:false};
@@ -1576,7 +1592,7 @@ function vBilling(){
   h+='<h2 class="st">'+t('pkT')+'</h2><p class="sm" style="margin:0 0 4px">'+t('pkP')+'</p><p class="sm" style="margin:0 0 4px">'+tl+'</p><div class="price">'+['LH','SS','GE'].map(function(l){
     var own=m.some(function(p){return p.level===l;}),n=lessonsOf(l).length,ok=canBuy(l);
     var act=own?'<span class="mine">'+t('have')+'</span>':ok?'<button class="pill" data-buy="'+l+'">'+t('buyNow')+'</button><p class="buymsg" id="buy-'+l+'" role="status" hidden></p>'
-      :l==='GE'?'<p class="lockt">'+t('lockGE')+'</p><p class="sm">'+t('lockGEP')+'</p>'
+      :l==='GE'?'<p class="lockt">'+t('lockGE')+'</p>'+(LU&&LU.SS_UP&&LU.SS_UP.done?'<a class="pill pill2" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a>':(luLoad(),''))+'<p class="sm">'+t('lockGEP')+'</p>'
       :ts&&ts.best==='SS'?'<p class="lockt">'+t('lockSS')+'</p><a class="pill pill2" href="'+waSSLink()+'" target="_blank" rel="noopener">'+t('waSS')+'</a><p class="sm">'+t('lockSSP')+'</p>'
       :'<p class="lockt">'+t('lockT')+'</p><a class="pill pill2" href="#/test" data-tr="1">'+t('testGo')+'</a><p class="sm">'+t('lockP')+'</p>';
     return '<div'+(ok||own?'':' class="locked"')+'>'+lvIcon(l,'pri')+'<span class="lv" style="background:'+LV[l].c+'">'+lvName(l)+'</span><div class="amt hand" data-amt="'+l+'">'+priceHtml(l,1)+'</div><p>'+(ko?n+'강 · PDF · 앱 · '+PMON[l]+'개월':n+' clases · PDF · App · '+PMON[l]+(PMON[l]>1?' meses':' mes'))+'<br>'+t('what'+l)+'</p>'+(l!=='LH'?'<p class="appseed">'+t('appSeed')+'</p>':'')+act+'</div>';}).join('')+'</div>';
@@ -1603,7 +1619,8 @@ function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
 function vAdmin(){
   if(!S.admin)return shell('admin','<h1 class="hi hand">관리자 화면</h1><p class="prose">관리자 계정만 들어올 수 있어요.</p>');
   if(AD.list===null&&!AD.busy&&!AD.err)adLoad();
-  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button></div>';
+  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button></div>';
+  if(AD.tab==='iv')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdIv());
   if(AD.tab==='pay')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdPay());
   var L=AD.list||[],paid=L.filter(function(x){return !x.staff&&LVS.some(function(l){return adOpen(x,l);});}).length;
   var h='<h1 class="hi hand">관리자 화면</h1>'+tabs+'<p class="sm" style="margin:0 0 16px">학생 '+L.length+'명 · 이용 중 '+paid+'명 (운영자 계정 빼고)</p>'+
@@ -2088,18 +2105,156 @@ function vHelp(){
   return shell('help',h);
 }
 
+/* ---------- 새싹 → 꽃잎 올라가기 · 꽃잎 수료 · 면담 예약 · 수료증 (2026-12-23 율미 결정) ----------
+   새싹 강의 8개를 다 들으면 학생이 고름: A 레벨 확인 면담(무료 · 15분 · 선착순 예약, 기회 2번) / B 시험지(24문제 중 20개, 다음 날 다시).
+   꽃잎 강의 8개를 다 들으면 꽃잎 수료 시험(32문제 중 28개, 다음 날 다시). 채점은 서버. 합격하면 수료증(학생 공간에만). */
+var LU=null,LUB=false,EX={kind:null,d:null,a:[],i:0,res:null,busy:false,err:''},BK={slots:null,day:null,pick:null,busy:false};
+function luLoad(force){if(LUB||(LU&&!force))return;LUB=true;rpc('levelup_state').then(function(r){LU=r||{};LUB=false;route();}).catch(function(){LUB=false;LU=LU||{};});}
+function luCert(l){return LU&&LU.certs&&LU.certs[l];}
+function lc(ko,es){return lang==='ko'?ko:es;}
+function dtLocal(iso,opt){try{return new Date(iso).toLocaleString(lang==='ko'?'ko-KR':'es',opt||{weekday:'short',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+function tmLocal(iso){try{return new Date(iso).toLocaleTimeString(lang==='ko'?'ko-KR':'es',{hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+function dayKey(iso){var d=new Date(iso);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+/* 홈 축하 카드 아래: 올라가기 · 수료 안내 */
+function luCard(l){
+  if(l!=='SS'&&l!=='GE')return '';
+  if(!LU){luLoad();return '';}
+  var c=luCert(l);
+  if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 수료증 보기','Ver mi certificado de '+lvName(l))+'</a>'+(l==='SS'?' <a class="lk" href="#/billing">'+lc('꽃잎 결제하러 가기','Pagar Pétalo')+' →</a>':'')+'</p>';
+  return l==='SS'?'<p class="cl"><a class="pill" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+lc('면담이나 시험지 중에서 골라요.','Elige una charla con Yoolmi o un examen.')+'</p>'
+    :'<p class="cl"><a class="pill" href="#/exam/GE_FIN">'+lc('꽃잎 수료 시험 보기','Hacer el examen final de Pétalo')+'</a></p>';
+}
+function vUp(){
+  if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
+  var ko=lang==='ko',s=LU.SS_UP||{},iv=LU.iv||{},left=Math.max(0,(iv.max||2)-(iv.used||0)),h='<h1 class="hi hand">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</h1>';
+  if(luCert('SS'))return shell('home',h+'<p class="prose">'+lc('이미 새싹을 수료했어요!','¡Ya terminaste Brote!')+'</p><p><a class="pill" href="#/cert/SS">'+lc('수료증 보기','Ver certificado')+'</a></p>');
+  if(!s.done&&!S.admin)return shell('home',h+'<p class="prose">'+lc('새싹 강의 8개를 다 들으면 올라갈 수 있어요.','Puedes subir cuando termines las 8 clases de Brote.')+'</p><p><a class="pill" href="#/lessons">'+lc('강의 이어 보기','Seguir con las clases')+'</a></p>');
+  h+='<p class="prose">'+lc('새싹에서 배운 말을 잘 쓸 수 있는지 확인해요. 둘 중 하나를 골라요.','Vamos a ver si usas bien lo que aprendiste en Brote. Elige una de estas dos.')+'</p><div class="upc">';
+  var b=iv.booked;
+  h+='<section class="upo"><small>A</small><b>'+lc('레벨 확인 면담','Charla con Yoolmi')+'</b><p class="sm">'+lc('율미와 구글 미트로 15분 동안 이야기해요. 무료예요.','15 minutos por Google Meet con Yoolmi. Es gratis.')+'</p>'+
+    (b?'<p class="upb"><b>'+esc(dtLocal(b.at))+'</b><br><span class="sm">'+lc('예약했어요','Reservado')+'</span></p><a class="pill pill2" href="#/book">'+lc('예약 보기 · 바꾸기','Ver o cambiar')+'</a>'
+      :left>0?'<a class="pill" href="#/book">'+lc('시간 고르기','Elegir horario')+'</a>':'<p class="sm">'+lc('면담 기회를 모두 썼어요. 시험지로 올라갈 수 있어요.','Ya usaste tus charlas. Puedes subir con el examen.')+'</p>')+
+    '<p class="sm">'+lc('남은 기회 '+left+'번 / 2번','Te quedan '+left+' de 2')+'</p></section>';
+  h+='<section class="upo"><small>B</small><b>'+lc('시험지','Examen')+'</b><p class="sm">'+lc('24문제 중 20개 이상 맞히면 합격이에요. 떨어지면 다음 날 다시 볼 수 있어요.','Apruebas con 20 de 24. Si no, puedes repetirlo al día siguiente.')+'</p>'+
+    (s.wait?'<p class="sm"><b>'+lc('내일 다시 볼 수 있어요','Puedes repetirlo mañana')+'</b> · '+lc('지난번 ','Última vez: ')+(s.last?s.last.score+' / '+s.last.total:'')+'</p>':'<a class="pill" href="#/exam/SS_UP">'+(s.last&&s.last.open?lc('이어서 풀기','Continuar'):lc('시험 보기','Hacer el examen'))+'</a>')+'</section></div>';
+  h+='<p class="sm" style="margin-top:14px">'+lc('면담은 레벨을 확인하는 무료 시간이에요. 수업이 아니에요.','La charla es un momento gratis para revisar tu nivel; no es una clase.')+' <a class="lk" href="'+waLink(lc('꽃잎 올라가기 문의','Pregunta sobre subir a Pétalo'),'')+'" target="_blank" rel="noopener">'+lc('WhatsApp으로 물어보기','Preguntar por WhatsApp')+' →</a></p>';
+  return shell('home',h);
+}
+/* 시험 */
+function exGo(kind){EX={kind:kind,d:null,a:[],i:0,res:null,busy:true,err:''};
+  rpc('exam_start',{p_kind:kind}).then(function(r){EX.busy=false;if(!r||!r.ok){EX.err=(r&&r.why)||'x';route();return;}
+    EX.d=r;try{var sv=JSON.parse(localStorage.getItem('yoolmi-exam-'+r.id)||'null');if(sv&&sv.length===r.total){EX.a=sv;EX.i=Math.min(r.total-1,sv.filter(function(x){return x!=null;}).length);}}catch(e){}
+    route();}).catch(function(){EX.busy=false;EX.err='net';route();});}
+function vExam(kind){
+  var ko=lang==='ko',isUp=kind==='SS_UP',name=isUp?lc('새싹 → 꽃잎 시험','Examen Brote → Pétalo'):lc('꽃잎 수료 시험','Examen final de Pétalo'),back=isUp?'#/up':'#/home';
+  if(EX.kind!==kind){exGo(kind);return shell('home','<p class="loading">…</p>');}
+  if(EX.busy)return shell('home','<p class="loading">…</p>');
+  if(EX.res){var r=EX.res,ok=r.passed;
+    return shell('home','<div class="tres">'+img(ok?'tosuni-wave':'yoolmi-smile','','tri')+'<small>'+esc(name)+'</small><h1 class="hi hand">'+(ok?lc('합격이에요!','¡Aprobaste!'):lc('아쉬워요, 내일 다시 해 봐요','Casi. Inténtalo mañana'))+'</h1>'+
+      '<ul class="tbl"><li><span class="t">'+lc('맞힌 문제','Correctas')+'</span><b>'+r.score+' / '+r.total+'</b></li><li><span class="t">'+lc('합격선','Para aprobar')+'</span><b>'+r.need+'</b></li></ul>'+
+      (ok?'<p class="prose">'+(isUp?lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.'):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p><p class="trb"><a class="pill" href="#/cert/'+(isUp?'SS':'GE')+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp?' <a class="lk" href="#/billing">'+lc('꽃잎 결제하러 가기','Pagar Pétalo')+' →</a>':'')+'</p>'
+        :'<p class="prose">'+lc('틀린 문제: ','Falladas: ')+(r.wrong||[]).join(', ')+'</p><p class="sm">'+lc('내일은 다른 문제가 나와요. 틀린 부분의 강의를 한 번 더 보고 오면 좋아요.','Mañana salen otras preguntas. Repasa las clases de lo que fallaste.')+'</p><p class="trb"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>')+'</div>');}
+  if(EX.err){var m={not_done:lc('강의를 다 들어야 볼 수 있어요.','Primero termina todas las clases.'),tomorrow:lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.'),passed:lc('이미 합격했어요!','¡Ya aprobaste!')}[EX.err]||t('netErr');
+    return shell('home','<h1 class="hi hand">'+esc(name)+'</h1><p class="prose">'+esc(m)+'</p><p><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>');}
+  var d=EX.d,i=EX.i,q=d.qs[i],w=Math.round(i/d.total*100),all=EX.a.filter(function(x){return x!=null;}).length;
+  var h='<div class="tq"><div class="tqh"><a class="lk" href="'+back+'">← '+lc('나가기','Salir')+'</a><span class="sm">'+lc(q.ch+'차시','Clase '+q.ch)+' · '+(i+1)+' / '+d.total+'</span></div>'+
+    '<span class="bar"><i style="width:'+w+'%"></i></span>'+
+    '<p class="tqe">'+esc(q.ask[ko?0:1])+'</p>'+(q.stem?'<h1 class="tqk">'+esc(q.stem)+'</h1>':'')+(q.hint?'<p class="tqe">'+esc(q.hint)+'</p>':'')+
+    '<div class="tqo">'+q.op.map(function(o,k){return '<button class="'+(EX.a[i]===k?'on':'')+'" data-xa="'+k+'">'+esc(o)+'</button>';}).join('')+'</div>'+
+    '<p class="exn">'+(i?'<button class="lk" data-xn="-1">← '+lc('이전','Anterior')+'</button>':'<span></span>')+
+    (i<d.total-1?'<button class="lk" data-xn="1">'+lc('다음','Siguiente')+' →</button>':'<button class="pill" data-xs="1"'+(all<d.total?' aria-disabled="true"':'')+'>'+lc('제출하기','Entregar')+' ('+all+'/'+d.total+')</button>')+'</p>'+
+    '<p class="sm">'+lc(d.need+'개 이상 맞히면 합격이에요. 나갔다가 오늘 다시 오면 이어서 풀 수 있어요.','Apruebas con '+d.need+'. Si sales, hoy puedes seguir donde quedaste.')+'</p></div>';
+  return shell('home',h);
+}
+function exAnswer(k){EX.a[EX.i]=k;try{localStorage.setItem('yoolmi-exam-'+EX.d.id,JSON.stringify(EX.a.concat(new Array(Math.max(0,EX.d.total-EX.a.length)).fill(null)).slice(0,EX.d.total)));}catch(e){}
+  if(EX.i<EX.d.total-1)EX.i++;route();}
+function exSubmit(){var d=EX.d,a=[];for(var i=0;i<d.total;i++)a.push(EX.a[i]==null?-1:EX.a[i]);
+  if(a.indexOf(-1)>=0){var f=a.indexOf(-1);EX.i=f;route();toast(lc((f+1)+'번 문제를 아직 안 풀었어요','Te falta la pregunta '+(f+1)));return;}
+  EX.busy=true;route();
+  rpc('exam_submit',{p_id:d.id,p_answers:a}).then(function(r){EX.busy=false;if(!r||!r.ok){EX.err=(r&&r.why)==='closed'?'tomorrow':'x';route();return;}
+    EX.res=r;try{localStorage.removeItem('yoolmi-exam-'+d.id);}catch(e){}LU=null;S.can=S.can||{};if(r.passed&&EX.kind==='SS_UP')S.can.GE=true;route();}).catch(function(){EX.busy=false;toast(t('netErr'));route();});}
+/* 면담 예약 */
+function bkLoad(){BK.busy=true;rpc('iv_open_slots').then(function(r){BK.slots=r||[];BK.busy=false;route();}).catch(function(){BK.slots=[];BK.busy=false;route();});}
+function vBook(){
+  if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
+  if(BK.slots===null&&!BK.busy)bkLoad();
+  var iv=LU.iv||{},b=iv.booked,left=Math.max(0,(iv.max||2)-(iv.used||0)),late=iv.late||0;
+  var h='<p><a class="lk" href="#/up">← '+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><h1 class="hi hand">'+lc('레벨 확인 면담 예약','Reservar la charla con Yoolmi')+'</h1>';
+  if(b){var soon=new Date(b.at).getTime()-Date.now()<86400000;
+    h+='<section class="bkn"><small>'+lc('내 예약','Mi reserva')+'</small><b>'+esc(dtLocal(b.at))+'</b><span class="sm">'+lc('15분 · 구글 미트 · 내 나라 시간','15 min · Google Meet · hora de tu país')+'</span>'+
+      (b.meet?'<a class="pill" href="'+esc(b.meet)+'" target="_blank" rel="noopener">'+lc('구글 미트 들어가기','Entrar a Google Meet')+'</a>':'<span class="sm">'+lc('면담 하루 전부터 여기에 구글 미트 주소가 나와요.','Un día antes aparece aquí el enlace de Google Meet.')+'</span>')+
+      '<button class="lk" data-bkc="1">'+lc('예약 취소하기','Cancelar la reserva')+'</button></section>';
+    if(soon)h+='<p class="bkw">'+(late>=1?lc('지금 바꾸거나 취소하면 면담 기회 1번이 줄어요.','Si cambias o cancelas ahora, pierdes 1 oportunidad de charla.'):lc('면담 24시간 전이 지났어요. 바꾸거나 취소하는 건 한 번만 그냥 넘어가요. 두 번째부터는 면담 기회 1번이 줄어요.','Faltan menos de 24 h. Puedes cambiar o cancelar una vez sin perder nada; desde la segunda, pierdes 1 oportunidad.'))+'</p>';
+  }else if(left<1){return shell('home',h+'<p class="prose">'+lc('면담 기회를 모두 썼어요. 시험지로 올라갈 수 있어요.','Ya usaste tus charlas. Puedes subir con el examen.')+'</p><p><a class="pill" href="#/exam/SS_UP">'+lc('시험 보기','Hacer el examen')+'</a></p>');}
+  h+='<p class="sm">'+lc('남은 기회 '+left+'번 / 2번 · 24시간 전까지는 몇 번이든 바꾸거나 취소할 수 있어요.','Te quedan '+left+' de 2 · Hasta 24 h antes puedes cambiar o cancelar las veces que quieras.')+'</p>';
+  h+='<h2 class="st">'+(b?lc('다른 시간으로 바꾸기','Cambiar a otro horario'):lc('시간 고르기','Elige un horario'))+'</h2>';
+  if(BK.slots===null)h+='<p class="loading">…</p>';
+  else if(!BK.slots.length)h+='<p class="prose">'+lc('지금은 비어 있는 시간이 없어요. 율미가 곧 시간을 더 올려요. 급하면 WhatsApp으로 물어봐 주세요.','Ahora no hay horarios libres. Yoolmi agregará más pronto. Si es urgente, escríbele por WhatsApp.')+'</p>';
+  else{var days={},order=[];BK.slots.forEach(function(s){var k=dayKey(s.at);if(!days[k]){days[k]=[];order.push(k);}days[k].push(s);});
+    if(!BK.day||!days[BK.day])BK.day=order[0];
+    h+='<div class="bkd" role="tablist">'+order.map(function(k){var s=days[k][0];return '<button role="tab" aria-selected="'+(k===BK.day)+'" data-bkd="'+k+'">'+esc(dtLocal(s.at,{weekday:'short',month:'numeric',day:'numeric'}))+'<small>'+days[k].length+'</small></button>';}).join('')+'</div>'+
+      '<div class="bkt">'+days[BK.day].map(function(s){return '<button class="chip'+(BK.pick===s.id?' on':'')+'" data-bks="'+s.id+'">'+esc(tmLocal(s.at))+'</button>';}).join('')+'</div>';
+    if(BK.pick){var ps=BK.slots.filter(function(s){return s.id===BK.pick;})[0];
+      if(ps)h+='<p class="bkg"><b>'+esc(dtLocal(ps.at))+'</b> <button class="pill" data-bkok="'+ps.id+'">'+(b?lc('이 시간으로 바꾸기','Cambiar a este horario'):lc('예약하기','Reservar'))+'</button></p>';}
+    h+='<p class="sm">'+lc('시간은 내 나라(이 기기) 시간으로 보여요.','Los horarios se ven en la hora de tu país (de este dispositivo).')+'</p>';}
+  h+='<p class="sm" style="margin-top:16px">'+lc('맞는 시간이 없거나 궁금한 게 있으면','Si no te sirve ningún horario o tienes dudas,')+' <a class="lk" href="'+waLink(lc('면담 시간 문의','Pregunta sobre la charla'),'')+'" target="_blank" rel="noopener">'+lc('WhatsApp으로 물어보기','escribe por WhatsApp')+' →</a></p>';
+  return shell('home',h);
+}
+function bkBook(id){
+  var iv=(LU&&LU.iv)||{},b=iv.booked,late=b&&new Date(b.at).getTime()-Date.now()<86400000;
+  if(late&&(iv.late||0)>=1&&!confirm(lc('지금 바꾸면 면담 기회 1번이 줄어요. 그래도 바꿀까요?','Si cambias ahora, pierdes 1 oportunidad. ¿Cambiar igual?')))return;
+  rpc('iv_book',{p_slot:id}).then(function(r){
+    if(!r||!r.ok){toast({taken:lc('방금 다른 학생이 예약했어요. 다른 시간을 골라 주세요.','Alguien acaba de reservarlo. Elige otro.'),no_chance:lc('면담 기회를 모두 썼어요.','Ya no te quedan charlas.'),not_done:lc('새싹 강의를 다 들어야 예약할 수 있어요.','Primero termina las clases de Brote.')}[r&&r.why]||t('netErr'));BK.slots=null;BK.pick=null;route();return;}
+    toast(r.penalty?lc('바꿨어요. 면담 기회 1번이 줄었어요.','Listo. Perdiste 1 oportunidad.'):lc('예약했어요!','¡Reservado!'));BK.slots=null;BK.pick=null;LU=null;route();
+  }).catch(function(){toast(t('netErr'));});
+}
+function bkCancel(){
+  var iv=(LU&&LU.iv)||{},b=iv.booked,late=b&&new Date(b.at).getTime()-Date.now()<86400000;
+  if(!confirm(late&&(iv.late||0)>=1?lc('지금 취소하면 면담 기회 1번이 줄어요. 취소할까요?','Si cancelas ahora, pierdes 1 oportunidad. ¿Cancelar?'):lc('예약을 취소할까요?','¿Cancelar la reserva?')))return;
+  rpc('iv_cancel').then(function(r){toast(r&&r.penalty?lc('취소했어요. 면담 기회 1번이 줄었어요.','Cancelada. Perdiste 1 oportunidad.'):lc('취소했어요','Cancelada'));BK.slots=null;LU=null;route();}).catch(function(){toast(t('netErr'));});
+}
+/* 수료증 (학생 공간에만) */
+function vCert(l){
+  if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
+  var c=luCert(l);if(!c)return shell('home','<p class="prose">'+lc('아직 수료증이 없어요.','Todavía no tienes este certificado.')+'</p>');
+  var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
+  return shell('home','<div class="cert"><small>Coreana Yoolmi</small><h1 class="hand">'+lc('수료증','Certificado')+'</h1>'+lvIcon(l,'certi')+
+    '<p class="certn">'+nm+'</p><p>'+(l==='SS'?lc('새싹 레벨을 모두 마쳤어요.','Terminó el nivel Brote.'):lc('꽃잎 레벨까지 모두 마쳤어요.','Terminó el nivel Pétalo.'))+'</p>'+
+    '<p class="sm">'+esc(d)+' · '+(c.via==='interview'?lc('레벨 확인 면담','Charla con Yoolmi'):lc('시험','Examen'))+'</p><p class="certs hand">율미 · Yoolmi</p></div>'+
+    (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 이 수료증으로 들어갈 수 있어요.','Cuando abra Fruto, este certificado te dará acceso.')+'</p>':''));
+}
+/* 관리자: 면담 탭 */
+var IVA={d:null,busy:false,day:'',start:'10:00',n:4};
+function ivaLoad(){IVA.busy=true;rpc('admin_iv_list').then(function(r){IVA.d=r||{slots:[]};IVA.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){IVA.d={slots:[]};IVA.busy=false;});}
+function kst(iso){var d=new Date(new Date(iso).getTime()+9*3600000);return {day:d.toISOString().slice(0,10),t:d.toISOString().slice(11,16)};}
+function vAdIv(){
+  if(!IVA.d&&!IVA.busy)ivaLoad();
+  if(!IVA.day){var td=new Date(Date.now()+9*3600000+86400000);IVA.day=td.toISOString().slice(0,10);}
+  var D=IVA.d,h='<p class="sm" style="margin:0 0 14px">학생이 새싹 강의를 다 들으면 면담 시간을 골라요. 시간은 모두 <b>한국 시간</b>이에요. 15분 칸, 선착순, 학생 기회 2번(24시간 안 두 번째 변경부터 1번 줄어요).</p>';
+  h+='<h2 class="adh">구글 미트 주소</h2><form class="adk" data-ivm="1"><input type="url" name="u" placeholder="https://meet.google.com/..." value="'+esc(D&&D.meet||'')+'" aria-label="구글 미트 주소"><button class="chip" type="submit">저장</button></form><p class="sm">면담 하루 전부터 예약한 학생에게만 보여요.</p>';
+  h+='<h2 class="adh">면담 시간 올리기</h2><form class="adk" data-iva="1"><input type="date" name="d" value="'+IVA.day+'" aria-label="날짜"><input type="time" name="t" value="'+IVA.start+'" step="900" aria-label="시작 시각"><select name="n" aria-label="칸 수">'+[1,2,3,4,6,8,12].map(function(n){return '<option value="'+n+'"'+(n===IVA.n?' selected':'')+'>'+n+'칸 ('+n*15+'분)</option>';}).join('')+'</select><button class="chip" type="submit">올리기</button></form>';
+  h+='<h2 class="adh">앞으로 30일</h2>';
+  if(!D)return h+'<p class="sm">불러오는 중…</p>';
+  if(!D.slots.length)return h+'<p class="sm">올린 시간이 없어요.</p>';
+  var by={},ord=[];D.slots.forEach(function(s){var k=kst(s.at).day;if(!by[k]){by[k]=[];ord.push(k);}by[k].push(s);});
+  h+=ord.map(function(k){return '<h3 class="ivd">'+k+'</h3><ul class="adg">'+by[k].map(function(s){var t2=kst(s.at).t,past=new Date(s.at).getTime()<Date.now();
+    return '<li><span>'+t2+'</span>'+(s.user?'<b>'+esc(s.name||String(s.email||'').split('@')[0])+'</b> '+esc(s.email||'')+' · 기회 '+(2-(s.used||0))+'/2 남음'+(s.late?' · 늦은 변경 '+s.late+'번':''):'<span class="sm">비어 있음</span>')+
+      '<small>'+(s.result?{pass:'합격',fail:'불합격',no_show:'안 옴'}[s.result]:s.user?'<button class="chip" data-ivr="pass" data-ivs="'+s.id+'">합격</button> <button class="chip" data-ivr="fail" data-ivs="'+s.id+'">불합격</button> <button class="chip" data-ivr="no_show" data-ivs="'+s.id+'">안 옴</button>':(past?'':'<button class="lk" data-ivx="'+s.id+'">지우기</button>'))+'</small></li>';}).join('')+'</ul>';}).join('');
+  return h;
+}
+
 /* ---------- router ---------- */
 function route(){
   if(!S)return;
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
-  var v={home:vHome,lessons:function(){return vRoom(BD.id);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin}[parts[0]];
+  var v={home:vHome,lessons:function(){return vRoom(BD.id);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,exam:function(){return vExam(parts[1]==='GE_FIN'?'GE_FIN':'SS_UP');},cert:function(){return vCert(parts[1]==='GE'?'GE':'SS');}}[parts[0]];
   $root.innerHTML=needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
@@ -2108,7 +2263,17 @@ document.addEventListener('click',function(e){
   if(el.dataset.chy){CH.log.push({me:1,txt:t('chYes')},{bot:1,ok:1});route();chScroll();return;}
   if(el.dataset.chn){CH.log.push({me:1,txt:t('chNo')},{bot:1,hand:1,topic:chQ(el.dataset.chn)});route();chScroll();return;}
   if(el.dataset.chr){CH.log=[];route();return;}
-  if(el.dataset.adtab){AD.tab=el.dataset.adtab;if(AD.tab==='pay')AD.pay=null;route();return;}
+  if(el.dataset.adtab){AD.tab=el.dataset.adtab;if(AD.tab==='pay')AD.pay=null;if(AD.tab==='iv')IVA.d=null;route();return;}
+  if(el.dataset.xa){exAnswer(+el.dataset.xa);return;}
+  if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
+  if(el.dataset.xs){exSubmit();return;}
+  if(el.dataset.bkd){BK.day=el.dataset.bkd;BK.pick=null;route();return;}
+  if(el.dataset.bks){BK.pick=+el.dataset.bks;route();var g=document.querySelector('.bkg');if(g)g.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+  if(el.dataset.bkok){bkBook(+el.dataset.bkok);return;}
+  if(el.dataset.bkc){bkCancel();return;}
+  if(el.dataset.ivr){var rs=el.dataset.ivr;if(!confirm({pass:'합격으로 기록할까요? 학생에게 새싹 수료증이 생기고 꽃잎이 열려요.',fail:'불합격으로 기록할까요? 학생 면담 기회가 1번 줄어요.',no_show:'안 옴으로 기록할까요? 학생 면담 기회가 1번 줄어요.'}[rs]))return;
+    rpc('admin_iv_result',{p_slot:+el.dataset.ivs,p_result:rs}).then(function(){toast('기록했어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
+  if(el.dataset.ivx){rpc('admin_iv_del',{p_slot:+el.dataset.ivx}).then(function(r){toast(r&&r.ok?'지웠어요':'예약된 칸은 지울 수 없어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(el.dataset.adul){adUnlock(AD.sel,el.dataset.adul,el.dataset.adon==='1');return;}
   if(el.dataset.ads){AD.sel=AD.sel===el.dataset.ads?null:el.dataset.ads;AD.close=null;if(AD.sel)adLog(AD.sel);route();return;}
   if(el.dataset.adclose){AD.close=AD.sel+el.dataset.adclose;route();return;}
@@ -2132,6 +2297,10 @@ document.addEventListener('click',function(e){
   else if(el.dataset.buy){buy(el.dataset.buy);}
 });
 document.addEventListener('submit',function(e){var f=e.target;
+  if(f.dataset&&f.dataset.iva){e.preventDefault();IVA.day=f.d.value;IVA.start=f.t.value;IVA.n=+f.n.value;
+    rpc('admin_iv_add',{p_day:f.d.value,p_start:f.t.value,p_count:+f.n.value,p_minutes:15}).then(function(r){toast((r&&r.added||0)+'칸 올렸어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
+  if(f.dataset&&f.dataset.ivm){e.preventDefault();var u=f.u.value.trim()||null;
+    rpc('admin_iv_meet',{p_url:u}).then(function(r){toast(r&&r.ok?'저장했어요':'구글 미트 주소(https://meet.google.com/…)를 넣어 주세요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(f.dataset.chf){e.preventDefault();var q=f.q.value.trim();if(!q)return;chSay(chMatch(q),q);return;}
   if(f.dataset.gf){e.preventDefault();giftBuy(f.to.value);return;}
   if(f.dataset.adq!==undefined){e.preventDefault();AD.q=f.q.value.trim();AD.sel=null;adLoad();return;}
