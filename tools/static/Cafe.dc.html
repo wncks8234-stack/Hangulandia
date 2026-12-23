@@ -861,6 +861,12 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .dbtn .gp{margin:0}
 #cafe .dskip{position:absolute;right:14px;top:14px;z-index:20;border:0;border-radius:99px;background:rgba(255,255,255,.85);color:#8A6A50;font:inherit;font-weight:800;font-size:13px;padding:7px 14px;cursor:pointer}
 
+#cafe .dbx2 img.stk{position:absolute;left:50%;top:60%;width:34%;height:auto;transform:translate(-50%,-50%) rotate(-6deg);transition:opacity .2s}
+#cafe .dbx2.drop{animation-name:dlcap!important}
+@keyframes dlcap{0%{opacity:1;transform:translateY(-170%) rotate(-120deg)}62%{opacity:1;transform:translateY(0) rotate(12deg) scale(1.06,.92)}78%{transform:translateY(-9%) rotate(-7deg)}90%{transform:translateY(0) rotate(3deg)}100%{opacity:1;transform:none}}
+#cafe .dbx2.open img.o{height:117%}
+#cafe .dbx2.open img.stk{top:74%}
+
 
 
 #lab{width:390px;height:844px;border-radius:32px;overflow:hidden;position:relative;background:#FBF3E7;user-select:none}
@@ -2903,7 +2909,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
     ① 문 앞: 종 '띠리링', 문이 열리며 빛 ② 오리 우체부가 빛 속에서 화면 쪽으로 뛰어옴 ③ 탁자 위에 상자 '쿵'(모양 = 뽑기 종류)
     ④ 톡톡 세 번(포장 = 등급) ⑤ 반응: 보통 조용 · 희귀 소곤소곤 · 특별 박수. 건너뛰기 → ④. 5번 뽑기는 상자 5개가 한 번에, 세 번 톡톡이면 다 같이 열림 */
  const DLBX={small:'small',furn:'furn',room:'room',cloth:'cloth',bg:'small'};
- const DLH={small:36,furn:44,room:24,cloth:27};
+ const DLH={small:27,furn:40,room:33,cloth:33};/* 12/23 사장님: 상자 대신 캡슐(색 = 등급), 크기 + 스티커 = 뽑기 종류 */
  function gAnim(i,cnt){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}const P=m.p*cnt;if(gPull.busy||S.open)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
   gPull.busy=1;gac();S.coins-=P;hud();bumpCoin();const out=[];let back=0;
   for(let n=0;n<cnt;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup,bk:dup?Math.floor(m.p/2):0})}
@@ -2912,7 +2918,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
   const o=gOv();o.classList.add('dla');o.innerHTML=`<div class="dlw">
    <div class="dls s1"><img class="bgc" src="media/cf-dl-door-closed.webp" alt=""><img class="bgo" src="media/cf-dl-door-open.webp" alt=""><i class="dlray"></i><img class="dduck" src="media/cf-dl-duck-r1.webp" alt=""></div>
    <div class="dls s3"><img class="bgt" src="media/cf-dl-table.webp" alt=""><i class="dlglow"></i><div class="dcl l"></div><div class="dcl r"></div><div class="dconf"></div>
-    <div class="dbxs n${out.length}">${out.map((x,n)=>`<div class="dbx2 t-${bt}" style="--h:${out.length>1?Math.round(DLH[bt]*(bt==='room'||bt==='cloth'?.5:.6)):DLH[bt]}%;--d:${n*.12}s"><img class="c" src="media/cf-dl-box-${bt}-${x.g}.webp" alt=""><img class="o" src="media/cf-dl-box-${bt}-${x.g}-o.webp" alt=""><i class="dust"></i></div>`).join('')}</div>
+    <div class="dbxs n${out.length}">${out.map((x,n)=>`<div class="dbx2 t-${bt}" style="--h:${out.length>1?Math.round(DLH[bt]*.6):DLH[bt]}%;--d:${n*.12}s"><img class="c" src="media/cf-dl-cap-${x.g}.webp" alt=""><img class="o" src="media/cf-dl-cap-${x.g}-o.webp" alt=""><img class="stk" src="media/cf-dl-stk-${bt}.webp" alt=""><i class="dust"></i></div>`).join('')}</div>
     <img class="dwave" src="media/cf-dl-duck-wave.webp" alt=""><div class="dhint"></div><div class="dcard"></div><div class="dbtn"></div></div>
    <button class="dskip">${ko?'건너뛰기':'Saltar'} ›</button></div>`;
   const w=o.querySelector('.dlw'),s1=w.querySelector('.s1'),s3=w.querySelector('.s3'),duck=w.querySelector('.dduck'),skipB=w.querySelector('.dskip'),hint=s3.querySelector('.dhint'),card=s3.querySelector('.dcard'),btn=s3.querySelector('.dbtn');
