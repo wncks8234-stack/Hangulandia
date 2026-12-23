@@ -2655,7 +2655,7 @@ function lsHead(l){setTimeout(function(){var tb=document.querySelector('.dtabs')
    유료 학생만. 앱 단어 탐험에서 열린 만큼(앱과 같은 규칙: 졸업 · 숙제 · 그림책 · 1장). 그림 · 뜻 · 발음 · 예문 · 따라 쓰기를 넣고 빼고, 표 / 카드 모양. 인쇄 → PDF로 저장 */
 var WB={d:null,st:null,busy:false,err:'',lv:null,sel:{},opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'};
 var WBDEF={opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'}; /* 기본 세팅 */
-var WBIMG='https://coreanayoolmi.com/app/_blob/';
+var WBIMG='https://wncks8234-stack.github.io/Hangulandia/app/_blob/'; /* /app 은 GitHub Pages 로 302, 바로 그쪽에서 받아요 */
 try{var _wbo=JSON.parse(localStorage.getItem('yoolmi-wb-opt')||'null');if(_wbo){WB.opt=_wbo.opt||WB.opt;WB.lay=_wbo.lay||WB.lay;}}catch(e){}
 function wbSave(){try{localStorage.setItem('yoolmi-wb-opt',JSON.stringify({opt:WB.opt,lay:WB.lay}));}catch(e){}}
 function wbLoad(){if(WB.busy)return;WB.busy=true;
