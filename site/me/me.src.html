@@ -817,9 +817,11 @@ var SB='https://ycjnjjcmnxwsgclllzch.supabase.co';
 var KEY='__PUBKEY__';
 var AUTH='yl-auth', LANGK='yoolmi-web-lang';
 var DEMO=/[?&]demo=1/.test(location.search);
-/* 2026-12-23 율미 결정: 씨앗 9달러(정가 15) 1개월, 새싹·꽃잎 29달러(정가 35) 2개월. 서버 pay_prices가 있으면 그 값을 써요. */
-var PRICE={LH:9,SS:29,GE:29},PREG={LH:15,SS:35,GE:35},PMON={LH:1,SS:2,GE:2};
-var PAY={cfg:null,busy:false,lv:null,poll:0};
+/* 2026-12-23 율미 결정: 학생 나라 돈 · 그 나라 세금 방식(Paddle tax_mode=location). 기준 세금 포함 씨앗 9.99달러 1개월, 새싹·꽃잎 32.99달러 2개월, 멕시코 199 · 649페소.
+   화면은 Paddle.PricePreview로 학생 나라 가격(LOC)을 보여 주고, 안 되면 서버 pay_prices의 달러 값을 써요. */
+var PRICE={LH:9.99,SS:32.99,GE:32.99},LOC={},PREG={LH:15,SS:35,GE:35},PMON={LH:1,SS:2,GE:2};
+var PAY={cfg:null,busy:false,lv:null,poll:0,init:false,loc:false};
+function priceHtml(l,reg){return LOC[l]?esc(LOC[l]):'US$'+PRICE[l]+(reg&&PREG[l]>PRICE[l]?' <s class="reg">US$'+PREG[l]+'</s>':'');}
 var LV={LH:{ko:'씨앗',es:'Semilla',c:'#FBE7A6'},SS:{ko:'새싹',es:'Brote',c:'#E3EFD9'},GE:{ko:'꽃잎',es:'Pétalo',c:'#F9DCE4'}};
 var GLYPH={'LH-1':'ㄱ ㅏ','LH-2':'ㄲ ㅐ','LH-3':'받침','LH-4':'안녕'};
 var T={
@@ -832,7 +834,7 @@ var T={
   prev:'이전 강의',next:'다음 강의',ofN:'{a}/{b}강',pdfOpen:'PDF 열기',done:'다 봤어요',
   booksT:'교재',booksP:'강의마다 PDF 교재가 하나씩 있어요. 받은 파일은 기간이 끝나도 계속 쓸 수 있어요.',
   appT:'앱 HANGULANDIA',appP:'산 레벨은 앱에서도 같은 기간 동안 열려요. 앱은 스토어에서 받지 않고, 휴대폰이나 컴퓨터의 <b>홈 화면에 추가</b>해서 써요. 1분이면 돼요. 앱에서도 <b>이 구글 계정</b>으로 로그인해요.',appBtn:'앱 받기',
-  billT:'결제 · 기간',myPk:'내 패키지',none:'아직 없어요',until2:'{a} ~ {b}',pkT:'레벨 패키지',pkP:'녹화 영상 + PDF 교재 + 앱 · 오픈 기념 가격',
+  billT:'결제 · 기간',myPk:'내 패키지',none:'아직 없어요',until2:'{a} ~ {b}',pkT:'레벨 패키지',pkP:'녹화 영상 + PDF 교재 + 앱 · 오픈 기념 가격',taxNote:'내 나라 돈으로 보여요 · 그 나라 세금 기준이에요. 결제창에서 세금이 따로 한 줄 보여요.',
   have:'이용 중',buyNow:'구매하기',buySoon:'온라인 결제를 준비하고 있어요. 지금은 질문하기로 알려 주시면 율미가 결제 방법을 안내해요.',
   refund:'결제 후 14일 안에 말씀하시면 이유를 묻지 않고 전액 환불해요. 결제는 판매 대행사 Paddle이 처리해요.',paying:'결제 창을 여는 중…',payWait:'결제를 확인하고 있어요. 잠시만 기다려 주세요.',payDone:'결제가 끝났어요! {l} 레벨이 열렸어요.',payLate:'결제는 끝났어요. 여는 데 조금 더 걸리고 있어요. 1~2분 뒤 새로고침해 주세요.',payErr:'결제 창을 열지 못했어요. 잠시 뒤 다시 해 보거나 질문하기로 알려 주세요.',payHelp:'카드 결제가 안 되면 은행 앱에서 해외 · 온라인 결제를 켜고 다시 해 보세요. 결제 창 안의 PayPal, 애플페이, 구글페이로도 낼 수 있어요. 그래도 안 되면 질문하기로 알려 주세요.',
   helpT:'질문하기',helpP:'궁금한 게 있으면 WhatsApp으로 편하게 물어봐요. 보통 48시간 안에 답해요.',email:'이메일',wa:'WhatsApp',
@@ -848,7 +850,7 @@ var T={
   prev:'Clase anterior',next:'Clase siguiente',ofN:'Clase {a} de {b}',pdfOpen:'Abrir PDF',done:'Vista',
   booksT:'Material',booksP:'Cada clase tiene su PDF. Lo que descargues es tuyo, también después de que termine tu acceso.',
   appT:'App HANGULANDIA',appP:'Tu nivel también se abre en la app durante el mismo tiempo. La app no se descarga de una tienda: la <b>agregas a la pantalla de inicio</b> de tu teléfono o computadora. Toma un minuto. En la app, inicia sesión con <b>esta misma cuenta de Google</b>.',appBtn:'Descargar la app',
-  billT:'Pagos y acceso',myPk:'Mis paquetes',none:'Todavía no tienes',until2:'{a} – {b}',pkT:'Paquetes por nivel',pkP:'Videos grabados + material PDF + app · precio de lanzamiento',
+  billT:'Pagos y acceso',myPk:'Mis paquetes',none:'Todavía no tienes',until2:'{a} – {b}',pkT:'Paquetes por nivel',pkP:'Videos grabados + material PDF + app · precio de lanzamiento',taxNote:'Precios en la moneda de tu país, con los impuestos de tu país. En la ventana de pago verás el impuesto en una línea aparte.',
   have:'Activo',buyNow:'Comprar',buySoon:'Estamos preparando el pago en línea. Por ahora escríbenos en Preguntas y Yoolmi te explica cómo pagar.',
   refund:'Si nos avisas dentro de los 14 días posteriores al pago, te devolvemos todo sin preguntas. El pago lo procesa nuestro revendedor Paddle.',paying:'Abriendo el pago…',payWait:'Estamos confirmando tu pago. Espera un momento.',payDone:'¡Pago listo! Ya tienes abierto {l}.',payLate:'El pago se completó. Abrir tu acceso está tardando un poco más. Recarga la página en 1–2 minutos.',payErr:'No pudimos abrir el pago. Inténtalo de nuevo o escríbenos en Preguntas.',payHelp:'Si tu tarjeta no pasa, activa las compras internacionales y en línea en la app de tu banco y vuelve a intentarlo. En la misma ventana de pago también puedes usar PayPal, Apple Pay o Google Pay. Si aun así no funciona, escríbenos en Preguntas.',
   helpT:'Preguntas',helpP:'Pregúntanos lo que quieras por WhatsApp. Normalmente respondemos en 48 horas.',email:'Correo',wa:'WhatsApp',
@@ -1191,7 +1193,7 @@ function lockedLevel(l,kind){
   var cnt=kind==='books'?(lang==='ko'?'교재 '+n+'개':n+' PDF'):(lang==='ko'?n+'강':n+' clases');
   return '<div class="lkl">'+lvIcon(l,'lkli')+'<div class="lklt"><b>'+esc(lvName(l))+' <span class="sm">'+cnt+'</span></b>'+
     '<p class="lkls">'+sh+(n>3?'<span>'+(lang==='ko'?'외 '+(n-3)+'개':'y '+(n-3)+' más')+'</span>':'')+'</p>'+
-    '<p class="lkla">'+LOCKI+'<span>'+t('locked')+'</span> · <a class="lk" href="#/lesson/'+l+'-1">'+t('lessonN',{n:1})+' '+t('free')+'</a> · <a class="lk" href="#/billing">US$'+PRICE[l]+'</a></p></div></div>';
+    '<p class="lkla">'+LOCKI+'<span>'+t('locked')+'</span> · <a class="lk" href="#/lesson/'+l+'-1">'+t('lessonN',{n:1})+' '+t('free')+'</a> · <a class="lk" href="#/billing">'+priceHtml(l)+'</a></p></div></div>';
 }
 function othersBlock(kind){
   var my=myLevels(),ot=['LH','SS','GE'].filter(function(l){return my.indexOf(l)<0;});
@@ -1501,8 +1503,9 @@ function vBilling(){
   var h='<h1 class="hi hand">'+t('billT')+'</h1><h2 class="st">'+t('myPk')+'</h2><ul class="tbl">'+(m.length?m.map(function(p){return '<li><span class="t"><b>'+esc(lvName(p.level))+'</b></span><span>'+t('until2',{a:fmtDate(p.starts_at),b:fmtDate(p.ends_at)})+'</span><span class="sm">'+t('daysLeft',{d:daysTo(p.ends_at)})+'</span></li>';}).join(''):'<li><span class="t sm">'+t('none')+'</span></li>')+'</ul>';
   h+='<h2 class="st">'+t('pkT')+'</h2><p class="sm" style="margin:0 0 4px">'+t('pkP')+'</p><div class="price">'+['LH','SS','GE'].map(function(l){
     var own=m.some(function(p){return p.level===l;}),n=lessonsOf(l).length;
-    return '<div>'+lvIcon(l,'pri')+'<span class="lv" style="background:'+LV[l].c+'">'+lvName(l)+'</span><div class="amt hand">US$'+PRICE[l]+' <s class="reg">US$'+PREG[l]+'</s></div><p>'+(lang==='ko'?n+'강 · PDF · 앱 · '+PMON[l]+'개월':n+' clases · PDF · App · '+PMON[l]+(PMON[l]>1?' meses':' mes'))+'<br>'+t('what'+l)+'</p>'+(own?'<span class="mine">'+t('have')+'</span>':'<button class="pill" data-buy="'+l+'">'+t('buyNow')+'</button><p class="buymsg" id="buy-'+l+'" role="status" hidden></p>')+'</div>';}).join('')+'</div>';
-  h+='<p class="sm" style="margin-top:16px">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('refund')+'</p>'+legal();
+    return '<div>'+lvIcon(l,'pri')+'<span class="lv" style="background:'+LV[l].c+'">'+lvName(l)+'</span><div class="amt hand" data-amt="'+l+'">'+priceHtml(l,1)+'</div><p>'+(lang==='ko'?n+'강 · PDF · 앱 · '+PMON[l]+'개월':n+' clases · PDF · App · '+PMON[l]+(PMON[l]>1?' meses':' mes'))+'<br>'+t('what'+l)+'</p>'+(own?'<span class="mine">'+t('have')+'</span>':'<button class="pill" data-buy="'+l+'">'+t('buyNow')+'</button><p class="buymsg" id="buy-'+l+'" role="status" hidden></p>')+'</div>';}).join('')+'</div>';
+  payLocal();
+  h+='<p class="sm" style="margin-top:10px">'+t('taxNote')+'</p><p class="sm" style="margin-top:10px">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('refund')+'</p>'+legal();
   return shell('billing',h);
 }
 function vHelp(){
@@ -1553,10 +1556,10 @@ function vAdPay(){
   var flow='<ol class="pyf">'+S5.map(function(s,i){return '<li><span class="pyn">'+(i+1)+'</span><small>'+s[0]+'</small><b>'+s[1]+'</b><span class="sm">'+s[2]+'</span></li>';}).join('')+'</ol>';
   var refund='<p class="pyr"><span>환불</span>결제 후 14일 안 요청 → Paddle이 결제한 수단으로 돌려줌 → 우리 서버가 그 기간을 자동으로 닫음</p>';
   var M=function(p,tax){var net=p/(1+tax),fee=p*0.05+0.5;return [ (p-net).toFixed(2), fee.toFixed(2), (net-fee).toFixed(2)];};
-  var rows=[['한국 학생',0.10],['멕시코 학생',0.16]].map(function(c){var a=M(9,c[1]),b=M(29,c[1]);
+  var rows=[['한국 학생',0.10],['멕시코 학생',0.16],['아르헨티나 · 스페인 학생',0.21]].map(function(c){var a=M(9.99,c[1]),b=M(32.99,c[1]);
     return '<tr><th>'+c[0]+' <small>세금 '+Math.round(c[1]*100)+'%</small></th><td>−'+a[0]+'</td><td>−'+a[1]+'</td><td><b>'+a[2]+'</b></td><td>−'+b[0]+'</td><td>−'+b[1]+'</td><td><b>'+b[2]+'</b></td></tr>';}).join('');
-  var money='<div class="pyt"><table><thead><tr><th></th><th colspan="3">씨앗 US$9</th><th colspan="3">새싹 · 꽃잎 US$29</th></tr><tr><th></th><th>세금</th><th>수수료</th><th>받는 돈</th><th>세금</th><th>수수료</th><th>받는 돈</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<p class="sm">달러 기준 · 가격에 세금이 들어 있어요 · 수수료는 건마다 5% + 0.5달러 · 세금은 Paddle이 학생 나라(한국 국세청, 멕시코 SAT 등)에 대신 내요</p>';
+  var money='<div class="pyt"><table><thead><tr><th></th><th colspan="3">씨앗 US$9.99</th><th colspan="3">새싹 · 꽃잎 US$32.99</th></tr><tr><th></th><th>세금</th><th>수수료</th><th>받는 돈</th><th>세금</th><th>수수료</th><th>받는 돈</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p class="sm">달러 기준(멕시코는 199 · 649페소로 받아서 거의 같아요) · 가격에 세금이 들어 있어요(미국 등은 세금을 따로 붙여요) · 수수료는 건마다 5% + 0.5달러 · 세금은 Paddle이 학생 나라(한국 국세청, 멕시코 SAT 등)에 대신 내요</p>';
   var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 1개월 · 새싹 · 꽃잎 2개월)</li><li>다시 사면 끝나는 날 뒤로 이어 붙이기</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
     '<div><h3>사장님이 하는 것</h3><ul><li>환불 요청이 오면 Paddle에서 환불 누르기</li><li>정산 받은 돈의 한국 세금 신고 (종합소득세)</li><li>결제가 안 된다는 학생 연락 답하기 (WhatsApp)</li></ul></div></div>';
   var P=AD.pay,list;
@@ -1595,6 +1598,31 @@ function payJs(){
   if(window.Paddle)return Promise.resolve(window.Paddle);
   return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=function(){ok(window.Paddle);};s.onerror=no;document.head.appendChild(s);});
 }
+function payInit(P,c){
+  if(PAY.init)return;if(c.env==='sandbox')P.Environment.set('sandbox');
+  P.Initialize({token:c.token,eventCallback:function(ev){
+    if(!ev)return;
+    if(ev.name==='checkout.completed'){payWatch(PAY.lv);}
+    if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
+    if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll)m.hidden=true;}
+  }});PAY.init=true;
+}
+/* 학생 나라 가격: 위치는 Paddle.js가 IP로 알아봐요. 세금이 들어간 최종 금액(total)을 보여 줘요. */
+function payLocal(){
+  if(PAY.loc||DEMO)return;PAY.loc=true;
+  payCfg().then(function(c){
+    var p=c&&c.prices||{},ids=['LH','SS','GE'].filter(function(l){return p[l];});
+    if(!c||!c.token||!ids.length){PAY.loc=false;return;}
+    return payJs().then(function(P){payInit(P,c);
+      return P.PricePreview({items:ids.map(function(l){return {priceId:p[l].id,quantity:1};})});
+    }).then(function(r){
+      var li=r&&r.data&&r.data.details&&r.data.details.lineItems||[];
+      ids.forEach(function(l){var x=li.filter(function(i){return i.price&&i.price.id===p[l].id;})[0];
+        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&r.data.currencyCode!=='USD'?' '+r.data.currencyCode:'');});
+      document.querySelectorAll('[data-amt]').forEach(function(e){e.innerHTML=priceHtml(e.dataset.amt,1);});
+    });
+  }).catch(function(){PAY.loc=false;});
+}
 function myUid(){try{var a=store();var b=a.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).sub;}catch(e){return null;}}
 function buyMsg(l,html){var m=document.getElementById('buy-'+l);if(m){m.hidden=false;m.innerHTML=html;m.scrollIntoView({block:'nearest',behavior:'smooth'});}}
 function buy(l){
@@ -1604,13 +1632,7 @@ function buy(l){
     if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
     PAY.busy=true;buyMsg(l,esc(t('paying')));
     payJs().then(function(P){
-      if(!PAY.init){if(c.env==='sandbox')P.Environment.set('sandbox');
-        P.Initialize({token:c.token,eventCallback:function(ev){
-          if(!ev)return;
-          if(ev.name==='checkout.completed'){payWatch(PAY.lv);}
-          if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
-          if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll)m.hidden=true;}
-        }});PAY.init=true;}
+      payInit(P,c);
       PAY.lv=l;
       P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
         customData:{user_id:uid,level:l},
