@@ -1163,6 +1163,10 @@ div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;
 .of-acts{display:flex;align-items:center;gap:14px;margin:8px 0 0 36px;flex-wrap:wrap}.lk.red{color:#B4472A}
 .of-ed label{display:block;margin:10px 0 0 36px;font-size:13px}.of-ed textarea,.of-ed select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:14px;border:1px solid #E7D3B8;border-radius:10px;padding:8px;background:#fff}
 .of-ed select{width:auto}
+.of-mh{margin:0 0 6px}.of-meet{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.of-ml{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1.5px solid var(--c);border-radius:14px;padding:9px 12px;animation:axUp .35s both}
+.of-ml img{width:26px;height:26px;object-fit:contain;object-position:top;flex:none}.of-ml b{flex:none;font-size:14px;margin-top:2px}.of-ml span{font-size:14px;line-height:1.5}
+.of-ml.now{border-width:2px;padding:8.5px 11.5px}.of-mt2{margin-top:10px}.of-ch.talk img{animation:ofHop .6s ease-out infinite alternate}
 .of-arl{text-align:center;margin:12px 0 0}.of-fcs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
 .of-fc{border:1px solid #E7D3B8;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:inherit}.of-fc.on{background:#4A3420;color:#fff;border-color:#4A3420}
 .of-day{font-size:13px;opacity:.6;margin:16px 0 6px;font-weight:600}
@@ -2100,7 +2104,7 @@ function ofWhen(at){if(!at)return '';var d=new Date(at);return (d.getMonth()+1)+
 function ofScene(rm,big){
   var h='<img class="of-rm" src="'+IMG+'rm-'+rm+'.webp" alt="" draggable="false">';
   if(rm==='mt'){
-    if(OF.meet){h+=['ym','ts','ct'].map(function(k){var p=OFS.sm[k];return ofChar(k,'sm',p[0],p[1],OF.say===k?' on':'',big,p[2]);}).join('');
+    if(OF.meet){var sp=ofSpeaker();h+=['ym','ts','ct'].map(function(k){var p=OFS.sm[k];return ofChar(k,'sm',p[0],p[1],(OF.say===k||sp===k)?' on talk':'',big,p[2]);}).join('');
       h+='<span class="of-seat" style="left:'+(330/OFW*100)+'%;top:'+(560/OFH*100)+'%">사장님 자리</span>';}
     var bad=['ym','ts','ct'].map(function(k){var i=ofInfo(k);return [OFA[k].n,i.status==='ok'?'괜찮음':i.status==='warn'?'주의':'고칠 것'];});
     h+=ofBoard('mt',bad);
@@ -2115,6 +2119,24 @@ function ofBubble(k){var i=ofInfo(k),A=OFA[k];
   return '<div class="of-bb" role="status" style="--c:'+A.c+'"><span class="of-who"><img src="'+IMG+A.img+'-3.webp" alt=""><b>'+A.n+'</b><small>'+A.job+(i.at?' · '+ofWhen(i.at)+' 점검':'')+'</small><em class="of-st '+i.status+'">'+(i.status==='ok'?'괜찮음':i.status==='warn'?'주의':'고칠 것')+'</em></span>'+
     '<ul>'+i.lines.slice(0,6).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
     (i.ask&&i.ask.length?'<p class="of-ask"><b>사장님 결정이 필요해요</b>'+i.ask.slice(0,3).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>':'')+'</div>';}
+
+/* 아침 보고 회의: agent='meeting' 보고의 lines를 "율미: …", "토순이: …", "고양이: …" 대본으로 읽어 한 줄씩 보여 줘요. 없으면 셋의 최신 보고 첫 줄로 만들어요. */
+var OFT={step:0,timer:null};
+var OFSP={'율미':'ym','토순이':'ts','고양이':'ct'};
+function ofMeetScript(){
+  var m=(OF.rep||[]).filter(function(x){return x.agent==='meeting';})[0],out=[];
+  if(m){(m.lines||[]).forEach(function(l){var t=String(l),mm=t.match(/^\s*(율미|토순이|고양이)\s*[:：]\s*(.+)$/);out.push(mm?{k:OFSP[mm[1]],t:mm[2]}:{k:'',t:t});});return {at:m.at,lines:out,ask:m.ask||[]};}
+  var ask=[];['ts','ct','ym'].forEach(function(k){var i=ofInfo(k);out.push({k:k,t:i.lines[0]});ask=ask.concat(i.ask||[]);});
+  out.push({k:'ym',t:'오늘은 여기까지예요. 결정이 필요한 건 아래에 모아 뒀어요.'});return {at:null,lines:out,ask:ask};
+}
+function ofMeetStart(){clearInterval(OFT.timer);OFT.step=1;OFT.timer=setInterval(function(){var n=ofMeetScript().lines.length;if(!OF.meet||OFT.step>=n){clearInterval(OFT.timer);OFT.timer=null;if(OF.meet)route();return;}OFT.step++;if(/^#\/?admin/.test(location.hash)&&AD.tab==='of'&&!OFX.on)route();},1900);}
+function ofMeetTalk(){
+  var S=ofMeetScript(),n=Math.min(OFT.step||1,S.lines.length),done=n>=S.lines.length;
+  var rows=S.lines.slice(0,n).map(function(l,i){var A=OFA[l.k];return '<li class="of-ml'+(i===n-1&&!done?' now':'')+'" style="--c:'+(A?A.c:'#E7D3B8')+'">'+(A?'<img src="'+IMG+A.img+'-3.webp" alt=""><b>'+A.n+'</b>':'')+'<span>'+esc(l.t)+'</span></li>';}).join('');
+  return '<div class="of-talk"><p class="of-mh sm">'+(S.at?ofWhen(S.at)+' 아침 보고 회의':'오늘 보고로 만든 회의')+(done?'':' · <button class="lk" data-ofms="1">전부 보기</button>')+'</p><ol class="of-meet" aria-live="polite">'+rows+'</ol>'+
+    (done?((S.ask||[]).length?'<div class="of-bb" style="--c:#F6C9A0"><b>사장님 결정이 필요해요</b><ul>'+S.ask.slice(0,5).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')+'<p class="sm of-mt2">직접 이야기하고 싶으시면 채팅에서 "소집"이라고 해 주세요. 셋이 바로 회의해요.</p>':'')+'</div>';
+}
+function ofSpeaker(){if(!OF.meet)return '';var S=ofMeetScript(),n=Math.min(OFT.step||1,S.lines.length);return n<S.lines.length||OFT.timer?(S.lines[n-1]||{}).k:'';}
 function vAdOffice(){
   if(OFX.on)return vOfArc();
   ofLoad();var rm=OF.room,R=OFR[rm];
@@ -2122,8 +2144,7 @@ function vAdOffice(){
     return '<button class="of-tile" data-ofr="'+x+'" style="view-transition-name:of-'+x+'"><span class="of-mini">'+ofScene(x,false)+'</span><span class="of-lab">'+(st?'<i class="of-dot '+st+'"></i>':'')+lab+'</span></button>';}).join('');
   var talk='';
   if(rm==='mt'){
-    talk=OF.meet?'<div class="of-talk">'+(OF.say?ofBubble(OF.say):'<p class="sm">셋이 모였어요. 한 명씩 눌러서 보고를 들어 보세요. 채팅에서 "소집"이라고 하시면 셋이 각자 관점으로 사장님과 회의해요.</p>')+'</div>'
-      :'<p class="of-call"><button class="pill" data-ofm="1">소집하기</button><span class="sm">율미 · 토순이 · 고양이를 회의실로 불러요</span></p>';
+    talk=OF.meet?ofMeetTalk():'<p class="of-call"><button class="pill" data-ofm="1">소집하기</button><span class="sm">율미 · 토순이 · 고양이가 아침 보고 회의를 들려줘요</span></p>';
   }else talk='<div class="of-talk">'+(OF.say===rm?ofBubble(rm):'<p class="sm">'+OFA[rm].n+'를 누르면 오늘 보고를 들려줘요</p>')+'</div>';
   return '<section class="of" aria-label="오피스"><div class="of-hd"><b class="hand">'+R.n+'</b>'+(rm==='mt'&&OF.meet?'<button class="lk" data-ofm="0">회의 끝내기</button>':'')+'</div>'+
     '<div class="of-sc" style="view-transition-name:of-'+rm+'">'+ofScene(rm,true)+'</div>'+talk+
@@ -2131,7 +2152,7 @@ function vAdOffice(){
 }
 
 /* 보고 기록(아카이브) */
-var OFDEMO=[{id:3,agent:'cat',at:new Date().toISOString(),status:'warn',lines:['홈페이지 버튼에 그림자가 있어요.','강의실 제목이 작은 폰에서 잘려요.'],notes:[{t:'찍은 화면',n:100},{t:'걸린 화면',n:30}],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:2,agent:'tosuni',at:new Date(Date.now()-3e6).toISOString(),status:'ok',lines:['서버 정상, DB 15MB.'],notes:[],ask:[]},{id:1,agent:'yoolmi',at:new Date(Date.now()-864e5).toISOString(),status:'ok',lines:['오늘은 챙길 일이 없어요.'],notes:[],ask:[]}];
+var OFDEMO=[{id:4,agent:'meeting',at:new Date().toISOString(),status:'warn',lines:['토순이: 서버는 괜찮아요. 오류는 시험 계정에서만 났어요.','고양이: 그런데 강의실 제목이 작은 폰에서 잘려요. 스페인어가 더 심해요.','율미: 학생이 매일 보는 곳이니 오늘 먼저 고쳐요.','고양이: 홈페이지 버튼 그림자도 있어요. 홈페이지라 사장님 허락이 필요해요.','토순이: 배포는 고친 뒤 한 번에 하면 돼요.'],notes:[],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:3,agent:'cat',at:new Date().toISOString(),status:'warn',lines:['홈페이지 버튼에 그림자가 있어요.','강의실 제목이 작은 폰에서 잘려요.'],notes:[{t:'찍은 화면',n:100},{t:'걸린 화면',n:30}],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:2,agent:'tosuni',at:new Date(Date.now()-3e6).toISOString(),status:'ok',lines:['서버 정상, DB 15MB.'],notes:[],ask:[]},{id:1,agent:'yoolmi',at:new Date(Date.now()-864e5).toISOString(),status:'ok',lines:['오늘은 챙길 일이 없어요.'],notes:[],ask:[]}];
 var OFX={on:false,ag:'',mon:'',months:null,list:null,busy:false,open:{},ed:null,del:null,gone:{},err:''};
 var OFN={yoolmi:['ym','율미'],tosuni:['ts','토순이'],cat:['ct','고양이'],meeting:['mt','회의']};
 function ofMonKey(d){d=d?new Date(d):new Date();var k=new Date(d.getTime()+9*3600e3);return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0');}
@@ -2182,7 +2203,8 @@ function ofClick(el){
   if(D.ofxd){ofDel(D.ofxd,false);return;}
   if(D.ofxu){ofDel(D.ofxu,true);return;}
   if(el.dataset.ofr){var r=el.dataset.ofr;ofGo(function(){OF.room=r;OF.say='';});return;}
-  if(el.dataset.ofm){var m=el.dataset.ofm==='1';ofGo(function(){OF.meet=m;OF.say='';});return;}
+  if(el.dataset.ofms){OFT.step=999;clearInterval(OFT.timer);OFT.timer=null;route();return;}
+  if(el.dataset.ofm){var m=el.dataset.ofm==='1';ofGo(function(){OF.meet=m;OF.say='';});if(m)ofMeetStart();else{clearInterval(OFT.timer);OFT.timer=null;}return;}
   if(el.dataset.ofc){var k=el.dataset.ofc;OF.say=OF.say===k?'':k;route();}
 }
 function vAdPay(){
@@ -3038,8 +3060,8 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
-  if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxmo||el.dataset.ofxe||el.dataset.ofxq||el.dataset.ofxc||el.dataset.ofxd||el.dataset.ofxu){ofClick(el);return;}
+  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofms||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxmo||el.dataset.ofxe||el.dataset.ofxq||el.dataset.ofxc||el.dataset.ofxd||el.dataset.ofxu){ofClick(el);return;}
   if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
