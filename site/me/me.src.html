@@ -1132,6 +1132,25 @@ a.hfcard:hover{transform:translateY(-2px)}
 .halb{display:flex;gap:12px;flex:none}.halb .lk{font-size:13px}
 
 .htd .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhai{font-size:13px}
+
+/* 관리자 미니 오피스 */
+.of{margin:4px 0 8px}.of-sc{position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:1501/998;user-select:none}
+.of-rm{position:absolute;inset:0;width:100%;height:100%}.of-it{position:absolute;height:auto;pointer-events:none}
+.of-ym{position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:30;transition:left .7s cubic-bezier(.3,.8,.3,1),bottom .7s cubic-bezier(.3,.8,.3,1)}
+.of-ym img{width:100%;display:block;transform-origin:50% 100%;animation:ofBob 3.2s ease-in-out infinite}.of-ym.p1 img{animation-duration:1.6s}
+.of-ym:focus-visible{outline:2px solid var(--a2,#E8A33D);outline-offset:4px;border-radius:12px}
+@keyframes ofBob{50%{transform:translateY(-1.5%) scaleY(1.01)}}
+.of-bd{position:absolute;left:53.4%;top:11.8%;width:16.4%;height:21%;transform:skewY(18.4deg);transform-origin:0 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.9% 1%;padding:1.5% 1.6%;box-sizing:border-box}
+.of-nt{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:3px;color:#5B3A1E;line-height:1.1;text-align:center;animation:axIn .5s both}
+.of-nt b{font-size:clamp(10px,1.7vw,19px)}.of-nt small{font-size:clamp(6px,.85vw,11px);opacity:.8;white-space:nowrap;transform:scale(.9)}
+.of-nt:nth-child(2){animation-delay:.08s}.of-nt:nth-child(3){animation-delay:.16s}.of-nt:nth-child(4){animation-delay:.24s}
+.of-wb{position:absolute;left:72.6%;top:25.5%;width:21%;line-height:1.35;transform:skewY(18.4deg);transform-origin:0 0;text-align:center;color:#6B8A4E;font-size:clamp(12px,1.8vw,22px)}
+.of-bb{position:absolute;z-index:40;transform:translateX(-50%);width:min(320px,62vw);background:#fff;border:1.5px solid #E7C9A0;border-radius:16px;padding:12px 14px;color:#4A3420;animation:axUp .35s both}
+.of-bb:after{content:'';position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1.5px solid #E7C9A0;border-bottom:1.5px solid #E7C9A0;transform:translateX(-50%) rotate(45deg)}
+.of-bb b{display:block;font-size:17px;margin-bottom:4px}.of-bb ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.of-bb small{display:block;margin-top:6px;font-size:11px;opacity:.6}
+.of-hint{text-align:center;margin:6px 0 0}
+@media (max-width:760px){.of-bb{position:relative;left:auto!important;bottom:auto!important;transform:none;width:auto;margin-top:10px}.of-bb:after{display:none}.of-bb ul{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.of-ym,.of-ym img,.of-nt,.of-bb{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -1965,7 +1984,7 @@ function vBilling(){
   return shell('billing',h);
 }
 /* ---------- 관리자 화면 (2026-12-22 율미 결정: 관리자 계정만 버튼이 보이고, 학생을 관리) ---------- */
-var AD={q:'',list:null,busy:false,sel:null,log:null,lv:null,err:'',close:null,tab:'st',pay:null};
+var AD={q:'',list:null,busy:false,sel:null,log:null,lv:null,err:'',close:null,tab:'of',pay:null};
 var LVS=['LH','SS','GE'];
 function adDate(iso){if(!iso)return '';var d=new Date(iso);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();}
 function adKDate(iso){var d=new Date(new Date(iso).getTime()+9*3600000);return localISO(d);}
@@ -1982,7 +2001,8 @@ function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
 function vAdmin(){
   if(!S.admin)return shell('admin','<h1 class="hi hand">관리자 화면</h1><p class="prose">관리자 계정만 들어올 수 있어요.</p>');
   if(AD.list===null&&!AD.busy&&!AD.err)adLoad();
-  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button></div>';
+  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="of" aria-selected="'+(AD.tab==='of')+'">오피스</button><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button></div>';
+  if(AD.tab==='of')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdOffice());
   if(AD.tab==='hm')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdHome());
   if(AD.tab==='iv')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdIv());
   if(AD.tab==='pay')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdPay());
@@ -1999,6 +2019,44 @@ function vAdmin(){
   if(AD.list&&!L.length)h+='<p class="sm">찾는 학생이 없어요.</p>';
   return shell('admin',h);
 }
+
+/* 관리자 미니 오피스 (2026-12-23) — 그림: ChatGPT, site/me/img/of-*.webp · ym-1~4.webp */
+var OF={pose:0,say:0};
+var OFW=1501,OFH=998;
+var OFI=[['rug',470,930,330,98/170],['plant',330,640,150,149/133],['shelf',600,560,230,192/151],['books',770,600,120,96/114],['sofa',450,860,300,134/179],
+ ['chair',1010,700,140,163/110],['desk',1030,790,330,143/206],['laptop',985,615,120,110/130],['lamp',1120,600,85,124/96],['mug',1170,622,55,112/83],
+ ['coffee',1300,770,95,138/102],['cabinet',1290,915,250,121/162]];
+function ofPos(cx,by,w){return 'left:'+((cx-w/2)/OFW*100).toFixed(2)+'%;bottom:'+((OFH-by)/OFH*100).toFixed(2)+'%;width:'+(w/OFW*100).toFixed(2)+'%';}
+function ofStats(){
+  var L=(AD.list||[]).filter(function(x){return !x.staff;}),now=Date.now(),D=86400000;
+  var act=L.filter(function(x){return LVS.some(function(l){return adOpen(x,l);});});
+  var nw=L.filter(function(x){return x.joined&&now-new Date(x.joined)<7*D;}).length;
+  var away=act.filter(function(x){return !x.last_seen||now-new Date(x.last_seen)>7*D;}).length;
+  var soon=act.filter(function(x){return LVS.some(function(l){var v=x.levels&&x.levels[l];return v&&v.ends_at&&new Date(v.ends_at)-now>0&&new Date(v.ends_at)-now<7*D;});}).length;
+  return {all:L.length,act:act.length,nw:nw,away:away,soon:soon};
+}
+function ofLines(st){
+  var a=[];
+  if(st.nw)a.push('이번 주에 새 학생이 '+st.nw+'명 왔어요.');
+  if(st.away)a.push('이용 중인데 일주일 넘게 안 온 학생이 '+st.away+'명이에요. 학생 탭에서 한번 봐 주세요.');
+  if(st.soon)a.push('7일 안에 이용이 끝나는 학생이 '+st.soon+'명이에요.');
+  if(!a.length)a.push('오늘은 챙길 일이 없어요. 커피 한잔해요.');
+  return a;
+}
+function vAdOffice(){
+  var st=ofStats(),ln=ofLines(st),quiet=!st.nw&&!st.away&&!st.soon;
+  var pose=OF.pose||(quiet?4:1);
+  var items=OFI.map(function(it){return '<img class="of-it" src="'+IMG+'of-'+it[0]+'.webp" alt="" style="'+ofPos(it[1],it[2],it[3])+'" draggable="false">';}).join('');
+  var Y={1:[450,800,150],2:[840,840,150],3:[700,800,150],4:[700,800,150]}[pose];
+  var notes=[['새 학생',st.nw,'#FFF3B8'],['이용 중',st.act,'#E3F0D6'],['쉬는 중',st.away,'#FBDDE2'],['곧 끝남',st.soon,'#DDEBF7']].map(function(n){return '<span class="of-nt" style="background:'+n[2]+'"><b>'+n[1]+'</b><small>'+n[0]+'</small></span>';}).join('');
+  var bubble=OF.pose===2?'<div class="of-bb" role="status" style="left:'+(Y[0]/OFW*100).toFixed(1)+'%;bottom:'+((OFH-Y[1]+340)/OFH*100).toFixed(1)+'%"><b class="hand">율미의 오늘 보고</b><ul>'+ln.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><small>자동 점검 보고는 율미 에이전트를 만들면 여기에 쌓여요</small></div>':'';
+  var me='<button class="of-ym p'+pose+'" data-ofy="1" aria-label="율미에게 오늘 보고 듣기" style="'+ofPos(Y[0],Y[1],Y[2])+'"><img src="'+IMG+'ym-'+pose+'.webp" alt="" draggable="false"></button>';
+  return '<section class="of" aria-label="율미 오피스"><div class="of-sc"><img class="of-rm" src="'+IMG+'of-room.webp" alt="" draggable="false">'+
+    '<div class="of-bd" aria-label="코르크판">'+notes+'</div>'+
+    '<div class="of-wb hand" aria-hidden="true">'+(AD.list?(new Date().getMonth()+1)+'월 '+new Date().getDate()+'일<br>학생 '+st.all+'명':'…')+'</div>'+items+me+(innerWidth>760?bubble:'')+'</div>'+(innerWidth>760?'':bubble)+
+    '<p class="of-hint sm">'+(OF.pose===2?'율미를 한 번 더 누르면 다시 일해요':'율미를 누르면 오늘 보고를 들려줘요')+'</p></section>';
+}
+function ofClick(){OF.pose=OF.pose===2?0:2;route();}
 function vAdPay(){
   if(AD.pay===null&&!AD.payBusy){AD.payBusy=true;payCfg().then(function(){return Promise.all([rpc('admin_pay_list',{p_limit:30}),rpc('admin_pay_blocked',{p_limit:30}).catch(function(){return [];})]);}).then(function(a){var r=a[0];AD.blk=a[1]||[];AD.pay=r||[];AD.payBusy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.pay=[];AD.payBusy=false;AD.payErr=1;if(/^#\/?admin/.test(location.hash))route();});}
   var env=PAY.cfg&&PAY.cfg.env,st=env==='live'?'<b class="ok">실제 결제 중</b>':env==='sandbox'?'<b>테스트 모드</b> · 관리자 계정에만 결제창이 떠요':'<b>결제 꺼짐</b> · 학생에게는 "질문하기로 알려 주세요"가 보여요';
@@ -2850,7 +2908,8 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-ofy],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  if(el.dataset.ofy){ofClick();return;}
   if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
