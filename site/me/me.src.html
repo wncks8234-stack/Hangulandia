@@ -1102,6 +1102,34 @@ html[data-tint]:not([data-tint=""]) #root{position:relative;z-index:1}
 .ax-bar span{padding:0 6px;overflow:hidden;text-overflow:ellipsis}
 @keyframes axGrow{from{transform:scaleX(0)}}
 @media (max-width:760px){.ax-ch.g{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-ch .ax-c{flex:1 1 30%;min-width:0}}
+/* 2026-12-23 홈 글(관리자 → 모든 학생) */
+.hf{display:flex;flex-direction:column;gap:18px;margin:0 0 22px}
+.hfw{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px}
+.hfwi{width:84px;height:84px;object-fit:contain;flex:none;border-radius:16px}
+.hfw>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hfw small{font-size:12px;font-weight:700;color:var(--gold)}
+.hfw b{font-size:28px;line-height:1.25;font-weight:400}
+.hfw p{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.hfs .st{margin:0 0 10px}
+.hfc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hfcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
+a.hfcard:hover{transform:translateY(-2px)}
+.hfci{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--side)}
+.hfct{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.hfct b{font-size:16px;line-height:1.35}.hfct span{font-size:13px;line-height:1.55;color:var(--sub)}.hfct em{font-style:normal;font-size:13px;margin-top:2px}
+@media (max-width:760px){.hfw{padding:16px;gap:14px;border-radius:20px}.hfwi{width:64px;height:64px}.hfw b{font-size:23px}.hfc{grid-template-columns:1fr}}
+.hafm{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.hafm label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--sub)}
+.hafm input:not([type=checkbox]):not([type=file]),.hafm textarea,.hafm select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff}
+.hafm textarea{resize:vertical}
+.haim{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:700;color:var(--sub)}.haim img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.hadt{display:flex;gap:12px;flex-wrap:wrap}.hadt label{flex:1;min-width:200px}
+.hack{display:flex;gap:18px;flex-wrap:wrap}.hack label{flex-direction:row;align-items:center;gap:6px;font-weight:400;color:var(--ink);font-size:14px}
+.hago{margin:6px 0 0;display:flex;align-items:center;gap:14px}
+.hal{list-style:none;margin:0;padding:0;max-width:760px}
+.hal li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.halim{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+.halt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.halt small{font-size:12px;color:var(--mute)}.halt b{font-size:15px}.halt span{font-size:13px;color:var(--sub)}
+.halb{display:flex;gap:12px;flex:none}.halb .lk{font-size:13px}
 </style>
 </head>
 <body>
@@ -1249,6 +1277,10 @@ function demoRpc(n,b){
   if(n==='iv_cancel'){DEMO_ST.lu.iv.booked=null;return Promise.resolve({ok:true});}
   if(n==='admin_iv_list'){var d0=new Date(Date.now()+86400000);return Promise.resolve({meet:'https://meet.google.com/abc-defg-hij',slots:[{id:1,at:d0.toISOString(),min:15,user:'u1',email:'sofia@example.com',name:'Sofía',used:0,late:1},{id:2,at:new Date(d0.getTime()+900000).toISOString(),min:15}]});}
   if(n==='my_app_today'){var tdp=String(localISO(new Date())).split('-'),dn=Math.round(Date.UTC(+tdp[0],+tdp[1]-1,+tdp[2])/86400000);return Promise.resolve({LH:{snap:JSON.stringify({vv:3,day:dn,n:2,lk:1,it:{book:{t:1,b:0},quiz:{t:1,b:0},vocab:{t:1,b:0}}}),ok:null}});}
+  if(n==='home_feed')return Promise.resolve({word:{id:1,kind:'word',title_es:'¡Hoy también, poco a poco!',body_es:'Diez minutos al día bastan. 오늘도 조금씩!',title_ko:'오늘도 조금씩!',body_ko:'하루 10분이면 충분해요.'},pick:[{id:2,kind:'pick',title_es:'Una canción para practicar',body_es:'Escucha y busca las palabras que ya sabes.',title_ko:'',body_ko:'',link:'https://example.com'}],now:[{id:3,kind:'now',title_es:'En Seúl hace frío: -5°C',body_es:'La gente dice 추워요 todo el día.',title_ko:'서울은 지금 영하 5도',body_ko:'다들 하루 종일 "추워요"라고 해요.'}]});
+  if(n==='admin_home_list')return Promise.resolve(DEMO_ST.hm||(DEMO_ST.hm=[{id:1,kind:'word',title_es:'¡Hoy también, poco a poco!',title_ko:'오늘도 조금씩!',starts_at:new Date().toISOString(),pinned:false,hidden:false}]));
+  if(n==='admin_home_save'){var L0=DEMO_ST.hm||(DEMO_ST.hm=[]);var q=b.p;if(!q.title_es)return Promise.resolve({ok:false,why:'title_es'});if(q.id){L0.forEach(function(x,i){if(String(x.id)===String(q.id))L0[i]=Object.assign({},x,q);});}else{q.id=Date.now();q.starts_at=q.starts_at||new Date().toISOString();L0.unshift(q);}return Promise.resolve({ok:true,id:q.id});}
+  if(n==='admin_home_remove'){DEMO_ST.hm=(DEMO_ST.hm||[]).filter(function(x){return x.id!==b.p_id;});return Promise.resolve({ok:true});}
   if(n==='web_play')return Promise.resolve({ok:false,why:'not_ready'});
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
   if(n==='admin_pay_list'){var d=new Date();return Promise.resolve([{at:d.toISOString(),level:'LH',status:'active',amount:9,currency:'USD',env:'sandbox',ends_at:new Date(Date.now()+31*86400000).toISOString(),email:'sofia@example.com'}]);}
@@ -1549,7 +1581,8 @@ function weekRow(){
   var sk=0,dd=new Date(d0);if(!daySec(todayISO()))dd.setDate(dd.getDate()-1);while(daySec(localISO(dd))){sk++;dd.setDate(dd.getDate()-1);}
   return '<section class="hcard hwk"><div class="wkh"><b>'+t('thisWeek')+'</b><span class="sm">'+(sk?(ko?sk+'일 연속 공부 중 · ':sk+(sk===1?' día seguido · ':' días seguidos · ')):'')+'<a class="lk" href="#/ai">'+t('calendar')+' →</a></span></div><div class="wds">'+out+'</div></section>';
 }
-function vHome(){
+function vHome(){var shell0=shell;shell=function(r,x){return shell0(r,r==='home'?homeFeed()+x:x);};try{return vHome0();}finally{shell=shell0;}}
+function vHome0(){
   var L=contLesson(),lv=curLevel(),m=mine(),p=pct(L),ko=lang==='ko',pk=todayPick(),done=m.length&&lvDone(lv);
   var note=m.length?'':'<div class="note">'+img('yoolmi-smile','','ny')+'<div><b>'+t('noBuyT')+'</b><p>'+t('noBuyP')+'</p><p>'+t('skip')+' <a class="lk" href="#/lesson/SS-1">'+t('skipGo')+' →</a></p></div><a class="lk" href="#/billing">'+t('seePrice')+'</a></div>';
   if(!pk&&!done)return shell('home',lvRing(lv,true)+homeIntro(lv)+note);
@@ -1947,7 +1980,8 @@ function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
 function vAdmin(){
   if(!S.admin)return shell('admin','<h1 class="hi hand">관리자 화면</h1><p class="prose">관리자 계정만 들어올 수 있어요.</p>');
   if(AD.list===null&&!AD.busy&&!AD.err)adLoad();
-  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button></div>';
+  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="iv" aria-selected="'+(AD.tab==='iv')+'">면담</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button></div>';
+  if(AD.tab==='hm')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdHome());
   if(AD.tab==='iv')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdIv());
   if(AD.tab==='pay')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdPay());
   var L=AD.list||[],paid=L.filter(function(x){return !x.staff&&LVS.some(function(l){return adOpen(x,l);});}).length;
@@ -2736,6 +2770,72 @@ function rmAI(L){var ai=myAI(),r=rmAIMsg(L),ko=lang==='ko';
   var list='';if(RA.open){var A=appToday(),cl=L;list='<div class="rai-l"><b>'+lc('오늘 할 일','Para hoy')+'</b><ul>'+todoList(cl,todayPick()||'mid').map(function(x){return '<li>'+x.ic+'<span>'+esc(x.b)+'<small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+
     (A&&A.it&&A.it.length?'<li>'+img('tosuni-music','','tdi')+'<span>'+lc('앱 오늘 미션','Misión de hoy en la app')+'<small>'+(A.done?lc('다 했어요','listo'):lc('아직이에요','pendiente'))+'</small></span><a class="lk" href="#/app">'+lc('앱 열기','Abrir')+'</a></li>':'')+'</ul><a class="lk" href="#/ai">'+lc('목표 · 기록 자세히','Metas y registro')+' →</a></div>';}
   return '<div class="rai'+(RA.open?' on':'')+'"><button class="rai-b" data-rai="1" aria-expanded="'+RA.open+'">'+aiFace(ai,'rai-f')+'<span class="rai-t"><b>'+esc(r.m)+'</b>'+(r.g?'<small>'+esc(r.g)+'</small>':'')+'</span><i class="rai-c" aria-hidden="true"></i></button>'+(r.a?'<span class="rai-a">'+r.a+'</span>':'')+list+'</div>';}
+
+/* ---------- 홈 글 (2026-12-23 율미 결정): 관리자 화면에서 쓴 글이 모든 학생 홈에 보여요 ----------
+   칸: word 오늘의 한마디 · pick 율미 추천 · now 한국은 지금. 스페인어 필수, 한국어 화면에서 한국어가 없으면 스페인어. */
+var HF={d:null,busy:false};
+var HFK={word:['율미의 오늘의 한마디','La frase de hoy de Yoolmi'],pick:['율미 추천','Yoolmi recomienda'],now:['한국은 지금','Corea ahora']};
+var HFIMG=SB+'/storage/v1/object/public/home-img/';
+function hfLoad(){if(HF.busy)return;HF.busy=true;rpc('home_feed').then(function(r){HF.d=r||{};HF.busy=false;if(/^#\/?(home)?$/.test(location.hash)||!location.hash)route();}).catch(function(){HF.d={};HF.busy=false;});}
+function hfT(p,k){return lang==='ko'&&p[k+'_ko']?p[k+'_ko']:p[k+'_es'];}
+function hfImg(p,cls){return p.img?'<img class="'+cls+'" src="'+esc(/^https:/.test(p.img)?p.img:HFIMG+p.img)+'" alt="" loading="lazy" onerror="this.remove()">':'';}
+function hfBody(x){return esc(x||'').replace(/\n/g,'<br>');}
+function homeFeed(){
+  if(!HF.d){hfLoad();return '';}
+  var d=HF.d,ko=lang==='ko',h='';
+  if(d.word)h+='<section class="hfw">'+(d.word.img?hfImg(d.word,'hfwi'):img('yoolmi-smile','','hfwi'))+'<div><small>'+lc(HFK.word[0],HFK.word[1])+'</small><b class="hand">'+esc(hfT(d.word,'title'))+'</b>'+(hfT(d.word,'body')?'<p>'+hfBody(hfT(d.word,'body'))+'</p>':'')+(d.word.link?'<a class="lk" href="'+esc(d.word.link)+'" target="_blank" rel="noopener">'+lc('더 보기','Ver más')+' →</a>':'')+'</div></section>';
+  ['pick','now'].forEach(function(k){var a=d[k]||[];if(!a.length)return;
+    h+='<section class="hfs"><h2 class="st">'+lc(HFK[k][0],HFK[k][1])+'</h2><div class="hfc">'+a.map(function(p){var inner=hfImg(p,'hfci')+'<span class="hfct"><b>'+esc(hfT(p,'title'))+'</b>'+(hfT(p,'body')?'<span>'+hfBody(hfT(p,'body'))+'</span>':'')+(p.link?'<em class="lk">'+lc('보러 가기','Ver')+' →</em>':'')+'</span>';
+      return p.link?'<a class="hfcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="hfcard">'+inner+'</div>';}).join('')+'</div></section>';});
+  return h?'<div class="hf">'+h+'</div>':'';
+}
+/* 관리자: 홈 탭 */
+var HA={list:null,busy:false,ed:null};
+function haLoad(){HA.busy=true;rpc('admin_home_list').then(function(r){HA.list=r||[];HA.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){HA.list=[];HA.busy=false;});}
+function haLocal(iso){if(!iso)return '';var d=new Date(iso),z=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes());}
+function haStat(p){var n=Date.now(),s=new Date(p.starts_at).getTime(),e=p.ends_at?new Date(p.ends_at).getTime():0;
+  return p.hidden?'숨김':s>n?'예약 · '+adDate(p.starts_at):e&&e<=n?'끝남':'학생에게 보이는 중';}
+function vAdHome(){
+  if(!HA.list&&!HA.busy)haLoad();
+  var e=HA.ed||{kind:'word'},KN={word:'오늘의 한마디',pick:'율미 추천',now:'한국은 지금'};
+  var h='<p class="sm" style="margin:0 0 14px">여기에 쓴 글은 로그인한 <b>모든 학생의 홈</b>에 보여요. 스페인어는 꼭 쓰고, 한국어는 쓰면 한국어 화면에 나와요(없으면 스페인어). 한마디는 최근 글 1개, 추천 · 한국은 지금은 최근 3개까지 보여요. 고정하면 맨 앞에 와요.</p>';
+  h+='<h2 class="adh">'+(e.id?'글 고치기':'새 글 쓰기')+'</h2><form class="hafm" data-hm="1">'+(e.id?'<input type="hidden" name="id" value="'+e.id+'">':'')+
+    '<label>칸<select name="kind">'+['word','pick','now'].map(function(k){return '<option value="'+k+'"'+(e.kind===k?' selected':'')+'>'+KN[k]+'</option>';}).join('')+'</select></label>'+
+    '<label>제목 (스페인어) *<input name="title_es" required maxlength="120" value="'+esc(e.title_es||'')+'"></label>'+
+    '<label>내용 (스페인어)<textarea name="body_es" rows="3" maxlength="1200">'+esc(e.body_es||'')+'</textarea></label>'+
+    '<label>제목 (한국어)<input name="title_ko" maxlength="120" value="'+esc(e.title_ko||'')+'"></label>'+
+    '<label>내용 (한국어)<textarea name="body_ko" rows="3" maxlength="1200">'+esc(e.body_ko||'')+'</textarea></label>'+
+    '<label>링크 (선택, https://…)<input name="link" type="url" placeholder="https://" value="'+esc(e.link||'')+'"></label>'+
+    '<div class="haim"><span>그림 (선택)</span>'+(e.img?'<img src="'+esc(/^https:/.test(e.img)?e.img:HFIMG+e.img)+'" alt=""><button type="button" class="lk" data-hai="0">그림 빼기</button>':'')+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-hup="1" aria-label="그림 올리기"><input type="hidden" name="img" value="'+esc(e.img||'')+'"></div>'+
+    '<div class="hadt"><label>보이기 시작<input type="datetime-local" name="starts_at" value="'+haLocal(e.starts_at)+'"></label><label>끝 (선택)<input type="datetime-local" name="ends_at" value="'+haLocal(e.ends_at)+'"></label></div>'+
+    '<p class="sm">시작을 비우면 지금 바로 보여요. 이 기기 시간(한국이면 한국 시간)으로 정해요.</p>'+
+    '<div class="hack"><label><input type="checkbox" name="pinned"'+(e.pinned?' checked':'')+'> 맨 앞에 고정</label><label><input type="checkbox" name="hidden"'+(e.hidden?' checked':'')+'> 숨겨 두기</label></div>'+
+    '<p class="hago"><button class="pill" type="submit">'+(e.id?'고친 내용 저장':'올리기')+'</button>'+(e.id?' <button type="button" class="lk" data-hae="">새 글 쓰기로</button>':'')+'</p></form>';
+  h+='<h2 class="adh">올린 글</h2>';
+  if(!HA.list)return h+'<p class="sm">불러오는 중…</p>';
+  if(!HA.list.length)return h+'<p class="sm">아직 올린 글이 없어요.</p>';
+  h+='<ul class="hal">'+HA.list.map(function(p){return '<li>'+hfImg(p,'halim')+'<span class="halt"><small>'+KN[p.kind]+(p.pinned?' · 고정':'')+' · '+haStat(p)+'</small><b>'+esc(p.title_es)+'</b>'+(p.title_ko?'<span>'+esc(p.title_ko)+'</span>':'')+'</span>'+
+    '<span class="halb"><button class="lk" data-hae="'+p.id+'">고치기</button><button class="lk" data-hah="'+p.id+'">'+(p.hidden?'보이기':'숨기기')+'</button><button class="lk" data-har="'+p.id+'">지우기</button></span></li>';}).join('')+'</ul>';
+  return h;
+}
+function haSave(f){var g=function(n){return f[n]?f[n].value:'';},toISO=function(v){return v?new Date(v).toISOString():'';};
+  var p={id:g('id'),kind:g('kind'),title_es:g('title_es'),body_es:g('body_es'),title_ko:g('title_ko'),body_ko:g('body_ko'),link:g('link').trim(),img:g('img'),starts_at:toISO(g('starts_at')),ends_at:toISO(g('ends_at')),pinned:f.pinned.checked,hidden:f.hidden.checked};
+  var isNew=!p.id;rpc('admin_home_save',{p:p}).then(function(r){if(!r||!r.ok){toast({title_es:'스페인어 제목을 써 주세요',link:'링크는 https:// 로 시작해야 해요'}[r&&r.why]||'저장하지 못했어요');return;}
+    toast(isNew?'올렸어요. 학생 홈에 보여요':'고쳤어요');HA.ed=null;HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});}
+function haUpload(inp){var fl=inp.files&&inp.files[0];if(!fl)return;if(fl.size>5242880){toast('5MB보다 작은 그림을 올려 주세요');return;}
+  var ext=(fl.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')||'png',name=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  toast('그림 올리는 중…');
+  token().then(function(at){return fetch(SB+'/storage/v1/object/home-img/'+name,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':fl.type||'image/png','x-upsert':'false'},body:fl});})
+  .then(function(r){if(!r.ok)throw 0;var f=inp.form;HA.ed=haForm(f);HA.ed.img=name;route();toast('그림을 올렸어요');}).catch(function(){toast('그림을 올리지 못했어요');});}
+function haForm(f){var g=function(n){return f[n]?f[n].value:'';};return {id:g('id')||null,kind:g('kind'),title_es:g('title_es'),body_es:g('body_es'),title_ko:g('title_ko'),body_ko:g('body_ko'),link:g('link'),img:g('img'),starts_at:g('starts_at')?new Date(g('starts_at')).toISOString():null,ends_at:g('ends_at')?new Date(g('ends_at')).toISOString():null,pinned:f.pinned.checked,hidden:f.hidden.checked};}
+function haClick(el){var d=el.dataset;
+  if(d.hae!==undefined){HA.ed=d.hae?JSON.parse(JSON.stringify((HA.list||[]).filter(function(p){return String(p.id)===d.hae;})[0]||null)):null;route();window.scrollTo(0,0);return true;}
+  if(d.hai!==undefined){var f=document.querySelector('form[data-hm]');if(f){HA.ed=haForm(f);HA.ed.img='';route();}return true;}
+  if(d.hah){var p=(HA.list||[]).filter(function(x){return String(x.id)===d.hah;})[0];if(!p)return true;var q=JSON.parse(JSON.stringify(p));q.hidden=!p.hidden;
+    rpc('admin_home_save',{p:q}).then(function(){toast(q.hidden?'숨겼어요':'다시 보여요');HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});return true;}
+  if(d.har){if(!confirm('이 글을 지울까요? 학생 홈에서 바로 사라져요.'))return true;
+    rpc('admin_home_remove',{p_id:+d.har}).then(function(){toast('지웠어요');HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});return true;}
+  return false;}
 /* ---------- router ---------- */
 function route(){
   if(!S)return;
@@ -2748,7 +2848,7 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
   if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
@@ -2763,6 +2863,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
   if(el.dataset.xgo){exGo(el.dataset.xgo);route();return;}
+  if(haClick(el))return;
   if(el.dataset.rai){RA.open=!RA.open;var rr=document.querySelector('.rai'),L1=byId(BD.id);if(rr&&L1){var tmp=document.createElement('div');tmp.innerHTML=rmAI(L1);rr.replaceWith(tmp.firstChild);}return;}
   if(el.dataset.xj){EX.i=+el.dataset.xj;route();return;}
   if(wbClick(el))return;
@@ -2795,7 +2896,9 @@ document.addEventListener('click',function(e){
   else if(el.dataset.pdf){openPdf(el.dataset.pdf,el);}
   else if(el.dataset.buy){buy(el.dataset.buy);}
 });
+document.addEventListener('change',function(e){var t0=e.target;if(t0&&t0.dataset&&t0.dataset.hup)haUpload(t0);});
 document.addEventListener('submit',function(e){var f=e.target;
+  if(f.dataset&&f.dataset.hm){e.preventDefault();haSave(f);return;}
   if(f.dataset&&f.dataset.iva){e.preventDefault();IVA.day=f.d.value;IVA.start=f.t.value;IVA.n=+f.n.value;
     rpc('admin_iv_add',{p_day:f.d.value,p_start:f.t.value,p_count:+f.n.value,p_minutes:15}).then(function(r){toast((r&&r.added||0)+'칸 올렸어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(f.dataset&&f.dataset.ivm){e.preventDefault();var u=f.u.value.trim()||null;
