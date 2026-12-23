@@ -52,6 +52,27 @@ function money(v: unknown, cur: string) {
   return ZERO_DEC.has(cur) ? n : n / 100;
 }
 // 저장은 필요한 것만 (이메일·주소·카드 정보는 저장하지 않아요)
+// 2026-12-24 율미 승인: 결제 관리 창에 보일 카드 종류와 끝 4자리만 짧게 만들어요 ("Visa ···4242", "PayPal").
+// 카드 번호 전체, 유효기간, 이름은 쓰지 않아요.
+function cardLabel(d: any): string | null {
+  const pays = Array.isArray(d.payments) ? d.payments : [];
+  const p = pays.find((x: any) => x?.status === "captured") ?? pays[0];
+  const m = p?.method_details;
+  if (!m?.type) return null;
+  const NAMES: Record<string, string> = { paypal: "PayPal", apple_pay: "Apple Pay", google_pay: "Google Pay", alipay: "Alipay", ideal: "iDEAL", bancontact: "Bancontact" };
+  if (m.type === "card" && m.card) {
+    const b = String(m.card.type ?? "").replace(/_/g, " ");
+    const brand = b === "american express" ? "Amex" : b ? b.charAt(0).toUpperCase() + b.slice(1) : "Card";
+    const l4 = /^\d{4}$/.test(String(m.card.last4 ?? "")) ? " ···" + m.card.last4 : "";
+    return (brand + l4).slice(0, 40);
+  }
+  return NAMES[m.type] ?? null;
+}
+async function saveCard(d: any) {
+  const c = cardLabel(d);
+  if (c && d.id) { try { await rpc("pay_set_card", { p_txn: d.id, p_card: c }); } catch (e) { console.error("card", String(e)); } }
+}
+
 function slim(ev: any) {
   const d = ev.data ?? {};
   return {
@@ -97,6 +118,7 @@ Deno.serve(async (req) => {
           p_amount: money(d.details?.totals?.grand_total, cur), p_currency: cur,
           p_country: d.address?.country_code ?? null, p_payload: slim(ev),
         });
+        await saveCard(d);
         return new Response(out, { headers: { "Content-Type": "application/json" } });
       }
       const out = await rpc("pay_grant", {
@@ -106,6 +128,7 @@ Deno.serve(async (req) => {
         p_amount: money(d.details?.totals?.grand_total, cur), p_currency: cur,
         p_country: d.address?.country_code ?? null, p_payload: slim(ev),
       });
+      await saveCard(d);
       return new Response(out, { headers: { "Content-Type": "application/json" } });
     }
     if ((type === "adjustment.created" || type === "adjustment.updated") &&
