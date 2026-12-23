@@ -1578,7 +1578,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  function gAnim(i,cnt){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}const P=m.p*cnt;if(gPull.busy||S.open)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
   gPull.busy=1;gac();S.coins-=P;hud();bumpCoin();const out=[];let back=0;
   for(let n=0;n<cnt;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup,bk:dup?Math.floor(m.p/2):0})}
-  S.coins+=back;window.__cafeSave&&window.__cafeSave();try{setTimeout(()=>obEv('gacha'),400)}catch(e){}
+  S.coins+=back;window.__cafeSave&&window.__cafeSave();window.__gachaOb=1;/* 12/23 재점검: 카페 첫날 안내 미션(뽑기 1번)은 애니가 끝난 뒤에 — 도중에 말풍선·화면 전환이 끼어들지 않게 */
   const bt=DLBX[m.id]||'small',top=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n',ko=(()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}})();
   const o=gOv();o.classList.add('dla');o.innerHTML=`<div class="dlw">
    <div class="dls s1"><img class="bgc" src="a/dl-door-closed.webp" alt=""><img class="bgo" src="a/dl-door-open.webp" alt=""><i class="dlray"></i><img class="dduck" src="a/dl-duck-r1.webp" alt=""></div>
@@ -1620,7 +1620,7 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  }
  function gPull(i){gAnim(i,1)}
  function gPull5(i){gAnim(i,5)}
- function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gdl','dla');o.innerHTML='';o.__open=null}if(sheet.classList.contains('on')&&S.tab==='뽑기')setTimeout(()=>{try{shop()}catch(e){}},0);room.querySelectorAll('.dfl,.dlv').forEach(e=>e.remove());const c=root.querySelector('.dlcv');if(c)c.remove();gPull.busy=0;hud()}
+ function gClose(){if(window.__gachaOb){window.__gachaOb=0;setTimeout(()=>{try{obEv('gacha')}catch(e){}try{if(sheet.classList.contains('on')&&S.tab==='뽑기')shop()}catch(e){}},350)}const o=root.querySelector('.gov');if(o){o.classList.remove('on','gdl','dla');o.innerHTML='';o.__open=null}if(sheet.classList.contains('on')&&S.tab==='뽑기')setTimeout(()=>{try{shop()}catch(e){}},0);room.querySelectorAll('.dfl,.dlv').forEach(e=>e.remove());const c=root.querySelector('.dlcv');if(c)c.remove();gPull.busy=0;hud()}
  window.__gscClose=gClose;
  function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
