@@ -7,7 +7,7 @@
 <title>Coreana Yoolmi</title>
 <link rel="icon" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Yoolmi Hand';src:url(__HAND__) format('woff');font-display:swap}
 :root{--bg:#FBF9F5;--side:#F7F2EA;--ink:#3F3129;--sub:#6B5D52;--mute:#8A7B70;--line:#EFE6D8;--line2:#E6DCCD;--yel:#F4D36B;--yel2:#FBE7A6;--grn:#A9D69A;--grn2:#E3EFD9;--pdf:#FAD3CF;--app:#DCEFD2;--lav:#F1E5F0;--gold:#82601C}
@@ -950,6 +950,45 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
   html.wbprinting *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:760px){.wbg{grid-template-columns:1fr}.wbv{position:static;max-height:none;padding:10px}.wbpv{zoom:.42}}
+
+/* 2026-12-23 시험: 한국 시험지 느낌 */
+.kx{max-width:720px;margin:6px auto 0;background:#fff;border:1px solid #2E2520;padding:26px 30px 24px;font-family:'Noto Serif KR','Nanum Myeongjo',serif;color:#211A16}
+.kxh{text-align:center;border-bottom:3px double #2E2520;padding-bottom:12px;margin-bottom:18px}
+.kxy{margin:0;font-size:13px;letter-spacing:.04em;color:#4A3F38}
+.kxh h1{margin:6px 0 10px;font-size:30px;font-weight:700;letter-spacing:.3em;text-indent:.3em}
+.kxm{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;flex-wrap:wrap}.kxm span{white-space:nowrap}
+.kxm i{display:inline-block;min-width:110px;border-bottom:1px solid #2E2520;font-style:normal;text-align:center;padding:0 6px;font-weight:700}
+.kxc b{font-size:17px}
+.kxn{border:1px solid #2E2520;padding:14px 18px;font-size:14px;line-height:1.75}.kxn b{display:block;text-align:center;margin-bottom:6px;letter-spacing:.2em}.kxn ol{margin:0;padding-left:20px}
+.kxp{font-size:15px;line-height:1.7;margin:16px 0 0}
+.kxgo{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Noto Sans KR',system-ui,sans-serif}
+.kxq{min-height:300px}
+.kxqa{font-size:18px;line-height:1.6;margin:0 0 14px}.kxqa b{margin-right:4px}
+.kxbox{border:1px solid #2E2520;padding:16px 18px;font-size:26px;font-weight:700;margin:0 0 10px;text-align:center}
+.kxhi{margin:0 0 14px;font-size:15px;color:#4A3F38;text-align:center}
+.kxo{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.kxo button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px;border-radius:8px;font:inherit;font-size:20px;color:inherit;background:none;border:0;min-height:48px}
+.kxo button:hover{background:#F6F1EA}.kxo button.on{font-weight:700}
+.kxno{font-size:24px;width:28px;flex:none;text-align:center;line-height:1}
+.kx .exn{display:flex;justify-content:space-between;align-items:center;margin:18px 0 0;font-family:'Noto Sans KR',system-ui,sans-serif}
+.kxomr{margin:20px -30px -24px;border-top:1px solid #2E2520;padding:10px 30px 14px;background:#FBF6EF;font-family:'Noto Sans KR',system-ui,sans-serif}
+.kxomr small{display:block;font-size:12px;color:#6B5D52;margin-bottom:6px}
+.kxomr>div{display:flex;flex-wrap:wrap;gap:4px}
+.kxomr button{width:36px;height:46px;border:1px solid #D9CEC2;border-radius:6px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;color:#211A16}
+.kxomr button span{font-size:11px;color:#8A7B70}.kxomr button b{font-size:15px;line-height:1;min-height:15px}
+.kxomr button.cur{border-color:#2E2520;border-width:1.5px}
+.kxsc{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kxpt{display:inline-block;color:#C8372D;font-size:58px;line-height:1;border:3px solid #C8372D;border-radius:50%;padding:12px 18px 8px;transform:rotate(-4deg)}
+.kxsc small{display:block;margin-top:10px;font-size:13px;color:#4A3F38}
+.kxok{color:#C8372D;border:3px solid #C8372D;border-radius:10px;padding:6px 16px;font-size:26px;font-weight:700;letter-spacing:.2em;transform:rotate(-8deg);flex:none}
+.kxs{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid #2E2520;columns:2;column-gap:28px;column-rule:1px solid #E4DBD0}
+.kxs li{break-inside:avoid;position:relative;padding:9px 0 9px 34px;border-bottom:1px solid #EFE7DD;font-size:14px;line-height:1.5}
+.kxs .kxst{font-weight:700}.kxs .kxsa{color:#6B5D52;font-size:12px}.kxs .kxan{display:block;font-size:14px}
+.kxmk{position:absolute;left:0;top:7px;width:26px;height:26px}
+.kxs li.o .kxmk{border:2.5px solid #C8372D;border-radius:50%}
+.kxs li.x .kxmk::before{content:'';position:absolute;left:12px;top:-3px;width:2.5px;height:32px;background:#C8372D;transform:rotate(35deg)}
+.kxr .st{font-family:'Noto Sans KR',system-ui,sans-serif}.kxr .exr{font-family:'Noto Sans KR',system-ui,sans-serif}
+@media (max-width:760px){.kx{padding:18px 16px 18px;margin-top:4px}.kxh h1{font-size:24px}.kxomr{margin:18px -16px -18px;padding:10px 16px 12px}.kxs{column-gap:14px}.kxs li{font-size:13px;padding:8px 0 8px 28px}.kxs .kxan{font-size:13px}.kxmk{width:22px;height:22px}.kxs li.x .kxmk::before{left:10px;height:26px}.kxpt{font-size:44px}.kxok{font-size:18px;padding:5px 10px}.kxbox{font-size:23px}.kxo button{font-size:18px}}
 </style>
 </head>
 <body>
@@ -2268,30 +2307,41 @@ function exName(kind){return kind==='LH_FIN'?lc('씨앗 수료 시험','Examen f
 function vExam(kind){
   var ko=lang==='ko',lvX=exLv(kind),isUp=kind!=='GE_FIN',name=exName(kind),back=kind==='SS_UP'?'#/up':'#/lessons';
   var shell0=shell;shell=function(r,x){return shell0('lessons',lsHead(lvX)+x+'</div>');};try{
+  /* 2026-12-23 율미 결정: 한국 시험지 느낌 (명조체, ①②③④, 성명 칸, 끝에 채점된 시험지 한 장) */
+  var yr=new Date().getFullYear(),nm=esc(S.name||''),code=esc((S.member||String(S.uid||'').slice(0,8)||'').toUpperCase());
+  var head=function(sub){return '<div class="kxh"><p class="kxy">'+yr+lc('학년도 ',' · ')+esc(name)+'</p><h1>'+lc('한국어 영역','Coreano')+'</h1>'+
+    '<div class="kxm"><span>'+lc('제1교시','1.ª sesión')+'</span><span>'+lc('성명','Nombre')+' <i>'+nm+'</i></span>'+(sub||'')+'</div></div>';};
   if(EX.kind!==kind){
     if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
     var st=LU[kind]||{},tot=st.total||({LH_FIN:12,SS_UP:15,GE_FIN:16})[kind],nd=st.need||({LH_FIN:8,SS_UP:10,GE_FIN:10})[kind],cont=st.last&&st.last.open;
-    if(luCert(lvX))return shell('home','<div class="tq"><h1 class="hi hand">'+esc(name)+'</h1><p class="prose">'+lc('이미 합격했어요!','¡Ya aprobaste!')+'</p><p><a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a></p></div>');
-    return shell('home','<div class="tq exi"><small>'+esc(lvName(lvX))+'</small><h1 class="hi hand">'+esc(name)+'</h1>'+
-      '<ul class="exl"><li><b>'+tot+'</b><span>'+lc('문제','preguntas')+'</span></li><li><b>'+nd+'</b><span>'+lc('개 맞히면 합격','para aprobar')+'</span></li><li><b>'+lc('내일','Mañana')+'</b><span>'+lc('떨어지면 다시 · 횟수 제한 없음','si no apruebas · sin límite')+'</span></li></ul>'+
-      '<p class="sm">'+lc('강의마다 골고루 나와요. 나갔다 와도 오늘은 이어서 풀 수 있어요.','Salen preguntas de todas las clases. Si sales, hoy puedes seguir donde quedaste.')+'</p>'+
-      (st.wait?'<p class="prose"><b>'+lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.')+'</b></p>':'<p class="exg"><button class="pill" data-xgo="'+kind+'">'+(cont?lc('이어서 풀기','Continuar'):lc('시작하기','Empezar'))+'</button></p>')+'</div>');}
+    if(luCert(lvX))return shell('home','<div class="kx">'+head()+'<p class="kxp">'+lc('이미 합격했어요!','¡Ya aprobaste!')+'</p><p class="kxgo"><a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a></p></div>');
+    return shell('home','<div class="kx">'+head('<span>'+lc('문항 수','Preguntas')+' <b>'+tot+'</b></span>')+
+      '<div class="kxn"><b>'+lc('수험생 유의 사항','Antes de empezar')+'</b><ol>'+
+        '<li>'+lc('모두 '+tot+'문항이에요. '+nd+'문항 이상 맞히면 합격이에요.','Son '+tot+' preguntas. Apruebas con '+nd+' o más.')+'</li>'+
+        '<li>'+lc('문제는 강의마다 골고루 나와요. 답은 ① ② ③ ④ 중에서 하나를 골라요.','Salen preguntas de todas las clases. Elige una respuesta: ① ② ③ ④.')+'</li>'+
+        '<li>'+lc('나갔다 와도 오늘은 이어서 풀 수 있어요.','Si sales, hoy puedes seguir donde quedaste.')+'</li>'+
+        '<li>'+lc('떨어지면 다음 날 다시 볼 수 있어요. 횟수 제한은 없어요.','Si no apruebas, puedes repetirlo al día siguiente, sin límite.')+'</li></ol></div>'+
+      (st.wait?'<p class="kxp"><b>'+lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.')+'</b></p>':'<p class="kxgo"><button class="pill" data-xgo="'+kind+'">'+(cont?lc('이어서 풀기','Continuar'):lc('시험 시작','Empezar el examen'))+'</button></p>')+'</div>');}
   if(EX.busy)return shell('home','<p class="loading">…</p>');
-  if(EX.res){var r=EX.res,ok=r.passed;
-    return shell('home','<div class="tres">'+img(ok?'tosuni-wave':'yoolmi-smile','','tri')+'<small>'+esc(name)+'</small><h1 class="hi hand">'+(ok?lc('합격이에요!','¡Aprobaste!'):lc('아쉬워요, 내일 다시 해 봐요','Casi. Inténtalo mañana'))+'</h1>'+
-      '<ul class="tbl"><li><span class="t">'+lc('맞힌 문제','Correctas')+'</span><b>'+r.score+' / '+r.total+'</b></li><li><span class="t">'+lc('합격선','Para aprobar')+'</span><b>'+r.need+'</b></li></ul>'+
-      (ok?'<p class="prose">'+(kind==='LH_FIN'?lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.'):isUp?lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.'):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p><p class="trb"><a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':'')+'</p>'
-        :exReview(r)+'<p class="sm">'+lc('내일은 다른 문제가 나와요. 이 강의를 한 번 더 보고 오면 좋아요.','Mañana salen otras preguntas. Repasa estas clases antes.')+'</p><p class="trb"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>')+'</div>');}
+  var NUM=['①','②','③','④'],NUMD=['❶','❷','❸','❹'];
+  if(EX.res){var r=EX.res,ok=r.passed,d0=EX.d||{qs:[]},wr={};(r.wrong||[]).forEach(function(i){wr[i]=1;});
+    var pts=Math.round(r.score/r.total*100);
+    var sheet='<ol class="kxs">'+d0.qs.map(function(q,i){var bad=wr[i+1],a=EX.a[i];
+      return '<li class="'+(bad?'x':'o')+'"><span class="kxmk" aria-label="'+(bad?lc('틀림','Incorrecta'):lc('맞음','Correcta'))+'"></span><b>'+(i+1)+'.</b> '+(q.stem?'<span class="kxst">'+esc(q.stem)+'</span>':'<span class="kxsa">'+esc(q.ask[ko?0:1])+(q.hint?' · '+esc(q.hint):'')+'</span>')+'<span class="kxan">'+(a!=null?NUMD[a]+' '+esc(q.op[a]||''):'')+'</span></li>';}).join('')+'</ol>';
+    return shell('home','<div class="kx kxr">'+head()+'<div class="kxsc"><div><span class="hand kxpt">'+pts+lc('점','')+'</span><small>'+lc('맞힌 문항 ','Correctas ')+r.score+' / '+r.total+' · '+lc('합격 ','Aprobar: ')+r.need+'</small></div>'+(ok?'<span class="kxok">'+lc('합격','APROBADO')+'</span>':'')+'</div>'+
+      (ok?'<p class="kxp">'+(kind==='LH_FIN'?lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.'):isUp?lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.'):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p>'
+        :'<p class="kxp">'+lc('아쉬워요. 내일 다시 볼 수 있어요. 내일은 다른 문제가 나와요.','Casi. Puedes repetirlo mañana, con otras preguntas.')+'</p>')+
+      sheet+(ok?'':exReview(r))+
+      '<p class="kxgo">'+(ok?'<a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':''):'<a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a>')+'</p></div>');}
   if(EX.err){var m={not_done:lc('강의를 다 들어야 볼 수 있어요.','Primero termina todas las clases.'),tomorrow:lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.'),passed:lc('이미 합격했어요!','¡Ya aprobaste!')}[EX.err]||t('netErr');
-    return shell('home','<h1 class="hi hand">'+esc(name)+'</h1><p class="prose">'+esc(m)+'</p><p><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p>');}
-  var d=EX.d,i=EX.i,q=d.qs[i],w=Math.round(i/d.total*100),all=EX.a.filter(function(x){return x!=null;}).length;
-  var h='<div class="tq"><div class="tqh"><a class="lk" href="'+back+'">← '+lc('나가기','Salir')+'</a><span class="tqn"><b>'+(i+1)+'</b> / '+d.total+'</span></div>'+
-    '<span class="bar"><i style="width:'+w+'%"></i></span>'+
-    '<p class="tqe">'+esc(q.ask[ko?0:1])+'</p>'+(q.stem?'<h1 class="tqk">'+esc(q.stem)+'</h1>':'')+(q.hint?'<p class="tqe">'+esc(q.hint)+'</p>':'')+
-    '<div class="tqo">'+q.op.map(function(o,k){return '<button class="'+(EX.a[i]===k?'on':'')+'" data-xa="'+k+'">'+esc(o)+'</button>';}).join('')+'</div>'+
-    '<p class="exn">'+(i?'<button class="lk" data-xn="-1">← '+lc('이전','Anterior')+'</button>':'<span></span>')+
-    (i<d.total-1?'<button class="lk" data-xn="1">'+lc('다음','Siguiente')+' →</button>':'<button class="pill" data-xs="1"'+(all<d.total?' aria-disabled="true"':'')+'>'+lc('제출하기','Entregar')+' ('+all+'/'+d.total+')</button>')+'</p>'+
-    '<p class="sm">'+lc(d.need+'개 이상 맞히면 합격이에요. 나갔다가 오늘 다시 오면 이어서 풀 수 있어요.','Apruebas con '+d.need+'. Si sales, hoy puedes seguir donde quedaste.')+'</p></div>';
+    return shell('home','<div class="kx">'+head()+'<p class="kxp">'+esc(m)+'</p><p class="kxgo"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p></div>');}
+  var d=EX.d,i=EX.i,q=d.qs[i],all=EX.a.filter(function(x){return x!=null;}).length;
+  var h='<div class="kx">'+head('<span class="kxc"><b>'+(i+1)+'</b> / '+d.total+'</span>')+
+    '<div class="kxq"><p class="kxqa"><b>'+(i+1)+'.</b> '+esc(q.ask[ko?0:1])+'</p>'+(q.stem?'<div class="kxbox">'+esc(q.stem)+'</div>':'')+(q.hint?'<p class="kxhi">'+esc(q.hint)+'</p>':'')+
+    '<ul class="kxo">'+q.op.map(function(o,k){var on=EX.a[i]===k;return '<li><button class="'+(on?'on':'')+'" data-xa="'+k+'" aria-pressed="'+on+'"><span class="kxno">'+(on?NUMD[k]:NUM[k])+'</span>'+esc(o)+'</button></li>';}).join('')+'</ul></div>'+
+    '<p class="exn">'+(i?'<button class="lk" data-xn="-1">← '+lc('이전','Anterior')+'</button>':'<a class="lk" href="'+back+'">← '+lc('나가기','Salir')+'</a>')+
+    (i<d.total-1?'<button class="lk" data-xn="1">'+lc('다음','Siguiente')+' →</button>':'<button class="pill" data-xs="1"'+(all<d.total?' aria-disabled="true"':'')+'>'+lc('답안 제출','Entregar')+'</button>')+'</p>'+
+    '<div class="kxomr" aria-label="'+lc('답안지','Hoja de respuestas')+'"><small>'+lc('답안지','Hoja de respuestas')+' · '+all+' / '+d.total+'</small><div>'+d.qs.map(function(x,j){var a=EX.a[j];return '<button class="'+(j===i?'cur ':'')+(a!=null?'done':'')+'" data-xj="'+j+'"><span>'+(j+1)+'</span><b>'+(a!=null?NUMD[a]:'')+'</b></button>';}).join('')+'</div></div></div>';
   return shell('home',h);
   }finally{shell=shell0;}
 }
@@ -2464,7 +2514,7 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
@@ -2478,6 +2528,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
   if(el.dataset.xgo){exGo(el.dataset.xgo);route();return;}
+  if(el.dataset.xj){EX.i=+el.dataset.xj;route();return;}
   if(wbClick(el))return;
   if(el.dataset.bkd){BK.day=el.dataset.bkd;BK.pick=null;route();return;}
   if(el.dataset.bks){BK.pick=+el.dataset.bks;route();var g=document.querySelector('.bkg');if(g)g.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
