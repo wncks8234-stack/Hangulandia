@@ -1586,7 +1586,7 @@ function payWatch(l){
   (function tick(){
     n++;rpc('my_space').then(function(j){
       var ok=(j.purchases||[]).some(function(p){return p.active&&p.level===l;});
-      if(ok){S=j;PAY.poll=0;PAY.busy=false;try{window.Paddle.Checkout.close();}catch(e){}location.hash='#/home';route();toast(t('payDone',{l:lvName(l)}));return;}
+      if(ok){var ad=S.admin;S=j;S.admin=ad;PAY.poll=0;PAY.busy=false;try{window.Paddle.Checkout.close();}catch(e){}location.hash='#/home';route();toast(t('payDone',{l:lvName(l)}));return;}
       if(n<30)setTimeout(tick,2000);else{PAY.poll=0;PAY.busy=false;buyMsg(l,esc(t('payLate')));}
     }).catch(function(){if(n<30)setTimeout(tick,3000);});
   })();
