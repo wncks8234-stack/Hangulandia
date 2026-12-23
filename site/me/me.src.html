@@ -1157,6 +1157,12 @@ a.hfcard:hover{transform:translateY(-2px)}
 .of-lab{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:4px}
 .of-dot{width:8px;height:8px;border-radius:50%;background:#7FB86A}.of-dot.warn{background:#E8B23D}.of-dot.bad{background:#D9534F}
 
+.of-fc small{display:inline;opacity:.6;margin-left:2px;font-size:inherit}.of-fc.sm{padding:4px 12px;font-size:12px}
+.of-arb{display:block;width:100%;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;gap:12px;opacity:.8}
+.of-acts{display:flex;align-items:center;gap:14px;margin:8px 0 0 36px;flex-wrap:wrap}.lk.red{color:#B4472A}
+.of-ed label{display:block;margin:10px 0 0 36px;font-size:13px}.of-ed textarea,.of-ed select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:14px;border:1px solid #E7D3B8;border-radius:10px;padding:8px;background:#fff}
+.of-ed select{width:auto}
 .of-arl{text-align:center;margin:12px 0 0}.of-fcs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
 .of-fc{border:1px solid #E7D3B8;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:inherit}.of-fc.on{background:#4A3420;color:#fff;border-color:#4A3420}
 .of-day{font-size:13px;opacity:.6;margin:16px 0 6px;font-weight:600}
@@ -2045,7 +2051,7 @@ var OFA={ym:{n:'율미',job:'학생 경험',c:'#F6C9A0',img:'ym',s:0.30,w:398},t
 var OFR={mt:{n:'회의실',bd:[60.7,13.2,18.8,18.6]},ym:{n:'율미 방',bd:[66.6,16.3,17,15.7]},ts:{n:'토순이 서버실',bd:[67.4,14.8,17.2,15.5]},ct:{n:'고양이 디자인실',bd:[66.6,15.8,17.5,15.7]}};
 var OFK={ym:'yoolmi',ts:'tosuni',ct:'cat'};
 function ofPos(cx,by,w){return 'left:'+((cx-w/2)/OFW*100).toFixed(2)+'%;bottom:'+((OFH-by)/OFH*100).toFixed(2)+'%;width:'+(w/OFW*100).toFixed(2)+'%';}
-function ofLoad(){if(OF.rep||OF.busy)return;OF.busy=true;(DEMO?Promise.resolve([]):rpc('admin_agent_reports',{})).then(function(r){OF.rep=r||[];OF.busy=false;if(/^#\/?admin/.test(location.hash)&&AD.tab==='of')route();}).catch(function(){OF.rep=[];OF.busy=false;});}
+function ofLoad(){if(OF.rep||OF.busy)return;OF.busy=true;(DEMO?Promise.resolve(OFDEMO):rpc('admin_agent_reports',{})).then(function(r){OF.rep=r||[];OF.busy=false;if(/^#\/?admin/.test(location.hash)&&AD.tab==='of')route();}).catch(function(){OF.rep=[];OF.busy=false;});}
 function ofLast(k){var r=(OF.rep||[]).filter(function(x){return x.agent===OFK[k];});return r[0]||null;}
 function ofStats(){
   var L=(AD.list||[]).filter(function(x){return !x.staff;}),now=Date.now(),D=86400000;
@@ -2063,22 +2069,23 @@ function ofInfo(k){
   var nt=(r.notes||[]).slice(0,4).map(function(x){return [x.t,x.n];});while(nt.length<4)nt.push(['','']);
   return {lines:r.lines.length?r.lines:['괜찮아요. 이상 없어요.'],status:r.status,at:r.at,ask:r.ask||[],notes:nt};
 }
-function ofChar(k,pose,cx,by,extra,big){var A=OFA[k],w=A.w*A.s,im='<img src="'+IMG+A.img+'-'+pose+'.webp" alt="" draggable="false">';return big===false?'<span class="of-ch" style="'+ofPos(cx,by,w)+'">'+im+'</span>':'<button class="of-ch'+(extra||'')+'" data-ofc="'+k+'" aria-label="'+A.n+' 보고 듣기" style="'+ofPos(cx,by,w)+'">'+im+'</button>';}
+function ofChar(k,pose,cx,by,extra,big,w){var A=OFA[k];w=w||A.w*A.s;var im='<img src="'+IMG+A.img+'-'+pose+'.webp" alt="" draggable="false">';return big===false?'<span class="of-ch" style="'+ofPos(cx,by,w)+'">'+im+'</span>':'<button class="of-ch'+(extra||'')+'" data-ofc="'+k+'" aria-label="'+A.n+' 보고 듣기" style="'+ofPos(cx,by,w)+'">'+im+'</button>';}
+/* 의자에 앉은 그림(sm = 회의실 의자, sd = 자기 책상 의자): 방 의자 자리에 덮어 앉혀요. [가운데 x, 의자 다리 끝 y, 폭] (방 1202×798 기준) */
+var OFS={sm:{ym:[410,505,140],ts:[800,505,140],ct:[792,698,168]},sd:{ym:[886,533,158],ts:[836,538,160],ct:[862,562,166]}};
 function ofBoard(rm,notes){var b=OFR[rm].bd,C=['#FFF3B8','#E3F0D6','#FBDDE2','#DDEBF7'];
   return '<div class="of-bd" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%">'+notes.map(function(n,i){return '<span class="of-nt" style="background:'+C[i]+'"><b>'+esc(String(n[1]))+'</b><small>'+esc(n[0])+'</small></span>';}).join('')+'</div>';}
 function ofWhen(at){if(!at)return '';var d=new Date(at);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function ofScene(rm,big){
   var h='<img class="of-rm" src="'+IMG+'rm-'+rm+'.webp" alt="" draggable="false">';
   if(rm==='mt'){
-    var spots={ym:[400,470,3],ts:[805,470,3],ct:[800,700,3]};
-    if(OF.meet){h+=['ym','ts','ct'].map(function(k){var p=spots[k];return ofChar(k,OF.say===k?2:p[2],p[0],p[1],OF.say===k?' on':'',big);}).join('');
+    if(OF.meet){h+=['ym','ts','ct'].map(function(k){var p=OFS.sm[k];return ofChar(k,'sm',p[0],p[1],OF.say===k?' on':'',big,p[2]);}).join('');
       h+='<span class="of-seat" style="left:'+(330/OFW*100)+'%;top:'+(560/OFH*100)+'%">사장님 자리</span>';}
     var bad=['ym','ts','ct'].map(function(k){var i=ofInfo(k);return [OFA[k].n,i.status==='ok'?'괜찮음':i.status==='warn'?'주의':'고칠 것'];});
     h+=ofBoard('mt',bad);
   }else{
     var i=ofInfo(rm),A=OFA[rm],speak=OF.say===rm,quiet=i.status==='ok';
-    var pose=speak?2:quiet?4:1,pos=speak?[600,690]:quiet?[560,640]:{ym:[900,505],ts:[860,500],ct:[880,515]}[rm];
-    h+=ofBoard(rm,i.notes)+ofChar(rm,pose,pos[0],pos[1],speak?' on':'',big);
+    h+=ofBoard(rm,i.notes);
+    if(speak)h+=ofChar(rm,2,600,690,' on',big);else if(quiet)h+=ofChar(rm,4,560,640,'',big);else{var q=OFS.sd[rm];h+=ofChar(rm,'sd',q[0],q[1],'',big,q[2]);}
   }
   return h;
 }
@@ -2103,28 +2110,55 @@ function vAdOffice(){
 
 /* 보고 기록(아카이브) */
 var OFDEMO=[{id:3,agent:'cat',at:new Date().toISOString(),status:'warn',lines:['홈페이지 버튼에 그림자가 있어요.','강의실 제목이 작은 폰에서 잘려요.'],notes:[{t:'찍은 화면',n:100},{t:'걸린 화면',n:30}],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:2,agent:'tosuni',at:new Date(Date.now()-3e6).toISOString(),status:'ok',lines:['서버 정상, DB 15MB.'],notes:[],ask:[]},{id:1,agent:'yoolmi',at:new Date(Date.now()-864e5).toISOString(),status:'ok',lines:['오늘은 챙길 일이 없어요.'],notes:[],ask:[]}];
-var OFX={on:false,ag:'',list:null,busy:false,end:false,open:{}};
+var OFX={on:false,ag:'',mon:'',months:null,list:null,busy:false,open:{},ed:null,del:null,gone:{},err:''};
 var OFN={yoolmi:['ym','율미'],tosuni:['ts','토순이'],cat:['ct','고양이'],meeting:['mt','회의']};
-function ofArcLoad(more){if(OFX.busy)return;OFX.busy=true;var L=OFX.list||[],bf=more&&L.length?L[L.length-1].at:null;
-  (DEMO?Promise.resolve(more?[]:OFDEMO.filter(function(x){return !OFX.ag||x.agent===OFX.ag;})):rpc('admin_agent_reports_page',{p_agent:OFX.ag||null,p_before:bf,p_limit:30})).then(function(r){r=r||[];OFX.list=more?L.concat(r):r;OFX.end=r.length<30;OFX.busy=false;route();}).catch(function(){OFX.list=OFX.list||[];OFX.busy=false;route();});}
+function ofMonKey(d){d=d?new Date(d):new Date();var k=new Date(d.getTime()+9*3600e3);return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0');}
+function ofMonName(m){var p=m.split('-');return p[0]+'년 '+(+p[1])+'월';}
+function ofArcLoad(){if(OFX.busy)return;OFX.busy=true;OFX.err='';
+  var dm=function(){var L=OFDEMO,ms={};L.forEach(function(x){var k=ofMonKey(x.at);ms[k]=(ms[k]||0)+1;});return [Object.keys(ms).sort().reverse().map(function(k){return {m:k,n:ms[k]};}),L.filter(function(x){return ofMonKey(x.at)===OFX.mon&&(!OFX.ag||x.agent===OFX.ag);})];};
+  if(DEMO&&!OFX.mon)OFX.mon=ofMonKey();
+  var go=DEMO?Promise.resolve(dm()):rpc('admin_agent_report_months',{}).then(function(ms){ms=ms||[];if(!OFX.mon)OFX.mon=(ms[0]&&ms[0].m)||ofMonKey();return Promise.all([ms,rpc('admin_agent_reports_month',{p_month:OFX.mon,p_agent:OFX.ag||null})]);});
+  go.then(function(r){OFX.months=r[0];OFX.list=r[1]||[];OFX.busy=false;route();}).catch(function(){OFX.list=[];OFX.months=OFX.months||[];OFX.busy=false;OFX.err='불러오지 못했어요. 새로고침해 주세요.';route();});}
+function ofSave(id,form){var f=new FormData(form),lines=String(f.get('lines')||'').split('\n').map(function(x){return x.trim();}).filter(Boolean),ask=String(f.get('ask')||'').split('\n').map(function(x){return x.trim();}).filter(Boolean),st=f.get('status');
+  var P={status:st,lines:lines,ask:ask};
+  (DEMO?Promise.resolve(true):rpc('admin_agent_report_edit',{p_id:+id,p:P})).then(function(){(OFX.list||[]).forEach(function(r){if(String(r.id)===String(id)){r.status=st;r.lines=lines;r.ask=ask;r.edited_at=new Date().toISOString();}});OFX.ed=null;OF.rep=null;route();}).catch(function(){OFX.err='저장하지 못했어요. 다시 해 주세요.';route();});}
+function ofDel(id,back){(DEMO?Promise.resolve(true):rpc('admin_agent_report_remove',{p_id:+id,p_back:!!back})).then(function(){OFX.del=null;OF.rep=null;
+  if(back){delete OFX.gone[id];OFX.list=null;OFX.months=null;}else{OFX.gone[id]=1;(OFX.months||[]).forEach(function(m){if(m.m===OFX.mon)m.n=Math.max(0,m.n-1);});}route();}).catch(function(){OFX.err=back?'되살리지 못했어요. 다시 해 주세요.':'지우지 못했어요. 다시 해 주세요.';route();});}
 function vOfArc(){
-  if(OFX.list===null)ofArcLoad(false);
-  var chips=[['','전체'],['yoolmi','율미'],['tosuni','토순이'],['cat','고양이'],['meeting','회의']].map(function(c){return '<button class="of-fc'+(OFX.ag===c[0]?' on':'')+'" data-ofxa="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  if(OFX.list===null)ofArcLoad();
+  var ms=OFX.months||[],cur=OFX.mon||ofMonKey();
+  var mons=(ms.length?ms:[{m:cur,n:0}]).map(function(x){return '<button class="of-fc'+(x.m===cur?' on':'')+'" data-ofxmo="'+x.m+'">'+ofMonName(x.m)+' <small>'+x.n+'</small></button>';}).join('');
+  var chips=[['','전체'],['yoolmi','율미'],['tosuni','토순이'],['cat','고양이'],['meeting','회의']].map(function(c){return '<button class="of-fc sm'+(OFX.ag===c[0]?' on':'')+'" data-ofxa="'+c[0]+'">'+c[1]+'</button>';}).join('');
   var L=OFX.list||[],day='',h='';
-  L.forEach(function(r){var d=new Date(r.at),k=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();if(k!==day){day=k;h+='<h3 class="of-day">'+k+'</h3>';}
-    var n=OFN[r.agent]||['mt',r.agent],img=n[0]==='mt'?'':'<img src="'+IMG+n[0]+'-3.webp" alt="">',op=!!OFX.open[r.id],ln=r.lines||[];
-    h+='<button class="of-ar'+(op?' op':'')+'" data-ofxo="'+r.id+'" aria-expanded="'+op+'"><span class="of-arh">'+(img||'<i class="of-mt">회의</i>')+'<b>'+n[1]+'</b><small>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><em class="of-st '+r.status+'">'+(r.status==='ok'?'괜찮음':r.status==='warn'?'주의':'고칠 것')+'</em></span>'+
-      (op?'<ul>'+ln.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+((r.ask||[]).length?'<p class="of-ask"><b>사장님 결정이 필요해요</b>'+r.ask.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>':''):'<span class="of-ar1">'+esc(ln[0]||'')+'</span>')+'</button>';});
-  if(OFX.list===null||OFX.busy&&!L.length)h='<p class="sm">불러오는 중…</p>';else if(!L.length)h='<p class="sm">아직 보고가 없어요.</p>';
-  return '<section class="of"><div class="of-hd"><b class="hand">보고 기록</b><button class="lk" data-ofx="0">오피스로</button></div><div class="of-fcs">'+chips+'</div>'+h+
-    (L.length&&!OFX.end?'<p style="text-align:center"><button class="pill ghost" data-ofxm="1">'+(OFX.busy?'불러오는 중…':'더 이전 보고')+'</button></p>':'')+'</section>';
+  L.forEach(function(r){var d=new Date(r.at),k=(d.getMonth()+1)+'월 '+d.getDate()+'일';if(k!==day){day=k;h+='<h3 class="of-day">'+k+'</h3>';}
+    var n=OFN[r.agent]||['mt',r.agent],img=n[0]==='mt'?'<i class="of-mt">회의</i>':'<img src="'+IMG+n[0]+'-3.webp" alt="">',id=String(r.id),op=!!OFX.open[id],ln=r.lines||[],ak=r.ask||[];
+    var head='<span class="of-arh">'+img+'<b>'+n[1]+'</b><small>'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+(r.edited_at?' · 고침':'')+'</small><em class="of-st '+r.status+'">'+(r.status==='ok'?'괜찮음':r.status==='warn'?'주의':'고칠 것')+'</em></span>';
+    if(OFX.gone[id]){h+='<div class="of-ar gone"><span class="sm">지웠어요.</span> <button class="lk" data-ofxu="'+id+'">되살리기</button></div>';return;}
+    if(OFX.ed===id){h+='<form class="of-ar of-ed" data-ofxs="'+id+'">'+head+
+      '<label>상태 <select name="status">'+[['ok','괜찮음'],['warn','주의'],['bad','고칠 것']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===r.status?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
+      '<label>보고 (한 줄에 하나)<textarea name="lines" rows="'+Math.max(3,ln.length+1)+'">'+esc(ln.join('\n'))+'</textarea></label>'+
+      '<label>사장님 결정이 필요한 것 (한 줄에 하나)<textarea name="ask" rows="2">'+esc(ak.join('\n'))+'</textarea></label>'+
+      '<span class="of-acts"><button class="pill" type="submit">저장</button><button class="lk" type="button" data-ofxc="1">취소</button></span></form>';return;}
+    h+='<div class="of-ar'+(op?' op':'')+'"><button class="of-arb" data-ofxo="'+id+'" aria-expanded="'+op+'">'+head+(op?'':'<span class="of-ar1">'+esc(ln[0]||'')+'</span>')+'</button>'+
+      (op?'<ul>'+ln.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+(ak.length?'<p class="of-ask"><b>사장님 결정이 필요해요</b>'+ak.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>':'')+
+        (OFX.del===id?'<p class="of-acts"><span class="sm">이 보고를 지울까요? 나중에 되살릴 수 있어요.</span><button class="lk red" data-ofxd="'+id+'">지우기</button><button class="lk" data-ofxc="1">취소</button></p>'
+          :'<p class="of-acts"><button class="lk" data-ofxe="'+id+'">고치기</button><button class="lk" data-ofxq="'+id+'">지우기</button></p>'):'')+'</div>';});
+  if(OFX.list===null)h='<p class="sm">불러오는 중…</p>';else if(!L.length)h='<p class="sm">이 달에는 보고가 없어요.</p>';
+  return '<section class="of"><div class="of-hd"><b class="hand">보고 기록</b><button class="lk" data-ofx="0">오피스로</button></div>'+
+    '<div class="of-fcs" aria-label="달">'+mons+'</div><div class="of-fcs" aria-label="담당">'+chips+'</div>'+(OFX.err?'<p class="err">'+OFX.err+'</p>':'')+h+'</section>';
 }
 function ofGo(fn){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(function(){fn();route();});else{fn();route();}}
 function ofClick(el){
-  if(el.dataset.ofx){OFX.on=el.dataset.ofx==='1';if(OFX.on){OFX.list=null;}route();window.scrollTo(0,0);return;}
-  if(el.dataset.ofxa!==undefined){OFX.ag=el.dataset.ofxa;OFX.list=null;OFX.open={};route();return;}
-  if(el.dataset.ofxo){var id=el.dataset.ofxo;OFX.open[id]=!OFX.open[id];route();return;}
-  if(el.dataset.ofxm){ofArcLoad(true);return;}
+  var D=el.dataset;
+  if(D.ofx){OFX.on=D.ofx==='1';if(OFX.on){OFX.list=null;OFX.months=null;OFX.ed=OFX.del=null;}route();window.scrollTo(0,0);return;}
+  if(D.ofxmo){OFX.mon=D.ofxmo;OFX.list=null;OFX.open={};OFX.ed=OFX.del=null;route();return;}
+  if(D.ofxa!==undefined){OFX.ag=D.ofxa;OFX.list=null;OFX.open={};OFX.ed=OFX.del=null;route();return;}
+  if(D.ofxo){OFX.open[D.ofxo]=!OFX.open[D.ofxo];OFX.del=null;route();return;}
+  if(D.ofxe){OFX.ed=D.ofxe;OFX.del=null;route();return;}
+  if(D.ofxq){OFX.del=D.ofxq;route();return;}
+  if(D.ofxc){OFX.ed=OFX.del=null;route();return;}
+  if(D.ofxd){ofDel(D.ofxd,false);return;}
+  if(D.ofxu){ofDel(D.ofxu,true);return;}
   if(el.dataset.ofr){var r=el.dataset.ofr;ofGo(function(){OF.room=r;OF.say='';});return;}
   if(el.dataset.ofm){var m=el.dataset.ofm==='1';ofGo(function(){OF.meet=m;OF.say='';});return;}
   if(el.dataset.ofc){var k=el.dataset.ofc;OF.say=OF.say===k?'':k;route();}
@@ -2980,8 +3014,8 @@ function route(){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxm],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
-  if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxm){ofClick(el);return;}
+  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
+  if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxmo||el.dataset.ofxe||el.dataset.ofxq||el.dataset.ofxc||el.dataset.ofxd||el.dataset.ofxu){ofClick(el);return;}
   if((el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
@@ -3031,6 +3065,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){var t0=e.target;if(t0&&t0.dataset&&t0.dataset.hup)haUpload(t0);});
 document.addEventListener('submit',function(e){var f=e.target;
+  if(f.dataset&&f.dataset.ofxs){e.preventDefault();ofSave(f.dataset.ofxs,f);return;}
   if(f.dataset&&f.dataset.hm){e.preventDefault();haSave(f);return;}
   if(f.dataset&&f.dataset.iva){e.preventDefault();IVA.day=f.d.value;IVA.start=f.t.value;IVA.n=+f.n.value;
     rpc('admin_iv_add',{p_day:f.d.value,p_start:f.t.value,p_count:+f.n.value,p_minutes:15}).then(function(r){toast((r&&r.added||0)+'칸 올렸어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}

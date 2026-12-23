@@ -9,5 +9,5 @@
    - **고양이 (디자인)**: 깨진 화면, 규칙 위반, 기기별 문제.
    - 서로 의견이 다르면 그대로 보여 줘요(예: 고양이는 디자인을 바꾸자, 토순이는 지금 배포는 위험하다).
 3. 마지막에 율미가 정리: 오늘 할 일 순서(추천), 사장님이 정할 것(질문 1~3개).
-4. 사장님 결정은 프로젝트 문서 `claude/office-report-YYYY-MM-DD.md`에 적고, agent_reports에 agent='meeting'으로 요약을 넣어요.
+4. 사장님 결정은 프로젝트 문서 `claude/office-report-YYYY-MM.md`에 적고, agent_reports에 agent='meeting'으로 요약을 넣어요.
 5. 결정된 일은 각 담당 규칙(README.md) 안에서만 진행해요.

@@ -25,7 +25,8 @@ insert into public.agent_reports(agent,status,lines,notes,ask) values
 - status: ok(괜찮음) · warn(주의) · bad(고칠 것)
 - lines: 쉬운 한국어, 6줄 이내. notes: 코르크판 메모 4개(t 이름, n 숫자). ask: 사장님이 정할 것.
 - 지난 보고는 관리자 → 오피스 → "보고 기록 보기"에서 담당별 · 날짜별로 다시 볼 수 있어요(admin_agent_reports_page). 지우지 않아요.
-- 날짜별 자세한 내용은 프로젝트 문서 `claude/office-report-YYYY-MM-DD.md`에 이어서 적어요(셋이 같은 문서, 담당별 제목).
+- 날짜별 자세한 내용은 프로젝트 문서 `claude/office-report-YYYY-MM.md`(달마다 문서 하나)에 날짜 제목 아래 이어서 적어요(셋이 같은 문서, 담당별 작은 제목).
+- 보고 기록 화면은 달별로 보관돼요(admin_agent_report_months · admin_agent_reports_month). 사장님은 거기서 고치기 · 지우기(표시만, 되살리기 가능)를 할 수 있어요. 담당은 사장님이 고친 보고를 다시 덮어쓰지 않아요.
 
 ## 언제
 - 매일 새벽(한국 시각) 토순이 → 고양이 → 율미 순서로 돌아요. 율미가 마지막에 셋 보고를 모아 사장님께 짧게 알려요.
