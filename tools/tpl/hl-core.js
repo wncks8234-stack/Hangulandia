@@ -277,7 +277,8 @@
     clearTimeout(dirtyT); dirtyT = 0;
     pushing = sb.rpc('save_state_v4', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
       pushing = null;
-      if (res.error) { report('save_state_v4: ' + res.error.message, 'core'); return; }
+      if (res.error) { report('save_state_v4: ' + res.error.message, 'core'); retryLater(res.error); return; }
+      retryN = 0;
       var r = res.data || {};
       var cafeDuring = (cafeNow() == null || cfn == null) ? 0 : cafeNow() - cfn;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};
@@ -298,13 +299,44 @@
       if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - cn);
       if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
       if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
-    }, function (e) { pushing = null; });
+    }, function (e) { pushing = null; retryLater(e); });
     return pushing;
   }
+  /* owner 2026-12-24: 서버 연결이 끊겼다가 다시 이어지면 제대로 이어서 — 저장 실패는 다시 시도(15초 → 30초 → 1분 → 2분), 로그인 표가 만료됐으면 새로 받고, 다시 연결되면 바로 받아 오고 올려요 */
+  var retryN = 0, retryT = 0, syncOn = false;
+  function authErr(e) { var m = String((e && (e.message || e.code || e.status)) || ''); return /jwt|token|401|PGRST301|expired|not authenticated/i.test(m); }
+  function retryLater(e) {
+    if (retryT) return;
+    var go = function () { retryT = 0; if (!navigator.onLine) { retryLater(e); return; } (authErr(e) && sb ? sb.auth.refreshSession().catch(function () {}) : Promise.resolve()).then(function () { push(true); }); };
+    var ms = Math.min(120000, 15000 * Math.pow(2, retryN)); retryN++;
+    retryT = setTimeout(go, ms);
+  }
+  var resyncing = false, lastResync = 0;
+  function resync(why) {
+    if (!sb || resyncing || !navigator.onLine) return;
+    if (Date.now() - lastResync < 4000) return; lastResync = Date.now();
+    resyncing = true;
+    var done = function () { resyncing = false; };
+    trail('resync ' + why);
+    sb.auth.getSession().then(function (r) {
+      var s = r.data && r.data.session;
+      if (!s) { done(); return; }
+      var first = !user; user = s.user;
+      var p = first ? pull().then(function () { if (!syncOn) startSync(); }) : push(false).then(function () { return pull(); });
+      p.then(function () { retryN = 0; if (retryT) { clearTimeout(retryT); retryT = 0; } if (diff().n) push(false); done(); }, function (e) {
+        if (authErr(e)) { sb.auth.refreshSession().then(function () { resyncing = false; lastResync = 0; resync('refreshed'); }, done); return; }
+        done(); retryLater(e);
+      });
+    }, done);
+  }
+  W.__hlResync = resync;
+  W.addEventListener('online', function () { setTimeout(function () { resync('online'); }, 1200); });
+  document.addEventListener('visibilitychange', function () { if (!sb) return; try { if (document.hidden) sb.auth.stopAutoRefresh && sb.auth.stopAutoRefresh(); else { sb.auth.startAutoRefresh && sb.auth.startAutoRefresh(); setTimeout(function () { resync('front'); }, 600); } } catch (e) {} });
   function soon() { if (!dirtyT) dirtyT = setTimeout(function () { dirtyT = 0; push(false); }, 20000); }
   function startSync() {
+    if (syncOn) return; syncOn = true;
     W.addEventListener('storage', function (e) { if (!e.key || (e.key.indexOf('yoolmi-') === 0 && !DEVICE.test(e.key))) soon(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) push(false); else if (user) pull().catch(function () {}); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) push(false); });   /* coming back to the front: resync() (above) refreshes the login and pulls */
     W.addEventListener('pagehide', function () { push(false); });
     if (diff().n) soon();
   }
@@ -397,8 +429,8 @@
           }
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
           var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-quick', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
-          pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); });
-        }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); });
+          pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); setTimeout(function () { lastResync = 0; resync('pull-retry'); }, 8000); });
+        }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); else setTimeout(function () { resync('boot-retry'); }, 5000); });
       };
       /* owner 2026-12-15: installed app on a tablet - Google sends the sign-in back to a browser tab, not to the app window.
          The tab finishes the sign-in (same storage), so the app window picks it up when it comes back to the front. */

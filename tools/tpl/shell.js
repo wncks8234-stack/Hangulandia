@@ -326,7 +326,7 @@ noZoom(document);
       var bt = o.querySelector('button'), sm = o.querySelector('small'); bt.textContent = es() ? 'Reintentar' : '다시 시도';
       bt.onclick = function(){ sm.textContent = es() ? 'Comprobando…' : '연결을 확인하는 중…'; check(function(ok){ if (!ok) sm.textContent = es() ? 'Todavía sin conexión' : '아직 연결되지 않았어요'; }); };
       document.body.appendChild(o); clearInterval(tmr); tmr = setInterval(function(){ check(); }, 5000); };
-    var hide = function(){ var o = document.getElementById('hl-off'); clearInterval(tmr); if (!o) return; off = false; fails = 0; if (launch) { location.reload(); return; } o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); }, 260); frameOff(false); };
+    var hide = function(){ var o = document.getElementById('hl-off'); clearInterval(tmr); if (!o) return; off = false; fails = 0; if (launch) { location.reload(); return; } o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); }, 260); frameOff(false); try { W.__hlResync && W.__hlResync('back'); } catch(e){} };
     var check = function(cb){ if (!navigator.onLine) { cb && cb(false); return; } ping(function(ok){ if (ok) hide(); cb && cb(ok); }); };
     W.__hlIsOffline = function(){ return off; };
     W.addEventListener('offline', function(){ show(); });
