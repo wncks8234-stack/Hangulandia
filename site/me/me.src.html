@@ -865,6 +865,26 @@ body:has(.aibg.dark) .tnt,body:has(.aibg.dark) .tnhm,body:has(.aibg.dark) .tnbx{
 .chh .chav{width:44px;height:44px}
 .chlog>.cb:last-child,.chlog>.cm:last-child{animation:upin .35s cubic-bezier(.2,.7,.2,1) both}
 @media (max-width:760px){.chbadge{display:none}}
+
+/* 2026-12-23 결제 화면 시안 B */
+.pb{max-width:560px;margin:8px 0 6px}.pb-k{display:block;font-size:13px;color:var(--sub)}.pb-h{margin:2px 0 14px;font-size:30px;line-height:1.2;font-weight:400}
+.pb-c{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pb-top{display:flex;align-items:center;gap:16px;padding:24px 20px 20px}.pb-top b{display:block;font-size:22px}.pb-top span{display:block;font-size:14px;line-height:1.5;margin-top:2px}.pb-ic{width:76px;height:76px;flex:none}
+.pb-bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.pb-li{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.pb-li li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.45}
+.pb-li svg{width:22px;height:22px;flex:none;color:var(--gold)}.pb-li .pb-bk{width:22px;height:30px;flex:none;border-radius:3px;border:1px solid var(--line);overflow:hidden}.pb-li .pb-bk img{width:100%;height:100%;object-fit:cover}.pb-ai{width:24px;height:24px;flex:none}
+.pb-pr{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.pb-pr>div{display:flex;flex-direction:column;gap:2px}.pb-pr small{font-size:12px;color:var(--sub)}
+.pb-li img.pb-bk{object-fit:cover}
+.pb-amt{display:block;font-size:38px;line-height:1.05}.pb-amt .reg{display:none}.pb-pm{font-size:12px;font-weight:700;color:var(--gold);text-align:right;line-height:1.5}
+.pb-go{width:100%;text-align:center;min-height:54px;font-size:17px;border:0;cursor:pointer;box-sizing:border-box}
+.pb-tr{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.5;color:var(--sub);text-align:center}.pb-tr svg{width:16px;height:16px;flex:none;color:#5D8A4E}
+.pb-free{display:flex;justify-content:center;margin-top:8px}
+.pb-rows{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.pb-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}.pb-ri{width:40px;height:40px;flex:none}.pb-row.off .pb-ri{opacity:.6}
+.pb-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pb-rt b{font-size:15px}.pb-rt b span{font-weight:400;font-size:13px;color:var(--sub)}.pb-rt small{font-size:12px;line-height:1.5;color:var(--sub)}
+.pb-lk svg{width:18px;height:18px;color:var(--mute)}.pb-row .buymsg{width:100%;margin:0}
+.pb-tl{margin:12px 0 0}.pb-help{max-width:560px;margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}.pb-help summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sub);min-height:44px;display:flex;align-items:center}
+@media (max-width:760px){.pb-h{font-size:26px}.pb-amt{font-size:34px}}
 </style>
 </head>
 <body>
@@ -1585,19 +1605,46 @@ function vApp(){
     '<h2 class="st">'+(appDev==='pc'?(ko?'QR이 안 될 때 · 직접 설치하는 법':'Si el código no funciona · Instálala a mano'):(ko?'설치하는 법':'Cómo instalarla'))+'</h2>'+tabs+'<p class="sm insb">'+(ko?G.b+'에서 해요':'Usa '+G.b)+'</p>'+steps+faq;
   return shell('app',h);
 }
+/* 2026-12-23 율미 결정: 결제 화면 시안 B(추천 하나 크게). 내게 맞는 레벨 하나를 큰 카드로, 나머지는 작은 줄로 */
+var PBI={vid:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" role="img" aria-label="lock" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18"/><path d="M12 9C10 5 6.5 5.5 7.5 8 8 9 12 9 12 9zM12 9c2-4 5.5-3.5 4.5-1-.5 1-4.5 1-4.5 1z"/></svg>'};
+function pbLock(l){var ts=S.test;
+  if(l==='GE')return {t:t('lockGE'),a:(LU&&LU.SS_UP&&LU.SS_UP.done?'<a class="lk" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+' →</a>':(luLoad(),'')),p:t('lockGEP')};
+  if(ts&&ts.best==='SS')return {t:t('lockSS'),a:'<a class="lk" href="'+waSSLink()+'" target="_blank" rel="noopener">'+t('waSS')+' →</a>',p:t('lockSSP')};
+  return {t:t('lockT'),a:'<a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>',p:t('lockP')};}
+function pbPrice(l,big){return '<b class="'+(big?'pb-amt hand':'')+'" data-amt="'+l+'">'+priceHtml(l,1)+'</b>';}
 function vBilling(){
-  var m=mine(),ko=lang==='ko',ts=S.test;
-  var h='<h1 class="hi hand">'+t('billT')+'</h1><h2 class="st">'+t('myPk')+'</h2><ul class="tbl">'+(m.length?m.map(function(p){return '<li><span class="t"><b>'+esc(lvName(p.level))+'</b></span><span>'+t('until2',{a:fmtDate(p.starts_at),b:fmtDate(p.ends_at)})+'</span><span class="sm">'+t('daysLeft',{d:daysTo(p.ends_at)})+'</span></li>';}).join(''):'<li><span class="t sm">'+t('none')+'</span></li>')+'</ul>';
-  var tl=ts?t('testWas',{l:esc(lvName(ts.level))})+' <a class="lk" href="#/test" data-tr="1">'+t('testAgain')+' →</a>':t('testAsk')+' <a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>';
-  h+='<h2 class="st">'+t('pkT')+'</h2><p class="sm" style="margin:0 0 4px">'+t('pkP')+'</p><p class="sm" style="margin:0 0 4px">'+tl+'</p><div class="price">'+['LH','SS','GE'].map(function(l){
-    var own=m.some(function(p){return p.level===l;}),n=lessonsOf(l).length,ok=canBuy(l);
-    var act=own?'<span class="mine">'+t('have')+'</span>':ok?'<button class="pill" data-buy="'+l+'">'+t('buyNow')+'</button><p class="buymsg" id="buy-'+l+'" role="status" hidden></p>'
-      :l==='GE'?'<p class="lockt">'+t('lockGE')+'</p>'+(LU&&LU.SS_UP&&LU.SS_UP.done?'<a class="pill pill2" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a>':(luLoad(),''))+'<p class="sm">'+t('lockGEP')+'</p>'
-      :ts&&ts.best==='SS'?'<p class="lockt">'+t('lockSS')+'</p><a class="pill pill2" href="'+waSSLink()+'" target="_blank" rel="noopener">'+t('waSS')+'</a><p class="sm">'+t('lockSSP')+'</p>'
-      :'<p class="lockt">'+t('lockT')+'</p><a class="pill pill2" href="#/test" data-tr="1">'+t('testGo')+'</a><p class="sm">'+t('lockP')+'</p>';
-    return '<div'+(ok||own?'':' class="locked"')+'>'+lvIcon(l,'pri')+'<span class="lv" style="background:'+LV[l].c+'">'+lvName(l)+'</span><div class="amt hand" data-amt="'+l+'">'+priceHtml(l,1)+'</div><p>'+(ko?n+'강 · PDF · 앱 · '+PMON[l]+'개월':n+' clases · PDF · App · '+PMON[l]+(PMON[l]>1?' meses':' mes'))+'<br>'+t('what'+l)+'</p>'+(l!=='LH'?'<p class="appseed">'+t('appSeed')+'</p>':'')+act+'</div>';}).join('')+'</div>';
+  var m=mine(),ko=lang==='ko',ts=S.test,L3=['LH','SS','GE'];
+  var own=function(l){return m.some(function(p){return p.level===l;});};
+  var rec=L3.filter(function(l){return !own(l)&&canBuy(l);})[0]||null;
+  var h='<h1 class="hi hand">'+t('billT')+'</h1>';
+  if(m.length)h+='<h2 class="st">'+t('myPk')+'</h2><ul class="tbl">'+m.map(function(p){return '<li><span class="t"><b>'+esc(lvName(p.level))+'</b></span><span>'+t('until2',{a:fmtDate(p.starts_at),b:fmtDate(p.ends_at)})+'</span><span class="sm">'+t('daysLeft',{d:daysTo(p.ends_at)})+'</span></li>';}).join('')+'</ul>';
+  if(rec){
+    var n=lessonsOf(rec).length;
+    h+='<section class="pb"><small class="pb-k">'+(S.name?esc(lc(S.name+'에게 맞는 레벨','Tu nivel, '+S.name)):lc('나에게 맞는 레벨','Tu nivel'))+'</small>'+
+      '<h2 class="pb-h hand">'+esc(lc(lvName(rec)+(m.length?'으로 올라가요':'부터 시작해요'),(m.length?'Sigue con ':'Empieza por ')+lvName(rec)))+'</h2>'+
+      '<div class="pb-c"><div class="pb-top" style="background:'+LV[rec].c+'">'+lvIcon(rec,'pb-ic')+'<div><b>'+esc(lvName(rec))+'</b><span>'+t('what'+rec)+'</span></div></div>'+
+      '<div class="pb-bd"><ul class="pb-li">'+
+        '<li>'+PBI.vid+'<span><b>'+lc('율미 녹화 강의 '+n+'개','Clases grabadas de Yoolmi: '+n)+'</b> · '+lc('강의마다 약 50분','unos 50 min cada una')+'</span></li>'+
+        '<li>'+bookThumb({id:rec+'-1'}).replace('class="bk"','class="bk pb-bk"').replace('class="bk bk0"','class="bk bk0 pb-bk"')+'<span><b>'+lc('PDF 교재 '+n+'권','Material PDF: '+n)+'</b> · '+lc('인쇄해도 돼요','puedes imprimirlo')+'</span></li>'+
+        '<li>'+img('tosuni-music','','pb-ai')+'<span><b>'+lc('한글란디아 앱','App Hangulandia')+'</b> · '+(rec==='LH'?lc('매일 10~20분 연습','10–20 min de práctica al día'):lc('앱은 씨앗부터 시작해요','la app empieza en Semilla'))+'</span></li>'+
+        '<li>'+PBI.cal+'<span><b>'+(ko?PMON[rec]+'개월':PMON[rec]+(PMON[rec]>1?' meses':' mes'))+'</b> '+lc('동안 몇 번이든','para verlo las veces que quieras')+'</span></li></ul>'+
+      '<div class="pb-pr"><div>'+(LOC[rec]?'':'<s class="reg">US$'+PREG[rec]+'</s>')+pbPrice(rec,1)+(LOC[rec]?'<small>'+lc('세금 포함','Impuestos incluidos')+'</small>':'')+'</div><span class="pb-pm">'+lc('오픈 가격','Precio de lanzamiento')+'<br>'+lc('1월 31일까지','hasta el 31 de enero')+'</span></div>'+
+      '<button class="pill pb-go" data-buy="'+rec+'">'+esc(lc(lvName(rec)+' 시작하기','Empezar '+lvName(rec)))+'</button><p class="buymsg" id="buy-'+rec+'" role="status" hidden></p>'+
+      '<p class="pb-tr">'+PBI.ok+lc('14일 안에는 이유 없이 전액 환불 · Paddle 안전 결제','Reembolso total en 14 días, sin preguntas · Pago seguro con Paddle')+'</p></div></div>'+
+      '<a class="pb-free lk" href="#/lesson/'+rec+'-1">'+lc('결제 전에 1강 무료로 보기','Mira la clase 1 gratis antes de pagar')+' →</a></section>';
+  }
+  var rest=L3.filter(function(l){return l!==rec;});
+  h+='<h2 class="st">'+(rec?lc('다른 레벨','Otros niveles'):lc('레벨','Niveles'))+'</h2><div class="pb-rows">'+rest.map(function(l){
+    var o=own(l),ok=canBuy(l),k=o||ok?null:pbLock(l);
+    var side=o?'<span class="mine">'+t('have')+'</span>':ok?'<button class="lk" data-buy="'+l+'">'+t('buyNow')+'</button>':'<span class="pb-lk">'+PBI.lock+'</span>';
+    return '<div class="pb-row'+(o||ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+' <span>· '+priceHtml(l)+' · '+(ko?PMON[l]+'개월':PMON[l]+(PMON[l]>1?' meses':' mes'))+'</span></b><small>'+(k?esc(k.t)+(k.a?' · '+k.a:''):t('what'+l))+'</small></div>'+side+(ok&&!o?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+'</div>';
+  h+='<p class="sm pb-tl">'+(ts?t('testWas',{l:esc(lvName(ts.level))})+' <a class="lk" href="#/test" data-tr="1">'+t('testAgain')+' →</a>':lc('한글을 이미 잘 읽나요?','¿Ya lees hangul muy bien?')+' <a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>')+'</p>';
   payLocal();
-  h+='<p class="sm" style="margin-top:10px">'+t('taxNote')+'</p><p class="sm" style="margin-top:10px">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('refund')+'</p>';
+  h+='<details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'</summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>';
   h+=giftBox()+legal();
   return shell('billing',h);
 }
