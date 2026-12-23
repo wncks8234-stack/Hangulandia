@@ -1618,7 +1618,7 @@ function vRoom(id){
       return '<section class="dwin" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
     '<div class="mtabs" role="tablist">'+['b','w','q','a'].map(function(k){return '<button role="tab" data-mt="'+k+'">'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '<span class="sp"></span><button class="mvb" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock">'+order.filter(function(k){return k!=='ai';}).map(function(k){return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
-      '<span class="sep"></span><button class="lay" data-dl="side"><span>'+DKI.side+'</span>'+(ko?'나란히':'En paralelo')+'</button><button class="lay" data-dl="stack"><span>'+DKI.stack+'</span>'+(ko?'겹치기':'Apilar')+'</button></div></div>'+
+      '<span class="sep"></span><button class="lay" data-dl="reset" title="'+(ko?'강의와 교재를 나란히, 처음 배치로':'Volver a clase y material lado a lado')+'"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>'+(ko?'처음 배치':'Reordenar')+'</button></div></div>'+
     othersBlock('lessons');
   setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);mountBook(L);mountWords(L);},0);
   return shell('lessons',h);
@@ -1680,6 +1680,7 @@ function dkInit(){
   });
   d.addEventListener('click',function(e){var b=e.target.closest('[data-dw],[data-dx],[data-dl],[data-mt],[data-mv],[data-mfs],[data-dfs]');if(!b)return;
     if(b.dataset.dfs){var fw=dkW(b.dataset.dfs);wfsSet(fw,!fw.classList.contains('wfs'));return;}
+    if(b.dataset.dl==='reset'){DK.open={v:1,b:1};DK.pos={};[].forEach.call(d.querySelectorAll('.dwin'),function(w){if(w.classList.contains('wfs'))wfsSet(w,false);w.removeAttribute('style');});dkSync();dkLayout('side',true);return;} /* 2026-12-23 율미: 나란히가 기본, 헷갈리면 처음 배치로 */
     if(b.dataset.dl){dkLayout(b.dataset.dl,true);return;}
     if(b.dataset.mt){DK.mt=b.dataset.mt;dkMobApply();return;}
     if(b.hasAttribute('data-mv')){DK.mv=!DK.mv;dkMobApply();return;}
