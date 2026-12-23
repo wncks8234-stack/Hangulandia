@@ -1,0 +1,103 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/_blob/0bc5fb8a2201020301c4e9a0a508c5ac
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/177b8540f04152cf348ea025e5c4ace0
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/1875c90d33a233346c77abfb31e81340
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/3d1f7bded89ee57d119e49866f19715f
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/40d83a295a1c66f325cee14a57d94379
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/41953694170dfffaff86d8b7e8b89594
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/45ae57f260d315cf69a0d73a54dbc2ac
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/4aab7ad02d273e38cc03b660f5a502c3
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/4ae2f3e8fe168f210267c56143163929
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/68f3741e9676c50bd3227d01cade3a1c
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/7a24cee2ef15a91c4a915b244b91f8d6
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/8602797d9e0bed2c74f0079c03698b44
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/8e150f0461a7f077d1d8513d6d69c049
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/a2a735222a6c1728e4bff8b91c72737f
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/a48d9b09b7f38e96b8dd49434d0b16f5
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/aa33ddfb07e3a1c65ef9f7e07d568a29
+  Content-Type: font/woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/c1edbd6c2f85ba8235d2abff35a1a46d
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/c39e7ca49ecac93dca00776e0eacec09
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/e5b0db7dd8ce5238dcb2c05c06de14bc
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/e62258a9688b56b86d9e14242571005a
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/f1e17fa103d31878e2f1deba56236b87
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_me/yh-ac77fa0e66.woff
+  Content-Type: font/woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/me.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/_me/pdfjs/*
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=604800
