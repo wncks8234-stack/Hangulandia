@@ -720,6 +720,135 @@ body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 #cafe .gcp.open .t{transform:translate(-46px,-70px) rotate(-28deg);opacity:0}
 #cafe .gcp.open .b{transform:translate(40px,60px) rotate(18deg);opacity:0}
 #cafe .gcp.open .ck,#cafe .gcp.open .sh{opacity:0}
+/* 12/23 사장님(A안): 오리 우체부 택배 */
+#cafe .dlcv{position:absolute;inset:0;z-index:290}
+#cafe .rk-door.dsw{transform-origin:0 50%;animation:dswing 1.5s ease-in-out}
+@keyframes dswing{0%{scale:1 1}22%{scale:.58 1}72%{scale:.58 1}100%{scale:1 1}}
+#cafe .dglw{position:absolute;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 40% 60%,rgba(255,244,214,.95),rgba(255,226,170,.5) 45%,rgba(255,226,170,0) 72%);mix-blend-mode:screen}
+#cafe .dglw.on{animation:dglw 1.5s ease-in-out}
+@keyframes dglw{0%,100%{opacity:0}25%,70%{opacity:1}}
+#cafe .dlv.dfade{opacity:0;transition:opacity .35s}
+#cafe .dlv .dtk{bottom:96%}
+/* 상자 (그림이 오기 전: 코드 그림) */
+#cafe .dbx{--w:44%;position:absolute;left:50%;bottom:24%;width:var(--w);aspect-ratio:1/.86;transform:translateX(-50%);z-index:3;pointer-events:none}
+#cafe .dbx i{position:absolute;display:block;box-sizing:border-box}
+#cafe .dbx .bd{left:4%;right:4%;top:24%;bottom:0;border-radius:6% 6% 9% 9%;background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 30% 70%,rgba(0,0,0,.08)),var(--c1);border:2px solid var(--ol)}
+#cafe .dbx .lid{left:0;right:0;top:12%;height:20%;border-radius:10% 10% 8% 8%;background:var(--c2);border:2px solid var(--ol);z-index:2;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .5s .2s}
+#cafe .dbx .tp{left:44%;width:12%;top:12%;bottom:0;background:var(--tp);z-index:3;transition:transform .25s,opacity .25s}
+#cafe .dbx .bw{display:none}
+#cafe .dbx .gl{left:15%;right:15%;bottom:60%;height:0;background:linear-gradient(rgba(255,248,220,0),rgba(255,244,200,.9));border-radius:40% 40% 0 0;opacity:0;z-index:1;transition:height .5s ease-out,opacity .3s}
+#cafe .dbx.g-n{--c1:#DDB07A;--c2:#E7BE89;--ol:#9A6B3F;--tp:rgba(205,170,120,.95)}
+#cafe .dbx.g-r{--c1:#A9D4F3;--c2:#BFE0F8;--ol:#5E8DB5;--tp:linear-gradient(90deg,#E9EEF3,#C9D3DC,#E9EEF3)}
+#cafe .dbx.g-s{--c1:#F4C95A;--c2:#FBDA7A;--ol:#B98420;--tp:linear-gradient(90deg,#F7A9B8,#F48AA0,#F7A9B8)}
+#cafe .dbx.g-r .bd:after,#cafe .dbx.g-s .bd:after{content:'';position:absolute;left:0;right:0;top:44%;height:12%;background:var(--tp)}
+#cafe .dbx.g-s .bw{display:block;left:28%;width:44%;top:-6%;height:24%;z-index:4;background:radial-gradient(ellipse at 22% 60%,#F48AA0 0 30%,transparent 32%),radial-gradient(ellipse at 78% 60%,#F48AA0 0 30%,transparent 32%),radial-gradient(circle at 50% 70%,#E86F8A 0 16%,transparent 18%);transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .5s .2s}
+#cafe .dbx.g-s{filter:drop-shadow(0 0 6px rgba(255,214,110,.75))}
+#cafe .dbx.stk .bd{box-shadow:0 -16px 0 -3px var(--c1),0 -16px 0 -1px var(--ol)}
+#cafe .dfl{position:absolute;width:6.5%;height:10%;transform:translate(-50%,-100%);pointer-events:none}
+#cafe .dfl .dbx{--w:100%;bottom:0}
+#cafe .dfl .dbx.drop{animation:dbdrop .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dbdrop{0%{transform:translate(-50%,-60%) scale(.9,1.05)}60%{transform:translate(-50%,0) scale(1.08,.9)}100%{transform:translate(-50%,0) scale(1)}}
+#cafe .dfl.poof{opacity:0;transform:translate(-50%,-110%) scale(.7);transition:.4s}
+/* 무대: 진짜 카페 위에 흐리게 */
+#cafe .gov.gdl{background:rgba(70,44,22,.28);backdrop-filter:blur(5px) saturate(1.05);-webkit-backdrop-filter:blur(5px) saturate(1.05)}
+#cafe .gsw2{position:absolute;inset:0;overflow:hidden}
+#cafe .gsw2 .gstg{display:block;background:none}
+#cafe .gsw2 .gbgx{opacity:1;background:radial-gradient(ellipse at 50% 52%,rgba(255,246,228,.35),rgba(70,40,20,.25) 80%)}
+#cafe .gsw2 .gbgx:before,#cafe .gsw2 .gbgx:after{display:none}
+#cafe .gsw2 .gstg.bg-n .gbgx{background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.55),rgba(255,240,220,.15) 70%)}
+#cafe .gsw2 .gstg.bg-r .gbgx{background:radial-gradient(ellipse at 50% 46%,rgba(255,252,240,.85),rgba(214,236,252,.35) 55%,rgba(150,190,230,.2))}
+#cafe .gsw2 .gstg.bg-s .gbgx{background:radial-gradient(ellipse at 50% 44%,rgba(255,250,225,.95),rgba(255,222,140,.5) 50%,rgba(240,170,90,.3))}
+#cafe .gsw2 .gcw{position:absolute;left:50%;top:50%;width:0;height:0}
+#cafe .gsw2 .gcw .dbx{--w:180px;left:-90px;bottom:-60px;transform:none;pointer-events:auto}
+#cafe .gsw2 .gcw .dbx.zin{animation:dbzin .6s cubic-bezier(.3,1.3,.5,1)}
+@keyframes dbzin{0%{transform:translate(var(--sx),var(--sy)) scale(.24)}100%{transform:none}}
+#cafe .gsw2 .gcw .dbx.rise{animation:grise .5s cubic-bezier(.3,1.5,.5,1)}
+#cafe .dbx.wob{animation:gwob .3s}
+#cafe .dbx.hop{animation:dbhop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dbhop{0%{transform:none}35%{transform:translateY(-22px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.06,.93)}100%{transform:none}}
+#cafe .dbx.c1 .tp{transform:translateY(-6%) rotate(-8deg);opacity:.35}
+#cafe .dbx.c2 .lid{transform:translateY(-6%) rotate(-3deg)}
+#cafe .dbx.open .lid{transform:translate(-70%,-210%) rotate(-38deg);opacity:0}
+#cafe .dbx.open .bw{transform:translate(60%,-260%) rotate(30deg);opacity:0}
+#cafe .dbx.open .tp{opacity:0}
+#cafe .dbx.open .gl{height:150%;opacity:1}
+#cafe .gsw2 .gcard{z-index:12}#cafe .gsw2 .gcard.on{transform:translate(-50%,-72%) scale(1)}#cafe .gsw2 .gcw .dbx.open{transition:transform .5s .15s cubic-bezier(.3,1.2,.5,1),opacity .4s .6s;transform:translateY(96px) scale(.62);opacity:.0}#cafe .gsw2 .gstg.sum .gcw{display:none}
+#cafe .gsw2 .ghint{top:12%}
+#cafe .gsw2 .gtray{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;z-index:25}
+#cafe .gsw2 .gtray .dbx{position:relative;left:auto;bottom:auto;transform:none;--w:34px;width:34px}
+#cafe .gsw2 .gtc.up{opacity:0;transform:scale(.6);transition:.3s}
+#cafe .gsw2 .gbtn{bottom:6%}
+/* 12/23 사장님(확정): 뽑기 애니메이션 */
+#cafe .gov.dla{background:#1d130b;backdrop-filter:none;-webkit-backdrop-filter:none}
+#cafe .dlw{position:absolute;inset:0;overflow:hidden}
+#cafe .dlw.shake2{animation:dlsh .26s}
+@keyframes dlsh{0%,100%{transform:none}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
+#cafe .dls{position:absolute;inset:0;overflow:hidden}
+#cafe .dls>img.bgc,#cafe .dls>img.bgo,#cafe .dls>img.bgt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}#cafe .dls>img.bgt{object-position:50% 92%}
+#cafe .s1{animation:dlz1 3.1s ease-out forwards}
+@keyframes dlz1{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+#cafe .s1 .bgo{opacity:0;transition:opacity .35s ease-out}
+#cafe .s1.open .bgo{opacity:1}
+#cafe .s1.ring .bgc{animation:dlring .5s}
+@keyframes dlring{0%,100%{transform:none}30%{transform:translateX(1.5px)}60%{transform:translateX(-1.5px)}}
+#cafe .dlray{position:absolute;left:50%;top:40%;width:60%;height:120%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 50%,rgba(255,244,214,.85),rgba(255,226,170,.25) 40%,transparent 66%);opacity:0;transition:opacity .5s;mix-blend-mode:screen;pointer-events:none}
+#cafe .s1.open .dlray{opacity:1}
+#cafe .s1.flash:after{content:'';position:absolute;inset:0;background:#FFF7E8;animation:dlfl .35s ease-in forwards}
+@keyframes dlfl{from{opacity:0}to{opacity:1}}
+#cafe .dduck{position:absolute;left:50%;top:60%;height:17%;transform:translate(-50%,-50%);opacity:0}
+#cafe .dduck.run{opacity:1;animation:dlrun 1.55s cubic-bezier(.55,.05,.75,.4) forwards}
+@keyframes dlrun{0%{height:15%;top:58%;filter:brightness(1.35)}35%{filter:brightness(1.05)}100%{height:118%;top:86%}}
+#cafe .s1.out{opacity:0;transition:opacity .3s}
+#cafe .s3{opacity:0;pointer-events:none}
+#cafe .s3.on{opacity:1;pointer-events:auto;transition:opacity .35s}
+#cafe .s3.on .bgt{animation:dlz3 .8s cubic-bezier(.2,.8,.3,1)}
+#cafe .s3.quick .bgt{animation:none}
+@keyframes dlz3{from{transform:scale(1.18) translateY(-6%)}to{transform:none}}
+#cafe .dlglow{position:absolute;left:50%;top:58%;width:70%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,246,222,.0),transparent 60%);transition:background .5s;pointer-events:none}
+#cafe .s3.g-n .dlglow{background:radial-gradient(ellipse,rgba(255,246,222,.55),transparent 60%)}
+#cafe .s3.g-r .dlglow{background:radial-gradient(ellipse,rgba(255,252,240,.85),rgba(200,230,252,.35) 40%,transparent 66%)}
+#cafe .s3.g-s .dlglow{background:radial-gradient(ellipse,rgba(255,250,225,.95),rgba(255,214,120,.45) 42%,transparent 70%)}
+#cafe .dbxs{position:absolute;left:0;right:0;bottom:17%;display:flex;justify-content:center;align-items:flex-end;gap:1.5%;z-index:3;height:100%;pointer-events:none}#cafe .dbxs.n5{bottom:16%}
+#cafe .dbx2{position:relative;height:var(--h);opacity:0;transform:translateY(-140%)}
+#cafe .dbx2 img{height:100%;width:auto;display:block}
+#cafe .dbx2 img.o{position:absolute;left:50%;bottom:0;transform:translateX(-50%);opacity:0;height:118%}
+#cafe .dbx2.drop{animation:dldrop .55s cubic-bezier(.45,0,.6,1) var(--d) forwards}
+@keyframes dldrop{0%{opacity:1;transform:translateY(-160%)}70%{opacity:1;transform:translateY(0) scale(1.08,.9)}85%{transform:translateY(-4%) scale(.97,1.03)}100%{opacity:1;transform:none}}
+#cafe .dbx2 .dust{position:absolute;left:-14%;right:-14%;bottom:-6%;height:24%;background:radial-gradient(circle at 15% 60%,rgba(255,255,255,.9) 0 10%,transparent 11%),radial-gradient(circle at 35% 70%,rgba(255,255,255,.85) 0 8%,transparent 9%),radial-gradient(circle at 70% 65%,rgba(255,255,255,.9) 0 9%,transparent 10%),radial-gradient(circle at 88% 60%,rgba(255,255,255,.85) 0 8%,transparent 9%);opacity:0;pointer-events:none}
+#cafe .dbx2.drop .dust{animation:dldust .6s calc(var(--d) + .38s) ease-out}
+@keyframes dldust{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-20%)}}
+#cafe .dbx2.wob{animation:dlwob .3s!important;opacity:1;transform:none}
+#cafe .dbx2.hop{animation:dlhop .38s cubic-bezier(.3,1.6,.5,1)!important;opacity:1;transform:none}
+@keyframes dlwob{0%,100%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}
+@keyframes dlhop{0%{translate:0 0;scale:1}35%{translate:0 -14%;scale:.96 1.05}70%{translate:0 0;scale:1.06 .93}100%{translate:0 0;scale:1}}
+#cafe .dbx2.open{opacity:1;transform:none;animation:dlpop .45s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes dlpop{0%{scale:1}40%{scale:1.12 .9}100%{scale:1}}
+#cafe .dbx2.open img.c{opacity:0}#cafe .dbx2.open img.o{opacity:1}
+#cafe .dwave{position:absolute;right:-30%;bottom:6%;height:62%;z-index:4;transition:right .5s cubic-bezier(.3,1.3,.5,1)}
+#cafe .dwave.in{right:3%}#cafe .dwave.bye{right:-32%;transition:right .6s ease-in}
+#cafe .dhint{position:absolute;left:0;right:0;top:9%;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 4px rgba(80,45,20,.55);opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
+#cafe .dhint.on{opacity:1}
+#cafe .dcl{position:absolute;top:0;bottom:0;width:34.7%;background-size:auto 100%;background-repeat:no-repeat;opacity:0;z-index:2;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s;pointer-events:none}
+#cafe .dcl.l{left:0;background-position:left bottom;transform:translateX(-40%)}
+#cafe .dcl.r{right:0;background-position:right bottom;transform:translateX(40%)}
+#cafe .s3.crowd .dcl{opacity:1;transform:none}
+#cafe .s3.crowd.g-s .dcl{animation:dlcheer .5s ease-in-out .6s infinite alternate}
+@keyframes dlcheer{from{translate:0 0}to{translate:0 -2.5%}}
+#cafe .dconf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#cafe .dconf i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:gcf 2.8s linear infinite}
+#cafe .dcard{position:absolute;left:50%;top:44%;transform:translate(-50%,-30%) scale(.5);opacity:0;background:#fff;border-radius:22px;padding:12px 22px 12px;text-align:center;min-width:190px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .25s;z-index:7;pointer-events:none}
+#cafe .dcard.on{opacity:1;transform:translate(-50%,-62%) scale(1)}
+#cafe .dcard .gim{height:118px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px}
+#cafe .dcard .gim img{max-height:114px;max-width:180px;object-fit:contain}
+#cafe .dcard .grn2{font-weight:800;font-size:18px;margin-top:5px;color:#5B3A1E}
+#cafe .dcard .gdup{font-size:12px;color:#8A6A50;margin-top:3px}
+#cafe .dcard.many{padding:10px 12px;top:42%}#cafe .dcard.many .g5l{flex-wrap:nowrap;gap:4px}#cafe .dcard.many .gdup{margin-top:4px}
+#cafe .dcard.many .g5i{width:88px}#cafe .dcard.many .g5im{width:72px;height:72px}#cafe .dcard.many .g5im img,#cafe .dcard.many .g5im>*{max-width:68px;max-height:68px}
+#cafe .dcard.many .g5n{font-size:11.5px;font-weight:700;color:#5B3A1E}#cafe .dcard.many .g5d{font-size:10.5px;color:#A07A55}
+#cafe .dbtn{position:absolute;left:0;right:0;bottom:5%;display:flex;gap:12px;justify-content:center;z-index:8}
+#cafe .dbtn button{font:inherit;font-weight:800;font-size:15px;border-radius:99px;padding:10px 26px;cursor:pointer;border:0;animation:gpop .35s}
+#cafe .dbtn .gp{margin:0}
+#cafe .dskip{position:absolute;right:14px;top:14px;z-index:20;border:0;border-radius:99px;background:rgba(255,255,255,.85);color:#8A6A50;font:inherit;font-weight:800;font-size:13px;padding:7px 14px;cursor:pointer}
 #lab{width:390px;height:var(--app-h,844px);border-radius:32px;overflow:hidden;position:relative;background:#FBF3E7;user-select:none}
 /* top bar */
 #lab .hud{position:relative;z-index:5;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px;background:#FCF4E9}
@@ -2660,13 +2789,12 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  function gsfx(k){const v=gVol();if(!v)return;const c=gac();if(!c)return;const t=c.currentTime+.01;try{
   if(k==='crank'){for(let n=0;n<7;n++){gNoise(c,t+n*.1,.035,2400,6,.5*v);gTone(c,t+n*.1,900,700,.03,'square',.04*v)}}
   else if(k==='drop'){gTone(c,t,190,70,.16,'sine',.5*v);gNoise(c,t,.06,900,2,.25*v);gTone(c,t+.12,240,120,.08,'sine',.18*v)}
+  else if(k==='rip'){gNoise(c,t,.16,2600,1.2,.45*v);gNoise(c,t+.05,.12,4200,1.5,.25*v)}
   else if(k==='tik'){gTone(c,t,2200,1500,.045,'triangle',.28*v);gNoise(c,t,.03,3500,5,.35*v)}
   else if(k==='ppok'){gTone(c,t,1100,260,.11,'sine',.7*v);gNoise(c,t,.05,1800,1.5,.4*v);gTone(c,t+.03,520,180,.09,'triangle',.2*v)}
   else if(k==='n'){[660,880].forEach((f,n)=>gTone(c,t+.08+n*.09,f,f,.25,'sine',.18*v))}
   else if(k==='r'){[660,830,990,1320].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.3,'triangle',.16*v))}
   else if(k==='s'){[523,659,784,1047,1319].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.4,'triangle',.17*v));for(let n=0;n<10;n++)gTone(c,t+.5+n*.05,1800+Math.random()*1600,2400,.12,'sine',.06*v)}}catch(e){}}
- const gCap=(g,big)=>`<div class="gcp g-${g}${big?' big':''}"><i class="t"></i><i class="b"></i><i class="sh"></i><svg class="ck" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 50 L20 44 L28 57 L40 41 L51 59 L62 43 L72 57 L83 45 L94 51"/></svg></div>`;
- const GPT=(m)=>`보통 ${GG.n.w}% · 희귀 ${GG.r.w}% · 특별 ${GG.s.w}%`;
  /* 12/23 사장님: 무대 뒤 = 카페. 보통은 조용한 카페, 희귀는 손님들이 소곤소곤, 특별은 손님들이 몰려와 박수 */
  function gCrowd(){const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];
   return `<div class="gcrowd"></div><div class="gconf">${Array.from({length:22},(_,k)=>`<i style="left:${(k*4.6+Math.random()*3).toFixed(1)}%;background:${C[k%C.length]};animation-delay:${(Math.random()*2.8).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.4).toFixed(2)}s"></i>`).join('')}</div>`}
@@ -2679,49 +2807,58 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
    setTimeout(()=>{e.style.transition=`transform ${dur}ms cubic-bezier(.25,.6,.4,1),opacity .2s`;e.classList.add('in')},go);
    setTimeout(()=>{e.dataset.stop=1;e.src=a(n,g==='s'?4:5);if(g==='s')e.classList.add('clap');const t=document.createElement('span');t.className='say';t.textContent=g==='s'?(['짝짝짝!','대박!','와아~','최고!'][ord%4]):(['소곤소곤','우와…?','저거 뭐야?','오~'][ord%4]);t.style[sd==='L'?'left':'right']=(pos+1)+'%';t.style.bottom=(bk?60:50)+'%';if(sd==='R')t.classList.add('rt');box.appendChild(t);requestAnimationFrame(()=>t.classList.add('on'));if(g==='r')setTimeout(()=>t.classList.remove('on'),1900)},go+dur)});
   box._t=setInterval(()=>{f=(f+1)%4;walkers.forEach(e=>{if(!e.dataset.stop)e.src=a(e.dataset.n,'w'+(f+1))})},g==='s'?110:150);setTimeout(()=>clearInterval(box._t),4500)}
- function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gsc');o.innerHTML=''}gPull.busy=0;hud();shop()}
- window.__gscClose=gClose;
- function gScreen(i){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}gac();const o=gOv();o.classList.add('gsc');
-  o.innerHTML=`<div class="gsw"><button class="gsx" aria-label="닫기">✕</button><div class="gscn"><span class="cc"></span><b>${S.coins}</b></div>
-   <div class="gsm">${gSvg(m)}</div>
-   <div class="gsi"><h3>${m.nm} 뽑기</h3><p class="gsw2">${m.what}</p><p class="gso">${GPT(m)}</p>
-    <div class="gsb"><button class="gs1" data-n="1"><span>1번 뽑기</span><em><span class="cc"></span>${m.p}</em></button><button class="gs5" data-n="5"><span>5번 뽑기</span><em><span class="cc"></span>${m.p*5}</em></button></div></div>
-   <div class="gtray"></div>
-   <div class="gstg"><div class="gbgx"></div>${gCrowd()}<div class="gpd"></div><div class="gcw"></div><div class="ghint"></div><div class="gcard"></div><div class="gbtn"></div></div></div>`;
-  o.querySelector('.gsx').onclick=gClose;o.querySelectorAll('.gsb button').forEach(b=>b.onclick=()=>gGo(i,+b.dataset.n))}
- function gPull(i){gScreen(i)}
- function gPull5(i){gScreen(i)}
- async function gGo(i,cnt){const m=GM[i],P=m.p*cnt,o=root.querySelector('.gov.gsc');if(!o||gPull.busy)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
+ /* 12/23 사장님(확정): 뽑기를 누르면 전용 애니메이션 한 편 (ChatGPT 그림 + 코드 움직임, 영상 파일 아님)
+    ① 문 앞: 종 '띠리링', 문이 열리며 빛 ② 오리 우체부가 빛 속에서 화면 쪽으로 뛰어옴 ③ 탁자 위에 상자 '쿵'(모양 = 뽑기 종류)
+    ④ 톡톡 세 번(포장 = 등급) ⑤ 반응: 보통 조용 · 희귀 소곤소곤 · 특별 박수. 건너뛰기 → ④. 5번 뽑기는 상자 5개가 한 번에, 세 번 톡톡이면 다 같이 열림 */
+ const DLBX={small:'small',furn:'furn',room:'room',cloth:'cloth',bg:'small'};
+ const DLH={small:36,furn:44,room:24,cloth:27};
+ function gAnim(i,cnt){const m=GM[i];if(m.lock){toast('토순이 옷은 곧 열려요 · ¡Muy pronto!');return}const P=m.p*cnt;if(gPull.busy||S.open)return;if(S.coins<P){toast(`코인이 ${P-S.coins}개 모자라요 · Te faltan ${P-S.coins} monedas`);return}
   gPull.busy=1;gac();S.coins-=P;hud();bumpCoin();const out=[];let back=0;
   for(let n=0;n<cnt;n++){const R0=gRoll(m),[k,t]=R0.pick,key=k+':'+t,dup=key in S.own;if(!dup)S.own[key]=0;else back+=Math.floor(m.p/2);out.push({g:R0.g,k,t,dup,bk:dup?Math.floor(m.p/2):0})}
   S.coins+=back;window.__cafeSave&&window.__cafeSave();try{setTimeout(()=>obEv('gacha'),400)}catch(e){}
-  const w=o.querySelector('.gsw'),cn=()=>{const b=o.querySelector('.gscn b');if(b)b.textContent=S.coins};cn();
-  const alive=()=>root.querySelector('.gov.gsc')===o&&o.contains(w);
-  w.classList.add('pull');w.classList.toggle('one',cnt===1);const mw=w.querySelector('.gmw');mw.querySelector('.ghd').classList.add('go');mw.classList.add('shake');gsfx('crank');await gWait(800);if(!alive())return;mw.classList.remove('shake');
-  const tray=w.querySelector('.gtray');tray.innerHTML='';for(const x of out){const d=document.createElement('div');d.className='gtc';d.innerHTML=gCap(x.g);tray.appendChild(d);gsfx('drop');await gWait(cnt>1?240:420);if(!alive())return}
-  await gWait(350);if(!alive())return;w.classList.add('stage');
-  const stg=w.querySelector('.gstg'),cw=stg.querySelector('.gcw'),hint=stg.querySelector('.ghint'),card=stg.querySelector('.gcard'),btn=stg.querySelector('.gbtn');
-  let skip=false;
-  const summary=()=>{const tg=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n';stg.className='gstg sum bg-'+tg;gCrowdPlay(stg,tg);cw.innerHTML='';hint.innerHTML='';tray.innerHTML='';
-   card.className='gcard on g5c';card.innerHTML=`<div class="g5l">${out.map((x,n)=>{const G=GG[x.g];return `<div class="g5i" style="animation-delay:${n*.1}s"><div class="g5im" style="background:radial-gradient(circle,${G.r},transparent 70%)">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="g5n">${itNm(x.k,x.t)}</div>${x.dup?'<div class="g5d">이미 있어요</div>':''}</div>`}).join('')}</div>${back?`<div class="gdup">겹친 물건은 코인 ${back}개로 돌려받았어요</div>`:''}`;
-   btn.innerHTML=`<button class="gp" data-a="ok">확인</button>`;btn.querySelector('button').onclick=()=>gDone(i,o)};
-  for(let n=0;n<out.length;n++){if(!alive())return;if(skip)break;const x=out[n],G=GG[x.g];const tc=tray.children[n];if(tc)tc.classList.add('up');
-   stg.className='gstg';{const cb=stg.querySelector('.gcrowd');if(cb){clearInterval(cb._t);cb.innerHTML=''}}card.className='gcard';card.innerHTML='';btn.innerHTML=out.length>1?`<button class="gt3" data-a="all">모두 열기</button>`:'';
-   const ab=btn.querySelector('[data-a=all]');if(ab)ab.onclick=()=>{skip=true;gsfx('ppok');summary()};
-   cw.innerHTML=gCap(x.g,1);const cp=cw.firstChild;cp.classList.add('rise');hint.innerHTML=`<span>톡톡 눌러서 열어요</span> <i class="gdt"><b></b><b></b><b></b></i>`;
-   await new Promise(res=>{let taps=0;const tap=ev=>{if(ev&&ev.target.closest('.gbtn,.gsx'))return;if(skip){stg.removeEventListener('pointerdown',tap);res();return}taps++;const dts=hint.querySelectorAll('.gdt b');if(dts[taps-1])dts[taps-1].classList.add('on');
-     if(taps<3){cp.classList.remove('wob');void cp.offsetWidth;cp.classList.add('wob','c'+taps);gsfx('tik');return}
-     stg.removeEventListener('pointerdown',tap);cp.classList.add('open');gsfx('ppok');setTimeout(()=>gsfx(x.g),120);if(x.g!=='n')try{cafeFx(x.g==='s'?'tada':'combo')}catch(e){}
-     stg.classList.add('bg-'+x.g,'opened');hint.innerHTML='';gCrowdPlay(stg,x.g);
-     card.innerHTML=`<div class="gim">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="grn2">${itNm(x.k,x.t)}</div>${x.dup?`<div class="gdup">이미 있어요 · 코인 ${x.bk}개를 돌려받았어요</div>`:''}`;setTimeout(()=>card.classList.add('on'),180);
-     const last=n===out.length-1;
-     setTimeout(()=>{if(!alive()||skip)return;if(!last){btn.innerHTML=`<button class="gt3" data-a="all">모두 열기</button><button class="gp" data-a="next"><span>다음 캡슐</span> <small>${n+2}/${out.length}</small></button>`;btn.querySelector('[data-a=next]').onclick=()=>res();btn.querySelector('[data-a=all]').onclick=()=>{skip=true;summary();res()}}
-      else if(out.length>1){btn.innerHTML=`<button class="gp" data-a="sum">모아 보기</button>`;btn.querySelector('button').onclick=()=>{summary();res()}}
-      else{btn.innerHTML=x.dup?`<button class="gp" data-a="ok">확인</button>`:`<button class="gt3" data-a="keep">꾸미기에 넣기</button><button class="gp" data-a="put">바로 놓기</button>`;
-       btn.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='put'){const before=THEMES.filter(y=>setOn(y.id)).map(y=>y.id);S.eq[x.k]=x.t;look(x.k);const now=THEMES.find(y=>setOn(y.id)&&!before.includes(y.id));o.classList.remove('on','gsc');o.innerHTML='';gPull.busy=0;hud();toast(now?`${now.name} 세트 완성! ${now.set}`:`${jo(SK(x.k).name,'을','를')} 바꿨어요`);window.__cafeSave&&window.__cafeSave();return}if(b.dataset.a==='keep')toast('꾸미기에 넣었어요');gDone(i,o)});res()}},650)};
-    stg.addEventListener('pointerdown',tap)});
-  }}
- function gDone(i,o){gPull.busy=0;hud();if(!o.isConnected||!o.classList.contains('gsc'))return;gScreen(i)}
+  const bt=DLBX[m.id]||'small',top=out.some(x=>x.g==='s')?'s':out.some(x=>x.g==='r')?'r':'n',ko=(()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}})();
+  const o=gOv();o.classList.add('dla');o.innerHTML=`<div class="dlw">
+   <div class="dls s1"><img class="bgc" src="media/cf-dl-door-closed.webp" alt=""><img class="bgo" src="media/cf-dl-door-open.webp" alt=""><i class="dlray"></i><img class="dduck" src="media/cf-dl-duck-r1.webp" alt=""></div>
+   <div class="dls s3"><img class="bgt" src="media/cf-dl-table.webp" alt=""><i class="dlglow"></i><div class="dcl l"></div><div class="dcl r"></div><div class="dconf"></div>
+    <div class="dbxs n${out.length}">${out.map((x,n)=>`<div class="dbx2 t-${bt}" style="--h:${out.length>1?Math.round(DLH[bt]*(bt==='room'||bt==='cloth'?.5:.6)):DLH[bt]}%;--d:${n*.12}s"><img class="c" src="media/cf-dl-box-${bt}-${x.g}.webp" alt=""><img class="o" src="media/cf-dl-box-${bt}-${x.g}-o.webp" alt=""><i class="dust"></i></div>`).join('')}</div>
+    <img class="dwave" src="media/cf-dl-duck-wave.webp" alt=""><div class="dhint"></div><div class="dcard"></div><div class="dbtn"></div></div>
+   <button class="dskip">${ko?'건너뛰기':'Saltar'} ›</button></div>`;
+  const w=o.querySelector('.dlw'),s1=w.querySelector('.s1'),s3=w.querySelector('.s3'),duck=w.querySelector('.dduck'),skipB=w.querySelector('.dskip'),hint=s3.querySelector('.dhint'),card=s3.querySelector('.dcard'),btn=s3.querySelector('.dbtn');
+  const T=[];const at=(ms,f)=>T.push(setTimeout(()=>{if(o.isConnected&&o.classList.contains('dla'))f()},ms));let runT=0,phase=0;
+  const toTable=quick=>{if(phase>=3)return;phase=3;T.forEach(clearTimeout);clearInterval(runT);skipB.remove();s1.classList.add('out');s3.classList.add('on');if(quick)s3.classList.add('quick');
+   setTimeout(()=>{w.querySelectorAll('.dbx2').forEach(e=>e.classList.add('drop'));setTimeout(()=>{gsfx('drop');w.classList.add('shake2');setTimeout(()=>w.classList.remove('shake2'),260)},quick?260:380);
+    if(!quick){const dw=s3.querySelector('.dwave');dw.classList.add('in');setTimeout(()=>dw.classList.add('bye'),1300)}
+    setTimeout(()=>tapStage(),quick?600:1100)},quick?80:250)};
+  skipB.onclick=e=>{e.stopPropagation();toTable(true)};
+  /* ① 문 앞 */
+  at(380,()=>{try{cafeFx('bell')}catch(e){}s1.classList.add('ring')});
+  at(900,()=>{s1.classList.add('open')});
+  /* ② 우체부 */
+  at(1250,()=>{phase=2;duck.classList.add('run');let f=0;runT=setInterval(()=>{f=(f+1)%3;duck.src=`media/cf-dl-duck-r${f+1}.webp`},115)});
+  at(2750,()=>{s1.classList.add('flash')});
+  at(3000,()=>toTable(false));
+  /* ④ 톡톡 */
+  function tapStage(){phase=4;let taps=0;hint.innerHTML=`<span>${ko?'톡톡 눌러서 열어요':'Toca para abrir'}</span><i class="gdt"><b></b><b></b><b></b></i>`;hint.classList.add('on');
+   const bx=[...s3.querySelectorAll('.dbx2')];
+   const tap=ev=>{if(ev.target.closest('.dbtn'))return;taps++;const d=hint.querySelectorAll('.gdt b');if(d[taps-1])d[taps-1].classList.add('on');
+    if(taps<3){bx.forEach((b,n)=>{b.classList.remove('wob','hop');void b.offsetWidth;b.classList.add(taps===1?'wob':'hop')});gsfx(taps===1?'rip':'tik');return}
+    s3.removeEventListener('pointerdown',tap);hint.classList.remove('on');openAll()};
+   s3.addEventListener('pointerdown',tap)}
+  /* ⑤ 열림 + 반응 */
+  function openAll(){phase=5;const bx=[...s3.querySelectorAll('.dbx2')];bx.forEach(b=>b.classList.add('open'));gsfx('ppok');setTimeout(()=>gsfx(top),140);if(top!=='n')try{cafeFx(top==='s'?'tada':'combo')}catch(e){}
+   s3.classList.add('g-'+top);
+   if(top!=='n'){const src=top==='s'?'media/cf-dl-crowd-clap.webp':'media/cf-dl-crowd-whisper.webp';s3.querySelectorAll('.dcl').forEach(e=>e.style.backgroundImage=`url(${src})`);setTimeout(()=>s3.classList.add('crowd'),350)}
+   if(top==='s'){const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];s3.querySelector('.dconf').innerHTML=Array.from({length:26},(_,k)=>`<i style="left:${(k*3.9+Math.random()*3).toFixed(1)}%;background:${C[k%C.length]};animation-delay:${(Math.random()*1.8).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.3).toFixed(2)}s"></i>`).join('')}
+   if(out.length===1){const x=out[0],G=GG[x.g];card.innerHTML=`<div class="gim">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="grn2">${itNm(x.k,x.t)}</div>${x.dup?`<div class="gdup">${ko?`이미 있어요 · 코인 ${x.bk}개를 돌려받았어요`:`Ya lo tienes · +${x.bk} monedas`}</div>`:''}`}
+   else card.innerHTML=`<div class="g5l">${out.map((x,n)=>{const G=GG[x.g];return `<div class="g5i" style="animation-delay:${.25+n*.1}s"><div class="g5im" style="background:radial-gradient(circle,${G.r},transparent 70%)">${itemIm(x.k,x.t,0)}</div><span class="ggr" style="background:${G.c}">${G.t}</span><div class="g5n">${itNm(x.k,x.t)}</div>${x.dup?`<div class="g5d">${ko?'이미 있어요':'Ya lo tienes'}</div>`:''}</div>`}).join('')}</div>${back?`<div class="gdup">${ko?`겹친 물건은 코인 ${back}개로 돌려받았어요`:`Repetidos: +${back} monedas`}</div>`:''}`;
+   card.classList.toggle('many',out.length>1);setTimeout(()=>card.classList.add('on'),420);
+   setTimeout(()=>{const x=out[0],one=out.length===1;btn.innerHTML=one&&!x.dup?`<button class="gt3" data-a="keep">${ko?'꾸미기에 넣기':'Guardar en decorar'}</button><button class="gp" data-a="put">${ko?'바로 놓기':'Poner ahora'}</button>`:`<button class="gp" data-a="ok">${ko?'확인':'Aceptar'}</button>`;
+    btn.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='put'){const before=THEMES.filter(y=>setOn(y.id)).map(y=>y.id);S.eq[x.k]=x.t;look(x.k);const now=THEMES.find(y=>setOn(y.id)&&!before.includes(y.id));gClose();toast(now?`${now.name} 세트 완성! ${now.set}`:`${jo(SK(x.k).name,'을','를')} 바꿨어요`);window.__cafeSave&&window.__cafeSave();return}if(out.some(y=>!y.dup))toast(ko?'꾸미기에 넣었어요':'Guardado en decorar');gClose();shop()})},1100)}
+ }
+ function gPull(i){gAnim(i,1)}
+ function gPull5(i){gAnim(i,5)}
+ function gClose(){const o=root.querySelector('.gov');if(o){o.classList.remove('on','gdl','dla');o.innerHTML=''}room.querySelectorAll('.dfl,.dlv').forEach(e=>e.remove());const c=root.querySelector('.dlcv');if(c)c.remove();gPull.busy=0;hud()}
+ window.__gscClose=gClose;
  function shop(){try{if(S.tab==='직원')obEv('staff')}catch(e){}sheet.classList.remove('dk');sheet.classList.add('on');if(!S.inShop){S.inShop=true;drawTables()}if(S.tab==='오늘의 상점'||S.tab==='꾸미기')S.tab='뽑기';const tabs=['뽑기','매장','직원'],items=['꾸미기','뽑기'].includes(S.tab)?[]:shopItems();
   sheet.innerHTML=`<div class="shd"><h3>상점</h3><div class="pill-coin" style="background:#F8EFE3"><span class="cc"></span>${S.coins}</div><button class="x">✕</button></div>
   <div class="tabs">${tabs.map(t=>`<span class="tab ${t===S.tab?'on':''}" data-t="${t}">${t}</span>`).join('')}</div>
@@ -3005,7 +3142,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  $('.pzb').onclick=()=>{if(!S.open||S.paused)return;pauseDay()};/* 12/22 사장님: 기기 뒤로 가기 → 영업 중이면 '잠깐 쉬어요'(계속/끝내기), 창은 닫기, 옮기기는 끝내기, 아니면 '카페를 닫으시겠어요?' */
  window.__hlOffline=on=>{try{if(on&&S.open&&!S.paused)pauseDay()}catch(e){}};/* 12/22: 인터넷이 끊기면 영업을 잠깐 멈춤 */
  window.__hlBackCafe=()=>{const bk=root.querySelector('.bkc');if(bk){const n=bk.querySelector('.n');if(n)n.click();else bk.remove();return true}
-  const gv=root.querySelector('.gov.on');if(gv&&gv.classList.contains('gsc')){gClose();return true}if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
+  const gv=root.querySelector('.gov.on');if(gv&&(gv.classList.contains('gdl')||gv.classList.contains('dla'))){const sk=gv.querySelector('.dskip');if(sk){sk.click();return true}if(gv.querySelector('.dbtn button')){gv.querySelector('.dbtn button:last-child').click();return true}return true}if(root.querySelector('.dlcv'))return true;if(gv){if(S.paused){const c=gv.querySelector('button:not([data-a=end])');if(c){c.click();return true}}gv.classList.remove('on');gv.innerHTML='';return true}
   if(S.open){if(!S.paused)pauseDay();return true}
   if(root.querySelector('.mvl')){const d=root.querySelector('.mvb .mvd');if(d)d.click();else moveMode(false);return true}
   if(sheet.classList.contains('on')){const x=sheet.querySelector('.x');if(x){x.click();return true}idle();return true}
