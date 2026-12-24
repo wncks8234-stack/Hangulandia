@@ -1416,6 +1416,13 @@ html.bmon{overflow:hidden}
 .bmhd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}.bmhd h2{margin:0;font-size:19px}
 .bmx{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}.bmx:hover{background:var(--side)}.bmx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .bmbd{overflow:auto;padding:0 20px 20px}
+.acnm{overflow:hidden;text-overflow:ellipsis}.aci b{display:flex;align-items:center;gap:6px}.acdots{display:inline-flex;gap:3px;flex:none}.acdots i{width:6px;height:6px;border-radius:50%;background:#E8E3D8}
+.bmsh{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bmsh li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.bmmi{position:relative;width:60px;height:60px}.bmmi svg{width:100%;height:100%}
+.bmbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B8B1A3}.bmbl svg{width:16px;height:16px}
+.bmsh b{font-size:14px;color:var(--ink)}.bmsh small{font-size:12px;color:var(--mute);line-height:1.35}
+.bmsh li.stop .bmmi{opacity:.45}.bmsh li.lock b{color:var(--mute)}.bmsh li.done small{color:var(--ink);font-weight:600}
 .bmk{margin:14px 0 8px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
 .bmnow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,var(--line2));border-radius:14px;padding:14px 16px;margin-bottom:8px}
 .bmnow>div{flex:1;min-width:0}.bmnow b{display:block;font-size:16px}.bmnow small{display:block;font-size:13px;color:var(--sub);margin-top:2px}.bmni{width:40px;height:40px;object-fit:contain;flex:none}
@@ -2003,6 +2010,7 @@ var DEMO_ST=null;
 var DEXT=0;
 function demoRpc(n,b){
   var none=/[?&]none=1/.test(location.search),alld=/[?&]done=1/.test(location.search),DLEFT=/[?&]soon=1/.test(location.search)?5:23;
+  if(n==='my_level_badges')return Promise.resolve(/[?&]grad=1/.test(location.search)?{LH:'2026-12-10T10:00:00Z'}:{});
   if(n==='my_app_progress')return Promise.resolve({LH:{done:1,all:4,pct:25},SS:{done:0,all:8,pct:0},GE:{done:0,all:8,pct:0}});
   if(n==='extend_my_access'){DEXT=1;return Promise.resolve({ok:true,days:b&&b.p_level==='LH'?3:5});}
   if(n==='my_payments'){if(none)return Promise.resolve({buys:[],gifts:[]});var d7=new Date(Date.now()-7*86400000);d7.setHours(14,32,0,0);var d40=new Date(Date.now()-40*86400000);d40.setHours(21,5,0,0);
@@ -2511,7 +2519,26 @@ function railNav(route){var ai=-1,pop=route!==railNav._r;railNav._r=route;
 function myMeta(){try{var a=store();var b=a.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).user_metadata||{};}catch(e){return {};}}
 function myPic(){var m=DEMO?{}:myMeta();var u=m.avatar_url||m.picture||'';return /^https:\/\//.test(u)?u:'';}
 function acctCard(){var nm=S.name||'',pic=myPic(),ini=(nm||S.email||'?').charAt(0).toUpperCase();
-  return '<div class="acb"><span class="acp">'+(pic?'<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">':esc(ini))+'</span><span class="aci"><b>'+esc(nm||(lang==='ko'?'내 계정':'Mi cuenta'))+'</b><small>'+GLOGO+'<span>'+esc(S.email||'')+'</span></small></span></div>';}
+  return '<div class="acb"><span class="acp">'+(pic?'<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">':esc(ini))+'</span><span class="aci"><b><span class="acnm">'+esc(nm||(lang==='ko'?'내 계정':'Mi cuenta'))+'</span>'+acDots()+'</b><small>'+GLOGO+'<span>'+esc(S.email||'')+'</span></small></span></div>';}
+/* 2026-12-24 율미: 레벨 훈장. 완주한 레벨(강의 · 교재 100% + 앱 100%)은 영구히 남아요. 계정 칸 = 작은 점 3개, 결제 관리 = 훈장 줄 */
+var BADGE={};
+function acDots(){var ko=lang==='ko',L=['LH','SS','GE'],got=L.filter(function(l){return BADGE[l];});if(!got.length)return '';
+  return '<span class="acdots" title="'+esc((ko?'완주: ':'Completado: ')+got.map(lvName).join(' · '))+'">'+L.map(function(l){return '<i'+(BADGE[l]?' style="background:'+BMRC[l].rc[0]+'"':'')+'></i>';}).join('')+'</span>';}
+function bmMini(l,v,mode){var k=BMRC[l],R=[24,16],lock=mode==='lock';
+  var s='<svg viewBox="0 0 60 60" aria-hidden="true">'+R.map(function(r,i){var C=2*Math.PI*r,len=(C*Math.min(100,v[i])/100).toFixed(1);
+    return '<circle cx="30" cy="30" r="'+r+'" fill="none" stroke="'+(lock?'#E8E3D8':k.tr)+'" stroke-width="6"/>'+(!lock&&v[i]?'<circle cx="30" cy="30" r="'+r+'" fill="none" stroke="'+k.rc[i]+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+len+' '+C.toFixed(1)+'" transform="rotate(-90 30 30)"/>':'');}).join('');
+  if(mode==='done')s+='<path d="M24.5 30.5l4 4 7.5-8" fill="none" stroke="'+k.rc[0]+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  return s+'</svg>'+(lock?'<span class="bmbl">'+LOCKI+'</span>':'');}
+function bmShelf(){var ko=lang==='ko',own=mine().map(function(p){return p.level;}),ap=BM.app||{};
+  var mon=function(iso){var d=new Date(iso),y=d.getFullYear()!==new Date().getFullYear();return ko?(y?d.getFullYear()+'년 ':'')+(d.getMonth()+1)+'월 완주':'Completado '+d.toLocaleDateString('es',y?{month:'short',year:'numeric'}:{month:'short'}).replace('.','');};
+  return '<ul class="bmsh" aria-label="'+(ko?'레벨 훈장':'Mis insignias')+'">'+['LH','SS','GE'].map(function(l){
+    var c=lvCount(l),lec=c[1]?Math.round(c[0]/c[1]*100):0,app=+((ap[l]||{}).pct)||0,b=BADGE[l],mode,txt;
+    if(b){mode='done';txt=mon(b);lec=app=100;}
+    else if(own.indexOf(l)>=0){mode='on';txt=ko?'공부 중':'En curso';}
+    else if(canBuy(l)&&!lec&&!app){mode='open';txt=ko?'결제할 수 있어요':'Disponible';}
+    else if(lec||app){mode='stop';txt=ko?'멈춤 · 다시 결제하면 이어서':'En pausa';}
+    else{mode='lock';txt=ko?'잠김':'Bloqueado';}
+    return '<li class="'+mode+'"><span class="bmmi">'+bmMini(l,[lec,app],mode)+'</span><b>'+esc(lvName(l))+'</b><small>'+txt+'</small></li>';}).join('')+'</ul>';}
 function acctBlock(route,langs){
   var ko=lang==='ko';
   return acctCard()+
@@ -2530,7 +2557,8 @@ function fmtDT(iso){var d=new Date(iso),hm=('0'+d.getHours()).slice(-2)+':'+('0'
 function fmtMD(iso){var d=new Date(iso);return lang==='ko'?(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long'});}
 function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:'',lv:''};bmDraw();
   rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});
-  rpc('my_app_progress').then(function(r){BM.app=r||{};bmDraw();}).catch(function(){});}
+  rpc('my_app_progress').then(function(r){BM.app=r||{};bmDraw();}).catch(function(){});
+  rpc('my_level_badges').then(function(r){var n=Object.keys(BADGE).length;BADGE=r||{};bmDraw();if(Object.keys(BADGE).length!==n)route();}).catch(function(){});}
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
 function bmExt(p){
   /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 결제 한 번마다 1번, 끝나기 7일 전부터. 끝나면 다시 결제 */
@@ -2627,9 +2655,9 @@ function bmBody(){
       '<p class="bmk"><span>'+(ko?'이 레벨 결제 내역':'Pagos de este nivel')+'</span></p>'+bmRows(p.level)+bmHelp();
   }
   var now=m.length?m.map(function(p){var st=bmStat(p);
-      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Detalles · extender · cancelar')+' →</span></div></button>';}).join('')
+      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Ver detalles')+' →</span></div></button>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
-  return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
+  return bmShelf()+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
     bmNext()+
     '<button class="bmall" data-act="bmlv" data-lv="all"><span>'+CI.pay+(ko?'전체 결제 내역':'Todos los pagos')+'</span><i>→</i></button>'+
     '<p class="bmout"><button class="lk" data-act="del">'+(ko?'계정 탈퇴':'Borrar cuenta')+'</button></p>';
@@ -4379,7 +4407,7 @@ window.addEventListener('hashchange',function(){var d=document.documentElement;d
 
 function load(){
   $root.innerHTML='<div class="loading">…</div>';
-  return Promise.all([(DEMO?Promise.resolve(0):rpc('gift_claim').catch(function(){return 0;})).then(function(){return rpc('my_space');}),payCfg()]).then(function(a){var j=a[0];S=j;if(!store()&&!DEMO)return;rpc('is_admin').then(function(a){if(a===true&&S){S.admin=true;route();}}).catch(function(){});rpc('my_app_today').then(function(r){if(S){S.appT=r||{};if(/^#\/?ai/.test(location.hash))route();}}).catch(function(){});if(!localStorage.getItem(LANGK)&&j.lang&&(j.lang==='ko'||j.lang==='es'))lang=j.lang;route();})
+  return Promise.all([(DEMO?Promise.resolve(0):rpc('gift_claim').catch(function(){return 0;})).then(function(){return rpc('my_space');}),payCfg()]).then(function(a){var j=a[0];S=j;if(!store()&&!DEMO)return;rpc('is_admin').then(function(a){if(a===true&&S){S.admin=true;route();}}).catch(function(){});rpc('my_app_today').then(function(r){if(S){S.appT=r||{};if(/^#\/?ai/.test(location.hash))route();}}).catch(function(){});rpc('my_level_badges').then(function(r){BADGE=r||{};if(Object.keys(BADGE).length)route();}).catch(function(){});if(!localStorage.getItem(LANGK)&&j.lang&&(j.lang==='ko'||j.lang==='es'))lang=j.lang;route();})
    .catch(function(e){
      if(String(e.message)==='nologin'){clear();$root.innerHTML=vLogin();return;}
      $root.innerHTML='<div class="login"><div class="card"><p>'+t('netErr')+'</p><button class="pill" onclick="location.reload()">'+t('retry')+'</button></div></div>';
