@@ -2092,6 +2092,7 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .ax-orb.big::after{content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--hx,35%) var(--hy,30%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light;transition:background-position .4s}
 
 /* 2026-12-25 질문하기 = 율미와 대화(누르기만) */
+.chz-cs{}
 .chz-ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:q}.chz-ol li{counter-increment:q}
 .chz-ol button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);padding:10px 2px;font:500 15px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer;min-height:44px;align-items:center}
 .chz-ol button::before{content:counter(q);flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--gold);font-size:12px;font-weight:700;display:grid;place-items:center}
@@ -2118,6 +2119,15 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .chz-all .chz-r,.chz-all .chz-k{padding-left:0;margin-left:0}
 .chz-wa{margin:0;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:6px}.chz-wa .lk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.chz-wa svg{width:16px;height:16px}.chz-wa small{color:var(--mute)}
 @media (max-width:760px){.chz-r{padding-left:0}.chz-k{margin-left:0}.chz .ba .bab{font-size:15px}.chz-hd .chav{width:48px;height:48px}}
+/* 2026-12-25 율미: 위 가운데 율미 선생님(WhatsApp처럼) + 채팅 배경 무늬 */
+.chz{background:#F4ECDF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23B89A74' stroke-width='1.6' stroke-linecap='round' opacity='.22'%3E%3Cpath d='M18 22h14v14'/%3E%3Cpath d='M96 18v14h14'/%3E%3Ccircle cx='60' cy='70' r='7'/%3E%3Cpath d='M120 70h14M127 63v14'/%3E%3Cpath d='M20 110c6-6 12 6 18 0'/%3E%3Cpath d='M80 120h16v12H80z'/%3E%3Cpath d='M130 128l8-8'/%3E%3Ccircle cx='44' cy='144' r='2.5'/%3E%3Ccircle cx='146' cy='40' r='2.5'/%3E%3Cpath d='M66 30l4 4 8-8'/%3E%3C/g%3E%3C/svg%3E");background-size:160px;border:1px solid var(--line);border-radius:24px;padding:0 0 18px;overflow:hidden}
+.chz-hd{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:20px 16px 16px;background:rgba(255,252,246,.92);border-bottom:1px solid var(--line)}
+.chz-hd>div{display:flex;flex-direction:column;align-items:center}
+.chz-b{padding:6px 22px 0!important}.chz-ft{margin:0 22px}
+.chz .ba .bab{box-shadow:none}
+.chz-r{padding-left:0}.chz-k{margin-left:0}
+@media (max-width:760px){.chz{border-radius:20px}.chz-b{padding:4px 14px 0!important}.chz-ft{margin:0 14px}}
+
 /* 2026-12-24 PC·모바일 맞추기 */
 .sb .nv{display:flex;align-items:center;gap:10px}
 .nvi{display:inline-flex;width:20px;height:20px;flex:none;opacity:.75}.nvi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -4416,7 +4426,7 @@ function chSee(){setTimeout(function(){var q=document.querySelectorAll('.chz .bq
 function vHelp(){
   /* 2026-12-25 율미 결정(시안 3): 율미와 대화하는 느낌. 누르기만 해요(직접 쓰는 칸 없음). 답은 미리 써 둔 것만, 목록에 없으면 WhatsApp */
   var ko=lang==='ko',tp=CH.tp,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
-  var yo=function(html,cls){return '<div class="ba'+(cls?' '+cls:'')+'">'+av+'<div class="bab">'+html+'</div></div>';};
+  var yo=function(html,cls){return '<div class="ba'+(cls?' '+cls:'')+'"><div class="bab">'+html+'</div></div>';};/* 2026-12-25 율미: 캐릭터는 위에만, 말풍선마다 반복하지 않음 */
   var me=function(t){return '<div class="bq"><p>'+esc(t)+'</p></div>';};
   var chip=function(q){return '<button class="chz-c'+(q[0]===k?' on':'')+'" data-ch="'+q[0]+'"'+(q[0]===k?' aria-current="true"':'')+'>'+esc(q[ko?2:3])+'</button>';};
   var hi=(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'무엇이 궁금해요? 아래에서 골라 주세요.':'¿Qué necesitas? Elige abajo.');
