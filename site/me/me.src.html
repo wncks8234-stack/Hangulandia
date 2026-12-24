@@ -1025,7 +1025,9 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .ax-orb{position:relative;width:128px;height:128px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fff 0,var(--a1) 70%);margin-bottom:8px;flex:none}
 .ax-orb img{width:72%;height:72%;object-fit:contain;position:relative;animation:axFloat 5s ease-in-out infinite}
 /* 2026-12-24: 새 AI 그림(640px) — 은은하게 숨 쉬는 빛 */
-.ax-orb img{animation:axFloat 5s ease-in-out infinite,aiGlow 4s ease-in-out infinite}@keyframes aiGlow{0%,100%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a2) 45%,transparent))}50%{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--a2) 75%,transparent))}}
+.ax-orb img{animation:axFloat 5s ease-in-out infinite,aiGlow 4s ease-in-out infinite}@keyframes aiGlow{0%,100%{filter:saturate(.62) contrast(.9) brightness(1.06) drop-shadow(0 0 3px color-mix(in srgb,var(--a2) 20%,transparent))}50%{filter:saturate(.62) contrast(.9) brightness(1.06) drop-shadow(0 0 8px color-mix(in srgb,var(--a2) 32%,transparent))}}
+/* 2026-12-25 율미: AI 그림이 너무 진함 → 어디서나 채도·대비를 낮추고 살짝 밝게 */
+img[src*='/img/ai-']{filter:saturate(.62) contrast(.9) brightness(1.06)}
 @media (prefers-reduced-motion:reduce){.ax-orb img{animation:none}}
 .ax-orb .ax-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--a2),transparent 60%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:axSpin 6s linear infinite;opacity:.9}
 .ax-orb.sm{width:48px;height:48px;margin:0}.ax-orb.sm .ax-ring{inset:-3px}
