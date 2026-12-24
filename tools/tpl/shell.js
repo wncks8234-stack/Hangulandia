@@ -106,6 +106,8 @@ noZoom(document);
     opt = opt || {};
     if (ov) return;
     /* never start on top of the loading screen: wait until it has faded out */
+    /* owner 2026-12-24 점검: 새 학생은 시작 화면이 걷힌 뒤 이야기 영상 전에 홈이 1~2초 보였음 → 이야기가 올 때까지 크림색으로 덮어 둠 */
+    if (opt.soft && !document.getElementById('hl-icov')) { var cv = document.createElement('div'); cv.id = 'hl-icov'; cv.style.cssText = 'position:fixed;inset:0;z-index:9;background:#FCF6E8;pointer-events:none;transition:opacity .4s ease'; document.body.appendChild(cv); setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) c.remove(); }, 20000); }
     if (document.getElementById('hl-sp')) { if (!introWait) introWait = setInterval(function(){ if (!document.getElementById('hl-sp')) { clearInterval(introWait); introWait = null; setTimeout(function(){ introPlay(lang, opt); }, 150); } }, 200); return; }
     var tries = 0; try { tries = +(LS.getItem('yoolmi-intro-try') || 0); LS.setItem('yoolmi-intro-try', String(tries + 1)); } catch(e){}
     var es = lang === 'es';
@@ -114,6 +116,7 @@ noZoom(document);
     var music = true;
     if (music) { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
     ov = document.createElement('div');
+    setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) { c.style.opacity = '0'; setTimeout(function(){ c.remove(); }, 450); } }, 1200);
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글 나라 이야기');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center';
     vid = document.createElement('video');
