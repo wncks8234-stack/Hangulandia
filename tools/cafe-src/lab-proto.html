@@ -1205,7 +1205,7 @@ function nPipes(force){const hb=$('.hb.nl'),sv=hb&&hb.querySelector('.npipe');if
  const el2=(x1,y1,x2,y2,yc)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=Math.min(y2-8,Math.max((y1+y2)/2,yc||0)),r=Math.max(4,Math.min(26,Math.abs(x2-x1)/2,ym-y1-2,y2-ym-2)),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};const el=(x1,y1,x2,y2)=>{if(Math.abs(x1-x2)<2)return `M${x1} ${y1} V${y2}`;const ym=y2-16,r=Math.min(14,Math.abs(x2-x1)/2,Math.max(2,(ym-y1))),s2=x2>x1?1:-1;return `M${x1} ${y1} V${ym-r} Q${x1} ${ym} ${x1+s2*r} ${ym} H${x2-s2*r} Q${x2} ${ym} ${x2} ${ym+r} V${y2}`};
  const sk=cp.querySelector('.nsk'),skr=sk?R(sk):null,yc=Math.max(0,...[...hb.querySelectorAll('.nmi.c2:not(.on) .nci')].map(e=>{const q=R(e);return q.t+q.h+27})),ds=hb.classList.contains('c2')?[el2(bx,b.t+b.h-2,cx,skr?skr.t+skr.h/2:c.t+c.h*.02,yc)]:[el(mx,my,bx,bt),el(bx,bb,cx,cy)];const CL=0&&hb.classList.contains('c2')?[[bx,bb-4],[cx,c.t+c.h*.035-2]].map(([x,y])=>`<rect class="pcl" x="${x-17}" y="${y-6}" width="34" height="12" rx="5"/>`).join(''):'';sv.innerHTML=CL+ds.map((d,i)=>`<path d="${d}" class="po p${i}"/><path d="${d}" class="pi p${i}"/><path d="${d}" class="pf p${i}"/>`).join('')+CL;if(!force&&!hb.classList.contains('c2')&&hb.classList.contains('build')&&!sv.__drawn){sv.__drawn=1;sv.querySelectorAll('.po,.pi').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('dr')})}}
 function render(){hub()}
-function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';daySync();
+function hub(){const ko=LKO(),T=(a,b)=>ko?a:b;S.view='home';window.__labQ=0;daySync();
  if(S.step==null){let L=null;try{L=JSON.parse(localStorage.getItem('yoolmi-lab-last')||'null')}catch(e){}/* 들어오면 늘 기계 고르기부터 (owner 2026-12-17). 마지막 기계에 맞춰 두기만 함 */if(L&&MK.includes(L.mac)){S.mac=L.mac;S.d=L.d|0||1}S.step='pick'}
  try{if(S.step==='menu'){P.style.setProperty('background-image','linear-gradient(#DDF3FF,#BFE6FA 60%,#9FD6F2)','important');P.classList.add('lmn')}else{P.style.setProperty('background-image','linear-gradient(#DDF3FF,#BFE6FA 60%,#9FD6F2)','important');P.classList.remove('lmn')}P.classList.toggle('lpk',S.step==='pick'||S.step==='menu')}catch(e){}
  if(!SL(S.mac).includes(S.d))S.d=1;
@@ -1317,7 +1317,7 @@ function mcFx(cap,mode){if(!cap)return;const rm=matchMedia('(prefers-reduced-mot
 function closeHolo(quick){const b=$('.gic.on');if(b)b.classList.remove('on');P.querySelectorAll('.hgon').forEach(e=>e.classList.remove('hgon'));P.querySelectorAll('.beam,.hgram').forEach(e=>{if(quick)e.remove();else{e.classList.add('out');setTimeout(()=>e.remove(),260)}})}
 function book(){hub()}
 function toast(t){const e=$('.toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
-function start(r){S.view='quiz';S.carrots-=cost(r);if(r.mast){r.pr=(r.pr|0)+1;if(typeof saveRec==='function')saveRec()}{const nh=$('.nhc span');if(nh)nh.textContent=S.carrots}const pl=$('.cpill');pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');
+function start(r){S.view='quiz';window.__labQ=1;S.carrots-=cost(r);if(r.mast){r.pr=(r.pr|0)+1;if(typeof saveRec==='function')saveRec()}{const nh=$('.nhc span');if(nh)nh.textContent=S.carrots}const pl=$('.cpill');pl.lastChild.textContent=S.carrots;pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');
  {const np=$('.npipe');if(np)np.classList.add('run')}
  if($('.hb.nl.c2')){labFeed(r);return}
  const lm=$('.nstg'),cap=$('.ncap'),n=Math.min(5,cost(r)),y1=cap.offsetTop+cap.offsetHeight*(cap.classList.contains('nmc')?.08:.3);
@@ -1589,6 +1589,6 @@ function finish(r,res){const ok=res.filter(x=>x==='ok').length,sh=$('.sheet');le
  setTimeout(()=>{try{hlSfx&&hlSfx(ok?'win':'no')}catch(e){}},rm?0:1750);
  setTimeout(()=>{const nb=sh.querySelector('.rnum span');if(nb){const to=add,t0=performance.now();if(to>0)try{hlSfx&&hlSfx('coin')}catch(e){}const f=t=>{const v=Math.min(1,(t-t0)/700);nb.textContent='+'+Math.round(to*v);if(v<1&&sh.contains(nb))requestAnimationFrame(f)};requestAnimationFrame(f)}
   sh.querySelectorAll('.rfl i').forEach((c,i)=>{if(c.className!==c.dataset.b)setTimeout(()=>{c.className=c.dataset.b+' nw';try{hlSfx&&hlSfx('ding')}catch(e){}},i*220)})},rm?0:2050);
- sh.querySelector('.go').onclick=()=>{S.view='home';sh.className='sheet';hub()}}
+ sh.querySelector('.go').onclick=()=>{S.view='home';window.__labQ=0;sh.className='sheet';hub()}}
 render();
 </script></body></html>
