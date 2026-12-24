@@ -15,7 +15,7 @@ SRC=dict(
  vpizz=(VS+'Strings/Violin Section/Pizz/*.wav',r'_v(\d)'),cpizz=(VS+'Strings/Cello Section/pizzT/*.wav',r'_v(\d)'),
  bass=(VS+'Strings/Solo Contrabass/Pizz/*.wav',r'_v(\d)'),basso=(VS+'Strings/Solo Contrabass/SusVib/*.wav',r'_v(\d)'),
  clarinet=(VS+'Woodwinds/Clarinet/susLong/*.wav',r'_v(\d)'),flute=(VS+'Woodwinds/Flute/susvib/*.wav',None),oboe=(VS+'Woodwinds/Oboe/Vib/*.wav',r'_v(\d)'),
- bassoon=(VS+'Woodwinds/Bassoon/vib/*.wav',r'_v(\d)'),horn=(VS+'Brass/F Horn/sus/*.wav',r'_v(\d)'),glock=(VS+'Percussion/Glock/*.wav',None))
+ bassoon=(VS+'Woodwinds/Bassoon/vib/*.wav',r'_v(\d)'),horn=(VS+'Brass/F Horn/sus/*.wav',r'_v(\d)'),vspic=(VS+'Strings/Violin Section/Spic/*.wav',r'_v(\d)'),cspic=(VS+'Strings/Cello Section/spic/*.wav',r'_v(\d)'),laspic=(VS+'Strings/Viola Section/spic/*.wav',r'_v(\d)'),glock=(VS+'Percussion/Glock/*.wav',None))
 NM={'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11}
 def f0(x,sr,g):  # 이름의 음이름(옥타브는 모름) 근처에서 실제 높이 찾기
     n=min(len(x),int(1.2*sr));a=int(.12*sr);y=x[a:n]
