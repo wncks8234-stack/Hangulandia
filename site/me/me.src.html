@@ -1879,6 +1879,7 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .nag-r>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.nag-r b{font-size:14px}.nag-r small{font-size:12.5px;color:var(--mute)}
 .nag-b{display:flex;gap:14px;align-items:center;margin:0!important}
 .ntt[aria-expanded="true"] .nti{background:#F1E6D6}
+.acr-lk{margin-left:auto;display:inline-flex;opacity:.6}.acr-lk svg{width:12px;height:12px}
 </style>
 </head>
 <body>
@@ -2413,7 +2414,7 @@ function axScroll(){setTimeout(function(){var l=document.querySelector('.ax-log 
 function vMore(){
   var ko=lang==='ko',r=function(h,ic,tx,act){return '<li><'+(act?'button data-act="'+act+'"':'a href="'+h+'"')+' class="mrow">'+ic+'<span class="t">'+tx+'</span><span class="lk">→</span></'+(act?'button':'a')+'></li>';};
   return shell('more','<h1 class="hi hand">'+t('more')+'</h1><div class="macct">'+acctCard()+'</div><ul class="tbl more">'+
-    r('',CI.pay,t('billing'),'bill')+r('#/help',AIC.q,t('help'))+r('#/app',AIC.phone,ko?'앱 받기':'Descargar la app')+(S.admin?r('#/admin',AIC.key,t('admin')):'')+
+    r('',CI.pay,t('billing'),'bill')+r('#/help',AIC.q,t('help'))+r('#/app',AIC.phone,(ko?'앱 받기':'Descargar la app')+(isPaid()?'':(ko?' · 레벨 회원':' · con un nivel')))+(S.admin?r('#/admin',AIC.key,t('admin')):'')+
     '<li><span class="t">'+(ko?'언어':'Idioma')+'</span><div class="lang"><button data-lang="ko" class="'+(ko?'on':'')+'">한국어</button><button data-lang="es" class="'+(!ko?'on':'')+'">Español</button></div></li><li><button class="lk" data-act="logout">'+t('logout')+'</button></li></ul>');
 }
 
@@ -2515,7 +2516,7 @@ function acctBlock(route,langs){
   var ko=lang==='ko';
   return acctCard()+
    '<button class="acr" data-act="bill">'+CI.pay+'<span>'+t('billing')+'</span></button>'+
-   '<a class="acr'+(route==='app'?' on':'')+'" href="#/app">'+AIC.phone+'<span>'+(ko?'앱 받기':'Descargar la app')+'</span></a>'+
+   '<a class="acr'+(route==='app'?' on':'')+'" href="#/app">'+AIC.phone+'<span>'+(ko?'앱 받기':'Descargar la app')+'</span>'+(S&&!isPaid()?'<i class="acr-lk" title="'+lc('레벨 회원 전용','Solo con un nivel')+'">'+LOCKI+'</i>':'')+'</a>'+
    (S.admin?'<a class="acr'+(route==='admin'?' on':'')+'" href="#/admin">'+AIC.key+'<span>'+t('admin')+'</span></a>':'')+
    '<div class="acf">'+langs+'<button class="lk" data-act="logout">'+t('logout')+'</button></div>';
 }
@@ -3093,6 +3094,7 @@ function mk(dev,i){
 var appDev=(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';if(/Android/i.test(u))return 'and';return 'pc';})();
 var appTab=appDev==='pc'?'and':appDev;
 function vApp(){
+  if(!isPaid())return shell('app','<h1 class="hi hand">'+lc('앱 HANGULANDIA','App HANGULANDIA')+'</h1>'+emptyLock('dk-a',lc('강의에서 배운 단어를 앱에서 놀이로 연습해요','Practica jugando en la app las palabras de la clase'),lc('같은 구글 계정으로 열려요 · 레벨 회원 전용','Se abre con tu misma cuenta de Google · solo con un nivel')));
   var ko=lang==='ko',G=GUIDE[appTab][lang],fill=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
   var tabs='<div class="lvtabs" role="tablist">'+['and','ios'].map(function(k){return '<button role="tab" aria-selected="'+(k===appTab)+'" class="'+(k===appTab?'on':'')+'" data-dev="'+k+'">'+GUIDE[k][lang].n+'</button>';}).join('')+'</div>';
   var steps='<ol class="ins">'+G.s.map(function(x,i){return '<li><span class="no">'+(i+1)+'</span><div class="inst"><b>'+fill(x[0])+'</b><p>'+fill(x[1])+'</p></div>'+mk(appTab,i)+'</li>';}).join('')+'</ol>';
