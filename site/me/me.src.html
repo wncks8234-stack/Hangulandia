@@ -1437,6 +1437,8 @@ html.bmon{overflow:hidden}
 .bmic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--side);display:grid;place-items:center;color:var(--sub)}.bmic .ci{width:17px;height:17px;color:inherit}.bmic.g{background:#FBE3EA;color:#B05C78}
 .bm .bml li{align-items:center}.bm .bmt small{margin-top:3px}.bm .bmr{display:inline-block;background:none!important;padding:0!important;margin-top:4px!important;font-weight:700}
 .bm .bma b{font-size:15px}.bm .bms{font-size:12px}
+.bmx3{font-weight:500;font-size:13px;color:#4E7A3E}.bmext{display:flex;align-items:center;gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.bmext .ci{width:16px;height:16px}.bmext.used{color:#4E7A3E}.bmext.used .ci{color:#4E7A3E}
+.bmextb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--yel2);text-align:left;color:var(--ink)}.bmextb b{font-size:15px}.bmextb b::after{content:' →'}.bmextb small{font-size:12.5px;color:var(--sub)}.bmextb[disabled]{opacity:.6}
 .bmarr{margin-top:14px}.bmarr a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line2);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}.bmarr b{font-size:15px}.bmarr b::after{content:' →';color:var(--gold)}.bmarr small{font-size:12.5px;color:var(--sub);line-height:1.5}@media (hover:hover){.bmarr a:hover{border-color:var(--ink)}}
 .bmhelp{margin:14px 2px 0;display:flex;flex-direction:column;gap:2px}.bmhelp .lk{font-size:14px}.bmhelp small{font-size:12.5px;color:var(--mute)}
 .bm .bmout{margin-top:22px}
@@ -1935,13 +1937,15 @@ function logout(){
 /* ---------- demo data (?demo=1) ---------- */
 var DEMO_LESSONS=[["LH",1,"자음 · 모음","Consonantes y vocales",1],["LH",2,"쌍자음 · 복합 모음","Consonantes dobles y vocales compuestas",0],["LH",3,"받침 · 발음 규칙","Batchim y reglas de pronunciación",0],["LH",4,"실전 읽기 · 인사","Lectura real y saludos",0],["SS",1,"자기소개","Presentarte",1],["SS",2,"물건과 장소","Objetos y lugares",0],["SS",3,"날짜와 시간","Fecha y hora",0],["SS",4,"날씨와 옷","Clima y ropa",0],["SS",5,"기분과 몸 상태","Emociones y salud",0],["SS",6,"카페에서 주문하기","Pedir en un café",0],["SS",7,"과거와 미래","Pasado y futuro",0],["SS",8,"나의 꿈과 한국 여행","Mis sueños y viajar a Corea",0],["GE",1,"조사","Partículas",1],["GE",2,"동사 · 형용사 · 어미","Verbos, adjetivos y terminaciones",0],["GE",3,"관형사 · 수 · 부사","Modificadores, números y adverbios",0],["GE",4,"문장 성분","Partes de la oración",0],["GE",5,"이어 쓰기 · 관형형","Unir oraciones y forma adnominal",0],["GE",6,"높임","Cortesía",0],["GE",7,"시제 · 부정","Tiempos y negación",0],["GE",8,"사동 · 피동","Causativa y pasiva",0]];
 var DEMO_ST=null;
+var DEXT=0;
 function demoRpc(n,b){
-  var none=/[?&]none=1/.test(location.search),alld=/[?&]done=1/.test(location.search);
+  var none=/[?&]none=1/.test(location.search),alld=/[?&]done=1/.test(location.search),DLEFT=/[?&]soon=1/.test(location.search)?5:23;
+  if(n==='extend_my_access'){DEXT=1;return Promise.resolve({ok:true,days:b&&b.p_level==='LH'?3:5});}
   if(n==='my_payments'){if(none)return Promise.resolve({buys:[],gifts:[]});var d7=new Date(Date.now()-7*86400000);d7.setHours(14,32,0,0);var d40=new Date(Date.now()-40*86400000);d40.setHours(21,5,0,0);
-    return Promise.resolve({buys:[{kind:'buy',level:'LH',at:d7.toISOString(),starts_at:d7.toISOString(),ends_at:new Date(Date.now()+23*86400000).toISOString(),amount:9,currency:'USD',status:'active',source:'paddle',refund_until:new Date(d7.getTime()+14*86400000).toISOString(),card:'Visa ···4242'}],
+    return Promise.resolve({buys:[{kind:'buy',level:'LH',at:d7.toISOString(),starts_at:d7.toISOString(),ends_at:new Date(Date.now()+(DLEFT+(DEXT?3:0))*86400000).toISOString(),amount:9,currency:'USD',status:'active',source:'paddle',refund_until:new Date(d7.getTime()+14*86400000).toISOString(),card:'Visa ···4242',extended_at:DEXT?new Date().toISOString():null,ext_days:DEXT?3:null}],
       gifts:[{kind:'gave_gift',level:'LH',at:d40.toISOString(),months:1,amount:9,currency:'USD',status:'granted',to:'ana@gmail.com',refund_until:new Date(d40.getTime()+14*86400000).toISOString(),card:'PayPal'}]});}
   if(n==='my_space'){
-    var end=new Date(Date.now()+23*86400000).toISOString(),st=new Date(Date.now()-7*86400000).toISOString(); /* 데모: 씨앗 30일 중 7일째 */
+    var end=new Date(Date.now()+(DLEFT+(DEXT?3:0))*86400000).toISOString(),st=new Date(Date.now()-7*86400000).toISOString(); /* 데모: 씨앗 30일 중 7일째 */
     var ls=DEMO_LESSONS.map(function(r){var id=r[0]+'-'+r[1];var own=!none&&r[0]==='LH';
       var p=(alld&&r[0]==='LH')?{s:900,d:900,done:true,at:st}:id==='LH-1'&&!none?{s:900,d:900,done:true,at:st}:id==='LH-2'&&!none?{s:520,d:1000,done:false,at:new Date().toISOString()}:null;
       return {id:id,level:r[0],no:r[1],title_ko:r[2],title_es:r[3],minutes:r[0]==='LH'?16:null,free:!!r[4]&&r[0]==='LH',video:false,pdf:r[0]==='LH'?r[0]+'/'+id+'.pdf':null,open:own||(!!r[4]&&r[0]==='LH'),seconds:p?p.s:0,duration:p?p.d:null,done:p?p.done:false,seen_at:p?p.at:null};});
@@ -2465,14 +2469,30 @@ function bmRows(){
   var a=(d.buys||[]).concat(d.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="bmempty">'+(ko?'아직 결제 내역이 없어요':'Aún no hay pagos')+'</p>';
   return '<ul class="bml">'+a.map(function(p){
-    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=p.months?p.months*30:(p.ends_at&&p.starts_at?Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000):0);
-    var name=esc(lvName(p.level))+(days?' '+(ko?days+'일':days+' días'):'');
+    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=(p.months||PMON[p.level]||1)*30;
+    var name=esc(lvName(p.level))+' '+(ko?days+'일':days+' días')+(p.ext_days?' <span class="bmx3">'+(ko?'+ 무료 '+p.ext_days+'일':'+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?(ko?'선물 · ':'Regalo · ')+name:gt?(ko?'선물 받음 · ':'Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');
     var rf=p.status==='refunded',st=rf?(ko?'환불됨':'Reembolsado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
     var ru='';if(!rf&&p.refund_until&&new Date(p.refund_until)>Date.now())ru='<small class="bmr">'+(ko?fmtMD(p.refund_until)+'까지 환불 가능':'Reembolso hasta el '+new Date(p.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+'</small>';
     return '<li class="'+(rf?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small>'+ru+'</div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
 }
+function bmExt(p){
+  /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 결제 한 번마다 1번, 끝나기 7일 전부터. 끝나면 다시 결제 */
+  var ko=lang==='ko',n=p.level==='LH'?3:5,d=daysTo(p.ends_at);
+  if(d>365)return '';
+  var b=BM.data&&(BM.data.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active';}).sort(function(x,y){return new Date(y.ends_at)-new Date(x.ends_at);})[0];
+  if(!BM.data)return '';
+  if(b&&b.extended_at)return '<p class="bmext used">'+CI.ok+(ko?'무료 연장 '+(b.ext_days||n)+'일을 썼어요 · 다음은 다시 결제':'Ya usaste tu extensión gratis de '+(b.ext_days||n)+' días · después, vuelve a pagar')+'</p>';
+  if(d>7)return '<p class="bmext later">'+CI.clock+(ko?'끝나기 7일 전부터 무료로 '+n+'일 늘릴 수 있어요':'7 días antes del final podrás sumar '+n+' días gratis')+'</p>';
+  return '<button class="bmextb" data-act="ext" data-lv="'+p.level+'"'+(BM.busy?' disabled':'')+'><b>'+(ko?'무료로 '+n+'일 늘리기':'Sumar '+n+' días gratis')+'</b><small>'+(ko?'결제 한 번에 한 번만 쓸 수 있어요':'Una vez por cada pago')+'</small></button>';
+}
+function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();
+  rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;
+    if(!r||!r.ok){toast(r&&r.why==='used'?(ko?'이미 무료 연장을 썼어요':'Ya usaste tu extensión'):r&&r.why==='early'?(ko?'끝나기 7일 전부터 쓸 수 있어요':'Disponible 7 días antes del final'):t('netErr'));bmDraw();return;}
+    toast(ko?r.days+'일 늘렸어요!':'¡Listo! Sumamos '+r.days+' días');
+    Promise.all([rpc('my_space'),rpc('my_payments')]).then(function(a){S=a[0];BM.data=a[1];route();bmDraw();});
+  }).catch(function(){BM.busy=0;toast(t('netErr'));bmDraw();});}
 function bmBody(){
   var ko=lang==='ko',m=mine();
   if(BM.done)return '<div class="bmdel"><h2 class="hand">'+(ko?'처리했어요':'Listo')+'</h2><p>'+BM.done+'</p></div>';
@@ -2484,9 +2504,9 @@ function bmBody(){
      '<div class="bmbt"><button class="lk" data-act="deln">'+(ko?'돌아가기':'Volver')+'</button><button class="bmgo" data-act="delgo"'+(BM.busy?' disabled':'')+'>'+(BM.busy?'…':keep?(ko?'공부 기록 지우기':'Borrar mi progreso'):(ko?'탈퇴하기':'Borrar cuenta'))+'</button></div></div>';}
   var now=m.length?m.map(function(p){var d=daysTo(p.ends_at),tot=Math.max(1,Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000)),w=Math.max(3,Math.min(100,Math.round(d/tot*100)));
       return '<div class="bmnow" style="--c:'+LV[p.level].c+'"><div class="bmnt">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b><small>'+(ko?'강의 · 교재 · 앱':'Clases · material · app')+'</small></div><span class="bmdd"><b>'+d+'</b>'+(ko?'일 남음':' días')+'</span></div>'+
-        '<i class="bmbar" role="img" aria-label="'+(ko?d+'일 남음':d+' días')+'"><i style="width:'+w+'%"></i></i><p class="bmrange"><span>'+fmtMD(p.starts_at)+'</span><span>'+(ko?fmtMD(p.ends_at)+'까지':'hasta el '+fmtMD(p.ends_at))+'</span></p></div>';}).join('')
+        '<i class="bmbar" role="img" aria-label="'+(ko?d+'일 남음':d+' días')+'"><i style="width:'+w+'%"></i></i><p class="bmrange"><span>'+fmtMD(p.starts_at)+'</span><span>'+(ko?fmtMD(p.ends_at)+'까지':'hasta el '+fmtMD(p.ends_at))+'</span></p>'+bmExt(p)+'</div>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
-  return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'기간 늘리기 · 선물':'Extender · Regalar')+' →</a></p>'+now+
+  return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
     '<p class="bmk"><span>'+(ko?'결제 내역':'Historial de pagos')+'</span></p>'+(BM.err?'<p class="bmempty">'+(ko?'내역을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'No pudimos cargar el historial. Ábrelo de nuevo en un momento.')+'</p>':bmRows())+
     /* 2026-12-24 율미 결정: 아르헨티나 철회 버튼(botón de arrepentimiento). 14일 안 전액 환불 규칙을 그대로 써요 */
     '<div class="bmarr"><a href="https://paddle.net" target="_blank" rel="noopener"><b>'+(ko?'구매 취소(철회) 신청':'Botón de arrepentimiento')+'</b><small>'+(ko?'결제하고 14일 안이면 이유 없이 전액 환불돼요 · paddle.net':'Cancela tu compra: en 14 días te devolvemos todo, sin preguntas · paddle.net')+'</small></a></div>'+
@@ -3568,7 +3588,7 @@ function chAns(k){
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
    refund:['결제하고 14일 안이면 이유를 묻지 않고 전액 돌려드려요.','Si pasaron menos de 14 días, te devuelvo todo, sin preguntas.'],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
-   end:['기간이 끝나면 강의 · 교재 · 앱이 닫혀요. 기록은 3개월 남아서, 그 안에 다시 결제하면 이어서 해요.','Al terminar se cierran las clases, el material y la app. Tu progreso se guarda 3 meses: si vuelves a pagar antes, sigues donde ibas.'],
+   end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
    parent:['네! 만 14~17세는 보호자가 결제해도 돼요. 결제할 때 로그인은 꼭 학생 계정으로 해 주세요.','¡Sí! Si tienes de 14 a 17 años, tu madre, padre o tutor puede pagar. Al pagar, entra siempre con la cuenta del estudiante.'],
@@ -3667,7 +3687,7 @@ function chVis(k){
   case 'nocard':return '<div class="vpm">'+['PayPal','Apple Pay','Google Pay',L('가족 카드','Tarjeta de un familiar')].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="bsm">'+L('가족 카드로 낼 때도 로그인은 내 계정으로 해요. 그래도 안 되면 아래에 써서 보내 주세요.','Con tarjeta de un familiar, entra con tu propia cuenta. Si nada funciona, escríbeme abajo.')+'</p>';
   case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안에 신청 (영수증 메일 · paddle.net)','Pídelo en 14 días (correo · paddle.net)')],[CI.ok,L('전액 환불 · 레벨이 닫혀요','Reembolso total · el nivel se cierra')]]);
   case 'receipt':return vSteps([[CI.wa,L('메일함에서 ‘Paddle’ 찾기','Busca “Paddle” en tu correo')],[CI.pay,L('없으면 paddle.net → 결제한 메일 넣기','Si no, paddle.net → escribe tu correo')]])+'<p class="bsm">'+L('판매는 해외 회사 Paddle이 맡아요. 그래서 멕시코 CFDI(factura)는 받기 어려울 수 있어요.','La venta la hace Paddle, una empresa extranjera, así que probablemente no podrás recibir una factura CFDI de México.')+'</p>';
-  case 'end':return vLevels()+vSteps([[CI.clock,L('끝나는 날 · 강의 · 교재 · 앱 닫힘','Al terminar se cierra todo')],[CI.lost,L('기록은 3개월 보관','Tu progreso se guarda 3 meses')],[CI.pay,L('미리 결제하면 끝나는 날 뒤로 이어 붙어요','Si pagas antes, se suma al final')]]);
+  case 'end':return vLevels()+vSteps([[CI.clock,L('끝나는 날 · 강의 · 교재 · 앱 닫힘','Al terminar se cierra todo')],[CI.lost,L('기록은 3개월 보관','Tu progreso se guarda 3 meses')],[CI.gift,L('끝나기 7일 전 · 무료로 한 번 늘리기','7 días antes · extensión gratis una vez')],[CI.pay,L('다시 결제하면 이어서','Vuelves a pagar y sigues')]]);
   case 'gift':return vSteps([[CI.level,L('선물은 씨앗','Se regala Semilla')],[GLOGO,L('받는 분 구글 메일 넣기','Escribe su correo de Google')],[CI.gift,L('그 메일로 로그인하면 열림','Se abre al entrar con ese correo')]]);
   case 'giftin':return vAcct()+vSteps([[CI.gift,L('선물 메일 확인 (보낸 분에게 물어봐요)','Pregunta a quien te regaló qué correo escribió')],[CI.refund,L('다르면 로그아웃 → 그 메일로 로그인','Si es otro, cierra sesión y entra con ese')]]);
   case 'parent':return vSteps([[GLOGO,L('학생 구글 계정으로 로그인','Entra con la cuenta del estudiante')],[CI.pay,L('결제 창에서 보호자 카드 · PayPal','En la ventana de pago, tarjeta o PayPal del adulto')],[CI.ok,L('학생 계정에 바로 열림','Se abre en la cuenta del estudiante')]])+'<p class="bsm">'+L('만 14세 미만은 아직 수업을 신청할 수 없어요.','Por ahora no aceptamos menores de 14 años.')+'</p>';
@@ -4184,6 +4204,7 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='bill'){billOpen();}
   else if(el.dataset.act==='bmx'){billClose();}
   else if(el.dataset.act==='bmgo'){billClose();}
+  else if(el.dataset.act==='ext'){bmExtGo(el.dataset.lv);}
   else if(el.dataset.act==='del'){BM.del=1;bmDraw();}
   else if(el.dataset.act==='deln'){BM.del=0;bmDraw();}
   else if(el.dataset.act==='delgo'){delGo();}
