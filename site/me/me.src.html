@@ -1545,6 +1545,37 @@ body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exno
 .dkco .rai-b{max-width:300px}.dkco .rai-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:760px){.rhd .fsb.fsb2{display:none}.rhd h2{font-size:20px}}
 .dock .dkco .rai-b{width:290px;flex-direction:row;align-items:center;gap:10px;text-align:left;font-size:13px;font-weight:500;padding:4px 6px 4px 0}.dock .dkco .rai-b:hover{background:transparent}
+
+/* 2026-12-24 휴대폰: 새 탭(아래 주소창) → 몰입 모드 */
+.ntcards{display:none}
+@media (max-width:760px){
+body:not(.fsm) .ntab{display:flex;flex-direction:column;min-height:calc(100vh - 40px);background:none}
+body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exnote,body:not(.fsm) .ntab~.desk,body:not(.fsm) .ntab~.rai-mob{display:none!important}
+.ntab .ntbar{display:none}
+.ntbody{justify-content:flex-start;gap:22px;padding:28px 0 120px}
+.ntlogo{font-size:32px;margin-top:4vh}
+.ntcards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:2px 2px 6px;scrollbar-width:none}
+.ntcards::-webkit-scrollbar{display:none}
+.ntc{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);padding:6px;border-radius:16px;border:1.5px solid transparent;background:#fff}
+.ntc.on{border-color:var(--ink)}.ntc.lock{opacity:.55}
+.ntcv{display:block;height:74px;border-radius:11px;overflow:hidden;position:relative;margin-bottom:4px}
+.ntc b{font-size:13px;padding:0 4px}.ntc small{font-size:11px;color:var(--mute);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nttiles{gap:6px;width:100%;justify-content:space-between}.ntt{width:62px;font-size:11.5px}.nti{width:54px;height:54px;border-radius:17px}.nti img{width:36px;height:36px}
+.ntsb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;z-index:20;padding:8px 8px 8px 18px;background:rgba(255,255,255,.96)}
+.ntt0 b{font-size:14px}.ntt0 small{font-size:12px}
+.ntgo{padding:6px 14px 6px 6px;gap:8px;font-size:14px}.ntgo>i{width:32px;height:32px}.ntgo>i::after{left:12px;top:9px;border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.ntgo small,.ntgo em{display:none}
+body.fsm .rai-mob{display:none!important}
+body.fsm .wrap{padding:0 0 10px!important}
+body.fsm .dtabs{display:none!important}
+body.fsm .rhd{position:sticky;top:0;z-index:30;padding:calc(6px + env(safe-area-inset-top)) 12px 6px!important;background:rgba(252,247,239,.96);flex-wrap:nowrap!important;gap:8px}
+body.fsm .rhd h2{font-size:15px!important;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-basis:auto!important;min-width:0}
+body.fsm .rhd .rmeta{display:none}
+body.fsm .rhd .fsb.fsb2{display:inline-flex!important;padding:6px 12px;font-size:13px;min-width:0}
+body.fsm .desk.mob{margin-top:0;padding:0 12px}
+}
+@media (max-width:760px){.ntcv{display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#FFF1D2,#F6E6EF)}.ntcv em{font-style:normal;font-size:30px;font-weight:300;color:#5A4A40}.ntcv i{position:absolute;left:0;bottom:0;height:3px;background:#E8B84A}.ntcv em{line-height:1}
+.nttiles{flex-wrap:nowrap;gap:4px}.ntt{flex:1;width:auto;min-width:0}.nti{width:48px;height:48px;border-radius:15px}.nti img{width:32px;height:32px}
+.ntt0 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -2395,6 +2426,7 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
   var tile=function(k,lab,sm,act){return (act?'<button class="ntt" '+act+'>':'<a class="ntt" href="'+(k==='a'?'#/app':'#/help')+'">')+'<span class="nti">'+img('dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+(act?'</button>':'</a>');};
   return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+'</div><div class="ntbody">'+
     '<div class="ntlogo">Hangul<b>andia</b></div>'+
+    '<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+'</b><small>'+esc(x.done?lc('다 들음','vista'):p?p+'%':title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
     '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+
     '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-dfull data-ntw="v"')+tile('b',dkName('b'),pg?String(pg):'','data-dfull data-ntw="b"')+tile('w',dkName('w'),'','data-dfull data-ntw="w"'):'')+
     tile('a',ko?'앱':'App',ad)+tile('q',ko?'질문':'Preguntar','')+'</div></div></section>';}
@@ -2478,6 +2510,8 @@ function wfsSet(w,on){if(!w)return;var ko=lang==='ko';w.classList.toggle('wfs',o
   if(on)fsNative(w,true);else{delete w.dataset.nat;fsNative(w,false);}
   setTimeout(function(){var z=w.querySelector('[data-bz="0"]');if(z)z.click();},150);}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var k=b.dataset.ntw;if(k&&fsOn())return;fsSet(!fsOn());if(k&&k!=='v')setTimeout(function(){try{dkOpen(k);dkLayout('side',true);}catch(x){}},220);});
+(function(){var y0=null;document.addEventListener('touchstart',function(e){if(!document.body.classList.contains('fsm')||!dkMob())return;var t0=e.touches[0];y0=t0.clientY<90?t0.clientY:null;},{passive:true});
+  document.addEventListener('touchend',function(e){if(y0==null)return;var t1=e.changedTouches[0];if(t1.clientY-y0>90)fsSet(false);y0=null;},{passive:true});})(); /* 휴대폰 몰입 모드: 위에서 아래로 쓸면 나가기 */
 document.addEventListener('fullscreenchange',function(){var fe=document.fullscreenElement;
   [].forEach.call(document.querySelectorAll('.dwin.wfs'),function(w){if(fe===w)w.dataset.nat='1';else if(w.dataset.nat)wfsSet(w,false);});
   if(fe===document.documentElement)document.body.dataset.natfs='1';else if(!fe&&document.body.dataset.natfs){delete document.body.dataset.natfs;if(fsOn())fsSet(false);}});
