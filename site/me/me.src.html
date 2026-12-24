@@ -1437,6 +1437,7 @@ html.bmon{overflow:hidden}
 .bmic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--side);display:grid;place-items:center;color:var(--sub)}.bmic .ci{width:17px;height:17px;color:inherit}.bmic.g{background:#FBE3EA;color:#B05C78}
 .bm .bml li{align-items:center}.bm .bmt small{margin-top:3px}.bm .bmr{display:inline-block;background:none!important;padding:0!important;margin-top:4px!important;font-weight:700}
 .bm .bma b{font-size:15px}.bm .bms{font-size:12px}
+.bmarr{margin-top:14px}.bmarr a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line2);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}.bmarr b{font-size:15px}.bmarr b::after{content:' →';color:var(--gold)}.bmarr small{font-size:12.5px;color:var(--sub);line-height:1.5}@media (hover:hover){.bmarr a:hover{border-color:var(--ink)}}
 .bmhelp{margin:14px 2px 0;display:flex;flex-direction:column;gap:2px}.bmhelp .lk{font-size:14px}.bmhelp small{font-size:12.5px;color:var(--mute)}
 .bm .bmout{margin-top:22px}
 @media (max-width:760px){.bm{padding-top:8px}.bm::before{content:'';display:block;width:40px;height:4px;border-radius:9px;background:var(--line2);margin:0 auto}.bm .bmnow{padding:14px 14px 10px}}
@@ -2487,7 +2488,9 @@ function bmBody(){
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
   return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'기간 늘리기 · 선물':'Extender · Regalar')+' →</a></p>'+now+
     '<p class="bmk"><span>'+(ko?'결제 내역':'Historial de pagos')+'</span></p>'+(BM.err?'<p class="bmempty">'+(ko?'내역을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'No pudimos cargar el historial. Ábrelo de nuevo en un momento.')+'</p>':bmRows())+
-    '<div class="bmhelp"><a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+(ko?'영수증 다시 받기 · 환불 신청':'Recibo · Pedir reembolso')+' (paddle.net) →</a><small>'+(ko?'영수증은 결제할 때 온 Paddle 메일에도 있어요':'El recibo también está en el correo de Paddle')+'</small></div>'+
+    /* 2026-12-24 율미 결정: 아르헨티나 철회 버튼(botón de arrepentimiento). 14일 안 전액 환불 규칙을 그대로 써요 */
+    '<div class="bmarr"><a href="https://paddle.net" target="_blank" rel="noopener"><b>'+(ko?'구매 취소(철회) 신청':'Botón de arrepentimiento')+'</b><small>'+(ko?'결제하고 14일 안이면 이유 없이 전액 환불돼요 · paddle.net':'Cancela tu compra: en 14 días te devolvemos todo, sin preguntas · paddle.net')+'</small></a></div>'+
+    '<div class="bmhelp"><a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+(ko?'영수증 다시 받기':'Recibo')+' (paddle.net) →</a><small>'+(ko?'영수증은 결제할 때 온 Paddle 메일에도 있어요':'El recibo también está en el correo de Paddle')+'</small></div>'+
     '<p class="bmout"><button class="lk" data-act="del">'+(ko?'계정 탈퇴':'Borrar cuenta')+'</button></p>';
 }
 function bmDraw(){if(!BM.open)return;var w=document.getElementById('bm'),ko=lang==='ko';
