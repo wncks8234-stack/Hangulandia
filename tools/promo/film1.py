@@ -120,7 +120,7 @@ D=49.5
 def ww(l,c=None):return [(w,c) for w in l.split()]
 dk=dict(edge=DK,ew=.10)
 caps=[Soft(.7,4.0,[(83,ww('Las flores de este país',CR)),(83,ww('crecen escuchando.',CR))],300,.12,**dk),
- Soft(1.9,4.1,[(89,ww('El país marchito',GD))],1480,.12,**dk),
+ Soft(1.9,4.1,[(89,ww('Desde Hangulandia',GD))],1480,.12,**dk),
  Soft(5.0,8.6,[(83,ww('Con palabras bonitas,')),(93,ww('florecen.',HI:=(214,92,66)))],300,.16),
  Soft(9.8,13.1,[(83,ww('Con palabras hirientes,',CR)),(93,ww('se marchitan.',CR))],300,.16,**dk),
  Soft(15.4,19.2,[(83,ww('Un día cayó')),(83,ww('la última flor.'))],300,.2),
