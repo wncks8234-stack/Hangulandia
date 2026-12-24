@@ -419,6 +419,34 @@ noZoom(document);
     if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }
     touch(k); if (!fr.__ready && fr.__href === U.href) return; fr.__ready = false; fr.__href = U.href;
     try { fr.contentWindow.location.replace(U.href); } catch(e){ fr.src = U.href; } }
+  /* 12/25 owner: 3D 카페는 가로로만. 폰을 세워 들고 있으면 카페 화면(iframe)을 통째로 90도 돌려서 가로로 보여 줌.
+     카페 안에서는 늘 가로 화면으로 보이니 배치·터치 좌표는 그대로. 안드로이드 설치 앱은 진짜 가로 고정도 시도. 레시피 연구소(lab=1)는 세로 화면용이라 그대로 세로 */
+  (function(){ var probe = null, locked = false, lastK = '';
+    /* 12/25 사장님: 카페에 들어갈 때 '폰을 옆으로 돌려 주세요' 그림 2초 (카페 로딩 화면 위에. 누르거나 폰을 돌리면 바로 닫힘) */
+    var hint = function(){ try { var old = document.getElementById('hl-rothint'); if (old) old.remove(); var ko = (LS.getItem('yoolmi-lang') || 'es') === 'ko', d = document.createElement('div'); d.id = 'hl-rothint';
+      d.style.cssText = 'position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#FFF7EC;transition:opacity .35s';
+      d.innerHTML = '<style>@keyframes hlRh{0%,22%{transform:rotate(0)}62%,100%{transform:rotate(90deg)}}@media(prefers-reduced-motion:reduce){#hl-rothint svg{animation:none!important;transform:rotate(90deg)}}</style><svg viewBox="0 0 110 110" width="132" height="132" style="animation:hlRh 1.5s ease-in-out both"><rect x="33" y="12" width="44" height="86" rx="10" fill="#fff" stroke="#4A3628" stroke-width="3.5"/><rect x="39" y="21" width="32" height="62" rx="4" fill="#FBD9B5"/><circle cx="55" cy="90.5" r="2.8" fill="#4A3628"/></svg><b style="font:700 21px Fredoka,\'Noto Sans KR\',sans-serif;color:#4A3628;text-align:center">' + (ko ? '폰을 옆으로 돌려 주세요' : 'Gira tu teléfono') + '</b>';
+      var end = function(){ if (d.__e) return; d.__e = 1; d.style.opacity = '0'; setTimeout(function(){ d.remove(); }, 360); }; d.addEventListener('click', end); d.__end = end; document.body.appendChild(d); setTimeout(end, 2000); } catch(e){} };
+    var ins = function(){ try { if (!probe) { probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(probe); } var cs = getComputedStyle(probe); return [parseFloat(cs.paddingTop) || 0, parseFloat(cs.paddingBottom) || 0]; } catch(e){ return [0, 0]; } };
+    var isCafe = function(fr){ try { var l = fr.contentWindow.location; return /Cafe\.dc\.html/.test(l.pathname) && !/lab=1/.test(l.search); } catch(e){ return false; } };
+    var PROPS = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'transform', 'transformOrigin', 'maxWidth', 'maxHeight'];
+    var clear = function(x){ if (!x.__hlRot) return; var o = x.__hlRotO || {}; PROPS.forEach(function(k){ x.style[k] = o[k] || ''; }); x.__hlRot = null; try { x.contentWindow.dispatchEvent(new x.contentWindow.Event('resize')); } catch(e){} };
+    var apply = function(){ try { var fr = F(); [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== fr) clear(x); }); if (!fr) return;
+      var cafe = isCafe(fr), vw = W.innerWidth, vh = W.innerHeight;
+      if (cafe && !locked) { locked = true; try { var so = screen.orientation, st = W.matchMedia('(display-mode: standalone)').matches || W.matchMedia('(display-mode: fullscreen)').matches; if (st && so && so.lock) so.lock('landscape').catch(function(){}); } catch(e){} }
+      if (!cafe) lastK = '';
+      if (!cafe && locked) { locked = false; try { screen.orientation.unlock(); } catch(e){} }
+      var R = document.documentElement; if (!R.__hlCrotCss) { R.__hlCrotCss = 1; var cs = document.createElement('style'); cs.textContent = '.hl-crot #hl-inst,.hl-crot #hl-sdark{display:none!important}'; document.head.appendChild(cs); }
+      R.classList.toggle('hl-crot', !!(cafe && vw < vh));
+      if (!cafe || vw >= vh) { var rh = document.getElementById('hl-rothint'); if (rh && rh.__end) rh.__end(); clear(fr); return; }
+      var t = ins(), L = vh - t[0] - t[1], k = [vw, vh, t[0], t[1]].join(); if (fr.__hlRot === k) return;
+      if (!fr.__hlRot && lastK !== 'cafe') hint();
+      lastK = 'cafe';
+      if (!fr.__hlRot) { var o = {}; PROPS.forEach(function(p){ o[p] = fr.style[p]; }); fr.__hlRotO = o; }
+      fr.__hlRot = k; fr.style.position = 'fixed'; fr.style.left = '0'; fr.style.top = t[0] + 'px'; fr.style.right = 'auto'; fr.style.bottom = 'auto'; fr.style.maxWidth = 'none'; fr.style.maxHeight = 'none';
+      fr.style.width = L + 'px'; fr.style.height = vw + 'px'; fr.style.transformOrigin = '0 0'; fr.style.transform = 'translateX(' + vw + 'px) rotate(90deg)';
+      try { fr.contentWindow.dispatchEvent(new fr.contentWindow.Event('resize')); } catch(e){} } catch(e){} };
+    W.__hlCafeRot = apply; W.addEventListener('resize', apply); try { W.visualViewport && W.visualViewport.addEventListener('resize', apply); } catch(e){} setInterval(apply, 300); })();
   /* after home has settled, quietly load the other tabs behind it, one at a time, so even the first switch is instant */
   /* owner 2026-12-08: 미션을 하면 AI에 금 테두리 · 홈에선 눌러서 햇빛 받기, 맵에선 누르면 홈으로 가서 바로 재생 */
   (function(){ var SCSS = '.tsn-ai.hl-sun{box-shadow:0 0 0 2.5px #F2C14E;animation:hlSunR 1.6s ease-out infinite}@keyframes hlSunR{0%{box-shadow:0 0 0 2.5px #F2C14E,0 0 0 0 rgba(242,193,78,.7)}100%{box-shadow:0 0 0 2.5px #F2C14E,0 0 0 14px rgba(242,193,78,0)}}.hl-sunb{position:absolute;right:-6px;top:-6px;z-index:5;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#F2A23A;color:#fff;border:2px solid #fff;font:800 11px/14px Fredoka,sans-serif;text-align:center;pointer-events:none}@media (prefers-reduced-motion:reduce){.tsn-ai.hl-sun{animation:none}}';
