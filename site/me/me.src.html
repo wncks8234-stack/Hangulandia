@@ -1602,6 +1602,8 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .ntbody{gap:20px}.ntai{margin-top:0;font-size:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;width:100%}.ntai .ntaif{width:28px;height:28px}
 .ntt0 b{font-size:13.5px}}
 /* ---------- 오늘의 카드 (2026-12-24 율미 결정: 주제 3개 × 15장, 하루 한 장, 꾸며서 사진첩에 저장) ---------- */
+/* 2026-12-24 점검: 더보기 언어 버튼을 손가락으로 누르기 쉽게 */
+.tbl.more .lang button{min-height:44px;padding:0 10px}
 /* 학생 홈 B3: 진도 + 오늘의 미션 */
 .hb3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
 .hprog{padding:18px 20px;display:flex;flex-direction:column;gap:12px;container-type:inline-size}
@@ -1751,7 +1753,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .nthint{position:absolute;left:var(--hx,120px);top:calc(100% + 10px);z-index:5;font:inherit;font-size:13px;color:#fff;background:#3F3129;border:0;border-radius:12px;padding:8px 12px;cursor:pointer;white-space:nowrap;animation:axUp .35s ease both}
 .nthint::before{content:"";position:absolute;left:22px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#3F3129}
 .nthint b{margin-left:6px;opacity:.7}
-.nthint.m{position:static;align-self:flex-start;margin-bottom:-12px}.nthint.m::before{top:auto;bottom:-6px;border-bottom:0;border-top:6px solid #3F3129}
+.nthint.m{position:static;align-self:flex-start;margin-bottom:-12px;white-space:normal;max-width:100%;text-align:left}.nthint.m::before{top:auto;bottom:-6px;border-bottom:0;border-top:6px solid #3F3129}
 @media (min-width:761px){.nthint.m{display:none}}@media (max-width:760px){.ntbar .nthint{display:none}}
 .nxup{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(40,30,25,.92);color:#fff;text-align:center;padding:20px;animation:axUp .3s ease both}
 .nxup small{font-size:14px;opacity:.85}.nxup .ntgo{background:#F3C85A;color:#3F3129}.nxup .ntgo>i{background:#3F3129}.nxup .ntgo>i::after{border-left-color:#F3C85A}.nxup .lk{color:#fff;opacity:.8}
@@ -4110,7 +4112,9 @@ function railFit(){var w=document.querySelector('.main');if(!w)return;
   var bot=r.getBoundingClientRect().bottom+window.scrollY+10;
   var walk=function(box,dep){[].forEach.call(box.children,function(c){if(c.offsetParent===null&&getComputedStyle(c).position!=='fixed')return;var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.position==='absolute')return;
     var b=c.getBoundingClientRect(),top=b.top+window.scrollY,btm=b.bottom+window.scrollY;if(top>=bot||b.height===0)return;
-    if(btm-bot>140&&dep<4&&c.children.length>1&&!/^(P|H1|H2|H3|A|BUTTON|IMG|NAV|UL)$/.test(c.tagName))walk(c,dep+1);else c.classList.add('rl');});};
+    /* 2026-12-24 점검: 배경·테두리가 있는 칸(카드)은 통째로 비켜요 — 안쪽만 밀리면 머리 띠가 비거나 QR 크기가 달라져요 */
+    var card=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0)&&b.height<window.innerHeight*1.2;
+    if(!card&&btm-bot>140&&dep<4&&c.children.length>1&&!/^(P|H1|H2|H3|A|BUTTON|IMG|NAV|UL)$/.test(c.tagName))walk(c,dep+1);else c.classList.add('rl');});};
   walk(w,0);}
 window.addEventListener('resize',function(){setTimeout(railFit,60);});
 function route(){
