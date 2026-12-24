@@ -16,7 +16,7 @@
   function set(v) { var l = ls(); if (l) l.setItem(K, v); }
   var NAME = { ai: ['HANGULANDIA AI', 'HANGULANDIA IA'], exp: ['탐험 토순이', 'Tosuni exploradora'], farm: ['농부 토순이', 'Tosuni granjera'], lab: ['연구소 토순이', 'Tosuni científica'], bar: ['바리스타 토순이', 'Tosuni barista'] };
   var BARP = { hi: 'wave', point: 'point', talk: 'thumb', wow: 'wow', joy: 'cheer', think: 'think', bow: 'bow', heart: 'heart', tray: 'tray' };
-  var SHRINK = { 'exp-think': .8, 'farm-rest': .82, 'farm-think': .8, 'farm-wow': .86, 'exp-wow': .96 };
+  var SHRINK = { 'farm-rest': .82, 'farm-think': .8, 'farm-wow': .86 };
   function src(c, p) { if (c === 'bar') return 'media/cf-sr-' + (BARP[p] || 'wave') + '.webp'; return 'media/onb-' + c + '-' + (p || 'hi') + '.webp'; }
   ['exp', 'farm', 'lab'].forEach(function (c) { ['hi', 'point', 'talk', 'wow', 'joy', 'think'].forEach(function (p) { var im = new Image(); im.src = src(c, p); }); });
   var PROG = [['씨앗', 'Semilla'], ['물', 'Agua'], ['책', 'Libro'], ['퀴즈', 'Quiz'], ['연구', 'Lab']];
