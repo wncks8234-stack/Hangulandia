@@ -5,7 +5,7 @@
              anim: (layer, rect) => cleanup, pre: fn, wait: ms }
      opt:  { prog: 0..4 (말풍선 아래 '첫 여행' 점 5개), onEnd(skipped) }
    HLOnb.get() / set(v) : 진행 단계 (yoolmi-app-onb)
-   HLOnb.lightSeed(plantEl, done) : 빛 알갱이 → 빛줄기 → 씨앗
+   HLOnb.lightSeed(plantEl, done) : 별빛 → 별씨 → 씨앗
    HLOnb.walkIn(el, delay) : 마을 토순이가 옆에서 걸어 나옴 */
 (function () {
   'use strict';
@@ -166,83 +166,100 @@
     go(0); requestAnimationFrame(function () { ov.style.opacity = '1'; });
     return { end: function () { fin(true); } };
   }
-  /* 빛의 씨앗: 화면이 어두워지고 빛 알갱이가 모여 한 줄기로 씨앗 자리에 내려옴 */
-  function lightSeed(plant, done) {
-    var KO = ko();
+  /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
+     씨앗 = 별이 모여 흙에 쏙 → 씨앗이 잠에서 깸 · 새싹 = 비구름이 비를 뿌려 쏙쏙 자람 · 꽃잎 = 꽃바람에 꽃 낙하산을 탄 씨앗 */
+  function plantStage(plant, tint, names, run, done) {
+    var KO = ko(), T = [], over = false;
     var ov = D.createElement('div'); ov.id = 'hl-seed';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:rgba(20,22,48,0);transition:background 1s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:' + tint + ';background-color:transparent;transition:background-color .9s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
     D.body.appendChild(ov);
     var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, vw = ov.offsetWidth, vh = ov.offsetHeight;
-    var r = plant ? plant.getBoundingClientRect() : null;
-    var sx = r ? (r.left + r.width / 2 - o.left) / z : vw / 2, sy = r ? (r.top + r.height * 0.62 - o.top) / z : vh * 0.6;
+    if (plant) plant.style.animation = 'none';  /* 흔들림을 멈춰야 마지막 그림과 정확히 겹침 */
+    var r = plant ? plant.getBoundingClientRect() : null, S = r && r.width ? r.width / z : vw * .7;
+    var L = r && r.width ? (r.left - o.left) / z : (vw - S) / 2, Y = r && r.width ? (r.top - o.top) / z : vh * .36;
     if (plant) plant.style.opacity = '0';
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var mk = function (css) { var e = D.createElement('i'); e.style.cssText = 'position:absolute;display:block;' + css; ov.appendChild(e); return e; };
-    var cap = D.createElement('div');
-    cap.style.cssText = 'position:absolute;left:24px;right:24px;top:30%;text-align:center;color:#FFF6DC;font-size:20px;font-weight:700;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.45);opacity:0;transition:opacity .8s ease;word-break:keep-all';
-    ov.appendChild(cap);
-    var say = function (t) { cap.style.opacity = '0'; setTimeout(function () { cap.textContent = t; cap.style.opacity = '1'; }, 350); };
-    setTimeout(function () { ov.style.background = 'rgba(20,22,48,.62)'; }, 30);
-    var L1 = KO ? '한글을 아끼고 바르게 쓰는 마음들이 하나둘 모였어요.' : 'Se juntaron los corazones que cuidan el hangul.';
-    var L2 = KO ? '그 마음이 빛이 되어, 한글 나라에 작은 씨앗으로 내려왔어요.' : 'Se volvieron luz y bajaron a Hangulandia como una semilla.';
-    if (reduce) { say(L1); setTimeout(function () { say(L2); if (plant) plant.style.opacity = '1'; }, 2200); setTimeout(end, 5000); }
-    else {
-      setTimeout(function () { say(L1); }, 500);
-      var cx = sx, cy = Math.max(70, vh * 0.16), N = 22;
-      for (var k = 0; k < N; k++) (function (k) {
-        var x0 = Math.random() * vw, y0 = vh * (0.25 + Math.random() * 0.55), s = 4 + Math.random() * 6;
-        var p = mk('left:0;top:0;width:' + s + 'px;height:' + s + 'px;border-radius:50%;background:#FFF3B8;box-shadow:0 0 10px 3px rgba(255,226,140,.85);opacity:0');
-        p.animate([{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.4)', opacity: 0 }, { transform: 'translate(' + x0 + 'px,' + (y0 - 30) + 'px) scale(1)', opacity: 1, offset: .25 }, { transform: 'translate(' + (x0 + (cx - x0) * 0.5) + 'px,' + (y0 - 60 + (cy - y0) * 0.5) + 'px) scale(1)', opacity: 1, offset: .6 }, { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(.6)', opacity: .9 }], { duration: 2600, delay: 300 + k * 70, easing: 'ease-in-out', fill: 'forwards' });
-      })(k);
-      var orb = mk('left:' + (cx - 30) + 'px;top:' + (cy - 30) + 'px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#FFFDF0 0,#FFE9A0 35%,rgba(255,226,140,0) 70%);opacity:0');
-      orb.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.3)', offset: .6 }, { opacity: 1, transform: 'scale(1)' }], { duration: 900, delay: 3000, fill: 'forwards' });
-      var beam = mk('left:' + (cx - 14) + 'px;top:' + cy + 'px;width:28px;height:' + Math.max(10, sy - cy) + 'px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,253,235,.95),rgba(255,233,160,.85) 70%,rgba(255,233,160,0));border-radius:14px;filter:blur(1px);opacity:0');
-      beam.animate([{ opacity: 0, transform: 'scaleY(0)' }, { opacity: 1, transform: 'scaleY(1)', offset: .5 }, { opacity: .9, transform: 'scaleY(1)' }, { opacity: 0, transform: 'scaleY(1) scaleX(.2)' }], { duration: 2000, delay: 3900, easing: 'ease-out', fill: 'forwards' });
-      setTimeout(function () { orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }); }, 4300);
-      var flash = mk('left:' + (sx - 90) + 'px;top:' + (sy - 90) + 'px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95) 0,rgba(255,232,150,.5) 40%,rgba(255,232,150,0) 70%);opacity:0');
-      flash.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)', offset: .35 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 1400, delay: 4700, fill: 'forwards' });
-      setTimeout(function () { say(L2); if (plant) { plant.style.transition = 'opacity .6s ease'; plant.style.opacity = '1'; try { plant.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.08)', offset: .6 }, { transform: 'scale(1)' }], { duration: 700, easing: 'ease-out' }); } catch (e) {} } }, 5000);
-      setTimeout(function () { ov.style.background = 'rgba(20,22,48,0)'; }, 7600);
-      setTimeout(end, 8600);
-    }
-    function end() { try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; } if (done) done(); }
+    var at = function (ms, f) { T.push(setTimeout(function () { if (!over) f(); }, ms)); };
+    var img = function (n, w, x, y, css) { var e = D.createElement('img'); e.alt = ''; e.src = /[\/:]/.test(n) ? n : 'media/pl-' + n + '.webp'; e.style.cssText = 'position:absolute;display:block;width:' + w + 'px;height:auto;left:' + x + 'px;top:' + y + 'px;pointer-events:none;will-change:transform,opacity;' + (css || ''); ov.appendChild(e); return e; };
+    var go = function (e, fr, ms, op) { try { return e.animate(fr, Object.assign({ duration: ms, fill: 'both', easing: 'ease-in-out' }, op || {})); } catch (x) { return null; } };
+    /* 흙 자리: 원래 식물 그림과 같은 칸에 한 장씩 바꿔 끼움 */
+    var cur = null, put = function (n, how) { var e = img(n, S, L, Y, 'transform-origin:50% 94%;z-index:3;'), old = cur; cur = e;
+      if (how === 'pop') go(e, [{ transform: 'scale(1.08,.86)' }, { transform: 'scale(.94,1.1)', offset: .4 }, { transform: 'scale(1.03,.97)', offset: .72 }, { transform: 'none' }], 520, { easing: 'ease-out' });
+      else if (how === 'rise') go(e, [{ opacity: 0, transform: 'translateY(14px) scale(.9)' }, { opacity: 1, transform: 'none' }], 600, { easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+      else if (how === 'hop') go(e, [{ transform: 'scale(1.1,.84)' }, { transform: 'translateY(' + (-S * .07) + 'px) scale(.95,1.08)', offset: .4 }, { transform: 'scale(1.06,.93)', offset: .75 }, { transform: 'none' }], 680, { easing: 'ease-out' });
+      if (old) setTimeout(function () { old.remove(); }, 40); return e; };
+    var box = D.createElement('div');
+    box.style.cssText = 'position:absolute;z-index:6;left:28px;right:28px;top:' + Math.min(vh - 150, Y + S * 1.02) + 'px;min-height:72px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px 18px;border-radius:20px;background:#FFFBF3;color:#3F3129;text-align:center;font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease';
+    box.setAttribute('role', 'status'); ov.appendChild(box);
+    var tx = D.createElement('span'); tx.style.cssText = 'transition:opacity .3s ease'; box.appendChild(tx);
+    var say = function (k, e) { tx.style.opacity = '0'; setTimeout(function () { tx.textContent = KO ? k : e; tx.style.opacity = '1'; box.style.opacity = '1'; box.style.transform = 'none'; }, 220); };
+    var sfx = function (n) { try { W.parent && W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} };
+    var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; if (plant) { plant.style.transition = ''; plant.style.opacity = '1'; } }); at(ms + 850, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
+    var K = { S: S, L: L, Y: Y, vw: vw, vh: vh, cx: L + S / 2, gy: Y + S * .8, at: at, img: img, go: go, put: put, say: say, sfx: sfx, end: end, last: function (how) { put(plant && plant.src ? plant.src : 'seed2', how || 'hop'); }, wob: function () { if (cur) go(cur, [{ transform: 'none' }, { transform: 'rotate(-1.6deg)' }, { transform: 'rotate(1.6deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], 480); } };
+    var started = false, start = function () { if (started) return; started = true; ov.style.backgroundColor = tint; run(K); };
+    if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) { run = function (k) { k.last(''); k.say.apply(null, names.t); k.end(4200); }; start(); return; }
+    /* 그림이 다 온 뒤에 시작(늦으면 2.5초 뒤 그냥 시작) */
+    var n = names.i.length; names.i.forEach(function (x) { var im = new Image(); im.onload = im.onerror = function () { if (--n <= 0) start(); }; im.src = 'media/pl-' + x + '.webp'; }); setTimeout(start, 2500);
   }
-  /* 레벨이 오를 때: 새싹 = 봄비, 꽃잎 = 꽃바람 (12/22 사장님 확정) */
+  function lightSeed(plant, done) {
+    var t2 = ['그 마음이 빛이 되어, 한글 나라에 작은 씨앗으로 내려왔어요.', 'Se volvieron luz y bajaron a Hangulandia como una semilla.'];
+    plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
+      var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
+      k.at(150, function () { k.put('soil', 'rise'); });
+      k.at(500, function () { k.say('한글을 아끼고 바르게 쓰는 마음들이 하나둘 모였어요.', 'Se juntaron los corazones que cuidan el hangul.'); });
+      for (var q = 0; q < 12; q++) (function (q) { var a = q / 12 * 6.283 + .3, w = 16 + (q % 4) * 6, R = Math.max(k.vw, 320) * (.52 + (q % 3) * .08), x0 = Math.cos(a) * R, y0 = Math.sin(a) * R * .8, e = k.img('star', w, cx - w / 2, ty - w / 2, 'opacity:0;');
+        k.go(e, [{ opacity: 0, transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0) scale(.4)' }, { opacity: 1, transform: 'translate(' + (x0 * .82 - y0 * .16) + 'px,' + (y0 * .82 + x0 * .1) + 'px) rotate(80deg) scale(1)', offset: .25 }, { opacity: 1, transform: 'translate(' + (x0 * .38 - y0 * .22) + 'px,' + (y0 * .38 + x0 * .2) + 'px) rotate(220deg) scale(1)', offset: .68 }, { opacity: 0, transform: 'translate(0,0) rotate(360deg) scale(.5)' }], 2300, { delay: 700 + q * 95 }); })(q);
+      var g = D.createElement('i'); g.style.cssText = 'position:absolute;left:' + (cx - B * 1.3) + 'px;top:' + (ty - B * 1.3) + 'px;width:' + B * 2.6 + 'px;height:' + B * 2.6 + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,160,.75),rgba(255,226,140,0) 66%);opacity:0;z-index:3'; D.getElementById('hl-seed').appendChild(g);
+      var st = k.img('star', B, cx - B / 2, ty - B / 2, 'opacity:0;z-index:4;');
+      var dy = k.gy - ty - S * .04;
+      k.at(2700, function () { k.sfx('swish'); k.go(st, [{ opacity: 0, transform: 'scale(.1) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(8deg)', offset: .6 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], 700, { easing: 'ease-out' }); k.go(g, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }], 800); });
+      k.at(3900, function () { var f = [], m = 10; for (var i = 0; i <= m; i++) { var u = i / m, e = u * u * .55 + u * .45; f.push({ opacity: 1, transform: 'translate(' + Math.sin(u * 6.283) * S * .11 * (1 - u * .6) + 'px,' + dy * e + 'px) rotate(' + Math.sin(u * 6.283) * 14 + 'deg) scale(' + (1 - u * .42) + ')' }); } k.go(st, f, 1900, { easing: 'linear' }); k.go(g, f.map(function (x) { return { opacity: .9, transform: x.transform }; }), 1900, { easing: 'linear' }); });
+      k.at(5780, function () { k.sfx('land'); st.remove(); k.go(g, [{ opacity: 1, transform: 'translate(0,' + dy + 'px) scale(.6)' }, { opacity: 0, transform: 'translate(0,' + dy + 'px) scale(1.7)' }], 800); k.put('seed1', 'pop');
+        for (var i = 0; i < 8; i++) { var a = Math.PI + (i + .5) / 8 * Math.PI, e = k.img('star', 18, cx - 9, k.gy - 18, 'z-index:4;'); k.go(e, [{ opacity: 1, transform: 'scale(.4)' }, { opacity: 1, transform: 'translate(' + Math.cos(a) * S * .34 + 'px,' + Math.sin(a) * S * .3 + 'px) scale(1) rotate(120deg)', offset: .6 }, { opacity: 0, transform: 'translate(' + Math.cos(a) * S * .42 + 'px,' + Math.sin(a) * S * .16 + 'px) scale(.5) rotate(200deg)' }], 900, { easing: 'ease-out' }); } });
+      k.at(6000, function () { k.say(t2[0], t2[1]); });
+      k.at(7000, k.wob); k.at(7500, function () { k.put('seed2', 'pop'); }); k.at(8500, function () { k.sfx('chirp'); k.last('hop'); });
+      k.end(9900);
+    }, done);
+  }
+  /* 레벨이 오를 때: 새싹 = 봄비, 꽃잎 = 꽃바람 (12/22 사장님 확정, 12/24 그림으로 다시) */
   function levelGift(kind, plant, done) {
-    var KO = ko();
-    var ov = D.createElement('div'); ov.id = 'hl-seed';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:rgba(30,40,60,0);transition:background 1s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
-    D.body.appendChild(ov);
-    var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, vw = ov.offsetWidth, vh = ov.offsetHeight;
-    var r = plant ? plant.getBoundingClientRect() : null, S = r ? r.width / z : vw * .6;
-    var sx = r ? (r.left + r.width / 2 - o.left) / z : vw / 2, sy = r ? (r.top + r.height * 0.6 - o.top) / z : vh * 0.6;
-    if (plant) plant.style.opacity = '0';
-    var mk = function (css) { var e = D.createElement('i'); e.style.cssText = 'position:absolute;display:block;' + css; ov.appendChild(e); return e; };
-    var cap = D.createElement('div');
-    cap.style.cssText = 'position:absolute;left:24px;right:24px;top:30%;text-align:center;color:#FFF6DC;font-size:20px;font-weight:700;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.45);opacity:0;transition:opacity .8s ease;word-break:keep-all';
-    ov.appendChild(cap);
-    var say = function (t) { cap.style.opacity = '0'; setTimeout(function () { cap.textContent = t; cap.style.opacity = '1'; }, 350); };
-    setTimeout(function () { ov.style.background = kind === 'rain' ? 'rgba(40,52,78,.5)' : 'rgba(70,40,70,.38)'; }, 30);
-    var reveal = function () { if (!plant) return; plant.style.transition = 'opacity .6s ease'; plant.style.opacity = '1'; try { plant.animate([{ transform: 'scale(.2) translateY(30px)', filter: 'brightness(1.8)' }, { transform: 'scale(1.1)', filter: 'brightness(1.3)', offset: .6 }, { transform: 'none', filter: 'none' }], { duration: 1100, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {} };
-    var flash = function (t) { var f = mk('left:' + (sx - S * .55) + 'px;top:' + (sy - S * .55) + 'px;width:' + (S * 1.1) + 'px;height:' + (S * 1.1) + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95) 0,rgba(255,232,150,.5) 40%,rgba(255,232,150,0) 70%);opacity:0'); f.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)', offset: .35 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 1500, delay: t, fill: 'forwards' }); };
+    var t2;
     if (kind === 'rain') {
-      say(KO ? '산 위로 구름이 몰려와요.' : 'Las nubes llegan sobre la montaña.');
-      for (var c = 0; c < 4; c++) { var cl = mk('left:' + (sx - S * .5 + c * S * .25) + 'px;top:' + (sy - S * 1.1) + 'px;width:' + (S * .5) + 'px;height:' + (S * .22) + 'px;border-radius:999px;background:#F2F6FB;box-shadow:0 6px 0 rgba(160,180,210,.6);opacity:0'); cl.animate([{ opacity: 0, transform: 'translateX(' + (c < 2 ? -120 : 120) + 'px)' }, { opacity: .95, transform: 'none' }], { duration: 1400, delay: 300 + c * 150, easing: 'ease-out', fill: 'forwards' }); }
-      for (var k = 0; k < 26; k++) (function (k) { var x = sx - S * .5 + Math.random() * S, d = mk('left:' + x + 'px;top:' + (sy - S * .95) + 'px;width:3px;height:12px;border-radius:3px;background:rgba(170,210,240,.85);opacity:0'); d.animate([{ opacity: 0, transform: 'translateY(0)' }, { opacity: 1, transform: 'translateY(' + (S * .4) + 'px)', offset: .5 }, { opacity: 0, transform: 'translateY(' + (S * .9) + 'px)' }], { duration: 800, delay: 1700 + (k % 13) * 120, iterations: 2 }); })(k);
-      var big = mk('left:' + (sx - 9) + 'px;top:' + (sy - S * .95) + 'px;width:18px;height:26px;border-radius:50% 50% 50% 50% / 62% 62% 40% 40%;background:radial-gradient(circle at 40% 35%,#FFFFFF,#BFE6FF 60%,#8CCBF0);box-shadow:0 0 14px 5px rgba(200,235,255,.9);opacity:0');
-      big.animate([{ opacity: 0, transform: 'translateY(0) scale(.5)' }, { opacity: 1, transform: 'translateY(0) scale(1)', offset: .2 }, { opacity: 1, transform: 'translateY(' + (S * .92) + 'px) scale(1)', offset: .9 }, { opacity: 0, transform: 'translateY(' + (S * .95) + 'px) scale(2,.3)' }], { duration: 1600, delay: 3600, easing: 'ease-in', fill: 'forwards' });
-      for (var j = 0; j < 8; j++) (function (j) { var a = Math.PI + (j / 7) * Math.PI, sp = mk('left:' + (sx - 4) + 'px;top:' + (sy - 4) + 'px;width:8px;height:8px;border-radius:50%;background:#BFE6FF;opacity:0'); sp.animate([{ opacity: 0, transform: 'translate(0,0)' }, { opacity: 1, transform: 'translate(' + (Math.cos(a) * 30) + 'px,' + (Math.sin(a) * 26) + 'px)', offset: .5 }, { opacity: 0, transform: 'translate(' + (Math.cos(a) * 46) + 'px,' + (Math.sin(a) * 10) + 'px)' }], { duration: 700, delay: 5150, fill: 'forwards' }); })(j);
-      flash(5200); setTimeout(function () { say(KO ? '따뜻한 봄비가 씨앗을 깨웠어요. 이제 새싹이 되었어요!' : 'La lluvia de primavera despertó la semilla. ¡Ahora es un brote!'); reveal(); }, 5300);
-    } else {
-      say(KO ? '하늘에서 꽃바람이 불어와요.' : 'Sopla un viento de flores desde el cielo.');
-      var C = ['#F9C9D6', '#FBD9E2', '#FFE3A8', '#F6B8C8', '#FFFFFF'];
-      for (var k2 = 0; k2 < 30; k2++) (function (k) { var a0 = Math.random() * 6.28, R0 = S * (1.2 + Math.random() * .6), p = mk('left:' + (sx - 7) + 'px;top:' + (sy - 5) + 'px;width:14px;height:10px;border-radius:70% 0 70% 0;background:' + C[k % C.length] + ';box-shadow:0 0 4px rgba(255,255,255,.7);opacity:0'); var fr = []; for (var t = 0; t <= 6; t++) { var f = t / 6, rr = R0 * (1 - f) + 6, ang = a0 + f * 5.5; fr.push({ transform: 'translate(' + (Math.cos(ang) * rr) + 'px,' + (Math.sin(ang) * rr * .6 - (1 - f) * S * .7) + 'px) rotate(' + (f * 540) + 'deg)', opacity: t === 0 ? 0 : (t === 6 ? 0 : 1) }); } p.animate(fr, { duration: 3200, delay: 400 + k * 70, easing: 'ease-in-out', fill: 'forwards' }); })(k2);
-      var bud = mk('left:' + (sx - 18) + 'px;top:' + (sy - 22) + 'px;width:36px;height:44px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 45% 35%,#FFF0F4,#F6B8C8 60%,#E98AA6);box-shadow:0 0 18px 6px rgba(255,210,225,.8);opacity:0');
-      bud.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)', offset: .5 }, { opacity: 1, transform: 'scale(1.15,.9)', offset: .8 }, { opacity: 0, transform: 'scale(2.2)' }], { duration: 1800, delay: 3800, fill: 'forwards' });
-      flash(5300); setTimeout(function () { say(KO ? '꽃바람이 꽃씨를 데려왔어요. 이제 꽃을 피워 봐요!' : 'El viento de flores trajo una semilla. ¡Ahora hazla florecer!'); reveal(); }, 5400);
+      t2 = ['따뜻한 봄비가 씨앗을 깨웠어요. 이제 새싹이 되었어요!', 'La lluvia de primavera despertó la semilla. ¡Ahora es un brote!'];
+      plantStage(plant, 'rgba(52,70,104,.5)', { i: ['soil-s', 'cloud1', 'cloud2', 'drop', 'splash', 'spr1', 'spr2', 'spr3'], t: t2 }, function (k) {
+        var S = k.S, cx = k.cx, w = S * .7, top = Math.max(128, k.Y - S * .28), land = k.Y + S * .84;
+        k.at(150, function () { k.put('soil-s', 'rise'); });
+        k.at(450, function () { k.say('산 위로 비구름이 놀러 왔어요.', 'Una nube de lluvia vino de visita.'); });
+        var sm = k.img('cloud1', w * .5, cx + S * .2, top - w * .16, 'opacity:0;z-index:3;');
+        k.go(sm, [{ opacity: 0, transform: 'translateX(' + k.vw * .5 + 'px) scaleX(-1)' }, { opacity: .95, transform: 'translateX(0) scaleX(-1)' }], 1900, { delay: 500, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        var c1 = k.img('cloud1', w, cx - w / 2, top, 'opacity:0;z-index:4;transform-origin:50% 60%;'), c2 = k.img('cloud2', w, cx - w / 2, top, 'opacity:0;z-index:4;transform-origin:50% 60%;');
+        k.go(c1, [{ opacity: 0, transform: 'translateX(' + -k.vw * .8 + 'px)' }, { opacity: 1, transform: 'translateX(10px)', offset: .8 }, { opacity: 1, transform: 'none' }], 1700, { delay: 350, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        k.at(2350, function () { c1.style.visibility = 'hidden'; c2.style.opacity = '1'; k.sfx('swish'); k.go(c2, [{ transform: 'none' }, { transform: 'scale(1.09,.86)', offset: .3 }, { transform: 'scale(.96,1.07)', offset: .65 }, { transform: 'none' }], 620, { iterations: 4 }); });
+        for (var q = 0; q < 40; q++) (function (q) { var dw = 16 + (q % 4) * 4, x = cx + ((q * 17 % 40) / 39 - .5) * S * .56, y0 = top + w * .6, t0 = 2500 + q * 66, h = land - y0 - dw;
+          var e = k.img('drop', dw, x - dw / 2, y0, 'opacity:0;z-index:3;'); k.go(e, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'translateY(' + h * .12 + 'px) scale(1)', offset: .2 }, { opacity: 1, transform: 'translateY(' + h + 'px) scale(.96,1.08)' }], 620, { delay: t0, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'backwards' });
+          var sp = k.img('splash', 26, x - 13, land - 24, 'opacity:0;z-index:5;transform-origin:50% 100%;'); k.go(sp, [{ opacity: 0, transform: 'scale(.3,.2)' }, { opacity: 1, transform: 'scale(1)', offset: .45 }, { opacity: 0, transform: 'scale(1.2,.6)' }], 380, { delay: t0 + 600, easing: 'ease-out' }); })(q);
+        k.at(4700, k.wob); k.at(5150, k.wob);
+        k.at(5000, function () { c2.remove(); c1.style.visibility = ''; });
+        k.at(5650, function () { k.sfx('pop'); k.put('spr1', 'pop'); }); k.at(5800, function () { k.say(t2[0], t2[1]); });
+        k.at(6550, function () { k.put('spr2', 'pop'); }); k.at(7450, function () { k.sfx('pop'); k.put('spr3', 'hop'); }); k.at(8600, function () { k.last('pop'); });
+        k.at(7300, function () { k.go(c1, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -k.vw * .7 + 'px)' }], 1900); k.go(sm, [{ opacity: .95, transform: 'scaleX(-1)' }, { opacity: 0, transform: 'translateX(' + k.vw * .5 + 'px) scaleX(-1)' }], 1700); });
+        k.end(9900);
+      }, done);
+      return;
     }
-    setTimeout(function () { ov.style.background = 'rgba(0,0,0,0)'; }, 7800);
-    setTimeout(function () { try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; } if (done) done(); }, 8800);
+    t2 = ['꽃바람이 꽃씨를 데려왔어요. 이제 꽃을 피워 봐요!', 'El viento de flores trajo una semilla. ¡Ahora hazla florecer!'];
+    plantStage(plant, 'rgba(96,58,92,.42)', { i: ['soil', 'wind', 'para', 'petal1', 'petal2', 'petal3', 'petal4', 'petal5', 'seed2'], t: t2 }, function (k) {
+      var S = k.S, cx = k.cx, w = S * .5, h = w * 337 / 300, top = Math.max(120, k.Y - S * .35), endY = k.gy - h * .86;
+      k.at(150, function () { k.put('soil', 'rise'); });
+      k.at(450, function () { k.say('하늘에서 꽃바람이 불어와요.', 'Sopla un viento de flores desde el cielo.'); });
+      [[.62, .02, 500, 1], [.44, .42, 1500, 1], [.5, .2, 3000, .9]].forEach(function (v) { var ww = S * v[0], e = k.img('wind', ww, 0, top + S * v[1], 'opacity:0;z-index:2;'); k.go(e, [{ opacity: 0, transform: 'translateX(' + -ww + 'px)' }, { opacity: v[3], transform: 'translate(' + k.vw * .22 + 'px,-10px)', offset: .35 }, { opacity: v[3], transform: 'translate(' + k.vw * .5 + 'px,8px)', offset: .65 }, { opacity: 0, transform: 'translate(' + (k.vw + 20) + 'px,-14px)' }], 2600, { delay: v[2], easing: 'linear' }); });
+      for (var q = 0; q < 22; q++) (function (q) { var pw = 13 + (q % 4) * 4, y = top - 20 + (q * 37 % 100) / 100 * S * 1.15, e = k.img('petal' + (q % 5 + 1), pw, 0, y, 'opacity:0;z-index:' + (q % 3 ? 2 : 5) + ';'), f = [], m = 8, am = 14 + q % 5 * 6; for (var i = 0; i <= m; i++) { var u = i / m; f.push({ opacity: i === 0 || i === m ? 0 : 1, transform: 'translate(' + (-30 + u * (k.vw + 60)) + 'px,' + (Math.sin(u * 7 + q) * am + u * 60) + 'px) rotate(' + (q * 40 + u * 420) + 'deg)' }); } k.go(e, f, 2700 + q % 4 * 300, { delay: 500 + q * 210, easing: 'linear' }); })(q);
+      var pa = k.img('para', w, cx - w / 2, 0, 'opacity:0;z-index:4;transform-origin:50% 20%;'), fr = [], m2 = 14; for (var i = 0; i <= m2; i++) { var u = i / m2; fr.push({ opacity: i ? 1 : 0, transform: 'translate(' + ((1 - u) * k.vw * .42 + Math.sin(u * 9) * S * .1 * (1 - u)) + 'px,' + (-h * .4 + (endY + h * .4) * u) + 'px) rotate(' + Math.cos(u * 9) * 13 * (1 - u) + 'deg)' }); }
+      k.at(1500, function () { k.go(pa, fr, 3700, { easing: 'cubic-bezier(.3,.3,.5,1)' }); });
+      k.at(5250, function () { k.sfx('land'); pa.style.clipPath = 'inset(0 0 40% 0)'; k.go(pa, [{ opacity: 1, transform: 'translateY(' + endY + 'px)' }, { opacity: 1, transform: 'translate(' + S * .12 + 'px,' + (endY - S * .4) + 'px) rotate(10deg)', offset: .55 }, { opacity: 0, transform: 'translate(' + S * .5 + 'px,' + (endY - S * .95) + 'px) rotate(26deg)' }], 1900, { easing: 'ease-in' }); k.put('seed2', 'pop'); });
+      k.at(5500, function () { k.say(t2[0], t2[1]); });
+      k.at(6250, k.wob); k.at(6900, function () { k.sfx('chirp'); k.last('hop'); });
+      k.end(8900);
+    }, done);
   }
   /* 마을 토순이: 카드 옆에서 걸어 나와 제자리에 섬 */
   function walkIn(el, delay, fromRight) {
