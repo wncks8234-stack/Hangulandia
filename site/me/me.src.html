@@ -2200,10 +2200,10 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .ax-st3 .ax-tune.in .tn-wrap{grid-template-columns:1fr;gap:18px}.ax-st3 .ax-tune.in .tn-pad{width:min(100%,300px);justify-self:center}
 .ax-st3 .ax-hero{grid-template-columns:minmax(300px,38%) 1fr}
 }
-/* AI를 좌우로 끌면 360도 돌고(놓으면 관성으로 돌다 앞으로 멈춤), 마우스를 올리면 살짝 기울어요 */
+/* AI를 좌우로 끌면 구슬처럼 360도 굴러요(모양은 늘 동그라미). 마우스를 올리면 빛만 따라와요 */
 .ax-orb.big{perspective:520px;cursor:grab;touch-action:pan-y}.ax-orbw{cursor:grab;touch-action:pan-y}.ax-orbw::before,.ax-orbw::after{pointer-events:none}.ax-orb.big.drag{cursor:grabbing}
-.ax-orb.big img{scale:var(--sx,1) 1;rotate:x var(--rx,0deg);transition:scale .5s cubic-bezier(.2,.8,.3,1),rotate .5s cubic-bezier(.2,.8,.3,1)} /* transform은 떠다니는 애니메이션이 쓰므로 scale · rotate 따로 */
-.ax-orb.big.drag img,.ax-orb.big.spin img{transition:none}
+
+.ax-orb.big.drag img,.ax-orb.big.spin img{animation-play-state:paused}
 .ax-orb.big::after{content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--hx,35%) var(--hy,30%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light;transition:background-position .4s}
 
 /* 2026-12-25 질문하기 = 율미와 대화(누르기만) */
@@ -2724,21 +2724,45 @@ var YLAIM=(function(){
 try{window.YLAIM=YLAIM;}catch(e){}
 /* 미리보기(demo)에서만: 화면 점검용 */if(DEMO)window.__ylt=function(c){return eval(c);};
 
-/* 2026-12-25 율미: AI 구슬 360도 돌리기 */
+/* 2026-12-25 율미: AI 구슬 360도 돌리기 — 찌그러지지 않는 진짜 구슬처럼. 끄는 동안은 캔버스가 그림을 공 표면에 감아 세로축으로 굴려요(앞면 = 원래 그림, 뒷면 = 같은 그림). 멈추면 원래 그림으로 돌아가요 */
 (function(){var D=null,raf=0;
   function el(e){if(!e.target.closest)return null;var o=e.target.closest('.ax-orb.big');if(o)return o;var w=e.target.closest('.ax-orbw');return w?w.querySelector('.ax-orb.big'):null;}
-  /* 2026-12-25 율미: 끌면 좌우로 360도 도는 회전(세로축). 빛 자리는 도는 각도를 따라가요 */
-  function set(o,rx,ry,rz){o.style.setProperty('--rx',rx.toFixed(1)+'deg');o.style.setProperty('--ry',ry.toFixed(1)+'deg');o.style.setProperty('--rz',(rz||0).toFixed(1)+'deg');var sn=Math.sin(ry*Math.PI/180),cs=Math.cos(ry*Math.PI/180);o.style.setProperty('--hx',(50-sn*30)+'%');o.style.setProperty('--hy',(45+rx*0.9)+'%');o.style.setProperty('--sh',(0.5-Math.abs(cs)*0.5).toFixed(3));var sx=Math.max(.6,Math.abs(cs))*(cs<0?-1:1);o.style.setProperty('--sx',sx.toFixed(3));}
   function red(){try{return matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(x){return false;}}
-  document.addEventListener('pointermove',function(e){if(red())return;if(D){var dx=e.clientX-D.x,dy=e.clientY-D.y;D.v=dx-D.lx;D.lx=dx;D.ry=D.ry0+dx*0.9;set(D.o,Math.max(-18,Math.min(18,-dy*0.2)),D.ry,0);return;}
-    var o=el(e);if(!o||e.pointerType!=='mouse')return;var r=o.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;set(o,-py*20,parseFloat(o.dataset.ry||0)+px*20,0);});
-  document.addEventListener('pointerleave',function(){},true);
-  document.addEventListener('mouseout',function(e){var o=el(e);if(o&&!D&&!o.contains(e.relatedTarget))set(o,0,parseFloat(o.dataset.ry||0),0);});
-  document.addEventListener('pointerdown',function(e){var o=el(e);if(!o||red())return;cancelAnimationFrame(raf);o.classList.add('drag');D={o:o,x:e.clientX,y:e.clientY,lx:0,v:0,ry0:parseFloat(o.dataset.ry||0),ry:parseFloat(o.dataset.ry||0)};try{o.setPointerCapture(e.pointerId);}catch(x){}});
-  function up(){if(!D)return;var o=D.o,ry=D.ry,v=D.v*0.9,dir=(ry-D.ry0)>=0?1:-1;o.classList.remove('drag');o.classList.add('spin');D=null;
-    var step=function(){v*=0.95;ry+=v;set(o,0,ry,0);if(Math.abs(v)>0.35){raf=requestAnimationFrame(step);}else{var t=(Math.abs(ry%360)<20||Math.abs(ry%360)>340)?Math.round(ry/360)*360:(dir>0?Math.ceil(ry/360):Math.floor(ry/360))*360;o.classList.remove('spin');o.dataset.ry=t;set(o,0,t,0);}};raf=requestAnimationFrame(step);}
+  function light(o,deg,rx){var sn=Math.sin(deg*Math.PI/180);o.style.setProperty('--hx',(50-sn*28)+'%');o.style.setProperty('--hy',(42+(rx||0))+'%');}
+  function sph(o){if(o._sp)return o._sp;var im=o.querySelector('img');if(!im||!im.complete||!im.naturalWidth)return null;
+    var r=im.getBoundingClientRect(),q=o.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    /* 그림 속 구슬 부분(투명 아닌 곳)만 찾아 그걸 공 표면으로 써요 */
+    var M=256,mc=document.createElement('canvas');mc.width=mc.height=M;var mx=mc.getContext('2d');mx.drawImage(im,0,0,M,M);var A;try{A=mx.getImageData(0,0,M,M).data;}catch(x){return null;}
+    var x0=M,y0=M,x1=0,y1=0;for(var yy=0;yy<M;yy++)for(var xx=0;xx<M;xx++)if(A[(yy*M+xx)*4+3]>60){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}
+    if(x1<=x0)return null;var cxm=(x0+x1+1)/2,cym=(y0+y1+1)/2,sd=Math.max(x1-x0+1,y1-y0+1),bx=cxm-sd/2,by=cym-sd/2,k=r.width/M,vw=sd*k;
+    var N=Math.max(60,Math.min(300,Math.round(vw*dpr)));
+    var tc=document.createElement('canvas');tc.width=tc.height=N;var tx=tc.getContext('2d');tx.drawImage(mc,bx,by,sd,sd,0,0,N,N);var T=tx.getImageData(0,0,N,N).data;
+    var cv=document.createElement('canvas');cv.width=cv.height=N;cv.className='ax-sph';cv.setAttribute('aria-hidden','true');
+    cv.style.cssText='position:absolute;left:'+(r.left-q.left+bx*k)+'px;top:'+(r.top-q.top+by*k)+'px;width:'+vw+'px;height:'+vw+'px;pointer-events:none;border-radius:50%;filter:saturate(.62) contrast(.9) brightness(1.06)';
+    o.appendChild(cv);var cx=cv.getContext('2d'),out=cx.createImageData(N,N),O=out.data,P=[];
+    for(var y=0;y<N;y++)for(var x=0;x<N;x++){var ux=(x+.5)/N*2-1,uy=(y+.5)/N*2-1,d=ux*ux+uy*uy;if(d<=1)P.push(x,y,ux,uy,Math.sqrt(1-d));}
+    o._sp={cv:cv,cx:cx,out:out,O:O,P:P,T:T,N:N,im:im};return o._sp;}
+  function draw(sp,deg){var t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),N=sp.N,P=sp.P,T=sp.T,O=sp.O,f=0.84+0.16*Math.abs(c),h=N/2,hf=h*f;O.fill(0); /* 옆을 볼 때는 테두리 빛이 늘어나지 않게 안쪽 그림을 써요 */
+    var sh=Math.abs(s)*0.22;
+    for(var k=0;k<P.length;k+=5){var ux=P[k+2],uy=P[k+3],z=P[k+4],xo=ux*c-z*s,zo=ux*s+z*c,w=Math.min(1,Math.max(0,0.5+zo*3)),ty=Math.min(N-1,Math.max(0,(uy*hf+h)|0)),row=ty*N;
+      var fa=(row+Math.min(N-1,Math.max(0,(xo*hf+h)|0)))*4,ba=(row+Math.min(N-1,Math.max(0,(-xo*hf+h)|0)))*4,b=(P[k+1]*N+P[k])*4,L=1-sh*(1-z);
+      O[b]=(T[fa]*w+T[ba]*(1-w))*L;O[b+1]=(T[fa+1]*w+T[ba+1]*(1-w))*L;O[b+2]=(T[fa+2]*w+T[ba+2]*(1-w))*L;O[b+3]=T[fa+3]*w+T[ba+3]*(1-w);}
+    sp.cx.putImageData(sp.out,0,0);}
+  function on(o,v){var sp=sph(o);if(!sp)return null;sp.cv.style.display=v?'block':'none';sp.im.style.visibility=v?'hidden':'';return sp;}
+  document.addEventListener('pointermove',function(e){if(red())return;
+    if(D){var dx=e.clientX-D.x;D.v=dx-D.lx;D.lx=dx;D.ry=D.ry0+dx*0.9;if(D.sp)draw(D.sp,D.ry);light(D.o,D.ry);return;}
+    var o=el(e);if(!o||e.pointerType!=='mouse')return;var r=o.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;light(o,px*40,py*16);});
+  document.addEventListener('mouseout',function(e){var o=el(e);if(o&&!D&&!o.contains(e.relatedTarget))light(o,0,0);});
+  document.addEventListener('pointerdown',function(e){var o=el(e);if(!o||red())return;cancelAnimationFrame(raf);o.classList.add('drag');
+    D={o:o,x:e.clientX,lx:0,v:0,ry0:0,ry:0,sp:on(o,true)};if(D.sp)draw(D.sp,0);try{o.setPointerCapture(e.pointerId);}catch(x){}});
+  function up(){if(!D)return;var o=D.o,sp=D.sp,ry=D.ry,v=D.v*0.9,dir=ry>=0?1:-1;o.classList.remove('drag');o.classList.add('spin');D=null;
+    var fin=function(){var m=((ry%360)+360)%360,t=(m<20||m>340)?Math.round(ry/360)*360:(dir>0?Math.ceil(ry/360):Math.floor(ry/360))*360,f=ry,t0=performance.now(),dur=Math.min(900,Math.abs(t-f)*4+200);
+      var ease=function(n){var k=Math.min(1,(n-t0)/dur),e2=1-Math.pow(1-k,3),a=f+(t-f)*e2;if(sp)draw(sp,a);light(o,a);if(k<1)raf=requestAnimationFrame(ease);else{o.classList.remove('spin');on(o,false);light(o,0);}};raf=requestAnimationFrame(ease);};
+    var step=function(){v*=0.95;ry+=v;if(sp)draw(sp,ry);light(o,ry);if(Math.abs(v)>0.6)raf=requestAnimationFrame(step);else fin();};raf=requestAnimationFrame(step);}
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  window.addEventListener('resize',function(){[].forEach.call(document.querySelectorAll('.ax-orb.big'),function(o){if(o._sp){o._sp.cv.remove();o._sp=null;}});});
 })();
+
 function vAI(){if(isPaid())tuneLoad();setTimeout(function(){var e=document.getElementById('axaim');if(e&&!e.innerHTML)YLAIM.mount(e);},0);
   var a=myAI(),p=plan(),pk=todayPick(),lv=curLevel(),b=baseMin(lv),ko=lang==='ko',dark=a.id==='ai_firefly';
   var mm=function(k,base){return Math.max(5,Math.round((base||b)*MULT[k]/5)*5);};
