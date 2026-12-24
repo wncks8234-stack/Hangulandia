@@ -22,7 +22,7 @@ function mergeV(k, a, b) { if (a == null) return b; if (b == null || a === b) re
 function stamp() { tick++; return '2026-12-13 07:00:' + String(tick).padStart(2, '0') + '.000001+00'; }
 function rpc(name, a) {
   if (DB.deleted) return { error: { message: 'not signed in' } };
-  if (name === 'get_my_state') return { data: { state: (DB.state || Object.keys(DB.items).length) ? Object.assign({}, DB.state || {}, DB.items) : null, state_at: DB.at, state_ts: DB.at, carrots: DB.carrots, cafe_coins: DB.cafe, paid: DB.paid, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
+  if (name === 'get_my_state') return { data: { state: (DB.state || Object.keys(DB.items).length) ? Object.assign({}, DB.state || {}, DB.items) : null, state_at: DB.at, state_ts: DB.at, carrots: DB.carrots, cafe_coins: DB.cafe, paid: DB.paid, app_level: DB.appLevel == null ? 2 : DB.appLevel, enrollments: [], config: {}, member_code: UID.slice(0, 8).toUpperCase() } };
   if (name === 'save_state_v2') {
     DB.v2++; DB.lastSet = a.p_set || {};
     const cur = DB.state, conflict = !!(DB.at && (!a.p_base_at || DB.at > a.p_base_at));
@@ -161,6 +161,18 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('device data cleared after delete', (await LS(B.p, 'yoolmi-wr-jaeum')) === null && (await LS(B.p, 'hl-sync-base')) === null);
   ok('no script errors on device B', B.p.__errs.length === 0, B.p.__errs.join(' | '));
   await B.c.close();
+
+  // D: 산 레벨까지만 (사장님 2026-12-24): 씨앗만 산 학생의 기록에 꽃잎이 있어도 씨앗으로, 새싹을 사면 상한만 올라감(레벨은 스스로 심을 때)
+  DB.deleted = false; DB.errors = []; DB.appLevel = 0; DB.state = Object.assign({}, DB.state || {}, { 'yoolmi-data-v': '7', 'yoolmi-level': '{"level":2,"place":2}', 'yoolmi-hw-SS-w1': '1' }); DB.at = new Date().toISOString();
+  const D2 = await device(Object.assign({}, BASE, { 'mock-session': '1' }));
+  await D2.p.goto('http://localhost:8791/Hangulandia/', { waitUntil: 'commit' }); await D2.p.waitForTimeout(9000);
+  const lv = async () => JSON.parse((await LS(D2.p, 'yoolmi-level')) || '{}').level | 0;
+  ok('level above what was bought goes back to the bought level', (await lv()) === 0 && (await LS(D2.p, 'yoolmi-app-max')) === '0', (await LS(D2.p, 'yoolmi-level')) + ' max=' + (await LS(D2.p, 'yoolmi-app-max')));
+  ok('study record of the closed level is kept', (await LS(D2.p, 'yoolmi-hw-SS-w1')) === '1');
+  DB.appLevel = 1; await D2.p.waitForTimeout(4200);
+  const got = await D2.p.evaluate(() => window.__hlAuth.recheck());
+  ok('buying the next level opens it at once (recheck)', got === 1 && (await LS(D2.p, 'yoolmi-app-max')) === '1' && (await lv()) === 0, 'got=' + got);
+  await D2.c.close(); DB.appLevel = null;
 
   // C: shell and screen from different releases -> one reload, then reported
   DB.deleted = false; DB.errors = []; verOverride = 'OLD-RELEASE';

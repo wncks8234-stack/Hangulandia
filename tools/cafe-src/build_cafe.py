@@ -425,7 +425,7 @@ function carrots(){try{return parseInt(LS.getItem('yoolmi-coins')||'0',10)||0}ca
 function setCarrots(v){try{LS.setItem('yoolmi-coins',String(Math.max(0,Math.round(v))))}catch(e){}}
 function giveCarrots(n){setCarrots(carrots()+n)}
 function appCls(){const g=k=>{try{return LS.getItem(k)}catch(e){return null}};let lv=0;try{const v=JSON.parse(g('yoolmi-level')||'null');if(v&&v.level>=0&&v.level<=2)lv=v.level}catch(e){}const c=lv+1; /* owner 2026-12-14: 반은 yoolmi-level (yoolmi-cls는 없는 키였음) */
- return Math.max(c,1+(g('yoolmi-grad-LH')==='1'?1:0)+(g('yoolmi-grad-SS')==='1'?1:0))}
+ return Math.min(1+(window.__apMax?window.__apMax():2),Math.max(c,1+(g('yoolmi-grad-LH')==='1'?1:0)+(g('yoolmi-grad-SS')==='1'?1:0)))/* 사장님 2026-12-24: 산 레벨까지만 */}
 const chunk=c=>String(c).replace(/^\+/,'');
 const joinCh=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
 const USED={};

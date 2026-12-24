@@ -127,16 +127,8 @@
         try {
           cw.YM = {
             resetApp: function () { return AUTH.resetApp().then(function () { return { ok: true }; }, function (e) { report('app reset: ' + (e && e.message), name); return { ok: false }; }); },
-            /* 2026-12-24 사장님: 앱 안에서는 계정 탈퇴 없이 앱 기록만 처음으로(reset_my_app_data). 로그인은 그대로 */
-    resetApp: function () {
-      if (!sb || !user) return Promise.reject(new Error('not signed in'));
-      return sb.rpc('reset_my_app_data').then(function (res) {
-        if (res.error) throw res.error;
-        applyState({}); ['hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); });
-        return res.data;
-      });
-    },
-    deleteAccount: function () { return AUTH.deleteAccount().then(function () { return { ok: true }; }, function (e) { report('delete: ' + (e && e.message), name); return { ok: false }; }); },
+            recheck: function () { return AUTH.recheck(); },
+            deleteAccount: function () { return AUTH.deleteAccount().then(function () { return { ok: true }; }, function (e) { report('delete: ' + (e && e.message), name); return { ok: false }; }); },
             logout: function () { AUTH.signOut(); },
             memberCode: function () { return AUTH.memberCode(); },
             account: function () { var u = AUTH.user(); if (!u) return null; var m = u.user_metadata || {}; return { email: u.email || '', name: m.full_name || m.name || '', pic: m.avatar_url || m.picture || '' }; },
@@ -158,7 +150,7 @@
      No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
      at most once per 20 s, plus when the app is hidden or closed (battery). */
   var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
-  var DEVICE = /^(yoolmi-(bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y))/;  /* per-device keys: never uploaded, never wiped by a server state */
   var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
@@ -204,13 +196,22 @@
   }
   /* class from the student's enrollment (LH/SS/GE): only remembered (yoolmi-enr-cls). The app level is NOT raised (owner 2026-12-24) */
   function applyClass(r) {
+    var ch = false;
     try {
-      var LV = { LH: 0, SS: 1, GE: 2 }, best = -1;
-      (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && LV[e['class']] != null) best = Math.max(best, LV[e['class']]); });
-      if (best < 0) return;
-      /* owner 2026-12-24 규칙: 앱은 누구나 씨앗 1-1부터. 산 레벨은 홈페이지 강의 · 교재만 열고, 앱 레벨은 올리지 않음 */
-      LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
+      var LV = { LH: 0, SS: 1, GE: 2 }, best = -1, today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && (!e.ends_on || e.ends_on >= today) && LV[e['class']] != null) best = Math.max(best, LV[e['class']]); });
+      if (best >= 0) LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
+      /* 사장님 2026-12-24 규칙: 앱은 누구나 씨앗 1-1부터, 산 레벨까지만. 레벨을 올리지는 않고, 산 레벨보다 높으면 낮춤(공부 기록은 그대로 — 다시 사면 이어서) */
+      if (typeof r.app_level === 'number') {
+        if (r.app_level >= 0) {
+          var m = Math.min(2, r.app_level);
+          if (LS.getItem('yoolmi-app-max') !== String(m)) { LS.setItem('yoolmi-app-max', String(m)); ch = true; }
+          var v = null; try { v = JSON.parse(LS.getItem('yoolmi-level') || 'null'); } catch (e) {}
+          if (v && ((+v.level || 0) > m || (+v.place || 0) > m)) { v.level = Math.min(+v.level || 0, m); v.place = Math.min(+v.place || 0, m); LS.setItem('yoolmi-level', JSON.stringify(v)); ch = true; }
+        } else LS.setItem('yoolmi-app-max', '0');
+      }
     } catch (e) {}
+    return ch;
   }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }
   function reloadFrame() { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
@@ -273,7 +274,7 @@
       changed = true;
     }
     if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
-    applyClass(r);
+    if (applyClass(r)) changed = true;
     if (changed && frameShown()) reloadFrame();
     flushErr();
   }
@@ -375,6 +376,22 @@
       if (!OK[fn]) return Promise.resolve({ state: 'error' });
       if (!sb || !user) return Promise.resolve({ state: 'login' });
       return sb.rpc(fn, args || {}).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
+    },
+    /* 2026-12-24 사장님: 앱 안에서는 계정 탈퇴 없이 앱 기록만 처음으로(reset_my_app_data). 로그인은 그대로 */
+    resetApp: function () {
+      if (!sb || !user) return Promise.reject(new Error('not signed in'));
+      return sb.rpc('reset_my_app_data').then(function (res) {
+        if (res.error) throw res.error;
+        var kp = {}; ['yoolmi-auth', 'yoolmi-paid', 'yoolmi-lang'].forEach(function (k) { kp[k] = LS.getItem(k); });  /* 로그인 · 이용권 표시는 남김(전엔 지워져 다시 로그인 화면이 나올 수 있었음) */
+        applyState({}); ['hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); });
+        Object.keys(kp).forEach(function (k) { if (kp[k] != null) LS.setItem(k, kp[k]); });
+        return res.data;
+      });
+    },
+    /* 사장님 2026-12-24: 홈페이지에서 레벨을 산 뒤 '다시 확인' — 서버에 바로 물어봄 */
+    recheck: function () {
+      if (!sb || !user) return Promise.reject(new Error('not signed in'));
+      return push(false).then(function () { return pull(); }).then(function () { return +(LS.getItem('yoolmi-app-max') || 0); });
     },
     deleteAccount: function () {
       if (!sb || !user) return Promise.reject(new Error('not signed in'));
