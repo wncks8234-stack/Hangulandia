@@ -1812,6 +1812,8 @@ body:has(.ntsb) .gs{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .eml-i i{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:var(--yel2);display:flex;align-items:center;justify-content:center}.eml-i i svg{width:13px;height:13px}
 .eml p{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.4}.eml small{display:block;font-size:13px;color:var(--mute);margin-bottom:16px}
 .eml-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px!important;font-weight:400!important}
+.bkfree,.wbfree{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;font-size:12px;color:var(--mute)}.bkfree svg,.wbfree svg{width:13px;height:13px;flex:none}
+html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 </style>
 </head>
 <body>
@@ -2426,7 +2428,7 @@ window.addEventListener('resize',function(){railShape();});
 function railSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RAILI[k]+'</svg>';}
 function navOpen(on){var d=document.documentElement;d.classList.toggle('mnav',!!on);var b=document.querySelector('.rail .rmenu');if(b)b.setAttribute('aria-expanded',on?'true':'false');}
 function railNav(route){var ai=-1,pop=route!==railNav._r;railNav._r=route;
-  var items=NAV.map(function(n,i){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons')||(route==='books'&&n[0]==='lessons');if(on)ai=i;return '<a class="'+(on?'on'+(pop?' pop':''):'')+'" href="#/'+n[0]+'" aria-label="'+esc(t(n[1]))+'"'+(on?' aria-current="page"':'')+'>'+railSvg(n[0])+'</a>';}).join('');
+  var items=NAV.map(function(n,i){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons')||(route==='books'&&n[0]==='lessons');if(on)ai=i;return '<a class="'+(on?'on'+(pop?' pop':''):'')+'" href="#/'+n[0]+'" aria-label="'+esc(navLbl(n[1]))+'"'+(on?' aria-current="page"':'')+'>'+railSvg(n[0])+'</a>';}).join('');
   var H=RAILH||320,W=56;
   setTimeout(railShape,0);
   return '<nav class="rail" aria-label="menu"><svg class="rbg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+railPath(W,H,ai<0?null:91+48*ai)+'"/></svg><button class="rmenu" data-act="mnav" aria-label="'+(lang==='ko'?'메뉴 열기':'Abrir menú')+'" aria-expanded="false">'+railSvg('menu')+'</button>'+items+'</nav>';}
@@ -2498,10 +2500,11 @@ function delGo(){var ko=lang==='ko';BM.busy=1;bmDraw();
     BM.busy=0;BM.done=r&&r.mode==='reset'?(ko?'공부 기록을 처음으로 돌렸어요. 계정과 회원권은 그대로예요. 잠시 뒤 다시 로그인 화면으로 가요.':'Tu progreso volvió a cero. Tu cuenta y tu acceso siguen igual. En un momento vuelves al inicio.'):(ko?'계정을 지웠어요. 그동안 함께해 줘서 고마워요.':'Borramos tu cuenta. Gracias por estudiar con nosotros.');bmDraw();
     setTimeout(function(){if(!DEMO)logout();},3000);
   }).catch(function(){BM.busy=0;BM.del=0;BM.err=0;BM.done=ko?'지금은 처리하지 못했어요. 잠시 뒤 다시 해 주거나 질문하기로 알려 주세요.':'No se pudo hacer ahora. Intenta más tarde o escríbenos en Preguntas.';bmDraw();});}
+function navLbl(k){return k==='study'&&S&&!isPaid()?lc('내 수업','Mi clase'):t(k);}
 function shell(route,inner){
   var lv=curLevel(),end=endOf(lv),m=mine();
-  var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+t(n[1])+'</a>';}).join('');
-  var tabs=[['home','home'],['lessons','study'],['ai','aiNav'],['more','more']].map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="'+(on?'on':'')+'" href="#/'+n[0]+'">'+(n[0]==='lessons'?'<span class="tlong">'+t(n[1])+'</span><span class="tshort">'+(lang==='ko'?'강의':'Clases')+'</span>':t(n[1]))+'</a>';}).join('');
+  var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+navLbl(n[1])+'</a>';}).join('');
+  var tabs=[['home','home'],['lessons','study'],['ai','aiNav'],['more','more']].map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="'+(on?'on':'')+'" href="#/'+n[0]+'">'+(n[0]==='lessons'?'<span class="tlong">'+navLbl(n[1])+'</span><span class="tshort">'+(lang==='ko'?'강의':'Clases')+'</span>':navLbl(n[1]))+'</a>';}).join('');
   var langs='<div class="lang"><button data-lang="ko" class="'+(lang==='ko'?'on':'')+'">한국어</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">Español</button></div>';
   return '<div class="app"><aside class="sb" aria-label="menu"><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a>'+
    '<nav>'+nav+'</nav><div class="ft">'+acctBlock(route,langs)+'</div></aside>'+
@@ -2693,7 +2696,7 @@ function vRoom(id){
   var lock=L.open?'':'<div class="msg">'+esc(t('lockedMsg',{l:lvName(L.level)}))+'<br><br><a class="pill" href="#/billing">'+t('buy')+'</a></div>';
   var wins={
     v:'<div class="player" id="player">'+cover(L,true)+lock+'</div>',
-    b:'<div class="bkpane" id="bkpane"><p class="bkmsg">…</p></div>'+(L.open&&L.pdf?'<button class="lk bkbig" data-pdf="'+esc(L.pdf)+'">'+t('viewDl')+'</button>':''),
+    b:'<div class="bkpane" id="bkpane"><p class="bkmsg">…</p></div>'+(L.open&&L.pdf?(isPaid()?'<button class="lk bkbig" data-pdf="'+esc(L.pdf)+'">'+t('viewDl')+'</button>':'<p class="bkfree">'+LOCKI+lc('맛보기에서는 화면으로만 볼 수 있어요 · 받기 · 인쇄는 레벨 회원','En la prueba solo se ve en pantalla · descargar e imprimir, con un nivel')+'</p>'):''),
     a:'<div class="dka">'+img('tosuni-wave','','')+'<b>'+(ko?'한글 나라':'Hangulandia')+'</b><p>'+(ko?'같은 구글 계정으로 앱에서 이어서 연습해요.':'Sigue practicando en la app con la misma cuenta de Google.')+'</p>'+'<a class="pill" href="#/app">'+(ko?'앱 받기 · 열기':'Descargar · abrir')+'</a>'+'</div>',
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>',
     w:'<div class="dkwd" id="dkwd"><p class="bkmsg">…</p></div>',
@@ -4005,7 +4008,7 @@ function wbWin(L){var ko=lang==='ko',c=L.level,o=WB.opt,bg=LV[c].c;
   var G=WB.d[c]||[],ids=wbWinGroups(L),W=wbWinWords(L),pg=Math.max(1,Math.ceil(W.length/(WB.lay==='tbl'?8:6)));
   var tg=function(k,lb){var on=WB.dr.opt[k];return '<button class="wbsw'+(on?' on':'')+'" data-wbo="'+k+'" aria-pressed="'+!!on+'"><i></i>'+lb+'</button>';};
   var h='<div class="wbtop"><div><b>'+esc(wbUnit(c,L.no))+' '+lc('단어','· palabras')+'</b><small>'+lc(W.length+'단어 · 약 '+pg+'쪽',W.length+' palabras · unas '+pg+' págs.')+'</small></div>'+
-    (WB.setOpen?'':'<button class="wbset" data-wbs="1">'+lc('보기 설정','Cambiar vista')+'</button><button class="pill" data-wbw="1"'+(W.length?'':' aria-disabled="true"')+'>'+lc('인쇄 · PDF','Imprimir')+'</button>')+'</div>';
+    (WB.setOpen?'':'<button class="wbset" data-wbs="1">'+lc('보기 설정','Cambiar vista')+'</button>'+(isPaid()?'<button class="pill" data-wbw="1"'+(W.length?'':' aria-disabled="true"')+'>'+lc('인쇄 · PDF','Imprimir')+'</button>':'<span class="wbfree">'+LOCKI+lc('인쇄는 레벨 회원','Imprimir: con un nivel')+'</span>'))+'</div>';
   if(WB.setOpen){var d=WB.dr,sw=null;ids.some(function(gi){sw=G[gi][5].filter(function(w){return w[4]&&w[7];})[0];return !!sw;});sw=sw||(G[ids[0]]||[0,0,0,0,0,[[]]])[5][0];
     return h+'<div class="wbopt"><p class="wbot">'+lc('이렇게 보여요','Así se verá')+'</p><ul class="wbcards wbsample">'+wbCard(sw,d.opt,bg)+'</ul>'+
       '<div class="wbsws">'+tg('img',lc('그림','Imagen'))+tg('es',lc('뜻','Significado'))+tg('rom',lc('발음','Pronunciación'))+tg('ex',lc('예문','Ejemplo'))+tg('tr',lc('따라 쓰기 칸','Casillas para escribir'))+'</div>'+
@@ -4127,6 +4130,7 @@ function route(){
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
   [40,400,1300].forEach(function(ms){setTimeout(railFit,ms);});
+  try{document.documentElement.classList.toggle('free',!isPaid());}catch(x){}
   if(parts[0]==='help')gsFlag('ask','1');setTimeout(gsMount,60);
 }
 document.addEventListener('click',function(e){
