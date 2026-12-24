@@ -2500,7 +2500,7 @@ function delGo(){var ko=lang==='ko';BM.busy=1;bmDraw();
     BM.busy=0;BM.done=r&&r.mode==='reset'?(ko?'공부 기록을 처음으로 돌렸어요. 계정과 회원권은 그대로예요. 잠시 뒤 다시 로그인 화면으로 가요.':'Tu progreso volvió a cero. Tu cuenta y tu acceso siguen igual. En un momento vuelves al inicio.'):(ko?'계정을 지웠어요. 그동안 함께해 줘서 고마워요.':'Borramos tu cuenta. Gracias por estudiar con nosotros.');bmDraw();
     setTimeout(function(){if(!DEMO)logout();},3000);
   }).catch(function(){BM.busy=0;BM.del=0;BM.err=0;BM.done=ko?'지금은 처리하지 못했어요. 잠시 뒤 다시 해 주거나 질문하기로 알려 주세요.':'No se pudo hacer ahora. Intenta más tarde o escríbenos en Preguntas.';bmDraw();});}
-function navLbl(k){return k==='study'&&S&&!isPaid()?lc('내 수업','Mi clase'):t(k);}
+function navLbl(k){return k==='study'?lc('내 수업','Mi clase'):t(k);} /* 2026-12-24 율미: 메뉴 이름은 모두 Mi clase */
 function shell(route,inner){
   var lv=curLevel(),end=endOf(lv),m=mine();
   var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+navLbl(n[1])+'</a>';}).join('');
