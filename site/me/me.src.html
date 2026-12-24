@@ -1024,6 +1024,9 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .ax-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 22px 24px;position:sticky;top:20px}
 .ax-orb{position:relative;width:128px;height:128px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fff 0,var(--a1) 70%);margin-bottom:8px;flex:none}
 .ax-orb img{width:72%;height:72%;object-fit:contain;position:relative;animation:axFloat 5s ease-in-out infinite}
+/* 2026-12-24: 새 AI 그림(640px) — 은은하게 숨 쉬는 빛 */
+.ax-orb img{animation:axFloat 5s ease-in-out infinite,aiGlow 4s ease-in-out infinite}@keyframes aiGlow{0%,100%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a2) 45%,transparent))}50%{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--a2) 75%,transparent))}}
+@media (prefers-reduced-motion:reduce){.ax-orb img{animation:none}}
 .ax-orb .ax-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--a2),transparent 60%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:axSpin 6s linear infinite;opacity:.9}
 .ax-orb.sm{width:48px;height:48px;margin:0}.ax-orb.sm .ax-ring{inset:-3px}
 .ax-nm{font-size:26px;line-height:1.2}.ax-sub{font-size:12px;opacity:.72}
