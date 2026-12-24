@@ -20,7 +20,7 @@ const [lang,W,H,stepsF]=process.argv.slice(2);
  const shot=async(nm)=>{await p.screenshot({path:`/tmp/rot/${W}x${H}-${nm}.png`})};
  fs.mkdirSync('/tmp/rot',{recursive:true});
  await p.waitForTimeout(4000);await p.touchscreen.tap(+W/2,+H*0.88);await p.waitForTimeout(4000);await q(`(()=>{const s=document.getElementById('hl-sp');if(s)s.remove()})()`);
- await q(`window.__hlGo('Cafe.dc.html')`);await p.waitForTimeout(8000);
+ await q(`window.__hlGo('Cafe.dc.html')`);for(let k=0;k<40&&!await q(`!!document.getElementById('hl-rothint')`);k++)await p.waitForTimeout(100);console.log('hint',await q(`!!document.getElementById('hl-rothint')`));await p.waitForTimeout(900);await shot('0hint');await p.waitForTimeout(8000);console.log('hint gone',await q(`!document.getElementById('hl-rothint')`));
  console.log('frame',await q(`(()=>{const f=document.getElementById('hl-f');return {rot:f.__hlRot||null,tr:f.style.transform,w:f.style.width,h:f.style.height,inner:[f.contentWindow.innerWidth,f.contentWindow.innerHeight],path:f.contentWindow.location.pathname.split('/').pop()}})()`));
  await shot('1cafe');
  console.log('tap shop',await tapSel('.dock [data-a=shop]'));await p.waitForTimeout(1200);

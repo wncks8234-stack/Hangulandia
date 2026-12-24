@@ -503,7 +503,22 @@
   "오늘의 추천 카페": "Recomendados de hoy",
   "로그인하면 친구들의 카페를 볼 수 있어요": "Inicia sesión para ver los cafés de tus amigos",
   "수업에 등록되면 친구들의 카페가 여기에 나와요": "Cuando te inscribas, aquí verás los cafés de tus amigos",
-  "지금 하던 게 끝나면 화면을 돌릴게요": "Al terminar, giro la pantalla"
+  "지금 하던 게 끝나면 화면을 돌릴게요": "Al terminar, giro la pantalla",
+  "도감": "Colección",
+  "주문한 글자를 골라요": "Elige la sílaba que oyes",
+  "맞는 단어를 골라요": "Elige la palabra correcta",
+  "빈칸을 채워요": "Completa la frase",
+  "틀린 곳을 찾아요": "Encuentra el error",
+  "모두 모았어요!": "¡Lo tienes todo!",
+  "토순이 옷 더": "Más ropa de Tosuni",
+  "낱개 물건": "Objetos sueltos",
+  "특별 문제": "Pregunta especial",
+  "율미 선생님": "la profe Yoolmi",
+  "소피아": "Sofía",
+  "다니엘": "Daniel",
+  "모은 물건이에요. 꾸미기에서 놓아 보세요.": "Ya lo tienes. Colócalo en Decorar.",
+  "카페가 더 커지면 캡슐에서 나와요.": "Saldrá en cápsulas cuando tu café crezca.",
+  "캡슐 배달이나 오늘의 진열대에서 만날 수 있어요.": "Búscalo en las cápsulas o en la vitrina de hoy."
  },
  "rx": [
   [
@@ -641,6 +656,26 @@
   [
    "^내 자리 · 상위 (\\d+)%$",
    "Tu lugar · Top $1%"
+  ],
+  [
+   "^(\\d+)개 더 모으면 친구를 도울 때 내 코인 \\+(\\d+)%$",
+   "Con $1 más ganas +$2% al ayudar a un amigo"
+  ],
+  [
+   "^지금 \\+(\\d+)%$",
+   "Ahora +$1%"
+  ],
+  [
+   "^올 확률 (\\d+)%$",
+   "Probabilidad $1%"
+  ],
+  [
+   "^완성 · (\\d+)/(\\d+)$",
+   "Completo · $1/$2"
+  ],
+  [
+   "^도감 보너스 \\+(\\d+)$",
+   "Bono de colección +$1"
   ]
  ]
 }

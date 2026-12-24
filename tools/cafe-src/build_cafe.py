@@ -221,6 +221,7 @@ button{font-family:inherit;color:inherit}
 #cafe .rot .rgo{background:#F2A06A!important;color:#fff;text-decoration:none!important;opacity:1!important;font-size:17px!important;font-weight:700;border-radius:999px!important;padding:12px 34px!important}
 body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 """
+import cafe_sp; BASE_CSS += cafe_sp.CSS
 
 # ---------------- cafe script ----------------
 cjs = C[C.index('<script>') + 8:C.rindex('</script>')]
@@ -228,10 +229,7 @@ cjs = C[C.index('<script>') + 8:C.rindex('</script>')]
 cjs = rep(cjs, cjs[cjs.index('const MENU=['):cjs.index('const DN=')], '')
 # questions from the app bank
 mq0 = cjs.index('function makeQ(m){'); mq1 = cjs.index('const GUESTS=')
-cjs = cjs[:mq0] + """function makeQ(m){const k=m.id.slice(0,2),x=drawQ(k,m.d);
- if(k==='ju'){const [tg,jm,tl]=x;return {type:'build',say:'주스 주세요!',sayEs:'¡Un jugo, por favor!',task:'듣고 글자를 만들어요',ans:jm,opts:shuf(tl),show:tg,listen:tg}}
- if(k==='ck'){const [es,sy,ds]=x;return {type:'build',say:'쿠키 주세요!',sayEs:'¡Una galleta, por favor!',ask:es,task:'글자를 순서대로 놓아요',ans:sy,opts:shuf([...sy,...ds]),show:sy.join('')}}
- const [es,ch,ds,ex]=x;return {type:'build',say:'케이크 주세요!',sayEs:'¡Un pastel, por favor!',ask:es,task:'문장을 만들어요',ans:ch,opts:shuf([...ch,...ds]),show:joinCh(ch),ex}}
+cjs = cjs[:mq0] + open(os.path.join(H,'q3.js')).read() + """function makeQ(m){const k=m.id.slice(0,2);return Q3.make(k,drawQ(k,m.d),Q3.shape())}
 """ + cjs[mq1:]
 # class level from the app
 cjs = rep(cjs, "let CLS=location.hash.includes('ge')?3:location.hash.includes('ss')?2:1;", "let CLS=appCls();")
@@ -257,7 +255,7 @@ cjs = rep(cjs, "${S.tab==='오늘의 상점'?`<div class=\"dayline\">매일 6개
 # open shop: guard empty menu, no hash
 cjs = rep(cjs, "[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.delete(id)});",
           "[...S.sel].forEach(id=>{const m=MENU.find(x=>x.id===id);if(!m||!m.ok||(m.sk<=0&&!keeper(m)))S.sel.delete(id)});if(!S.sel.size){S.open=false;menu();toast('팔 수 있는 메뉴가 없어요 · No tienes nada para vender');return}")
-cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "S.yoolmi=Math.random()<(lvOf()>=3?.4:.2)&&!(typeof obSt==='function'&&obSt()===1);")
+cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "")
 cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요 · Elige qué vender');return}sheet.classList.remove('on');")
 # answer check / feedback with array answers
 cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|');")
@@ -371,15 +369,15 @@ cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안�
  /* owner 2026-12-20 친구 카페 일일 알바: 손님 3명 미니 영업, 친구 재고로 팔고 번 코인 반은 친구에게. 친구마다 하루 1번, 동시에 여러 명 가능 */
  function helpStart(id,nm,vb){/* 12/22 점검: 두 번 눌러 영업이 두 번 시작되던 것 */if(helpStart.busy||S.helping||S.open)return;helpStart.busy=1;const hb0=vb.querySelector('.vb-h');if(hb0)hb0.disabled=true;srv('cafe_help_start_v2',{p_host:id}).then(r=>{helpStart.busy=0;if(hb0)hb0.disabled=false;if(!r||r.state!=='ok'){toast(r&&r.state==='done'?'오늘은 이미 도와줬어요 · Ya ayudaste hoy':r&&r.state==='limit'?'오늘 알바는 5번 다 했어요. 내일 또 와요 · Ya ayudaste 5 veces hoy':r&&r.state==='closed'?'지금은 도움을 안 받아요 · Ahora no busca ayuda':'인터넷을 확인하고 다시 해 봐요 · Revisa tu internet');return}
    const M=r.menus||{},ids=Object.keys(M).filter(k=>REC[k]&&MENU.some(x=>x.id===k)&&(M[k]|0)>0);if(!ids.length){toast('친구 카페에 팔 재료가 없어요 · No hay ingredientes');return}
-   S.helping={host:id,nm,cap:Object.fromEntries(ids.map(k=>[k,Math.min(5,M[k]|0)])),rec:JSON.stringify(REC),sel:[...S.sel],retry:S.retry.slice(),coins0:S.coins};window.__helping=true;
-   Object.keys(REC).forEach(k=>{const on=ids.includes(k);REC[k].stock=on?S.helping.cap[k]:0;if(!REC[k].hid)REC[k].mast=on||REC[k].mast&&false});S.sel=new Set(ids);S.retry=[];
+   S.helping={host:id,nm,cap:Object.fromEntries(ids.map(k=>[k,Math.min(5,M[k]|0)])),rec:JSON.stringify(REC),sel:[...S.sel],retry:[...(S.queue||[]),...S.retry],coins0:S.coins};window.__helping=true;
+   Object.keys(REC).forEach(k=>{const on=ids.includes(k);REC[k].stock=on?S.helping.cap[k]:0;if(!REC[k].hid)REC[k].mast=on||REC[k].mast&&false});S.sel=new Set(ids);S.retry=[];S.queue=[];
    vb.style.display='none';root.classList.remove('visiting');toast(`${nm} 도와주기 시작! 손님 3명 · ¡A ayudar!`);openShop()},()=>{helpStart.busy=0;if(hb0)hb0.disabled=false;toast('인터넷을 확인하고 다시 해 봐요 · Revisa tu internet')})}
  function helpDone(early){const H=S.helping;S.open=false;S.paused=false;root.classList.remove('playing');/* 12/22 점검: 끝난 뒤 방이 저녁색으로 남고 콤보 글자가 뜨던 것 */try{sky(0)}catch(e){}S.combo=0;try{showCombo()}catch(e){}clearTimeout(S.spT);(S.guests||[]).forEach(g=>{g.gone=1;g.onTimeout=null;if(g.el)g.el.remove()});S.guests=[];S.busy=false;S.cur=null;sheet.classList.remove('on','qzs');
   const served=Math.min(3,(S.arr||[]).filter(a=>a&&a.r==='ok').length||S.res.filter(x=>x==='ok').length),/* 12/22 점검: 큰손(메뉴 2개)은 2명으로 세던 것 → 손님 수로 */earned=Math.max(0,S.earnedNow|0),give=Math.floor(earned/2),used={};Object.keys(H.cap).forEach(k=>{const u=H.cap[k]-(REC[k].stock|0);if(u>0)used[k]=u});
-  const back=JSON.parse(H.rec);Object.keys(back).forEach(k=>Object.assign(REC[k],back[k]));S.sel=new Set(H.sel);S.retry=H.retry;window.__helping=false;S.helping=null;
-  S.coins=Math.max(0,S.coins-give);/* 12/22 점검: 코인만 저장하려다 친구 카페 모습(방·물건·단계·테이블)이 내 저장에 들어가던 것 → 내 모습으로 잠깐 바꿔 저장하고 다시 친구 카페로 */{const B=S.visitBack||{},cur={};Object.keys(B).forEach(k=>cur[k]=S[k]);Object.assign(S,JSON.parse(JSON.stringify(B)));S.visiting=false;saveCafe(S);S.visiting=true;Object.assign(S,cur)}hud();root.classList.add('visiting');
+  const back=JSON.parse(H.rec);Object.keys(back).forEach(k=>Object.assign(REC[k],back[k]));S.sel=new Set(H.sel);S.retry=H.retry;window.__helping=false;S.helping=null;S.queue=[];
+  const dgb=Math.floor((earned-give)*dgPct()/100);S.coins=Math.max(0,S.coins-give)+dgb;S.earned+=dgb;/* 12/22 점검: 코인만 저장하려다 친구 카페 모습(방·물건·단계·테이블)이 내 저장에 들어가던 것 → 내 모습으로 잠깐 바꿔 저장하고 다시 친구 카페로 */{const B=S.visitBack||{},cur={};Object.keys(B).forEach(k=>cur[k]=S[k]);Object.assign(S,JSON.parse(JSON.stringify(B)));S.visiting=false;saveCafe(S);S.visiting=true;Object.assign(S,cur)}hud();root.classList.add('visiting');
   /* 12/22 점검: 서버에 기록이 안 되면(인터넷·같은 날 두 번) 친구 몫 코인을 다시 돌려줌 — 전엔 내 코인만 줄고 친구는 못 받음 */srv('cafe_help_finish_v2',{p_host:H.host,p_served:served,p_coins:give,p_used:used}).then(r=>{if(r&&r.ok)return;S.coins+=give;if(S.visiting){const B=S.visitBack||{},cur={};Object.keys(B).forEach(k=>cur[k]=S[k]);Object.assign(S,JSON.parse(JSON.stringify(B)));S.visiting=false;saveCafe(S);S.visiting=true;Object.assign(S,cur)}else saveCafe(S);hud();toast('친구에게 코인을 못 보냈어요. 친구 몫은 돌려받았어요 · No se pudo enviar')},()=>{})
-  const o=gOv();o.innerHTML=`<div class="godp cerc"><div class="cerh">${esc(H.nm)}</div><h3>도와주기 끝!<i class="es">¡Gracias por ayudar!</i></h3><ul><li>받은 손님 ${served}명<i class="es">Clientes atendidos</i></li><li>내 코인 +${earned-give}<i class="es">Para ti</i></li><li>친구 몫 코인 +${give}<i class="es">Para tu amigo</i></li></ul><button class="gp">좋아요 · ¡Genial!</button></div>`;
+  const o=gOv();o.innerHTML=`<div class="godp cerc"><div class="cerh">${esc(H.nm)}</div><h3>도와주기 끝!<i class="es">¡Gracias por ayudar!</i></h3><ul><li>받은 손님 ${served}명<i class="es">Clientes atendidos</i></li><li>내 코인 +${earned-give}<i class="es">Para ti</i></li>${dgb>0?`<li>도감 보너스 +${dgb}<i class="es">Bono de colección</i></li>`:''}<li>친구 몫 코인 +${give}<i class="es">Para tu amigo</i></li></ul><button class="gp">좋아요 · ¡Genial!</button></div>`;
   o.querySelector('.gp').onclick=()=>{o.classList.remove('on');o.innerHTML='';const vb=root.querySelector('.vbar');if(vb){vb.style.display='';const hb=vb.querySelector('.vb-h');if(hb)hb.remove()}}}
  function helpClaim(){if(S.visiting||S.open)return;if(window.__tourOn){setTimeout(()=>{try{helpClaim()}catch(e){}},4000);return}srv('cafe_help_claim').then(r=>{if(!r||r.state!=='ok'||!(r.rows||[]).length)return;let add=0;
    r.rows.forEach(x=>{add+=x.coins|0;Object.keys(x.used||{}).forEach(k=>{if(REC[k])REC[k].stock=Math.max(0,(REC[k].stock|0)-(x.used[k]|0))})});saveRec();S.coins+=add;saveCafe(S);hud();/* 12/25 가상 학생 점검: 받은 뒤 줄어든 재고를 바로 서버에 올려야 다른 알바생이 이미 쓴 재고를 또 쓰지 않음 */try{pushClass(S,true)}catch(e){}try{bumpCoin()}catch(e){}
@@ -395,6 +393,7 @@ cjs = cjs[:_i] + r""" function statsCard(){const o=odds(),sets=THEMES.filter(t=>
   ${sets.length?`<div class="setline">${sets.map(t=>`<span>${t.name} 세트 · ${t.set}</span>`).join('')}</div>`:''}</div>`}
 """ + cjs[_j:]
 cjs = cjs[:cjs.rindex("document.getElementById('clsn')")]
+cjs = cafe_sp.apply(cjs)
 cjs = cjs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("src=\"a/", "src=\"media/cf-")
 assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/", "") or True
 
@@ -454,8 +453,9 @@ const MENU=Object.keys(REC).filter(id=>!REC[id].hid||id===hidToday()||REC[id].st
 function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:[],tab:'오늘의 상점',staff:{},stamps:0};
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
  if(!S.sel.size){const f=MENU.find(m=>m.ok&&m.sk>0);if(f)S.sel.add(f.id)}
- return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,retry:[],specialDone:false,hints:{}})}
-function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,pos:S.pos||null,tlay:S.tlay||null,dsp:S.dsp||null,spd:S.spd|0,stOff:S.stOff||null,unl:S.unl||null,ah:S.ah??null,helpOpen:S.helpOpen!==false,bgSt:S.bgSt|0,bgLeft:(typeof S.bgLeft==="number"?S.bgLeft:null),cashSeen:S.cashSeen|0})}
+ return Object.assign(S,{open:false,busy:false,guests:[],res:[],combo:0,queue:[],retry:rtIn(v.rtq),specialDone:false,hints:{}})}
+function saveCafe(S){if(S.visiting)return;jset('yoolmi-cafe',{cafeName:S.cafeName||'',hideRank:!!S.hideRank,coins:S.coins,earned:S.earned,exp:S.exp,tables:S.tables,own:S.own,eq:S.eq,day:S.day,setTab:S.setTab,sel:[...S.sel],tab:S.tab,staff:S.staff,stamps:S.stamps,tm:S.tm||null,pp:S.pp||null,pos:S.pos||null,tlay:S.tlay||null,dsp:S.dsp||null,spd:S.spd|0,stOff:S.stOff||null,unl:S.unl||null,ah:S.ah??null,helpOpen:S.helpOpen!==false,bgSt:S.bgSt|0,bgLeft:(typeof S.bgLeft==="number"?S.bgLeft:null),cashSeen:S.cashSeen|0,rtq:(()=>{/* 12/25 사장님: 틀린 문제는 앱을 껐다 켜도 다음 영업에 다시 나옴(최대 6개) */try{return S.helping?(S.helping.retry||[]).map(rtOut):[...(S.queue||[]),...(S.retry||[])].slice(-6).map(rtOut)}catch(e){return []}})()})}
+const rtOut=x=>({k:x.G.k,g:x.gi|0,m:x.m.id,Q:x.Q}),rtIn=v=>(Array.isArray(v)?v:[]).map(x=>{const G=GUESTS.find(q=>q.k===x.k),m=MENU.find(q=>q.id===x.m);return G&&m&&x.Q&&Array.isArray(x.Q.ans)?{G,gi:x.g|0,m,Q:x.Q}:null}).filter(Boolean)
 function topWin(){try{if(window.top&&window.top.document)return window.top}catch(e){}return window}
 function goLand(){saveFlag();const T=topWin(),d=T.document.documentElement,so=T.screen&&T.screen.orientation;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
