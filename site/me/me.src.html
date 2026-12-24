@@ -1593,7 +1593,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 /* ---------- 오늘의 카드 (2026-12-24 율미 결정: 주제 3개 × 15장, 하루 한 장, 꾸며서 사진첩에 저장) ---------- */
 /* 학생 홈 B3: 진도 + 오늘의 미션 */
 .hb3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
-.hprog{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.hprog{padding:18px 20px;display:flex;flex-direction:column;gap:12px;container-type:inline-size}
 .hph{display:flex;align-items:center;gap:10px}.hph .hpi{width:36px;height:36px;margin:0;object-fit:contain}.hph b{font-size:15px}
 .hpb{display:flex;align-items:center;gap:20px}
 .hpr{position:relative;width:118px;height:118px;flex:none}.hpr svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -1611,6 +1611,10 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 @media (max-width:1120px){.hb3{grid-template-columns:1fr}}
 @media (max-width:760px){.hpb{gap:14px}.hpr{width:96px;height:96px}.hpr span b{font-size:22px}.hmw{flex-direction:column;gap:8px}.hmw .hmf{width:64px;height:64px}.hmw .aim{min-height:120px;width:100%}}
 @media (prefers-reduced-motion:reduce){.hpr .rf{animation:none}}
+/* 좁은 폰(폴드 접힘 등): 원 아래로 표를 내리고, 글자가 세로로 쪼개지지 않게 */
+.hpl dt,.hpl dd{white-space:nowrap}
+@container (max-width:250px){.hpb{flex-direction:column;align-items:stretch;gap:12px}.hpr{align-self:center}}
+@media (max-width:340px){.dc3{gap:6px}.dcbr{flex-direction:column;gap:4px}.dcbl .pill{padding:0 18px}}
 .dc{margin:0 0 22px}
 .dch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .dch b{font:400 24px/1.1 'Yoolmi Hand',sans-serif}
@@ -1677,10 +1681,10 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
   .dcf{border-radius:20px}
   .dcl{left:7%;right:7%;top:68%;bottom:4.5%}
   .dcl.top{left:7%;right:7%;top:4.5%;bottom:auto;height:31%}
-  .dcl small{font-size:max(10px,3.2cqw)}
+  .dcl small{font-size:max(11px,3.2cqw)}
   .dcl b{font-size:9.6cqw;margin-top:2cqw}
   .dcl.es b{font-size:7.4cqw}
-  .dcl .rr{font-size:max(10px,3cqw);margin-top:1.4cqw}
+  .dcl .rr{font-size:max(11px,3cqw);margin-top:1.4cqw}
   .dcl em{font-size:max(11px,3.4cqw);margin-top:1cqw}
   .dcl p{font-size:max(11px,3.3cqw);margin-top:2cqw}
 }
