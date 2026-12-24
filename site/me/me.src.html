@@ -2476,7 +2476,7 @@ function bmRows(){
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');
     var rf=p.status==='refunded',st=rf?(ko?'환불됨':'Reembolsado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
     var ru='';if(!rf&&p.refund_until&&new Date(p.refund_until)>Date.now())ru='<small class="bmr">'+(ko?fmtMD(p.refund_until)+'까지 환불 가능':'Reembolso hasta el '+new Date(p.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+'</small>';
-    return '<li class="'+(rf?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small>'+ru+'</div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
+    return '<li class="'+(rf?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small>'+'</div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
 }
 function bmExt(p){
   /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 결제 한 번마다 1번, 끝나기 7일 전부터. 끝나면 다시 결제 */
@@ -2493,7 +2493,7 @@ function bmCancel(p){
   var ko=lang==='ko',d=BM.data;if(!d)return '';
   var r=(d.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active'&&x.refund_until&&new Date(x.refund_until)>Date.now();}).sort(function(x,y){return new Date(y.at)-new Date(x.at);})[0];
   if(!r)return '';
-  return '<a class="bmcan" href="https://paddle.net" target="_blank" rel="noopener"><span>'+(ko?'구매 취소(철회)':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지 · 전액 환불':'Cancela hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.','')+' · reembolso total')+' →</small></a>';
+  return '<a class="bmcan" href="https://paddle.net" target="_blank" rel="noopener"><span>'+(ko?'구매 취소(철회)':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지 · 전액 환불':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+' →</small></a>';
 }
 function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();
   rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;
