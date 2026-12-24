@@ -2475,7 +2475,7 @@ function bmBody(){
     return '<div class="bmdel"><h2 class="hand">'+(ko?'계정을 탈퇴할까요?':'¿Quieres borrar tu cuenta?')+'</h2>'+
      '<p>'+(keep?(ko?'아직 이용 기간이 남아 있어요. 그래서 계정과 회원권은 그대로 두고, 공부 기록(강의 진도, 앱 기록, 당근, 카페)만 처음으로 돌아가요.':'Todavía tienes tiempo de acceso. Por eso tu cuenta y tu acceso se quedan, y solo se borra tu progreso (clases, app, zanahorias y café).')
        :(ko?'계정과 공부 기록이 모두 지워져요. 지운 뒤에는 되돌릴 수 없어요.':'Se borran tu cuenta y todo tu progreso. No se puede deshacer.'))+'</p>'+
-     (keep?'<p class="sm">'+(ko?'결제 기록은 법에 따라 보관해요.':'Los registros de pago se guardan por ley.')+'</p>':'')+
+     (keep?'<p class="sm">'+(ko?'결제 기록은 법에 따라 보관해요. 남은 기간까지 포함해 계정을 완전히 지우려면 ':'Los registros de pago se guardan por ley. Para borrar la cuenta por completo, incluido el tiempo que te queda, usa ')+'<a class="lk" href="/app/delete-account.html" target="_blank" rel="noopener">'+(ko?'계정 삭제 페이지':'la página de eliminación')+'</a>'+(ko?'를 써 주세요.':'.')+'</p>':'')+
      '<div class="bmbt"><button class="lk" data-act="deln">'+(ko?'돌아가기':'Volver')+'</button><button class="bmgo" data-act="delgo"'+(BM.busy?' disabled':'')+'>'+(BM.busy?'…':keep?(ko?'공부 기록 지우기':'Borrar mi progreso'):(ko?'탈퇴하기':'Borrar cuenta'))+'</button></div></div>';}
   var now=m.length?m.map(function(p){var d=daysTo(p.ends_at),tot=Math.max(1,Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000)),w=Math.max(3,Math.min(100,Math.round(d/tot*100)));
       return '<div class="bmnow" style="--c:'+LV[p.level].c+'"><div class="bmnt">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b><small>'+(ko?'강의 · 교재 · 앱':'Clases · material · app')+'</small></div><span class="bmdd"><b>'+d+'</b>'+(ko?'일 남음':' días')+'</span></div>'+
@@ -3555,7 +3555,7 @@ function chAns(k){
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
    card:['대부분 은행이 해외 결제를 막아서 그래요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Casi siempre tu banco bloquea las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
-   price:['내 나라 돈으로, 세금까지 넣은 가격이에요.','Precio en tu moneda, con impuestos incluidos.'],
+   price:['내 나라 돈으로 보여요. 대부분 나라는 세금 포함이고, 미국 등 몇 나라는 결제할 때 세금이 더해져요.','Se muestra en tu moneda. En la mayoría de países ya incluye impuestos; en algunos, como EE. UU., se suman al pagar.'],
    twice:['걱정 마요. 결제 관리에서 두 번 결제됐는지 확인하고, 14일 안이면 하나를 바로 환불할 수 있어요.','Tranquilidad: revisa en Mis pagos si se cobró dos veces. En 14 días puedes reembolsar uno al momento.'],
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
    refund:['결제하고 14일 안이면 이유를 묻지 않고 전액 돌려드려요.','Si pasaron menos de 14 días, te devuelvo todo, sin preguntas.'],
