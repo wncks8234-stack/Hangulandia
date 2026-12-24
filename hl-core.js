@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261224.1046-9dedd68', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261224.1049-d1be286', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -109,7 +109,7 @@
         var k = 'hl-vfix-' + HL.ver + '-' + v;
         if (!SS.getItem(k)) {
           SS.setItem(k, '1');
-          var done = function () { if (W.__hlAuthBusy || (W.__hlLeaving && Date.now() - W.__hlLeaving < 120000)) { setTimeout(done, 500); return; } try { /* owner 2026-12-24: 앱을 새로 켰을 때 업데이트로 다시 읽어도 시작 화면은 그대로 보여 줌(전엔 시작 화면이 건너뛰어졌음) */ var sp = document.getElementById('hl-sp'); if (sp && !sp.classList.contains('in') && !sp.classList.contains('out') && !W.__hlQK) SS.setItem('hl-sp-left', String(Math.round(Math.max(0, 5300 - performance.now())))); else SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
+          var done = function () { if (W.__hlAuthBusy || (W.__hlLeaving && Date.now() - W.__hlLeaving < 120000)) { setTimeout(done, 500); return; } try { /* owner 2026-12-24: 앱을 새로 켰을 때 업데이트로 다시 읽어도 시작 화면은 그대로 보여 줌(전엔 시작 화면이 건너뛰어졌음) */ var sp = document.getElementById('hl-sp'); if (W.__hlTP && !(sp && (sp.classList.contains('in') || sp.classList.contains('out')))) SS.setItem('hl-sp-tap', '1'); else if (sp && !sp.classList.contains('in') && !sp.classList.contains('out') && !W.__hlQK) SS.setItem('hl-sp-left', String(Math.round(Math.max(0, 5300 - performance.now())))); else SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
           try { navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).then(done, done); } catch (e) { done(); }
           return;
         }
@@ -202,14 +202,13 @@
     try { renameWords(LS); } catch (e) {}  /* a server copy saved by an older app still has the old words */
     LS.setItem('yoolmi-data-v', String(LATEST));
   }
-  /* class from the student's enrollment (LH/SS/GE): the app opens at that level by itself (owner 2026-12-05) */
+  /* class from the student's enrollment (LH/SS/GE): only remembered (yoolmi-enr-cls). The app level is NOT raised (owner 2026-12-24) */
   function applyClass(r) {
     try {
       var LV = { LH: 0, SS: 1, GE: 2 }, best = -1;
       (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && LV[e['class']] != null) best = Math.max(best, LV[e['class']]); });
       if (best < 0) return;
-      var cur = null; try { cur = JSON.parse(LS.getItem('yoolmi-level') || 'null'); } catch (x) {}
-      if (!cur || !(cur.level >= best)) LS.setItem('yoolmi-level', JSON.stringify({ level: best, place: Math.max(best, (cur && cur.place) || 0) }));
+      /* owner 2026-12-24 규칙: 앱은 누구나 씨앗 1-1부터. 산 레벨은 홈페이지 강의 · 교재만 열고, 앱 레벨은 올리지 않음 */
       LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
     } catch (e) {}
   }
@@ -416,9 +415,9 @@
     var oerr = qs.get('error_description') || (/error_description=([^&]+)/.exec(location.hash) || [])[1];
     if (oerr) { authFail('provider ' + decodeURIComponent(String(oerr).replace(/\+/g, ' ')).slice(0, 120)); qs.delete('error'); qs.delete('error_code'); qs.delete('error_description'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
     if (code) {
-      if (resumed) { trail('resume code'); try { SS.setItem('hl-quick', '1'); } catch (e) {} }
+      if (resumed) { trail('resume code'); try { SS.setItem('hl-sp-tap', '1'); } catch (e) {} }
       qs.delete('code'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
-      try { SS.setItem('hl-quick', '1'); } catch (e) {}
+      try { SS.setItem('hl-sp-tap', '1'); } catch (e) {}
       W.__hlAuthBusy = true; trail('back code ' + (LS.getItem('hl-auth-code-verifier') ? 'v' : 'nov'));
       setTimeout(function () { if (W.__hlAuthBusy) { W.__hlAuthBusy = false; authFail('slow'); } }, 20000);
     }
@@ -440,7 +439,7 @@
             setTimeout(function () { try { var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#3F7D4E;color:#fff;font:700 14px/1.4 Noto Sans KR,sans-serif;padding:11px 18px;border-radius:14px;max-width:86vw;text-align:center'; b.textContent = es ? '¡Listo! Vuelve a la app de Hangulandia.' : '로그인됐어요! 한글나라 앱으로 돌아가면 이어져요.'; (document.body || document.documentElement).appendChild(b); setTimeout(function () { try { b.remove(); } catch (e) {} }, 8000); } catch (e) {} }, 300);
           }
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
-          var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-quick', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
+          var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-sp-tap', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
           pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); setTimeout(function () { lastResync = 0; resync('pull-retry'); }, 8000); });
         }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); else setTimeout(function () { resync('boot-retry'); }, 5000); });
       };
@@ -453,7 +452,7 @@
           var s = r.data && r.data.session; adopting = false;
           if (!s) return;
           trail('adopt ' + why);
-          try { SS.setItem('hl-quick', '1'); } catch (e) {}
+          try { SS.setItem('hl-sp-tap', '1'); } catch (e) {}
           location.reload();
         }, function () { adopting = false; });
       };
