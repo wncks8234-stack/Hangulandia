@@ -15,29 +15,34 @@ sh=np.zeros((1420,1080,4),np.float32);cv2.rectangle(sh,(70,70),(1010,1350),(0,0,
 def txt(t,n,c=BR): 
     f=F(n);o=Image.new('RGBA',(int(f.getlength(t)+60),int(n*1.6)),(0,0,0,0));ImageDraw.Draw(o).text((o.width/2,o.height/2),t,font=f,fill=c+(255,),anchor='mm');return pm(o)
 PT2=txt('Para ti',78,(122,78,52))
+LU=arc('COREANA YOOLMI',112,1150)
+def _news():  # 큰 소식 이름표 + 반짝 선
+    f=F(84);q=int(f.getlength('¡GRAN NOTICIA!'));w,h=q+90,128;S=2;o=Image.new('RGBA',((w+220)*S,(h+150)*S),(0,0,0,0));d=ImageDraw.Draw(o);x,y=110*S,75*S
+    d.rounded_rectangle([x,y,x+w*S,y+h*S],34*S,fill=(240,138,62,255));d.text((x+w*S/2,y+h*S/2),'¡GRAN NOTICIA!',font=F(84*S),fill=CM+(255,),anchor='mm')
+    cx,cy=x+w*S/2,y+h*S/2
+    for a in(-158,-140,-112,-90,-68,-40,-22,22,158):
+        r=math.radians(a);c,sn=math.cos(r),math.sin(r);k=min((w/2+20)/max(abs(c),1e-3),(h/2+20)/max(abs(sn),1e-3))*S;d.line([(cx+c*k,cy+sn*k),(cx+c*(k+34*S),cy+sn*(k+34*S))],fill=(246,190,84,255),width=9*S)
+    return pm(o.resize((w+220,h+150),Image.LANCZOS))
+NW=_news();HG=txt('HANGULANDIA',132);EP=txt('Episodio 1',86,(150,104,80));NM_=txt('El país marchito',112,(214,92,66))
+INTRO=5.4
 def scene(t):
-    k=lerp(1.07,1.0,back(seg(t,0,.45),.8))+.012*seg(t,.45,3.2);a=IM['I1'];f=a
-    if t>.8:f=mixf(a,IM['I2'],ez(seg(t,.8,.92)))
-    f=f.copy()
-    if t<1.0:put(f,PT2,540,1200,1,0,1)
-    else:put(f,PT2,540,1200)
-    if t>1.32:f=mixf(f,_pt(IM['I3']),ez(seg(t,1.32,1.40)))
-    if t>2.25:f=mixf(f,_pt(IM['I4']),ez(seg(t,2.25,2.36)))
-    g=math.sin(math.pi*seg(t,.8,1.5))
+    k=lerp(1.06,1.0,back(seg(t,0,.4),.8));f=IM['I1']
+    if t>.6:f=mixf(f,IM['I2'],ez(seg(t,.6,.72)))
+    f=_pt(f)
+    if t>1.0:f=mixf(f,_pt(IM['I3']),ez(seg(t,1.0,1.08)))
+    if t>1.7:f=mixf(f,_pt(IM['I4']),ez(seg(t,1.7,1.8)))
+    g=math.sin(math.pi*seg(t,.6,1.25))
     if g>0:glow(f,540,830,520,(150,225,255),.35*g)
-    f=cv2.warpAffine(f,np.float32([[k,0,540*(1-k)],[0,k,960*(1-k)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);put(f,LG,540,1462,pop(t,1.8));return f
+    put(f,LU,540,345,1,al=1-ez(seg(t,2.4,2.6)))
+    return cv2.warpAffine(f,np.float32([[k,0,540*(1-k)],[0,k,960*(1-k)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE) if abs(k-1)>1e-4 else f
 def _pt(im):
     f=im.copy();put(f,PT2,540,1200);return f
 def f2(t):
-    f=scene(min(t,3.6))
-    r=ez(seg(t,2.95,3.45));cy=lerp(2720,960,r)
-    if r>0:f=bright(f,.18*r,(190,190,235)) if r<1 else bright(f,.18,(190,190,235));put(f,SH,548,cy+14,1,0,.32);put(f,CC,540,cy)
-    a=3.4
-    if t>a:
-        u=seg(t,a+1.65,a+2.6);e=ez(u);R=330*back((t-a)/.42,1.2) if u==0 else lerp(330,1250,e**1.7);q=1-ez(seg(u,0,.25));f=window(f,540,975,max(R,1),e) if False else window(f,540,lerp(975,960,e),max(R,1),e)
-        put(f,TT,540,600,.80*pop(t,a+.15),al=q);put(f,LB3,540,1372,.86*pop(t,a+.32),al=q)
-    return f
-LB3=label('(1) EL PAÍS MARCHITO',72,(250,205,198))
+    f=scene(min(t,2.8));r=ez(seg(t,2.35,2.8));cy=lerp(2720,960,r)
+    if r>0:
+        f=bright(f,.18*r,(190,190,235));put(f,SH,548,cy+14,1,0,.32);put(f,CC,540,cy)
+    put(f,NW,540,540,pop(t,2.85,.32)*(1+.02*math.sin(t*5)));put(f,HG,540,825,pop(t,3.1,.36));put(f,EP,540,1035,pop(t,3.4,.34));put(f,NM_,540,1160,pop(t,3.52,.36))
+    return bright(f,ez(seg(t,4.85,INTRO)),(28,18,22))
 if __name__=='__main__':
     if len(sys.argv)>1:
         Fm=[cv2.resize(f2(float(x)),(270,480),interpolation=cv2.INTER_AREA) for x in sys.argv[2:]]
@@ -45,5 +50,5 @@ if __name__=='__main__':
         cv2.imwrite(sys.argv[1],np.vstack([np.hstack(Fm[i:i+7]) for i in range(0,len(Fm),7)]),[1,90])
     else:
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-i','int2.wav','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','INT2.mp4'],stdin=subprocess.PIPE)
-        for i in range(int(6.1*30)):p.stdin.write(f2(i/30).tobytes())
+        for i in range(int(INTRO*30)):p.stdin.write(f2(i/30).tobytes())
         p.stdin.close();p.wait()

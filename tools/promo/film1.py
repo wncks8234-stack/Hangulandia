@@ -73,7 +73,7 @@ def s4(t):
 def s5(t):
     f,_=cam(load('A5a2'),t,19.9,22.6,(.5,.58,1.12),(.49,.64,1.24),lin);return f
 def s5b(t):
-    im=load('A5b');f,M=cam(im,t,21.9,24.6,(.53,.5,1.0),(.54,.52,1.07),lin);x,y=pt(M,im,.585,.63);glow(f,x,y,330+26*math.sin(t*2),(110,200,255),.34);return f
+    im=load('A5b');P=130;im=_al.setdefault('A5bp',cv2.copyMakeBorder(im,P,0,0,0,cv2.BORDER_REFLECT)[:im.shape[0]]);f,M=cam(im,t,21.9,24.6,(.53,.5,1.0),(.54,.52,1.07),lin);x,y=pt(M,im,.585,.63+130/1536);glow(f,x,y,330+26*math.sin(t*2),(110,200,255),.34);return f
 def s6a(t):
     im=load('A6a');f,M=cam(im,t,23.9,26.6,(.56,.5,1.0),(.56,.52,1.06),lin);x,y=pt(M,im,.6,.79);glow(f,x,y,230,(110,215,255),.28);return f
 def s6(t):
@@ -98,17 +98,16 @@ shots=[(0,s1,0),(4.5,s2,.6),(9,s3,0),(13.5,s4,.5),(19.9,s5,.5),(21.9,s5b,.3),(24
 D=49.5
 def ww(l,c=None):return [(w,c) for w in l.split()]
 dk=dict(edge=DK,ew=.10)
-caps=[Soft(.7,4.0,[(96,ww('Las flores de este país',CR)),(96,ww('crecen escuchando.',CR))],190,.12,**dk),
- Soft(1.9,4.1,[(104,ww('El país marchito',GD))],1500,.12,**dk),
- Soft(5.0,8.6,[(96,ww('Con palabras bonitas,')),(108,ww('florecen.',HI:=(214,92,66)))],190,.16),
- Soft(9.8,13.1,[(96,ww('Con palabras hirientes,',CR)),(108,ww('se marchitan.',CR))],190,.16,**dk),
- Soft(15.4,19.2,[(96,ww('Un día cayó')),(96,ww('la última flor.'))],190,.2),
- Soft(20.6,23.6,[(96,ww('Solo quedó')),(108,ww('una semilla.',HI))],190,.2),
- Soft(24.6,27.6,[(108,ww('La sembró,'))],190,.2),
- Soft(28.4,31.4,[(108,ww('la cuidó'))],190,.2),
- Soft(31.9,34.1,[(108,ww('y esperó.'))],190,.2),
- Soft(35.4,38.0,[(100,ww('Todavía falta mucho.'))],210,.2),
- Soft(41.6,45.4,[(104,ww('¿Me ayudas a salvar')),(104,ww('el país del hangul?',HI))],190,.14),
+caps=[Soft(.7,4.0,[(83,ww('Las flores de este país',CR)),(83,ww('crecen escuchando.',CR))],300,.12,**dk),
+ Soft(5.0,8.6,[(83,ww('Con palabras bonitas,')),(93,ww('florecen.',HI:=(214,92,66)))],300,.16),
+ Soft(9.8,13.1,[(83,ww('Con palabras hirientes,',CR)),(93,ww('se marchitan.',CR))],300,.16,**dk),
+ Soft(15.4,19.2,[(83,ww('Un día cayó')),(83,ww('la última flor.'))],300,.2),
+ Soft(20.6,23.6,[(83,ww('Solo quedó')),(93,ww('una semilla.',HI))],300,.2),
+ Soft(24.6,27.6,[(93,ww('La sembró,'))],300,.2),
+ Soft(28.4,31.4,[(93,ww('la cuidó'))],300,.2),
+ Soft(31.9,34.1,[(93,ww('y esperó.'))],300,.2),
+ Soft(35.4,38.0,[(86,ww('Todavía falta mucho.'))],310,.2),
+ Soft(41.6,45.4,[(89,ww('¿Me ayudas a salvar')),(89,ww('el país del hangul?',HI))],300,.14),
  Soft(46.5,60,[(92,ww('Curso de coreano')),(92,ww('con Yoolmi')),(30,[' ']),(72,ww('Lecciones · Material · App',HI))],760,.05,ew=0)]
 if __name__=='__main__':
     if len(sys.argv)>1:
