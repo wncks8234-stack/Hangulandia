@@ -1654,6 +1654,21 @@ body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exno
 
 /* 2026-12-24 휴대폰: 새 탭(아래 주소창) → 몰입 모드 */
 .ntcards{display:none}
+.nthero{display:none}
+@media (max-width:760px){
+.nthero{display:block;position:relative;width:100%;aspect-ratio:16/10;border:0;border-radius:22px;overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:#3F3129;text-decoration:none;background:linear-gradient(150deg,#FFF1D2 0%,#F8E3D6 55%,#F1DCEA 100%);padding:0;box-shadow:none}
+.nthero.nhv-SS{background:linear-gradient(150deg,#E8F3D9 0%,#F3EBD3 60%,#FBE9D6 100%)}.nthero.nhv-GE{background:linear-gradient(150deg,#FBE1E6 0%,#F6E4EF 55%,#EFE3F6 100%)}
+.nthero.lock{opacity:.8}
+.nhtag{position:absolute;left:16px;top:16px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.75);font-size:12px;font-weight:700}.nhtag .lki{width:12px;height:12px;margin-right:4px;vertical-align:-2px}
+.nhno{position:absolute;left:18px;bottom:62px;font-size:15px;font-weight:700;opacity:.75}
+.nhti{position:absolute;left:18px;right:18px;bottom:34px;font-size:22px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nhpl{position:absolute;left:50%;top:42%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(63,49,41,.86)}
+.nhpl::after{content:"";position:absolute;left:25px;top:19px;border-left:18px solid #F3C85A;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.nhbar{position:absolute;left:18px;right:96px;bottom:18px;height:4px;border-radius:2px;background:rgba(63,49,41,.15);overflow:hidden}.nhbar i{display:block;height:100%;background:#3F3129;border-radius:2px}
+.nhtm{position:absolute;right:16px;bottom:11px;font-size:12px;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
+@media (max-width:330px){.nthero{aspect-ratio:4/3.2}.nhpl{top:36%;width:52px;height:52px;margin:-26px 0 0 -26px}.nhpl::after{left:21px;top:16px;border-left-width:15px;border-top-width:10px;border-bottom-width:10px}.nhti{font-size:18px}.nhno{bottom:58px;font-size:13px}}
+.ntbody>.ntlogo{order:0}.ntbody>.nthero{order:1}.ntbody>.ntsb{order:2}.ntbody>.nttiles{order:3}.ntbody>.ntapp{order:4}.ntbody>.nthint.m{order:5}.ntbody>.ntcards{order:6}.ntbody>.ntai{order:9}
+}
 @media (max-width:760px){
 body:not(.fsm) .ntab{display:flex;flex-direction:column;min-height:calc(100vh - 40px);background:none}
 body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exnote,body:not(.fsm) .ntab~.desk,body:not(.fsm) .ntab~.rai-mob{display:none!important}
@@ -1690,6 +1705,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .ntaif{width:24px;height:24px;flex:none;object-fit:contain}
 .ntt0 b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 .ntsb{border-radius:30px}
+@media (max-width:760px){.ntsb{position:static!important;width:100%!important;margin-top:-8px}.ntbody{padding-bottom:40px!important}.ntsb .ntaddr{display:none!important}.ntsb .ntt0>b{display:none}.ntsb .ntt0 small{font-size:13px;white-space:normal}body:has(.ntsb) .gs{bottom:calc(12px + env(safe-area-inset-bottom))!important}}
 @media (min-width:761px){.ntbody{justify-content:flex-start;padding-top:16vh}}
 @media (max-width:760px){.ntc small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;min-height:2.6em}.ntc{width:140px}
 .ntbody{gap:20px}.ntai{margin-top:0;font-size:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;width:100%}.ntai .ntaif{width:28px;height:28px}
@@ -3009,6 +3025,12 @@ function ntInfo(L,k){var ko=lang==='ko',paid=isPaid(),tot=L.duration?Math.max(1,
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-nti]');if(!b)return;var box=document.getElementById('ntapp');if(!box)return;e.preventDefault();
   var k=b.dataset.nti;if(!box.hidden&&box.dataset.k===k){box.hidden=true;ntiMark('');return;}
   var ag=document.querySelector('.nttiles [data-appg]'),L=byId(ag?ag.dataset.appg:BD.id)||contLesson();if(!L)return;box.innerHTML=ntInfo(L,k);box.hidden=false;box.dataset.k=k;ntiMark(k);});
+/* 2026-12-24 율미: 휴대폰 내 수업 — 맨 위에 지금 강의를 이어 보는 큰 화면, 바로 아래 들어가기 */
+function ntHero(L,q){var tot=L.duration||((L.minutes||0)*60),sec=L.done?0:Math.min(L.seconds||0,tot),p=L.done?0:pct(L),mm=function(x){x=Math.round(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2);};
+  var tag=!L.open?LOCKI+lc('잠긴 강','Bloqueada'):L.done?lc('다시 보기','Volver a ver'):sec?lc('이어 보기','Continuar'):lc('처음부터','Desde el inicio');
+  var inner='<span class="nhtag">'+tag+'</span><span class="nhno">'+esc(t('lessonN',{n:L.no}))+'</span><span class="nhti">'+esc(title(L))+'</span>'+(L.open?'<span class="nhpl" aria-hidden="true"></span>':'')+
+    (L.done?'':'<span class="nhbar"><i style="width:'+p+'%"></i></span>')+'<span class="nhtm">'+(tot?(L.done?lc('다 들었어요 · ','Completa · ')+mm(tot):mm(sec)+' / '+mm(tot)):'')+'</span>';
+  return L.open?'<button class="nthero nhv-'+esc(L.level)+'" data-dfull aria-label="'+esc(t('lessonN',{n:L.no})+' · '+lc('들어가기','Entrar'))+'">'+inner+'</button>':'<a class="nthero lock nhv-'+esc(L.level)+'" href="#/billing">'+inner+'</a>';}
 function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((L.duration-(L.seconds||0))/60)):(L.minutes||0),pg=bookPages(L),A=appToday(),ad=A&&A.it&&A.it.length?(A.done?A.it.length:0)+'/'+A.it.length:'';
   var sub=!L.open?lc('아직 열리지 않은 강이에요','Esta clase aún no está abierta'):L.done?lc('다 들었어요 · 다시 보기','Ya la viste · volver a verla'):q?lc(Math.round((L.seconds||0)/60)+'분부터 이어 보기 · '+q+'% 들음','Seguir desde el minuto '+Math.round((L.seconds||0)/60)+' · '+q+'% visto'):lc('처음부터 보기 · '+(L.minutes||'')+'분','Empezar desde el inicio · '+(L.minutes||'')+' min');
   var go=L.open?'<button class="ntgo" data-dfull>'+'<i aria-hidden="true"></i><span>'+lc('들어가기','Entrar')+'<small>'+lc('전체 화면','Pantalla completa')+'</small></span><em aria-hidden="true">→</em></button>':'<a class="ntgo lk0" href="#/billing">'+LOCKI+'<span>'+lc('열기','Desbloquear')+'</span></a>';
@@ -3016,7 +3038,7 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
   return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+(ntHint()?'<button class="nthint" data-nthx>'+lc('다른 강은 여기 탭에서 골라요','Elige otras clases en estas pestañas')+' <b>✕</b></button>':'')+'</div><div class="ntbody">'+
     '<div class="ntlogo">'+lc('내 <b>수업</b>','Mi <b>clase</b>')+'</div>'+
     (ntHint()?'<button class="nthint m" data-nthx>'+lc('옆으로 넘겨 다른 강을 골라요','Desliza para elegir otra clase')+' <b>✕</b></button>':'')+'<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+(x.done?'':p?' · '+p+'%':'')+'</b><small>'+esc(title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
-    '<div class="ntsb"><span class="ntt0"><i class="ntaddr" aria-hidden="true">'+LOCKI+'coreanayoolmi.com/mi-clase</i><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
+    ntHero(L,q)+'<div class="ntsb"><span class="ntt0"><i class="ntaddr" aria-hidden="true">'+LOCKI+'coreanayoolmi.com/mi-clase</i><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
     '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-nti="v" aria-expanded="false"')+tile('b',dkName('b'),pg?String(pg):'','data-nti="b" aria-expanded="false"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-nti="w" aria-expanded="false"'):'')+
     '<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('어디서 연습?','¿Dónde practicar?'):lc('레벨 회원','Con un nivel'))+'</small></button>'+'</div><div class="ntapp" id="ntapp" hidden></div></div></section>';}
 var dkZ=10;
