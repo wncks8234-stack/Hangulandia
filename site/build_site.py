@@ -344,6 +344,8 @@ a{display:inline-block;padding:12px 22px;border-radius:999px;border:2px solid #3
 <nav><a class="y" href="/">Ir al inicio</a><a href="/ko" lang="ko">한국어 첫 화면</a></nav></main></body></html>
 """)
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n')
+# 2026-12-24 Google Search Console 소유권 확인(구글 로그인 화면에 'Coreana Yoolmi' 이름을 띄우는 브랜딩 인증에 필요). 지우지 말 것.
+open(os.path.join(OUT, 'googled68489bda04a0e74.html'), 'w').write('google-site-verification: googled68489bda04a0e74.html')
 # 사이트 지도: 검색 엔진에 페이지 목록과 두 언어판 관계를 알려 줌
 import datetime
 today = datetime.date.today().isoformat()
