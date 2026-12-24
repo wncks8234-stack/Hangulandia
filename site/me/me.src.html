@@ -3339,7 +3339,7 @@ function dkLayout(kind,anim){
     else{var mw=Math.round(width*.62);dkPlace(dkW(main),left,top,mw-8,hh);var each=Math.floor((hh-(rest.length-1)*10)/rest.length);
       rest.forEach(function(k,i){dkPlace(dkW(k),left+mw+8,top+i*(each+10),width-mw-8,each);});}}
   else open.forEach(function(k,i){dkPlace(dkW(k),left+16+i*32,top+i*28,Math.min(600,width-140),Math.min(420,hh-70));dkFront(dkW(k));});
-  setTimeout(function(){open.forEach(function(k){dkW(k).classList.remove('anim');});},450);
+  setTimeout(function(){open.forEach(function(k){var w=dkW(k);if(w)w.classList.remove('anim');});},450);
 }
 function dkOpen(k){
   if(dkMob()){for(var x in DK.open)DK.open[x]=0;}
