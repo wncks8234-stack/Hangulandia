@@ -1870,6 +1870,15 @@ body:has(.ntsb) .gs{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .bkfree,.wbfree{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;font-size:12px;color:var(--mute)}.bkfree svg,.wbfree svg{width:13px;height:13px;flex:none}
 html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .bksmp{display:flex;align-items:center;gap:12px;margin:12px auto 4px;max-width:720px;padding:14px 16px;border-radius:14px;background:var(--yel2)}.bksmp img{width:36px;height:36px;object-fit:contain;flex:none}.bksmp>div{flex:1;min-width:0}.bksmp b{display:block;font-size:15px}.bksmp small{display:block;font-size:13px;color:var(--sub);margin-top:2px}.bksmp .pill{flex:none}@media (max-width:600px){.bksmp{flex-wrap:wrap}.bksmp .pill{width:100%;text-align:center}}
+
+.ntapp{width:min(100%,520px)}
+.nag{padding:18px 20px;border-radius:20px;background:#fff;border:1px solid var(--line2);text-align:left;animation:axUp .25s ease both}
+.nag>b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:10px}.nag>b svg{width:14px;height:14px}
+.nag p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--sub)}
+.nag-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px}
+.nag-r>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.nag-r b{font-size:14px}.nag-r small{font-size:12.5px;color:var(--mute)}
+.nag-b{display:flex;gap:14px;align-items:center;margin:0!important}
+.ntt[aria-expanded="true"] .nti{background:#F1E6D6}
 </style>
 </head>
 <body>
@@ -2864,6 +2873,19 @@ function nextUp(L){var n=lessonsOf(L.level).filter(function(x){return x.no===L.n
 function showNext(L){var p=document.getElementById('player'),n=nextUp(L);if(!p||!n||p.querySelector('.nxup'))return;var d=document.createElement('div');d.className='nxup';
   d.innerHTML='<small>'+esc(n.s)+'</small><a class="ntgo" href="'+esc(n.h)+'"><i aria-hidden="true"></i><span>'+esc(n.t)+'</span><em aria-hidden="true">→</em></a><button class="lk" data-nxx>'+lc('여기 있을게요','Quedarme aquí')+'</button>';p.appendChild(d);}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-nxx]');if(b){var d=b.closest('.nxup');if(d)d.remove();}});
+
+/* 2026-12-24 율미: 앱 아이콘 = '이 강의가 앱에서는 여기 있어요' 안내. 앱은 레벨 회원만 (무료 아님) */
+function appGuide(L){var ko=lang==='ko';
+  if(!isPaid())return '<div class="nag"><b>'+LOCKI+lc('앱은 레벨 회원만 쓸 수 있어요','La app es solo para estudiantes con un nivel')+'</b><p>'+lc('레벨을 사면 같은 구글 계정으로 앱이 열리고, 강의에서 배운 단어를 앱에서 놀이로 연습해요.','Con un nivel se abre la app con tu misma cuenta de Google y practicas jugando las palabras de la clase.')+'</p><p class="nag-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><button class="lk" data-appx>'+lc('닫기','Cerrar')+'</button></p></div>';
+  if(!WB.d){if(!WB.err){WB.after=function(){var e=document.getElementById('ntapp');if(e&&!e.hidden)e.innerHTML=appGuide(L);};wbLoad();}return '<div class="nag"><p class="loading">…</p></div>';}
+  var G=WB.d[L.level]||[],gs=wbWinGroups(L),n=0;gs.forEach(function(gi){n+=G[gi][5].length;});
+  var names=gs.slice(0,3).map(function(gi){return esc(G[gi][ko?2:3]);}).join(' · ')+(gs.length>3?' …':'');
+  return '<div class="nag"><b>'+lc(t('lessonN',{n:L.no})+'에서 배운 단어, 앱에서는 여기 있어요','Las palabras de la clase '+L.no+' están aquí en la app')+'</b>'+
+    (gs.length?'<div class="nag-r"><span class="fri">'+img('dk-w','','')+'</span><span><b>'+lc('단어 탐험 · '+L.no+'단계','Exploración de palabras · Etapa '+L.no)+'</b><small>'+names+' · '+lc(n+'단어',n+' palabras')+'</small></span></div>':'<p>'+lc('이 강의 단어는 곧 앱에 들어가요.','Pronto estarán en la app.')+'</p>')+
+    '<p class="nag-b"><a class="pill" href="#/app">'+lc('앱에서 이어 하기','Seguir en la app')+'</a><button class="lk" data-appx>'+lc('닫기','Cerrar')+'</button></p></div>';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-appg],[data-appx]');if(!b)return;var box=document.getElementById('ntapp');if(!box)return;
+  var bt=document.querySelector('[data-appg]');if(b.dataset.appx!==undefined||!box.hidden){box.hidden=true;if(bt)bt.setAttribute('aria-expanded','false');return;}
+  var L=byId(b.dataset.appg);if(!L)return;box.innerHTML=appGuide(L);box.hidden=false;bt.setAttribute('aria-expanded','true');});
 function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((L.duration-(L.seconds||0))/60)):(L.minutes||0),pg=bookPages(L),A=appToday(),ad=A&&A.it&&A.it.length?(A.done?A.it.length:0)+'/'+A.it.length:'';
   var sub=!L.open?lc('아직 열리지 않은 강이에요','Esta clase aún no está abierta'):L.done?lc('다 들었어요 · 다시 보기','Ya la viste · volver a verla'):q?lc(Math.round((L.seconds||0)/60)+'분부터 이어 보기 · '+q+'% 들음','Seguir desde el minuto '+Math.round((L.seconds||0)/60)+' · '+q+'% visto'):lc('처음부터 보기 · '+(L.minutes||'')+'분','Empezar desde el inicio · '+(L.minutes||'')+' min');
   var go=L.open?'<button class="ntgo" data-dfull>'+'<i aria-hidden="true"></i><span>'+lc('들어가기','Entrar')+'<small>'+lc('전체 화면','Pantalla completa')+'</small></span><em aria-hidden="true">→</em></button>':'<a class="ntgo lk0" href="#/billing">'+LOCKI+'<span>'+lc('열기','Desbloquear')+'</span></a>';
@@ -2873,7 +2895,7 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
     (ntHint()?'<button class="nthint m" data-nthx>'+lc('옆으로 넘겨 다른 강을 골라요','Desliza para elegir otra clase')+' <b>✕</b></button>':'')+'<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+(x.done?'':p?' · '+p+'%':'')+'</b><small>'+esc(title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
     '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
     '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-dfull data-ntw="v"')+tile('b',dkName('b'),pg?String(pg):'','data-dfull data-ntw="b"')+tile('w',dkName('w'),'','data-dfull data-ntw="w"'):'')+
-    tile('a',ko?'앱':'App',ad)+tile('q',ko?'질문':'Preguntar','')+'</div></div></section>';}
+    '<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('어디서 연습?','¿Dónde practicar?'):lc('레벨 회원','Con un nivel'))+'</small></button>'+'</div><div class="ntapp" id="ntapp" hidden></div></div></section>';}
 var dkZ=10;
 function dkMob(){return window.innerWidth<=760||window.innerHeight<=520;}
 /* 휴대폰: 영상은 위에 고정, 아래는 교재·AI·질문·앱 중 하나. 가로로 돌리면 나란히 */
