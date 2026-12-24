@@ -1,7 +1,11 @@
 import os,json,glob,shutil,hashlib,re
 S='site/';O='dist/';shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'packs')
 meta=json.load(open('meta.json'))
-items=sorted(((f,os.path.getsize('opt/'+f)) for f in os.listdir('opt')),key=lambda x:-x[1])
+# 12/24 최종 최적화: 어느 화면·스크립트에서도 부르지 않는 그림은 설치 묶음에서 뺌(원본은 assets/opt에 그대로)
+_ref=''.join(open(x,encoding='utf-8',errors='ignore').read() for x in glob.glob(S+'*.dc.html')+glob.glob(S+'*.js')+glob.glob('tpl/*.js')+glob.glob('tpl/*.html'))
+_all=os.listdir('opt');_use=[f for f in _all if f in _ref]
+print('pack: skip unused', len(_all)-len(_use), 'KB', sum(os.path.getsize('opt/'+f) for f in _all if f not in _use)//1024)
+items=sorted(((f,os.path.getsize('opt/'+f)) for f in _use),key=lambda x:-x[1])
 N=4;packs=[[] for _ in range(N)];sz=[0]*N
 for f,s in items:
     i=sz.index(min(sz));packs[i].append(f);sz[i]+=s
