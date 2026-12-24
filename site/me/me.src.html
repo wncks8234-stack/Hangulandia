@@ -2271,7 +2271,7 @@ function tuneAsk(btn){var ko=lang==='ko',z=tuneZone(TUNE.x,TUNE.y),sd=TSD[TUNE.s
   var row=function(ic,h,d){return '<li><i>'+ic+'</i><span><b>'+esc(h)+'</b><small>'+esc(d)+'</small></span></li>';};
   var w=document.createElement('div');w.className='tnm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
   w.innerHTML='<div class="tnm-c" style="--tg:'+tuneGlow(TUNE.x)+';--tc1:'+tuneMist(TUNE.x,0)+';--tc2:'+tuneMist(TUNE.x,1)+'"><small class="tnm-k">'+lc('이렇게 바뀌어요','Así quedará tu IA')+'</small>'+
-   '<span class="tnm-orb">'+aiFace(a,'')+'</span><b class="tnm-t">'+esc(ko?sd[0]:sd[1])+' · '+esc(tuneName())+'</b><p class="tnm-s">'+esc(a[lang])+lc('는 이제 이런 코치예요',' será una coach así')+'</p>'+
+   '<span class="tnm-orb">'+aiFace(a,'')+'</span><b class="tnm-t">'+esc(ko?sd[0]:sd[1])+' · '+esc(tuneName())+'</b><p class="tnm-s">'+esc(a[lang])+lc(((function(w){var c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'은':'는';})(a[lang]))+' 이제 이런 코치예요',' será una coach así')+'</p>'+
    '<ul class="tnm-l">'+row('💬',lc('말투','Cómo habla'),ko?TZD[z][0]:TZD[z][1])+row(['↺','→','↗'][TUNE.st],lc('공부 방식','Cómo estudias'),ko?sd[2]:sd[3])+row('◎',lc('목표','Meta'),(g?lc(fmtShort(g)+'까지 '+lvName(lv)+' 끝내기','Terminar '+lvName(lv)+' antes del '+fmtShort(g)):lc('목표 없음','Sin meta'))+' · '+lc('하루 '+m+'분',m+' min al día'))+'</ul>'+
    '<p class="tnm-q">“'+esc(tuneLine(contLesson().no))+'”</p><p class="tnm-a">'+lc('이대로 적용할까요?','¿Lo aplicamos así?')+'</p>'+
    '<div class="tnm-b"><button class="lk" data-tnmx="1">'+lc('조금 더 고칠게요','Quiero ajustar más')+'</button><button class="pill" data-tnmok="1">'+lc('네, 적용해요','Sí, aplicar')+'</button></div></div>';
