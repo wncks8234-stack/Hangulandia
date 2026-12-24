@@ -1459,9 +1459,12 @@ html.bmon{overflow:hidden}
 .chwa1{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--sub);margin:14px 2px 0;line-height:1.5}.chwa1 .ci{width:18px;height:18px;flex:none;margin-top:1px}.chwa1 small{display:block;font-size:12px;color:var(--mute)}
 .chg .chw{max-width:none;display:flex;flex-direction:column;min-height:calc(100vh - 120px)}
 .chg .chlog{flex:1}
-.cbs{margin:6px 0 0!important;font-size:16px!important;font-weight:600;line-height:1.55!important}
+.cbs{margin:6px 0 0!important;font-size:16px!important;font-weight:500;line-height:1.6!important;color:var(--ink)}
+.chg .chw{min-height:560px}.che{margin:auto;text-align:center;padding:24px 16px;max-width:340px}.che .chav{width:84px;height:84px;margin:0 auto 12px;display:block;background:transparent}.che b{display:block;font-size:26px;color:var(--ink)}.che p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.6;word-break:keep-all;text-wrap:balance}.chwa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0}.chwa small{font-size:12px;color:var(--mute)}.chwab{display:inline-flex;align-items:center;gap:8px}.chwab .ci{color:inherit;width:18px;height:18px}
+.chwa1{align-items:flex-start}.chwa1 .ci{margin-top:1px;color:#25A35A}.chwa1 .lk{min-height:0;display:inline}.chwa1 small{margin-top:2px}.chwa1 span{display:block}
 .cbm{margin-top:10px;font-size:14px;color:var(--sub)}.cbm summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--gold);list-style:none}.cbm summary::-webkit-details-marker{display:none}.cbm summary::after{content:' ↓'}.cbm[open] summary::after{content:' ↑'}.cbm p{margin:6px 0 0;line-height:1.65}
-@media (max-width:900px){.chg{grid-template-columns:1fr;gap:14px}.chs{position:static}.chs h1{font-size:24px;margin:0 0 10px}.cht{grid-template-columns:repeat(4,1fr);gap:6px}.cht button{align-items:center;text-align:center;padding:10px 4px 8px}.cht button span{font-size:12px;white-space:nowrap;letter-spacing:-.02em}.cht button small{display:none}.chg .chw{min-height:0}.chwa1{margin-top:10px}}
+@media (max-width:900px){.che{display:none}.chg .chw{border:0;background:transparent;border-radius:0;overflow:visible;min-height:0}.chg .chlog{padding:4px 0 8px;background:transparent}.chg .cb .chav{display:none}.chg .cbb{max-width:100%;border-radius:16px}.chg .cm{max-width:88%}.chg .chf{padding:10px 0 0;border-top:1px solid var(--line2);background:transparent}.chg .vcard{flex-wrap:wrap}.chg .vcard>div{flex:1 1 140px}}
+@media (max-width:900px){.chg{grid-template-columns:1fr;gap:14px}.chs{position:static}.chs h1{font-size:24px;margin:0 0 10px}.cht{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cht button{align-items:center;text-align:center;padding:10px 2px 8px;min-width:0}.cht button span{font-size:12px;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}.chg>*{min-width:0}.cht button small{display:none}.chg .chw{min-height:0}.chwa1{margin-top:10px}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* AI 멘트 사전: 한 번에 한 마디, 7초 */
@@ -3199,29 +3202,30 @@ function chSay(k,typed){
   if(k){CH.log.push({bot:1,k:k});}else CH.log.push({bot:1,hand:1,typed:typed});
   CH.end=!k;route();chScroll();
 }
-function chScroll(){setTimeout(function(){var b=document.querySelector('.chlog > :last-child');if(b)b.scrollIntoView({block:'end',behavior:'smooth'});},30);}
+function chScroll(){setTimeout(function(){var a=document.querySelectorAll('.chlog > .cb');var b=a[a.length-1];if(!b)return;var r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b.scrollIntoView({block:r.height>innerHeight*.8?'start':'end',behavior:'smooth'});},30);}
 function chSplit(h){var m=h.match(/^(.+?[.!?。])\s+(.+)$/);if(!m)return [h,''];if(m[1].replace(/<[^>]+>/g,'').length<24){var n=m[2].match(/^(.+?[.!?。])\s+(.+)$/);return n?[m[1]+' '+n[1],n[2]]:[h,''];}return [m[1],m[2]];}
 var CHTI=['pay','level','bug','video'];
 function vHelp(){
   /* 2026-12-24 율미 결정: 글을 줄이고 화면을 넓게. 주제 4개 → 그 안의 질문, 짧은 답 + 카드, WhatsApp 안내는 한 곳 */
   var ko=lang==='ko',a='<span class="chav">'+img('yoolmi-smile','')+'</span>',tp=CH.tp||0;
   var bot=function(html,ex){return '<div class="cb">'+a+'<div class="cbb">'+html+(ex||'')+'</div></div>';};
-  var topics='<div class="cht" role="tablist">'+CHG[lang].map(function(g,gi){var n=CHQ.filter(function(q){return q[1]===gi;}).length;return '<button role="tab" aria-selected="'+(gi===tp)+'" class="'+(gi===tp?'on':'')+'" data-act="chtp" data-tp="'+gi+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span><small>'+n+'</small></button>';}).join('')+'</div>';
+  var topics='<div class="cht" role="tablist">'+CHG[lang].map(function(g,gi){return '<button role="tab" aria-selected="'+(gi===tp)+'" class="'+(gi===tp?'on':'')+'" data-act="chtp" data-tp="'+gi+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span></button>';}).join('')+'</div>';
   var qs='<ul class="chq">'+CHQ.filter(function(q){return q[1]===tp;}).map(function(q){return '<li><button data-ch="'+q[0]+'"><span>'+esc(q[ko?2:3])+'</span><i>→</i></button></li>';}).join('')+'</ul>';
   var side='<aside class="chs"><h1 class="hand">'+(ko?'무엇이 궁금해요?':'¿Qué necesitas?')+'</h1>'+topics+qs+
     '<p class="chwa1">'+CI.wa+'<span>'+(ko?'직접 묻고 싶으면 ':'Para escribirme directo, ')+'<a class="lk" href="'+waLink('','')+'" target="_blank" rel="noopener">WhatsApp →</a><small>'+t('ch48')+'</small></span></p></aside>';
-  var log=bot('<p>'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'주제를 고르거나 아래에 직접 써 주세요.':'Elige un tema o escríbeme abajo.')+'</p>');
+  var log=CH.log.length?bot('<p>'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'주제를 고르거나 아래에 직접 써 주세요.':'Elige un tema o escríbeme abajo.')+'</p>'):
+    '<div class="che"><span class="chav">'+img('yoolmi-smile','')+'</span><b class="hand">'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!'):(ko?'안녕하세요!':'¡Hola!'))+'</b><p>'+(ko?'질문을 고르거나 아래에 써 주면 바로 답해 드려요.':'Elige una pregunta o escríbela abajo y te respondo al momento.')+'</p></div>';
   CH.log.forEach(function(m,i){
     var last=i===CH.log.length-1;
     if(m.me){log+='<div class="cm"><p>'+esc(m.txt)+'</p></div>';return;}
-    if(m.hand){log+=bot('<p>'+t('chHand')+'</p>','<div class="cbv"><div class="vcard vwa">'+CI.wa+'<div><b>WhatsApp · +82 10 2327 5003</b><small>'+t('ch48')+'</small></div></div></div><p class="chwa"><a class="pill" href="'+waLink(m.topic||'',m.typed||'')+'" target="_blank" rel="noopener">'+t('chWa')+'</a></p>');return;}
+    if(m.hand){log+=bot('<p>'+t('chHand')+'</p>','<p class="chwa"><a class="pill chwab" href="'+waLink(m.topic||'',m.typed||'')+'" target="_blank" rel="noopener">'+CI.wa+t('chWa')+'</a><small>'+t('ch48')+'</small></p>');return;}
     if(m.ok){log+=bot('<p><span class="cbt">'+CI.ok+t('chOk')+'</span></p>');return;}
     var sp=chSplit(chAns(m.k));
     log+=bot('<span class="cbt">'+CI[m.k]+esc(chQ(m.k))+'</span><p class="cbs">'+sp[0]+'</p>','<div class="cbv">'+chVis(m.k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+(ko?'자세히 보기':'Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(m.k)?'<p class="chl">'+chLinks(m.k)+'</p>':'')+(last?'<div class="chips chy"><button data-chy="'+m.k+'">'+t('chYes')+'</button><button data-chn="'+m.k+'">'+t('chNo')+'</button></div>':''));
   });
   var lst=CH.log[CH.log.length-1];
   if(lst&&!lst.k)log+='<div class="chips chr"><button data-chr="1">'+t('chAgain')+'</button></div>';
-  var h='<div class="chg">'+side+'<div class="chw"><div class="chh">'+a+'<div><b>'+(ko?'율미 선생님':'Profe Yoolmi')+'</b><small>'+(ko?'자동 답변':'Respuestas rápidas')+'</small></div></div>'+
+  var h='<div class="chg">'+side+'<div class="chw">'+
     '<div class="chlog" aria-live="polite">'+log+'</div>'+
     '<form class="chf" data-chf="1"><input name="q" autocomplete="off" placeholder="'+t('chType')+'" aria-label="'+t('chType')+'"><button class="pill" type="submit">'+t('chSend')+'</button></form></div></div>'+legal();
   return shell('help',h);
