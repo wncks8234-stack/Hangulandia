@@ -48,7 +48,7 @@ class Song:
     def __init__(s,seed,B,rub=.06): s.b={};s.r=np.random.default_rng(seed);s.B=B;s.rub=rub;s.ph=s.r.uniform(0,6,2)
     def tm(s,b):
         t=b*s.B;t+=s.rub*(math.sin(t*2*math.pi/6+s.ph[0])+math.sin(t*2*math.pi/9.4+s.ph[1]))*.5*min(1,t/2)
-        if t>43.5:t+=(t-43.5)**2*.04
+        if t>D-6:t+=(t-(D-6))**2*(.04 if D<50 else .022)
         return t
     def n(s,k,b,m,d,v,pan=0,rel=.4,att=0,lay=0,j=.012):
         ld=LEAD.get(k,0);t0=s.tm(b);x=note(k,m,max(.1,s.tm(b+d)-t0+ld),float(np.clip(v*s.r.normal(1,.05),.03,1)),rel,att,lay);t=max(0,t0+s.r.normal(0,j)-ld);y=s.b.setdefault(k,np.zeros((int((D+6)*SR),2),np.float32));i=int(t*SR);a=(pan+1)*np.pi/4;y[i:i+len(x)]+=(x*np.float32([np.cos(a),np.sin(a)])*1.414)[:len(y)-i]
@@ -73,7 +73,7 @@ class Song:
         for k,x in s.b.items():
             g,w=lv.get(k,(1,.25));x=Pedalboard(EQ.get(k,[HighpassFilter(40)]))(x.T.copy(),SR).T*g;dry+=x;wet+=x*w
         W_=np.stack([sg.fftconvolve(wet[:,c],IR[:,c])[:len(dry)] for c in(0,1)],1);b=sg.butter(2,160/(SR/2),'high',output='sos');y=dry+sg.sosfilt(b,W_,axis=0);y=y[:int(D*SR)];t=np.arange(len(y))/SR
-        y*=np.interp(t,[0,4,9,17,24,34,37,39,49],10**(np.array([0,0,-.5,-1,-1,.5,-1,1,1])/20))[:,None]
+        if D<50:y*=np.interp(t,[0,4,9,17,24,34,37,39,49],10**(np.array([0,0,-.5,-1,-1,.5,-1,1,1])/20))[:,None]
         y=Pedalboard([HighShelfFilter(2400,3.0),HighShelfFilter(6500,5.0),Compressor(-22,1.4,40,300)])(y.T.astype(np.float32),SR).T
         e=int(1.8*SR);y[-e:]*=(np.cos(np.linspace(0,np.pi/2,e))**1.5)[:,None];m=pl.Meter(SR);y=y*10**((-15.5-m.integrated_loudness(y))/20)
         pk=.84;a=np.abs(y).max(1);need=np.minimum(1,pk/np.maximum(a,1e-6));w=int(.004*SR);from scipy.ndimage import minimum_filter1d,gaussian_filter1d;gg=gaussian_filter1d(minimum_filter1d(need,w*8),w*2);y=np.clip(y*gg[:,None],-.89,.89);print('눌린 정도 최대 %.1fdB'%(20*np.log10(gg.min())))
