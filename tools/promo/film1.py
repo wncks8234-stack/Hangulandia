@@ -90,9 +90,30 @@ def s7(t):
     f,_=cam(load('C7'),t,34.4,39,(.5,.66,1.45),(.5,.5,1.0),ez);return f
 def s8(t):
     f,_=cam(load('C8a'),t,38.2,40.9,(.5,.52,1.06),(.5,.5,1.0),lin);petals(f,t,4,9,.8,25,60);return f
+_ey={}
+def smile(u):
+    """얼굴은 그대로, 눈만: 동그란 눈이 살짝 납작해졌다가 웃는 눈으로"""
+    c=load('C8c','C8b',True)
+    if u<=0:return c
+    if not _ey:
+        d=load('C8d','C8c',True);O=[(369,881),(512,860)];A=[(357,887),(523,860)];m=np.zeros(c.shape[:2],np.uint8)
+        for x,y in O:cv2.ellipse(m,(x,y),(27,29),0,0,360,255,-1)
+        b=c.copy()
+        for x,y in O:  # 눈 자리를 둘레 살색으로 부드럽게 메움
+            r=46;q=b[y-r:y+r,x-r:x+r].copy();k=m[y-r:y+r,x-r:x+r];b[y-r:y+r,x-r:x+r]=cv2.inpaint(q,k,9,cv2.INPAINT_TELEA)
+        g=cv2.GaussianBlur(b,(0,0),7);mm=cv2.GaussianBlur(m,(0,0),3)[...,None]/255.;b=(b*(1-mm)+g*mm).astype(np.uint8);_ey['b']=b
+        def cut(im,x,y,rx,ry):
+            q=im[y-46:y+46,x-46:x+46];l=q.max(2).astype(np.float32);sk=np.percentile(l,85);dk=np.percentile(l,1);a=np.clip((sk-14-l)/(sk-14-dk),0,1);w=np.zeros(a.shape,np.float32);cv2.ellipse(w,(46,46),(rx,ry),0,0,360,1,-1);return np.dstack([np.full(a.shape+(3,),0,np.float32)+np.median(q[a>.9],0),a*cv2.GaussianBlur(w,(0,0),1.5)])
+        _ey['o']=[cut(c,x,y,25,27) for x,y in O];_ey['a']=[cut(d,x,y,42,26) for x,y in A];_ey['p']=O
+    f=_ey['b'].copy()
+    for n,(x,y) in enumerate(_ey['p']):
+        for sp,k,al,dy in((_ey['o'][n],lerp(1,.22,seg(u,0,.55)),1-seg(u,.5,.68),6*seg(u,0,.55)),(_ey['a'][n],lerp(.35,1,ez(seg(u,.45,1))),seg(u,.48,.68),lerp(5,0,seg(u,.45,1)))):
+            if al<=0:continue
+            q=cv2.warpAffine(sp,np.float32([[1,0,0],[0,k,46*(1-k)+dy]]),(92,92),flags=cv2.INTER_LINEAR);a=q[...,3:]*al;r=f[y-46:y+46,x-46:x+46];r[:]=(r*(1-a)+q[...,:3]*a).astype(np.uint8)
+    return f
 def s8b(t):
-    c=load('C8c','C8b',True);d=load('C8d','C8c',True)
-    f,_=cam(seq(t,[(40.3,load('C8b'),0),(41.7,c,.27),(43.4,d,.14),(43.75,c,.16)]),t,40.2,49.5,(.5,.5,1.0),(.5,.52,1.10),lin);petals(f,t,5,9,.8,25,60)
+    c=smile(seg(t,42.65,42.95))
+    f,_=cam(seq(t,[(40.3,load('C8b'),0),(41.7,c,.27)]),t,40.2,49.5,(.5,.5,1.0),(.5,.52,1.10),lin);petals(f,t,5,9,.8,25,60)
     return bright(f,ez(seg(t,45.6,46.8)),(226,240,250))
 shots=[(0,s1,0),(4.5,s2,.6),(9,s3,0),(13.5,s4,.5),(19.9,s5,.5),(21.9,s5b,.3),(24,s6a,.3),(26,s6,.3),(34.5,s7,.4),(38.25,s8,.4),(40.3,s8b,.27)]
 D=49.5
@@ -115,4 +136,4 @@ if __name__=='__main__':
         T=[float(x) for x in sys.argv[2:]];F=[cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA) for f in render('',shots,caps,D,'',frames=T)]
         while len(F)%7:F.append(np.zeros_like(F[0]))
         cv2.imwrite(sys.argv[1],np.vstack([np.hstack(F[i:i+7]) for i in range(0,len(F),7)]),[1,90])
-    else: render('E1.mp4',shots,caps,D,'mix1.wav')
+    else: render('E1.mp4',shots,caps,D,'new2.wav')
