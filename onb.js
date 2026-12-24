@@ -9,13 +9,14 @@
    HLOnb.walkIn(el, delay) : 마을 토순이가 옆에서 걸어 나옴 */
 (function () {
   'use strict';
-  var W = window, D = document, K = 'yoolmi-app-onb', COOL = 0;
+  var W = window, D = document, K = 'yoolmi-app-onb', COOL = 0, FWD = 0;
   function ls() { try { return W.localStorage; } catch (e) { return null; } }
   function ko() { try { return (W.localStorage.getItem('yoolmi-lang') || 'ko') !== 'es'; } catch (e) { return true; } }
   function get() { var l = ls(); return l ? (l.getItem(K) || '') : 'done'; }
   function set(v) { var l = ls(); if (l) l.setItem(K, v); }
   var NAME = { ai: ['HANGULANDIA AI', 'HANGULANDIA IA'], exp: ['탐험 토순이', 'Tosuni exploradora'], farm: ['농부 토순이', 'Tosuni granjera'], lab: ['연구소 토순이', 'Tosuni científica'], bar: ['바리스타 토순이', 'Tosuni barista'] };
   var BARP = { hi: 'wave', point: 'point', talk: 'thumb', wow: 'wow', joy: 'cheer', think: 'think', bow: 'bow', heart: 'heart', tray: 'tray' };
+  var SHRINK = { 'exp-think': .8, 'farm-rest': .82, 'farm-think': .8, 'farm-wow': .86, 'exp-wow': .96 };
   function src(c, p) { if (c === 'bar') return 'media/cf-sr-' + (BARP[p] || 'wave') + '.webp'; return 'media/onb-' + c + '-' + (p || 'hi') + '.webp'; }
   ['exp', 'farm', 'lab'].forEach(function (c) { ['hi', 'point', 'talk', 'wow', 'joy', 'think'].forEach(function (p) { var im = new Image(); im.src = src(c, p); }); });
   var PROG = [['씨앗', 'Semilla'], ['물', 'Agua'], ['책', 'Libro'], ['퀴즈', 'Quiz'], ['연구', 'Lab']];
@@ -124,7 +125,7 @@
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
       bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
       if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
-      else { var im = who.querySelector('img'); if (!im) { who.innerHTML = '<img alt="">'; im = who.querySelector('img'); } im.classList.remove('pop'); im.src = src(s.c, s.p); void im.offsetWidth; im.classList.add('pop'); }
+      else { var im = who.querySelector('img'); if (!im) { who.innerHTML = '<img alt="">'; im = who.querySelector('img'); } im.classList.remove('pop'); im.src = src(s.c, s.p); /* 12/24 사장님: 토순이 크기를 일정하게 — 쪼그려 앉거나 앉은 그림은 머리가 커 보여서 줄임 */ im.style.maxHeight = Math.round(172 * (SHRINK[s.c + '-' + s.p] || 1)) + 'px'; void im.offsetWidth; im.classList.add('pop'); }
       if (s.enter) { try { runIn(who, fx, s.enter); } catch (e) {} }
       lastC = s.c;
       if (clean) { try { clean(); } catch (e) {} clean = null; } fx.innerHTML = '';
@@ -143,7 +144,7 @@
       COOL = Date.now() + 3500;
       if (clean) { try { clean(); } catch (e) {} clean = null; }
       W.removeEventListener('resize', place); ov.style.opacity = '0';
-      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { el.click(); } catch (x) {} } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
+      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
     }
     var sk = ov.querySelector('.sk'); if (sk) sk.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fin(true); });
     var lock = Date.now() + 600;
@@ -154,7 +155,7 @@
         var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, x = (e.clientX - o.left) / z, y = (e.clientY - o.top) / z;
         if (!R || x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
         var el = s.t && s.t(); if (i >= ST.length - 1) { fin(false, el); return; }
-        try { if (el) el.click(); } catch (x2) {} go(i + 1); return;
+        try { if (el) { FWD = 1; el.click(); } } catch (x2) {} FWD = 0; go(i + 1); return;
       }
       go(i + 1);
     });
@@ -262,6 +263,9 @@
     return '';
   }
   D.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; var m = gate(a.getAttribute('href') || ''); if (!m) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(m); } catch (x) {} }, true);
+  /* 12/24 사장님: 첫 온보딩 중에는 토순이·AI가 가리키는 것만 눌림. 안내 말풍선이 잠깐 사라진 사이(화면 넘어갈 때)에도 아래 탭으로 다른 곳에 가지 않게 막음. 같은 자리에서 6번 넘게 누르면(안내가 안 뜨는 버그일 수도) 풀어 줌 */
+  var NB = 0, NBT = 0;
+  D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '토순이 안내를 먼저 따라가 봐요' : 'Primero sigue a Tosuni'); } catch (x) {} }, true);
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
   function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if (!st || st === 'done') return; fn(); } catch (e) {} }, 1500); }
