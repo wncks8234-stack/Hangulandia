@@ -3081,7 +3081,7 @@ function giftWatch(){
 var CH={tp:0,sel:null};
 var WA='821023275003';
 function devName(){var u=navigator.userAgent||'';
-  var os=/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'otro';
+  var os=/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':(lang==='ko'?'기타':'otro');
   var br=/Edg\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'';return os+(br?' · '+br:'');}
 function waLink(topic,txt){
   var ko=lang==='ko';
