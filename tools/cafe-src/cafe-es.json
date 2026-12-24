@@ -497,7 +497,10 @@
   "맞힌 주문 · 월요일마다 새로 시작": "Pedidos acertados · se reinicia cada lunes",
   "하트 많은 순": "Corazones",
   "오래된 카페": "Días",
-  "도움 받는 곳": "Ayuda"
+  "도움 받는 곳": "Ayuda",
+  "맞힌 주문 · 월요일마다 새로 시작 · 50등까지": "Pedidos acertados · Empieza cada lunes · Top 50",
+  "새로 연 카페": "Nuevos",
+  "오늘의 추천 카페": "Recomendados de hoy"
  },
  "rx": [
   [
@@ -627,6 +630,14 @@
   [
    "^(.+)로 넓힐 수 있어요! 상점 › 매장$",
    "¡Ya puedes agrandar tu café! Tienda › Local"
+  ],
+  [
+   "^(\\d+)등 · 상위 (\\d+)%$",
+   "#$1 · Top $2%"
+  ],
+  [
+   "^내 자리 · 상위 (\\d+)%$",
+   "Tu lugar · Top $1%"
   ]
  ]
 }

@@ -1832,7 +1832,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
  function next1(g){try{rummage(0);tos.querySelector('img').src=tSrc('idle')}catch(e){}g.got1=1;g.solved=0;{const bb=g.el.querySelector('.bub');bb&&bb.classList.remove('sv')}if(!g.yo)S.spdB=(S.spdB||0)+basePrice(g)-base0(g);g.p1=price(g);use(g.m);g.m=g.m2;g.m2=null;g.Q=null;S.busy=false;const b=g.el.querySelector('.bub');if(b){const i=b.querySelector('img');i&&i.remove();const m2=b.querySelector('.m2');m2&&m2.classList.remove('m2')}
   talk(g,['하나 더 주세요!','¡Y otro, por favor!']);setTimeout(()=>order(g),700)}
  /* owner 2026-12-20: 틀리면 코인 대신 재료(재고) 1개를 버림. 율미 선생님·다시 온 손님은 안 버림 */
- function wastes(g){return !g.yo&&!g.re&&g.m&&g.m.mx&&g.m.sk>0}
+ function wastes(g){/* 12/24 owner: 알바 중엔 틀려도 친구 재고가 줄지 않음(일부러 틀리기 막기) */return !S.helping&&!g.yo&&!g.re&&g.m&&g.m.mx&&g.m.sk>0}
  function lose(g){if(!S.open||!wastes(g))return;const m=g.m;m.sk=Math.max(0,m.sk-1);try{kitchen()}catch(e){}S.waste=(S.waste||0)+1;if(m.sk===0){S.sel.delete(m.id);if(!soCheck())setTimeout(()=>toast(`${mname(m)} 재료를 다 썼어요 · Se acabó`),1200)}hud();
   const p=document.createElement('div');p.className='minus';p.textContent='재료 -1';p.style.left=g.el.style.left;p.style.top=(parseFloat(g.el.style.top)-18)+'%';room.appendChild(p);setTimeout(()=>p.remove(),1300)}
  function showCombo(){const c=$('.combo');if(S.combo>=2){c.textContent=`콤보 ${S.combo}!`+(comboBonus(S.combo)?` +${comboBonus(S.combo)}`:'');c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}else c.classList.remove('on')}

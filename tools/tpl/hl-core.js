@@ -372,7 +372,7 @@
     },
     /* 우리 반 (cafe): only these server functions, only for a signed-in student */
     cafe: function (fn, args) {
-      var OK = { cafe_profile_save: 1, cafe_add_correct: 1, cafe_heart: 1, cafe_class_street: 1, cafe_class_week: 1, cafe_class_street_v2: 1, cafe_visit: 1, cafe_help_start: 1, cafe_help_finish: 1, cafe_help_claim: 1, cafe_help_pending: 1, cafe_class_street_v3: 1, cafe_class_regulars: 1 };
+      var OK = { cafe_profile_save: 1, cafe_add_correct: 1, cafe_heart: 1, cafe_class_street: 1, cafe_class_week: 1, cafe_class_street_v2: 1, cafe_visit: 1, cafe_help_start: 1, cafe_help_finish: 1, cafe_help_claim: 1, cafe_help_pending: 1, cafe_class_street_v3: 1, cafe_class_regulars: 1, cafe_school_street: 1, cafe_school_week: 1, cafe_school_regulars: 1, cafe_heart_v2: 1, cafe_visit_v2: 1, cafe_help_start_v2: 1, cafe_help_finish_v2: 1, cafe_profile_save_v2: 1 };
       if (!OK[fn]) return Promise.resolve({ state: 'error' });
       if (!sb || !user) return Promise.resolve({ state: 'login' });
       return sb.rpc(fn, args || {}).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });

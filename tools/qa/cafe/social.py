@@ -14,14 +14,14 @@ FAKE=r"""
  window.__fakeCafe=(fn,a)=>{window.__soc.calls.push(fn);const ok=x=>new Promise(r=>setTimeout(()=>r(x),300));
   if(CASE==='offline')return ok({state:'error'});
   if(CASE==='noclass')return ok({state:'noclass'});
-  if(fn==='cafe_profile_save')return ok({ok:true});
-  if(fn==='cafe_class_street_v3'){let L=[me,...cafes];const q=(a.p_q||'');if(q)L=L.filter(c=>c.name.includes(q)||c.nick.includes(q));if(a.p_sort==='days')L.sort((x,y)=>(y.me-x.me)||(y.days-x.days));else if(a.p_sort==='open')L.sort((x,y)=>(y.me-x.me)||(y.open-x.open)||(y.hearts-x.hearts));else L.sort((x,y)=>(y.me-x.me)||(y.hearts-x.hearts));return ok({state:'ok',total:L.length,cafes:L.slice(a.p_offset,a.p_offset+a.p_limit)})}
-  if(fn==='cafe_class_regulars')return ok({state:'ok',cafes:cafes.slice(0,CASE==='few'?1:5).map((c,i)=>Object.assign({},c,{my_hearts:i+1,i_helped:i%2,helped_me:i%3,score:9-i}))});
-  if(fn==='cafe_class_week'){if(N<3)return ok({state:'ok',total:12,members:N+1,mine:12,rank:null});return ok({state:'ok',total:812,members:31,mine:23,top:[{nick:'긴닉네임긴닉네임긴닉',n:88,rank:1,me:false},{nick:'Sofía',n:61,rank:2,me:false},{nick:'민지',n:61,rank:2,me:false}],me:{rank:12,n:23},above:{nick:'하늘',n:25,rank:11}})}
-  if(fn==='cafe_heart')return ok({ok:true,hearts:41});
-  if(fn==='cafe_visit')return ok({state:'ok',id:a.p_id,nick:'Sofía',name:'Café de Sofía',hearts:41,look:{eq:{room:'berry',table:'wood',chair:'wood'},col:{room:0},exp:1,tables:3,shop:{open:true,m:{ju1:3,ck1:2}},staff:{},days:30}});
-  if(fn==='cafe_help_start')return ok({state:'ok',menus:{ju1:3,ck1:2}});
-  if(fn==='cafe_help_finish')return ok({ok:true});
+  if(fn==='cafe_profile_save'||fn==='cafe_profile_save_v2')return ok({ok:true});
+  if(fn==='cafe_class_street_v3'||fn==='cafe_school_street'){let L=[me,...cafes];const q=(a.p_q||'');if(q)L=L.filter(c=>c.name.includes(q)||c.nick.includes(q));if(a.p_sort==='days')L.sort((x,y)=>(y.me-x.me)||(y.days-x.days));else if(a.p_sort==='open')L.sort((x,y)=>(y.me-x.me)||(y.open-x.open)||(y.hearts-x.hearts));else if(a.p_sort==='new')L.sort((x,y)=>(y.me-x.me)||(y.id<x.id?-1:1));else L.sort((x,y)=>(y.me-x.me)||(y.hearts-x.hearts));return ok({state:'ok',total:L.length,cafes:L.slice(a.p_offset,a.p_offset+a.p_limit),picks:a.p_offset||q?[]:cafes.filter(c=>c.open).slice(3,6)})}
+  if(fn==='cafe_class_regulars'||fn==='cafe_school_regulars')return ok({state:'ok',cafes:cafes.slice(0,CASE==='few'?1:5).map((c,i)=>Object.assign({},c,{my_hearts:i+1,i_helped:i%2,helped_me:i%3,score:9-i}))});
+  if(fn==='cafe_class_week'||fn==='cafe_school_week'){if(N<3)return ok({state:'ok',total:12,members:N+1,mine:12,rank:null});const T=[];for(let i=0;i<50;i++)T.push({nick:i===0?'긴닉네임긴닉네임긴닉':nicks[i%12],n:Math.max(1,90-i*2),rank:i+1,me:false});return ok({state:'ok',total:812,members:128,mine:3,top:T,me:{rank:87,n:3,of:128,pct:68},above:{nick:'하늘',n:4,rank:80}})}
+  if(fn==='cafe_heart'||fn==='cafe_heart_v2')return ok({ok:true,hearts:41});
+  if(fn==='cafe_visit'||fn==='cafe_visit_v2')return ok({state:'ok',id:a.p_id,nick:'Sofía',name:'Café de Sofía',hearts:41,look:{eq:{room:'berry',table:'wood',chair:'wood'},col:{room:0},exp:1,tables:3,shop:{open:true,m:{ju1:3,ck1:2}},staff:{},days:30}});
+  if(fn==='cafe_help_start'||fn==='cafe_help_start_v2')return ok({state:'ok',menus:{ju1:3,ck1:2}});
+  if(fn==='cafe_help_finish'||fn==='cafe_help_finish_v2')return ok({ok:true});
   if(fn==='cafe_help_claim')return ok({state:'ok',rows:[]});
   if(fn==='cafe_help_pending')return ok({state:'ok',n:0});
   if(fn==='cafe_add_correct')return ok({added:1,week:24});
