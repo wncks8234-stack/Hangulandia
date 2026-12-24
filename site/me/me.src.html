@@ -756,23 +756,11 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .gform input{width:100%;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
 .gdone{background:var(--yel2);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:520px}.gdone p{margin:6px 0}
 .gsent li .t{overflow-wrap:anywhere}
-.chw{max-width:680px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
-.chh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.chh b{display:block;font-size:15px}.chh small{display:block;font-size:12px;color:var(--mute)}
 .chav{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--side)}.chav img{width:100%;height:100%;object-fit:cover}
-.chlog{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--bg)}
-.cb{display:flex;gap:8px;align-items:flex-start}.cbb{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:88%;min-width:0}
-.cbb>p{margin:0;font-size:15px;line-height:1.6}.cbb .sm{margin:6px 0 0}.chl{margin:8px 0 0}.chwa{margin:10px 0 0}.chwa .pill{font-size:14px;padding:10px 18px}
-.cm{align-self:flex-end;max-width:80%;background:var(--yel2);border-radius:16px 4px 16px 16px;padding:10px 14px}.cm p{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.chm small{display:block;font-size:12px;color:var(--mute);margin:12px 0 6px}.chm small:first-child{margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:8px 12px;font-size:14px;color:var(--ink);text-align:left}@media (hover:hover){.chips button:hover{border-color:var(--ink)}}
-.chy{margin-top:10px}.chr{align-self:center}
-.chf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.chf input{flex:1;min-width:0;border:1px solid var(--line2);border-radius:99px;padding:10px 16px;font-size:16px;background:#fff;color:var(--ink)}.chf .pill{padding:10px 18px;font-size:14px}
-.chfoot{padding:0 16px 14px;margin:0}
-@media (max-width:760px){.tqo{grid-template-columns:1fr}.tqk{font-size:21px}.tqo button{font-size:18px;padding:14px}.chlog{padding:12px}.cbb{max-width:92%}.chw{border-radius:14px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:760px){.tqo{grid-template-columns:1fr}.tqk{font-size:21px}.tqo button{font-size:18px;padding:14px}}
 
 .ci{width:18px;height:18px;flex:none;color:var(--gold)}
-.chips button{display:inline-flex;align-items:center;gap:6px}.chips button .ci{width:16px;height:16px}
-.cbt{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:4px;color:var(--ink)}
 .cbv{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .vcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .vcard>div{min-width:0;flex:1}.vcard b{display:block;font-size:14px;overflow-wrap:anywhere}.vcard b em{font-style:normal;font-size:12px;color:#5D8A4E;margin-left:4px}.vcard small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
@@ -786,10 +774,6 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .vsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vsplit>div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--bg)}
 .vsplit small{display:block;font-size:12px;color:var(--sub);margin-top:4px}.vsplit b{display:block;font-size:14px}.vimg{width:52px;height:52px;object-fit:contain}
 .vbook{display:flex;align-items:center;gap:12px}.vbook img{width:72px;border-radius:6px;border:1px solid var(--line)}.vbook b{display:block;font-size:14px}.vbook small{font-size:12px;color:var(--sub)}
-.chbadge{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);white-space:nowrap}.chbadge .ci{width:14px;height:14px}
-.chh .chav{width:44px;height:44px}
-.chlog>.cb:last-child,.chlog>.cm:last-child{animation:upin .35s cubic-bezier(.2,.7,.2,1) both}
-@media (max-width:760px){.chbadge{display:none}}
 
 /* 2026-12-23 결제 화면 시안 B */
 .pb{max-width:560px;margin:8px 0 6px}.pb-k{display:block;font-size:13px;color:var(--sub)}.pb-h{margin:2px 0 14px;font-size:30px;line-height:1.2;font-weight:400}
@@ -1456,14 +1440,21 @@ html.bmon{overflow:hidden}
 .chq{list-style:none;margin:10px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px}
 .chq li+li{border-top:1px solid var(--line)}.chq button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font-size:14px;line-height:1.4;text-align:left;color:var(--ink)}.chq button span{flex:1}.chq i{font-style:normal;color:var(--mute)}
 @media (hover:hover){.chq button:hover{background:var(--side)}.cht button:hover{border-color:var(--ink)}}
-.chwa1{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--sub);margin:14px 2px 0;line-height:1.5}.chwa1 .ci{width:18px;height:18px;flex:none;margin-top:1px}.chwa1 small{display:block;font-size:12px;color:var(--mute)}
-.chg .chw{max-width:none;display:flex;flex-direction:column;min-height:calc(100vh - 120px)}
-.chg .chlog{flex:1}
-.cbs{margin:6px 0 0!important;font-size:16px!important;font-weight:500;line-height:1.6!important;color:var(--ink)}
-.chg .chw{min-height:560px}.chg .cbb,.chg .cm,.chq button{word-break:keep-all;overflow-wrap:anywhere}.che{margin:auto;text-align:center;padding:24px 16px;max-width:340px}.che .chav{width:84px;height:84px;margin:0 auto 12px;display:block;background:transparent}.che b{display:block;font-size:26px;color:var(--ink)}.che p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.6;word-break:keep-all;text-wrap:balance}.chwa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0}.chwa small{font-size:12px;color:var(--mute)}.chwab{display:inline-flex;align-items:center;gap:8px}.chwab .ci{color:inherit;width:18px;height:18px}
-.chwa1{align-items:flex-start}.chwa1 .ci{margin-top:1px;color:#25A35A}.chwa1 .lk{min-height:0;display:inline}.chwa1 small{margin-top:2px}.chwa1 span{display:block}
+.chq button,.cha,.chask{word-break:keep-all;overflow-wrap:anywhere}.che{text-align:center;padding:48px 16px 40px}.che .chav{width:84px;height:84px;margin:0 auto 12px;display:block;border-radius:50%;overflow:hidden}.che .chav img{width:100%;height:100%;object-fit:cover}.che b{display:block;font-size:26px;color:var(--ink)}.che p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.6;word-break:keep-all;text-wrap:balance}
 .cbm{margin-top:10px;font-size:14px;color:var(--sub)}.cbm summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--gold);list-style:none}.cbm summary::-webkit-details-marker{display:none}.cbm summary::after{content:' ↓'}.cbm[open] summary::after{content:' ↑'}.cbm p{margin:6px 0 0;line-height:1.65}
-@media (max-width:900px){.che{display:none}.chg .chw{border:0;background:transparent;border-radius:0;overflow:visible;min-height:0}.chg .chlog{padding:4px 0 8px;background:transparent}.chg .cb .chav{display:none}.chg .cbb{max-width:100%;border-radius:16px}.chg .cm{max-width:88%}.chg .chf{padding:10px 0 0;border-top:1px solid var(--line2);background:transparent}.chg .vcard{flex-wrap:wrap}.chg .vcard>div{flex:1 1 140px}}
+.chmain{display:flex;flex-direction:column;gap:14px}
+.cha,.che{background:#fff;border:1px solid var(--line);border-radius:18px}
+.cha{padding:24px 26px 22px;animation:upin .3s cubic-bezier(.2,.7,.2,1) both}
+.chak{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:700;color:var(--sub)}.chak .ci{width:18px;height:18px}
+.chal{margin:10px 0 0;font-size:19px;line-height:1.6;color:var(--ink);text-wrap:pretty}
+.cha .cbv{margin-top:16px}.chl{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.chq button.on{background:var(--yel2);font-weight:700}.chq button.on i{color:var(--ink)}
+.chask{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:18px;background:var(--side)}
+.chask label b{display:block;font-size:16px;color:var(--ink)}.chask label span{display:block;margin-top:2px;font-size:13px;color:var(--sub);line-height:1.5}
+.chask textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;line-height:1.5;background:#fff;color:var(--ink)}
+.chab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.chab small{font-size:12px;color:var(--mute)}
+.chwab{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:10px 18px}.chwab .ci{color:inherit;width:18px;height:18px}
+@media (max-width:900px){.che{display:none}.cha{padding:18px 16px}.chask{padding:16px}}
 @media (max-width:900px){.chg{grid-template-columns:1fr;gap:14px}.chs{position:static}.chs h1{font-size:24px;margin:0 0 10px}.cht{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cht button{align-items:center;text-align:center;padding:10px 2px 8px;min-width:0}.cht button span{font-size:12px;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}.chg>*{min-width:0}.cht button small{display:none}.chg .chw{min-height:0}.chwa1{margin-top:10px}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
@@ -1523,7 +1514,7 @@ var T={
   appSeed:'앱은 모두 씨앗 단계부터 시작해요. 강의는 고른 레벨부터 들어요.',testWas:'레벨 테스트 결과: {l}.',testAgain:'다시 보기',testAsk:'처음이라면 씨앗부터 시작해요. 한글과 기초가 가장 중요해요.',testGo:'레벨 테스트 보기',lockT:'씨앗 수료 시험에 합격하면 열려요',lockP:'한글을 이미 잘 읽는다면 레벨 테스트를 보고 상담으로 새싹부터 시작할 수 있어요.',lockSS:'새싹부터 시작하려면 먼저 율미와 짧게 상담해요',lockSSP:'상담이 끝나면 율미가 새싹 결제를 열어 드려요.',lockGE:'새싹을 마치고 꽃잎 올라가기에 합격하면 열려요',lockGEP:'꽃잎은 새싹을 다 들은 학생만 들을 수 있어요. 레벨 테스트로는 열리지 않아요.',waSS:'WhatsApp으로 상담하기',
   giftT:'선물하기',giftP:'카드가 없는 가족이나 친구에게 씨앗을 사 줄 수 있어요. 받는 사람의 구글 메일로 열려요. 모두 씨앗부터 시작하도록 선물은 씨앗만 보낼 수 있어요.',giftTo:'받는 사람 구글 메일',giftCheck:'새싹부터는 받는 사람이 직접 씨앗을 듣거나 상담한 뒤에 살 수 있어요.',giftBtn:'선물 결제하기',giftSent:'보낸 선물',gift_waiting:'첫 로그인 기다리는 중',gift_granted:'열렸어요',gift_refunded:'환불됨',
   giftDone:'{e}님에게 {l}을(를) 선물했어요!',giftTell:'받는 사람에게 “coreanayoolmi.com/me 에서 이 구글 계정으로 로그인하면 열려요”라고 알려 주세요.',giftBad:'구글 메일 주소를 다시 확인해 주세요.',giftSelf:'내 계정은 위의 레벨 카드에서 바로 살 수 있어요.',
-  chHi:'{n}, 안녕하세요! 율미예요. 궁금한 거 편하게 물어봐요. 아래에서 고르거나 직접 써 줘도 돼요.',chHand:'이건 제가 직접 볼게요! WhatsApp으로 보내 주세요. 필요한 정보는 미리 적어 뒀어요.',chWa:'WhatsApp으로 보내기',ch48:'보통 48시간 안에 답해요',chOk:'다행이에요! 또 궁금한 거 있으면 언제든 물어봐요. 오늘도 화이팅!',chYes:'해결됐어요',chNo:'아니요, 다른 문제예요',chAgain:'처음으로',chAuto:'자동 답변 · 직접 답이 필요하면 WhatsApp으로 이어져요',chType:'궁금한 걸 써 주세요',chSend:'보내기',chFoot:'바로 율미에게 쓰고 싶으면',
+  chHi:'{n}, 안녕하세요! 율미예요. 궁금한 거 편하게 물어봐요. 아래에서 고르거나 직접 써 줘도 돼요.',chWa:'WhatsApp으로 보내기',ch48:'보통 48시간 안에 답해요',chAuto:'자동 답변 · 직접 답이 필요하면 WhatsApp으로 이어져요',chType:'궁금한 걸 써 주세요',chFoot:'바로 율미에게 쓰고 싶으면',
   vidSoonT:'영상은 곧 올라와요',vidSoonP:'그동안 교재와 앱으로 먼저 시작해요. 영상이 올라오면 여기서 바로 볼 수 있어요.',
   helpT:'질문하기',helpP:'궁금한 게 있으면 WhatsApp으로 편하게 물어봐요. 보통 48시간 안에 답해요.',email:'이메일',wa:'WhatsApp',
   loginT:'내 공간에 들어가기',loginP:'구글 계정으로 로그인하면 영상, 교재, 앱을 한곳에서 이어서 볼 수 있어요.',google:'Google로 계속하기',backHome:'홈페이지로 돌아가기',
@@ -1544,7 +1535,7 @@ var T={
   appSeed:'La app siempre empieza desde el nivel Semilla. Las clases empiezan en el nivel que elijas.',testWas:'Resultado de tu test: {l}.',testAgain:'Repetir',testAsk:'Si es tu primera vez, empieza por Semilla. El hangul y las bases son lo más importante.',testGo:'Hacer el test de nivel',lockT:'Se abre al aprobar el examen final de Semilla',lockP:'Si ya lees hangul muy bien, haz el test de nivel y, tras una charla corta, puedes empezar por Brote.',lockSS:'Para empezar por Brote, primero charla un momento con Yoolmi',lockSSP:'Después de la charla, Yoolmi te abre el pago de Brote.',lockGE:'Se abre al terminar Brote y aprobar el paso a Pétalo',lockGEP:'Pétalo es solo para quien terminó Brote. El test de nivel no lo abre.',waSS:'Hablar por WhatsApp',
   giftT:'Regalar',giftP:'Puedes regalarle Semilla a un familiar o amigo sin tarjeta. Se abre con su correo de Google. Para que todos empiecen por la base, solo se puede regalar Semilla.',giftTo:'Correo de Google de quien recibe',giftCheck:'Desde Brote, esa persona lo compra después de tomar Semilla o de una charla con Yoolmi.',giftBtn:'Pagar el regalo',giftSent:'Regalos enviados',gift_waiting:'Esperando su primer inicio de sesión',gift_granted:'Abierto',gift_refunded:'Reembolsado',
   giftDone:'¡Regalaste {l} a {e}!',giftTell:'Dile: “Entra en coreanayoolmi.com/me con esta cuenta de Google y ya estará abierto”.',giftBad:'Revisa el correo de Google.',giftSelf:'Para tu cuenta, compra directo en las tarjetas de arriba.',
-  chHi:'¡Hola, {n}! Soy Yoolmi. Pregúntame con confianza: elige abajo o escríbeme.',chHand:'¡Esto lo reviso yo! Mándame un WhatsApp; ya dejé escrita la información que necesito.',chWa:'Escribir por WhatsApp',ch48:'Normalmente respondo en 48 horas',chOk:'¡Qué bueno! Si tienes otra duda, aquí estoy. ¡Ánimo con tu coreano!',chYes:'Ya se resolvió',chNo:'No, es otro problema',chAgain:'Volver al inicio',chAuto:'Respuestas rápidas · si hace falta, sigues por WhatsApp',chType:'Escribe tu duda',chSend:'Enviar',chFoot:'Si prefieres escribirme directo',
+  chHi:'¡Hola, {n}! Soy Yoolmi. Pregúntame con confianza: elige abajo o escríbeme.',chWa:'Escribir por WhatsApp',ch48:'Normalmente respondo en 48 horas',chAuto:'Respuestas rápidas · si hace falta, sigues por WhatsApp',chType:'Escribe tu duda',chFoot:'Si prefieres escribirme directo',
   vidSoonT:'El video llega pronto',vidSoonP:'Mientras tanto, empieza con el material y la app. Cuando suba el video, lo verás aquí.',
   helpT:'Preguntas',helpP:'Pregúntanos lo que quieras por WhatsApp. Normalmente respondemos en 48 horas.',email:'Correo',wa:'WhatsApp',
   loginT:'Entra a tu espacio',loginP:'Inicia sesión con Google para ver tus videos, tu material y la app en un solo lugar.',google:'Continuar con Google',backHome:'Volver a la página principal',
@@ -3087,31 +3078,31 @@ function giftWatch(){
 }
 
 /* ---------- 질문하기: 율미와 채팅 (정해진 답, AI 아님. 대화는 저장하지 않아요) ---------- */
-var CH={log:[],end:false,tp:0};
+var CH={tp:0,sel:null};
 var WA='821023275003';
 function devName(){var u=navigator.userAgent||'';
   var os=/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'otro';
   var br=/Edg\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'';return os+(br?' · '+br:'');}
 function waLink(topic,txt){
   var ko=lang==='ko';
-  var m=(ko?'안녕하세요, 율미 선생님!':'¡Hola, Yoolmi!')+(topic?'\n'+(ko?'주제: ':'Tema: ')+topic:'')+(txt?'\n'+txt:'')+'\n\n— '+(ko?'계정: ':'Cuenta: ')+(S.email||'')+' · '+devName();
+  var m=(ko?'안녕하세요, 율미 선생님!':'¡Hola, Yoolmi!')+(topic?'\n'+(ko?'주제: ':'Tema: ')+topic:'')+(txt?'\n'+txt:'')+'\n\n— '+(ko?'계정: ':'Cuenta: ')+(S.email||'')+(lvList()?' · '+lvList():'')+' · '+devName();
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 }
 function lvList(){var m=mine();return m.map(function(p){return lvName(p.level)+(lang==='ko'?' ('+fmtDate(p.ends_at)+'까지)':' (hasta el '+fmtDate(p.ends_at)+')');}).join(', ');}
-/* 질문 목록: [키, 묶음, 한국어 질문, 스페인어 질문, 찾는 말] */
+/* 질문 목록: [키, 묶음, 한국어 질문, 스페인어 질문] */
 var CHQ=[
- ['pay',0,'결제했는데 안 열려요','Pagué y no se abrió','pag,pago,pagué,compr,abre,abri,결제,안 열'],
- ['card',0,'카드 결제가 안 돼요','Mi tarjeta no pasa','tarjeta,rechaz,declin,카드,승인'],
- ['refund',0,'환불하고 싶어요','Quiero un reembolso','reembols,devol,refund,환불'],
- ['gift',0,'선물은 어떻게 해요?','¿Cómo regalo un nivel?','regal,gift,선물'],
- ['level',1,'내 레벨을 모르겠어요','No sé cuál es mi nivel','nivel,test,prueba,레벨,테스트'],
- ['seed',1,'새싹을 샀는데 앱이 씨앗부터예요','Compré Brote y la app empieza en Semilla','semilla,brote,pétalo,petalo,씨앗,새싹,꽃잎'],
- ['bug',2,'앱이 멈추거나 오류가 나요','La app se traba o da error','error,traba,congel,falla,bug,cierra,오류,멈춰,멈추,에러'],
- ['lost',2,'당근이나 기록이 사라졌어요','Perdí mis zanahorias o mi progreso','zanahoria,progreso,perd,borr,당근,기록,사라'],
- ['sound',2,'소리가 안 나와요','No se escucha el sonido','sonido,audio,escuch,voz,소리,음성'],
- ['video',3,'영상이 안 나와요','No carga el video','video,vídeo,clase,carga,영상,강의'],
- ['pdf',3,'교재 PDF는 어디 있어요?','¿Dónde está el material PDF?','pdf,material,libro,imprim,교재,인쇄'],
- ['acct',3,'다른 구글 계정으로 들어왔어요','Entré con otra cuenta de Google','cuenta,google,correo,gmail,계정,메일,로그인']
+ ['pay',0,'결제했는데 안 열려요','Pagué y no se abrió'],
+ ['card',0,'카드 결제가 안 돼요','Mi tarjeta no pasa'],
+ ['refund',0,'환불하고 싶어요','Quiero un reembolso'],
+ ['gift',0,'선물은 어떻게 해요?','¿Cómo regalo un nivel?'],
+ ['level',1,'내 레벨을 모르겠어요','No sé cuál es mi nivel'],
+ ['seed',1,'새싹을 샀는데 앱이 씨앗부터예요','Compré Brote y la app empieza en Semilla'],
+ ['bug',2,'앱이 멈추거나 오류가 나요','La app se traba o da error'],
+ ['lost',2,'당근이나 기록이 사라졌어요','Perdí mis zanahorias o mi progreso'],
+ ['sound',2,'소리가 안 나와요','No se escucha el sonido'],
+ ['video',3,'영상이 안 나와요','No carga el video'],
+ ['pdf',3,'교재 PDF는 어디 있어요?','¿Dónde está el material PDF?'],
+ ['acct',3,'다른 구글 계정으로 들어왔어요','Entré con otra cuenta de Google']
 ];
 var CHG={ko:['결제','레벨','앱','강의 · 계정'],es:['Pagos','Nivel','App','Clases y cuenta']};
 function chAns(k){
@@ -3192,43 +3183,22 @@ function chVis(k){
   return '';
 }
 function chQ(k){var q=CHQ.filter(function(x){return x[0]===k;})[0];return q?q[lang==='ko'?2:3]:'';}
-function chMatch(s){
-  s=s.toLowerCase();var best=null,n=0;
-  CHQ.forEach(function(q){var c=q[4].split(',').filter(function(w){return s.indexOf(w)>=0;}).length;if(c>n){n=c;best=q[0];}});
-  return best;
-}
-function chSay(k,typed){
-  CH.log.push({me:1,txt:typed||chQ(k)});
-  if(k){CH.log.push({bot:1,k:k});}else CH.log.push({bot:1,hand:1,typed:typed});
-  CH.end=!k;route();chScroll();
-}
-function chScroll(){setTimeout(function(){var a=document.querySelectorAll('.chlog > .cb');var b=a[a.length-1];if(!b)return;var r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b.scrollIntoView({block:r.height>innerHeight*.8?'start':'end',behavior:'smooth'});},30);}
 function chSplit(h){var m=h.match(/^(.+?[.!?。])\s+(.+)$/);if(!m)return [h,''];if(m[1].replace(/<[^>]+>/g,'').length<24){var n=m[2].match(/^(.+?[.!?。])\s+(.+)$/);return n?[m[1]+' '+n[1],n[2]]:[h,''];}return [m[1],m[2]];}
 var CHTI=['pay','level','bug','video'];
 function vHelp(){
-  /* 2026-12-24 율미 결정: 글을 줄이고 화면을 넓게. 주제 4개 → 그 안의 질문, 짧은 답 + 카드, WhatsApp 안내는 한 곳 */
-  var ko=lang==='ko',a='<span class="chav">'+img('yoolmi-smile','')+'</span>',tp=CH.tp||0;
-  var bot=function(html,ex){return '<div class="cb">'+a+'<div class="cbb">'+html+(ex||'')+'</div></div>';};
+  /* 2026-12-24 율미 결정: 대화 모양을 빼고 '자주 묻는 질문 + 직접 묻기(WhatsApp)'. 미리 써 둔 답만 보여 주고, 직접 쓴 질문은 WhatsApp으로 율미 선생님께 가요 */
+  var ko=lang==='ko',tp=CH.tp||0,k=CH.sel;
   var topics='<div class="cht" role="tablist">'+CHG[lang].map(function(g,gi){return '<button role="tab" aria-selected="'+(gi===tp)+'" class="'+(gi===tp?'on':'')+'" data-act="chtp" data-tp="'+gi+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span></button>';}).join('')+'</div>';
-  var qs='<ul class="chq">'+CHQ.filter(function(q){return q[1]===tp;}).map(function(q){return '<li><button data-ch="'+q[0]+'"><span>'+esc(q[ko?2:3])+'</span><i>→</i></button></li>';}).join('')+'</ul>';
-  var side='<aside class="chs"><h1 class="hand">'+(ko?'무엇이 궁금해요?':'¿Qué necesitas?')+'</h1>'+topics+qs+
-    '<p class="chwa1">'+CI.wa+'<span>'+(ko?'직접 묻고 싶으면 ':'Para escribirme directo, ')+'<a class="lk" href="'+waLink('','')+'" target="_blank" rel="noopener">WhatsApp →</a><small>'+t('ch48')+'</small></span></p></aside>';
-  var log=CH.log.length?bot('<p>'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'주제를 고르거나 아래에 직접 써 주세요.':'Elige un tema o escríbeme abajo.')+'</p>'):
-    '<div class="che"><span class="chav">'+img('yoolmi-smile','')+'</span><b class="hand">'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!'):(ko?'안녕하세요!':'¡Hola!'))+'</b><p>'+(ko?'질문을 고르거나 아래에 써 주면 바로 답해 드려요.':'Elige una pregunta o escríbela abajo y te respondo al momento.')+'</p></div>';
-  CH.log.forEach(function(m,i){
-    var last=i===CH.log.length-1;
-    if(m.me){log+='<div class="cm"><p>'+esc(m.txt)+'</p></div>';return;}
-    if(m.hand){log+=bot('<p>'+t('chHand')+'</p>','<p class="chwa"><a class="pill chwab" href="'+waLink(m.topic||'',m.typed||'')+'" target="_blank" rel="noopener">'+CI.wa+t('chWa')+'</a><small>'+t('ch48')+'</small></p>');return;}
-    if(m.ok){log+=bot('<p><span class="cbt">'+CI.ok+t('chOk')+'</span></p>');return;}
-    var sp=chSplit(chAns(m.k));
-    log+=bot('<span class="cbt">'+CI[m.k]+esc(chQ(m.k))+'</span><p class="cbs">'+sp[0]+'</p>','<div class="cbv">'+chVis(m.k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+(ko?'자세히 보기':'Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(m.k)?'<p class="chl">'+chLinks(m.k)+'</p>':'')+(last?'<div class="chips chy"><button data-chy="'+m.k+'">'+t('chYes')+'</button><button data-chn="'+m.k+'">'+t('chNo')+'</button></div>':''));
-  });
-  var lst=CH.log[CH.log.length-1];
-  if(lst&&!lst.k)log+='<div class="chips chr"><button data-chr="1">'+t('chAgain')+'</button></div>';
-  var h='<div class="chg">'+side+'<div class="chw">'+
-    '<div class="chlog" aria-live="polite">'+log+'</div>'+
-    '<form class="chf" data-chf="1"><input name="q" autocomplete="off" placeholder="'+t('chType')+'" aria-label="'+t('chType')+'"><button class="pill" type="submit">'+t('chSend')+'</button></form></div></div>'+legal();
-  return shell('help',h);
+  var qs='<ul class="chq">'+CHQ.filter(function(q){return q[1]===tp;}).map(function(q){return '<li><button data-ch="'+q[0]+'" class="'+(q[0]===k?'on':'')+'"'+(q[0]===k?' aria-current="true"':'')+'><span>'+esc(q[ko?2:3])+'</span><i>→</i></button></li>';}).join('')+'</ul>';
+  var side='<aside class="chs"><h1 class="hand">'+(ko?'무엇이 궁금해요?':'¿Qué necesitas?')+'</h1>'+topics+qs+'</aside>';
+  var ans;
+  if(k){var sp=chSplit(chAns(k));
+    ans='<article class="cha" aria-live="polite"><p class="chak">'+CI[k]+esc(chQ(k))+'</p><p class="chal">'+sp[0]+'</p><div class="cbv">'+chVis(k)+'</div>'+
+      (sp[1]?'<details class="cbm"><summary>'+(ko?'자세히 보기':'Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(k)?'<p class="chl">'+chLinks(k)+'</p>':'')+'</article>';
+  }else ans='<div class="che"><span class="chav">'+img('yoolmi-smile','')+'</span><b class="hand">'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!'):(ko?'안녕하세요!':'¡Hola!'))+'</b><p>'+(ko?'왼쪽에서 질문을 고르면 답이 여기에 나와요.':'Elige una pregunta y aquí verás la respuesta.')+'</p></div>';
+  var ask='<form class="chask" data-chf="1"><label for="chq"><b>'+(ko?'원하는 답이 없나요?':'¿No encuentras tu respuesta?')+'</b><span>'+(ko?'율미 선생님께 직접 물어보세요. 쓴 글과 계정 정보가 WhatsApp에 채워져요.':'Pregúntale a Yoolmi. Tu mensaje y los datos de tu cuenta se llenan solos en WhatsApp.')+'</span></label>'+
+    '<textarea id="chq" name="q" rows="2" placeholder="'+t('chType')+'"></textarea><div class="chab"><button class="pill chwab" type="submit">'+CI.wa+t('chWa')+'</button><small>'+t('ch48')+'</small></div></form>';
+  return shell('help','<div class="chg">'+side+'<div class="chmain">'+ans+ask+'</div></div>'+legal());
 }
 
 /* ---------- 새싹 → 꽃잎 올라가기 · 꽃잎 수료 · 면담 예약 · 수료증 (2026-12-23 율미 결정) ----------
@@ -3620,10 +3590,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.tb){if(TS.i>0)TS.i--;route();return;}
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
   if(el.dataset.gl){var gi=document.getElementById('gto');if(gi)GF.to=gi.value;GF.lv=el.dataset.gl;route();var gf=document.querySelector('.gform');if(gf)gf.scrollIntoView({block:'center'});return;}
-  if(el.dataset.ch){chSay(el.dataset.ch);return;}
-  if(el.dataset.chy){CH.log.push({me:1,txt:t('chYes')},{bot:1,ok:1});route();chScroll();return;}
-  if(el.dataset.chn){CH.log.push({me:1,txt:t('chNo')},{bot:1,hand:1,topic:chQ(el.dataset.chn)});route();chScroll();return;}
-  if(el.dataset.chr){CH.log=[];route();return;}
+  if(el.dataset.ch){CH.sel=el.dataset.ch;route();setTimeout(function(){var a=document.querySelector('.cha');if(a&&a.getBoundingClientRect().top>innerHeight*.6)a.scrollIntoView({block:'start',behavior:'smooth'});},30);return;}
   if(el.dataset.adtab){AD.tab=el.dataset.adtab;if(AD.tab==='pay')AD.pay=null;if(AD.tab==='iv')IVA.d=null;route();return;}
   if(el.dataset.xa){exAnswer(+el.dataset.xa);return;}
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
@@ -3679,7 +3646,7 @@ document.addEventListener('submit',function(e){var f=e.target;
     rpc('admin_iv_add',{p_day:f.d.value,p_start:f.t.value,p_count:+f.n.value,p_minutes:15}).then(function(r){toast((r&&r.added||0)+'칸 올렸어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(f.dataset&&f.dataset.ivm){e.preventDefault();var u=f.u.value.trim()||null;
     rpc('admin_iv_meet',{p_url:u}).then(function(r){toast(r&&r.ok?'저장했어요':'구글 미트 주소(https://meet.google.com/…)를 넣어 주세요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
-  if(f.dataset.chf){e.preventDefault();var q=f.q.value.trim();if(!q)return;chSay(chMatch(q),q);return;}
+  if(f.dataset.chf){e.preventDefault();var q=f.q.value.trim();window.open(waLink(CH.sel?chQ(CH.sel):'',q),'_blank','noopener');return;}
   if(f.dataset.gf){e.preventDefault();giftBuy(f.to.value);return;}
   if(f.dataset.adq!==undefined){e.preventDefault();AD.q=f.q.value.trim();AD.sel=null;adLoad();return;}
   if(f.dataset.adk){e.preventDefault();var n=parseInt(f.n.value,10),note=f.note.value.trim(),uid=f.dataset.adk;if(!n||!note)return;
