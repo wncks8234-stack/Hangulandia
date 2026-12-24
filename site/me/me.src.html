@@ -5030,7 +5030,7 @@ document.addEventListener('submit',function(e){var f=e.target;
   if(f.dataset.adk){e.preventDefault();var n=parseInt(f.n.value,10),note=f.note.value.trim(),uid=f.dataset.adk;if(!n||!note)return;
     rpc('admin_adjust_carrots',{p_user:uid,p_delta:n,p_note:note}).then(function(){toast('당근을 바꿨어요');adLoad();adLog(uid);}).catch(function(){toast(t('netErr'));});}
 });
-window.addEventListener('hashchange',function(){navOpen(false);});
+window.addEventListener('hashchange',function(){navOpen(false);if(typeof BM!=='undefined'&&BM.open)billClose();});/* 2026-12-25: 다른 화면으로 가면 결제 관리 창도 닫힘 */
 document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]'))navOpen(false);});
 (function(){var sx=null,sy=0,op=false,mob=function(){return window.matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('fsm');};
   document.addEventListener('touchstart',function(e){if(e.touches.length!==1||!mob()){sx=null;return;}var x=e.touches[0].clientX;op=document.documentElement.classList.contains('mnav');if(!op&&x>88){sx=null;return;}sx=x;sy=e.touches[0].clientY;},{passive:true});
