@@ -1869,6 +1869,7 @@ body:has(.ntsb) .gs{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .eml-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px!important;font-weight:400!important}
 .bkfree,.wbfree{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;font-size:12px;color:var(--mute)}.bkfree svg,.wbfree svg{width:13px;height:13px;flex:none}
 html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
+.bksmp{display:flex;align-items:center;gap:12px;margin:12px auto 4px;max-width:720px;padding:14px 16px;border-radius:14px;background:var(--yel2)}.bksmp img{width:36px;height:36px;object-fit:contain;flex:none}.bksmp>div{flex:1;min-width:0}.bksmp b{display:block;font-size:15px}.bksmp small{display:block;font-size:13px;color:var(--sub);margin-top:2px}.bksmp .pill{flex:none}@media (max-width:600px){.bksmp{flex-wrap:wrap}.bksmp .pill{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -2607,13 +2608,13 @@ function bmBody(){
   if(BM.lv){var p=m.filter(function(x){return x.level===BM.lv;})[0];
     if(!p){BM.lv='';return bmBody();}
     var st=bmStat(p);
-    return back+'<div class="bmdh">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b><small>'+(ko?'강의 · 교재 · 앱':'Clases · material · app')+'</small></div></div>'+
+    return back+'<div class="bmdh">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b></div></div>'+
       '<div class="bmdx">'+bmRings(p,st,true)+bmLegend(p,st)+'</div>'+
       '<div class="bmact">'+bmExt(p)+bmCancel(p)+'</div>'+
       '<p class="bmk"><span>'+(ko?'이 레벨 결제 내역':'Pagos de este nivel')+'</span></p>'+bmRows(p.level)+bmHelp();
   }
   var now=m.length?m.map(function(p){var st=bmStat(p);
-      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span><small>'+(ko?'강의 · 교재 · 앱':'Clases · material · app')+'</small>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Detalles · extender · cancelar')+' →</span></div></button>';}).join('')
+      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Detalles · extender · cancelar')+' →</span></div></button>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
   return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
     bmNext()+
@@ -2648,7 +2649,7 @@ var BOOK={'LH-1':17,'LH-2':10,'LH-3':10,'LH-4':10};  /* 교재 쪽수 · 미리�
 function img(n,alt,cls){return '<img src="'+IMG+n+'.webp" alt="'+esc(alt||'')+'" class="'+(cls||'')+'" loading="lazy" decoding="async">';}
 function lvIcon(l,cls){return img('lv-'+l,'',cls||'lvi');}
 function bookThumb(L){return BOOK[L.id]?img('book-'+L.id,(lang==='ko'?'교재 미리보기':'Vista previa del material'),'bk'):'<span class="bk bk0">'+img('book','')+'</span>';}
-function bookPages(L){var n=BOOK[L.id];return n?(lang==='ko'?n+'쪽':n+' pág.'):'';}
+function bookPages(L){if(L&&L.level==='LH'&&S&&!isPaid())return lang==='ko'?'6쪽 맛보기':'Muestra 6 pág.';var n=BOOK[L.id];return n?(lang==='ko'?n+'쪽':n+' pág.'):'';}
 function cover(L,big){
   return '<span class="cv lv-'+L.level+'">'+lvIcon(L.level,'cvi')+(big?'':'<span class="cvn">'+esc(lvName(L.level))+' · '+t('lessonN',{n:L.no})+'</span>')+
    '<span class="gl hand">'+esc(GLYPH[L.id]||L.no)+'</span>'+(big?'':'<span class="cvt">'+esc(title(L))+'</span>')+'</span>';
@@ -2797,10 +2798,13 @@ function mountBook(L){
   var el=document.getElementById('bkpane');if(!el)return;var tok=++bookTok;
   if(!L.open){el.innerHTML='<p class="bkmsg">'+t('locked')+'</p>';return;}
   if(!L.pdf){el.innerHTML='<p class="bkmsg">'+t('pdfSoon')+'</p>';return;}
-  if(DEMO){el.innerHTML='<p class="bkmsg">'+(lang==='ko'?'미리보기에서는 교재가 열리지 않아요':'En la vista previa el material no se abre')+'</p>';return;}
-  Promise.all([api('/storage/v1/object/sign/textbooks/'+L.pdf.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),pdfjs()])
+  /* 2026-12-24 율미 결정: 결제 전에는 씨앗 교재 맛보기 6쪽만(공개 파일 _me/free/LH-sample.pdf). 전체 교재는 서버가 결제한 학생에게만 줘요 */
+  var smp=!isPaid()&&L.level==='LH';
+  if(DEMO&&!smp){el.innerHTML='<p class="bkmsg">'+(lang==='ko'?'미리보기에서는 교재가 열리지 않아요':'En la vista previa el material no se abre')+'</p>';return;}
+  Promise.all([(smp?fetch('/_me/free/LH-sample.pdf'):api('/storage/v1/object/sign/textbooks/'+L.pdf.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));})).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),pdfjs()])
    .then(function(a){if(tok!==bookTok)return;return a[1].getDocument({data:new Uint8Array(a[0])}).promise.then(function(doc){
-     if(tok!==bookTok)return;BookView(el,pdfSrc(doc));});})
+     if(tok!==bookTok)return;BookView(el,pdfSrc(doc));
+     if(smp){var ko=lang==='ko';el.insertAdjacentHTML('beforeend','<div class="bksmp">'+lvIcon('LH','')+'<div><b>'+(ko?'맛보기는 6쪽까지예요':'La muestra llega hasta la página 6')+'</b><small>'+(ko?'씨앗을 결제하면 교재 전체(43쪽)와 따라 쓰기 과제가 열려요':'Con Semilla se abre el material completo (43 páginas) y las tareas')+'</small></div><a class="pill" href="#/billing">'+(ko?'씨앗 보기':'Ver Semilla')+'</a></div>');}});})
    .catch(function(){if(tok===bookTok)el.innerHTML='<p class="bkmsg">'+t('netErr')+'</p>';});
 }
 /* 2026-12-21 율미 결정(카드 시안 1): 강의·교재 = 2×2 카드 → 누르면 강의실. 강의/교재를 따로 켜고 끔 */

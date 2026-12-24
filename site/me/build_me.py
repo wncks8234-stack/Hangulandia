@@ -20,6 +20,7 @@ def build(out):
     import shutil
     shutil.copytree(os.path.join(HERE, 'pdfjs'), os.path.join(out, '_me', 'pdfjs'), dirs_exist_ok=True)
     shutil.copytree(os.path.join(HERE, 'img'), os.path.join(out, '_me', 'img'), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(HERE, 'free'), os.path.join(out, '_me', 'free'), dirs_exist_ok=True)  # 2026-12-24 율미: 결제 전 씨앗 교재 맛보기 6쪽
     shutil.copy(os.path.join(HERE, 'pdfjs-LICENSE.txt'), os.path.join(out, '_me', 'pdfjs-LICENSE.txt'))
     shutil.copy(os.path.join(HERE, 'voc.json'), os.path.join(out, '_me', 'voc.json'))  # 단어장 만들기: 앱 단어 탐험 단어(src/screens/Quiz.dc.html vocData)
     return name
