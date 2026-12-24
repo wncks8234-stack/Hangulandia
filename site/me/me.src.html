@@ -682,6 +682,9 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .aiw{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 40%,#fff 0,var(--a1) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a2) 60%,transparent)}.aiw .aiwi{width:76%;height:76%;object-fit:contain;display:block}
 .aitint{background:var(--abg)!important}
 
+/* 2026-12-25 율미: 휴대폰은 아래로 내리면 위 메뉴 줄이 숨고, 조금이라도 올리면 다시 나와요 */
+@media (max-width:760px){.rail{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}body.railhide .rail{transform:translateY(calc(-100% - 28px));opacity:0;pointer-events:none}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.rail{transition:none}}
 /* 2026-12-25 율미: 처음 AI 고르기 = AI 학습 플래너 첫 화면. 고르면 그 구슬이 가운데로, 무대가 그 AI 색으로 */
 .ob1{position:relative;isolation:isolate;max-width:860px;margin:0 auto;padding:44px 36px 30px;border-radius:28px;text-align:center;overflow:hidden;background:#FBF8F2}
 .ob1bg{position:absolute;inset:0;z-index:-1;background:var(--abg,transparent);opacity:0;transition:opacity .9s ease}
@@ -5098,6 +5101,13 @@ function railFit(){var w=document.querySelector('.main');if(!w)return;
     if(!card&&btm-bot>140&&dep<4&&c.children.length>1&&!/^(P|H1|H2|H3|A|BUTTON|IMG|NAV|UL)$/.test(c.tagName))walk(c,dep+1);else c.classList.add('rl');});};
   walk(w,0);}
 window.addEventListener('resize',function(){setTimeout(railFit,60);});
+/* 2026-12-25 율미: 휴대폰 위 메뉴 줄 — 아래로 내리면 숨기, 올리면 보이기 (맨 위 80px 안에서는 늘 보여요) */
+(function(){var last=0,acc=0,tk=0;function on(){tk=0;var y=window.scrollY||0,d=y-last;last=y;
+  if(window.innerWidth>760||y<80){acc=0;document.body.classList.remove('railhide');return;}
+  if((d>0)!==(acc>0))acc=0;acc+=d;
+  if(acc>24)document.body.classList.add('railhide');else if(acc<-12)document.body.classList.remove('railhide');}
+  window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(on);}},{passive:true});
+  window.addEventListener('hashchange',function(){last=0;acc=0;document.body.classList.remove('railhide');});})();
 function route(){
   if(!S)return;
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
