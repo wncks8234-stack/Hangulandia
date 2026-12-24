@@ -1663,7 +1663,7 @@ html.bmon{overflow:hidden}
 body:not(.fsm) .ntab{display:flex;flex-direction:column;min-height:calc(100vh - 60px);border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#FFFDF9;max-width:1180px}
 body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exnote,body:not(.fsm) .ntab~.desk,body:not(.fsm) .ntab~.rai-mob{display:none!important}
 }
-.ntbar{background:#F4ECE1;padding:8px 14px 0}
+.ntbar{background:#F4ECE1;padding:8px 14px 0}.ntbar:empty{display:none}
 .ntbar .dtabs{border:0;margin:0;gap:4px;max-width:none}
 .ntbar .dtabs a,.ntbar .dtabs a:hover,.ntbar .dtabs a.ext.on{padding:9px 16px;border-radius:12px 12px 0 0;border:0;margin:0;font-size:13px;color:#8A7A6E;background:transparent}
 .ntbar .dtabs a.on{background:#FFFDF9;color:var(--ink);font-weight:700;border:0}
@@ -2863,7 +2863,9 @@ function bmHelp(){var ko=lang==='ko';return '<div class="bmhelp"><a class="lk" h
 function bmNext(){
   /* 2026-12-24 율미: 결제 관리 첫 화면 = 지금 이용 중 + 그 아래 다른 레벨. 학생이 다음에 무엇을 하면 되는지 한눈에 */
   var ko=lang==='ko',m=mine(),own=m.map(function(p){return p.level;}),L=function(a,b){return ko?a:b;};
-  var ls=['LH','SS','GE'].filter(function(l){return own.indexOf(l)<0;});
+  /* 2026-12-24 율미: 결제 관리는 '다음' 레벨만 (꽃잎 학생에게 씨앗 · 새싹을 권하지 않음) */
+  var ORD=['LH','SS','GE'],top=Math.max.apply(null,own.map(function(l){return ORD.indexOf(l);}).concat([-1]));
+  var ls=ORD.filter(function(l,i){return own.indexOf(l)<0&&i>top;});
   if(!ls.length)return '';
   var PREV={SS:'LH',GE:'SS'};
   var row=function(l){
@@ -2901,7 +2903,7 @@ function bmBody(){
   var now=m.length?m.map(function(p){var st=bmStat(p);
       return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Ver detalles')+' →</span></div></button>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
-  return bmShelf()+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
+  return (m.length?'':bmShelf())+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
     bmNext()+
     '<button class="bmall" data-act="bmlv" data-lv="all"><span>'+CI.pay+(ko?'전체 결제 내역':'Todos los pagos')+'</span><i>→</i></button>'+
     '<p class="bmout"><button class="lk" data-act="del">'+(ko?'계정 탈퇴':'Borrar cuenta')+'</button></p>';
@@ -3227,7 +3229,7 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
   var sub=!L.open?lc('아직 열리지 않은 강이에요','Esta clase aún no está abierta'):L.done?lc('다 들었어요 · 다시 보기','Ya la viste · volver a verla'):q?lc(Math.round((L.seconds||0)/60)+'분부터 이어 보기 · '+q+'% 들음','Seguir desde el minuto '+Math.round((L.seconds||0)/60)+' · '+q+'% visto'):lc('처음부터 보기 · '+lmin(L)+'분','Empezar desde el inicio · '+lmin(L)+' min');
   var go=L.open?'<button class="ntgo" data-dfull>'+'<i aria-hidden="true"></i><span>'+lc('들어가기','Entrar')+'<small>'+lc('전체 화면','Pantalla completa')+'</small></span><em aria-hidden="true">→</em></button>':'<a class="ntgo lk0" href="#/billing">'+LOCKI+'<span>'+lc('열기','Desbloquear')+'</span></a>';
   var tile=function(k,lab,sm,act){return (act?'<button class="ntt" '+act+'>':'<a class="ntt" href="'+(k==='a'?'#/app':'#/help')+'">')+'<span class="nti">'+img(k==='w'?'dk-p':'dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+(act?'</button>':'</a>');};
-  return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+(ntHint()?'<button class="nthint" data-nthx>'+lc('다른 강은 여기 탭에서 골라요','Elige otras clases en estas pestañas')+' <b>✕</b></button>':'')+'</div><div class="ntbody">'+
+  return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar"></div><div class="ntbody">'+
     '<div class="ntlogo">'+lc('내 <b>수업</b>','Mi <b>clase</b>')+'</div>'+
     (ntHint()?'<button class="nthint m" data-nthx>'+lc('옆으로 넘겨 다른 강을 골라요','Desliza para elegir otra clase')+' <b>✕</b></button>':'')+'<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+(x.done?'':p?' · '+p+'%':'')+'</b><small>'+esc(title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
     ntHero(L,q)+'<div class="ntsb"><span class="ntt0"><i class="ntaddr" aria-hidden="true">'+LOCKI+'coreanayoolmi.com/mi-clase</i><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
@@ -4540,7 +4542,7 @@ function vAdIv(){
 
 /* 강의 탭 줄: 강 1 … 강 n · 시험 (2026-12-23 율미 결정: 시험은 강의 탭 맨 끝) */
 function dTabs(curId,curLv){var ko=lang==='ko';
-  return '<nav class="dtabs" aria-label="'+(ko?'강 고르기':'Elegir clase')+'">'+myLevels().map(function(l,li,all){return (all.length>1?'<span class="dlv">'+esc(lvName(l))+'</span>':'')+lessonsOf(l).map(function(x){var p=pct(x);
+  return '<nav class="dtabs" aria-label="'+(ko?'강 고르기':'Elegir clase')+'">'+[((typeof byId==='function'&&byId(curId))||{}).level||curLevel()].map(/* 2026-12-24 율미: 강의실 탭은 지금 레벨의 강만 */function(l,li,all){return (all.length>1?'<span class="dlv">'+esc(lvName(l))+'</span>':'')+lessonsOf(l).map(function(x){var p=pct(x);
       return '<a class="'+(x.id===curId?'on ':'')+(x.open?'':'lock')+'" href="#/lesson/'+x.id+'" title="'+esc(x.open?title(x):t('locked'))+'"'+(x.id===curId?' aria-current="page"':'')+'>'+(x.done?'<i class="dn"></i>':(x.open?'':LOCKI))+'<span>'+esc(t('lessonN',{n:x.no}))+'</span>'+(!x.done&&p?'<small>'+p+'%</small>':'')+'</a>';}).join('')+exTab(l,curLv);}).join('')+'</nav>';}
 function lvDone(l){var a=lessonsOf(l);return a.length>0&&a.every(function(x){return x.done;});}
 function exTab(l,curLv){
