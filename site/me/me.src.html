@@ -1782,6 +1782,34 @@ a.frr:hover{border-color:#C9A878}
 .ob.tr .trimg img{position:static!important;transform:none!important;display:block;margin:0 0 10px;inset:auto!important}
 .axlk-c .pill,.axlk-c .lk{white-space:nowrap}
 @media (max-width:760px){.axlk{display:flex;flex-direction:column-reverse}.axlk-c{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 0 14px}}
+
+/* 시작하기 체크리스트 */
+.gs{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+body.fsm .gs,html.mnav .gs{display:none}
+.gs-p{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.gs-r{width:34px;height:34px;border-radius:50%;background:conic-gradient(#E8B84A calc(var(--p)*1%),#F1E8DC 0);display:flex;align-items:center;justify-content:center}
+.gs-r i{width:26px;height:26px;border-radius:50%;background:#fff;font-style:normal;font-size:10.5px;display:flex;align-items:center;justify-content:center}
+.gs-pn{width:340px;border-radius:20px;background:#fff;border:1px solid var(--line2);padding:16px 16px 14px;animation:axUp .3s ease both}
+.gs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.gs-h b{font-size:15px}
+.gs-x{border:0;background:none;color:var(--mute);font-size:14px;cursor:pointer;padding:4px}
+.gs ul{list-style:none;margin:0;padding:0}
+.gs li a{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.gs li:last-child a{border-bottom:0}
+.gs li span{flex:1;min-width:0;display:flex;flex-direction:column}.gs li b{font-size:14px}.gs li small{font-size:12px;color:var(--mute)}
+.gs li em{font-style:normal;color:var(--mute);font-size:18px}
+.gs-c{width:20px;height:20px;border-radius:50%;border:1.5px solid #D9CCBC;flex:none;position:relative}
+.gs li.ok .gs-c{background:#7BAE7F;border-color:#7BAE7F}.gs li.ok .gs-c::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gs li.ok b{color:var(--mute);text-decoration:line-through}
+.gs-f{margin:10px 0 0;font-size:12px;color:var(--sub);line-height:1.5}
+.gs-done{font-size:14px;line-height:1.55;margin:4px 0 12px}.gs-b{margin:0}
+@media (max-width:760px){.gs{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.gs-pn{width:calc(100vw - 24px)}
+body:has(.ntsb) .gs{bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* 빈 화면 안내 */
+.eml{max-width:460px;margin:24px 0;padding:26px 24px;border-radius:22px;background:#fff;border:1px solid var(--line2)}
+.eml-i{position:relative;display:inline-flex;width:64px;height:64px;border-radius:20px;background:#F7F0E6;align-items:center;justify-content:center;margin-bottom:10px}.eml-i img{width:42px;height:42px;object-fit:contain}
+.eml-i i{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:var(--yel2);display:flex;align-items:center;justify-content:center}.eml-i i svg{width:13px;height:13px}
+.eml p{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.4}.eml small{display:block;font-size:13px;color:var(--mute);margin-bottom:16px}
+.eml-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px!important;font-weight:400!important}
 </style>
 </head>
 <body>
@@ -2356,9 +2384,31 @@ function vTour(){var st=TR.step,dots='';for(var i=0;i<3;i++)dots+='<i'+(i===st?'
   else body='<small class="trk">'+lc('레벨을 사면 열려요','Se abre con un nivel')+'</small><h1 class="hand">'+lc('레벨 회원만 쓸 수 있어요','Solo para estudiantes con nivel')+'</h1><div class="frl lockd">'+PAIDL().map(function(x){return frRow(x);}).join('')+'</div>';
   var btn=st<2?'<button class="lk" data-tour="skip">'+lc('건너뛰기','Saltar')+'</button><button class="pill" data-tour="next">'+lc('다음','Siguiente')+' →</button>':'<a class="lk" href="#/billing" data-tour="end">'+lc('레벨 보기','Ver niveles')+'</a><a class="pill" href="#/lesson/LH-1" data-tour="end">'+lc('무료 1강부터 보기','Empezar con la clase 1 gratis')+' →</a>';
   return '<div class="obw"><div class="ob tr">'+body+'<div class="trdots">'+dots+'</div><p class="ob-b">'+btn+'</p></div></div>';}
+function emptyLock(ic,p,sm){return '<div class="eml"><span class="eml-i">'+img(ic,'','')+'<i>'+LOCKI+'</i></span><p>'+esc(p)+'</p><small>'+esc(sm)+'</small><p class="eml-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/lesson/LH-1">'+lc('무료 1강 먼저 보기','Ver primero la clase 1 gratis')+'</a></p></div>';}
 function aiLock(h){return '<div class="axlk"><div class="axlk-bg" aria-hidden="true" inert>'+h+'</div><div class="axlk-c"><span class="axlk-i">'+LOCKI+'</span><small>'+lc('레벨 회원 전용','Solo con un nivel')+'</small><h2 class="hand">'+lc('나만의 AI 코치는 레벨을 사면 열려요','Tu coach IA se abre con un nivel')+'</h2>'+
   '<ul><li>'+lc('AI 4개 중 내 코치를 골라요','Elige tu coach entre 4 IAs')+'</li><li>'+lc('성격·말투와 학습 목표를 직접 맞춰요','Ajusta su personalidad y tu meta')+'</li><li>'+lc('홈페이지와 앱에서 매일 오늘 할 일을 알려 줘요','Cada día te dice qué hacer, aquí y en la app')+'</li></ul>'+
   '<p class="axlk-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><button class="lk" data-tour="again">'+lc('무료로 할 수 있는 것','Qué puedo hacer gratis')+'</button></p></div></div>';}
+
+/* 2026-12-24 율미: 결제 전 학생 온보딩 = 시작하기 체크리스트(오른쪽 아래, 하면 저절로 체크) + 빈 화면 안내. 둘러보기 3장은 쓰지 않음 */
+var GS={open:null};
+function gsFlag(k,v){try{if(v===undefined)return localStorage.getItem('yl-gs-'+k);localStorage.setItem('yl-gs-'+k,v);}catch(e){return null;}}
+function gsItems(){var l1=byId('LH-1'),dc=false;try{dc=!!(dcToday()||Object.keys((dcLd()||{}).seen||{}).length);}catch(e){}
+  return [{k:'test',ok:!!S.test,h:'#/test',b:lc('레벨 테스트 보기','Haz el test de nivel'),s:lc('3분 · 나에게 맞는 레벨','3 min · tu nivel ideal')},
+    {k:'l1',ok:!!(l1&&(l1.done||l1.seconds>0)),h:'#/lesson/LH-1',b:lc('씨앗 1강 맛보기','Prueba la clase 1 de Semilla'),s:lc('영상과 교재 앞부분','El inicio del video y del material')},
+    {k:'card',ok:dc,h:'#/home',b:lc('오늘의 카드 뽑기','Saca la carta del día'),s:lc('하루 한 문장','Una frase al día')},
+    {k:'ask',ok:!!gsFlag('ask'),h:'#/help',b:lc('율미에게 질문하기','Pregúntale a Yoolmi'),s:lc('궁금한 것 무엇이든','Lo que quieras saber')}];}
+function gsWidget(){if(!S||isPaid()||gsFlag('gone'))return '';var it=gsItems(),n=it.filter(function(x){return x.ok;}).length,all=n===it.length;
+  var op=GS.open==null?(!gsFlag('seen')&&window.innerWidth>760):GS.open,pc=Math.round(n/it.length*100);
+  var pill='<button class="gs-p" data-gs="'+(op?'close':'open')+'" aria-expanded="'+op+'"><span class="gs-r" style="--p:'+pc+'"><i>'+n+'/'+it.length+'</i></span><span>'+(all?lc('다 했어요!','¡Listo!'):lc('시작하기','Empieza aquí'))+'</span></button>';
+  if(!op)return '<div class="gs">'+pill+'</div>';
+  var body=all?'<p class="gs-done">'+lc('무료로 할 수 있는 건 다 해 봤어요. 마음에 들면 레벨로 이어서 배워요.','Ya probaste todo lo gratis. Si te gustó, sigue con un nivel.')+'</p><p class="gs-b"><a class="pill" href="#/billing" data-gs="gone">'+lc('레벨 보기','Ver niveles')+'</a></p>':
+    '<ul>'+it.map(function(x){return '<li class="'+(x.ok?'ok':'')+'"><a href="'+x.h+'" data-gsk="'+x.k+'"><i class="gs-c" aria-hidden="true"></i><span><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+(x.ok?'':'<em>›</em>')+'</a></li>';}).join('')+'</ul>'+
+    '<p class="gs-f">'+lc('레벨을 사면 모든 강의 · AI 코치 · 단어장이 열려요','Con un nivel se abren todas las clases, el coach IA y el vocabulario')+' <a class="lk" href="#/billing">'+lc('보기','Ver')+'</a></p>';
+  return '<div class="gs on" role="dialog" aria-label="'+lc('시작하기','Empieza aquí')+'"><div class="gs-pn"><div class="gs-h"><b>'+lc('처음 오셨나요? 여기서 시작해요','¿Eres nuevo? Empieza aquí')+'</b><button class="gs-x" data-gs="close" aria-label="'+lc('접기','Cerrar')+'">✕</button></div>'+body+'</div>'+pill+'</div>';}
+function gsMount(){var old=document.querySelector('body>.gs-host');if(old)old.remove();var h=gsWidget();if(!h)return;var d=document.createElement('div');d.className='gs-host';d.innerHTML=h;document.body.appendChild(d);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gs],[data-gsk]');if(!b)return;
+  if(b.dataset.gsk){if(b.dataset.gsk==='ask')gsFlag('ask','1');GS.open=false;gsFlag('seen','1');setTimeout(gsMount,0);return;}
+  var v=b.dataset.gs;if(v==='open'){GS.open=true;}else if(v==='close'){GS.open=false;gsFlag('seen','1');}else if(v==='gone'){gsFlag('gone','1');}gsMount();});
 function needOnboard(){return S&&S.ai&&!S.ai.picked&&isPaid();}
 function saveAI(id,cb){rpc('web_set_ai',{p_ai:id}).then(function(r){if(r&&r.ok===false){toast(t('aiShop',{n:aiOf(id).price}));return;}if(r&&r.ai){S.ai={ai:r.ai,owned:r.owned,picked:r.picked};}cb&&cb();}).catch(function(){toast(t('netErr'));});}
 function savePlan(p,cb){rpc('web_plan_set',{p:p}).then(function(r){if(r)S.plan=r;cb&&cb();}).catch(function(){toast(t('netErr'));});}
@@ -3902,7 +3952,7 @@ function wbPrint(W0){var el=document.getElementById('wbprint');if(!el)return;el.
   if(!left)return go();var one=function(){if(--left<=0)go();};ims.forEach(function(im){if(im.complete)one();else{im.onload=one;im.onerror=one;}});setTimeout(go,6000);}
 window.addEventListener('afterprint',function(){document.documentElement.classList.remove('wbprinting');var el=document.getElementById('wbprint');if(el)el.innerHTML='';});
 function vWords(){var ko=lang==='ko',h='<p><a class="lk" href="#/lessons">← '+t('study')+'</a></p><h1 class="hi hand">'+lc('단어장 만들기','Crear mi vocabulario')+'</h1>';
-  if(!mine().length&&!S.admin)return shell('lessons',h+'<p class="prose">'+lc('레벨을 결제한 학생이 쓸 수 있어요.','Disponible para estudiantes con un nivel pagado.')+'</p><p><a class="pill" href="#/billing">'+t('buy')+'</a></p>');
+  if(!mine().length&&!S.admin)return shell('lessons',h+emptyLock('dk-w',lc('그림 단어 카드를 골라 나만의 단어장으로 인쇄해요','Elige tarjetas con imagen e imprime tu propio vocabulario'),lc('앱에서 연 단어로 만들어요 · 레벨 회원 전용','Con las palabras de la app · solo con un nivel')));
   if(!WB.d){if(!WB.err)wbLoad();return shell('lessons',h+(WB.err?'<p class="prose">'+t('netErr')+'</p>':'<p class="loading">…</p>'));}
   var lvs=wbLvs();if(!lvs.length)return shell('lessons',h+'<p class="prose">'+lc('앱 단어 탐험에서 열린 단어로 만들어요. 앱에서 먼저 시작해 봐요.','Se hace con las palabras abiertas en la app. Empieza primero en la app.')+'</p><p><a class="pill" href="#/app">'+t('appOpen')+'</a></p>');
   if(!WB.lv||lvs.indexOf(WB.lv)<0)WB.lv=lvs[lvs.length-1];var c=WB.lv,G=WB.d[c]||[],chs={},ord=[];
@@ -4068,11 +4118,12 @@ function route(){
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
   var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:vWords,exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   try{var tn=S&&mine().length&&parts[0]!=='ai'?curLevel():'';document.documentElement.setAttribute('data-tint',tn);}catch(x){}
-  $root.innerHTML=needTour()?vTour():needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
+  $root.innerHTML=needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
   [40,400,1300].forEach(function(ms){setTimeout(railFit,ms);});
+  if(parts[0]==='help')gsFlag('ask','1');setTimeout(gsMount,60);
 }
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axtr],[data-tng],[data-tnp],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obgoal],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-tour],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr]');if(!el)return;
