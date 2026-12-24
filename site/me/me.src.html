@@ -1940,6 +1940,9 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 /* 휴대폰 들어가기 줄 = 주소창 느낌 */
 .ntaddr{display:none}
 @media (max-width:760px){.ntaddr{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:10.5px;color:var(--mute);letter-spacing:.02em;margin-bottom:1px}.ntaddr svg{width:9px;height:9px}}
+/* 휴대폰 앱 받기: 폰 그림을 글 옆에 작게 → 화면이 짧아져요 */
+@media (max-width:760px){.ins li{flex-wrap:nowrap;align-items:flex-start}.ins .inst{flex:1;flex-basis:auto;min-width:0}.mk,.mk.pc{margin-left:0;width:92px;flex:none;order:3}}
+@media (max-width:760px){.main:has(.chbody) .wrap{padding-bottom:140px}}
 </style>
 </head>
 <body>
@@ -3951,7 +3954,7 @@ function chPick(k){
   CH.sel=k;CH.typing=red?0:1;route();chSee();
   if(!red)setTimeout(function(){if(CH.sel!==k)return;CH.typing=0;if(location.hash.indexOf('help')>=0){route();chSee();}},650);
 }
-function chSee(){setTimeout(function(){var a=document.querySelector('.chbody');if(!a)return;var r=a.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<0)a.scrollIntoView({block:'start',behavior:'smooth'});},30);}
+function chSee(){setTimeout(function(){var a=document.querySelector('.chbody');if(!a)return;a=a.closest('.chbox')||a;var r=a.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<0){var bar=document.querySelector('.rail'),off=bar&&bar.offsetWidth?bar.getBoundingClientRect().bottom+12:16;window.scrollTo({top:window.scrollY+r.top-off,behavior:'smooth'});}},30);}
 function vHelp(){
   /* 2026-12-24 율미 결정: 채팅 느낌은 살리고, 답은 미리 써 둔 것만. 직접 쓴 질문은 WhatsApp으로 율미 선생님께 가요 */
   var ko=lang==='ko',tp=CH.tp||0,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
