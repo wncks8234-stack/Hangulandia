@@ -1479,6 +1479,70 @@ html.bmon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.aim-tx>*{animation:none;-webkit-text-fill-color:currentColor;background:none}.aim-th i{animation:none}}
 @media (max-width:760px){.aim{align-items:center;text-align:center;min-height:120px}.aim-tx{align-items:center}.aim-2{font-size:18px}}
 @media (max-width:760px){.ax-txt .aim.ax-say{text-align:center}}
+
+/* 2026-12-24 강의·교재 시안 A-2: 겹테두리 빼기 · 탭은 글자+밑줄 · AI 한 줄은 아래 독 왼쪽 · 수업 들어가기 버튼 */
+.dtabs{gap:24px;padding:0;margin-top:4px;border-bottom:1px solid var(--line2)}
+.dtabs a,.dtabs a:hover,.dtabs a.on,.dtabs a.ext.on{background:none;border:0;border-radius:0;padding:10px 0 11px;font-size:15px;font-weight:500;color:#9C8C80;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dtabs a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.dtabs a small{background:none;padding:0;margin-left:-2px}
+.dtabs a.ext{margin-left:0}
+.dtabs+.rhd{border-top:0;padding-top:16px;align-items:center}
+.rhd h2{font-size:26px;font-weight:600}
+.desk{border:0;background:none;border-radius:0;overflow:visible;margin-top:16px}
+.desk:not(.mob) .dwin{border:1px solid #E6DACB;border-radius:16px}
+.desk:not(.mob) .dtb{background:#fff;border-bottom-color:#F2EAE0;padding:9px 12px}
+.desk:not(.mob) .dtb .dots i{border:0;width:10px;height:10px}
+.dock{bottom:0;background:none;border:0;padding:0;align-items:center;gap:10px;white-space:nowrap}
+.dock .sep{align-self:stretch}
+.dkco{display:flex;align-items:center}
+.dkco .rai{order:0;margin:0;flex-basis:auto;position:relative}
+.dkco .rai-b{background:none;border:0;padding:4px 6px 4px 0;max-width:280px;white-space:normal}
+.dkco .rai-f{width:34px;height:34px}
+.dkco .rai-t b{font-size:13px;font-weight:500;color:var(--sub)}.dkco .rai-t small{display:none}
+.dkco .rai-a{display:none}
+.dkco .rai-l{position:absolute;bottom:calc(100% + 10px);left:0;width:360px;max-width:none;margin:0;z-index:950}
+.rai-mob{display:none}
+@media (max-width:760px){.rai-mob{display:block;margin-top:12px}.rai-mob .rai{margin:0}.rai-mob .rai-b{max-width:none}}
+.desk.mob~.rai-mob,.desk.mob+.rai-mob{display:block}
+.fsb.fsb2{display:inline-flex;align-items:center;gap:12px;min-width:250px;padding:10px 20px 10px 12px;border-radius:99px;border:0;background:linear-gradient(120deg,#3F3129,#6A4A38);color:#fff;font-size:15px;font-weight:700;transition:transform .2s,background .3s}
+.fsb.fsb2:hover{transform:translateX(2px)}.fsb.fsb2:hover .fsa{transform:translateX(4px)}
+.fsb2 .fsp{width:32px;height:32px;border-radius:50%;background:#F3C85A;position:relative;flex:none}
+.fsb2 .fsp::after{content:"";position:absolute;left:12px;top:9px;border-left:11px solid #3F3129;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.fsb2 span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;flex:1}.fsb2 span small{font-size:11px;font-weight:500;opacity:.7}
+.fsb2 .fsa{font-style:normal;font-size:18px;transition:transform .2s}
+.fsb.fsb2[aria-pressed="true"]{min-width:0;background:#fff;color:var(--ink);border:1px solid var(--line2);padding:9px 16px}
+.fsb.fsb2[aria-pressed="true"] .ic{stroke:var(--ink)!important}
+
+/* 새 탭 첫 화면 (PC만). 전체 화면이 아닐 땐 이것만, 들어가면 수업 화면 */
+.ntab{display:none}
+@media (min-width:761px){
+body:not(.fsm) .ntab{display:flex;flex-direction:column;min-height:calc(100vh - 60px);border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#FFFDF9;max-width:1180px}
+body:not(.fsm) .ntab~.dtabs,body:not(.fsm) .ntab~.rhd,body:not(.fsm) .ntab~.exnote,body:not(.fsm) .ntab~.desk,body:not(.fsm) .ntab~.rai-mob{display:none!important}
+}
+.ntbar{background:#F4ECE1;padding:8px 14px 0}
+.ntbar .dtabs{border:0;margin:0;gap:4px;max-width:none}
+.ntbar .dtabs a,.ntbar .dtabs a:hover,.ntbar .dtabs a.ext.on{padding:9px 16px;border-radius:12px 12px 0 0;border:0;margin:0;font-size:13px;color:#8A7A6E;background:transparent}
+.ntbar .dtabs a.on{background:#FFFDF9;color:var(--ink);font-weight:700;border:0}
+.ntbar .dtabs a:not(.on):hover{background:rgba(255,255,255,.5)}
+.ntbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px 60px}
+.ntlogo{font-size:42px;font-weight:300;letter-spacing:-1px;color:var(--ink)}.ntlogo b{font-weight:700;color:#C9853A}
+.ntsb{width:min(100%,660px);display:flex;align-items:center;gap:14px;padding:10px 10px 10px 24px;border-radius:99px;border:1.5px solid #E6DACB;background:#fff;transition:border-color .2s}
+.ntsb:hover{border-color:#C9A878}
+.ntt0{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ntt0 b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntt0 small{font-size:13px;color:var(--mute)}
+.ntgo{display:inline-flex;align-items:center;gap:12px;flex:none;padding:8px 22px 8px 8px;border-radius:99px;border:0;background:linear-gradient(120deg,#3F3129,#6A4A38);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s}
+.ntgo:hover{transform:translateX(2px)}.ntgo:hover em{transform:translateX(4px)}
+.ntgo>i{width:36px;height:36px;border-radius:50%;background:#F3C85A;position:relative;flex:none}.ntgo>i::after{content:"";position:absolute;left:14px;top:10px;border-left:12px solid #3F3129;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ntgo span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.ntgo small{font-size:11px;font-weight:500;opacity:.7}
+.ntgo em{font-style:normal;font-size:18px;transition:transform .2s}
+.ntgo.lk0{padding:10px 20px;gap:8px}.ntgo.lk0 svg{width:15px;height:15px}
+.nttiles{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.ntt{width:96px;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:13px;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none;text-align:center}
+.nti{width:64px;height:64px;border-radius:20px;background:#F7F0E6;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}.nti img{width:42px;height:42px;object-fit:contain}
+.ntt:hover .nti{background:#F1E6D6;transform:translateY(-3px)}
+.ntt small{display:block;font-size:12px;font-weight:700;color:var(--gold)}
+.dkco .rai-b{max-width:300px}.dkco .rai-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:760px){.rhd .fsb.fsb2{display:none}.rhd h2{font-size:20px}}
+.dock .dkco .rai-b{width:290px;flex-direction:row;align-items:center;gap:10px;text-align:left;font-size:13px;font-weight:500;padding:4px 6px 4px 0}.dock .dkco .rai-b:hover{background:transparent}
 </style>
 </head>
 <body>
@@ -2305,22 +2369,33 @@ function vRoom(id){
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>',
     w:'<div class="dkwd" id="dkwd"><p class="bkmsg">…</p></div>',
     q:'<div class="dkq"><p>'+(ko?'강의나 교재에서 궁금한 점을 율미에게 물어봐요.':'Pregúntale a Yoolmi lo que no entiendas de la clase o del material.')+'</p><a class="pill" href="#/help">'+(ko?'질문하러 가기':'Ir a preguntar')+'</a></div>'};
-  var order=['v','b','w','a','ai','q'],h='<h1 class="sr">'+t('study')+'</h1>'+
+  var order=['v','b','w','a','ai','q'],h='<h1 class="sr">'+t('study')+'</h1>'+ntabPage(L,q)+
     dTabs(L.id,null)+
-    '<div class="rhd"><h2 class="hand"><small>'+esc(lvName(L.level)+' · '+t('lessonN',{n:L.no}))+'</small>'+esc(title(L))+'</h2>'+
-    rmAI(L)+'<p class="rmeta">'+[L.minutes?t('mins',{m:L.minutes}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb" data-dfull aria-pressed="false">'+DKI.fs+'<span>'+(ko?'전체 화면':'Pantalla completa')+'</span></button></div>'+
+    '<div class="rhd"><h2 class="hand">'+esc(title(L))+'</h2>'+
+    '<p class="rmeta">'+[L.minutes?t('mins',{m:L.minutes}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb fsb2" data-dfull aria-pressed="false">'+fsLbl(false)+'</button></div>'+
     (EXK[L.level]&&lvDone(L.level)&&!luCert(L.level)?'<p class="exnote">'+lc('강의를 모두 들었어요!','¡Terminaste todas las clases!')+' <a class="lk" href="'+(L.level==='SS'?'#/up':'#/exam/'+EXK[L.level].kind)+'">'+esc(L.level==='SS'?lc('꽃잎으로 올라가기','Subir a Pétalo'):exName(EXK[L.level].kind))+' →</a></p>':'')+
     /* 12/24 고양이: 다시 그릴 때마다 휴대폰에서 한순간 PC 창 모양(아래 독)으로 보이던 것 — 처음부터 휴대폰 모양으로 그려요 */
     '<div class="desk'+(dkMob()?' mob'+(window.innerWidth>window.innerHeight?' land':'')+(DK.mv?' vmini':''):'')+'" id="desk">'+
     order.map(function(k){var tl=dkName(k);
       return '<section class="dwin'+(dkMob()&&(k==='v'||k===(DK.mt||'b'))?' mshow':'')+'" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
     '<div class="mtabs" role="tablist">'+['b','w','q','a'].map(function(k){return '<button role="tab" data-mt="'+k+'"'+(k===(DK.mt||'b')?' class="on" aria-selected="true"':'')+'>'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
-      '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock">'+order.filter(function(k){return k!=='ai';}).map(function(k){return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
+      '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock"><div class="dkco">'+rmAI(L)+'</div><span class="sep sep0"></span>'+order.filter(function(k){return k!=='ai';}).map(function(k){return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '<span class="sep"></span><button class="lay" data-dl="reset" title="'+(ko?'강의와 교재를 나란히, 처음 배치로':'Volver a clase y material lado a lado')+'"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>'+(ko?'처음 배치':'Reordenar')+'</button></div></div>'+
-    '';
+    '<div class="rai-mob">'+rmAI(L)+'</div>'+'';
   setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);mountBook(L);mountWords(L);},0);
   return shell('lessons',h);
 }
+
+/* 2026-12-24 율미: PC 강의·교재 첫 화면 = 인터넷 새 탭 (시안 3). 위 탭 = 강 고르기, 가운데 줄 = 지금 상황 + [들어가기] → 바로 전체 화면 수업 */
+function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((L.duration-(L.seconds||0))/60)):(L.minutes||0),pg=bookPages(L),A=appToday(),ad=A&&A.it&&A.it.length?(A.done?A.it.length:0)+'/'+A.it.length:'';
+  var sub=!L.open?lc('아직 열리지 않은 강이에요','Esta clase aún no está abierta'):L.done?lc('다 들었어요 · 다시 보기','Ya la viste · volver a verla'):q?lc(Math.round((L.seconds||0)/60)+'분부터 이어 보기 · '+q+'% 들음','Seguir desde el minuto '+Math.round((L.seconds||0)/60)+' · '+q+'% visto'):lc('처음부터 보기 · '+(L.minutes||'')+'분','Empezar desde el inicio · '+(L.minutes||'')+' min');
+  var go=L.open?'<button class="ntgo" data-dfull>'+'<i aria-hidden="true"></i><span>'+lc('들어가기','Entrar')+'<small>'+lc('전체 화면','Pantalla completa')+'</small></span><em aria-hidden="true">→</em></button>':'<a class="ntgo lk0" href="#/billing">'+LOCKI+'<span>'+lc('열기','Desbloquear')+'</span></a>';
+  var tile=function(k,lab,sm,act){return (act?'<button class="ntt" '+act+'>':'<a class="ntt" href="'+(k==='a'?'#/app':'#/help')+'">')+'<span class="nti">'+img('dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+(act?'</button>':'</a>');};
+  return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+'</div><div class="ntbody">'+
+    '<div class="ntlogo">Hangul<b>andia</b></div>'+
+    '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+
+    '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-dfull data-ntw="v"')+tile('b',dkName('b'),pg?String(pg):'','data-dfull data-ntw="b"')+tile('w',dkName('w'),'','data-dfull data-ntw="w"'):'')+
+    tile('a',ko?'앱':'App',ad)+tile('q',ko?'질문':'Preguntar','')+'</div></div></section>';}
 var dkZ=10;
 function dkMob(){return window.innerWidth<=760||window.innerHeight<=520;}
 /* 휴대폰: 영상은 위에 고정, 아래는 교재·AI·질문·앱 중 하나. 가로로 돌리면 나란히 */
@@ -2341,7 +2416,7 @@ function dkSync(){[].forEach.call(document.querySelectorAll('#desk [data-dw]'),f
   [].forEach.call(document.querySelectorAll('#desk .dwin'),function(w){w.classList.toggle('hid',!DK.open[w.dataset.k]);});}
 function dkLayout(kind,anim){
   var d=document.getElementById('desk');if(!d||dkMob())return;var r=d.getBoundingClientRect(),open=['v','b','w','a','ai','q'].filter(function(k){return DK.open[k];});if(!open.length)return;
-  DK.lay=kind;var top=14,hh=r.height-104,left=14,width=r.width-28;
+  DK.lay=kind;var top=0,hh=r.height-92,left=0,width=r.width;
   open.forEach(function(k){dkW(k).classList.toggle('anim',!!anim);});
   if(kind==='side'){var main=open.indexOf('v')>-1?'v':open[0],rest=open.filter(function(k){return k!==main;});
     if(!rest.length)dkPlace(dkW(main),left,top,width,hh);
@@ -2390,7 +2465,9 @@ function dkInit(){
 }
 /* 2026-12-21 전체 화면: 강의실 전체(왼쪽 메뉴·위 머리 숨김) + 창 하나(강의·교재)씩 */
 function fsOn(){return document.body.classList.contains('fsm');}
-function fsUpd(){var on=fsOn(),ko=lang==='ko';[].forEach.call(document.querySelectorAll('[data-dfull]'),function(b){b.innerHTML=(on?DKI.fsx:DKI.fs)+'<span>'+(on?(ko?'전체 화면 끄기':'Salir'):(ko?'전체 화면':'Pantalla completa'))+'</span>';b.setAttribute('aria-pressed',on);});}
+/* 2026-12-24 율미: 전체 화면 버튼 = '수업 들어가기' (길쭉하게, 들어가는 느낌) */
+function fsLbl(on){var ko=lang==='ko';return on?DKI.fsx+'<span>'+(ko?'수업 나가기':'Salir de la clase')+'</span>':'<i class="fsp" aria-hidden="true"></i><span>'+(ko?'수업 들어가기':'Entrar a la clase')+'<small>'+(ko?'전체 화면':'Pantalla completa')+'</small></span><i class="fsa" aria-hidden="true">→</i>';}
+function fsUpd(){var on=fsOn();[].forEach.call(document.querySelectorAll('.fsb[data-dfull],.mvb[data-dfull]'),function(b){if(b.classList.contains('fsb2'))b.innerHTML=fsLbl(on);else{var ko=lang==='ko';b.innerHTML=(on?DKI.fsx:DKI.fs)+'<span>'+(on?(ko?'전체 화면 끄기':'Salir'):(ko?'전체 화면':'Pantalla completa'))+'</span>';}b.setAttribute('aria-pressed',on);});}
 function fsNative(el,on){try{if(on){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}}else if(document.fullscreenElement===el&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(x){}}
 function fsSet(on){document.body.classList.toggle('fsm',on);fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
   setTimeout(function(){if(!document.getElementById('desk'))return;if(!dkMob())dkLayout(DK.lay,true);dkMobApply();},120);}
@@ -2398,7 +2475,7 @@ function wfsSet(w,on){if(!w)return;var ko=lang==='ko';w.classList.toggle('wfs',o
   var b=w.querySelector('[data-dfs]');if(b){b.innerHTML=on?DKI.fsx:DKI.fs;var lb=on?(ko?'작게':'Reducir'):(ko?'이 창 크게':'Agrandar');b.title=lb;b.setAttribute('aria-label',lb);}
   if(on)fsNative(w,true);else{delete w.dataset.nat;fsNative(w,false);}
   setTimeout(function(){var z=w.querySelector('[data-bz="0"]');if(z)z.click();},150);}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(b)fsSet(!fsOn());});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var k=b.dataset.ntw;if(k&&fsOn())return;fsSet(!fsOn());if(k&&k!=='v')setTimeout(function(){try{dkOpen(k);dkLayout('side',true);}catch(x){}},220);});
 document.addEventListener('fullscreenchange',function(){var fe=document.fullscreenElement;
   [].forEach.call(document.querySelectorAll('.dwin.wfs'),function(w){if(fe===w)w.dataset.nat='1';else if(w.dataset.nat)wfsSet(w,false);});
   if(fe===document.documentElement)document.body.dataset.natfs='1';else if(!fe&&document.body.dataset.natfs){delete document.body.dataset.natfs;if(fsOn())fsSet(false);}});
