@@ -1190,6 +1190,12 @@ div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;
   .rail a:active,.rail button:active{opacity:.6}
   .rail a.on:active{opacity:1}
   .main{padding:0 16px 40px 100px}
+  /* 2026-12-24 율미 결정: 휴대폰 메뉴는 위에 고정(가로 기둥, 지금 화면 동그라미가 아래로 볼록) */
+  .rail{flex-direction:row;justify-content:space-between;left:12px;right:12px;width:auto;height:56px;padding:0 12px}
+  .rail .rmenu{margin:0}
+  .rail a.on{margin:0 2px;transform:translateY(24px)}
+  body:not(.fsm) .main{padding:76px 16px 40px!important}
+  .rl{margin-left:0!important;max-width:none!important}
   .hfc{margin:0 -16px 0 0!important;padding:0 16px 4px 0!important}
   .tabs{display:none!important}
   .sb{display:flex;position:fixed;left:0;top:0;bottom:0;height:auto;width:min(272px,82vw);padding:calc(22px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)) 26px;overflow-y:auto;z-index:8;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s}
@@ -1201,7 +1207,7 @@ div.of-ar,form.of-ar{cursor:default}.of-ar.gone{display:flex;align-items:center;
 }
 body.fsm .rail,body.fsm .mscr{display:none!important}
 body.fsm .main{padding:0!important}
-@keyframes rpop{from{transform:translateX(24px) scale(.6);opacity:.3}}
+@keyframes rpop{from{transform:translateY(24px) scale(.6);opacity:.3}}
 body:has(.aibg.dark) .rail .rbg path{fill:#141230}
 @media (prefers-reduced-motion:reduce){.sb,.mscr{transition:none!important}.rail a.on.pop{animation:none!important}}
 .desk.mob .mtabs .mvb1{margin-left:auto}
@@ -1608,6 +1614,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 /* ---------- 오늘의 카드 (2026-12-24 율미 결정: 주제 3개 × 15장, 하루 한 장, 꾸며서 사진첩에 저장) ---------- */
 /* 2026-12-24 점검: 더보기 언어 버튼을 손가락으로 누르기 쉽게 */
 .tbl.more .lang button{min-height:44px;padding:0 10px}
+.ax-trw{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}.ax-trw .ax-ais{width:100%}
 /* 학생 홈 B3: 진도 + 오늘의 미션 */
 .hb3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
 .hprog{padding:18px 20px;display:flex;flex-direction:column;gap:12px;container-type:inline-size}
@@ -1692,7 +1699,28 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
   .dcd{gap:14px;align-items:flex-start}.dcth{width:92px}
   .dcdt b{font-size:22px}
   .dcdl .dcmo,.dcvw .dcmo{display:inline-flex}.dcvw .dcpo{display:none}
-  .dc .dcd{display:none}.dcbig{display:block}.dcbig .dcc{max-width:340px;margin:0 auto}
+  .dc .dcd{display:none}.dcbig{display:block}
+  /* 뽑은 뒤: 카드가 화면 폭을 꽉 채운 오늘의 배경 (위 메뉴 아래까지) */
+  .main:has(.dcbig) .mtop,.main:has(.ax) .mtop{display:none}
+  .dc:has(.dcbig){margin:-76px -16px 18px}.dc:has(.dcbig)>.dch{display:none}
+  .dcbig{perspective:1600px}
+  .dcbc{position:relative;width:100%;aspect-ratio:2/3;container-type:inline-size;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);cursor:pointer;outline:0}
+  .dcbc:focus-visible{box-shadow:inset 0 0 0 3px #3F3129}
+  .dcbc.flip{transform:rotateY(180deg)}
+  .dcbc .dcf{border-radius:0 0 28px 28px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .dcbc .dcl.top{top:calc(4.5% + 70px);height:28%}
+  .dcfh{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;background:rgba(251,249,245,.8);color:#6B5D52;font:700 15px/30px 'Noto Sans KR',sans-serif;text-align:center;font-style:normal}
+  .dcbk{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;gap:8cqw;padding:22% 9% 9%;color:#3F3129}
+  .dcbk[data-t=A]{background:#FFF4D2}.dcbk[data-t=B]{background:#EEF6E6}.dcbk[data-t=D]{background:#FDECF1}
+  .dcbk::before{content:'';position:absolute;inset:86px 14px 14px;border:1.5px dashed rgba(63,49,41,.22);border-radius:18px;pointer-events:none}
+  .dcbi{display:flex;flex-direction:column;gap:2.4cqw}
+  .dcbi small{display:flex;justify-content:space-between;font:700 max(11px,3.2cqw) 'Noto Sans KR',sans-serif;color:#82601C}
+  .dcbi b{font:500 7.6cqw/1.2 'Noto Sans KR',sans-serif}
+  .dcbi em{font:italic 400 max(12px,3.8cqw)/1.4 'Noto Sans KR',sans-serif;color:#6B5D52}
+  .dcbko{margin-top:3cqw;font-size:5.4cqw;color:#6B5D52}
+  .dcba{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .dcba .pill{border:0;cursor:pointer}
+  .dcba small{font-size:13px;color:#8A7B70}.dcba .dcbt{font-size:12px;opacity:.8}
   .dcvb{width:min(330px,100%)}
   .dcc{aspect-ratio:2/3}
   .dcf{border-radius:20px}
@@ -2274,7 +2302,9 @@ function vAI(){if(isPaid())tuneLoad();setTimeout(function(){var e=document.getEl
     var ais=AIS.map(function(x){var has=own.indexOf(x.id)>=0,on=a.id===x.id;return has?'<button class="ax-ai'+(on?' on':'')+'" data-ai="'+x.id+'" aria-pressed="'+on+'" style="--b1:'+x.c1+';--b2:'+x.c2+'"><span>'+aiFace(x,'')+'</span><small>'+esc(x[lang])+'</small></button>':'';}).join('');
     var hero='<section class="ax-hero ax-card ax-glass" style="--i:0"><span class="ax-mist" aria-hidden="true"><i></i><i></i><i></i></span><i class="ax-spark" style="left:18%;top:22%"></i><i class="ax-spark" style="right:16%;top:34%;animation-delay:-1.5s;width:7px;height:7px"></i><i class="ax-spark" style="left:30%;bottom:20%;animation-delay:-2.6s;width:6px;height:6px"></i>'+'<div class="ax-top"><div class="ax-orbw">'+orb('big')+'</div><div class="ax-txt'+(TFIRST?' first':'')+'"><small class="ax-tt" id="axtt">'+esc(tuneName())+'</small><b class="ax-nm3">'+esc(a[lang])+'<small>'+lc('나의 AI 코치','Tu coach IA')+'</small></b>'+
       '<p class="ax-say" id="axsay"'+(left?' data-tn="1"':'')+' data-t="'+esc(greet)+'">'+esc(greet)+'</p>'+(TFIRST?'':'<div class="aim ax-say" id="axaim" aria-live="polite"></div>')+
-      '<button class="lk ax-trb" data-axtr="1" aria-expanded="'+!!AX.tr+'">'+lc('트레이너 바꾸기','Cambiar entrenadora')+' ›</button></div></div>'+(AX.tr?'<div class="ax-ais">'+ais+'</div>':'')+'</section>';
+      '</div></div></section>';
+    /* 2026-12-24 율미: '트레이너 바꾸기'는 맨 위가 아니라 튜닝 칸 아래로 */
+    var trs='<div class="ax-trw"><button class="lk ax-trb" data-axtr="1" aria-expanded="'+!!AX.tr+'">'+lc('트레이너 바꾸기','Cambiar entrenadora')+' ›</button>'+(AX.tr?'<div class="ax-ais">'+ais+'</div>':'')+'</div>';
     var rows=todo.map(function(x){return '<li class="ax-li'+(x.ok?' ok':'')+'"><span class="ax-ic">'+x.ic+'</span><span><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+(x.ok?'<i class="ax-ck" aria-label="ok"></i>':x.a)+'</li>';}).join('')+
       '<li class="ax-li'+(aTot&&A.done?' ok':'')+'"><span class="ax-ic">'+img('tosuni-music','','')+'</span><span><b>'+lc('앱 오늘 미션','Misión de hoy en la app')+(aTot?' '+aDone+'/'+aTot:'')+'</b><small>'+(aTot?A.it.map(function(x){var n=APPK[x.k];return ko?n[0]:n[1];}).join(' · '):lc('앱을 열면 미션이 나와요','Abre la app para ver la misión'))+'</small></span>'+(aTot&&A.done?'<i class="ax-ck" aria-label="ok"></i>':'<a class="lk" href="#/app">'+lc('앱','App')+'</a>')+'</li>';
     var miss='<section class="ax-card ax-glass" style="--i:1"><div class="ax-h"><b>'+lc('오늘 할 일','Para hoy')+'</b><button class="lk ax-pk" data-axo="pick">'+(pk?t('pk_'+pk)+' · '+t('mins',{m:m}):lc('오늘 양 정하기','Elegir cuánto'))+' ▾</button></div><ul class="ax-ul">'+rows+'</ul></section>';
@@ -2289,7 +2319,7 @@ function vAI(){if(isPaid())tuneLoad();setTimeout(function(){var e=document.getEl
     var gl='<div class="tn-goal"><small class="tn-k">'+lc('학습 목표 · '+lvName(lv)+' 끝내기','Meta de estudio · terminar '+lvName(lv))+'</small><div class="tn-opt">'+axGoalOpts().map(function(o){var on=gw===o.w;return '<button data-tng="'+o.iso+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'><b>'+lc(o.w+'주',o.w+' sem.')+'</b><small>'+fmtShort(o.iso)+'</small></button>';}).join('')+'</div>'+
       '<small class="tn-k">'+lc('하루 공부량','Cuánto al día')+'</small><div class="tn-opt">'+['low','mid','high'].map(function(k){var on=pkk===k;return '<button data-tnp="'+k+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'><b>'+t('pk_'+k)+'</b><small>'+t('mins',{m:mm(k)})+'</small></button>';}).join('')+'</div>'+
       '</div>';
-    h='<div class="ax-st3">'+hero.replace(/<\/section>$/,tuneCard(gl,1)+'</section>')+'</div>';
+    h='<div class="ax-st3">'+hero.replace(/<\/section>$/,tuneCard(gl,1)+trs+'</section>')+'</div>';
   }
   var out='<div class="ax'+(dark?' dark':'')+(AX.anim&&!axReduce()?' in':'')+'" style="'+cssv+';--tg:'+tuneGlow(TUNE.x)+';--tc1:'+tuneMist(TUNE.x,0)+';--tc2:'+tuneMist(TUNE.x,1)+';--tb:'+(5.5-TUNE.y*3.5).toFixed(2)+'s">'+h+'</div>';AX.anim=false;
   if(!isPaid())return shell('ai',bg+aiLock(out));
@@ -2428,7 +2458,11 @@ var RAILH=0;
 function railPath(W,H,cy){var k=W/2;if(cy==null)return 'M'+k+' 0A'+k+' '+k+' 0 0 1 '+W+' '+k+'V'+(H-k)+'A'+k+' '+k+' 0 0 1 0 '+(H-k)+'V'+k+'A'+k+' '+k+' 0 0 1 '+k+' 0Z';
   var cx=W-4,R=29,f=14,dx=W-f-cx,dy=Math.sqrt((R+f)*(R+f)-dx*dx),y1=cy-dy,y2=cy+dy,ux=(cx-(W-f))/(R+f),uy=dy/(R+f),px=W-f+ux*f,p1=y1+uy*f,p2=y2-uy*f,n=function(v){return Math.round(v*10)/10;};
   return 'M'+k+' 0A'+k+' '+k+' 0 0 1 '+W+' '+k+'V'+n(y1)+'A'+f+' '+f+' 0 0 1 '+n(px)+' '+n(p1)+'A'+R+' '+R+' 0 0 0 '+n(px)+' '+n(p2)+'A'+f+' '+f+' 0 0 1 '+W+' '+n(y2)+'V'+(H-k)+'A'+k+' '+k+' 0 0 1 '+k+' '+H+'A'+k+' '+k+' 0 0 1 0 '+(H-k)+'V'+k+'A'+k+' '+k+' 0 0 1 '+k+' 0Z';}
-function railShape(){var r=document.querySelector('.rail');if(!r||!r.offsetWidth)return;var W=r.clientWidth,H=r.clientHeight,a=r.querySelector('a.on'),pa=r.querySelector('.rbg path'),sv=r.querySelector('.rbg');if(!pa)return;RAILH=H;
+/* 가로 기둥: 세로 모양을 대각선으로 뒤집어 그려요(볼록이 아래로) */
+function railSwap(d){return d.replace(/([MAV])([^MAVZ]*)/g,function(m,c,a){var n=a.trim().split(/[ ,]+/).map(Number);if(c==='M')return 'M'+n[1]+' '+n[0];if(c==='V')return 'H'+n[0];return 'A'+n[1]+' '+n[0]+' '+n[2]+' '+n[3]+' '+(1-n[4])+' '+n[6]+' '+n[5];});}
+function railShape(){var r=document.querySelector('.rail');if(!r||!r.offsetWidth)return;var W=r.clientWidth,H=r.clientHeight,a=r.querySelector('a.on'),pa=r.querySelector('.rbg path'),sv=r.querySelector('.rbg');if(!pa)return;
+  if(W>H){var cx=null;if(a){var qa=a.getBoundingClientRect(),qb=r.getBoundingClientRect();cx=qa.left-qb.left+qa.width/2;}sv.setAttribute('viewBox','0 0 '+W+' '+H);pa.setAttribute('d',railSwap(railPath(H,W,cx)));return;}
+  RAILH=H;
   var cy=null;if(a){var ra=a.getBoundingClientRect(),rb=r.getBoundingClientRect();cy=ra.top-rb.top+ra.height/2;}sv.setAttribute('viewBox','0 0 '+W+' '+H);pa.setAttribute('d',railPath(W,H,cy));}
 window.addEventListener('resize',function(){railShape();});
 function railSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RAILI[k]+'</svg>';}
@@ -4140,7 +4174,7 @@ function haClick(el){var d=el.dataset;
 /* 2026-12-24 율미: 휴대폰 왼쪽 메뉴 기둥 아래 빈 칸 쓰기 — 기둥 옆 줄만 비켜 두고, 기둥보다 아래에서 시작하는 칸은 화면 폭을 다 써요 */
 function railFit(){var w=document.querySelector('.main');if(!w)return;
   var all=w.querySelectorAll('.rl');for(var i=0;i<all.length;i++)all[i].classList.remove('rl');
-  var r=document.querySelector('.rail');if(!r||!r.offsetWidth||document.body.classList.contains('fsm'))return;
+  var r=document.querySelector('.rail');if(!r||!r.offsetWidth||r.offsetWidth>r.offsetHeight||document.body.classList.contains('fsm'))return;
   var bot=r.getBoundingClientRect().bottom+window.scrollY+10;
   var walk=function(box,dep){[].forEach.call(box.children,function(c){if(c.offsetParent===null&&getComputedStyle(c).position!=='fixed')return;var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.position==='absolute')return;
     var b=c.getBoundingClientRect(),top=b.top+window.scrollY,btm=b.bottom+window.scrollY;if(top>=bot||b.height===0)return;
@@ -4289,12 +4323,16 @@ function homeDCard(){
     var x=dcTxt(c),pos=dcTop(c)?'50% 92%':'50% 12%';
     h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b></div><div class="dcd"><button class="dcth" data-dcv="1" aria-label="'+lc('카드 크게 보기','Ver la carta')+'"><img src="'+dcSrc(c)+'" alt="" style="object-position:'+pos+'"></button><div class="dcdt"><small>'+lc(c.t==='D'?'여행 한마디':DCN[c.t][0],DCN[c.t][1])+' · '+dcNo(c)+'</small>'+
       '<b style="font-family:'+DCF[c.t]+",'Yoolmi Hand',sans-serif\">"+dcSegs(x.b).map(esc).join(' ')+'</b><span class="dcdl"><button class="lk" data-dcv="1">'+lc('카드 크게 보기','Ver la carta')+' ›</button><button class="lk dcmo" data-dce="1">'+lc('꾸미기','Decorar')+' ›</button></span></div></div>'+
-      /* 휴대폰은 뽑은 카드를 처음부터 크게 */
-      '<div class="dcbig"><div class="dcc"><div class="dcf dcfr">'+dcFront(c)+'</div></div><div class="dcbl"><span class="dcbr"><button class="pill" data-dce="1">'+lc('꾸미고 저장하기','Decorar y guardar')+'</button>'+'<button class="lk dces" data-dces="1">'+(DC.es?lc('한국어로 보기','Ver en coreano'):lc('스페인어로 보기','Ver en español'))+'</button>'+'</span><small>'+lc('내일 또 새 카드를 뽑아요','Mañana sacas otra carta')+'</small></div></div>';
+      /* 2026-12-24 율미 결정: 휴대폰은 뽑은 카드가 그날의 홈 배경. 누르면 뒷면(스페인어 뜻 · 꾸미기 · 내일 또) */
+      '<div class="dcbig"><div class="dcbc" data-dcflip="1" role="button" tabindex="0" aria-pressed="false" aria-label="'+lc('카드 뒤집기','Dar la vuelta a la carta')+'"><div class="dcf dcfr">'+dcFront(c)+'<i class="dcfh" aria-hidden="true">↻</i></div><div class="dcf dcbk" data-t="'+c.t+'">'+dcBack(c)+'</div></div></div>';
     setTimeout(dcWatch,0);
   }
   return h+'</section>';
 }
+function dcBack(c){var x=dcTxt(c),e=String(x.p).split(' · ');
+  return '<div class="dcbi"><small><span>'+DCN[c.t][1]+'</span><span>'+dcNo(c)+'</span></small><b>'+esc(e[0])+'</b>'+(e[1]?'<em>'+esc(e[1])+'</em>':'')+
+    '<span class="dcbko" style="font-family:'+DCF[c.t]+",'Yoolmi Hand',sans-serif\">"+esc(x.b)+'</span></div><div class="dcba"><button class="pill" data-dce="1">'+lc('꾸미고 저장하기','Decorar y guardar')+'</button><small>'+lc('내일 또 새 카드를 뽑아요','Mañana sacas otra carta')+'</small><small class="dcbt">'+lc('다시 누르면 앞면','Toca otra vez para volver')+' ↻</small></div>';}
+function dcFlip(el){var on=!el.classList.contains('flip');el.classList.toggle('flip',on);el.setAttribute('aria-pressed',on);}
 /* 메뉴 기둥 옆으로 폭이 바뀌면 글자 크기를 다시 맞춰요 */
 function dcWatch(){[].forEach.call(document.querySelectorAll('.dc .dcfr'),function(e){dcFit(e);if(window.ResizeObserver&&!e._ro){e._ro=new ResizeObserver(function(){dcFit(e);});e._ro.observe(e);}});}
 /* 2026-12-24 율미 승인: 뽑기는 서버에서(web_dcard_draw) → PC와 휴대폰에 같은 카드. 이 기기 기록은 빠르게 보여 주려는 사본 */
@@ -4320,6 +4358,8 @@ function dcView(){var c=dcToday();if(!c)return;var v=dc$('dcvw');
 function dcEs(){var c=dcToday();if(!c)return;DC.es=!DC.es;
   [].forEach.call(document.querySelectorAll('.dc .dcfr,#dcvw .dcfr'),function(f){var l=f.querySelector('.dcl');if(l){var tmp=document.createElement('div');tmp.innerHTML=dcLab(c);l.replaceWith(tmp.firstChild);}dcFit(f);});
   [].forEach.call(document.querySelectorAll('[data-dces]'),function(b){b.textContent=DC.es?lc('한국어로 보기','Ver en coreano'):lc('스페인어로 보기','Ver en español');});}
+document.addEventListener('keydown',function(e){var el=e.target.closest&&e.target.closest('[data-dcflip]');if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dcFlip(el);}});
+addEventListener('hashchange',function(){if(typeof dcEdClose==='function')dcEdClose();dcViewClose();var r=dc$('dcrs');if(r)r.classList.remove('on');});
 function dcViewClose(){var v=dc$('dcvw');if(v)v.classList.remove('on');document.documentElement.style.overflow='';}
 /* 꾸미기 */
 var DCV={heart:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 34C8 26 4 19 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-4 13-16 21z' fill='#F2B8C6' stroke='#5A3E2B' stroke-width='2.6'/></svg>",
@@ -4422,7 +4462,7 @@ function dcSave(b){b.disabled=true;var t0=b.textContent;b.textContent=lc('만드
     rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+lc('완성한 카드','Tu carta')+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','Guardamos la imagen. En el móvil está en la galería, en Descargas. Si no la ves, mantén pulsada la imagen para guardarla.')+'</p>'+
       '<div class="bt">'+(share?'<button class="ghost" data-dcr="sh">'+lc('공유 · 사진첩에 저장','Compartir o guardar en fotos')+'</button>':'')+'<button data-dcr="x">'+lc('닫기','Cerrar')+'</button></div>';
     rs.classList.add('on');}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
-document.addEventListener('click',function(e){var es=e.target.closest('[data-dces]');if(es){dcEs();return;}var el=e.target.closest('.dc [data-dcd],.dc [data-dce],.dc [data-dcv]');if(!el)return;
+document.addEventListener('click',function(e){var es=e.target.closest('[data-dces]');if(es){dcEs();return;}var el=e.target.closest('.dc [data-dcd],.dc [data-dce],.dc [data-dcv],.dc [data-dcflip]');if(!el)return;if(el.dataset.dcflip){dcFlip(el);return;}
   if(el.dataset.dcd){dcDraw(el.dataset.dcd);return;}if(el.dataset.dcv){dcView();return;}if(el.dataset.dce)dcEdOpen();});
 addEventListener('resize',function(){var ed=dc$('dced');if(ed&&ed.classList.contains('on'))dcEdFit();else{var v=dc$('dcvw');if(v&&v.classList.contains('on'))dcFit(v.querySelector('.dcfr'));}});
 function boot(){
