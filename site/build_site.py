@@ -288,7 +288,7 @@ for h in sorted(refs):
         mime, data = by_sha[BLOB_SHA[h]]
     elif os.path.exists(os.path.join(HERE, 'blobs', h)):
         data = open(os.path.join(HERE, 'blobs', h), 'rb').read()
-        mime = 'image/png' if data[:4] == b'\x89PNG' else 'image/webp' if data[8:12] == b'WEBP' else 'image/jpeg' if data[:2] == b'\xff\xd8' else 'image/svg+xml' if b'<svg' in data[:300] else 'font/woff' if data[:4] == b'wOFF' else 'application/octet-stream'
+        mime = 'image/png' if data[:4] == b'\x89PNG' else 'image/webp' if data[8:12] == b'WEBP' else 'image/jpeg' if data[:2] == b'\xff\xd8' else 'image/svg+xml' if b'<svg' in data[:300] else 'font/woff' if data[:4] == b'wOFF' else 'video/mp4' if data[4:8] == b'ftyp' else 'application/octet-stream'
     if data is None:
         lost.append(h); continue
     open(os.path.join(OUT, '_blob', h), 'wb').write(data)
