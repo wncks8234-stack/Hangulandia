@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261224.1323-d3a13db', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261224.1326-b0799ce', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -372,7 +372,7 @@
     },
     /* 우리 반 (cafe): only these server functions, only for a signed-in student */
     cafe: function (fn, args) {
-      var OK = { cafe_profile_save: 1, cafe_add_correct: 1, cafe_heart: 1, cafe_class_street: 1, cafe_class_week: 1, cafe_class_street_v2: 1, cafe_visit: 1, cafe_help_start: 1, cafe_help_finish: 1, cafe_help_claim: 1, cafe_help_pending: 1, cafe_class_street_v3: 1, cafe_class_regulars: 1 };
+      var OK = { cafe_profile_save: 1, cafe_add_correct: 1, cafe_heart: 1, cafe_class_street: 1, cafe_class_week: 1, cafe_class_street_v2: 1, cafe_visit: 1, cafe_help_start: 1, cafe_help_finish: 1, cafe_help_claim: 1, cafe_help_pending: 1, cafe_class_street_v3: 1, cafe_class_regulars: 1, cafe_school_street: 1, cafe_school_week: 1, cafe_school_regulars: 1, cafe_heart_v2: 1, cafe_visit_v2: 1, cafe_help_start_v2: 1, cafe_help_finish_v2: 1, cafe_profile_save_v2: 1 };
       if (!OK[fn]) return Promise.resolve({ state: 'error' });
       if (!sb || !user) return Promise.resolve({ state: 'login' });
       return sb.rpc(fn, args || {}).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
