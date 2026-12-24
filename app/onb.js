@@ -9,13 +9,17 @@
    HLOnb.walkIn(el, delay) : 마을 토순이가 옆에서 걸어 나옴 */
 (function () {
   'use strict';
-  var W = window, D = document, K = 'yoolmi-app-onb', COOL = 0;
+  var W = window, D = document, K = 'yoolmi-app-onb', COOL = 0, FWD = 0;
   function ls() { try { return W.localStorage; } catch (e) { return null; } }
   function ko() { try { return (W.localStorage.getItem('yoolmi-lang') || 'ko') !== 'es'; } catch (e) { return true; } }
   function get() { var l = ls(); return l ? (l.getItem(K) || '') : 'done'; }
+  /* 12/24 사장님: 첫 온보딩은 홈 둘러보기만. 맵·마을·텃밭은 처음 들어갈 때 그곳 안내(장소마다 따로 기록) */
+  function pget(pl) { var l = ls(); return l ? (l.getItem('yoolmi-onb-' + pl) || '') : 'done'; }
+  function pset(pl, v) { var l = ls(); if (l) l.setItem('yoolmi-onb-' + pl, v); }
   function set(v) { var l = ls(); if (l) l.setItem(K, v); }
   var NAME = { ai: ['HANGULANDIA AI', 'HANGULANDIA IA'], exp: ['탐험 토순이', 'Tosuni exploradora'], farm: ['농부 토순이', 'Tosuni granjera'], lab: ['연구소 토순이', 'Tosuni científica'], bar: ['바리스타 토순이', 'Tosuni barista'] };
-  var BARP = { hi: 'wave', point: 'point', talk: 'thumb', wow: 'wow', joy: 'clap', think: 'think' };
+  var BARP = { hi: 'wave', point: 'point', talk: 'thumb', wow: 'wow', joy: 'cheer', think: 'think', bow: 'bow', heart: 'heart', tray: 'tray' };
+  var SHRINK = { 'farm-rest': .82, 'farm-think': .8, 'farm-wow': .86 };
   function src(c, p) { if (c === 'bar') return 'media/cf-sr-' + (BARP[p] || 'wave') + '.webp'; return 'media/onb-' + c + '-' + (p || 'hi') + '.webp'; }
   ['exp', 'farm', 'lab'].forEach(function (c) { ['hi', 'point', 'talk', 'wow', 'joy', 'think'].forEach(function (p) { var im = new Image(); im.src = src(c, p); }); });
   var PROG = [['씨앗', 'Semilla'], ['물', 'Agua'], ['책', 'Libro'], ['퀴즈', 'Quiz'], ['연구', 'Lab']];
@@ -24,12 +28,12 @@
     + '#hl-onb .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 200vmax rgba(40,28,22,.58);transition:all .35s ease;pointer-events:none}'
     + '#hl-onb .hole.no{box-shadow:0 0 0 200vmax rgba(40,28,22,.42)}'
     + '#hl-onb .ring{position:absolute;inset:-6px;border-radius:inherit;border:3px solid #FFE58A;animation:hoR 1.6s ease-in-out infinite}@keyframes hoR{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}}'
-    + '#hl-onb .sk{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 76px);background:transparent;border:0;color:#fff;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.9;padding:6px;cursor:pointer}'
-    + '#hl-onb .who{position:absolute;left:10px;width:132px;height:150px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
-    + '#hl-onb .who img{max-height:150px;max-width:132px;display:block}'
+    + '#hl-onb .sk{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;background:rgba(40,30,24,.55);border:0;border-radius:999px;color:#fff;font:inherit;font-size:14px;text-decoration:none;opacity:1;padding:7px 14px;cursor:pointer}/* 12/23 시연: 건너뛰기가 하트·탭·책 쪽수 위에 겹쳐 보이던 것 → 맨 위 모서리, 어두운 알약 바탕 */'
+    + '#hl-onb .who{position:absolute;left:6px;width:148px;height:172px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
+    + '#hl-onb .who img{max-height:172px;max-width:148px;display:block;scale:-1 1}/* 12/24 사장님: 토순이가 오른쪽 말풍선을 마주 보게 */'
     + '#hl-onb .who img.pop{animation:hoP .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes hoP{0%{transform:scale(.7) translateY(12px);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}'
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
-    + '#hl-onb .bub{position:absolute;left:138px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
+    + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
     + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line}'
     + '#hl-onb .bub .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:6px}'
@@ -40,15 +44,62 @@
     + '#hl-onb .pg i.n{width:10px;height:10px;background:#F4C84E;border-color:#C9A13A}'
     + '#hl-onb .pg i.go{animation:hoD .9s ease .35s both}@keyframes hoD{0%{background:transparent;border-color:#CDBFB0;transform:scale(1)}45%{transform:scale(1.9);background:#FFE58A;border-color:#F4C84E;box-shadow:0 0 10px 3px rgba(255,214,120,.9)}100%{background:#7CC28D;border-color:#7CC28D;transform:scale(1)}}'
     + '#hl-onb .pg b{font-size:12px;color:#8A766B;margin-left:2px}'
+    + '#hl-onb .who .ai2{width:96px;height:96px;margin-bottom:26px;display:flex;align-items:center;justify-content:center;animation:hoF 2.4s ease-in-out infinite}'
+    + '#hl-onb .who .ai.sk-bubble{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.2) 30%,transparent 60%),conic-gradient(from 0deg,rgba(255,170,220,.6),rgba(170,220,255,.6),rgba(200,255,220,.6),rgba(255,230,160,.6),rgba(255,170,220,.6))}'
+    + '#hl-onb .who .ai.sk-firefly{background:radial-gradient(circle,#4B4380,#1E1B4B)}#hl-onb .who .ai.sk-ink{background:radial-gradient(circle,#5A524C,#2F2A27)}'
+    + '#hl-onb .bub.ai-star{background:radial-gradient(120% 70% at 85% 0%,#FFE3BE 0,rgba(255,227,190,0) 60%),#FFF8EC;border-color:#E9B57C}#hl-onb .bub.ai-star .n{color:#C07A2C}'
+    + '#hl-onb .bub.ai-bubble{background:linear-gradient(160deg,#F4ECFF 0,#E9F7FB 55%,#FFF4FA 100%);border-color:#A99BD6}#hl-onb .bub.ai-bubble .n{color:#8A5AAE}'
+    + '#hl-onb .bub.ai-firefly{background:radial-gradient(90% 60% at 80% 0%,#3B3F78 0,rgba(59,63,120,0) 70%),linear-gradient(180deg,#262A52,#1E2240);border-color:#4B4380;color:#F3EEDC}#hl-onb .bub.ai-firefly .n{color:#E8C24A}#hl-onb .bub.ai-firefly .h,#hl-onb .bub.ai-firefly .pg b{color:#BDB6E6}#hl-onb .bub.ai-firefly .pg i{border-color:rgba(243,238,220,.45)}'
+    + '#hl-onb .bub.ai-ink{background:radial-gradient(60% 45% at 100% 0%,rgba(46,39,36,.16) 0,rgba(46,39,36,.06) 45%,rgba(46,39,36,0) 70%),radial-gradient(40% 30% at 0% 100%,rgba(62,156,134,.12) 0,rgba(62,156,134,0) 70%),#FBF7EE;border-color:#5A524C}#hl-onb .bub.ai-ink .n{color:#2F7E6C}#hl-onb .bub.ai-ink:after{content:"";position:absolute;right:12px;top:12px;width:11px;height:11px;border-radius:2px;background:rgba(196,72,58,.65)}'
     + '#hl-onb .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}';
+  function aiSk() { try { var eq = JSON.parse(W.localStorage.getItem('yoolmi-equip') || '{}') || {}, ow = JSON.parse(W.localStorage.getItem('yoolmi-owned') || '[]') || []; var k = eq.ai; return (k && ow.indexOf(k) >= 0 ? k : 'ai_star').replace('ai_', ''); } catch (e) { return 'star'; } }
+  function aiIcon() {
+    /* 12/22 사장님: 고른 AI 모습 그대로 (홈 AI 아이콘을 그대로 복사) */
+    try {
+      var src0 = D.querySelector('[data-tsn] .tsn-ai');
+      if (src0 && src0.getBoundingClientRect().width > 20 && getComputedStyle(src0).opacity !== '0') {
+        var cp = function (a, b) { var cs = getComputedStyle(a), t = ''; for (var q = 0; q < cs.length; q++) { var n = cs[q]; if (/^(transition|will-change|cursor|pointer-events|position|left|top|right|bottom|inset|margin|z-index)/.test(n)) continue; t += n + ':' + cs.getPropertyValue(n) + ';'; } b.setAttribute('style', t); for (var c = 0; c < a.children.length; c++) cp(a.children[c], b.children[c]); };
+        var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.removeAttribute('onclick');
+        var w = D.createElement('div'); w.className = 'ai2'; w.appendChild(cl); return w;
+      }
+    } catch (e) {}
+    var d = D.createElement('div'); d.className = 'ai sk-' + aiSk(); d.innerHTML = AISVG; return d;
+  }
+  /* 12/22 사장님: 마을 토순이는 일하다 달려온 듯 등장 → 설명 끝나면 자기 카드 속으로 쏙 */
+  function runIn(who, fx, kind) {
+    if (!who || !who.animate) return;
+    var a = [], n = 8; for (var k = 0; k <= n; k++) { var t = k / n; a.push({ transform: 'translateX(' + (-190 * (1 - t) * (1 - t)) + 'px) translateY(' + (k < n && k % 2 ? -10 : 0) + 'px) rotate(' + (k < n ? (k % 2 ? 4 : -4) : 0) + 'deg)', opacity: k === 0 ? 0 : 1, offset: t }); }
+    who.animate(a, { duration: 1100, easing: 'linear' });
+    var col = kind === 'lab' ? ['#BFE6F5', '#E8F7FF', '#CDEBD9'] : ['#C9A27A', '#9BD3A8', '#E3C79B'];
+    setTimeout(function () { try { var r = who.getBoundingClientRect(), o = fx.getBoundingClientRect(); for (var k = 0; k < 9; k++) { var d = D.createElement('i'); var sz = 6 + Math.random() * 8; d.style.cssText = 'position:absolute;left:' + (r.left - o.left + r.width * (0.3 + Math.random() * 0.4)) + 'px;top:' + (r.bottom - o.top - 12) + 'px;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:' + col[k % 3]; fx.appendChild(d); d.animate([{ transform: 'translate(0,0) scale(1)', opacity: .95 }, { transform: 'translate(' + (Math.random() * 70 - 50) + 'px,' + (-20 - Math.random() * 40) + 'px) scale(.3)', opacity: 0 }], { duration: 700 + Math.random() * 300, easing: 'ease-out', fill: 'forwards' }); } } catch (e) {} }, 950);
+  }
+  function intoCard(ov, fx, target, key, done) {
+    var ok = false;
+    var fin = function () { if (ok) return; ok = true; try { if (key) W.localStorage.setItem(key, '1'); } catch (e) {} if (target) { target.classList.remove('vc-hid'); target.style.visibility = ''; try { target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' }); } catch (e) {} } if (done) { try { done(); } catch (e) {} } };
+    var who = ov && ov.querySelector('.who'), im = who && who.querySelector('img');
+    if (!im || !target || !im.animate) { fin(); return null; }
+    var go = setTimeout(function () {
+      var a = im.getBoundingClientRect(), b = target.getBoundingClientRect(), o = fx.getBoundingClientRect(); var z = (o.width / (fx.offsetWidth || o.width)) || 1;
+      if (!(b.width > 0) || !(a.width > 0)) { fin(); return; }
+      var c = im.cloneNode(true); c.className = ''; c.style.cssText = 'position:absolute;left:' + ((a.left - o.left) / z) + 'px;top:' + ((a.top - o.top) / z) + 'px;width:' + (a.width / z) + 'px;height:' + (a.height / z) + 'px;object-fit:contain;transform-origin:0 0';
+      fx.appendChild(c); who.style.opacity = '0';
+      var dx = (b.left - a.left) / z, dy = (b.top - a.top) / z, sc = Math.min(1.4, (b.height / a.height) || 1);
+      var an = c.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - 60) + 'px) scale(' + ((1 + sc) / 2) + ')', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')', opacity: 1, offset: .88 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')', opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
+      an.onfinish = fin;
+    }, 500);
+    return function () { clearTimeout(go); fin(); };
+  }
   function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function rectOf(ov, el) {
     if (!el) return null; var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
     var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1;
     return { left: (r.left - o.left) / z, top: (r.top - o.top) / z, width: r.width / z, height: r.height / z, bottom: (r.bottom - o.top) / z, right: (r.right - o.left) / z, cx: (r.left + r.width / 2 - o.left) / z, cy: (r.top + r.height / 2 - o.top) / z };
   }
+  function hiddenFrame() { try { var f = W.frameElement; return !!(f && !(f.offsetWidth > 0)); } catch (e) { return false; } }
+  /* 12/22: 숨겨진 화면(캐시된 탭)에서는 안내를 띄우지 않고, 탭을 떠나면 남은 안내를 치움 → 돌아오면 그때 단계에 맞게 다시 */
+  setInterval(function () { try { var o = D.getElementById('hl-onb'); if (o && hiddenFrame()) o.remove(); } catch (e) {} }, 1000);
   function coach(ST, opt) {
-    opt = opt || {}; var KO = ko();
+    opt = opt || {}; var KO = ko(); if (hiddenFrame()) return;
     var old = D.getElementById('hl-onb'); if (old) old.remove();
     var ov = D.createElement('div'); ov.id = 'hl-onb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     var pg = '';
@@ -62,24 +113,26 @@
       var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
       if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 140; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
       else { hole.className = 'hole no'; hole.style.left = (vw / 2) + 'px'; hole.style.top = (vh / 2) + 'px'; hole.style.width = '0px'; hole.style.height = '0px'; hole.firstChild.style.display = 'none'; }
-      var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(150, bh + 20), top;
+      var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(172, bh + 20), top;
       if (!R) top = Math.round(vh * 0.52);
       else if (R.bottom + 16 + h <= bot) top = R.bottom + 16;
       else if (R.top - 16 - h >= top0) top = R.top - 16 - h;
       else top = (vh - R.bottom > R.top) ? Math.min(R.bottom + 16, bot - h) : Math.max(top0, R.top - 16 - h);
       top = Math.max(top0, Math.min(top, bot - h));
-      who.style.top = top + 'px'; bub.style.top = (top + Math.max(0, 150 - bh - 14)) + 'px';
+      who.style.top = top + 'px'; bub.style.top = (top + Math.max(0, 172 - bh - 16)) + 'px';
     }
     function show() {
       var s = ST[i];
       bub.querySelector('.n').textContent = (NAME[s.c] || NAME.ai)[KO ? 0 : 1];
       bub.querySelector('.x').textContent = KO ? s.k : (s.e || s.k);
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
-      if (s.c === 'ai') { if (lastC !== 'ai') who.innerHTML = '<div class="ai">' + AISVG + '</div>'; }
-      else { var im = who.querySelector('img'); if (!im) { who.innerHTML = '<img alt="">'; im = who.querySelector('img'); } im.classList.remove('pop'); im.src = src(s.c, s.p); void im.offsetWidth; im.classList.add('pop'); }
+      bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
+      if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
+      else { var im = who.querySelector('img'); if (!im) { who.innerHTML = '<img alt="">'; im = who.querySelector('img'); } im.classList.remove('pop'); im.src = src(s.c, s.p); /* 12/24 사장님: 토순이 크기를 일정하게 — 쪼그려 앉거나 앉은 그림은 머리가 커 보여서 줄임 */ im.style.maxHeight = Math.round(172 * (SHRINK[s.c + '-' + s.p] || 1)) + 'px'; void im.offsetWidth; im.classList.add('pop'); }
+      if (s.enter) { try { runIn(who, fx, s.enter); } catch (e) {} }
       lastC = s.c;
       if (clean) { try { clean(); } catch (e) {} clean = null; } fx.innerHTML = '';
-      place(); requestAnimationFrame(place);
+      place(); requestAnimationFrame(place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); ov._pt1 = setTimeout(place, 450); ov._pt2 = setTimeout(place, 1000);
       if (s.anim) { try { clean = s.anim(fx, R, ov) || null; } catch (e) {} }
     }
     function go(k) {
@@ -94,7 +147,7 @@
       COOL = Date.now() + 3500;
       if (clean) { try { clean(); } catch (e) {} clean = null; }
       W.removeEventListener('resize', place); ov.style.opacity = '0';
-      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { el.click(); } catch (x) {} } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
+      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
     }
     var sk = ov.querySelector('.sk'); if (sk) sk.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fin(true); });
     var lock = Date.now() + 600;
@@ -105,7 +158,7 @@
         var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, x = (e.clientX - o.left) / z, y = (e.clientY - o.top) / z;
         if (!R || x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
         var el = s.t && s.t(); if (i >= ST.length - 1) { fin(false, el); return; }
-        try { if (el) el.click(); } catch (x2) {} go(i + 1); return;
+        try { if (el) { FWD = 1; el.click(); } } catch (x2) {} FWD = 0; go(i + 1); return;
       }
       go(i + 1);
     });
@@ -213,12 +266,16 @@
     return '';
   }
   D.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; var m = gate(a.getAttribute('href') || ''); if (!m) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(m); } catch (x) {} }, true);
+  /* 12/24 사장님: 첫 온보딩 중에는 토순이·AI가 가리키는 것만 눌림. 안내 말풍선이 잠깐 사라진 사이(화면 넘어갈 때)에도 아래 탭으로 다른 곳에 가지 않게 막음. 같은 자리에서 6번 넘게 누르면(안내가 안 뜨는 버그일 수도) 풀어 줌 */
+  var NB = 0, NBT = 0;
+  D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '토순이 안내를 먼저 따라가 봐요' : 'Primero sigue a Tosuni'); } catch (x) {} }, true);
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
-  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
-  function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if (!st || st === 'done') return; fn(); } catch (e) {} }, 1500); }
+  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
+  function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
+  function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story', vil: 'vil|lab', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
   /* 자라면서 열리는 것: 새 온보딩을 마친 사람에게만, 하나씩 한 번 */
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
   function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; mark(it.id); coach(typeof it.steps === 'function' ? it.steps() : it.steps, { noSkip: true }); return true; } return false; }
-  W.HLOnb = { grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, src: src, ko: ko };
+  W.HLOnb = { pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko };
 })();
