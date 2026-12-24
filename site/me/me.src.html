@@ -678,6 +678,14 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .adh{font-size:16px;margin:26px 0 10px}
 .ax-how{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 .hend3{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}.hend3 svg{width:16px;height:16px;flex:none}.hend3 .lk{margin-left:auto;white-space:nowrap}
+.of{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;counter-reset:of}
+.of-n{position:relative;padding:12px 18px 12px 0;border-top:2px solid #3FA66B;min-height:118px}.of-n.yellow{border-top-color:#E9B527}.of-n.red{border-top-color:#D9483B}.of-n.grey{border-top-color:#A7A29A}
+.of-n+.of-n{padding-left:14px}.of-n:nth-child(4n+1){padding-left:0}
+.of-n:not(:nth-child(4n))::after{content:'→';position:absolute;right:2px;top:10px;color:var(--mute);font-size:13px}
+.of-i{display:block;font-size:11px;color:var(--mute)}.of-n b{display:flex;align-items:center;gap:6px;font-size:14px;margin:2px 0 3px}.of-n b .ops-dot{width:8px;height:8px}
+.of-n small{display:block;font-size:12px;color:var(--sub);line-height:1.45}.of-n em{display:block;font-style:normal;font-size:12px;color:var(--ink);margin-top:4px;line-height:1.4}.of-n.green em{color:#3FA66B}
+.of-n u{display:block;text-decoration:none;font-size:11px;color:var(--mute);margin-top:4px}
+@media (max-width:760px){.of{grid-template-columns:1fr}.of-n,.of-n+.of-n{padding:10px 0 10px 0;min-height:0;border-top-width:0;border-left:2px solid #3FA66B;padding-left:14px}.of-n.yellow{border-left-color:#E9B527}.of-n.red{border-left-color:#D9483B}.of-n.grey{border-left-color:#A7A29A}.of-n:not(:nth-child(4n))::after{content:none}.of-n:nth-child(4n+1){padding-left:14px}}
 /* 2026-12-24 운영 현황 탭 (빨강 · 노랑 · 초록 · 회색) */
 .ops-now{display:flex;align-items:center;gap:12px;max-width:980px;padding:4px 0 14px;border-bottom:1px solid var(--line)}.ops-now b{font-size:18px}.ops-now small{margin-left:auto;color:var(--mute);font-size:12px}
 .ops-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#9AA0A6}.ops-dot.red{background:#D9483B}.ops-dot.yellow{background:#E9B527}.ops-dot.green{background:#3FA66B}.ops-dot.grey{background:#A7A29A}
@@ -3439,6 +3447,7 @@ function vAdOps(){
     '<div><small>최근 30일 결제</small><b>'+(p.ok||0)+'건</b><em>막힘 '+(p.blocked||0)+' · 환불 '+(p.refunds||0)+'</em></div>'+
     '<div><small>지금 공부 중인 학생</small><b>'+(d.students||0)+'명</b><em>3일 안에 끝남 '+((d.ending||[]).length)+'명</em></div>'+
     '<div><small>강의 영상</small><b>'+(v.done||0)+' / '+(v.all||20)+'</b><em>연결된 영상 수</em></div></div>';
+  h+=opsFlow(d)+'<h2 class="adh">할 일</h2>';
   var ord={red:0,grey:1,yellow:2};L=L.slice().sort(function(a,b){return ord[a.lv]-ord[b.lv];});
   if(!L.length)h+='<p class="ops-ok">할 일이 없어요. 결제 · 환불 · 영상 · 면담이 모두 정상이에요.</p>';
   else h+='<ul class="ops-l">'+L.map(function(x){
@@ -3454,6 +3463,27 @@ function vAdOps(){
   var k=d.keys||{};
   h+='<h2 class="adh">준비 상태</h2><ul class="adg"><li><span>Bunny 재생 키</span>'+(k.bunny?'넣음':'아직 없음 · 안내서 3번')+'</li><li><span>Paddle API 키</span>'+(k.paddle?'넣음':'아직 없음 · 복구 버튼이 아직 작동하지 않아요 · 안내서 5번')+'</li><li><span>빨간불 메일</span>아직 없음 · 메일 서비스 가입 뒤 켜요</li></ul>';
   return h+opsGuide();
+}
+/* 2026-12-24 밤 율미: 운영 흐름 한눈에 보기. 학생이 들어와서 다음 레벨까지 가는 길을 8칸으로, 칸마다 지금 불 색깔.
+   불은 admin_ops_status의 lights(key)로 정해요. 토순이도 같은 8칸 이름으로 점검해요(tools/agents/tosuni.md). */
+var OPSFLOW=[
+ {k:'tour',t:'둘러보기',s:'무료 씨앗 1강 · 교재 6쪽',w:'자동'},
+ {k:'pay',t:'결제',s:'Paddle 결제 → 결제 알림',w:'자동',keys:['webhook_quiet']},
+ {k:'open',t:'강의 열림',s:'결제 확인되면 레벨이 열려요',w:'자동 · 막히면 복구 버튼',keys:['pay_open']},
+ {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video']},
+ {k:'track',t:'진도 기록',s:'본 시간 · 진도 · 재생 기기',w:'자동'},
+ {k:'refund',t:'14일 환불',s:'본 시간 50분 이하면 전액',w:'Paddle · 막히면 회수 버튼',keys:['refund_open','refund_over']},
+ {k:'end',t:'기간 끝',s:'7일 전 무료 연장 · 3일 전 안내',w:'자동',keys:['ending']},
+ {k:'next',t:'다음 레벨',s:'시험 → 꽃잎은 면담',w:'면담은 사장님',keys:['iv_result']}];
+function opsFlow(d){
+  var L=d.lights||[],rank={green:0,yellow:1,grey:2,red:3};
+  var nodes=OPSFLOW.map(function(n,i){
+    var lv='green',why='';
+    (n.keys||[]).forEach(function(k){
+      if(k==='ending'){if((d.ending||[]).length&&rank[lv]<1){lv='yellow';why=(d.ending.length)+'명 3일 안에 끝나요';}return;}
+      L.forEach(function(x){if(x.key===k&&rank[x.lv]>rank[lv]){lv=x.lv;why=x.text;}});});
+    return '<li class="of-n '+lv+'"><span class="of-i">'+(i+1)+'</span><b><i class="ops-dot '+lv+'"></i>'+esc(n.t)+'</b><small>'+esc(n.s)+'</small><em>'+esc(why||({green:'정상',yellow:'',grey:'',red:''})[lv]||'')+'</em><u>'+esc(n.w)+'</u></li>';}).join('');
+  return '<h2 class="adh">운영 흐름 한눈에</h2><p class="sm" style="margin:0 0 4px">학생이 들어와서 다음 레벨까지 가는 길이에요. 칸 색이 지금 상태예요. 토순이도 이 8칸 순서로 점검해요.</p><ol class="of">'+nodes+'</ol>';
 }
 function opsGuide(){
   var G=[
