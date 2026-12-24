@@ -1877,6 +1877,8 @@ function demoRpc(n,b){
   }
   if(n==='web_set_ai'){var a=DEMO_ST.ai,id=b.p_ai;if(a.picked&&a.owned.indexOf(id)<0)return Promise.resolve({ok:false,why:'locked'});if(a.owned.indexOf(id)<0)a.owned.push(id);a.ai=id;a.picked=true;return Promise.resolve({ok:true,ai:a.ai,owned:a.owned.slice(),picked:true});}
   if(n==='web_tune_get')return Promise.resolve(DEMO_TUNE);
+  if(n==='web_dcard_get')return Promise.resolve(DEMO_DC||null);
+  if(n==='web_dcard_draw'){if(DEMO_DC&&DEMO_DC.day===b.p_day)return Promise.resolve(DEMO_DC);var sn=(DEMO_DC&&DEMO_DC.seen)||{},a0=(sn[b.p_topic]||[]).slice();if(a0.length>=15)a0=[];var lf=[];for(var q=0;q<15;q++)if(a0.indexOf(q)<0)lf.push(q);var k0=lf[Math.floor(Math.random()*lf.length)];a0.push(k0);sn[b.p_topic]=a0;DEMO_DC={day:b.p_day,t:b.p_topic,i:k0,seen:sn};return new Promise(function(r){setTimeout(function(){r(DEMO_DC);},250);});}
   if(n==='web_tune_set'){DEMO_TUNE=Object.assign({},b.p);return Promise.resolve(DEMO_TUNE);}
   if(n==='web_plan_set'){var q=b.p||{},P=Object.assign({},DEMO_ST.plan);if(q.goal)P.goal=q.goal;if(q.min)P.min=q.min;if(q.pick)P.pick={d:localISO(new Date()).replace(/-/g,''),v:q.pick};DEMO_ST.plan=P;return Promise.resolve(P);}
   if(n==='level_test_submit'){var K=[1,2,3,1,0,1,3,1,0,0,3,1,2,2,0,2,2,3,2,0,1,1,1,1,2],h=0,l2=0,g2=0,w=[];b.p_answers.forEach(function(x,i){if(x===K[i]){if(i<6)h++;else if(i<13)l2++;else g2++;}else w.push(i+1);});
@@ -2022,7 +2024,7 @@ function axWeeks(iso){return Math.max(1,Math.round((new Date(iso+'T00:00:00')-ne
 function axGoalOpts(){return [4,6,8,12].map(function(w){var d=new Date(todayISO()+'T00:00:00');d.setDate(d.getDate()+w*7);return {w:w,iso:localISO(d)};});}
 /* 2026-12-24 율미: 내 AI 튜닝 — 성격 패드(따뜻↔냉정 × 짧게↔길게) + 공부 스타일. 이 브라우저에 저장(서버는 나중에 물어보기) */
 var TUNE=(function(){var d={x:.7,y:.6,st:1};try{var v=JSON.parse(localStorage.getItem('yl-tune')||'null');if(v&&typeof v.x==='number')d=v;}catch(e){}return d;})();
-var DEMO_TUNE=null,TFIRST=(function(){try{return !localStorage.getItem('yl-tune');}catch(e){return true;}})(),TLOAD=false;
+var DEMO_DC=null,DEMO_TUNE=null,TFIRST=(function(){try{return !localStorage.getItem('yl-tune');}catch(e){return true;}})(),TLOAD=false;
 var TSAVED=JSON.parse(JSON.stringify(TUNE)),TDG=null,TDP=null;
 /* 2026-12-24: 서버(user_state 'yoolmi-tune')에서 한 번 불러와요. 앱과 같은 값 */
 function tuneLoad(){if(TLOAD)return;TLOAD=true;rpc('web_tune_get').then(function(v){if(v&&typeof v.x==='number'){TUNE={x:+v.x,y:+v.y,st:+v.st||0};TSAVED=JSON.parse(JSON.stringify(TUNE));TFIRST=false;try{localStorage.setItem('yl-tune',JSON.stringify(TUNE));}catch(e){}if(/#\/ai/.test(location.hash))route();}}).catch(function(){});}
@@ -4034,6 +4036,7 @@ function dcFit(root){(root?[root]:[].slice.call(document.querySelectorAll('.dcfr
 /* 2026-12-24 율미 결정(시안 2): 홈에는 주제 색 카드 세 장을 따로 놓고, 한 장을 누르면 바로 그 주제 카드를 뽑아요. 크게 보기는 창으로, 꾸미기 · 저장은 휴대폰에서만 */
 function homeDCard(){
   if(typeof DCD==='undefined')return '';
+  dcPull();
   var c=dcToday(),h='<section class="dc" aria-label="'+lc('오늘의 카드','Carta del día')+'">';
   if(!c){
     h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b><small>'+lc('한 장 골라 뒤집어요 · 하루에 한 장','Elige una y dale la vuelta · Una al día')+'</small></div><div class="dc3" id="dc3">'+
@@ -4050,10 +4053,13 @@ function homeDCard(){
 }
 /* 메뉴 기둥 옆으로 폭이 바뀌면 글자 크기를 다시 맞춰요 */
 function dcWatch(){[].forEach.call(document.querySelectorAll('.dc .dcfr'),function(e){dcFit(e);if(window.ResizeObserver&&!e._ro){e._ro=new ResizeObserver(function(){dcFit(e);});e._ro.observe(e);}});}
-function dcDraw(t){if(dcToday())return;
-  var s=dcLd();s.seen=s.seen||{};var seen=(s.seen[t]||[]).filter(function(i){return i>=0&&i<15;});if(seen.length>=15)seen=[];
-  var left=[];for(var i=0;i<15;i++)if(seen.indexOf(i)<0)left.push(i);var k=left[Math.floor(Math.random()*left.length)];seen.push(k);s.seen[t]=seen;
-  var c={t:t,i:k};s.c=c;s.day=todayISO();dcSv(s);
+/* 2026-12-24 율미 승인: 뽑기는 서버에서(web_dcard_draw) → PC와 휴대폰에 같은 카드. 이 기기 기록은 빠르게 보여 주려는 사본 */
+function dcSet(v){if(!v||!v.day||!v.t||!DCD.s[v.t]||!(v.i>=0&&v.i<15))return false;var s=dcLd();s.day=v.day;s.c={t:v.t,i:+v.i};s.seen=v.seen||s.seen||{};dcSv(s);return true;}
+function dcPull(){if(DC.pulled)return;DC.pulled=true;rpc('web_dcard_get').then(function(v){var a=JSON.stringify(dcToday());if(v&&dcSet(v)&&JSON.stringify(dcToday())!==a&&/^#?\/?(home)?$/.test(location.hash.replace(/^#\/?/,'')))route();}).catch(function(){DC.pulled=false;});}
+function dcDraw(tp){if(dcToday()||DC.busy)return;DC.busy=true;
+  var box0=document.getElementById('dc3');if(box0)[].forEach.call(box0.querySelectorAll('button'),function(b){b.disabled=true;});
+  rpc('web_dcard_draw',{p_topic:tp,p_day:todayISO()}).then(function(v){DC.busy=false;if(!dcSet(v))throw 0;dcShow(dcToday());}).catch(function(){DC.busy=false;if(box0)[].forEach.call(box0.querySelectorAll('button'),function(b){b.disabled=false;});toast(t('netErr'));});}
+function dcShow(c){var t=c.t;
   var box=document.getElementById('dc3'),btn=box&&box.querySelector('[data-dcd="'+t+'"]');
   if(!btn){route();return;}box.classList.add('go');btn.classList.add('pk');btn.querySelector('.dcmfr').innerHTML='<img src="'+dcSrc(c)+'" alt="">';
   [].forEach.call(box.querySelectorAll('button'),function(b){b.disabled=true;});
