@@ -1429,6 +1429,17 @@ html.bmon{overflow:hidden}
 .bmout{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line2);text-align:center}.bmout .lk{font-size:12.5px;color:var(--mute);font-weight:400;text-decoration:underline}
 .bmdel{padding:6px 2px 4px}.bmdel h2{font-size:24px;margin:4px 0 10px}.bmdel p{font-size:15px;line-height:1.65;color:var(--sub);margin:0 0 8px}
 .bmbt{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-top:18px}.bmgo{background:#B0574B;color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:11px 20px}.bmgo[disabled]{opacity:.6}
+.bm .bmk{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 8px}.bm .bmk:first-child{margin-top:4px}.bm .bmk .lk{font-size:13px;font-weight:700;letter-spacing:0}
+.bm .bmnow{display:block;border-left:1px solid var(--line);padding:16px 18px 12px;border-radius:16px}
+.bmnt{display:flex;align-items:center;gap:12px}.bmnt>div{flex:1;min-width:0}.bm .bmni{width:44px;height:44px}
+.bm .bmbar{height:6px;margin-top:14px;background:var(--side)}.bm .bmbar i{background:var(--c,var(--yel));filter:saturate(1.8) brightness(.9)}
+.bmrange{display:flex;justify-content:space-between;margin:6px 0 0;font-size:12px;color:var(--mute)}
+.bmic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--side);display:grid;place-items:center;color:var(--sub)}.bmic .ci{width:17px;height:17px;color:inherit}.bmic.g{background:#FBE3EA;color:#B05C78}
+.bm .bml li{align-items:center}.bm .bmt small{margin-top:3px}.bm .bmr{display:inline-block;background:none!important;padding:0!important;margin-top:4px!important;font-weight:700}
+.bm .bma b{font-size:15px}.bm .bms{font-size:12px}
+.bmhelp{margin:14px 2px 0;display:flex;flex-direction:column;gap:2px}.bmhelp .lk{font-size:14px}.bmhelp small{font-size:12.5px;color:var(--mute)}
+.bm .bmout{margin-top:22px}
+@media (max-width:760px){.bm{padding-top:8px}.bm::before{content:'';display:block;width:40px;height:4px;border-radius:9px;background:var(--line2);margin:0 auto}.bm .bmnow{padding:14px 14px 10px}}
 @media (max-width:760px){.bmw{align-items:flex-end;padding:0}.bm{width:100%;max-height:92vh;border-radius:20px 20px 0 0}}
 /* 질문하기 */
 .chg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start;max-width:1080px}
@@ -2391,18 +2402,21 @@ function fmtMD(iso){var d=new Date(iso);return lang==='ko'?(d.getMonth()+1)+'월
 function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:''};bmDraw();
   rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});}
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
+function bmDate(iso){var d=new Date(iso),ko=lang==='ko',y=d.getFullYear()!==new Date().getFullYear(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  return (ko?(y?d.getFullYear()+'년 ':'')+(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}).replace('.',''))+' '+hm;}
 function bmRows(){
+  /* 2026-12-24 다듬기: 줄마다 레벨 그림 반복 대신 결제 · 선물 표시만, 환불 가능할 때만 초록 한 줄 */
   var ko=lang==='ko',d=BM.data;if(!d)return '<p class="bmld">…</p>';
   var a=(d.buys||[]).concat(d.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="bmempty">'+(ko?'아직 결제 내역이 없어요':'Aún no hay pagos')+'</p>';
   return '<ul class="bml">'+a.map(function(p){
     var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=p.months?p.months*30:(p.ends_at&&p.starts_at?Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000):0);
-    var name=esc(lvName(p.level))+(days?' · '+(ko?days+'일':days+' días'):'');
+    var name=esc(lvName(p.level))+(days?' '+(ko?days+'일':days+' días'):'');
     var ttl=gv?(ko?'선물 · ':'Regalo · ')+name:gt?(ko?'선물 받음 · ':'Regalo recibido · ')+name:name;
-    var sub=fmtDT(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?'<br>'+(ko?'받는 분 ':'Para ')+esc(p.to):'');
-    var rf=p.status==='refunded',st=rf?'<em class="bms rf">'+(ko?'환불됨':'Reembolsado')+'</em>':gv&&p.status==='waiting'?'<em class="bms wt">'+(ko?'받기 전':'Sin abrir')+'</em>':'<em class="bms ok">'+(gt?(ko?'선물':'Regalo'):gv?(ko?'전달됨':'Entregado'):(ko?'결제됨':'Pagado'))+'</em>';
-    var ru='';if(!rf&&p.refund_until){var fut=new Date(p.refund_until)>Date.now();ru='<small class="bmr'+(fut?'':' off')+'">'+(fut?(ko?fmtMD(p.refund_until)+'까지 환불 가능':'Reembolso hasta el '+new Date(p.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.','')):(ko?'환불 기간이 지났어요':'Ya pasó el plazo de reembolso'))+'</small>';}
-    return '<li class="'+(rf?'off':'')+'">'+lvIcon(p.level,'bmi')+'<div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small>'+ru+'</div><div class="bma"><b>'+(gt?'':esc(money(p.amount,p.currency)))+'</b>'+st+'</div></li>';}).join('')+'</ul>';
+    var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');
+    var rf=p.status==='refunded',st=rf?(ko?'환불됨':'Reembolsado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
+    var ru='';if(!rf&&p.refund_until&&new Date(p.refund_until)>Date.now())ru='<small class="bmr">'+(ko?fmtMD(p.refund_until)+'까지 환불 가능':'Reembolso hasta el '+new Date(p.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+'</small>';
+    return '<li class="'+(rf?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small>'+ru+'</div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
 }
 function bmBody(){
   var ko=lang==='ko',m=mine();
@@ -2413,13 +2427,13 @@ function bmBody(){
        :(ko?'계정과 공부 기록이 모두 지워져요. 지운 뒤에는 되돌릴 수 없어요.':'Se borran tu cuenta y todo tu progreso. No se puede deshacer.'))+'</p>'+
      (keep?'<p class="sm">'+(ko?'결제 기록은 법에 따라 보관해요.':'Los registros de pago se guardan por ley.')+'</p>':'')+
      '<div class="bmbt"><button class="lk" data-act="deln">'+(ko?'돌아가기':'Volver')+'</button><button class="bmgo" data-act="delgo"'+(BM.busy?' disabled':'')+'>'+(BM.busy?'…':keep?(ko?'공부 기록 지우기':'Borrar mi progreso'):(ko?'탈퇴하기':'Borrar cuenta'))+'</button></div></div>';}
-  var now=m.length?m.map(function(p){var d=daysTo(p.ends_at),tot=Math.max(1,Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000)),w=Math.max(4,Math.min(100,100-Math.round(d/tot*100)));
-      return '<div class="bmnow" style="--c:'+LV[p.level].c+'">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b><small>'+(ko?fmtDate(p.ends_at)+'까지':'Hasta el '+fmtDate(p.ends_at))+'</small><i class="bmbar"><i style="width:'+w+'%"></i></i></div><span class="bmdd"><b>'+d+'</b>'+(ko?'일 남음':' días')+'</span></div>';}).join('')
-    :'<div class="bmnow none"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div>';
-  return '<p class="bmk">'+(ko?'지금 이용 중':'Ahora tienes')+'</p>'+now+
-    '<a class="lk bmshop" href="#/billing" data-act="bmgo">'+(ko?'레벨 더 보기 · 선물하기':'Ver niveles · Regalar')+' →</a>'+
-    '<p class="bmk">'+(ko?'결제 내역':'Historial de pagos')+'</p>'+(BM.err?'<p class="bmempty">'+(ko?'내역을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'No pudimos cargar el historial. Ábrelo de nuevo en un momento.')+'</p>':bmRows())+
-    '<p class="bmn">'+(ko?'영수증은 결제할 때 받은 Paddle 메일에 있어요. 환불은 14일 안에 그 메일이나 paddle.net에서 신청해요.':'El recibo está en el correo de Paddle que te llegó al pagar. Puedes pedir el reembolso en 14 días desde ese correo o en paddle.net.')+'</p>'+
+  var now=m.length?m.map(function(p){var d=daysTo(p.ends_at),tot=Math.max(1,Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000)),w=Math.max(3,Math.min(100,Math.round(d/tot*100)));
+      return '<div class="bmnow" style="--c:'+LV[p.level].c+'"><div class="bmnt">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b><small>'+(ko?'강의 · 교재 · 앱':'Clases · material · app')+'</small></div><span class="bmdd"><b>'+d+'</b>'+(ko?'일 남음':' días')+'</span></div>'+
+        '<i class="bmbar" role="img" aria-label="'+(ko?d+'일 남음':d+' días')+'"><i style="width:'+w+'%"></i></i><p class="bmrange"><span>'+fmtMD(p.starts_at)+'</span><span>'+(ko?fmtMD(p.ends_at)+'까지':'hasta el '+fmtMD(p.ends_at))+'</span></p></div>';}).join('')
+    :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
+  return '<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'기간 늘리기 · 선물':'Extender · Regalar')+' →</a></p>'+now+
+    '<p class="bmk"><span>'+(ko?'결제 내역':'Historial de pagos')+'</span></p>'+(BM.err?'<p class="bmempty">'+(ko?'내역을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'No pudimos cargar el historial. Ábrelo de nuevo en un momento.')+'</p>':bmRows())+
+    '<div class="bmhelp"><a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+(ko?'영수증 다시 받기 · 환불 신청':'Recibo · Pedir reembolso')+' (paddle.net) →</a><small>'+(ko?'영수증은 결제할 때 온 Paddle 메일에도 있어요':'El recibo también está en el correo de Paddle')+'</small></div>'+
     '<p class="bmout"><button class="lk" data-act="del">'+(ko?'계정 탈퇴':'Borrar cuenta')+'</button></p>';
 }
 function bmDraw(){if(!BM.open)return;var w=document.getElementById('bm'),ko=lang==='ko';
