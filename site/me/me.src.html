@@ -1906,6 +1906,24 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .nag-b{display:flex;gap:14px;align-items:center;margin:0!important}
 .ntt[aria-expanded="true"] .nti{background:#F1E6D6}
 .acr-lk{margin-left:auto;display:inline-flex;opacity:.6}.acr-lk svg{width:12px;height:12px}
+
+/* 2026-12-24 PC·모바일 맞추기 */
+.sb .nv{display:flex;align-items:center;gap:10px}
+.nvi{display:inline-flex;width:20px;height:20px;flex:none;opacity:.75}.nvi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb .nv.on .nvi{opacity:1}
+.sb .nv.on::before{display:none}
+@media (max-width:760px){.mtop{display:none!important}.main>.wrap{padding-top:8px}}
+/* 휴대폰 수업 탭 = PC처럼 글자 + 밑줄 */
+.desk.mob .mtabs{gap:18px;border-bottom:1px solid var(--line2);padding:8px 0 0;margin-bottom:10px}
+.desk.mob .mtabs button,.desk.mob .mtabs button.on{background:none;border-radius:0;padding:8px 0 10px;color:#9C8C80;font-weight:500;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.desk.mob .mtabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.desk.mob .mtabs button .ic{display:none}
+.desk.mob .mtabs .mvb{border:0!important;color:var(--gold)!important;font-weight:700!important}
+/* 휴대폰 몰입 모드에도 AI 한 줄 */
+@media (max-width:760px){body.fsm .rai-mob{display:block!important;margin:10px 12px 0}body.fsm .rai-mob .rai-b{padding:8px 12px 8px 8px}body.fsm .rai-mob .rai-t small{display:none}}
+/* 휴대폰 들어가기 줄 = 주소창 느낌 */
+.ntaddr{display:none}
+@media (max-width:760px){.ntaddr{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:10.5px;color:var(--mute);letter-spacing:.02em;margin-bottom:1px}.ntaddr svg{width:9px;height:9px}}
 </style>
 </head>
 <body>
@@ -2694,7 +2712,7 @@ function delGo(){var ko=lang==='ko';BM.busy=1;bmDraw();
 function navLbl(k){return k==='study'?lc('내 수업','Mi clase'):t(k);} /* 2026-12-24 율미: 메뉴 이름은 모두 Mi clase */
 function shell(route,inner){
   var lv=curLevel(),end=endOf(lv),m=mine();
-  var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+navLbl(n[1])+'</a>';}).join('');
+  var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'><span class="nvi" aria-hidden="true">'+railSvg(n[0])+'</span>'+navLbl(n[1])+'</a>';}).join('');
   var tabs=[['home','home'],['lessons','study'],['ai','aiNav'],['more','more']].map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="'+(on?'on':'')+'" href="#/'+n[0]+'">'+(n[0]==='lessons'?'<span class="tlong">'+navLbl(n[1])+'</span><span class="tshort">'+(lang==='ko'?'강의':'Clases')+'</span>':navLbl(n[1]))+'</a>';}).join('');
   var langs='<div class="lang"><button data-lang="ko" class="'+(lang==='ko'?'on':'')+'">한국어</button><button data-lang="es" class="'+(lang==='es'?'on':'')+'">Español</button></div>';
   return '<div class="app"><aside class="sb" aria-label="menu"><a class="lg hand" href="'+(lang==='ko'?'/ko':'/')+'">Coreana Yoolmi</a>'+
@@ -2944,7 +2962,7 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
   return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+(ntHint()?'<button class="nthint" data-nthx>'+lc('다른 강은 여기 탭에서 골라요','Elige otras clases en estas pestañas')+' <b>✕</b></button>':'')+'</div><div class="ntbody">'+
     '<div class="ntlogo">'+lc('내 <b>수업</b>','Mi <b>clase</b>')+'</div>'+
     (ntHint()?'<button class="nthint m" data-nthx>'+lc('옆으로 넘겨 다른 강을 골라요','Desliza para elegir otra clase')+' <b>✕</b></button>':'')+'<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+(x.done?'':p?' · '+p+'%':'')+'</b><small>'+esc(title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
-    '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
+    '<div class="ntsb"><span class="ntt0"><i class="ntaddr" aria-hidden="true">'+LOCKI+'coreanayoolmi.com/mi-clase</i><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
     '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-dfull data-ntw="v"')+tile('b',dkName('b'),pg?String(pg):'','data-dfull data-ntw="b"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-pr="1"'):'')+
     '<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('어디서 연습?','¿Dónde practicar?'):lc('레벨 회원','Con un nivel'))+'</small></button>'+'</div><div class="ntapp" id="ntapp" hidden></div></div></section>';}
 var dkZ=10;
