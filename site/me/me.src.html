@@ -1578,6 +1578,16 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .ntt0 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 @media (max-width:760px){body:not(.fsm) .main{padding-left:16px}.rl{margin-left:84px!important;width:auto!important;max-width:calc(100% - 84px)}}
+
+.ntai{display:flex;align-items:center;gap:8px;max-width:min(100%,640px);font-size:13.5px;color:var(--sub);text-decoration:none;margin-top:-12px}
+.ntai:hover span{text-decoration:underline}
+.ntaif{width:24px;height:24px;flex:none;object-fit:contain}
+.ntt0 b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.ntsb{border-radius:30px}
+@media (min-width:761px){.ntbody{justify-content:flex-start;padding-top:16vh}}
+@media (max-width:760px){.ntc small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;min-height:2.6em}.ntc{width:140px}
+.ntbody{gap:20px}.ntai{margin-top:0;font-size:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;width:100%}.ntai .ntaif{width:28px;height:28px}
+.ntt0 b{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -2428,8 +2438,8 @@ function ntabPage(L,q){var ko=lang==='ko',rem=L.duration?Math.max(1,Math.round((
   var tile=function(k,lab,sm,act){return (act?'<button class="ntt" '+act+'>':'<a class="ntt" href="'+(k==='a'?'#/app':'#/help')+'">')+'<span class="nti">'+img('dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+(act?'</button>':'</a>');};
   return '<section class="ntab" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="ntbar">'+dTabs(L.id,null)+'</div><div class="ntbody">'+
     '<div class="ntlogo">'+lc('내 <b>수업</b>','Mi <b>clase</b>')+'</div>'+
-    '<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+'</b><small>'+esc(x.done?lc('다 들음','vista'):p?p+'%':title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
-    '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+
+    '<div class="ntcards" aria-label="'+lc('강 고르기','Elegir clase')+'">'+myLevels().map(function(l){return lessonsOf(l).map(function(x){var p=pct(x);return '<a class="ntc'+(x.id===L.id?' on':'')+(x.open?'':' lock')+'" href="#/lesson/'+x.id+'"><span class="ntcv"><em>'+x.no+'</em>'+(x.done?'':p?'<i style="width:'+p+'%"></i>':'')+'</span><b>'+(x.done?'✓ ':(x.open?'':'🔒 '))+esc(t('lessonN',{n:x.no}))+(x.done?'':p?' · '+p+'%':'')+'</b><small>'+esc(title(x))+'</small></a>';}).join('');}).join('')+'</div>'+
+    '<div class="ntsb"><span class="ntt0"><b>'+esc(t('lessonN',{n:L.no})+' · '+title(L))+'</b><small>'+esc(sub)+'</small></span>'+go+'</div>'+(function(){try{var r=rmAIMsg(L);return '<a class="ntai" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){return '';}})()+
     '<div class="nttiles">'+(L.open?tile('v',dkName('v'),rem?lc(rem+'분',rem+' min'):'','data-dfull data-ntw="v"')+tile('b',dkName('b'),pg?String(pg):'','data-dfull data-ntw="b"')+tile('w',dkName('w'),'','data-dfull data-ntw="w"'):'')+
     tile('a',ko?'앱':'App',ad)+tile('q',ko?'질문':'Preguntar','')+'</div></div></section>';}
 var dkZ=10;
