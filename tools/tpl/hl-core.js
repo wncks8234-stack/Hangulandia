@@ -109,7 +109,7 @@
         var k = 'hl-vfix-' + HL.ver + '-' + v;
         if (!SS.getItem(k)) {
           SS.setItem(k, '1');
-          var done = function () { if (W.__hlAuthBusy) { setTimeout(done, 500); return; } try { /* owner 2026-12-24: 앱을 새로 켰을 때 업데이트로 다시 읽어도 시작 화면은 그대로 보여 줌(전엔 시작 화면이 건너뛰어졌음) */ var sp = document.getElementById('hl-sp'); if (sp && !sp.classList.contains('in') && !sp.classList.contains('out') && !W.__hlQK) SS.setItem('hl-sp-left', String(Math.round(Math.max(0, 5300 - performance.now())))); else SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
+          var done = function () { if (W.__hlAuthBusy || (W.__hlLeaving && Date.now() - W.__hlLeaving < 120000)) { setTimeout(done, 500); return; } try { /* owner 2026-12-24: 앱을 새로 켰을 때 업데이트로 다시 읽어도 시작 화면은 그대로 보여 줌(전엔 시작 화면이 건너뛰어졌음) */ var sp = document.getElementById('hl-sp'); if (sp && !sp.classList.contains('in') && !sp.classList.contains('out') && !W.__hlQK) SS.setItem('hl-sp-left', String(Math.round(Math.max(0, 5300 - performance.now())))); else SS.setItem('hl-quick', '1'); } catch (e) {} location.reload(); };
           try { navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).then(done, done); } catch (e) { done(); }
           return;
         }
@@ -126,7 +126,17 @@
       if (AUTH.enabled) {
         try {
           cw.YM = {
-            deleteAccount: function () { return AUTH.deleteAccount().then(function () { return { ok: true }; }, function (e) { report('delete: ' + (e && e.message), name); return { ok: false }; }); },
+            resetApp: function () { return AUTH.resetApp().then(function () { return { ok: true }; }, function (e) { report('app reset: ' + (e && e.message), name); return { ok: false }; }); },
+            /* 2026-12-24 사장님: 앱 안에서는 계정 탈퇴 없이 앱 기록만 처음으로(reset_my_app_data). 로그인은 그대로 */
+    resetApp: function () {
+      if (!sb || !user) return Promise.reject(new Error('not signed in'));
+      return sb.rpc('reset_my_app_data').then(function (res) {
+        if (res.error) throw res.error;
+        applyState({}); ['hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); });
+        return res.data;
+      });
+    },
+    deleteAccount: function () { return AUTH.deleteAccount().then(function () { return { ok: true }; }, function (e) { report('delete: ' + (e && e.message), name); return { ok: false }; }); },
             logout: function () { AUTH.signOut(); },
             memberCode: function () { return AUTH.memberCode(); },
             account: function () { var u = AUTH.user(); if (!u) return null; var m = u.user_metadata || {}; return { email: u.email || '', name: m.full_name || m.name || '', pic: m.avatar_url || m.picture || '' }; },
@@ -350,6 +360,8 @@
       var back = location.origin + location.pathname;
       try { if (W.matchMedia && matchMedia('(display-mode: standalone)').matches) LS.setItem('hl-auth-from-app', '1'); else LS.removeItem('hl-auth-from-app'); } catch (e) {}
       trail('go google ' + (W.matchMedia && matchMedia('(display-mode: standalone)').matches ? 'app' : 'web'));
+      /* 2026-12-24: 구글로 나가는 동안 새 버전 · 화면 버전 맞추기로 다시 읽으면 로그인이 끊겼음(Samsung 앱: go google 뒤 곧바로 boot, callback 없음). 2분 동안은 다시 읽지 않음 */
+      W.__hlLeaving = Date.now(); try { SS.setItem('hl-leaving', String(W.__hlLeaving)); } catch (e) {}
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
     signOut: function () {
