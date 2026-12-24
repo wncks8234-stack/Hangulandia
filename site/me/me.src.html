@@ -2090,6 +2090,25 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .ax-orb.big img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--rz,0deg));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .ax-orb.big.drag img,.ax-orb.big.spin img{transition:none}
 .ax-orb.big::after{content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--hx,35%) var(--hy,30%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light;transition:background-position .4s}
+
+/* 2026-12-25 질문하기 = 율미와 대화(누르기만) */
+.chz{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.chz-hd{display:flex;gap:14px;align-items:center}.chz-hd .chav{width:60px;height:60px}.chz-hd b{font-size:20px}.chz-hd small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.chz .chav{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#FFE9C9;display:inline-block}.chz .chav img{width:100%;height:100%;object-fit:cover}
+.chz-b{display:flex;flex-direction:column;gap:12px;background:none!important;border:0!important;padding:0!important;max-height:none!important;overflow:visible!important}
+.chz .ba{display:flex;gap:10px;align-items:flex-start;max-width:min(600px,100%)}.chz .ba .bab{background:#fff;border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:12px 16px;font-size:15.5px;line-height:1.6}
+.chz .ba .bab p{margin:0}.chz .ba.chz-ans .bab{width:100%}
+.chz .bq{align-self:flex-end;max-width:80%;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}.chz .bq p{margin:0;background:var(--ink);color:#fff;border-radius:18px 6px 18px 18px;padding:11px 16px;font-size:15px}
+.chz-r{display:flex;gap:8px;flex-wrap:wrap;padding-left:44px}
+.chz-c{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line2,#E4D6C2);background:#fff;font:500 14px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer;box-shadow:none;text-align:left}
+.chz-c:hover{border-color:var(--ink)}.chz-c.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chz-t svg{width:16px;height:16px}
+.chz-k{margin:4px 0 -2px 44px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.chz-ft{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.chz-all summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);list-style:none;min-height:36px;display:flex;align-items:center}.chz-all summary::before{content:'+';margin-right:8px;color:var(--gold);font-size:18px}.chz-all[open] summary::before{content:'−'}
+.chz-all .chz-r,.chz-all .chz-k{padding-left:0;margin-left:0}
+.chz-wa{margin:0;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:6px}.chz-wa .lk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.chz-wa svg{width:16px;height:16px}.chz-wa small{color:var(--mute)}
+@media (max-width:760px){.chz-r{padding-left:0}.chz-k{margin-left:0}.chz .ba .bab{font-size:15px}.chz-hd .chav{width:48px;height:48px}}
 /* 2026-12-24 PC·모바일 맞추기 */
 .sb .nv{display:flex;align-items:center;gap:10px}
 .nvi{display:inline-flex;width:20px;height:20px;flex:none;opacity:.75}.nvi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -4175,7 +4194,7 @@ function giftWatch(){
 }
 
 /* ---------- 질문하기: 율미와 채팅 (정해진 답, AI 아님. 대화는 저장하지 않아요) ---------- */
-var CH={tp:0,sel:null,typing:0,ask:0};
+var CH={tp:null,sel:null,typing:0,ask:0};
 var WA='821023275003';
 function devName(){var u=navigator.userAgent||'';
   var os=/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':(lang==='ko'?'기타':'otro');
@@ -4384,30 +4403,30 @@ function chPick(k){
   CH.sel=k;CH.typing=red?0:1;route();chSee();
   if(!red)setTimeout(function(){if(CH.sel!==k)return;CH.typing=0;if(location.hash.indexOf('help')>=0){route();chSee();}},650);
 }
-function chSee(){setTimeout(function(){var a=document.querySelector('.chbody');if(!a)return;a=a.closest('.chbox')||a;var r=a.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<0){var bar=document.querySelector('.rail'),off=bar&&bar.offsetWidth?bar.getBoundingClientRect().bottom+12:16;window.scrollTo({top:window.scrollY+r.top-off,behavior:'smooth'});}},30);}
+function chSee(){setTimeout(function(){var q=document.querySelectorAll('.chz .bq');var a=q[q.length-1];if(!a)return;var r=a.getBoundingClientRect(),bar=document.querySelector('.rail'),off=bar&&bar.offsetWidth?bar.getBoundingClientRect().bottom+12:20;if(r.top>innerHeight*.5||r.top<off){var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:scrollY+r.top-off,behavior:red?'auto':'smooth'});}},40);}
 function vHelp(){
-  /* 2026-12-24 율미 결정: 채팅 느낌은 살리고, 답은 미리 써 둔 것만. 직접 쓴 질문은 WhatsApp으로 율미 선생님께 가요 */
-  var ko=lang==='ko',tp=CH.tp||0,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
-  var topics='<div class="cht" role="tablist">'+CHG[lang].map(function(g,gi){return '<button role="tab" aria-selected="'+(gi===tp)+'" class="'+(gi===tp?'on':'')+'" data-act="chtp" data-tp="'+gi+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span></button>';}).join('')+'</div>';
-  var qs='<ul class="chq">'+CHQ.filter(function(q){return q[1]===tp;}).map(function(q){return '<li><button data-ch="'+q[0]+'" class="'+(q[0]===k?'on':'')+'"'+(q[0]===k?' aria-current="true"':'')+'><span>'+esc(q[ko?2:3])+'</span><i>→</i></button></li>';}).join('')+'</ul>';
-  var side='<aside class="chs"><h1 class="hand">'+(ko?'무엇이 궁금해요?':'¿Qué necesitas?')+'</h1>'+topics+qs+'</aside>';
-  var yo=function(html){return '<div class="ba"><div class="bab">'+html+'</div></div>';};
-  var hi=(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'목록에서 궁금한 걸 고르면 바로 알려 줄게요.':'Elige tu duda de la lista y te respondo al momento.');
+  /* 2026-12-25 율미 결정(시안 3): 율미와 대화하는 느낌. 누르기만 해요(직접 쓰는 칸 없음). 답은 미리 써 둔 것만, 목록에 없으면 WhatsApp */
+  var ko=lang==='ko',tp=CH.tp,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
+  var yo=function(html,cls){return '<div class="ba'+(cls?' '+cls:'')+'">'+av+'<div class="bab">'+html+'</div></div>';};
+  var me=function(t){return '<div class="bq"><p>'+esc(t)+'</p></div>';};
+  var chip=function(q){return '<button class="chz-c'+(q[0]===k?' on':'')+'" data-ch="'+q[0]+'"'+(q[0]===k?' aria-current="true"':'')+'>'+esc(q[ko?2:3])+'</button>';};
+  var hi=(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'무엇이 궁금해요? 아래에서 골라 주세요.':'¿Qué necesitas? Elige abajo.');
   var body=yo('<p>'+hi+'</p>');
-  if(k){body+='<div class="bq"><p>'+esc(chQ(k))+'</p></div>';
+  body+='<div class="chz-r">'+CHG[lang].map(function(g,gi){return '<button class="chz-c chz-t'+(gi===tp?' on':'')+'" data-act="chtp" data-tp="'+gi+'" aria-pressed="'+(gi===tp)+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span></button>';}).join('')+'</div>';
+  if(tp!=null){body+=me(CHG[lang][tp]);body+=yo('<p>'+(ko?esc(CHG[lang][tp])+'에서 많이 묻는 거예요.':'Esto es lo que más preguntan sobre '+esc(CHG[lang][tp]).toLowerCase()+'.')+'</p>');
+    body+='<div class="chz-r">'+CHQ.filter(function(q){return q[1]===tp;}).map(chip).join('')+'</div>';}
+  if(k){body+=me(chQ(k));
     if(CH.typing)body+=yo('<span class="btyp" aria-label="'+(ko?'답을 쓰는 중':'Escribiendo')+'"><i></i><i></i><i></i></span>');
     else{var sp=chSplit(chAns(k));
       body+=yo('<p class="chal">'+sp[0]+'</p><div class="cbv">'+chVis(k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+(ko?'자세히 보기':'Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(k)?'<p class="chl">'+chLinks(k)+'</p>':'')+
-        (chTech(k)?'<div class="chrep"><a class="chsend" href="'+chReport(k)+'" target="_blank" rel="noopener">'+CI.wa+'<span>'+(ko?'오류 바로 알려 주기':'Avisar del error')+'</span></a><small>'+(ko?'지금은 초기라 오류는 바로 고쳐요. 화면 캡처를 같이 보내 주면 더 빨라요.':'Estamos empezando: arreglo los errores al momento. Una captura de pantalla ayuda mucho.')+'</small></div>':'')+
-        '<div class="bmore"><p class="bsm">'+(ko?'이것도 궁금해요?':'¿También te preguntas…?')+'</p><div class="chrel">'+chNext(k).map(function(q){return '<button data-ch="'+q[0]+'">'+esc(q[ko?2:3])+'</button>';}).join('')+'</div></div>');}
+        (chTech(k)?'<div class="chrep"><a class="chsend" href="'+chReport(k)+'" target="_blank" rel="noopener">'+CI.wa+'<span>'+(ko?'오류 바로 알려 주기':'Avisar del error')+'</span></a><small>'+(ko?'화면 캡처를 같이 보내 주면 더 빨라요.':'Una captura de pantalla ayuda mucho.')+'</small></div>':''),'chz-ans');
+      body+='<p class="chz-k">'+(ko?'이것도 궁금해요?':'¿También te preguntas…?')+'</p><div class="chz-r">'+chNext(k).map(chip).join('')+'</div>';}
   }
-  var box='<div class="chbox"><div class="chhd">'+av+'<div><b>'+(ko?'율미 선생님':'Profe Yoolmi')+'</b><small>'+(ko?'자동 답변 · 오류는 바로 알려 주세요':'Respuestas automáticas · avísame si algo falla')+'</small></div></div>'+
-    '<div class="chbody" aria-live="polite">'+body+'</div>'+
-    (CH.ask?'<form class="chcomp" data-chf="1"><label class="sr" for="chq">'+(ko?'율미 선생님께 직접 물어보기':'Pregúntale a Yoolmi')+'</label><textarea id="chq" name="q" rows="1" placeholder="'+(ko?'선생님께 직접 묻기':'Pregúntale a Yoolmi')+'"></textarea>'+
-    '<button class="chsend" type="submit">'+CI.wa+'<span>'+(ko?'WhatsApp으로 보내기':'Enviar por WhatsApp')+'</span></button></form>'+
-    '<p class="chnote">'+(ko?'목록에 없는 질문만 보내 주세요. WhatsApp으로 율미 선생님께 가고, 계정 정보는 자동으로 붙어요 · ':'Envía solo lo que no está en la lista. Me llega por WhatsApp con los datos de tu cuenta · ')+t('ch48')+'</p>'
-      :'<p class="chopen"><button class="lk" data-act="chask">'+(ko?'목록에 원하는 답이 없나요?':'¿No está tu duda en la lista?')+'</button></p>')+'</div>';
-  return shell('help','<div class="chg">'+side+box+'</div>'+legal());
+  var all='<details class="chz-all"><summary>'+(ko?'모든 질문 보기':'Ver todas las preguntas')+'</summary>'+CHG[lang].map(function(g,gi){return '<p class="chz-k">'+esc(g)+'</p><div class="chz-r">'+CHQ.filter(function(q){return q[1]===gi;}).map(chip).join('')+'</div>';}).join('')+'</details>';
+  var foot='<div class="chz-ft">'+all+'<p class="chz-wa">'+(ko?'목록에 답이 없으면':'¿No está tu duda?')+' <a class="lk" href="'+waLink(k?chQ(k):'','')+'" target="_blank" rel="noopener">'+CI.wa+(ko?'WhatsApp으로 율미 선생님께':'Pregúntale a Yoolmi por WhatsApp')+'</a> <small>· '+t('ch48')+'</small></p></div>';
+  var box='<div class="chz"><div class="chz-hd">'+av+'<div><b>'+(ko?'율미 선생님':'Profe Yoolmi')+'</b><small>'+(ko?'자동 답변이에요 · 직접 묻고 싶으면 WhatsApp':'Respuestas automáticas · para preguntar directo, WhatsApp')+'</small></div></div>'+
+    '<div class="chbody chz-b" aria-live="polite">'+body+'</div>'+foot+'</div>';
+  return shell('help',box+legal());
 }
 
 /* ---------- 새싹 → 꽃잎 올라가기 · 꽃잎 수료 · 면담 예약 · 수료증 (2026-12-23 율미 결정) ----------
@@ -4965,7 +4984,7 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='del'){BM.del=1;bmDraw();}
   else if(el.dataset.act==='deln'){BM.del=0;bmDraw();}
   else if(el.dataset.act==='delgo'){delGo();}
-  else if(el.dataset.act==='chtp'){CH.tp=+el.dataset.tp;route();}
+  else if(el.dataset.act==='chtp'){var nt=+el.dataset.tp;if(CH.tp!==nt)CH.sel=null;CH.tp=nt;route();chSee();}
   else if(el.dataset.act==='chask'){CH.ask=1;route();var q=document.getElementById('chq');if(q){q.focus();q.scrollIntoView({block:'center'});}}
   else if(el.dataset.lang){lang=el.dataset.lang;try{localStorage.setItem(LANGK,lang);}catch(x){}S?route():boot();}
   else if(el.dataset.lv){tabLv=el.dataset.lv;route();}
