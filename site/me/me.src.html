@@ -2002,6 +2002,7 @@ var DEMO_ST=null;
 var DEXT=0;
 function demoRpc(n,b){
   var none=/[?&]none=1/.test(location.search),alld=/[?&]done=1/.test(location.search),DLEFT=/[?&]soon=1/.test(location.search)?5:23;
+  if(n==='my_app_progress')return Promise.resolve({LH:{done:1,all:4,pct:25},SS:{done:0,all:8,pct:0},GE:{done:0,all:8,pct:0}});
   if(n==='extend_my_access'){DEXT=1;return Promise.resolve({ok:true,days:b&&b.p_level==='LH'?3:5});}
   if(n==='my_payments'){if(none)return Promise.resolve({buys:[],gifts:[]});var d7=new Date(Date.now()-7*86400000);d7.setHours(14,32,0,0);var d40=new Date(Date.now()-40*86400000);d40.setHours(21,5,0,0);
     return Promise.resolve({buys:[{kind:'buy',level:'LH',at:d7.toISOString(),starts_at:d7.toISOString(),ends_at:new Date(Date.now()+(DLEFT+(DEXT?3:0))*86400000).toISOString(),amount:9,currency:'USD',status:'active',source:'paddle',refund_until:new Date(d7.getTime()+14*86400000).toISOString(),card:'Visa ···4242',extended_at:DEXT?new Date().toISOString():null,ext_days:DEXT?3:null}],
@@ -2527,7 +2528,8 @@ function money(a,c){if(a==null)return '';var n=+a,v=n%1?n.toFixed(2):String(n);c
 function fmtDT(iso){var d=new Date(iso),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);return fmtDate(iso)+' · '+hm;}
 function fmtMD(iso){var d=new Date(iso);return lang==='ko'?(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long'});}
 function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:'',lv:''};bmDraw();
-  rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});}
+  rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});
+  rpc('my_app_progress').then(function(r){BM.app=r||{};bmDraw();}).catch(function(){});}
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
 function bmExt(p){
   /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 결제 한 번마다 1번, 끝나기 7일 전부터. 끝나면 다시 결제 */
@@ -2557,18 +2559,19 @@ function bmStat(p){
   var d=daysTo(p.ends_at),tot=Math.max(1,Math.round((new Date(p.ends_at)-new Date(p.starts_at))/86400000)),c=lvCount(p.level);
   var d0=new Date(todayISO()+'T00:00:00'),dow=(d0.getDay()+6)%7,wk=0;
   for(var i=0;i<=dow;i++){var x=new Date(d0);x.setDate(d0.getDate()-dow+i);if(daySec(localISO(x)))wk++;}
-  return {d:d,tot:tot,left:Math.max(0,Math.min(100,Math.round(d/tot*100))),lec:c[1]?Math.round(c[0]/c[1]*100):0,lc:c,wk:wk};
+  var ap=(BM.app||{})[p.level]||{done:0,all:p.level==='LH'?4:8,pct:0};
+  return {d:d,tot:tot,left:Math.max(0,Math.min(100,Math.round(d/tot*100))),lec:c[1]?Math.round(c[0]/c[1]*100):0,lc:c,wk:wk,ap:ap};
 }
 function bmRings(p,st,big){
-  /* 2026-12-24 율미: 학생 홈의 겹원(3개 링)을 결제 관리에도. 바깥 = 남은 기간, 가운데 = 강의, 안 = 이번 주 공부한 날 */
-  var k=BMRC[p.level]||BMRC.LH,ko=lang==='ko',R=[58,47,36],v=[st.left,st.lec,Math.round(st.wk/7*100)];
+  /* 2026-12-24 율미: 링 2개. 바깥 = 강의 · 교재 진도, 안 = 앱 레벨 진도(챕터). 가운데 = 남은 날 */
+  var k=BMRC[p.level]||BMRC.LH,ko=lang==='ko',R=[56,42],v=[st.lec,+st.ap.pct||0];
   var svg='<svg viewBox="0 0 128 128" aria-hidden="true">'+R.map(function(r,i){var C=2*Math.PI*r,len=(C*v[i]/100).toFixed(1);
-    return '<circle cx="64" cy="64" r="'+r+'" fill="none" stroke="'+k.tr+'" stroke-width="8"/>'+(v[i]?'<circle class="bmrg" style="--len:'+len+';--c:'+C.toFixed(1)+';animation-delay:'+(i*.12)+'s" cx="64" cy="64" r="'+r+'" fill="none" stroke="'+k.rc[i]+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+len+' '+C.toFixed(1)+'" transform="rotate(-90 64 64)"/>':'');}).join('')+'</svg>';
-  return '<div class="bmrw'+(big?' big':'')+'" role="img" aria-label="'+esc((ko?'남은 기간 ':'Te quedan ')+st.d+(ko?'일':' días'))+'">'+svg+'<span style="color:'+k.ink+'"><b>'+st.d+'</b><small>'+(ko?'일 남음':'días')+'</small></span></div>';
+    return '<circle cx="64" cy="64" r="'+r+'" fill="none" stroke="'+k.tr+'" stroke-width="10"/>'+(v[i]?'<circle class="bmrg" style="--len:'+len+';--c:'+C.toFixed(1)+';animation-delay:'+(i*.12)+'s" cx="64" cy="64" r="'+r+'" fill="none" stroke="'+k.rc[i]+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+len+' '+C.toFixed(1)+'" transform="rotate(-90 64 64)"/>':'');}).join('')+'</svg>';
+  return '<div class="bmrw'+(big?' big':'')+'" role="img" aria-label="'+esc((ko?'남은 기간 ':'Te quedan ')+st.d+(ko?'일':' días'))+'">'+svg+'<span style="color:'+k.ink+'"><b>'+st.d+'</b><small>'+(ko?'일 남음':'días más')+'</small></span></div>';
 }
 function bmLegend(p,st){var k=BMRC[p.level]||BMRC.LH,ko=lang==='ko';
   var row=function(i,n,val){return '<li><i style="background:'+k.rc[i]+'"></i><span>'+n+'</span><b>'+val+'</b></li>';};
-  return '<ul class="bmlg">'+row(0,ko?'남은 날':'Quedan',(ko?st.d+'일 남음 · 전체 '+st.tot+'일':st.d+' de '+st.tot+' días'))+row(1,ko?'강의':'Clases',st.lc[0]+' / '+st.lc[1]+(ko?'강':''))+row(2,ko?'이번 주':'Esta semana',st.wk+(ko?'일 공부':' días'))+'</ul>';}
+  return '<ul class="bmlg">'+row(0,ko?'강의 · 교재':'Clases',st.lc[0]+' / '+st.lc[1]+(ko?'강':'')+' · '+st.lec+'%')+row(1,ko?'앱':'App',(ko?'챕터 ':'Cap. ')+st.ap.done+' / '+st.ap.all+' · '+(+st.ap.pct||0)+'%')+'</ul>';}
 function bmDate(iso){var d=new Date(iso),ko=lang==='ko',y=d.getFullYear()!==new Date().getFullYear(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   return (ko?(y?d.getFullYear()+'년 ':'')+(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}).replace('.',''))+' '+hm;}
 function bmRows(lv){
