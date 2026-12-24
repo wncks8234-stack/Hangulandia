@@ -7,7 +7,7 @@
 <title>Coreana Yoolmi</title>
 <link rel="icon" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&family=Gowun+Dodum&family=Do+Hyeon&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Yoolmi Hand';src:url(__HAND__) format('woff');font-display:swap}
 :root{--bg:#FBF9F5;--side:#F7F2EA;--ink:#3F3129;--sub:#6B5D52;--mute:#8A7B70;--line:#EFE6D8;--line2:#E6DCCD;--yel:#F4D36B;--yel2:#FBE7A6;--grn:#A9D69A;--grn2:#E3EFD9;--pdf:#FAD3CF;--app:#DCEFD2;--lav:#F1E5F0;--gold:#82601C}
@@ -1588,6 +1588,142 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 @media (max-width:760px){.ntc small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;min-height:2.6em}.ntc{width:140px}
 .ntbody{gap:20px}.ntai{margin-top:0;font-size:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;width:100%}.ntai .ntaif{width:28px;height:28px}
 .ntt0 b{font-size:13.5px}}
+/* ---------- 오늘의 카드 (2026-12-24 율미 결정: 주제 3개 × 15장, 하루 한 장, 꾸며서 사진첩에 저장) ---------- */
+/* 학생 홈 B3: 진도 + 오늘의 미션 */
+.hb3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
+.hprog{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.hph{display:flex;align-items:center;gap:10px}.hph .hpi{width:36px;height:36px;margin:0;object-fit:contain}.hph b{font-size:15px}
+.hpb{display:flex;align-items:center;gap:20px}
+.hpr{position:relative;width:118px;height:118px;flex:none}.hpr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hpr circle{fill:none;stroke-width:9}.hpr .rb{stroke:var(--line)}.hpr .rf{stroke:var(--yel);stroke-linecap:round;animation:hpr 1.1s ease both}.hpr .rf.dn{stroke:var(--grn)}
+@keyframes hpr{from{stroke-dasharray:0 400}}
+.hpr span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.hpr span b{font-size:26px;line-height:1}.hpr span small{font-size:12px;color:var(--mute)}
+.hpl{margin:0;display:flex;flex-direction:column;gap:8px;flex:1}.hpl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}.hpl dt{font-size:13px;color:var(--sub)}.hpl dd{margin:0;font-size:14px;font-weight:700}
+.hpn{font-size:13px;align-self:flex-start}
+.hwkin{padding:12px 0 0;border-top:1px solid var(--line)}
+.hmis{padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--a1);border-color:color-mix(in srgb,var(--a2) 40%,transparent)}
+.hmh{display:flex;justify-content:space-between;align-items:center}.hmh b{font-size:15px}
+.hmw{flex:1;display:flex;align-items:center;gap:16px}
+.hmw .hmf{width:84px;height:84px;object-fit:contain;flex:none;margin:0}
+.hmw .aim{flex:1;min-height:132px;justify-content:center}
+@media (max-width:1120px){.hb3{grid-template-columns:1fr}}
+@media (max-width:760px){.hpb{gap:14px}.hpr{width:96px;height:96px}.hpr span b{font-size:22px}.hmw{flex-direction:column;gap:8px}.hmw .hmf{width:64px;height:64px}.hmw .aim{min-height:120px;width:100%}}
+@media (prefers-reduced-motion:reduce){.hpr .rf{animation:none}}
+.dc{margin:0 0 22px}
+.dch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.dch b{font:400 24px/1.1 'Yoolmi Hand',sans-serif}
+.dch small{font-size:13px;color:var(--mute,#8A7B70)}
+/* 홈: 따로 놓은 카드 세 장 */
+.dc3{display:flex;gap:14px}
+.dcm{width:120px;aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;perspective:900px;font:inherit;color:#3F3129;transition:transform .2s ease,opacity .3s ease}
+.dcm:hover:not(:disabled){transform:translateY(-4px)}
+.dcm:focus-visible{outline:2px solid #3F3129;outline-offset:4px;border-radius:14px}
+.dcm:disabled{cursor:default}
+.dcmi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.dcmf{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dcmb{display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.dcmb::before{content:'';position:absolute;inset:7px;border:1.5px dashed rgba(63,49,41,.32);border-radius:9px}
+.dcmb i{position:absolute;inset:0;opacity:.16;background:repeating-linear-gradient(45deg,#3F3129 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,#3F3129 0 2px,transparent 2px 16px)}
+.dcmb b{position:relative;font:700 13px 'Noto Sans KR',sans-serif}
+.dcm[data-t=A] .dcmb{background:#F4D36B}.dcm[data-t=B] .dcmb{background:#A9D69A}.dcm[data-t=D] .dcmb{background:#F2B8C6}
+.dcmfr{transform:rotateY(180deg);background:#FBF6EE}
+.dcmfr img{width:100%;height:100%;object-fit:cover;display:block}
+.dc3.go .dcm:not(.pk){opacity:.25}
+.dcm.pk .dcmi{transform:rotateY(180deg)}
+/* 홈: 뽑은 뒤 */
+.dcd{display:flex;gap:16px;align-items:center}
+.dcth{width:120px;aspect-ratio:1;flex:none;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#FBF6EE}
+.dcth img{width:100%;height:100%;object-fit:cover;display:block}
+.dcdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dcdt small{font-size:12px;font-weight:700;color:#82601C}
+.dcdt b{font-weight:400;font-size:26px;line-height:1.2;word-break:keep-all}
+.dcdt i{font-size:13px;color:var(--sub,#6B5D52)}
+.dcdl{display:flex;gap:16px;flex-wrap:wrap}
+.dcdl .lk{background:none;border:0;padding:0;cursor:pointer;font:700 14px 'Noto Sans KR',sans-serif;min-height:40px}
+.dcdl .dcmo,.dcvw .dcmo{display:none}
+/* 크게 보기 창 */
+.dcvw{position:fixed;inset:0;z-index:55;background:rgba(63,49,41,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.dcvw.on{display:flex}
+.dcvb{width:min(960px,100%)}
+.dcc{position:relative;width:100%;aspect-ratio:3/1;container-type:inline-size}
+.dcf{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+.dcfr{background:#FBF6EE}
+.dcfr img,.dcst>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcl{position:absolute;left:4.5%;right:66.5%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:center;pointer-events:none;color:#3F3129}
+.dcl.top{left:66.5%;right:4.5%}
+.dcl small{display:flex;justify-content:space-between;gap:8px;font:700 max(10px,1.2cqw) 'Noto Sans KR',sans-serif;color:#82601C}
+.dcl b{display:block;font-size:3.4cqw;line-height:1.15;font-weight:400;letter-spacing:-.01em;margin-top:.7cqw;word-break:keep-all;overflow-wrap:break-word}
+.dcl .rr{display:block;font:normal max(10px,1.1cqw) 'Noto Sans KR',sans-serif;letter-spacing:.03em;color:#6B5D52;margin-top:.5cqw}
+.dcl em{display:block;font:700 max(11px,1.35cqw)/1.4 'Noto Sans KR',sans-serif;font-style:normal;color:#6B5D52;margin-top:.35cqw;word-break:keep-all}
+.dcl p{margin:.7cqw 0 0;font:italic 300 max(11px,1.3cqw)/1.45 'Noto Sans KR',sans-serif;color:#6B5D52}
+.dcvw .dca{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;color:#FBF9F5}
+.dcvw .dca small{font-size:13px;opacity:.85}
+.dcvw .dca .lk{background:none;border:0;cursor:pointer;color:#FBF9F5;font:700 15px 'Noto Sans KR',sans-serif;min-height:44px;padding:0 8px}
+.dcvw .dca .pill{border:0;cursor:pointer}
+@media (max-width:760px){
+  .dch b{font-size:22px}
+  .dc3{gap:10px}.dcm{flex:1;width:auto;min-width:0}
+  .dcd{gap:14px;align-items:flex-start}.dcth{width:92px}
+  .dcdt b{font-size:22px}
+  .dcdl .dcmo,.dcvw .dcmo{display:inline-flex}.dcvw .dcpo{display:none}
+  .dcvb{width:min(330px,100%)}
+  .dcc{aspect-ratio:2/3}
+  .dcf{border-radius:20px}
+  .dcl{left:7%;right:7%;top:68%;bottom:4.5%}
+  .dcl.top{left:7%;right:7%;top:4.5%;bottom:auto;height:31%}
+  .dcl small{font-size:max(10px,3.2cqw)}
+  .dcl b{font-size:9.6cqw;margin-top:2cqw}
+  .dcl .rr{font-size:max(10px,3cqw);margin-top:1.4cqw}
+  .dcl em{font-size:max(11px,3.4cqw);margin-top:1cqw}
+  .dcl p{font-size:max(11px,3.3cqw);margin-top:2cqw}
+}
+@media (prefers-reduced-motion:reduce){.dcmi,.dcm{transition:none}}
+/* 꾸미기 창 */
+.dced{position:fixed;inset:0;background:#FBF9F5;display:none;flex-direction:column;z-index:60;color:#3F3129}
+.dced.on{display:flex}
+.dcet{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
+.dcet b{font-size:16px}
+.dcet button{min-height:44px;padding:0 8px;font:15px 'Noto Sans KR',sans-serif;color:#6B5D52;background:none;border:0;cursor:pointer}
+.dcet .sv{background:#3F3129;color:#FBF9F5;border-radius:99px;padding:0 20px;font-weight:700}
+.dcew{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 12px;min-height:0}
+.dcst{position:relative;overflow:hidden;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none;background:#eee;container-type:inline-size}
+.dcst .dcl{pointer-events:none}
+.dcel{position:absolute;left:0;top:0;transform-origin:center;cursor:grab;touch-action:none}
+.dcel img{display:block;width:100%;pointer-events:none}
+.dcel.tx{font-family:'Yoolmi Hand',sans-serif;white-space:nowrap;line-height:1.1;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
+.dcel.sel{outline:2px dashed #3F3129;outline-offset:4px}
+.dcel .x,.dcel .rz{display:none;position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #3F3129;align-items:center;justify-content:center;font:700 16px/1 'Noto Sans KR',sans-serif;text-shadow:none;color:#3F3129}
+.dcel.sel .x,.dcel.sel .rz{display:flex}
+.dcel .x{left:-20px;top:-20px}.dcel .rz{right:-20px;bottom:-20px;cursor:nwse-resize}
+.dcdr{background:#fff;border-top:1px solid #E6DCCD;border-radius:22px 22px 0 0;padding:6px 0 calc(12px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+.dcdr .grab{width:40px;height:4px;border-radius:4px;background:#E6DCCD;margin:4px auto}
+.dctb{display:flex;gap:20px;padding:6px 20px}
+.dctb button{min-height:40px;font:14px 'Noto Sans KR',sans-serif;color:#8A7B70;background:none;border:0;cursor:pointer}
+.dctb button.on{color:#3F3129;font-weight:700;box-shadow:inset 0 -2px 0 #F4D36B}
+.dcpn{display:none;padding:8px 16px 4px;max-height:190px;overflow-y:auto}
+.dcpn.on{display:block}
+.dcsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.dcsg button{aspect-ratio:1;border:1px solid #EFE6D8;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:6px;background:#fff;cursor:pointer}
+.dcsg img{max-width:100%;max-height:100%}
+.dcch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dcch button{font:400 18px 'Yoolmi Hand',sans-serif;border:1px solid #E6DCCD;border-radius:99px;padding:6px 14px;min-height:40px;background:#fff;color:#3F3129;cursor:pointer}
+.dcti{display:flex;gap:8px}
+.dcti input{flex:1;font:16px 'Noto Sans KR',sans-serif;border:1px solid #E6DCCD;border-radius:12px;padding:10px 12px;min-height:44px}
+.dcti button{border-radius:12px;background:#3F3129;color:#FBF9F5;padding:0 16px;font-weight:700;min-height:44px;border:0;cursor:pointer}
+.dccl{display:flex;gap:10px;margin-top:10px;align-items:center;font-size:13px;color:#6B5D52}
+.dccl button{width:32px;height:32px;border-radius:50%;border:2px solid #E6DCCD;cursor:pointer}
+.dccl button.on{border-color:#3F3129}
+.dcsz{display:flex;gap:10px}
+.dcsz button{flex:1;border:1px solid #E6DCCD;border-radius:14px;padding:12px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:6px;font:14px 'Noto Sans KR',sans-serif;background:#fff;color:#3F3129;cursor:pointer}
+.dcsz button.on{border:2px solid #3F3129;font-weight:700}
+.dcsz i{display:block;border:2px solid currentColor;border-radius:4px}
+.dcrs{position:fixed;inset:0;background:rgba(63,49,41,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:70;color:#FBF9F5;text-align:center}
+.dcrs.on{display:flex}
+.dcrs img{max-width:100%;max-height:66vh;border-radius:12px}
+.dcrs p{margin:0;font-size:14px;max-width:420px}
+.dcrs .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dcrs button,.dcrs a{min-height:44px;padding:0 22px;border-radius:99px;background:#FBF9F5;color:#3F3129;font:700 15px 'Noto Sans KR',sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.dcrs .ghost{background:transparent;color:#FBF9F5;border:1px solid rgba(251,249,245,.5)}
 </style>
 </head>
 <body>
@@ -2297,23 +2433,28 @@ function weekRow(){
   var sk=0,dd=new Date(d0);if(!daySec(todayISO()))dd.setDate(dd.getDate()-1);while(daySec(localISO(dd))){sk++;dd.setDate(dd.getDate()-1);}
   return '<section class="hcard hwk"><div class="wkh"><b>'+t('thisWeek')+'</b><span class="sm">'+(sk?(ko?sk+'일 연속 공부 중 · ':sk+(sk===1?' día seguido · ':' días seguidos · ')):'')+'<a class="lk" href="#/ai">'+t('calendar')+' →</a></span></div><div class="wds">'+out+'</div></section>';
 }
-function vHome(){var shell0=shell;shell=function(r,x){return shell0(r,r==='home'?homeCont()+homeFeed()+x:x);};try{return vHome0();}finally{shell=shell0;}}
+/* 2026-12-24 율미 결정: 학생 홈 = 오늘의 카드 + 진도 상황 + 오늘의 미션(AI 한마디)만. 율미 한마디 · 율미 추천 · 한국은 지금 · 이어 보기 칸은 뺌 */
+function vHome(){return vHome0();}
+function homeProg(lv){
+  var c=lvCount(lv),w=c[1]?Math.round(c[0]/c[1]*100):0,ls=lessonsOf(lv),m=mine(),ko=lang==='ko',end=endOf(lv);
+  var sec=ls.reduce(function(a,x){return a+(x.seconds||0);},0),pu=m.filter(function(x){return x.level===lv;})[0],dn=0;
+  if(pu&&pu.starts_at){dn=Math.max(1,Math.floor((new Date(todayISO()+'T00:00:00')-new Date(localISO(new Date(pu.starts_at))+'T00:00:00'))/864e5)+1);}
+  var R=52,C=2*Math.PI*R,L=contLesson();
+  var ring='<div class="hpr" role="img" aria-label="'+esc(lc('강의 ','Clases ')+w+'%')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="'+R+'" class="rb"/>'+(w?'<circle cx="60" cy="60" r="'+R+'" class="rf'+(w===100?' dn':'')+'" stroke-dasharray="'+(C*w/100).toFixed(1)+' '+C.toFixed(1)+'"/>':'')+'</svg><span><b>'+w+'%</b><small>'+lc('강의','Clases')+'</small></span></div>';
+  var rows='<dl class="hpl"><div><dt>'+lc('강의','Clases')+'</dt><dd>'+c[0]+' / '+c[1]+lc('강','')+'</dd></div><div><dt>'+lc('공부한 시간','Tiempo de estudio')+'</dt><dd>'+t('mins',{m:Math.round(sec/60)})+'</dd></div>'+(end?'<div><dt>'+lc('남은 기간','Te quedan')+'</dt><dd>'+t('days',{d:daysTo(end)})+'</dd></div>':'')+'</dl>';
+  var next=lvDone(lv)?t('nextDone'):(L.seconds&&!L.done?t('nextCont',{n:L.no}):t('nextStart',{n:L.no}));
+  return '<section class="hcard hprog"><div class="hph">'+lvIcon(lv,'hpi')+'<b>'+(dn?'D+'+dn+' · ':'')+esc(lvName(lv))+(dn?lc(' 공부 '+dn+'일째',' · día '+dn):'')+'</b></div>'+
+    '<div class="hpb">'+ring+rows+'</div><a class="lk hpn" href="#/lessons">'+next+' →</a>'+(m.length||(S.days||[]).length?weekRow().replace('hcard hwk','hwk hwkin'):'')+'</section>';
+}
+function homeMis(){var a=myAI(),g=(typeof tuneGlow==='function'&&typeof TUNE!=='undefined')?tuneGlow(TUNE.x):a.c2;
+  setTimeout(function(){var e=document.getElementById('hmaim');if(e&&!e.innerHTML&&typeof YLAIM!=='undefined')YLAIM.mount(e);},0);
+  return '<section class="hcard hmis" style="--a1:'+a.c1+';--a2:'+a.c2+';--a3:'+a.c3+';--ai:'+a.ink+';--tg:'+g+'"><div class="hmh"><b>'+lc('오늘의 미션','Misión de hoy')+'</b><a class="lk" href="#/ai">'+lc('AI 코치','Coach IA')+' →</a></div>'+
+    '<div class="hmw">'+aiFace(a,'hmf')+'<div class="aim" id="hmaim" aria-live="polite"></div></div></section>';}
 function vHome0(){
-  var L=contLesson(),lv=curLevel(),m=mine(),p=pct(L),ko=lang==='ko',pk=todayPick(),done=m.length&&lvDone(lv);
+  var lv=curLevel(),m=mine(),done=m.length&&lvDone(lv);
   var note=m.length?'':'<div class="note">'+img('yoolmi-smile','','ny')+'<div><b>'+t('noBuyT')+'</b><p>'+t('noBuyP')+'</p><p>'+t('skip')+' <a class="lk" href="#/lesson/SS-1">'+t('skipGo')+' →</a></p></div><a class="lk" href="#/billing">'+t('seePrice')+'</a></div>';
-  /* 2026-12-23 율미 결정: 홈은 율미 콘텐츠 공간 → AI 인사 · 오늘 양 고르기는 AI 코치로 옮김 */
-  var an=HB.anim;HB.anim=false;
-  var r=L.duration?Math.max(1,Math.round((L.duration-L.seconds)/60)):(L.minutes||null);
-  var hero=!L.video?'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+t('vidSoonT')+'</small><b>'+esc(title(L))+'</b><p class="sm">'+t('vidSoonP')+'</p>'+
-    '<p class="hca">'+(L.pdf&&L.open?'<button class="pill" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button><a class="lk" href="#/app">'+t('appOpen')+'</a>':'<a class="pill" href="#/app">'+t('appOpen')+'</a>')+'</p></div></section>'
-   :'<section class="hcard hero"><a class="hcv" href="#/lesson/'+L.id+'">'+cover(L,true)+'</a><div class="hct"><small class="lk">'+(L.done?t('watched'):L.seconds?t('cont'):t('start'))+'</small><b>'+esc(title(L))+'</b>'+
-    '<div class="nwb"><span class="bar'+(L.done?' dn':'')+'"><i style="width:'+p+'%"></i></span><span class="sm">'+p+'%'+(r&&!L.done?' · '+t(L.seconds?'minLeft':'mins',{m:r}):'')+'</span></div>'+
-    '<p class="hca"><a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'+(L.pdf&&L.open?'<button class="lk" data-pdf="'+esc(L.pdf)+'">'+(ko?'교재 열기':'Abrir el material')+'</button>':'')+'</p></div></section>';
-  var todo=done?'':'<section class="hcard htd"><b class="hh">'+(ko?'오늘 할 일':'Para hoy')+'<a class="lk hhai" href="#/ai">'+(ko?'AI 코치':'Coach IA')+' →</a></b><ul>'+todoList(L,pk||'mid').map(function(x){return '<li>'+x.ic+'<span class="tdt"><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+'</ul></section>';
-  var app='<a class="hcard happ" href="#/app">'+img('tosuni-music','','am')+'<span><small>'+t('appPractice')+'</small><b>'+esc(lvName(L.level)+' '+t('lessonN',{n:L.no}))+'</b><span class="lk">'+t('appOpen')+'</span></span></a>';
-  var h=lvRing(lv,true)+note+(done?celebrate(lv):'')+
-    '<div class="hgrid'+(an?' build':'')+'">'+hero+todo+((m.length||(S.days||[]).length)?weekRow():'<span></span>')+'</div>';
-  return shell('home',h);
+  HB.anim=false;
+  return shell('home',homeDCard()+note+(done?celebrate(lv):'')+'<div class="hb3">'+homeProg(lv)+homeMis()+'</div>');
 }
 var tabLv=null;
 /* 2026-12-21 율미 결정: 내 레벨 자료만 다 보이고, 다른 레벨은 줄여서 잠근 모양으로 */
@@ -3840,6 +3981,165 @@ function load(){
      $root.innerHTML='<div class="login"><div class="card"><p>'+t('netErr')+'</p><button class="pill" onclick="location.reload()">'+t('retry')+'</button></div></div>';
    });
 }
+var DCD={"s":{"A":[["오늘은 한 글자면 충분해요.","Hoy, con una letra basta."],["천천히 가도 결국 도착해요.","Despacio también se llega."],["틀린 만큼 한국어가 내 것이 돼요.","Cada error hace el coreano un poco más tuyo."],["어제의 나보다 한 걸음 앞이에요.","Hoy vas un paso delante de ayer."],["소리 내어 읽으면 입이 먼저 기억해요.","Si lees en voz alta, tu boca lo recuerda primero."],["쉬는 날도 공부의 한 부분이에요.","Descansar también es parte de aprender."],["모르는 건 부끄러운 게 아니에요. 배울 차례예요.","No saber no da vergüenza. Te toca aprender."],["오늘의 5분이 내일의 문장이 돼요.","Tus 5 minutos de hoy serán una frase mañana."],["한글이 눈에 들어오기 시작했다면, 이미 시작한 거예요.","Si ya reconoces el hangul, ya empezaste."],["잊어버려도 괜찮아요. 다시 만나면 더 오래 남아요.","Si lo olvidas, está bien. La próxima vez se queda más."],["비교는 어제의 나하고만 해요.","Compárate solo con tu yo de ayer."],["힘든 날은 짧게, 좋은 날은 조금 더.","Los días difíciles, poquito; los buenos, un poco más."],["이 카드를 뽑은 것도 오늘의 공부예요.","Sacar esta carta también es estudiar hoy."],["작은 한마디가 모여 대화가 돼요.","Las palabras pequeñas, juntas, se vuelven conversación."],["오늘도 와 줘서 고마워요.","Gracias por venir hoy también."]],"B":[["수고했어요 · 일을 마친 사람에게","¡Buen trabajo! · a alguien que terminó algo"],["잘 먹겠습니다 · 밥 먹기 전에","¡Gracias por la comida! · antes de comer"],["잘 먹었습니다 · 다 먹은 뒤에","¡Estuvo delicioso, gracias! · después de comer"],["괜찮아요 · 괜찮다고 할 때, 사양할 때","Está bien · para decir que todo va bien o para rechazar algo"],["화이팅! · 힘내라고 응원할 때","¡Ánimo! · para dar fuerzas"],["대박! · 깜짝 놀라거나 정말 좋을 때","¡Qué genial! · cuando algo te sorprende"],["잠깐만요 · 잠시 기다려 달라고 할 때","Un momentito · para pedir que esperen"],["진짜요? · 놀라서 되물을 때","¿En serio? · cuando algo te sorprende"],["어떡해 · 걱정되거나 당황했을 때","¡Ay, no! ¿Qué hago? · cuando algo te preocupa"],["다음에 또 봐요 · 헤어질 때","Nos vemos la próxima · al despedirte"],["조심히 가요 · 떠나는 사람에게","Ve con cuidado · a alguien que se va"],["축하해요! · 좋은 일이 생겼을 때","¡Felicidades! · cuando pasa algo bueno"],["보고 싶어요 · 그리운 사람에게","Te extraño · a alguien que extrañas"],["맛있어요! · 음식이 맛있을 때","¡Está rico! · cuando la comida está buena"],["좋은 하루 보내세요 · 낮에 헤어질 때","Que tengas un lindo día · al despedirte de día"]],"D":[["이거 주세요 · 메뉴를 가리키며","Esto, por favor · señalando el menú"],["얼마예요? · 값을 물을 때","¿Cuánto cuesta? · para preguntar el precio"],["화장실 어디예요? · 화장실을 찾을 때","¿Dónde está el baño? · cuando buscas el baño"],["계산해 주세요 · 식당에서 계산할 때","La cuenta, por favor · al pagar en el restaurante"],["카드 돼요? · 카드로 낼 때","¿Aceptan tarjeta? · cuando quieres pagar con tarjeta"],["안 맵게 해 주세요 · 매운 음식이 걱정될 때","Que no pique, por favor · si te preocupa el picante"],["여기로 가 주세요 · 택시에서 주소를 보여 줄 때","Lléveme aquí, por favor · en el taxi, mostrando la dirección"],["이거 서울역 가요? · 지하철이나 버스를 탈 때","¿Esto va a la estación de Seúl? · al tomar el metro o el bus"],["사진 좀 찍어 주세요 · 사진을 부탁할 때","¿Me toma una foto, por favor? · para pedir una foto"],["포장해 주세요 · 음식을 가져갈 때","Para llevar, por favor · cuando te llevas la comida"],["하나 더 주세요 · 더 달라고 할 때","Uno más, por favor · para pedir otro"],["와이파이 비밀번호 뭐예요? · 카페에서","¿Cuál es la clave del wifi? · en un café"],["길을 잃었어요 · 도움이 필요할 때","Me perdí · cuando necesitas ayuda"],["뭐가 맛있어요? · 무엇을 고를지 모를 때","¿Qué es lo más rico? · cuando no sabes qué elegir"],["감사합니다, 또 올게요! · 가게를 나설 때","¡Gracias, volveré! · al salir de una tienda"]]},"rr":{"A":["oneureun han geuljamyeon chungbunhaeyo.","cheoncheonhi gado gyeolguk dochakaeyo.","teullin mankeum hangugeoga nae geosi dwaeyo.","eojeui naboda han georeum apieyo.","sori naeeo ilgeumyeon ibi meonjeo gieokaeyo.","swineun naldo gongbuui han bubunieyo.","moreuneun geon bukkeureoun ge anieyo. baeul charyeyeyo.","oneurui obuni naeirui munjangi dwaeyo.","hangeuri nune deureoogi sijakaetdamyeon, imi sijakan geoyeyo.","ijeobeoryeodo gwaenchanayo. dasi mannamyeon deo orae namayo.","bigyoneun eojeui nahagoman haeyo.","himdeun nareun jjalge, joeun nareun jogeum deo.","i kadeureul ppobeun geotdo oneurui gongbuyeyo.","jageun hanmadiga moyeo daehwaga dwaeyo.","oneuldo wa jwoseo gomawoyo."],"B":["sugohaesseoyo","jal meokgetseumnida","jal meogeotseumnida","gwaenchanayo","hwaiting!","daebak!","jamkkanmanyo","jinjjayo?","eotteokae","daeume tto bwayo","josimhi gayo","chukahaeyo!","bogo sipeoyo","masisseoyo!","joeun haru bonaeseyo"],"D":["igeo juseyo","eolmayeyo?","hwajangsil eodiyeyo?","gyesanhae juseyo","kadeu dwaeyo?","an maepge hae juseyo","yeogiro ga juseyo","igeo seoullyeok gayo?","sajin jom jjigeo juseyo","pojanghae juseyo","hana deo juseyo","waipai bimilbeonho mwoyeyo?","gireul ireosseoyo","mwoga masisseoyo?","gamsahamnida, tto olgeyo!"]},"top":{"A":[3,9,13],"B":[2,8,12],"D":[4,10]}};
+/* ---------- 오늘의 카드 ---------- 기록은 이 기기에만(localStorage) 둬요. 서버에는 저장하지 않아요. */
+var DCIMG=IMG+'dc/';
+var DCN={A:['응원 한마디','Ánimo'],B:['오늘의 표현','Expresión'],D:['한국 여행 한마디','Viaje a Corea']},DCO={A:0,B:15,D:30};
+var DCF={A:"'Gowun Dodum'",B:"'Do Hyeon'",D:"'Yoolmi Hand'"};
+var DC={els:[],pick:-1,asp:'p',col:'#3F3129',cur:null};
+function dcKey(){return 'yc-dcard-'+((S&&S.uid)||'guest');}
+function dcLd(){try{return JSON.parse(localStorage.getItem(dcKey())||'{}')||{};}catch(e){return {};}}
+function dcSv(o){try{localStorage.setItem(dcKey(),JSON.stringify(o));}catch(e){}}
+function dcToday(){var s=dcLd();return s.day===todayISO()&&s.c&&DCD.s[s.c.t]&&DCD.s[s.c.t][s.c.i]?s.c:null;}
+function dcTop(c){return DCD.top[c.t].indexOf(c.i)>-1;}
+function dcSrc(c,pc){return DCIMG+c.t+(c.i+1)+(pc?'-p':'')+'.webp';}
+function dcNo(c){return 'No. '+String(DCO[c.t]+c.i+1).padStart(2,'0')+' / 45';}
+function dcTxt(c){var ko=DCD.s[c.t][c.i][0],es=DCD.s[c.t][c.i][1],sp=ko.indexOf(' → ')>-1?' → ':(ko.indexOf(' · ')>-1?' · ':null);
+  if(!sp)return {b:ko,a:'',p:es};var q=ko.split(sp);return {b:q[0],a:(sp===' → '?'→ ':'')+q[1],p:es};}
+/* 줄바꿈: 한 글자 낱말은 뒤 낱말과 붙이고, 12자가 넘으면 쉼표·마침표 뒤에서 먼저 나눠요 */
+function dcGlue(t){var r=/(^|\s)(\S)\s(?=\S)/g;return t.replace(r,'$1$2\u00a0').replace(r,'$1$2\u00a0');}
+function dcSegs(t){return (t.replace(/\s/g,'').length>12?t.split(/(?<=[,.!?])\s+/):[t]).map(dcGlue);}
+function dcLab(c){var x=dcTxt(c),n=DCN[c.t];
+  return '<div class="dcl'+(dcTop(c)?' top':'')+'"><small><span>'+n[0]+' · '+n[1]+'</span><span>'+dcNo(c)+'</span></small><b style="font-family:'+DCF[c.t]+",'Yoolmi Hand',sans-serif\">"+dcSegs(x.b).map(esc).join('<br>')+'</b><i class="rr">'+esc(DCD.rr[c.t][c.i]||'')+'</i>'+(x.a?'<em>'+esc(x.a)+'</em>':'')+'<p>'+esc(x.p)+'</p></div>';}
+function dcFront(c){return '<picture><source media="(min-width:761px)" srcset="'+dcSrc(c,1)+'"><img src="'+dcSrc(c)+'" alt=""></picture>'+dcLab(c);}
+function dcFit(root){(root?[root]:[].slice.call(document.querySelectorAll('.dcfr,.dcst'))).forEach(function(r){var lb=r.querySelector('.dcl');if(!lb)return;var b=lb.querySelector('b');b.style.fontSize='';
+  var fs=parseFloat(getComputedStyle(b).fontSize),n=0;while(lb.scrollHeight>lb.clientHeight+1&&fs>12&&n<40){fs-=1;b.style.fontSize=fs+'px';n++;}});}
+/* 2026-12-24 율미 결정(시안 2): 홈에는 주제 색 카드 세 장을 따로 놓고, 한 장을 누르면 바로 그 주제 카드를 뽑아요. 크게 보기는 창으로, 꾸미기 · 저장은 휴대폰에서만 */
+function homeDCard(){
+  if(typeof DCD==='undefined')return '';
+  var c=dcToday(),h='<section class="dc" aria-label="'+lc('오늘의 카드','Carta del día')+'">';
+  if(!c){
+    h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b><small>'+lc('한 장 골라 뒤집어요 · 하루에 한 장','Elige una y dale la vuelta · Una al día')+'</small></div><div class="dc3" id="dc3">'+
+      ['A','B','D'].map(function(k){return '<button class="dcm" data-dcd="'+k+'" data-t="'+k+'" aria-label="'+lc(DCN[k][0]+' 카드 뽑기','Sacar carta: '+DCN[k][1])+'"><span class="dcmi"><span class="dcmf dcmb"><i></i><b>'+lc(k==='A'?'응원':k==='B'?'표현':'여행',DCN[k][1])+'</b></span><span class="dcmf dcmfr"></span></span></button>';}).join('')+'</div>';
+  }else{
+    var x=dcTxt(c),pos=dcTop(c)?'50% 92%':'50% 12%';
+    h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b></div><div class="dcd"><button class="dcth" data-dcv="1" aria-label="'+lc('카드 크게 보기','Ver la carta')+'"><img src="'+dcSrc(c)+'" alt="" style="object-position:'+pos+'"></button><div class="dcdt"><small>'+lc(c.t==='D'?'여행 한마디':DCN[c.t][0],DCN[c.t][1])+' · '+dcNo(c)+'</small>'+
+      '<b style="font-family:'+DCF[c.t]+",'Yoolmi Hand',sans-serif\">"+dcSegs(x.b).map(esc).join(' ')+'</b><i>'+esc(x.p.split(' · ')[0])+'</i><span class="dcdl"><button class="lk" data-dcv="1">'+lc('카드 크게 보기','Ver la carta')+' ›</button><button class="lk dcmo" data-dce="1">'+lc('꾸미기','Decorar')+' ›</button></span></div></div>';
+  }
+  return h+'</section>';
+}
+function dcDraw(t){if(dcToday())return;
+  var s=dcLd();s.seen=s.seen||{};var seen=(s.seen[t]||[]).filter(function(i){return i>=0&&i<15;});if(seen.length>=15)seen=[];
+  var left=[];for(var i=0;i<15;i++)if(seen.indexOf(i)<0)left.push(i);var k=left[Math.floor(Math.random()*left.length)];seen.push(k);s.seen[t]=seen;
+  var c={t:t,i:k};s.c=c;s.day=todayISO();dcSv(s);
+  var box=document.getElementById('dc3'),btn=box&&box.querySelector('[data-dcd="'+t+'"]');
+  if(!btn){route();return;}box.classList.add('go');btn.classList.add('pk');btn.querySelector('.dcmfr').innerHTML='<img src="'+dcSrc(c)+'" alt="">';
+  [].forEach.call(box.querySelectorAll('button'),function(b){b.disabled=true;});
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(function(){var sec=box.closest('.dc');if(!sec)return;var tmp=document.createElement('div');tmp.innerHTML=homeDCard();sec.replaceWith(tmp.firstChild);dcView();},rm?50:1100);}
+/* 크게 보기: 휴대폰은 세로 카드, PC는 가로 배너 */
+function dcView(){var c=dcToday();if(!c)return;var v=dc$('dcvw');
+  if(!v){v=document.createElement('div');v.id='dcvw';v.className='dcvw';document.body.appendChild(v);
+    v.addEventListener('click',function(e){var q=e.target.closest('[data-dcvx],[data-dce]');if(q&&q.dataset.dce){dcViewClose();dcEdOpen();return;}if(q||e.target===v)dcViewClose();});
+    v.addEventListener('keydown',function(e){if(e.key==='Escape')dcViewClose();});}
+  v.setAttribute('role','dialog');v.setAttribute('aria-label',lc('오늘의 카드','Carta del día'));
+  v.innerHTML='<div class="dcvb"><div class="dcc"><div class="dcf dcfr">'+dcFront(c)+'</div></div><div class="dca"><button class="pill dcmo" data-dce="1">'+lc('꾸미고 저장하기','Decorar y guardar')+'</button><small class="dcpo">'+lc('꾸미기와 저장은 휴대폰에서 할 수 있어요','Puedes decorarla y guardarla desde el móvil')+'</small><button class="lk" data-dcvx="1">'+lc('닫기','Cerrar')+'</button></div></div>';
+  v.classList.add('on');document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){dcFit(v.querySelector('.dcfr'));var b=v.querySelector('[data-dcvx]');if(b)b.focus();});}
+function dcViewClose(){var v=dc$('dcvw');if(v)v.classList.remove('on');document.documentElement.style.overflow='';}
+/* 꾸미기 */
+var DCV={heart:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 34C8 26 4 19 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-4 13-16 21z' fill='#F2B8C6' stroke='#5A3E2B' stroke-width='2.6'/></svg>",
+ star:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 4l4.7 10 10.8 1.2-8 7.3 2.3 10.6L20 27.7 10.2 33l2.3-10.6-8-7.3L15.3 14z' fill='#F4D36B' stroke='#5A3E2B' stroke-width='2.6' stroke-linejoin='round'/></svg>",
+ cloud:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'><path d='M12 28a8 8 0 0 1 0-16 11 11 0 0 1 21-3 9 9 0 0 1 3 19z' fill='#FBF9F5' stroke='#5A3E2B' stroke-width='2.6'/></svg>",
+ spark:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 3c1.5 9 5 12.5 14 14-9 1.5-12.5 5-14 14-1.5-9-5-12.5-14-14 9-1.5 12.5-5 14-14z' fill='#FBE7A6' stroke='#5A3E2B' stroke-width='2.4' stroke-linejoin='round'/></svg>",
+ flower:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#F9D6E1' stroke='#5A3E2B' stroke-width='2.2'><circle cx='20' cy='10' r='7'/><circle cx='30' cy='18' r='7'/><circle cx='26' cy='30' r='7'/><circle cx='14' cy='30' r='7'/><circle cx='10' cy='18' r='7'/></g><circle cx='20' cy='21' r='5' fill='#F4D36B' stroke='#5A3E2B' stroke-width='2.2'/></svg>",
+ leaf:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M8 32C8 16 18 7 34 6c0 17-9 26-26 26z' fill='#A9D69A' stroke='#5A3E2B' stroke-width='2.4'/><path d='M10 30 26 14' stroke='#5A3E2B' stroke-width='2' fill='none'/></svg>",
+ bubble:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'><path d='M8 4h32a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H20l-9 7v-7H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z' fill='#fff' stroke='#5A3E2B' stroke-width='2.4' stroke-linejoin='round'/></svg>"};
+var DCST=['yoolmi-smile','ym-1','ym-2','tosuni-wave','tosuni-music','ts-1','ts-2','ct-1','lv-LH','lv-SS','lv-GE'].map(function(n){return IMG+n+'.webp';}).concat(Object.keys(DCV).map(function(k){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(DCV[k]);}));
+var DCPRE=['오늘도 화이팅','사랑해요','할 수 있어','최고!','행복해요','조금씩 매일','고마워요','한국어 좋아'],DCCOL=['#3F3129','#FBF9F5','#E86F6F','#82601C'];
+function dc$(i){return document.getElementById(i);}
+function dcEdOpen(){var c=dcToday();if(!c||matchMedia('(min-width:761px)').matches)return;DC.cur=c;DC.els=[];DC.pick=-1;DC.asp='p';
+  var ed=dc$('dced');if(!ed){ed=document.createElement('section');ed.id='dced';ed.className='dced';document.body.appendChild(ed);dcEdWire(ed);}
+  ed.setAttribute('aria-label',lc('카드 꾸미기','Decorar la carta'));
+  ed.innerHTML='<div class="dcet"><button data-dcx="cancel">'+lc('취소','Cancelar')+'</button><b>'+lc('카드 꾸미기','Decorar la carta')+'</b><button class="sv" data-dcx="save">'+lc('저장','Guardar')+'</button></div>'+
+   '<div class="dcew" id="dcew"><div class="dcst" id="dcst"></div></div><div class="dcdr"><div class="grab"></div>'+
+   '<div class="dctb" role="tablist"><button class="on" data-dcp="dps">'+lc('스티커','Stickers')+'</button><button data-dcp="dpt">'+lc('글자','Texto')+'</button></div>'+
+   '<div class="dcpn on" id="dps"><div class="dcsg">'+DCST.map(function(s,i){return '<button data-dcs="'+i+'" aria-label="'+lc('스티커 ','Sticker ')+(i+1)+'"><img src="'+s+'" alt=""></button>';}).join('')+'</div></div>'+
+   '<div class="dcpn" id="dpt"><div class="dcch">'+DCPRE.map(function(p){return '<button data-dcw="'+esc(p)+'">'+esc(p)+'</button>';}).join('')+'</div>'+
+   '<div class="dcti"><input id="dcti" maxlength="20" placeholder="'+lc('한국어로 써 보세요','Escribe en coreano')+'"><button data-dcx="tadd">'+lc('넣기','Añadir')+'</button></div>'+
+   '<div class="dccl">'+lc('글자 색','Color')+DCCOL.map(function(c,i){return '<button data-dcc="'+c+'" class="'+(c===DC.col?'on':'')+'" style="background:'+c+'" aria-label="'+lc('색 ','Color ')+(i+1)+'"></button>';}).join('')+'</div></div>'+
+   '<div class="dcpn" id="dpz"><div class="dcsz"><button data-dca="p" class="'+(DC.asp==='p'?'on':'')+'"><i style="width:18px;height:32px"></i>'+lc('휴대폰 배경','Fondo de móvil')+'</button><button data-dca="l" class="'+(DC.asp==='l'?'on':'')+'"><i style="width:34px;height:20px"></i>'+lc('PC 배경','Fondo de PC')+'</button></div></div></div>';
+  ed.classList.add('on');document.documentElement.style.overflow='hidden';dcStWire();dcEdFit();}
+function dcEdClose(){var ed=dc$('dced');if(ed)ed.classList.remove('on');document.documentElement.style.overflow='';}
+function dcEdFit(){var w=dc$('dcew'),st=dc$('dcst');if(!w||!st)return;var W=w.clientWidth-24,H=w.clientHeight-12,r=DC.asp==='p'?9/16:16/9,sw=W,sh=W/r;if(sh>H){sh=H;sw=H*r;}
+  st.style.width=sw+'px';st.style.height=sh+'px';var c=DC.cur,pc=DC.asp==='l';
+  st.innerHTML='<img src="'+dcSrc(c,pc)+'" alt="">'+dcLab(c);
+  /* 저장 그림과 같은 비율: 휴대폰은 아래 글자 칸, PC는 가운데 띠 */
+  var lb=st.querySelector('.dcl'),top=dcTop(c),k=pc?sw/640:sw/360;
+  lb.style.cssText=pc?(top?'left:66.5%;right:4.5%;':'left:4.5%;right:66.5%;')+'top:27%;bottom:27%;height:auto':(top?'left:7%;right:7%;top:4.5%;bottom:auto;height:28.5%':'left:7%;right:7%;top:67%;bottom:4.5%;height:auto');
+  lb.querySelector('b').style.cssText+='font-size:'+(38*k*(c.t==='A'?.92:1))+'px;margin-top:'+8*k+'px';lb.querySelector('.rr').style.fontSize=11*k+'px';var em=lb.querySelector('em');if(em)em.style.fontSize=13*k+'px';lb.querySelector('p').style.fontSize=12*k+'px';lb.querySelector('small').style.fontSize=11*k+'px';
+  var b=lb.querySelector('b'),fs=parseFloat(b.style.fontSize),n=0;while(lb.scrollHeight>lb.clientHeight+1&&fs>8&&n<40){fs-=1;b.style.fontSize=fs+'px';n++;}
+  dcPaint();}
+function dcPaint(){var st=dc$('dcst');if(!st)return;[].forEach.call(st.querySelectorAll('.dcel'),function(n){n.remove();});var W=st.clientWidth;
+  DC.els.forEach(function(e,i){var n=document.createElement('div');n.className='dcel'+(e.k==='t'?' tx':'')+(i===DC.pick?' sel':'');n.dataset.i=i;
+    if(e.k==='t'){n.textContent=e.s;n.style.fontSize=e.w*W+'px';n.style.color=e.c;}else{n.innerHTML='<img src="'+e.s+'" alt="">';n.style.width=e.w*W+'px';}
+    n.insertAdjacentHTML('beforeend','<span class="x" data-x="1" aria-label="'+lc('지우기','Quitar')+'">×</span><span class="rz" data-rz="1" aria-label="'+lc('크기 · 돌리기','Tamaño y giro')+'">↻</span>');
+    st.appendChild(n);dcPlace(n,e);});}
+function dcPlace(n,e){var st=dc$('dcst');n.style.transform='translate('+(e.x*st.clientWidth-n.offsetWidth/2)+'px,'+(e.y*st.clientHeight-n.offsetHeight/2)+'px) rotate('+e.r+'deg)';}
+function dcAdd(e){e.x+=(Math.random()-.5)*.3;e.y+=(Math.random()-.5)*.2;DC.els.push(e);DC.pick=DC.els.length-1;dcPaint();}
+function dcEdWire(ed){
+  ed.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+    if(d.dcx==='cancel')dcEdClose();else if(d.dcx==='save')dcSave(b);
+    else if(d.dcx==='tadd'){var v=dc$('dcti').value.trim();if(v){dcAdd({k:'t',s:v,x:.5,y:.3,w:.09,r:0,c:DC.col});dc$('dcti').value='';}}
+    else if(d.dcs!==undefined)dcAdd({k:'i',s:DCST[+d.dcs],x:.5,y:.35,w:.26,r:(Math.random()*16-8)|0});
+    else if(d.dcw!==undefined)dcAdd({k:'t',s:d.dcw,x:.5,y:.3,w:.09,r:-4,c:DC.col});
+    else if(d.dcc){DC.col=d.dcc;[].forEach.call(ed.querySelectorAll('[data-dcc]'),function(x){x.classList.toggle('on',x===b);});if(DC.pick>-1&&DC.els[DC.pick].k==='t'){DC.els[DC.pick].c=DC.col;dcPaint();}}
+    else if(d.dcp){[].forEach.call(ed.querySelectorAll('[data-dcp]'),function(x){x.classList.toggle('on',x===b);});[].forEach.call(ed.querySelectorAll('.dcpn'),function(p){p.classList.toggle('on',p.id===d.dcp);});}
+    else if(d.dca){DC.asp=d.dca;[].forEach.call(ed.querySelectorAll('[data-dca]'),function(x){x.classList.toggle('on',x===b);});dcEdFit();}});
+  ed.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='dcti'){var b=ed.querySelector('[data-dcx="tadd"]');if(b)b.click();}if(e.key==='Escape')dcEdClose();});}
+function dcStWire(){var st=dc$('dcst'),P=new Map(),g=null;
+  st.addEventListener('pointerdown',function(e){var r=st.getBoundingClientRect(),n=e.target.closest('.dcel');
+    if(e.target.dataset.x&&n){DC.els.splice(+n.dataset.i,1);DC.pick=-1;dcPaint();return;}
+    if(!n){if(P.size===0){DC.pick=-1;dcPaint();}return;}
+    var i=+n.dataset.i;if(DC.pick!==i){DC.pick=i;dcPaint();}
+    st.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    var el=DC.els[i],cx=r.left+el.x*r.width,cy=r.top+el.y*r.height;
+    if(e.target.dataset.rz)g={m:'rz',i:i,cx:cx,cy:cy,d0:Math.hypot(e.clientX-cx,e.clientY-cy),a0:Math.atan2(e.clientY-cy,e.clientX-cx),w0:el.w,r0:el.r};
+    else if(P.size===1)g={m:'mv',i:i,sx:e.clientX,sy:e.clientY,x0:el.x,y0:el.y};
+    else{var v=Array.from(P.values());g={m:'pz',i:i,d0:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y),a0:Math.atan2(v[1].y-v[0].y,v[1].x-v[0].x),w0:el.w,r0:el.r};}
+    e.preventDefault();});
+  st.addEventListener('pointermove',function(e){if(!g||!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});var el=DC.els[g.i];if(!el)return;
+    if(g.m==='mv'){el.x=Math.min(1,Math.max(0,g.x0+(e.clientX-g.sx)/st.clientWidth));el.y=Math.min(1,Math.max(0,g.y0+(e.clientY-g.sy)/st.clientHeight));}
+    else if(g.m==='rz'){var d=Math.hypot(e.clientX-g.cx,e.clientY-g.cy),a=Math.atan2(e.clientY-g.cy,e.clientX-g.cx);el.w=Math.min(1.2,Math.max(.03,g.w0*d/Math.max(8,g.d0)));el.r=g.r0+(a-g.a0)*180/Math.PI;}
+    else if(P.size>1){var v=Array.from(P.values()),d2=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y),an=Math.atan2(v[1].y-v[0].y,v[1].x-v[0].x);el.w=Math.min(1.2,Math.max(.03,g.w0*d2/Math.max(8,g.d0)));el.r=g.r0+(an-g.a0)*180/Math.PI;}
+    var n=st.querySelector('.dcel[data-i="'+g.i+'"]');if(n){if(el.k==='t')n.style.fontSize=el.w*st.clientWidth+'px';else n.style.width=el.w*st.clientWidth+'px';dcPlace(n,el);}});
+  var up=function(e){P.delete(e.pointerId);if(P.size===0)g=null;else if(g&&g.m==='pz'){var p=Array.from(P.values())[0],el=DC.els[g.i];g={m:'mv',i:g.i,sx:p.x,sy:p.y,x0:el.x,y0:el.y};}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);}
+/* 저장: 휴대폰 1080×1920, PC 1920×1080 */
+function dcImg(s){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=s;});}
+function dcGreedy(x,t,mw){var ws=t.split(' '),out=[],line='';ws.forEach(function(w){var tr=line?line+' '+w:w;if(x.measureText(tr).width<=mw||!line)line=tr;else{out.push(line);line=w;}});if(line)out.push(line);
+  var r=[];out.forEach(function(l){if(x.measureText(l).width<=mw){r.push(l);return;}var c='';Array.from(l).forEach(function(ch){if(x.measureText(c+ch).width>mw&&c){r.push(c);c=ch;}else c+=ch;});if(c)r.push(c);});return r;}
+function dcWrap(x,t,mw,bal){var L=dcGreedy(x,t,mw);if(!bal||L.length<2)return L;var lo=mw*.4,hi=mw;for(var i=0;i<14;i++){var m=(lo+hi)/2;if(dcGreedy(x,t,m).length<=L.length)hi=m;else lo=m;}return dcGreedy(x,t,hi);}
+function dcRender(){var c=DC.cur,pc=DC.asp==='l',W=pc?1920:1080,H=pc?1080:1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  return Promise.all(["40px 'Yoolmi Hand'","40px 'Gowun Dodum'","40px 'Do Hyeon'"].map(function(f){return document.fonts.load(f).catch(function(){});})).then(function(){return dcImg(dcSrc(c,pc));}).then(function(bg){
+    var s=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*s)/2,(H-bg.height*s)/2,bg.width*s,bg.height*s);
+    var FF=DCF[c.t]+",'Yoolmi Hand',sans-serif",k=pc?W/640:W/360,T=dcTxt(c),TOP=dcTop(c),RT=DCD.rr[c.t][c.i]||'',NS='"Noto Sans KR",sans-serif';
+    var bx=pc?(TOP?.665*W:.045*W):.07*W,bw=pc?.29*W:.86*W,fb=38*k*(c.t==='A'?.92:1),fa=13*k,fr=11*k,fp=12*k,fs=11*k;
+    var kl,al,rl,el2,th=function(){return fs*1.5+8*k+kl.length*fb*1.15+(rl.length?6*k+rl.length*fr*1.5:0)+(al.length?4*k+al.length*fa*1.4:0)+8*k+el2.length*fp*1.5;};
+    var lines=function(){x.font=fb+'px '+FF;kl=[];dcSegs(T.b).forEach(function(g){kl=kl.concat(dcWrap(x,g,bw,1));});};
+    lines();x.font='700 '+fa+'px '+NS;al=T.a?dcWrap(x,T.a,bw,1):[];x.font=fr+'px '+NS;rl=RT?dcWrap(x,RT,bw):[];x.font='italic 300 '+fp+'px '+NS;el2=dcWrap(x,T.p,bw);
+    var top=pc?H*.27:(TOP?.045*H:.67*H),bot=pc?H*.73:(TOP?.33*H:.955*H);for(var g=0;g<30&&th()>bot-top&&fb>14*k;g++){fb-=1.5*k;lines();}
+    var yy=top+Math.max(0,(bot-top-th())/2);x.textBaseline='top';x.fillStyle='#82601C';x.font='700 '+fs+'px '+NS;x.fillText(DCN[c.t].join(' · '),bx,yy);x.textAlign='right';x.fillText(dcNo(c),bx+bw,yy);x.textAlign='left';yy+=fs*1.5+8*k;
+    x.fillStyle='#3F3129';x.font=fb+'px '+FF;kl.forEach(function(l){x.fillText(l,bx,yy);yy+=fb*1.15;});x.fillStyle='#6B5D52';
+    if(rl.length){yy+=6*k;x.font=fr+'px '+NS;rl.forEach(function(l){x.fillText(l,bx,yy);yy+=fr*1.5;});}
+    if(al.length){yy+=4*k;x.font='700 '+fa+'px '+NS;al.forEach(function(l){x.fillText(l,bx,yy);yy+=fa*1.4;});}
+    yy+=8*k;x.font='italic 300 '+fp+'px '+NS;el2.forEach(function(l){x.fillText(l,bx,yy);yy+=fp*1.5;});
+    return DC.els.reduce(function(p,e){return p.then(function(){x.save();x.translate(e.x*W,e.y*H);x.rotate(e.r*Math.PI/180);
+      if(e.k==='t'){var f=e.w*W;x.font=f+"px 'Yoolmi Hand',sans-serif";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=f*.14;x.strokeStyle='#fff';x.strokeText(e.s,0,0);x.fillStyle=e.c;x.fillText(e.s,0,0);x.restore();return;}
+      return dcImg(e.s).then(function(im){var w=e.w*W,h=w*(im.naturalHeight||im.height)/(im.naturalWidth||im.width);x.drawImage(im,-w/2,-h/2,w,h);x.restore();});});},Promise.resolve()).then(function(){return cv;});});}
+function dcSave(b){b.disabled=true;var t0=b.textContent;b.textContent=lc('만드는 중…','Creando…');
+  dcRender().then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(blob){
+    var c=DC.cur,name='coreanayoolmi-card-'+String(DCO[c.t]+c.i+1).padStart(2,'0')+(DC.asp==='p'?'-phone':'-pc')+'.png',url=URL.createObjectURL(blob),file=null;
+    try{file=new File([blob],name,{type:'image/png'});}catch(e){}
+    var share=file&&navigator.canShare&&navigator.canShare({files:[file]});
+    var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    var rs=dc$('dcrs');if(!rs){rs=document.createElement('div');rs.id='dcrs';rs.className='dcrs';document.body.appendChild(rs);
+      rs.addEventListener('click',function(e){var q=e.target.closest('[data-dcr]');if(!q)return;if(q.dataset.dcr==='x')rs.classList.remove('on');else if(q.dataset.dcr==='sh'&&rs._f)navigator.share({files:[rs._f]}).catch(function(){});});}
+    rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+lc('완성한 카드','Tu carta')+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','Guardamos la imagen. En el móvil está en la galería, en Descargas. Si no la ves, mantén pulsada la imagen para guardarla.')+'</p>'+
+      '<div class="bt">'+(share?'<button class="ghost" data-dcr="sh">'+lc('공유 · 사진첩에 저장','Compartir o guardar en fotos')+'</button>':'')+'<button data-dcr="x">'+lc('닫기','Cerrar')+'</button></div>';
+    rs.classList.add('on');}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
+document.addEventListener('click',function(e){var el=e.target.closest('.dc [data-dcd],.dc [data-dce],.dc [data-dcv]');if(!el)return;
+  if(el.dataset.dcd){dcDraw(el.dataset.dcd);return;}if(el.dataset.dcv){dcView();return;}if(el.dataset.dce)dcEdOpen();});
+addEventListener('resize',function(){var ed=dc$('dced');if(ed&&ed.classList.contains('on'))dcEdFit();else{var v=dc$('dcvw');if(v&&v.classList.contains('on'))dcFit(v.querySelector('.dcfr'));}});
 function boot(){
   var h=fromHash();
   if(h&&h.error){$root.innerHTML=vLogin(t('loginErr'));return;}
