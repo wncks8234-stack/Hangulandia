@@ -1834,6 +1834,12 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
   .dcl p{font-size:max(11px,3.3cqw);margin-top:2cqw}
 }
 @media (prefers-reduced-motion:reduce){.dcmi,.dcm{transition:none}}
+/* 2026-12-24 율미: 휴대폰은 오늘의 카드를 뽑아야 홈의 나머지(진도 · 미션)가 열려요 */
+.dcgate{display:none}
+@media (max-width:760px){.main:has(#dc3) .hb3,.main:has(#dc3) .cele{display:none!important}
+.dc:has(#dc3){min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center}
+.dc:has(#dc3) .dch{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:4px}.dc:has(#dc3) .dch b{font-size:22px}
+.dcgate{display:block;margin:18px 0 0;text-align:center;font-size:13px;color:var(--mute)}}
 /* 꾸미기 창 */
 .dced{position:fixed;inset:0;background:#FBF9F5;display:none;flex-direction:column;z-index:60;color:#3F3129}
 .dced.on{display:flex}
@@ -4290,7 +4296,7 @@ function prMenu(btn){var m0=document.getElementById('prmenu');if(m0&&m0._b===btn
 document.addEventListener('click',function(e){var m=document.getElementById('prmenu');if(!m)return;var it=e.target.closest&&e.target.closest('[data-prmo]');
   if(it){e.preventDefault();e.stopPropagation();prOpen(it.dataset.prmo);return;}
   if(!m.contains(e.target)&&!(e.target.closest&&e.target.closest('[data-pr]')))prMenuX();},true);
-addEventListener('scroll',function(){prMenuX();},true);addEventListener('hashchange',prMenuX);
+addEventListener('scroll',function(){prMenuX();},true);addEventListener('hashchange',function(){prMenuX();if(PR.open&&!/^#\/words/.test(location.hash))prClose();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')prMenuX();});
 function prClose(){PR.open=0;var w=document.getElementById('prw');if(w)w.remove();document.documentElement.classList.remove('bmon');}
 function prLs(){if(PR.mode!=='bk')return [];return lessonsOf(PR.lv).filter(function(L){return PR.sel[L.id]&&L.open;});}
@@ -4494,7 +4500,7 @@ window.addEventListener('resize',function(){setTimeout(railFit,60);});
 function route(){
   if(!S)return;
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
-  var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:function(){setTimeout(prOpen,0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
+  var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:function(){setTimeout(function(){prOpen('wd');},0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   try{var tn=S&&mine().length&&parts[0]!=='ai'?curLevel():'';document.documentElement.setAttribute('data-tint',tn);}catch(x){}
   $root.innerHTML=needOnboard()?vOnboard():parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   document.documentElement.lang=lang;
@@ -4626,7 +4632,7 @@ function homeDCard(){
   var c=dcToday(),h='<section class="dc" aria-label="'+lc('오늘의 카드','Carta del día')+'">';
   if(!c){
     h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b><small>'+lc('한 장 골라 뒤집어요 · 하루에 한 장','Elige una y dale la vuelta · Una al día')+'</small></div><div class="dc3" id="dc3">'+
-      ['A','B','D'].map(function(k){return '<button class="dcm" data-dcd="'+k+'" data-t="'+k+'" aria-label="'+lc(DCN[k][0]+' 카드 뽑기','Sacar carta: '+DCN[k][1])+'"><span class="dcmi"><span class="dcmf dcmb"><i></i><b>'+lc(k==='A'?'응원':k==='B'?'표현':'여행',DCN[k][1])+'</b></span><span class="dcmf dcmfr"></span></span></button>';}).join('')+'</div>';
+      ['A','B','D'].map(function(k){return '<button class="dcm" data-dcd="'+k+'" data-t="'+k+'" aria-label="'+lc(DCN[k][0]+' 카드 뽑기','Sacar carta: '+DCN[k][1])+'"><span class="dcmi"><span class="dcmf dcmb"><i></i><b>'+lc(k==='A'?'응원':k==='B'?'표현':'여행',DCN[k][1])+'</b></span><span class="dcmf dcmfr"></span></span></button>';}).join('')+'</div><p class="dcgate">'+lc('카드를 뽑으면 오늘 공부가 열려요','Saca tu carta para abrir el estudio de hoy')+'</p>';
   }else{
     var x=dcTxt(c),pos=dcTop(c)?'50% 92%':'50% 12%';
     h+='<div class="dch"><b>'+lc('오늘의 카드','Carta del día')+'</b></div><div class="dcd"><button class="dcth" data-dcv="1" aria-label="'+lc('카드 크게 보기','Ver la carta')+'"><img src="'+dcSrc(c)+'" alt="" style="object-position:'+pos+'"></button><div class="dcdt"><small>'+lc(c.t==='D'?'여행 한마디':DCN[c.t][0],DCN[c.t][1])+' · '+dcNo(c)+'</small>'+
