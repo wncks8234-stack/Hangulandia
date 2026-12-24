@@ -129,7 +129,7 @@ caps=[Soft(.7,4.0,[(83,ww('Las flores de este país',CR)),(83,ww('crecen escucha
  Soft(28.4,31.4,[(93,ww('la cuidó'))],300,.2),
  Soft(31.9,34.1,[(93,ww('y esperó.'))],300,.2),
  Soft(35.4,38.0,[(86,ww('Todavía falta mucho.'))],310,.2),
- Soft(41.6,45.4,[(89,ww('¿Me ayudas a salvar')),(89,ww('el país del hangul?',HI))],300,.14),
+ Soft(41.6,45.4,[(89,ww('¿Me ayudas a salvar')),(89,ww('Hangulandia?',HI))],300,.14),
  Soft(46.5,60,[(92,ww('Curso de coreano')),(92,ww('con Yoolmi')),(30,[' ']),(72,ww('Lecciones · Material · App',HI))],760,.05,ew=0)]
 if __name__=='__main__':
     if len(sys.argv)>1:
