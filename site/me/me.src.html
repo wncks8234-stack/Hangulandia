@@ -532,6 +532,9 @@ h2.st{font-size:15px;margin:28px 0 8px}
 .dkwall .i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1.5px solid #8A766B;background:#FFFBF3;color:var(--ink)}
 .desk .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dwin{position:absolute;left:16px;top:16px;width:520px;height:360px;display:flex;flex-direction:column;background:#fff;border:1.5px solid #8A766B;border-radius:12px;overflow:hidden;resize:both;min-width:240px;min-height:170px;transition:opacity .25s,transform .25s}
+.dti{flex:1;min-width:0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dtp{position:absolute;left:0;bottom:-1.5px;height:2px;background:#C8952E;border-radius:0 2px 2px 0;transition:width .6s}
+.desk.mob .dti,.desk.mob .dtp{display:none}
 .dwin.anim{transition:left .4s cubic-bezier(.3,.7,.2,1),top .4s cubic-bezier(.3,.7,.2,1),width .4s cubic-bezier(.3,.7,.2,1),height .4s cubic-bezier(.3,.7,.2,1)}
 .dwin.hid{opacity:0;transform:scale(.96) translateY(10px);pointer-events:none;visibility:hidden}
 .dtb{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#FFFBF3;border-bottom:1px solid var(--line2);cursor:grab;user-select:none;flex:none;touch-action:none}
@@ -1985,6 +1988,15 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 /* 휴대폰 앱 받기: 폰 그림을 글 옆에 작게 → 화면이 짧아져요 */
 @media (max-width:760px){.ins li{flex-wrap:nowrap;align-items:flex-start}.ins .inst{flex:1;flex-basis:auto;min-width:0}.mk,.mk.pc{margin-left:0;width:92px;flex:none;order:3}}
 @media (max-width:760px){.main:has(.chbody) .wrap{padding-bottom:140px}}
+.desk:not(.mob) .dock{left:0;right:0;transform:none;bottom:0;height:84px;padding:0 18px;gap:8px;background:#F3EBDD;border:1.5px solid #D9CBB6;border-radius:12px;justify-content:flex-start}
+.desk:not(.mob) .dock::before{content:'';flex:1}
+.desk:not(.mob) .dock .dkco{order:9;flex:1;display:flex;justify-content:flex-end;min-width:0}
+.desk:not(.mob) .dock .sep0{order:8}
+.desk:not(.mob) .dock .dki{width:52px;height:52px}
+.desk:not(.mob) .dock button{font-size:12px;padding:4px 10px}
+.desk:not(.mob) .dwin{border:1.5px solid #D9CBB6!important;border-radius:10px!important}
+.desk:not(.mob) .dtb{position:relative;height:38px;padding:0 8px 0 14px;background:#F3EBDD!important;border-bottom:1.5px solid #D9CBB6}
+.desk:not(.mob) .dtb .dots{display:none}.desk:not(.mob) .dtb b{flex:none;font-size:14px}
 </style>
 </head>
 <body>
@@ -2981,7 +2993,7 @@ function vRoom(id){
     /* 12/24 고양이: 다시 그릴 때마다 휴대폰에서 한순간 PC 창 모양(아래 독)으로 보이던 것 — 처음부터 휴대폰 모양으로 그려요 */
     '<div class="desk'+(dkMob()?' mob'+(window.innerWidth>window.innerHeight?' land':'')+(DK.mv?' vmini':''):'')+'" id="desk">'+
     order.map(function(k){var tl=dkName(k);
-      return '<section class="dwin'+(dkMob()&&(k==='v'||k===(DK.mt||'b'))?' mshow':'')+'" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
+      return '<section class="dwin'+(dkMob()&&(k==='v'||k===(DK.mt||'b'))?' mshow':'')+'" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'?'<span class="dti" id="dtiV">'+dtiV(L.seconds||0,L.duration||0)+'</span><i class="dtp" id="dtpV" style="width:'+(L.duration?Math.min(100,Math.round((L.done?L.duration:(L.seconds||0))/L.duration*100)):0)+'%"></i>':k==='b'?'<span class="dti" id="dtiB">'+(BOOK[L.id]?lc(BOOK[L.id]+'쪽',BOOK[L.id]+' págs.'):'')+'</span>':'')+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
     '<div class="mtabs" role="tablist">'+['b','w','a'].map(function(k){if(k==='w')return '<button data-pr="1">'+DKI.w+dkName(k)+'</button>';return '<button role="tab" data-mt="'+k+'"'+(k===(DK.mt||'b')?' class="on" aria-selected="true"':'')+'>'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock"><div class="dkco">'+rmAI(L)+'</div><span class="sep sep0"></span>'+['v','b','w','a'].map(function(k){if(k==='w')return '<button data-pr="1"><span class="dki">'+img('dk-p','','')+'</span>'+dkName(k)+'</button>';return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '<span class="sep"></span><button class="lay" data-dl="reset" title="'+(ko?'강의와 교재를 나란히, 처음 배치로':'Volver a clase y material lado a lado')+'"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>'+(ko?'처음 배치':'Reordenar')+'</button></div></div>'+
@@ -3608,6 +3620,12 @@ function vLogin(err){
 
 /* ---------- player ---------- */
 var saveT=0,lastSaved=-1,curPlay=null;
+/* 2026-12-24 율미: 창마다 정보줄. 강의 = 지금 시간 / 전체 + 얇은 진도 줄, 교재 = 지금 쪽 / 전체 쪽 */
+function dtiV(s,d){var f=function(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);};return d?f(s)+' / '+f(d):'';}
+var dtiT=0;function dtiSet(s,d){if(Date.now()-dtiT<900)return;dtiT=Date.now();var a=document.getElementById('dtiV'),b=document.getElementById('dtpV');if(a)a.textContent=dtiV(s,d);if(b&&d)b.style.width=Math.min(100,Math.round(s/d*100))+'%';}
+document.addEventListener('scroll',function(e){var p=e.target;if(!p.classList||!p.classList.contains('bkpane'))return;var pg=p.querySelectorAll('canvas,img'),n=pg.length;if(!n)return;
+  var top=p.getBoundingClientRect().top+p.clientHeight/3,i=0;for(var j=0;j<n;j++){if(pg[j].getBoundingClientRect().top<=top)i=j;}
+  var el=document.getElementById('dtiB');if(el)el.textContent=lc((i+1)+' / '+n+'쪽',(i+1)+' / '+n+' págs.');},true);
 function mountPlayer(L){
   var box=document.getElementById('player');if(!box)return;
   rpc('web_play',{p_lesson:L.id}).then(function(r){
@@ -3626,7 +3644,7 @@ function hookProgress(f,L){
     pl.on('ready',function(){
       if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
       pl.getDuration&&pl.getDuration(function(d){dur=d;});
-      pl.on('timeupdate',function(d){var s=Math.floor(d.seconds||0);dur=Math.floor(d.duration||dur);if(Date.now()-saveT>15000)push(L,s,dur);});
+      pl.on('timeupdate',function(d){var s=Math.floor(d.seconds||0);dur=Math.floor(d.duration||dur);dtiSet(s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
       pl.on('pause',function(){pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);});});
       pl.on('ended',function(){push(L,dur,dur);try{showNext(L);}catch(x){}});
     });
