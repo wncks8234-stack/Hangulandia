@@ -68,3 +68,15 @@ def film(name,shots,caps,fade,D=54.0,first_dark=True):
         cv2.imwrite(sys.argv[1],np.vstack([np.hstack(Fm[i:i+9]) for i in range(0,len(Fm),9)]),[1,90])
     else:
         render(name+'_v.mp4',SH,caps,D,os.environ.get('BGM',f'm{name[1]}_1.wav'))
+# ---- 앱 그림 얹기 ----
+from prep import sp as _sp
+SPC={}
+def spr(k,w=None):
+    if (k,w) not in SPC:SPC[(k,w)]=pmul(_sp(k,w) if not k.startswith('_') else Image.open(f'art/{k}.png').convert('RGBA'))
+    return SPC[(k,w)]
+def pin(f,M,im,s,u,v,w,rot=0,al=1,k=1,flip=False):  # 그림 폭의 w만큼 크기로, 그림 좌표(u,v)를 가운데로
+    x0,y0=pt(M,im,u-w/2,v);x1,_=pt(M,im,u+w/2,v);x,y=pt(M,im,u,v);put(f,s[:,::-1] if flip else s,x,y,(x1-x0)/s.shape[1]*k,rot,al)
+def dim(f,a): return cv2.convertScaleAbs(f,alpha=1-a)
+
+def bub(f,t,a,b,s_,x,y):  # 말풍선: 톡 나오고, 그 자리에서 옅어지며 사라짐
+    put(f,s_,x,y,pop(t,a),0,1-ez(seg(t,b,b+.35)))
