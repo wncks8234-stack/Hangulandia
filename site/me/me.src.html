@@ -934,7 +934,11 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .pgl details[open] .pgch{transform:rotate(225deg);margin-top:4px}
 .pgm{display:flex;flex-direction:column;gap:10px;padding:2px 2px 16px;font-size:14px}
 .pgcan{color:#A2475C;font-weight:700;font-size:14px}.pgcan small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:2px}
-.pgnote{margin:12px 0 0}.pglv{margin-top:12px}
+.pgnote{margin:12px 0 0}
+.inapp{text-align:left;background:#FFF6E2;border-radius:16px;padding:16px 18px;margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}.inapp b{font-size:16px}.inapp p,.inapp ol{margin:0;font-size:14px;line-height:1.55}.inapp ol{padding-left:20px}.inapp .inopen{align-self:flex-start;text-decoration:none}.inapp .inany{font-size:12.5px;color:var(--mute);align-self:flex-start}
+.lgexp{background:#FBE9EC;border-radius:12px;padding:10px 14px;font-size:14px}
+.loading.boot{display:flex;flex-direction:column;align-items:center;gap:12px}.loading.boot small{font-size:14px;color:var(--mute)}
+.msgerr .lk{margin-left:6px}.pglv{margin-top:12px}
 .pgbuy{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:99px;border:0;background:var(--ink);color:#fff;cursor:pointer;flex:none}
 .pgbody .gform{max-width:560px}.pgbody>p.sm:first-child{margin-top:10px}
 @media (max-width:760px){.pgpass{padding:20px;border-radius:22px}.pgn b{font-size:22px}.pgi{width:40px;height:40px}.pgdl b{font-size:48px}.pgd{font-size:12.5px}.pgtabs{gap:18px}.pgtabs button{font-size:15px}.pgb{font-size:13px;padding:9px 13px}}
@@ -2402,7 +2406,14 @@ function api(path,body,again){
     return r.json();
   });
 }
-function rpc(n,b){return DEMO?demoRpc(n,b):api('/rest/v1/rpc/'+n,b);}
+function rpc(n,b){if(DEMO)return demoRpc(n,b);return api('/rest/v1/rpc/'+n,b).catch(function(e){
+  if(String(e&&e.message)==='nologin'){if(BOOTED){clear();$root.innerHTML=vLogin(null,1);}}else logErr('rpc '+n+': '+(e&&e.message||e));throw e;});}
+/* 2026-12-25 출시 점검 P0-4: 학생 공간 오류도 서버 오류 기록(client_errors, 앱과 같은 함수 · 하루 50개 · 30일 뒤 지움)에 남겨 운영 현황에서 봐요 */
+var BOOTED=false,ELOG={n:0,seen:{}};
+function logErr(m){try{if(DEMO||!store())return;m=String(m||'').slice(0,400);if(!m||ELOG.seen[m]||ELOG.n>=15)return;ELOG.seen[m]=1;ELOG.n++;
+  api('/rest/v1/rpc/log_client_error',{p_ver:'me-web',p_page:('me:'+(location.hash||'#/home').replace(/^#\/?/,'').split('/')[0]+' '+innerWidth+'x'+innerHeight).slice(0,60),p_msg:m+(navigator.onLine===false?' [offline]':'')}).catch(function(){});}catch(_){}}
+window.addEventListener('error',function(e){if(e&&e.message)logErr('js: '+e.message+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0));});
+window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&String(r.message)==='nologin')return;logErr('promise: '+(r&&r.message||r));});
 function logout(){
   var a=store();clear();
   if(a&&!DEMO)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(function(){});
@@ -3335,7 +3346,11 @@ function BookView(el,src){
 /* 2026-12-21 율미 결정(칠판 시안 2): 강의와 교재를 한 화면에. 위 밝은 칠판에 영상·교재, 컴퓨터에서는 나란히 */
 var BD={id:null,v:'v'};
 var bookTok=0;
-function bookBuf(L,smp){return (smp?fetch('/_me/free/LH-sample.pdf'):api('/storage/v1/object/sign/textbooks/'+L.pdf.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));})).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();});}
+/* 2026-12-25 출시 점검 P1-8: 교재 받는 동안 '교재 여는 중 · 45% · 2.0MB' 보여 줘요 */
+function bufProg(r,cb){if(!r.ok)throw new Error('http '+r.status);var tot=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!tot)return r.arrayBuffer();
+  var rd=r.body.getReader(),got=0,parts=[];return (function pump(){return rd.read().then(function(x){if(x.done){var u=new Uint8Array(got),o=0;parts.forEach(function(p){u.set(p,o);o+=p.length;});return u.buffer;}parts.push(x.value);got+=x.value.length;try{cb(got,tot);}catch(_){}return pump();});})();}
+function pdfWait(el){return function(g,tt){if(!el)return;var b=el.querySelector('.pdfw');if(!b){el.innerHTML='<p class="bkmsg pdfw"></p>';b=el.querySelector('.pdfw');}b.textContent=(lang==='ko'?'교재 여는 중 · ':'Abriendo el material · ')+Math.round(g/tt*100)+'% · '+(tt/1048576).toFixed(1)+'MB';};}
+function bookBuf(L,smp,el){return (smp?fetch('/_me/free/LH-sample.pdf'):api('/storage/v1/object/sign/textbooks/'+L.pdf.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));})).then(function(r){return bufProg(r,pdfWait(el));});}
 function mountBook(L){
   var el=document.getElementById('bkpane');if(!el)return;var tok=++bookTok;
   if(!L.open){el.innerHTML='<p class="bkmsg">'+t('locked')+'</p>';return;}
@@ -3343,11 +3358,11 @@ function mountBook(L){
   /* 2026-12-24 율미 결정: 결제 전에는 씨앗 교재 맛보기 6쪽만(공개 파일 _me/free/LH-sample.pdf). 전체 교재는 서버가 결제한 학생에게만 줘요 */
   var smp=!isPaid()&&L.level==='LH';
   if(DEMO&&!smp){el.innerHTML='<p class="bkmsg">'+(lang==='ko'?'미리보기에서는 교재가 열리지 않아요':'En la vista previa el material no se abre')+'</p>';return;}
-  Promise.all([bookBuf(L,smp),pdfjs()])
+  el.innerHTML='<p class="bkmsg pdfw">'+(lang==='ko'?'교재 여는 중…':'Abriendo el material…')+'</p>';Promise.all([bookBuf(L,smp,el),pdfjs()])
    .then(function(a){if(tok!==bookTok)return;return a[1].getDocument({data:new Uint8Array(a[0])}).promise.then(function(doc){
      if(tok!==bookTok)return;BookView(el,pdfSrc(doc));
      if(smp){var ko=lang==='ko';el.insertAdjacentHTML('beforeend','<div class="bksmp">'+lvIcon('LH','')+'<div><b>'+(ko?'맛보기는 6쪽까지예요':'La muestra llega hasta la página 6')+'</b><small>'+(ko?'씨앗을 결제하면 교재 전체(43쪽)와 따라 쓰기 과제가 열려요':'Con Semilla se abre el material completo (43 páginas) y las tareas')+'</small></div><a class="pill" href="#/billing">'+(ko?'씨앗 보기':'Ver Semilla')+'</a></div>');}});})
-   .catch(function(){if(tok===bookTok)el.innerHTML='<p class="bkmsg">'+t('netErr')+'</p>';});
+   .catch(function(e){if(tok!==bookTok)return;logErr('book '+L.id+': '+(e&&e.message||e));el.innerHTML='<p class="bkmsg msgerr">'+t('netErr')+' <button class="lk" data-act="bkretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></p>';});
 }
 /* 2026-12-21 율미 결정(카드 시안 1): 강의·교재 = 2×2 카드 → 누르면 강의실. 강의/교재를 따로 켜고 끔 */
 var RM={m:'vb'};
@@ -3469,6 +3484,7 @@ function dkSync(){[].forEach.call(document.querySelectorAll('#desk [data-dw]'),f
 function dkLayout(kind,anim){
   var d=document.getElementById('desk');if(!d||dkMob())return;var r=d.getBoundingClientRect(),open=['v','b','a','ai'].filter(function(k){return DK.open[k];});if(!open.length)return;
   DK.lay=kind;var top=0,hh=r.height-92,left=0,width=r.width;
+  open=open.filter(function(k){return !!dkW(k);});if(!open.length)return;
   open.forEach(function(k){dkW(k).classList.toggle('anim',!!anim);});
   if(kind==='side'){var main=open.indexOf('v')>-1?'v':open[0],rest=open.filter(function(k){return k!==main;});
     if(!rest.length)dkPlace(dkW(main),left,top,width,hh);
@@ -3685,10 +3701,11 @@ function pgExt(p){var n=p.level==='LH'?3:5,d=daysTo(p.ends_at),D=PAYC.d;
 function pgPass(p){var c=PASSBG[p.level]||PASSBG.LH,k=BMRC[p.level]||BMRC.LH,d=daysTo(p.ends_at),inf=d>365;
   var dt=function(iso){var x=new Date(iso);return x.getFullYear()+'.'+('0'+(x.getMonth()+1)).slice(-2)+'.'+('0'+x.getDate()).slice(-2);};
   return '<section class="pgpass" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+');color:'+k.ink+'"><div class="pgp1"><div><small class="pgk">'+lc('이용권','Tu acceso')+'</small>'+
-    '<span class="pgn">'+lvIcon(p.level,'pgi')+'<b>'+esc(lvName(p.level))+'</b></span><small class="pgd">'+(inf?lc('기간 없음','Sin fecha de fin'):dt(p.starts_at)+' ~ '+dt(p.ends_at))+'</small></div>'+
+    '<span class="pgn">'+lvIcon(p.level,'pgi')+'<b>'+esc(lvName(p.level))+'</b></span><small class="pgd">'+(inf?lc('기간 없음','Sin fecha de fin'):dt(p.starts_at)+' ~ '+dt(p.ends_at)+' '+new Date(p.ends_at).toLocaleTimeString(lang==='ko'?'ko-KR':'es',{hour:'numeric',minute:'2-digit'})+lc('까지',' h'))+'</small></div>'+
     (inf?'':'<div class="pgdl"><b>'+d+'</b><small>'+lc('일 남았어요',d===1?'día más':'días más')+'</small></div>')+'</div>'+
     '<div class="pgp2">'+pgExt(p)+'</div></section>';}
-function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">…</p>';
+function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역을 불러오는 중…','Cargando tus pagos…')+'</p>';
+  if(D.err)return '<p class="sm msgerr">'+lc('결제 내역을 지금 불러오지 못했어요. 결제는 그대로 안전해요.','Ahora no pudimos cargar tus pagos. Tus pagos están a salvo.')+' <button class="lk" data-act="pgretry">'+t('retry')+'</button></p>';
   var a=(D.buys||[]).concat(D.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="sm">'+lc('아직 결제 내역이 없어요','Aún no hay pagos')+'</p>';
   return '<ul class="pgl">'+a.map(function(p){
@@ -3843,6 +3860,7 @@ function vAdOps(){
       return '<li><b>'+esc(i.name||'학생')+'</b><span>'+adDate(i.at)+(i.why?' · '+esc(OPSWHY[i.why]||i.why):'')+(i.env==='sandbox'?' · 테스트':'')+'</span>'+
         '<button data-act="opsfix" data-txn="'+esc(i.txn)+'" data-do="'+(x.key==='pay_open'?'grant':'revoke')+'"'+(f==='busy'?' disabled':'')+'>'+(f==='busy'?'확인 중…':x.key==='pay_open'?'수강권 복구':'수강권 회수')+'</button></li>';}).join('')+'</ul>';
     if(x.key==='no_video')it='';
+    if(x.key==='web_errors')it='<ul class="ops-it">'+(x.items||[]).map(function(i){return '<li><b>'+i.n+'번 · '+i.u+'명</b><span>'+esc(i.msg)+'</span></li>';}).join('')+'</ul>';
     return '<li><i class="ops-dot '+x.lv+'"></i><div><p>'+esc(x.text)+'</p><p>'+esc(x.todo)+'</p>'+it+'</div></li>';}).join('')+'</ul>';
   if((d.ending||[]).length)h+='<h2 class="adh">3일 안에 끝나는 학생</h2><ul class="adg">'+d.ending.map(function(e){return '<li><span>'+adDate(e.ends_at)+'</span>'+esc(e.name||'학생')+' · '+lvName(e.level)+'<small>학생 화면에 무료 연장 안내가 떠요</small></li>';}).join('')+'</ul>';
   h+='<h2 class="adh">결제 번호로 직접 확인</h2><p class="sm" style="margin:0">학생이 "결제했는데 안 열려요"라고 하면, Paddle 영수증의 결제 번호(txn_로 시작)를 넣고 확인을 눌러요. 확인은 아무것도 바꾸지 않아요.</p>'+
@@ -3857,7 +3875,7 @@ var OPSFLOW=[
  {k:'tour',t:'둘러보기',s:'무료 씨앗 1강 · 교재 6쪽',w:'자동'},
  {k:'pay',t:'결제',s:'Paddle 결제 → 결제 알림',w:'자동',keys:['webhook_quiet']},
  {k:'open',t:'강의 열림',s:'결제 확인되면 레벨이 열려요',w:'자동 · 막히면 복구 버튼',keys:['pay_open']},
- {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video']},
+ {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video','web_errors']},
  {k:'track',t:'진도 기록',s:'본 시간 · 진도 · 재생 기기',w:'자동'},
  {k:'refund',t:'14일 환불',s:'본 시간 50분 이하면 전액',w:'Paddle · 막히면 회수 버튼',keys:['refund_open','refund_over']},
  {k:'end',t:'기간 끝',s:'7일 전 무료 연장 · 3일 전 안내',w:'자동',keys:['ending']},
@@ -4157,7 +4175,7 @@ function myUid(){try{var a=store();var b=a.at.split('.')[1].replace(/-/g,'+').re
 function buyMsg(l,html){var m=document.getElementById('buy-'+l);if(m){m.hidden=false;m.innerHTML=html;m.scrollIntoView({block:'nearest',behavior:'smooth'});}}
 function buy(l){
   if(PAY.busy)return;
-  if(!canBuy(l)){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
+  if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
   payCfg().then(function(c){
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
     if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
@@ -4183,9 +4201,16 @@ function payWatch(l){
   })();
 }
 function legal(){return '<p class="sm" style="margin-top:18px"><a class="lk" href="/privacy'+(lang==='es'?'#es':'')+'">'+t('legal')+'</a> · <a class="lk" href="/terms'+(lang==='es'?'#es':'')+'">'+t('terms')+'</a></p>';}
-function vLogin(err){
+/* 2026-12-25 출시 점검 P0-1: 인스타 · 틱톡 · 페북 앱 안 브라우저는 구글이 로그인을 막아요(403 disallowed_useragent). 먼저 Chrome · Safari로 열도록 안내 */
+var INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|KAKAOTALK|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|; wv\)/i.test(navigator.userAgent),IOSD=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function inappBox(){var ko=lang==='ko',u=location.origin+'/me?go=google',it='intent://'+location.host+'/me?go=google#Intent;scheme=https;package=com.android.chrome;end';
+  return '<div class="inapp"><b>'+(ko?'이 앱 안에서는 구글 로그인이 막혀요':'Google no deja iniciar sesión dentro de esta app')+'</b><p>'+(ko?'인스타그램 · 틱톡 · 페이스북 안의 화면에서는 구글이 로그인을 허락하지 않아요. '+(IOSD?'Safari':'Chrome')+'에서 열면 바로 돼요.':'Instagram, TikTok y Facebook abren las páginas dentro de su app, y ahí Google no permite entrar. En '+(IOSD?'Safari':'Chrome')+' funciona al instante.')+'</p>'+
+   (IOSD?'<ol><li>'+(ko?'오른쪽 위(또는 아래) <b>···</b> 를 눌러요':'Toca <b>···</b> arriba (o abajo) a la derecha')+'</li><li>'+(ko?'<b>외부 브라우저에서 열기</b>를 골라요':'Elige <b>Abrir en el navegador</b>')+'</li></ol>':'<a class="pill inopen" href="'+it+'">'+(ko?'Chrome에서 열기':'Abrir en Chrome')+'</a>')+
+   '<button class="lk" data-act="cplink" data-u="'+esc(u)+'">'+(ko?'주소 복사하기':'Copiar el enlace')+'</button><button class="lk inany" data-act="login">'+(ko?'그래도 여기서 해 보기':'Intentar aquí de todos modos')+'</button></div>';}
+function vLogin(err,expired){
   document.title='Coreana Yoolmi';
-  return '<div class="login"><div class="card"><h1 class="hand">'+t('loginT')+'</h1><p>'+t('loginP')+'</p><button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>'+t('google')+'</button>'+(err?'<div class="err">'+esc(err)+'</div>':'')+'<a class="back" href="'+(lang==='ko'?'/ko':'/')+'">'+t('backHome')+'</a>'+legal()+'</div></div>';
+  if(INAPP&&!err)return '<div class="login"><div class="card"><h1 class="hand">'+t('loginT')+'</h1>'+inappBox()+'<a class="back" href="'+(lang==='ko'?'/ko':'/')+'">'+t('backHome')+'</a>'+legal()+'</div></div>';
+  return '<div class="login"><div class="card"><h1 class="hand">'+t('loginT')+'</h1>'+(expired?'<p class="lgexp">'+(lang==='ko'?'로그인 시간이 끝났어요. 다시 로그인해 주세요. 진도와 결제는 그대로 있어요.':'Tu sesión terminó. Vuelve a entrar; tu avance y tus pagos siguen ahí.')+'</p>':'')+'<p>'+t('loginP')+'</p><button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>'+t('google')+'</button>'+(err?'<div class="err">'+esc(err)+'</div>':'')+'<a class="back" href="'+(lang==='ko'?'/ko':'/')+'">'+t('backHome')+'</a>'+legal()+'</div></div>';
 }
 
 /* ---------- player ---------- */
@@ -4202,12 +4227,13 @@ function devId(){try{var k=localStorage.getItem('yl_dev');if(!k){k=(crypto.rando
 function mountPlayer(L){
   var box=document.getElementById('player');if(!box)return;
   rpc('web_play_v2',{p_lesson:L.id,p_device:devId()}).then(function(r){
+    if(r&&r.why==='setup'){logErr('play setup '+L.id);box.innerHTML='<div class="msg">'+(lang==='ko'?'지금 영상을 열 수 없어요. 율미에게 자동으로 알렸어요. 잠시 뒤 다시 와 주세요.':'Ahora no podemos abrir el video. Ya avisamos a Yoolmi. Vuelve en un rato.')+' <button class="lk" data-act="plretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></div>';return;}
     if(!r||!r.ok){box.innerHTML=cover(L,true)+'<div class="msg">'+(r&&r.why==='locked'?'':img('tosuni-music','','pm'))+esc(r&&r.why==='locked'?t('lockedMsg',{l:lvName(L.level)}):t('playSoon'))+'</div>';return;}
     var f=document.createElement('iframe');
     f.src=r.url;f.allow='accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen';f.allowFullscreen=true;f.title=title(L);
     box.innerHTML='';box.appendChild(f);
     hookProgress(f,L);
-  }).catch(function(){box.innerHTML='<div class="msg">'+t('netErr')+'</div>';});
+  }).catch(function(){box.innerHTML='<div class="msg msgerr">'+t('netErr')+' <button class="lk" data-act="plretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></div>';});
 }
 function hookProgress(f,L){
   curPlay={id:L.id};
@@ -4246,9 +4272,10 @@ function openPdf(path,back){
   PV={el:el,back:back};document.addEventListener('keydown',pdfKey);
   el.querySelector('#pvx').onclick=closePdf;el.querySelector('#pvx').focus();
   var box=el.querySelector('#pvpages');
-  var bytes=DEMO?fetch(window.__ylDemoPdf||'').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}):
+  box.innerHTML='<p class="pvmsg pdfw">'+(lang==='ko'?'교재 여는 중…':'Abriendo el material…')+'</p>';var pw=pdfWait(box);
+  var bytes=DEMO?fetch(window.__ylDemoPdf||'').then(function(r){return bufProg(r,pw);}):
     api('/storage/v1/object/sign/textbooks/'+path.split('/').map(encodeURIComponent).join('/'),{expiresIn:900})
-     .then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();});
+     .then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));}).then(function(r){return bufProg(r,pw);});
   Promise.all([bytes,pdfjs()]).then(function(a){
     if(!PV||PV.el!==el)return;
     var buf=a[0],lib=a[1];
@@ -4259,7 +4286,7 @@ function openPdf(path,back){
       el.querySelector('#pvn').textContent=doc.numPages+(lang==='ko'?'쪽':' pág.');
       box.classList.add('bvbox');BookView(box,pdfSrc(doc));var bp=el.querySelector('#pvpr');bp.disabled=false;bp.onclick=function(){printPdf(doc);};
     });
-  }).catch(function(){if(PV&&PV.el===el)box.innerHTML='<p class="pvmsg">'+t('netErr')+'</p>';});
+  }).catch(function(e){logErr('pdf '+path+': '+(e&&e.message||e));if(PV&&PV.el===el)box.innerHTML='<p class="pvmsg">'+t('netErr')+'</p>';});
 }
 /* 인쇄: 페이지를 인쇄용 해상도로 그려서 브라우저 인쇄 창을 연다 (휴대폰 크롬도 됨) */
 function printPdf(doc){
@@ -4489,7 +4516,7 @@ function chAns(k){
    appvid:['강의와 교재는 여기 학생 공간에서, 매일 연습은 앱에서 해요.','Las clases y el material están aquí; la práctica diaria, en la app.'],
    video:(m.length?['와이파이를 확인하고 새로고침해 봐요. 그래도 안 되면 크롬이나 사파리 최신 버전으로 열어 주세요.','Revisa tu wifi y recarga. Si sigue igual, abre en Chrome o Safari actualizados.']
      :['지금은 열린 레벨이 없어서 무료 1강만 볼 수 있어요.','Ahora solo puedes ver la clase 1 gratis, porque no tienes un nivel abierto.']),
-   pdf:['‘강의 · 교재’에서 강의마다 ‘교재 열기’를 누르면 돼요. 인쇄도 돼요.','En “Clases y material”, cada clase tiene “Abrir”. También puedes imprimirlo.'],
+   pdf:['‘내 수업’에서 강의에 들어가면 ‘교재’ 창이 열려요. 인쇄는 ‘인쇄하기’를 눌러요.','En “Mi clase”, entra a la clase y se abre la ventana “Material”. Para imprimir, toca “Imprimir”.'],
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],
    cert:['레벨 시험이나 면담에 합격하면 학생 공간에 수료증이 생겨요.','Al aprobar el examen o la charla, tu certificado aparece en tu espacio.'],
    acct:['결제와 기록은 계정마다 따로예요. 로그아웃하고 결제한 계정으로 다시 들어와 주세요.','Los pagos y el progreso van por cuenta. Cierra sesión y entra con la cuenta con la que pagaste.'],
@@ -4602,7 +4629,7 @@ function chSplit(h){if(h.replace(/<[^>]+>/g,'').length<150)return [h,''];var m=h
 var CHTI=['pay','level','bug','video'];
 var CHTECH={bug:1,webbug:1,sound:1,video:1,lost:1,install:1};
 function chTech(k){return CHTECH[k]||(k==='pay'&&!mine().length);}
-function chReport(k){var ko=lang==='ko',d=new Date();return waLink(chQ(k),(ko?'[오류 알림] 어떤 화면에서, 무엇을 눌렀을 때 생겼는지 적어 주세요:\n\n':'[Aviso de error] Cuéntame en qué pantalla y qué tocaste:\n\n')+'— '+(ko?'화면':'Pantalla')+': '+innerWidth+'×'+innerHeight+' · '+d.toISOString().slice(0,16).replace('T',' ')+' UTC');}
+function chReport(k){var ko=lang==='ko',d=new Date();return waLink(chQ(k),(ko?'[오류 알림] 어떤 화면에서, 무엇을 눌렀을 때 생겼는지 적어 주세요:\n\n':'[Aviso de error] Cuéntame en qué pantalla y qué tocaste:\n\n')+'— '+(ko?'화면':'Pantalla')+': '+innerWidth+'×'+innerHeight+' · '+d.toLocaleString(ko?'ko-KR':'es',{dateStyle:'short',timeStyle:'short'})+' ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'')+')');}
 function chNext(k){var a=CHQ.filter(function(q){return q[1]===(CH.tp||0);}),i=0;a.forEach(function(q,j){if(q[0]===k)i=j;});var o=[];for(var n=1;n<a.length&&o.length<3;n++)o.push(a[(i+n)%a.length]);return o;}
 function chPick(k){
   /* 채팅 느낌: 내 질문 말풍선 → 율미 '•••' → 미리 써 둔 답. 새 대화를 쌓지 않고 한 번에 한 질문만 보여요 */
@@ -5195,6 +5222,10 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='logout'){navOpen(false);logout();}
   else if(el.dataset.act==='bill'){navOpen(false);if(/^#\/billing/.test(location.hash))route();else location.hash='#/billing';}
   else if(el.dataset.act==='pgt'){PG.tab=el.dataset.t||'pay';route();}
+  else if(el.dataset.act==='cplink'){var u=el.dataset.u;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast(lang==='ko'?'주소를 복사했어요. Chrome이나 Safari에 붙여 넣어요.':'Enlace copiado. Pégalo en Chrome o Safari.');}).catch(function(){prompt('',u);});}
+  else if(el.dataset.act==='pgretry'){PAYC.ld=0;PAYC.d=null;route();}
+  else if(el.dataset.act==='plretry'){var Lr=byId(el.dataset.id);if(Lr){var bx=document.getElementById('player');if(bx)bx.innerHTML='<div class="msg">…</div>';mountPlayer(Lr);}}
+  else if(el.dataset.act==='bkretry'){var Lb=byId(el.dataset.id);if(Lb)mountBook(Lb);}
   else if(el.dataset.act==='delopen'){billOpen();BM.del=1;bmDraw();}
   else if(el.dataset.act==='bmx'){billClose();}
   else if(el.dataset.act==='bmgo'){billClose();}
@@ -5229,6 +5260,7 @@ document.addEventListener('submit',function(e){var f=e.target;
   if(f.dataset.adk){e.preventDefault();var n=parseInt(f.n.value,10),note=f.note.value.trim(),uid=f.dataset.adk;if(!n||!note)return;
     rpc('admin_adjust_carrots',{p_user:uid,p_delta:n,p_note:note}).then(function(){toast('당근을 바꿨어요');adLoad();adLog(uid);}).catch(function(){toast(t('netErr'));});}
 });
+window.addEventListener('online',function(){document.querySelectorAll('[data-act=plretry],[data-act=bkretry],[data-act=pgretry]').forEach(function(b){b.click();});});
 window.addEventListener('hashchange',function(){navOpen(false);if(typeof BM!=='undefined'&&BM.open)billClose();});/* 2026-12-25: 다른 화면으로 가면 결제 관리 창도 닫힘 */
 document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]'))navOpen(false);});
 (function(){var sx=null,sy=0,op=false,mob=function(){return window.matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('fsm');};
@@ -5239,10 +5271,13 @@ document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]')
 window.addEventListener('hashchange',function(){var d=document.documentElement;d.classList.add('pgnav');route();clearTimeout(route._t);route._t=setTimeout(function(){d.classList.remove('pgnav');},600);});
 
 function load(){
-  $root.innerHTML='<div class="loading">…</div>';
-  return Promise.all([(DEMO?Promise.resolve(0):rpc('gift_claim').catch(function(){return 0;})).then(function(){return rpc('my_space');}),payCfg()]).then(function(a){var j=a[0];S=j;if(!store()&&!DEMO)return;rpc('is_admin').then(function(a){if(a===true&&S){S.admin=true;route();}}).catch(function(){});rpc('my_app_today').then(function(r){if(S){S.appT=r||{};if(/^#\/?ai/.test(location.hash))route();}}).catch(function(){});rpc('my_level_badges').then(function(r){BADGE=r||{};if(Object.keys(BADGE).length)route();}).catch(function(){});if(!localStorage.getItem(LANGK)&&j.lang&&(j.lang==='ko'||j.lang==='es'))lang=j.lang;route();})
+  $root.innerHTML='<div class="loading boot">…</div>';
+  /* 2026-12-25 출시 점검 P1-5: 3초 넘으면 '느려요' 안내, 12초 넘으면 다시 시도 */
+  setTimeout(function(){var b=$root.querySelector('.loading.boot');if(b)b.innerHTML='<span class="bt1">…</span><small>'+(lang==='ko'?'연결이 느려요. 조금만 기다려 주세요.':'La conexión está lenta. Espera un momento.')+'</small>';},3000);
+  setTimeout(function(){var b=$root.querySelector('.loading.boot');if(b)b.insertAdjacentHTML('beforeend','<button class="pill" onclick="location.reload()">'+t('retry')+'</button>');},12000);
+  BOOTED=false;return Promise.all([(DEMO?Promise.resolve(0):rpc('gift_claim').catch(function(){return 0;})).then(function(){return rpc('my_space');}),payCfg()]).then(function(a){var j=a[0];S=j;BOOTED=true;if(!store()&&!DEMO)return;rpc('is_admin').then(function(a){if(a===true&&S){S.admin=true;route();}}).catch(function(){});rpc('my_app_today').then(function(r){if(S){S.appT=r||{};if(/^#\/?ai/.test(location.hash))route();}}).catch(function(){});rpc('my_level_badges').then(function(r){BADGE=r||{};if(Object.keys(BADGE).length)route();}).catch(function(){});if(!localStorage.getItem(LANGK)&&j.lang&&(j.lang==='ko'||j.lang==='es'))lang=j.lang;route();})
    .catch(function(e){
-     if(String(e.message)==='nologin'){clear();$root.innerHTML=vLogin();return;}
+     if(String(e.message)==='nologin'){var had=!!store();clear();$root.innerHTML=vLogin(null,had);return;}
      $root.innerHTML='<div class="login"><div class="card"><p>'+t('netErr')+'</p><button class="pill" onclick="location.reload()">'+t('retry')+'</button></div></div>';
    });
 }
@@ -5438,7 +5473,7 @@ function boot(){
   if(h&&h.error){$root.innerHTML=vLogin(t('loginErr'));return;}
   if(h)save(h);
   if(DEMO||store())load();
-  else if(/[?&]go=google/.test(location.search))login();
+  else if(/[?&]go=google/.test(location.search)&&!INAPP)login();
   else $root.innerHTML=vLogin();
 }
 boot();
