@@ -295,6 +295,26 @@ for h in sorted(refs):
     headers.append(f'/_blob/{h}\n  Content-Type: {mime}\n  Cache-Control: public, max-age=31536000, immutable\n')
 if lost:
     sys.exit('그림 파일을 못 찾음(캔버스 에셋에서 받아 blobs/에 넣고, blob_sha.json에 추가): ' + ', '.join(lost))
+# 2026-12-24: 율미 인사 영상(17MB)이 페이지 묶음 안에 통째로 들어가 첫 화면이 26MB가 되던 문제.
+# 영상은 묶음에서 빼서 /_blob/<id> 파일로 따로 두고, 페이지는 그 주소로 불러요(재생할 때만 받음, 첫 화면은 가벼움).
+_id_by_sha = {v: k for k, v in BLOB_SHA.items()}
+for _n in ['Main', 'DetailKoH']:
+    _f = os.path.join(OUT, f'{_n}.dc.html'); _s = open(_f, encoding='utf-8').read()
+    _a, _b = block(_s, '__bundler/manifest'); _m = json.loads(_s[_a:_b]); _moved = 0
+    for _u, _v in list(_m.items()):
+        if not _v['mime'].startswith('video/'): continue
+        _d = unpack(_v); _h = _id_by_sha.get(hashlib.sha256(_d).hexdigest())
+        if not _h: continue
+        open(os.path.join(OUT, '_blob', _h), 'wb').write(_d)
+        if not any(x.startswith(f'/_blob/{_h}\n') for x in headers):
+            headers.append(f'/_blob/{_h}\n  Content-Type: {_v["mime"]}\n  Cache-Control: public, max-age=31536000, immutable\n')
+        del _m[_u]; _moved += 1
+        _s = _s[:_a] + json.dumps(_m) + _s[_b:]
+        _s = _s.replace(_u, f'/_blob/{_h}')
+        _a, _b = block(_s, '__bundler/manifest'); _m = json.loads(_s[_a:_b])
+    if _moved:
+        open(_f, 'w', encoding='utf-8').write(_s)
+        if _n == 'Main': open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(_s)
 open(os.path.join(OUT, '_headers'), 'w').write(
     '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n'
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n'
