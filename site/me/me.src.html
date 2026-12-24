@@ -679,7 +679,7 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .ofb-a{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}.ofb-a h3{font-size:14px;margin:0 0 6px}.ofb-a h3 small{display:inline;margin-left:6px;font-weight:400;color:var(--mute);font-size:12px}.ofb-a ol{margin:0;padding-left:20px;font-size:13px;line-height:1.6}.ofb-a li{padding:3px 0}.ofb-a li small{display:block;color:var(--mute);font-size:11px}
 @media (max-width:760px){.ofb-g{grid-template-columns:1fr}.ofb-c,.ofb-c:first-child{border-left:0;border-top:1px solid var(--line);padding:12px 0}.ofb-m{flex-wrap:wrap}.ofb-m span{flex-basis:100%;order:3}}
 
-.aiw{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 40%,#fff 0,var(--a1) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a2) 60%,transparent)}.aiw .aiwi{width:76%;height:76%;object-fit:contain;display:block}
+.aiw{position:relative;touch-action:pan-y;cursor:grab;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 40%,#fff 0,var(--a1) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a2) 60%,transparent)}.aiw .aiwi{width:76%;height:76%;object-fit:contain;display:block}
 .aitint{background:var(--abg)!important}
 
 /* 2026-12-25 율미: 휴대폰은 아래로 내리면 위 메뉴 줄이 숨고, 조금이라도 올리면 다시 나와요 */
@@ -697,7 +697,7 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
   opacity:0;transform:translateY(14px);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s}
 .ob1.ready .obo-i{opacity:1;transform:none}
 .ob1.ready .obo-i:nth-child(2){transition-delay:.06s}.ob1.ready .obo-i:nth-child(3){transition-delay:.12s}.ob1.ready .obo-i:nth-child(4){transition-delay:.18s}
-.obo-i .ax-orb{width:112px;height:112px;margin:0 0 6px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.obo-i .ax-orb{touch-action:pan-y;width:112px;height:112px;margin:0 0 6px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .obo-i .ax-orb .ax-ring{opacity:0;transition:opacity .4s}
 .obo-i:hover .ax-orb{transform:translateY(-4px) rotate(-3deg)}
 .obo-i:hover .ax-orb .ax-ring{opacity:.7}
@@ -2726,7 +2726,8 @@ try{window.YLAIM=YLAIM;}catch(e){}
 
 /* 2026-12-25 율미: AI 구슬 360도 돌리기 — 찌그러지지 않는 진짜 구슬처럼. 끄는 동안은 캔버스가 그림을 공 표면에 감아 세로축으로 굴려요(앞면 = 원래 그림, 뒷면 = 같은 그림). 멈추면 원래 그림으로 돌아가요 */
 (function(){var D=null,raf=0;
-  function el(e){if(!e.target.closest)return null;var o=e.target.closest('.ax-orb.big');if(o)return o;var w=e.target.closest('.ax-orbw');return w?w.querySelector('.ax-orb.big'):null;}
+  /* 12/25 율미: 큰 구슬뿐 아니라 AI가 나오는 곳(처음 고르기 구슬 · 홈 · 내 수업 · 강의실 작은 얼굴) 모두 끌면 굴러요 */
+  function el(e){if(!e.target.closest)return null;var o=e.target.closest('.ax-orb.big,.obo-i .ax-orb,.aiw');if(o)return o;var w=e.target.closest('.ax-orbw');return w?w.querySelector('.ax-orb.big'):null;}
   function red(){try{return matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(x){return false;}}
   function light(o,deg,rx){var sn=Math.sin(deg*Math.PI/180);o.style.setProperty('--hx',(50-sn*28)+'%');o.style.setProperty('--hy',(42+(rx||0))+'%');}
   function sph(o){if(o._sp)return o._sp;var im=o.querySelector('img');if(!im||!im.complete||!im.naturalWidth)return null;
@@ -2750,12 +2751,12 @@ try{window.YLAIM=YLAIM;}catch(e){}
     sp.cx.putImageData(sp.out,0,0);}
   function on(o,v){var sp=sph(o);if(!sp)return null;sp.cv.style.display=v?'block':'none';sp.im.style.visibility=v?'hidden':'';return sp;}
   document.addEventListener('pointermove',function(e){if(red())return;
-    if(D){var dx=e.clientX-D.x;D.v=dx-D.lx;D.lx=dx;D.ry=D.ry0+dx*0.9;if(D.sp)draw(D.sp,D.ry);light(D.o,D.ry);return;}
+    if(D){var dx=e.clientX-D.x;if(Math.abs(dx)>5)D.mv=1;D.v=dx-D.lx;D.lx=dx;D.ry=D.ry0+dx*(D.o.classList.contains('big')?0.9:2.2);if(D.sp)draw(D.sp,D.ry);light(D.o,D.ry);return;}
     var o=el(e);if(!o||e.pointerType!=='mouse')return;var r=o.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;light(o,px*40,py*16);});
   document.addEventListener('mouseout',function(e){var o=el(e);if(o&&!D&&!o.contains(e.relatedTarget))light(o,0,0);});
   document.addEventListener('pointerdown',function(e){var o=el(e);if(!o||red())return;cancelAnimationFrame(raf);o.classList.add('drag');
     D={o:o,x:e.clientX,lx:0,v:0,ry0:0,ry:0,sp:on(o,true)};if(D.sp)draw(D.sp,0);try{o.setPointerCapture(e.pointerId);}catch(x){}});
-  function up(){if(!D)return;var o=D.o,sp=D.sp,ry=D.ry,v=D.v*0.9,dir=ry>=0?1:-1;o.classList.remove('drag');o.classList.add('spin');D=null;
+  function up(){if(!D)return;var o=D.o,sp=D.sp,ry=D.ry,v=D.v*0.9,dir=ry>=0?1:-1;if(D.mv){var kill=function(ev){ev.preventDefault();ev.stopPropagation();document.removeEventListener('click',kill,true);};document.addEventListener('click',kill,true);setTimeout(function(){document.removeEventListener('click',kill,true);},400);}o.classList.remove('drag');o.classList.add('spin');D=null;
     var fin=function(){var m=((ry%360)+360)%360,t=(m<20||m>340)?Math.round(ry/360)*360:(dir>0?Math.ceil(ry/360):Math.floor(ry/360))*360,f=ry,t0=performance.now(),dur=Math.min(900,Math.abs(t-f)*4+200);
       var ease=function(n){var k=Math.min(1,(n-t0)/dur),e2=1-Math.pow(1-k,3),a=f+(t-f)*e2;if(sp)draw(sp,a);light(o,a);if(k<1)raf=requestAnimationFrame(ease);else{o.classList.remove('spin');on(o,false);light(o,0);}};raf=requestAnimationFrame(ease);};
     var step=function(){v*=0.95;ry+=v;if(sp)draw(sp,ry);light(o,ry);if(Math.abs(v)>0.6)raf=requestAnimationFrame(step);else fin();};raf=requestAnimationFrame(step);}
