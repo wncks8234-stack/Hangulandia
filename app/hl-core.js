@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261224.2346-d719800', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261225.1352-f3ab24f', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -229,7 +229,7 @@
       var mine = LS.getItem('hl-sync-uid') === user.id;
       var ts = LS.getItem('hl-sync-ts') || '', sts = r.state_ts || '';
       var changed = false;
-      if (!mine) {
+      if (!mine) { LS.removeItem('hl-sync-op');
         if (r.state) { applyState(r.state); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); setCafe(typeof r.cafe_coins === 'number' ? r.cafe_coins : (cafeNow() || 0), 0); changed = true; }
         else { setBase({}); LS.removeItem('hl-sync-ts'); LS.setItem('hl-sync-coins', '0'); LS.setItem('hl-sync-cafe', '0'); }   /* first sign-in: this phone's record (and carrots) go up once */
         LS.setItem('hl-sync-uid', user.id);
@@ -240,11 +240,11 @@
         if (getBase() == null) setBase({});
         if (sts && sts !== ts) {
           var d = diff();
-          if (d.n || coinsNow() !== coinsBase() || cafeDelta()) return push(true).then(function () { return afterPull(r, false); });   /* both phones changed: let the server merge */
+          if (d.n || coinsNow() !== coinsBase() || cafeDelta() || getOp()) return push(true).then(function () { return afterPull(r, false); });   /* both phones changed: let the server merge */
           applyState(r.state || {}, true); setBase(strip(r.state || {})); LS.setItem('hl-sync-ts', sts); changed = true; LS.setItem('hl-sync-cafe', String(cafeNow() || 0));
         }
-        if (coinsNow() === coinsBase() && typeof r.carrots === 'number' && r.carrots !== coinsNow()) { setCoins(r.carrots, 0); changed = true; }
-        if (!cafeDelta() && typeof r.cafe_coins === 'number' && r.cafe_coins !== cafeNow()) { if (setCafe(r.cafe_coins, 0)) { setBase(Object.assign(getBase() || {}, { 'yoolmi-cafe': LS.getItem('yoolmi-cafe') })); changed = true; } }
+        if (!getOp() && coinsNow() === coinsBase() && typeof r.carrots === 'number' && r.carrots !== coinsNow()) { setCoins(r.carrots, 0); changed = true; }
+        if (!getOp() && !cafeDelta() && typeof r.cafe_coins === 'number' && r.cafe_coins !== cafeNow()) { if (setCafe(r.cafe_coins, 0)) { setBase(Object.assign(getBase() || {}, { 'yoolmi-cafe': LS.getItem('yoolmi-cafe') })); changed = true; } }
       }
       return afterPull(r, changed);
     });
@@ -262,7 +262,7 @@
     if (expiredLong(r) && ((r.state && Object.keys(r.state).length) || r.carrots > 0 || r.cafe_coins > 0)) {
       return sb.rpc('expire_my_progress').then(function (res) {
         var x = (res && res.data) || {};
-        if (x.ok) { applyState({}); setBase({}); LS.removeItem('hl-sync-ts'); setCoins(0, 0); setCafe(0, 0); LS.setItem('yoolmi-acct-expired', '1'); r = Object.assign({}, r, { state: {}, carrots: 0, cafe_coins: 0 }); changed = true; }
+        if (x.ok) { applyState({}); setBase({}); LS.removeItem('hl-sync-ts'); LS.removeItem('hl-sync-op'); setCoins(0, 0); setCafe(0, 0); LS.setItem('yoolmi-acct-expired', '1'); r = Object.assign({}, r, { state: {}, carrots: 0, cafe_coins: 0 }); changed = true; }
         return afterPull2(r, changed);
       }, function () { return afterPull2(r, changed); });
     }
@@ -274,23 +274,29 @@
       changed = true;
     }
     if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
+    try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
     if (applyClass(r)) changed = true;
     if (changed && frameShown()) reloadFrame();
     flushErr();
   }
+  /* 2026-12-25: 저장은 됐는데 답이 끊기면 같은 저장을 다시 보냄 → 당근 · 코인이 두 번 계산되던 것. 답을 받을 때까지 번호와 바뀐 양을 기억했다가 똑같이 다시 보냄(save_state_v5가 같은 번호는 한 번만 셈) */
+  function getOp() { try { var o = JSON.parse(LS.getItem('hl-sync-op') || 'null'); return o && user && o.u === user.id ? o : null; } catch (e) { return null; } }
   function push(force) {
     if (!sb || !user) return Promise.resolve();
     if (pushing) return pushing;
     if (LS.getItem('hl-sync-uid') !== user.id) return Promise.resolve();
     var d = diff(), cn = coinsNow(), cb = coinsBase(); if (cb == null) cb = cn; var cfn = cafeNow(), cfd = cafeDelta();
-    if (!d.n && cn === cb && !cfd && !force) return Promise.resolve();
+    if (!d.n && cn === cb && !cfd && !force && !getOp()) return Promise.resolve();
     clearTimeout(dirtyT); dirtyT = 0;
-    pushing = sb.rpc('save_state_v4', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: cn - cb, p_cafe_delta: cfd, p_client_ver: HL.ver }).then(function (res) {
+    var op = getOp(); if (!op) { op = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), dc: cn - cb, dk: cfd, u: user.id }; try { LS.setItem('hl-sync-op', JSON.stringify(op)); } catch (e) {} }
+    var sentC = cb + op.dc, sentK = cafeBase() == null ? cfn : cafeBase() + op.dk;
+    pushing = sb.rpc('save_state_v5', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: op.dc, p_cafe_delta: op.dk, p_client_ver: HL.ver, p_op: op.id }).then(function (res) {
       pushing = null;
-      if (res.error) { report('save_state_v4: ' + res.error.message, 'core'); retryLater(res.error); return; }
-      retryN = 0;
+      if (res.error) { report('save_state_v5: ' + res.error.message, 'core'); retryLater(res.error); return; }
+      retryN = 0; LS.removeItem('hl-sync-op');
       var r = res.data || {};
-      var cafeDuring = (cafeNow() == null || cfn == null) ? 0 : cafeNow() - cfn;   /* coins this phone earned/spent while we were saving */
+      var cafeDuring = (cafeNow() == null || sentK == null) ? 0 : cafeNow() - sentK;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};
       Object.keys(d.set).forEach(function (k) { base[k] = d.set[k]; });
       d.del.forEach(function (k) { delete base[k]; });
@@ -306,9 +312,10 @@
       }
       setBase(base);
       if (r.state_at) LS.setItem('hl-sync-ts', r.state_at);
-      if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - cn);
+      if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - sentC);
       if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
       if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+      if (coinsNow() !== coinsBase() || cafeDelta()) soon();
     }, function (e) { pushing = null; retryLater(e); });
     return pushing;
   }
@@ -365,7 +372,7 @@
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
     signOut: function () {
-      var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
+      var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
       if (!sb) { fin(); return Promise.resolve(); }
       push(true);
       return sb.auth.signOut().then(fin, fin);
@@ -383,7 +390,7 @@
       return sb.rpc('reset_my_app_data').then(function (res) {
         if (res.error) throw res.error;
         var kp = {}; ['yoolmi-auth', 'yoolmi-paid', 'yoolmi-lang'].forEach(function (k) { kp[k] = LS.getItem(k); });  /* 로그인 · 이용권 표시는 남김(전엔 지워져 다시 로그인 화면이 나올 수 있었음) */
-        applyState({}); ['hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); });
+        applyState({}); ['hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); });
         Object.keys(kp).forEach(function (k) { if (kp[k] != null) LS.setItem(k, kp[k]); });
         return res.data;
       });
@@ -402,7 +409,7 @@
       }).then(function (res) {
         if (res.error) throw res.error;
         return sb.auth.signOut().catch(function () {}).then(function () {
-          applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-coins', 'yoolmi-auth'].forEach(function (k) { LS.removeItem(k); });
+          applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins', 'yoolmi-auth'].forEach(function (k) { LS.removeItem(k); });
           location.replace(location.pathname);
         });
       });
