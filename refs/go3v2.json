@@ -1,9 +1,9 @@
 {
  "attach": [
-  "refs/S3-style.jpg",
-  "refs/S3-cafe.jpg"
+  "refs/S3-ep1.jpg",
+  "refs/S3-apron.jpg"
  ],
- "STYLE": " --- Vertical 1024x1536 image. Same picture-book look as the reference images: warm brown hand-drawn outlines, soft pastel colors, gentle shading, cozy light, clean finished illustration. COMPOSITION: keep the top 30% of the picture calm and simple (sky, wall or ceiling) with no character or important object there; put the main subject in the middle, away from the left and right edges; keep the bottom 18% simple. Build depth with a softly blurred foreground plant or object. Every Tosuni has exactly the same rabbit face, ear shape, cheeks and body proportions as in the references. Straight objects are straight. Absolutely no text, letters, numbers, speech bubbles, logos or watermark anywhere; signs, books and screens stay blank. RABBIT CHECK: same rabbit as in the approved open-door picture of this chat: tiny pale PINK nose (never brown), simple open smile, head wider than tall, short wide plump ears, plain paws with no paw pads, striped apron with carrot, no hat. Generate the image now.",
+ "STYLE": " --- Vertical 1024x1536 image. Same picture-book look as the reference images: warm brown hand-drawn outlines, soft pastel colors, gentle shading, cozy light, clean finished illustration. COMPOSITION: keep the top 30% of the picture calm and simple (sky, wall or ceiling) with no character or important object there; put the main subject in the middle, away from the left and right edges; keep the bottom 18% simple. No foreground plants or objects. Every Tosuni has exactly the same rabbit face, ear shape, cheeks and body proportions as in the references. Straight objects are straight. Absolutely no text, letters, numbers, speech bubbles, logos or watermark anywhere; signs, books and screens stay blank. SIMPLE: wide quiet background, only a few objects, lots of empty space, like the attached scenes of film 1. RABBIT CHECK: same rabbit as in the approved open-door picture of this chat: round egg-shaped head almost as tall as wide (never flat or wide), two straight upright plump oval ears (never bent), tiny pale pink nose, plain paws, striped apron with carrot, no hat. Generate the image now.",
  "go": [
   [
    "F3a",
