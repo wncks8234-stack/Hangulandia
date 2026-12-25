@@ -1,7 +1,7 @@
 from ep import *
 # 다른 나라들: 자막 아래에 작게, 박자(0.5초)에 하나씩. 한국어 아래 스페인어
-PAIS=[[('페루','Perú'),('칠레','Chile'),('에콰도르','Ecuador')],[('베네수엘라','Venezuela'),('볼리비아','Bolivia')],[('우루과이','Uruguay'),('파라과이','Paraguay')]]
-def paises(f,t,a,b,y=545,dy=122,gap=60):
+PAIS=[[('페루','Perú'),('칠레','Chile'),('에콰도르','Ecuador')]]
+def paises(f,t,a,b,y=650,dy=122,gap=60):
     i=0
     for r,row in enumerate(PAIS):
         g=[(glyph(k,62),glyph(e,42)) for k,e in row];w=[max(q.shape[1] for q in x) for x in g];x=(W-sum(w)-gap*(len(g)-1))/2
@@ -29,7 +29,7 @@ S(45.8,'E4o',(.5,.5,1.0),(.5,.5,1.05),.5,ask),S(49.2,'E4p',(.5,.5,1.05),(.55,.53
 caps=[K(.8,5.4,[('이 비행기에는',88,0),('빈자리가 많아요.',88,0)],['En este avión hay','muchos asientos vacíos.'],True),
 Soft(2.2,5.4,[(84,ww('한글란디아에서',GD)),(54,ww('Desde Hangulandia',GD))],1410,.12,**DKE),K(6.1,8.4,[('오늘은 친구들을',88,0),('찾으러 가요.',92,1)],['Hoy vamos a buscar a los amigos.'],True),
 K(12.4,14.8,[('멕시코에서,',98,0)],['Desde México,']),K(15.4,17.8,[('콜롬비아에서,',98,0)],['desde Colombia,']),K(18.4,20.7,[('아르헨티나에서,',98,0)],['desde Argentina…']),
-K(21.3,26.0,[('그리고 여기에서도',88,0)],['…y también desde']),K(26.7,29.7,[('자리가 점점',88,0),('채워져요.',92,1)],['Los asientos se van llenando.']),
+K(21.3,26.0,[('그리고 더',88,0),('다양한 곳에서!',92,1)],['¡Y de muchos lugares más!']),K(26.7,29.7,[('자리가 점점',88,0),('채워져요.',92,1)],['Los asientos se van llenando.']),
 K(38.4,41.7,[('저기 봐요!',90,0),('한글란디아예요!',98,1)],['¡Miren! ¡Es Hangulandia!']),
 K(46.0,48.8,[('한국어는',88,0),('어떻게 배워요?',94,1)],['¿Y cómo se aprende coreano?']),K(49.4,51.2,[('그건… 다음 편에서.',90,0)],['Eso… en la próxima.']),
 Soft(52.0,60,[(98,ww('율미의 한국어 강의')),(60,ww('Curso de coreano con Yoolmi')),(30,[' ']),(76,ww('강의 · 교재 · 앱',HI)),(52,ww('Lecciones · Material · App',HI))],740,.04,ew=0)]
