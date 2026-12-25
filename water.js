@@ -17,7 +17,7 @@
   var setLv = function (v) { if (v == null) root.style.removeProperty('--wtm'); else { root.style.setProperty('--wtm', v + '%'); cnt(v); } };
   var real = function () { var f = D.querySelector('.wt-fill'); return f ? parseFloat(f.style.height) || 0 : 0; };
   var hold = function (v) { want = v; if (busy) return; if (v == null) { if (root.style.getPropertyValue('--wtm')) { cnt(real()); setLv(null); } return; } setLv(v); setTimeout(function () { if (!busy && want === v) cnt(v); }, 60); };
-  var rise = function (a, b, ms, done) { cancelAnimationFrame(anim); var t0 = performance.now(); if (RM()) { setLv(b); done && done(); return; } (function f() { var q = cl((performance.now() - t0) / ms); setLv(mix(a, b, eio(q))); if (q < 1) anim = requestAnimationFrame(f); else done && done(); })(); };
+  var riseEnd = null, rise = function (a, b, ms, cb) { cancelAnimationFrame(anim); if (riseEnd) riseEnd(); /* 급하게 여닫아 앞 움직임이 끊겨도 마무리는 꼭 함 */ var over = 0, done = riseEnd = function () { if (over) return; over = 1; if (riseEnd === done) riseEnd = null; cb && cb(); }, t0 = performance.now(); if (RM()) { setLv(b); done(); return; } (function f() { var q = cl((performance.now() - t0) / ms); setLv(mix(a, b, eio(q))); if (q < 1) anim = requestAnimationFrame(f); else done(); })(); };
   var slosh = function () { try { var f = D.querySelector('.wt-fill'); if (f && f.animate && !RM()) f.animate([0, -3.2, 2.6, -1.8, 1, 0].map(function (r) { return { transform: 'scaleX(1.12) rotate(' + r + 'deg)' }; }), { duration: 1300, easing: 'ease-in-out' }); } catch (e) {} };
   var box = function (el) { return W.__hlBox ? W.__hlBox(el) : el.getBoundingClientRect(); };
   var DROP = '<svg viewBox="0 0 20 25" width="20" height="25" style="display:block"><path d="M10 1C12 6 18 10 18 16a8 8 0 0 1-16 0C2 10 8 6 10 1Z" fill="#BCE1F6" stroke="#5FA6D3" stroke-width="1.8" stroke-linejoin="round"/></svg>';
@@ -79,7 +79,7 @@
     var enter = function () { busy++; var top = d.fin ? d.from : d.pct, fin = function () { if (d.fin && !rm) return; /* 마지막 방울이 떨어질 때까지 잡아 둠 */ busy = Math.max(0, busy - 1); if (!busy) hold(want); }; if (rm) { if (d.fin) { want = null; setLv(null); } fin(); return; } setLv(0); setTimeout(function () { slosh(); rise(0, top, 1100, fin); }, 260); };
     var tick = function () {
       if (!el.isConnected || !el.__ws) { if (S.off) S.off(); return; }
-      requestAnimationFrame(tick); if (D.hidden || !size()) return; var now = performance.now(), dt = Math.min(.1, (now - last) / 1000), t = rm ? 99 : (now - t0) / 1000; last = now; pt = rm ? 9 : (now - p0) / 1000; w = rm ? 0 : now / 1000;
+      requestAnimationFrame(tick); if (D.hidden || !size()) return; var now = performance.now(); /* 다 나온 뒤 가만히 있을 때는 절반만 그림(느린 폰) */ if (!d.fin && now - t0 > 2200 && now - p0 > 700 && (S.odd = !S.odd)) return; var dt = Math.min(.1, (now - last) / 1000), t = rm ? 99 : (now - t0) / 1000; last = now; pt = rm ? 9 : (now - p0) / 1000; w = rm ? 0 : now / 1000;
       for (var i = 0; i < N; i++) { var g = i === pick ? 1 : 0; sw[i] = rm ? g : (sw[i] || 0) + (g - (sw[i] || 0)) * (1 - Math.exp(-dt * 11)); }
       if (d.fin && !rm) { if (!poured && t > 4.45) { poured = 1; slosh(); rise(d.from, 100, 700, function () { busy = Math.max(0, busy - 1); want = null; hold(null); }); } if (!closed && t > 6) { closed = 1; d.close(); } }
       if (rm && S.sig === (S.sig = [pick, G.w, G.h, d.rows.length, Object.keys(IM).filter(function (q) { return IM[q].c; }).length].join())) return; draw(t);
@@ -89,5 +89,7 @@
     el.onclick = function (e) { if (e.target !== el) return; if (pick >= 0) sel(-1); else d.close(); };
     D.body.classList.add('wt-still'); enter(); try { D.fonts.load('700 21px "Yoolmi Hand"', '물'); } catch (e) {} tick();
   };
-  W.HLWater = { scene: scene, hold: hold, pour: pour };
+  /* 홈이 한가할 때 그림을 미리 다듬어 두면 처음 열 때 멈칫하지 않음 */
+  var preT = 0, pre = function (L) { if (preT) return; preT = 1; var i = 0, idle = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 3000 }); } : function (f) { setTimeout(f, 200); }, nx = function () { if (i >= L.length) return; pic(L[i++]); setTimeout(function () { idle(nx); }, 250); }; setTimeout(function () { idle(nx); }, 4000); };
+  W.HLWater = { scene: scene, hold: hold, pour: pour, pre: pre };
 })();
