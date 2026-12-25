@@ -218,5 +218,30 @@ def e():  # 5 펑키 디스코 팝 · 112bpm · 통통 베이스
         if b==s.fi:s.seq(b,'0:A1:3 3:A2:2',bs('funk'),'bass',.7);s.seq(b,'0:A3+C4+E4+G4+B4:14 3:E5 6:G5 8:B5:8',fm,'stab',.6)
     s.rise(s.d1-1,s.d1,.35);s.rise(s.d2-2,s.d2,.5);s.crash(s.d1,.35);s.crash(s.d2,.5)
     s.done(dict(kick=(.95,),bass=(.8,0,0,.6),pad=(.4,.3,0,1),stab=(.9,.15,.1,.4),lead=(.8,.2,.15),hook=(.75,.2,.25,.2),clap=(.75,.12),hat=(.8,.03),fx=(.5,.3)),.45)
+def f():  # 1번 + 5번 합침 · 120bpm · 셰이커/하이햇/심벌/박수 연타 없음, 슝 소리는 유지
+    s=T('m4_12',120,6,19,23,25);C=['F3 A3 C4 E4','G3 B3 D4 E4','A3 C4 E4 G4','E3 G3 B3 D4'];Bn=['F1','G1','A1','E1'];O=['F2','G2','A2','E2'];Fi=['C2','D2','E2','B1']
+    Mo=['0:A4 3:C5 6:E5 8:D5 11:C5 14:G4','0:B4 3:D5 6:G5 8:E5 11:D5 14:B4','0:C5 3:E5 6:G5 8:E5 11:D5 14:C5','0:B4:3 4:G4 7:A4 10:B4 13:D5']
+    Hk=['0:C5 2:E5 3:A5:3 7:G5 10:E5:4','0:B4 2:D5 3:G5:3 7:E5 10:D5:4','0:C5 2:E5 3:G5:3 7:A5 10:E5 13:D5','0:B4:3 3:D5 6:E5 8:G5:3 11:E5 14:D5']
+    J=s.d1+4  # 여기서 5번의 화음 찍기와 가락이 들어옴(20초, 다른 나라 이름 직전)
+    for b in range(nb(s)):
+        i=b%4;c=P(C[i]);f=s.on(b)
+        if b<s.fi and b<s.d2:s.seq(b,Mo[i],mar,'lead',.55 if b<s.d1 else .8 if b<J else .5,.1)
+        if s.br<=b<s.fi:s.seq(b,Mo[i],mar,'lead',.6,.1)
+        if b<s.d1 or s.br<=b<s.fi:s.add('pad',pad(c,s.B,700+250*min(b,6)),b*s.B,.5)
+        if s.d1-3<=b<s.d1 or s.d2-2<=b<s.d2 or s.br<=b<s.fi:s.seq(b,f'0:{Bn[i]}:3 6:{O[i]}:1 8:{Bn[i]}:3',bs('funk'),'bass',.4,0,.003)
+        if f:
+            s.add('pad',pad(c,s.B,2600 if b<s.d2 else 4200),b*s.B,.5);s.kick(b,(0,4,8,12),1);s.conga(b,'3:c 6:q 7:q 10:t 11:t 14:c' if b%2 else '3:c 6:q 10:t 14:c',.34)
+            s.seq(b,f'0:{Bn[i]}:2 3:{Bn[i]}:1.5 6:{O[i]}:1 8:{Bn[i]}:2 11:{Fi[i]}:1.5 14:{O[i]}:1',bs('funk'),'bass',.8,0,.003)
+            if b>=s.d1+2:
+                for q in(4,12):s.hit('clap',smp('cl','Idiophones/Struck Idiophones/Claps/Clap_*.wav',.3),b,q,.5,0,.002)
+            if b>=J:
+                for q in(2,5,8,11,14):s.add('stab',np.sum([lp(key('fm',m,.12,.08),3600) for m in c],0)*.5,s.t(b,q)+R.normal(0,.004),.6)
+                s.seq(b,Hk[i],lambda m,l:pluck(m,.35,1.0),'hook',.32 if b<s.d2 else .45,-.1)
+            if b>=s.d2:s.seq(b,Hk[i],mar,'lead',.8,.2)
+        if s.d2-2<=b<s.d2:s.add('pad',pad([m+12 for m in c],s.B,1200+1500*(b-s.d2+2)),b*s.B,.5);s.conga(b,'0:t 4:t 8:c 12:q' if b<s.d2-1 else '0:t 2:t 4:c 6:c 8:c 10:q 12:q 14:q',.32)
+        if b==s.fi:s.add('pad',pad(P('F3 A3 C4 E4 G4'),3.5,1800),b*s.B,.6);s.seq(b,'0:F1:14',bs('sub'),'bass',.6);s.seq(b,'0:A4 3:C5 6:E5 8:G5 12:C6:8',mar,'lead',.7)
+    s.rise(s.d1-2,s.d1);s.rise(s.d2-2,s.d2,.5)
+    for b in(s.d1,s.d2):s.add('fx',noise(1.6,False),b*s.B,.3)
+    s.done(dict(kick=(.95,),bass=(.8,0,0,.7),pad=(.5,.25,0,1),stab=(.8,.18,.1,.5),lead=(.8,.22,.2,.2),hook=(.8,.22,.22,.25),clap=(.7,.15),perc=(.8,.12),fx=(.5,.3)))
 if __name__=='__main__':
     for k in (sys.argv[1] if len(sys.argv)>1 else 'abcde'):globals()[k]()
