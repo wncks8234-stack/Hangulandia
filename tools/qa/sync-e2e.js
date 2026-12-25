@@ -32,6 +32,7 @@ function rpc(name, a) {
     DB.carrots = Math.max(0, DB.carrots + (a.p_coins_delta || 0) + DB.grant); DB.grant = 0;
     return { data: { carrots: DB.carrots, state_at: DB.at, state: conflict ? nd : null, paid: DB.paid } };
   }
+  if (name === 'save_state_v5') { DB.ops = DB.ops || []; const dup = DB.ops.includes(a.p_op); if (!dup) DB.ops.push(a.p_op); return rpc('save_state_v4', dup ? Object.assign({}, a, { p_coins_delta: 0, p_cafe_delta: 0 }) : a); }
   if (name === 'save_state_v4') {
     const WK = ['yoolmi-owned', 'yoolmi-equip', 'yoolmi-hp', 'yoolmi-stamps', 'yoolmi-postcards', 'yoolmi-souvenirs'], GROWW = ['yoolmi-owned', 'yoolmi-stamps', 'yoolmi-postcards', 'yoolmi-souvenirs'];
     const set = Object.assign({}, a.p_set || {}), ws = {}; WK.forEach((k) => { if (k in set) { ws[k] = set[k]; delete set[k]; } });
