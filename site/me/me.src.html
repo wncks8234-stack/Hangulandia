@@ -915,7 +915,7 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .pgk{display:block;font-size:12.5px;font-weight:700;opacity:.75;margin:0 0 8px;letter-spacing:.02em}
 .pgn{display:flex;align-items:center;gap:12px}.pgn b{font-size:26px;font-weight:800}
 .pgi{width:48px;height:48px;background:#fff;border-radius:50%;padding:7px;flex:none}
-.pgd{display:block;font-size:14px;margin:12px 0 0;opacity:.85}
+.pgd{display:block;font-size:14px;margin:12px 0 0;opacity:.85;word-break:keep-all}.pgd .nwr{white-space:nowrap}
 .pgdl{text-align:right;flex:none}.pgdl b{display:block;font-size:60px;font-weight:900;line-height:1}.pgdl small{font-size:14px;font-weight:700}
 .pgp2{position:relative;z-index:1;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
 .pgb{font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:99px;border:0;background:rgba(63,49,41,.92);color:#fff;cursor:pointer}
@@ -3703,7 +3703,7 @@ function pgExt(p){var n=p.level==='LH'?3:5,d=daysTo(p.ends_at),D=PAYC.d;
 function pgPass(p){var c=PASSBG[p.level]||PASSBG.LH,k=BMRC[p.level]||BMRC.LH,d=daysTo(p.ends_at),inf=d>365;
   var dt=function(iso){var x=new Date(iso);return x.getFullYear()+'.'+('0'+(x.getMonth()+1)).slice(-2)+'.'+('0'+x.getDate()).slice(-2);};
   return '<section class="pgpass" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+');color:'+k.ink+'"><div class="pgp1"><div><small class="pgk">'+lc('이용권','Tu acceso')+'</small>'+
-    '<span class="pgn">'+lvIcon(p.level,'pgi')+'<b>'+esc(lvName(p.level))+'</b></span><small class="pgd">'+(inf?lc('기간 없음','Sin fecha de fin'):dt(p.starts_at)+' ~ '+dt(p.ends_at)+' '+new Date(p.ends_at).toLocaleTimeString(lang==='ko'?'ko-KR':'es',{hour:'numeric',minute:'2-digit'})+lc('까지',' h'))+'</small></div>'+
+    '<span class="pgn">'+lvIcon(p.level,'pgi')+'<b>'+esc(lvName(p.level))+'</b></span><small class="pgd">'+(inf?lc('기간 없음','Sin fecha de fin'):dt(p.starts_at)+' ~ '+dt(p.ends_at)+' <span class="nwr">'+new Date(p.ends_at).toLocaleTimeString(lang==='ko'?'ko-KR':'es',{hour:'numeric',minute:'2-digit'})+lc('까지','\u00a0h')+'</span>')+'</small></div>'+
     (inf?'':'<div class="pgdl"><b>'+d+'</b><small>'+lc('일 남았어요',d===1?'día más':'días más')+'</small></div>')+'</div>'+
     '<div class="pgp2">'+pgExt(p)+'</div></section>';}
 function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역을 불러오는 중…','Cargando tus pagos…')+'</p>';
