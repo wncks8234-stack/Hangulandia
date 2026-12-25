@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261225.2250-cd05d1c', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261225.2340-2ea10ef', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -386,7 +386,7 @@
     },
     /* 2026-12-26 율미: 맵 챕터 안 강의 조각 — 이 세 서버 함수만 (조각 목록 · 재생 주소 · 진도 저장) */
     lesson: function (fn, args) {
-      var OK = { web_parts: 1, web_play_v2: 1, web_save_progress_v2: 1 };
+      var OK = { web_parts: 1, web_play_v2: 1, web_save_progress_v2: 1, web_part_seen_mark: 1 };
       if (!OK[fn] || !sb) return Promise.resolve(null);
       if (!user && fn !== 'web_parts') return Promise.resolve({ ok: false, why: 'login' });
       return sb.rpc(fn, args || {}).then(function (res) { return res.error ? null : res.data; }, function () { return null; });
