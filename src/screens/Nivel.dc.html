@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+<head><script src="motion.js"></script>
 <meta charset="utf-8">
 <title>Mi nivel · 나의 레벨</title>
 <meta name="hl-reflow" content="1"><script src="./support.js"></script>
@@ -39,7 +39,7 @@ body{margin:0}
 .flipA{animation:flipA .32s ease-out backwards}.flipB{animation:flipB .32s ease-out backwards}
 .dealA{animation:dealA .4s cubic-bezier(.2,.8,.2,1) backwards}.dealB{animation:dealB .4s cubic-bezier(.2,.8,.2,1) backwards}
 button,a{transition:background-color .18s,border-color .18s,color .18s,opacity .18s,transform .12s,box-shadow .12s}
-button:not([disabled]):active,a:active{transform:scale(.97)}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 

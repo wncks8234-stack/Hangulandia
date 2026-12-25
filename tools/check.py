@@ -34,6 +34,7 @@ for n in SCREENS:
 need(os.path.exists(os.path.join(OUT, 'vgrp.js')), 'vgrp.js missing from build')
 for n in ('Main', 'Quiz'):
     need(open(os.path.join(OUT, n + '.dc.html')).read().count('<script src="vgrp.js"></script>') == 1, n + ': vgrp.js tag missing')
+need(os.path.exists(os.path.join(OUT, 'motion.js')) and "'motion.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'motion.js missing or not precached')
 need(os.path.exists(os.path.join(OUT, 'water.js')) and "'water.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'water.js missing or not precached')
 need("'vgrp.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'sw.js does not precache vgrp.js')
 for f in os.listdir(OUT):

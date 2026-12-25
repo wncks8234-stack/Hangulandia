@@ -72,6 +72,7 @@ def main():
     shutil.copy(os.path.join(T, 'tpl', 'tour.js'), os.path.join(out, 'tour.js'))
     shutil.copy(os.path.join(T, 'tpl', 'onb.js'), os.path.join(out, 'onb.js'))  # 12/22 첫 온보딩
     shutil.copy(os.path.join(T, 'tpl', 'vgrp.js'), os.path.join(out, 'vgrp.js'))  # word-group record moves, shared by Main + Quiz
+    shutil.copy(os.path.join(T, 'tpl', 'motion.js'), os.path.join(out, 'motion.js'))  # 공통 움직임 (다섯 화면)
     shutil.copy(os.path.join(T, 'tpl', 'water.js'), os.path.join(out, 'water.js'))  # 물 주기 한 바퀴 화면 (Main)
     for n in SCREENS:
         p = os.path.join(out, n + '.dc.html')
@@ -92,7 +93,7 @@ def main():
             sys.exit('prod build: TEST-ONLY block not found in index.html')
     open(p, 'w').write(s)
     sw = os.path.join(out, 'sw.js')
-    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','water.js'].map")
+    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','water.js','motion.js'].map")
     w = w.replace("const B=new URL", "/* app " + ver + " */const B=new URL", 1)
     w = w.replace("const APP='__APP__'", "const APP='" + ver + "'", 1)
     open(sw, 'w').write(w)
