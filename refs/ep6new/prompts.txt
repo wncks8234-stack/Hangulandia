@@ -1,0 +1,58 @@
+홍보 영상 6편 그림 요청문 (모두 7장)
+
+하는 법
+1. 챗GPT에서 새 대화를 열어요.
+2. 첫 번째 요청문을 보낼 때 그림 2장(E6_attach_1, E6_attach_2)을 같이 붙여요.
+3. 같은 대화에서 순서대로 하나씩 보내요.
+4. 나온 그림 7장을 Claude 대화에 올려요.
+
+
+===== 1번 · 오리가 문 앞에 옴 =====
+
+You will paint 7 connected pictures of one short film, one per message. Attachment 1 = the characters. Attachment 2 = the places, the envelope and the light. Match the characters, style and line quality exactly. Do not make collages: one single full picture each time.
+
+PICTURE 1: outside a cozy little cottage on a sunny spring morning, blue sky, flowers in pots. We see the closed arched wooden front door from outside. The duck mail carrier (cream cap, mint shoulder bag) stands in front of the door in side view, facing the door, holding the cream envelope with the orange carrot seal in one wing. The other wing is raised, a little away from the door, ready to knock. Cheerful face.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 2번 · 똑똑 두드림 =====
+
+Edit the previous picture. Exactly the same camera, place, light, duck size and position. The only change: the raised wing now touches the wooden door, knocking.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 3번 · 문이 열리고 편지를 건넴 =====
+
+PICTURE 3: now we are inside the bright cottage looking at the same arched door, wide open. Sunny garden and blue sky outside. The duck mail carrier stands in the doorway, facing us, smiling happily, holding the cream envelope with the orange carrot seal out toward us with both wings. Sunlight falls on the wooden floor. Nobody else in the picture.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 4번 · 펼친 편지 =====
+
+PICTURE 4: close view from above of a sunny light wooden table. One large open letter, a flat blank cream sheet of paper with a thin border of small pink flowers and green sprouts in its corners, seen straight from the front and filling most of the width. The center of the paper is completely empty. Beside its lower edge: the opened envelope with the orange carrot seal and a few flower seeds. Soft leaf shadows, warm daylight.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 5번 · 토순이가 꽃을 심음 =====
+
+PICTURE 5: a sunny green garden, blue sky, blue-tiled palaces small and far away. Explorer Tosuni (the white rabbit with the straw hat and carrot in attachment 1; exactly the same face, ears, cheeks, clothes and body proportions) kneels on the left and plants a small pink flower seedling in soft brown soil with both paws, looking down at it with a gentle smile. On the right side of the soil there is a second empty little hole, and beside it a small garden trowel and one more seedling waiting for a friend.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 6번 · 같이 심자고 봄 =====
+
+Edit the previous picture. Exactly the same camera, place, light, and Tosuni in the same position and size. The only change: Tosuni now looks up at us with a big happy smile and holds the seedling that was waiting out toward us with one paw, inviting us to plant it.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
+
+
+===== 7번 · 꽃밭이 됨 =====
+
+PICTURE 7: exactly the same garden, camera and light as the previous picture, but now the whole garden is full of blooming pink, white and yellow flowers. Tosuni stands in the middle of the flowers with both arms raised, eyes closed, laughing with joy. Some petals float in the air.
+
+Vertical 1024x1536 image. BRIGHT SUNNY DAYTIME. Same picture-book look as the attachments: warm brown hand-drawn outlines, soft pastel colors, gentle shading, clean finished illustration. Keep the top 30% calm and simple (sky or wall) with no character or important object there. Main subject in the middle, away from the left and right edges. Keep the bottom 18% simple. Absolutely no text, letters, numbers, speech bubbles or watermark; paper stays blank. Generate the image now.
