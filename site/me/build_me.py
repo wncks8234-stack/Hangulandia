@@ -22,6 +22,7 @@ def build(out):
     shutil.copytree(os.path.join(HERE, 'img'), os.path.join(out, '_me', 'img'), dirs_exist_ok=True)
     shutil.copytree(os.path.join(HERE, 'free'), os.path.join(out, '_me', 'free'), dirs_exist_ok=True)  # 2026-12-24 율미: 결제 전 씨앗 교재 맛보기 6쪽
     shutil.copy(os.path.join(HERE, 'pdfjs-LICENSE.txt'), os.path.join(out, '_me', 'pdfjs-LICENSE.txt'))
+    shutil.copy(os.path.join(HERE, 'me.webmanifest'), os.path.join(out, '_me', 'me.webmanifest'))  # 2026-12-25 홈 화면 바로가기(학생 공간)
     shutil.copy(os.path.join(HERE, 'voc.json'), os.path.join(out, '_me', 'voc.json'))  # 단어장 만들기: 앱 단어 탐험 단어(src/screens/Quiz.dc.html vocData)
     return name
 if __name__ == '__main__':
