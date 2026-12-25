@@ -163,7 +163,7 @@
       go(i + 1);
     });
     W.addEventListener('resize', place);
-    go(0); requestAnimationFrame(function () { ov.style.opacity = '1'; });
+    go(0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
   /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
