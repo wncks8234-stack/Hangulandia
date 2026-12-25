@@ -935,7 +935,7 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .pgm{display:flex;flex-direction:column;gap:10px;padding:2px 2px 16px;font-size:14px}
 .pgcan{color:#A2475C;font-weight:700;font-size:14px}.pgcan small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:2px}
 .pgnote{margin:12px 0 0}
-.inapp{text-align:left;background:#FFF6E2;border-radius:16px;padding:16px 18px;margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}.inapp b{font-size:16px}.inapp p,.inapp ol{margin:0;font-size:14px;line-height:1.55}.inapp ol{padding-left:20px}.inapp .inopen{align-self:flex-start;text-decoration:none}.inapp .inany{font-size:12.5px;color:var(--mute);align-self:flex-start}
+.inapp{text-align:left;background:#FFF6E2;border-radius:16px;padding:16px 18px;margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}.inapp>b{font-size:16px}.inapp p,.inapp ol{margin:0;font-size:14px;line-height:1.55}.inapp p,.inapp ol,.inapp>b{word-break:keep-all;overflow-wrap:anywhere}.inapp ol{padding-left:20px}.inapp .inopen{align-self:flex-start;text-decoration:none}.inapp .inany{font-size:12.5px;color:var(--mute);align-self:flex-start}
 .lgexp{background:#FBE9EC;border-radius:12px;padding:10px 14px;font-size:14px}
 .loading.boot{display:flex;flex-direction:column;align-items:center;gap:12px}.loading.boot small{font-size:14px;color:var(--mute)}
 .msgerr .lk{margin-left:6px}.pglv{margin-top:12px}
@@ -2204,6 +2204,8 @@ html.free [data-wbx],html.free label:has(>[data-wbx]){display:none!important}
 .ax-st3 .ax-tune.in .tn-wrap{grid-template-columns:1fr;gap:18px}.ax-st3 .ax-tune.in .tn-pad{width:min(100%,300px);justify-self:center}
 .ax-st3 .ax-hero{grid-template-columns:minmax(300px,38%) 1fr}
 }
+/* 2026-12-25 고양이: 세운 태블릿(iPad Mini 768 · iPad Air 820)은 왼쪽 메뉴 때문에 내용 폭이 500px쯤이라 AI 화면을 폰처럼 위아래로 쌓아요(옆으로 두면 인사 글이 한 단어씩 세로로 줄어들었어요) */
+@media (min-width:761px) and (max-width:999px){.ax-top{grid-template-columns:1fr;gap:18px;justify-items:center;text-align:center}.ax-txt .ax-say{text-align:left}.ax-tune.in .tn-wrap{grid-template-columns:1fr;gap:18px}.ax-tune.in .tn-pad{width:min(100%,260px);justify-self:center}}
 /* AI를 좌우로 끌면 구슬처럼 360도 굴러요(모양은 늘 동그라미). 마우스를 올리면 빛만 따라와요 */
 .ax-orb.big{perspective:520px;cursor:grab;touch-action:pan-y}.ax-orbw{cursor:grab;touch-action:pan-y}.ax-orbw::before,.ax-orbw::after{pointer-events:none}.ax-orb.big.drag{cursor:grabbing}
 
