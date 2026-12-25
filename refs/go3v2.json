@@ -1,0 +1,81 @@
+{
+ "attach": [
+  "refs/S3-style.jpg",
+  "refs/S3-cafe.jpg"
+ ],
+ "STYLE": " --- Vertical 1024x1536 image. Same picture-book look as the reference images: warm brown hand-drawn outlines, soft pastel colors, gentle shading, cozy light, clean finished illustration. COMPOSITION: keep the top 30% of the picture calm and simple (sky, wall or ceiling) with no character or important object there; put the main subject in the middle, away from the left and right edges; keep the bottom 18% simple. Build depth with a softly blurred foreground plant or object. Every Tosuni has exactly the same rabbit face, ear shape, cheeks and body proportions as in the references. Straight objects are straight. Absolutely no text, letters, numbers, speech bubbles, logos or watermark anywhere; signs, books and screens stay blank. Generate the image now.",
+ "go": [
+  [
+   "E3a",
+   "You will paint the pictures of one connected short film, one picture per message, all in BRIGHT cheerful daylight. Attachment 1 = my finished film: it is the ONLY correct drawing style. Copy its rabbit exactly: big soft round head slightly wider than tall, small dark oval eyes set low and wide apart, tiny nose and mouth, round pink cheeks, thick rounded ears with pink inside, short chubby body, warm brown outline of medium thickness, soft painterly shading. Copy its bear, cat, fox, panda, dog and penguin too. Attachment 2 = my app's carrot cafe: copy its PLACE, colors and clothes, but not its drawing style. Place: cream walls, light tiles behind the kitchen counter, light apricot wooden wainscot, arched wooden door, window with a pink striped awning, cream-topped wooden counter, round tables; outside: cream two-floor cottage, yellow striped awning, round carrot sign, vines, string lights. Rabbit Tosuni is the cafe owner: pink-and-cream vertical striped apron with one carrot and a pink bow at the back, small curl of fur on the forehead, NO hat, no chef hat, no explorer clothes. The bear wears a cream shirt and a small brown shoulder bag. PICTURE 1: outside the cafe cottage, front view, blue sky. Tosuni stands with her back to us in front of the closed arched door, one paw on the door handle."
+  ],
+  [
+   "E3b",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: the door is wide open with warm light inside, Tosuni has turned to us, both arms open, laughing with happy closed eyes."
+  ],
+  [
+   "E3c",
+   "A new scene: inside the cafe, view across the room toward the open arched door with a bell above it. The brown bear peeks in shyly from behind the door frame, half hidden. Sunlight on the floor, plants, empty round tables."
+  ],
+  [
+   "E3d",
+   "A new scene: at the cafe counter, side view: the bear stands on the left in front of the counter, shy, one paw raised, small open mouth, ordering. Tosuni stands on the right behind the counter, leaning forward to listen. A lot of empty calm wall above them."
+  ],
+  [
+   "E3e",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: Tosuni is surprised and overjoyed, both paws on her cheeks, sparkling eyes; the bear smiles, relieved, blushing."
+  ],
+  [
+   "E3f",
+   "A new scene: bright kitchen corner of the cafe. In the center of the counter a cute orange carrot juicer with a clear empty glass under its spout. Tosuni stands behind it, both paws raised like an orchestra conductor, happy concentrated face, looking up at the empty space above the juicer."
+  ],
+  [
+   "E3g",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: bright orange carrot juice flows from the spout and the glass is almost full and glowing, small sparkles, Tosuni claps softly, eyes smiling."
+  ],
+  [
+   "E3h",
+   "A new scene: same bright kitchen, a floury wooden table seen from slightly above. Tosuni behind the table rolls out cookie dough with a rolling pin, a bit of flour on her nose; on the table a row of plain round raw cookies, a small bowl, tiny carrots."
+  ],
+  [
+   "E3i",
+   "A new scene: same bright kitchen, Tosuni with orange oven mitts crouches in front of the warm glowing oven window, ears up, watching the cookies bake, golden light on her face."
+  ],
+  [
+   "E3j",
+   "A new scene: the same floury wooden table and kitchen as in the cookie dough picture. Tosuni proudly holds a baking tray toward us with six golden round cookies, each with a small carrot-shaped icing, steam rising, delighted face. Exactly six cookies on the tray, all fully visible."
+  ],
+  [
+   "E3k",
+   "A new scene: a sunny window table in the cafe. The brown bear sits behind the table facing us, a glass of orange juice and a plate of carrot cookies in front of him, he holds one cookie with both paws close to his mouth, about to bite, eyes full of expectation."
+  ],
+  [
+   "E3l",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: he has taken a bite, the cookie shows a bite mark, eyes closed in bliss, rosy cheeks, a few tiny hearts and sparkles."
+  ],
+  [
+   "E3m",
+   "A new scene: bright outside view of the cafe cottage from the side: a cheerful line of animal guests waits at the door: cat with glasses, fox with green beret, penguin with blue scarf, panda, white dog with a flower, a squirrel. The first one peeks in. Blossoms, blue sky, friendly crowd. Exactly these six animals, one of each; Tosuni is not in this picture. The cafe is the same cottage as in PICTURE 1."
+  ],
+  [
+   "E3q",
+   "A new scene: inside the lively cafe: cat with round glasses, fox with green beret, penguin with blue scarf, panda and white dog sit at the round tables with juice and cookies. Tosuni walks in the middle toward us, carrying a tray with carrot cake."
+  ],
+  [
+   "E3q2",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: the guests raise their glasses and laugh, Tosuni winks happily."
+  ],
+  [
+   "E3n",
+   "A new scene: the sunny terrace of the cafe, front view. A small round table with a checkered cloth, two glasses of orange juice and a plate of cookies, and TWO chairs, one of them empty and slightly pulled out toward us, as if waiting for someone. Flower garden and wide bright blue sky. Nobody is there."
+  ],
+  [
+   "E3o",
+   "Edit the previous picture. Exactly the same camera, framing, background and character positions. The only change: Tosuni stands behind the empty chair with one paw on its back and looks up into the sky with one paw shading her eyes; far away in the sky a tiny white-and-pink airplane leaves a thin white trail."
+  ],
+  [
+   "E3p",
+   "A new scene: close portrait of Tosuni from the chest up in the bright garden, looking up to the sky on the left, wind in her ears, sunlight on her face, a longing hopeful smile, petals floating."
+  ]
+ ]
+}
