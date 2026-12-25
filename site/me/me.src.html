@@ -4732,7 +4732,7 @@ function luCard(l){
   if(!LU){luLoad();return '';}
   var c=luCert(l);
   if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 수료증 보기','Ver mi certificado de '+lvName(l))+'</a>'+(l!=='GE'?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
-  if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('12문제 중 8개 이상 맞히면 새싹이 열려요.','Con 8 de 12 se abre Brote.')+'</p>';
+  if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('자음 · 모음, 받침, 기초 인사에서 12문제가 나오고, 8개 이상 맞히면 새싹이 열려요. 떨어지면 다시 볼 강의를 알려 드리고, 다음 날 다시 볼 수 있어요.','Son 12 preguntas de consonantes, vocales, batchim y saludos básicos. Con 8 aciertos se abre Brote. Si no apruebas, te decimos qué clase repasar y puedes repetirlo al día siguiente.')+'</p>';
   return l==='SS'?'<p class="cl"><a class="pill" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+lc('면담이나 시험지 중에서 골라요.','Elige una charla con Yoolmi o un examen.')+'</p>'
     :'<p class="cl"><a class="pill" href="#/exam/GE_FIN">'+lc('꽃잎 수료 시험 보기','Hacer el examen final de Pétalo')+'</a></p>';
 }
