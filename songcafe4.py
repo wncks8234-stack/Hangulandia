@@ -41,6 +41,12 @@ class T:
         B=s.a.setdefault(k,np.zeros((int((D+6)*SR),2),np.float32));i=int(t*SR);y=y[:len(B)-i];B[i:i+len(y)]+=y*(v**1.1)
     def ch(s,k,b,d,ps,v,st=.006,**q):
         for i,p in enumerate(ps):s.n(k,b,d,p,v*(1 if i in(0,len(ps)-1) else .88),.003,i*st,**q)
+    def swish(s,b):  # 북 위를 쓰는 브러시: 금속 소리 없이 '사악'
+        from scipy import signal as sg
+        B=s.a.setdefault('sw',np.zeros((int((D+6)*SR),2),np.float32))
+        for q,d,v in((0,.95,.55),(1,.42,1),(1.5,.4,.4),(2,.95,.55),(3,.42,1),(3.5,.4,.4)):
+            n=int(d*s.q*SR);u=np.arange(n)/n;x=s.r.normal(0,1,(n+400,2));z=sg.sosfilt(sg.butter(2,[900,4200],'band',fs=SR,output='sos'),x,axis=0)[400:]
+            e=np.sin(np.pi*u**(.8 if d>.5 else .45))**2;i=int(max(0,s.sec(b+q)+s.r.normal(0,.004))*SR);B[i:i+n]+=(z*e[:,None]*v*s.r.normal(1,.06)).astype(np.float32)
     def g(s,k,b,d,p,v,j=.005,lag=0):          # GM 악기·드럼
         t=max(0,s.sec(b)+lag+s.r.normal(0,j));s.m.setdefault(k,[]).append((t,t+max(.04,d*s.q),p,int(np.clip(s.r.normal(v,4),8,120))))
     def gm(s,k,prog,dr):
@@ -115,7 +121,7 @@ def guitar():  # 13번 햇살 드는 기타: 112bpm 사장조, 손가락으로 �
     for b,d,p in mel('0:E5:.9 1:G5:.9 2:B5:1.8|0:A5:1.4 1.5:F#5:.5 2:D5:1.8|0:D5:.9 1:F#5:.9 2:A5:1.8|0:G5:1.4 1.5:F#5:.5 2:E5:1.8',10)+mel('0:C6:.9 1:B5:.5 1.5:A5:.5 2:E5:1.8|0:F#5:.9 1:G5:.5 1.5:A5:.9 3:F#5:.9',22):s.n('pno',b,d,p,.66,rel=.35);s.g('gl',b,d,p+12,34)
     b=96;s.ch('nyl',b,6,V('G2 D3 G3 B3 D4 G4'),.6,.035,rel=1);s.n('cb',b,4,P('G1')+12,.7,rel=.8);s.n('pno',b,5,P('G5'),.6,rel=1);s.n('pno',b+1,5,P('B5'),.35,rel=1);s.n('pno',b+1.5,5,P('D6'),.32,rel=1)
     s.mix('m3_13',dict(nyl=(None,0,-20.5,-.2,.10,[HighpassFilter(70)]),pno=(None,0,-18.5,.12,.15,[HighShelfFilter(3500,2)]),cb=(None,0,-21.5,0,.02,[LowpassFilter(2500)]),dr=(40,1,-25,0,.06,[]),hh=(40,1,-31.5,.2,.05,[]),sh=(0,1,-30.5,.35,.05,[]),st=(48,0,-30,0,.3,[LowpassFilter(5000)]),cl=(0,1,-33,-.2,.2,[]),gl=(10,0,-35,-.3,.3,[])))
-def trio():  # 14번 카페 재즈 트리오: 132bpm 스윙 바장조, 피아노·콘트라베이스·브러시
+def trio():  # 14번(부드럽게) 카페 재즈 트리오: 132bpm 스윙 바장조, 피아노·콘트라베이스·브러시
     s=T(132,.14,13)
     A=[('F','D7'),('Gm','C7'),('F','F7'),('Bb','Bo'),('Fc','D7'),('Gm','C7'),('F6','F6'),('Gm','C7')];Bp=[('Bb','Bb'),('Bb','Bb'),('Am','Am'),('D7','D7'),('Gm','Gm'),('C7','C7'),('Am','D7'),('Gm','C7')]
     C={'F':('F2','E3 A3 C4 G4'),'D7':('D2','F#3 C4 E4 A4'),'Gm':('G2','F3 Bb3 D4 A4'),'C7':('C2','E3 Bb3 D4 A4'),'F7':('F2','Eb3 A3 D4 G4'),'Bb':('Bb1','D3 A3 C4 F4'),'Bo':('B1','D3 Ab3 B3 F4'),'Fc':('C2','E3 A3 C4 F4'),'F6':('F2','D3 A3 C4 G4'),'Am':('A1','G3 C4 E4 B4')}
@@ -127,8 +133,8 @@ def trio():  # 14번 카페 재즈 트리오: 132bpm 스윙 바장조, 피아노
         for q,p in enumerate(w):s.n('cb',b+q,.85,up(p),.78 if q%2==0 else .68,rel=.12)
         pat=[((.5,.3,x),(2,.9,y)),((0,1.2,x),(2.5,.4,y)),((1.5,.4,x),(3,.7,y))][i%3]
         for q,d,k in pat:s.ch('pnoL',b+q,d,V(C[k][1]),.34)
-        for q,v in((0,46),(1,54),(1.5,34),(2,46),(3,54),(3.5,34)):s.g('rd',b+q,.3,51,v)
-        for q in(1,3):s.g('dr',b+q,.1,44,50);s.g('dr',b+q,.1,38,36)
+        s.swish(b)
+        for q in(1,3):s.g('dr',b+q,.1,38,34)
         for q in(0,2):s.g('dr',b+q,.1,36,34)
         if i%4==1:s.g('dr',b+3.5,.1,38,46)
     M='0:C5:.5 .5:D5:.5 1:F5:.9 2:A5:1.4 3.5:G5:.5|0:Bb5:.9 1:G5:.5 1.5:E5:.9 2.5:C5:1.2|0:C5:.5 .5:D5:.5 1:F5:.9 2:A5:1.4 3.5:C6:.5|0:D6:.9 1:Bb5:.9 2:D6:.9 3:Ab5:.9|0:C6:1.4 1.5:A5:.5 2:A5:.9 3:F#5:.9|0:G5:.5 .5:A5:.5 1:Bb5:.9 2:G5:.5 2.5:E5:1.2|0:F5:1.4 1.5:D5:.5 2:C5:1.5|2:E5:.5 2.5:G5:.5 3:A5:.5 3.5:Bb5:.5'
@@ -136,6 +142,6 @@ def trio():  # 14번 카페 재즈 트리오: 132bpm 스윙 바장조, 피아노
     for b,d,p in mel(M,18):s.g('vb',b,d+.4,p,48)
     for b,d,p in mel('0:D5:1.4 1.5:F5:.5 2:A5:1.8|0:G5:.9 1:F5:.9 2:D5:1.8|0:C5:1.4 1.5:E5:.5 2:G5:1.8|0:F#5:.9 1:A5:.9 2:C6:1.8|0:Bb5:1.4 1.5:A5:.5 2:G5:.9 3:D5:.9|0:E5:.9 1:G5:.9 2:Bb5:1.8|0:A5:.9 1:E5:.9 2:F#5:.9 3:A5:.9|0:G5:.9 1:Bb5:.9 2:C5:.9 3:E5:.9',10):s.n('pno',b,d,p,.66,rel=.3)
     for b,d,p in mel('0:G5:.5 .5:A5:.5 1:Bb5:.9 2:G5:.5 2.5:E5:1.2',26):s.n('pno',b,d,p,.62,rel=.3)
-    b=108;s.ch('pno',b,7,V('F3 C4 E4 A4 D5 G5'),.5,.035,rel=1);s.n('cb',b,4,P('F2'),.75,rel=.8);s.n('pno',b+1,6,P('C6'),.34,rel=1);s.n('pno',b+2,6,P('F6'),.3,rel=1);s.g('rd',b,1,51,44)
-    s.mix('m3_14',dict(pno=(None,0,-18.5,.05,.12,[HighShelfFilter(3500,2)]),pnoL=(None,0,-25,-.2,.10,[]),cb=(None,0,-19.5,0,.03,[LowpassFilter(3200)]),dr=(40,1,-26,0,.06,[]),rd=(40,1,-29.5,.25,.06,[]),vb=(11,0,-30,.3,.25,[])))
+    b=108;s.ch('pno',b,7,V('F3 C4 E4 A4 D5 G5'),.5,.035,rel=1);s.n('cb',b,4,P('F2'),.75,rel=.8);s.n('pno',b+1,6,P('C6'),.34,rel=1);s.n('pno',b+2,6,P('F6'),.3,rel=1)
+    s.mix('m3_14s',dict(pno=(None,0,-18.5,.05,.12,[]),pnoL=(None,0,-25,-.2,.10,[]),cb=(None,0,-19.5,0,.03,[LowpassFilter(3200)]),dr=(40,1,-27,0,.06,[]),sw=(None,0,-33,.22,.08,[]),vb=(11,0,-30,.3,.25,[])))
 if __name__=='__main__':piano();guitar();trio()
