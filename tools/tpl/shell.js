@@ -52,7 +52,7 @@ noZoom(document);
   var saveT = null;
   function start(){
     if (!isOn()) return;
-    if (ari && !ari.paused) return;
+    if (ov || (ari && !ari.paused)) return;
     var c = ctx(); if (!c) return;
     try { if (c.state === 'suspended') c.resume(); } catch(e){}
     if (P || start._busy) return;
@@ -100,7 +100,7 @@ noZoom(document);
   }
   var ov = null, vid = null;
   var onDone = null;
-  function introClose(){ if (!ov) return; try { LS.removeItem('yoolmi-intro-try'); } catch(e){} var sft = ov.getAttribute('data-soft') === '1'; if (sft) { ov.style.transition = 'opacity .7s ease'; } ov.style.opacity = '0'; var o = ov; ov = null; setTimeout(function(){ try { vid.pause(); } catch(e){} o.remove(); }, sft ? 760 : 260); var cb = onDone; onDone = null; if (cb) { try { cb(); } catch(e){} } if (ari && !ari.paused) { ariStop(); setTimeout(function(){ if (isOn()) start(); }, 700); } }
+  function introClose(){ if (!ov) return; try { LS.removeItem('yoolmi-intro-try'); } catch(e){} var sft = ov.getAttribute('data-soft') === '1'; if (sft) { ov.style.transition = 'opacity .7s ease'; } ov.style.opacity = '0'; var o = ov; ov = null; setTimeout(function(){ try { vid.pause(); } catch(e){} o.remove(); }, sft ? 760 : 260); var cb = onDone; onDone = null; if (cb) { try { cb(); } catch(e){} } if (ari && !ari.paused) { ariStop(); } setTimeout(function(){ if (!ov && isOn()) start(); }, 700); }
   var introWait = null;
   function introPlay(lang, opt){
     opt = opt || {};
@@ -113,14 +113,15 @@ noZoom(document);
     var es = lang === 'es';
     /* one video file (sound effects only) + Arirang played in sync, whatever the music setting:
        this is exactly the old music-off file's soundtrack, so only one video needs to ship */
-    var music = true;
-    if (music) { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
+    var music = false; /* 음악이 영상 안에 들어 있어 아리랑을 따로 틀지 않음 */
+    { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
     ov = document.createElement('div');
     setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) { c.style.opacity = '0'; setTimeout(function(){ c.remove(); }, 450); } }, 1200);
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글 나라 이야기');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center';
     vid = document.createElement('video');
-    vid.src = 'media/intro3-sfx.mp4?v=2'; vid.poster = 'media/intro2-poster.jpg';
+    /* 12/26 사장님: 앱 인트로 = 홍보 영상 1편(끝의 광고 카드만 뺌). 음악과 자막은 영상 안에 있음 */
+    vid.src = 'media/intro4.mp4'; vid.poster = 'media/intro4-poster.jpg';
     vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', ''); vid.autoplay = !(+opt.pre > 0); vid.preload = 'auto';
     vid.style.cssText = 'position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent';
     /* plain black bars above and below the 9:16 video; the status bar goes black too and comes back when the intro closes */
@@ -179,38 +180,6 @@ noZoom(document);
     vid.addEventListener('playing', function(){ if (errBox) { errBox.remove(); errBox = null; } });
     ov.appendChild(vid); ov.appendChild(x); ov.appendChild(snd); if (sk) ov.appendChild(sk); document.body.appendChild(ov);
 
-    /* story subtitles: the video has Korean + Spanish burned into its wooden plank; cover that plank with a clean one
-       and show only the chosen language, timed to the video (cues: work/story/cues.json) */
-    (function(){
-      var CU = [[1.1, 6.3, "아주 먼 옛날, 세종대왕이 백성을\n위해 새 글자를 만들었어요", "Hace mucho tiempo, el rey Sejong\ncreó nuevas letras para su pueblo."], [7.5, 13.2, "자음과 모음이 만나 글자가\n되고, 글자가 모여 말이 되었어요", "Las consonantes y vocales formaron\nsílabas, y las sílabas, palabras."], [14.4, 20.1, "시간이 흘러 바쁜 요즘, 사람들은\n글자를 대충 쓰기 시작했어요", "Pasó el tiempo y, con la prisa de hoy,\nla gente empezó a escribir sin cuidado."], [21.3, 27.0, "틀린 말이 쌓여 균열이 생기고,\n한글 나라에 불이 났어요", "Los errores abrieron grietas\ny Hangulandia empezó a arder."], [28.2, 33.9, "글자들은 흩어지고, 나라는 잿빛이 되었어요", "Las letras se perdieron y todo quedó gris."], [35.1, 41.4, "토순이는 도움을 구하러 비행기를\n타고 한국의 대학교로 날아갔어요", "Tosuni voló en avión a una\nuniversidad de Corea a buscar ayuda."], [42.6, 48.4, "율미: 걱정 마! 바른 한글을\n배우면 틈을 막을 수 있어", "Yoolmi: ¡Tranquilo! Con el coreano\ncorrecto cerramos las grietas."], [49.6, 55.9, "세계 곳곳의 친구들이 바른 한글을\n배우자, 빛이 하나둘 모였어요", "Amigos de todo el mundo aprendieron el\ncoreano correcto, y sus luces se unieron."], [57.0, 63.4, "모인 빛은 실이 되어, 갈라진\n틈을 한 땀 한 땀 꿰맸어요", "La luz se hizo hilo y cosió las\ngrietas, puntada a puntada."], [64.6, 75.8, "바른 한글로 한글 나라를 함께 되살려 주세요!", "¡Ayúdanos a revivir Hangulandia\ncon el coreano correcto!"]];
-      if (!document.getElementById('hl-sub-ff')) { var ff = document.createElement('style'); ff.id = 'hl-sub-ff'; ff.textContent = "@font-face{font-family:'Yoolmi Hand';src:url('_blob/fdf719355f79415321576ee0daa9ad2c') format('truetype');font-display:swap;size-adjust:110%}"; document.head.appendChild(ff); }
-      var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.className = 'hl-sub';
-      box.style.cssText = 'position:absolute;z-index:2;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;pointer-events:none';
-      var pl = document.createElement('div');
-      pl.style.cssText = 'position:absolute;left:28px;top:974px;width:664px;height:250px;background:url(media/story-plank.webp?v=1) 0 0/100% 100% no-repeat;border-radius:18px';
-      var tx = document.createElement('div');
-      tx.style.cssText = 'position:absolute;left:52px;right:52px;top:20px;bottom:20px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;word-break:keep-all;opacity:0;transition:opacity .3s ease;text-shadow:1px 1px 0 rgba(70,32,8,.75)' +
-        (es ? ";font-family:Yoolmi Hand,Fredoka,Noto Sans KR,sans-serif;font-weight:500;font-size:30px;line-height:1.4;color:#FFEAD0" : ";font-family:'Yoolmi Hand','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.45;color:#FFDCB6");
-      /* 12/26: 흰 판으로 덮지 않고 판 자체를 흐리게(영상이 늦게 뜰 때 흰 상자가 보이던 것) */
-      pl.appendChild(tx); box.appendChild(pl);
-      var lay = function(){ if (!box.isConnected) return; var W = ov ? ov.clientWidth : innerWidth, H = ov ? ov.clientHeight : innerHeight; var sc = Math.min(W / 720, H / 1280); box.style.transform = 'translate(' + ((W - 720 * sc) / 2) + 'px,' + ((H - 1280 * sc) / 2) + 'px) scale(' + sc + ')'; };
-      var cur = -2, played = false, swapT = null;
-      vid.addEventListener('playing', function(){ played = true; });
-      var whiteAt = function(t){ if (t < 1) return 1 - (t - 0.5) / 0.4; if (t >= 55.9 && t < 56.1) return (t - 55.9) / 0.2; if (t >= 56.1 && t < 56.9) return 1; if (t >= 56.9 && t < 57.5) return 1 - (t - 56.9) / 0.6; if (t >= 75.4) return Math.min(1, (t - 75.4) / 1.7); return 0; };
-      var show = function(i){ if (i === cur) return; cur = i; clearTimeout(swapT); tx.style.transition = 'opacity .3s ease'; tx.style.opacity = '0';
-        swapT = setTimeout(function(){ if (cur !== i) return; if (i < 0) return; tx.textContent = CU[i][es ? 3 : 2]; tx.style.transition = 'opacity .4s ease'; tx.style.opacity = '1'; }, tx.textContent ? 300 : 0); };
-      var tick = function(){ if (!box.isConnected) return;
-        var t = vid.currentTime || 0, w, idx = -1;
-        if (!played && t < 0.05) { w = 0; idx = 0; }
-        else { w = whiteAt(t); for (var k = 0; k < CU.length; k++) { if (t >= CU[k][0] && t < CU[k][1] - 0.3) { idx = k; break; } } }
-        pl.style.opacity = String(1 - Math.max(0, Math.min(1, w)));
-        box.style.opacity = getComputedStyle(vid).opacity;
-        show(idx);
-        requestAnimationFrame(tick); };
-      ov.appendChild(box); lay(); addEventListener('resize', lay); vid.addEventListener('loadedmetadata', lay);
-      requestAnimationFrame(tick);
-      var mo = setInterval(function(){ if (!box.isConnected) { clearInterval(mo); removeEventListener('resize', lay); } }, 1000);
-    })();
     void ov.offsetWidth; requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (ov) ov.style.opacity = '1'; }); });
     var hint = null;
     if (PRE) {
@@ -229,7 +198,7 @@ noZoom(document);
     if (PRE) setTimeout(kick, PRE); else kick();
     ov.addEventListener('click', function(){ if (vid.paused && !held) { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
   }
-  W.__hlIntro = { play: introPlay, close: introClose, playing: function(){ return !!(ari && !ari.paused); } };
+  W.__hlIntro = { play: introPlay, close: introClose, playing: function(){ return !!ov || !!(ari && !ari.paused); } };
   /* first launch as an installed app: show the intro video once */
   try {
     var standalone = (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || W.navigator.standalone === true;
