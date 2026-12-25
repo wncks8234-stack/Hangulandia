@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261225.1109-94a2ff1', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261225.1145-01edc20', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -274,6 +274,8 @@
       changed = true;
     }
     if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
+    try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
     if (applyClass(r)) changed = true;
     if (changed && frameShown()) reloadFrame();
     flushErr();
