@@ -1,0 +1,37 @@
+{
+ "attach": [
+  "refs/K5.jpg",
+  "refs/E5-ref.jpg"
+ ],
+ "queue": [
+  [
+   "E5g",
+   "You will paint the remaining pictures of one connected short film about a language course. Attachment 1 = a finished picture of this film: ONLY the rabbit in attachment 1 is the correct drawing style. Match its rabbit face, ears, cheeks, proportions, line quality, colors and light exactly. Attachment 2 = use it ONLY as a reference for clothes, characters and objects (Yoolmi the teacher: illustrated young woman, brown hair in a round bun with bangs and side strands, big brown eyes, pink cheeks, cream blouse with a round collar, peach skirt; explorer Tosuni the rabbit: straw hat with a carrot, khaki clothes, orange backpack; the postman duck: cream cap, green mail bag). Do not copy the drawing style of attachment 2. PICTURE 7: top-down view of a wooden desk, everything exactly straight. In the center lies one large closed book with a completely blank white cover, perfectly upright and not rotated, about 60% of the picture width. Around it colored pencils, a small sprout in a pot, an eraser, two petals."
+  ],
+  [
+   "E5h",
+   "PICTURE 8: Tosuni without the hat sits at a desk and writes carefully with a pencil in an open workbook with blank pages, tongue slightly out in concentration, warm lamp light."
+  ],
+  [
+   "E5i",
+   "PICTURE 9: two white rabbit paws hold a smartphone upright exactly in the center, perfectly straight front view, its large tall screen completely blank flat light cream with a thin dark frame and rounded corners, the phone about 55% of the picture width and 60% of the picture height. Soft blurred sunny garden behind."
+  ],
+  [
+   "E5m",
+   "PICTURE 13: a bright table with a soft wall behind. An open cream gift box in the center, inside it stand upright next to each other a laptop with a blank screen, a book with a blank white cover and a smartphone with a blank screen. A pink ribbon lies beside the box. Tosuni stands behind the box, looking in proudly."
+  ],
+  [
+   "E5n",
+   "PICTURE 14: edit the previous picture. Same camera and table. The only change: the box is closed and tied with the pink ribbon and bow, Tosuni hugs it from behind with eyes smiling."
+  ],
+  [
+   "E5o",
+   "PICTURE 15: the arched wooden door of the room flies open, bright light outside. The postman duck runs in, out of breath, cap askew, waving a cream envelope with an orange carrot wax seal high in one wing."
+  ],
+  [
+   "E5p",
+   "PICTURE 16: close front view: the postman duck stretches out both wings and offers the cream envelope with the orange carrot wax seal directly to us, hopeful shining eyes. The envelope is large and perfectly straight, its paper blank. Soft warm background."
+  ]
+ ],
+ "STYLE": " --- Vertical 1024x1536 image. Same picture-book look as the reference images: warm brown hand-drawn outlines, soft pastel colors, gentle shading, cozy light, clean finished illustration. COMPOSITION: keep the top 30% of the picture calm and simple (sky, wall or ceiling) with no character or important object there; put the main subject in the middle, away from the left and right edges; keep the bottom 18% simple. Build depth with a softly blurred foreground plant or object. Every Tosuni has exactly the same rabbit face, ear shape, cheeks and body proportions as in the references. Straight objects are straight. Absolutely no text, letters, numbers, speech bubbles, logos or watermark anywhere; signs, books and screens stay blank. Generate the image now."
+}
