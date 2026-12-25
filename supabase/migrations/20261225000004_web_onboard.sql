@@ -1,3 +1,4 @@
+-- 서버 적용: 2026-12-25 21:08
 -- owner 2026-12-25 20:55 승인: 학생 공간 온보딩을 봤다는 표시를 계정에 저장(휴대폰 · PC에서 두 번 안 보이게).
 -- 저장하는 것: 결제 확인 화면을 본 시각 · 처음 온보딩을 본 시각 · 홈 화면 아이콘으로 처음 연 시각. 더하기만.
 create table if not exists public.web_onboard (
@@ -7,7 +8,6 @@ create table if not exists public.web_onboard (
 alter table public.web_onboard enable row level security;
 revoke all on table public.web_onboard from anon, authenticated;
 grant select on table public.web_onboard to authenticated;
-drop policy if exists web_onboard_read_own on public.web_onboard;
 create policy web_onboard_read_own on public.web_onboard for select to authenticated using (user_id = (select auth.uid()));
 
 create or replace function public.web_onb(p_mark text default null)
