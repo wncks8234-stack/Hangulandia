@@ -1,0 +1,5 @@
+// 받은 그림을 작업 공간으로 옮기기: 그림 n번(0부터, Q.got에서 x를 뺀 순서)의 위(0)/아래(1) 절반을 화면에 크게 띄움.
+// 이어서 computer zoom, region [0,0,창높이*4/3,창높이], save_to_disk:true 로 찍음. 한 묶음(browser_batch)에 그림 두 장(4번)까지만 — 더 넣으면 16MB를 넘어 결과가 사라짐.
+// 다 찍으면 python3에서 join2.join(join2.F(시작시각ms), ['키1','키2',…]) → art/키.png. 이음매 값이 20을 넘으면 위아래 순서가 바뀐 것.
+window.half=async(n,p)=>{document.getElementById('ov')?.remove();const g=Q.got.filter(g=>g.b.size>0)[n];if(!g)return 'none';const m=await createImageBitmap(g.b);const c=document.createElement('canvas');c.width=1024;c.height=768;c.getContext('2d').drawImage(m,0,p*m.height/2,m.width,m.height/2,0,0,1024,768);const d=document.createElement('div');d.id='ov';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#808080;cursor:none';const h=innerHeight,w=h*4/3;c.style.cssText='position:absolute;left:0;top:0;width:'+w+'px;height:'+h+'px';d.append(c);document.body.append(d);await new Promise(r=>setTimeout(r,250));return g.k+' '+p+' '+w+'x'+h};
+// 끝나면: document.getElementById('ov')?.remove()
