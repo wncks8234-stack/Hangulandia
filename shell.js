@@ -191,19 +191,19 @@ noZoom(document);
       var tx = document.createElement('div');
       tx.style.cssText = 'position:absolute;left:52px;right:52px;top:20px;bottom:20px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;word-break:keep-all;opacity:0;transition:opacity .3s ease;text-shadow:1px 1px 0 rgba(70,32,8,.75)' +
         (es ? ";font-family:Yoolmi Hand,Fredoka,Noto Sans KR,sans-serif;font-weight:500;font-size:30px;line-height:1.4;color:#FFEAD0" : ";font-family:'Yoolmi Hand','Noto Sans KR',sans-serif;font-weight:700;font-size:34px;line-height:1.45;color:#FFDCB6");
-      var wh = document.createElement('div'); wh.style.cssText = 'position:absolute;inset:-1px;border-radius:18px;background:#fff;opacity:0';
-      pl.appendChild(tx); pl.appendChild(wh); box.appendChild(pl);
+      /* 12/26: 흰 판으로 덮지 않고 판 자체를 흐리게(영상이 늦게 뜰 때 흰 상자가 보이던 것) */
+      pl.appendChild(tx); box.appendChild(pl);
       var lay = function(){ if (!box.isConnected) return; var W = ov ? ov.clientWidth : innerWidth, H = ov ? ov.clientHeight : innerHeight; var sc = Math.min(W / 720, H / 1280); box.style.transform = 'translate(' + ((W - 720 * sc) / 2) + 'px,' + ((H - 1280 * sc) / 2) + 'px) scale(' + sc + ')'; };
       var cur = -2, played = false, swapT = null;
       vid.addEventListener('playing', function(){ played = true; });
-      var whiteAt = function(t){ if (t < 1.1) return 1 - t / 1.1; if (t >= 55.9 && t < 56.1) return (t - 55.9) / 0.2; if (t >= 56.1 && t < 56.9) return 1; if (t >= 56.9 && t < 57.5) return 1 - (t - 56.9) / 0.6; if (t >= 75.4) return Math.min(1, (t - 75.4) / 1.7); return 0; };
+      var whiteAt = function(t){ if (t < 1) return 1 - (t - 0.5) / 0.4; if (t >= 55.9 && t < 56.1) return (t - 55.9) / 0.2; if (t >= 56.1 && t < 56.9) return 1; if (t >= 56.9 && t < 57.5) return 1 - (t - 56.9) / 0.6; if (t >= 75.4) return Math.min(1, (t - 75.4) / 1.7); return 0; };
       var show = function(i){ if (i === cur) return; cur = i; clearTimeout(swapT); tx.style.transition = 'opacity .3s ease'; tx.style.opacity = '0';
         swapT = setTimeout(function(){ if (cur !== i) return; if (i < 0) return; tx.textContent = CU[i][es ? 3 : 2]; tx.style.transition = 'opacity .4s ease'; tx.style.opacity = '1'; }, tx.textContent ? 300 : 0); };
       var tick = function(){ if (!box.isConnected) return;
         var t = vid.currentTime || 0, w, idx = -1;
-        if (!played && vid.paused && t < 0.05) { w = 0; idx = 0; }
+        if (!played && t < 0.05) { w = 0; idx = 0; }
         else { w = whiteAt(t); for (var k = 0; k < CU.length; k++) { if (t >= CU[k][0] && t < CU[k][1] - 0.3) { idx = k; break; } } }
-        wh.style.opacity = String(Math.max(0, Math.min(1, w)));
+        pl.style.opacity = String(1 - Math.max(0, Math.min(1, w)));
         box.style.opacity = getComputedStyle(vid).opacity;
         show(idx);
         requestAnimationFrame(tick); };
