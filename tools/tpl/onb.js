@@ -57,9 +57,9 @@
     /* 12/22 사장님: 고른 AI 모습 그대로 (홈 AI 아이콘을 그대로 복사) */
     try {
       var src0 = D.querySelector('[data-tsn] .tsn-ai');
-      if (src0 && src0.getBoundingClientRect().width > 20 && getComputedStyle(src0).opacity !== '0') {
+      if (src0 && parseFloat(getComputedStyle(src0).width) > 20) { /* 12/26: 홈 AI가 접혀 있어도(투명) 고른 AI 모습 그대로 */
         var cp = function (a, b) { var cs = getComputedStyle(a), t = ''; for (var q = 0; q < cs.length; q++) { var n = cs[q]; if (/^(transition|will-change|cursor|pointer-events|position|left|top|right|bottom|inset|margin|z-index)/.test(n)) continue; t += n + ':' + cs.getPropertyValue(n) + ';'; } b.setAttribute('style', t); for (var c = 0; c < a.children.length; c++) cp(a.children[c], b.children[c]); };
-        var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.removeAttribute('onclick');
+        var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.style.opacity = '1'; cl.style.inset = 'auto'; cl.style.flex = 'none'; cl.removeAttribute('onclick');
         var w = D.createElement('div'); w.className = 'ai2'; w.appendChild(cl); return w;
       }
     } catch (e) {}
