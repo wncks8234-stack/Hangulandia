@@ -60,8 +60,26 @@ S(20.8,'V_L1',(.5,.63,1.20),(.5,.53,1.12),.7,wide,ez),S(24.4,'V2s',(.5,.5,1.0),(
 S(27.0,'V3',(.46,.5,1.0),(.46,.45,1.10),.45,room),S(29.4,'L4',(.5,.5,1.0),(.5,.52,1.08),.4,room),S(31.2,'V5',(.5,.5,1.0),(.5,.60,1.10),.4,steam),
 S(33.2,[(33.2,'V6s'),(37.0,'V7s',.25)],F_,F_,.4,letters),
 S(42.4,'V10s',(.52,.5,1.0),(.52,.55,1.07),.35,eur),S(47.0,'U_L11',(.5,.5,1.0),(.52,.5,1.06),.6,morn)]
-caps=[C(.8,5.6,[('Esa ventana solo',83),('se enciende de noche.',83)],dark=True),title(2.2,5.6),C(6.9,11.1,[('De día,',83),('cosecha zanahorias.',90,'h')]),
-C(15.9,18.1,[('Al atardecer,',83),('las lleva al laboratorio.',83)]),C(21.5,26.6,[('Aquí se investigan',83),('recetas.',93,'h')],dark=True),
-C(27.4,31.0,[('Tres zanahorias',90,'h'),('y dos letras.',83)],dark=True),C(33.7,36.6,[('Cuando dos letras',83),('se unen,',83)],dark=True),C(37.2,39.3,[('nace un sonido.',93,'h')],dark=True),
-C(39.9,42.0,[('Jugo.',110,'h')],dark=True),C(43.0,46.4,[('¡Eureka!',120,'h')],dark=True),C(47.6,51.2,[('Ahora solo falta',83),('quien lo pruebe.',90,'h')]),endcap(52.0)]
+# 자막: 한국어 크게, 스페인어는 그 아래 작게. *별표* 안은 강조색
+import ep as _ep
+KO,ES=92,54
+def rich(txt,size,dark,wide=960):
+    ws=[];hi=False
+    for w in txt.split():
+        if w[0]=='*':hi=True
+        ws.append((w.strip('*') if w.count('*') else w,(GD if dark else HI) if hi else (CR if dark else None)))
+        if w[-1]=='*':hi=False
+    L=lambda n:_ep.F_(n).getlength(' '.join(w for w,_ in ws))
+    while L(size)>wide:size-=1
+    return size,ws
+def two(t0,t1,ko,es,dark=False,y=292,kn=KO,en=ES):
+    kw=DKE if dark else {};k=rich(ko,kn,dark);e=rich(es,en,dark);return [Soft(t0,t1,[k],y,.13,**kw),Soft(t0+.35,t1,[e],y+int(k[0]*1.24),.08,**kw)]
+def end2(t0):
+    M=lambda n,t,y,d,c=None:Soft(t0+d,60,[(n,ww(t,c))],y,.05,ew=0)
+    return [M(96,'율미와 함께하는 한국어',720,0),M(56,'Curso de coreano con Yoolmi',836,.2),M(76,'강의 · 교재 · 앱',972,.45,HI),M(50,'Lecciones · Material · App',1068,.6,HI)]
+caps=sum([two(.8,5.6,'저 창문은 *밤에만* 켜져요.','Esa ventana solo se enciende de noche.',True),two(2.2,5.6,'*Hangulandia에서*','*Desde Hangulandia*',True,1430,84,52),
+ two(6.9,11.1,'낮에는 *당근을* 캐요.','De día, cosecha zanahorias.'),two(15.9,18.1,'해가 지면 연구소로 가져가요.','Al atardecer, las lleva al laboratorio.'),
+ two(21.5,26.6,'여기서는 *레시피를* 연구해요.','Aquí se investigan recetas.',True),two(27.4,31.0,'*당근* 세 개와 글자 두 개.','Tres zanahorias y dos letras.',True),
+ two(33.7,36.6,'두 글자가 만나면','Cuando dos letras se unen,',True),two(37.2,39.3,'*소리가* 태어나요.','nace un sonido.',True),
+ two(39.9,42.0,'*주스*','Jugo',True,kn=112,en=62),two(43.0,46.4,'*유레카!*','¡Eureka!',True,kn=116,en=62),two(47.6,51.2,'이제 *마실* *사람만* 있으면 돼요.','Ahora solo falta quien lo pruebe.'),end2(52.0)],[])
 if __name__=='__main__':film('E2',shots,caps,51.3)
