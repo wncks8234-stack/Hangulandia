@@ -2312,13 +2312,22 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .on1-ic{display:flex;align-items:center;gap:16px;margin:28px 0 0}.on1-ic img{width:68px;height:68px;border-radius:16px;flex:none}.on1-ic p{margin:0;font-size:17px;line-height:1.5}
 .on1-ac{margin:24px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.on1-ac b{display:block;color:var(--ink);font-size:16px}
 .on1 .ins{display:block;margin-top:14px;max-width:none}.on1 .ins li{flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding:16px 0;position:static}.on1 .ins li:last-child{border:0}.on1 .ins li .no{position:static}.on1 .ins .inst{flex:1;min-width:0}.on1 .ins .inst b{font-size:17px}.on1 .ins .inst p{font-size:15px}.on1 .ins li .mk{order:3;width:92px;margin:0;flex:none}
-.on1-q{display:flex;gap:20px;align-items:center;margin:28px 0 0}.on1-q .qr{width:140px;height:140px;flex:none}.on1-q p{margin:0;font-size:17px;line-height:1.55}
 .on1-w{list-style:none;margin:26px 0 0;padding:0}.on1-w li{display:flex;gap:18px;align-items:center;position:relative;padding:0 0 26px}.on1-w li:last-child{padding:0}.on1-w li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;border-left:2px dashed var(--line2)}.on1-w img{width:56px;height:56px;object-fit:contain;flex:none}.on1-w b{display:block;font-size:18px}.on1-w small{font-size:15px;color:var(--sub);line-height:1.45}
 .on1-h{width:100%;border-radius:18px;display:block;margin:0 0 24px;aspect-ratio:16/10;object-fit:cover}
 .inb{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}.inb img{width:40px;height:40px;border-radius:10px;flex:none}.inb p{margin:0;flex:1;min-width:0;font-size:15px;line-height:1.45;word-break:keep-all}.inb p small{overflow-wrap:anywhere}.inb .lk{padding:12px 0;flex:none;font-size:15px}.inb .inx{width:32px;min-height:44px;color:var(--mute);flex:none}
 .pb-ac .lk{display:inline;min-height:0;padding:0}.pb-ac{margin:10px 0 0;text-align:center;line-height:1.55;overflow-wrap:anywhere}
 @media (max-width:360px){.on1{padding-left:18px;padding-right:18px}.on1 h1{font-size:30px}.on1 .ins li .mk{width:78px}}
-@media (min-width:761px){.on1-m{padding-bottom:36px}}
+/* 2026-12-25 율미: PC는 휴대폰과 다르게 — 그림과 글을 좌우로, 여정은 가로로, 버튼은 글 바로 아래 */
+.onp{min-height:100vh;display:flex;flex-direction:column;max-width:1080px;margin:0 auto;padding:28px 48px 48px;word-break:keep-all}
+.onp-t{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;color:var(--mute)}.onp-t .hand{font-size:22px;color:var(--ink)}.onp-t .lk{padding:12px 0 12px 20px;font-size:15px}
+.onp-m{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding-bottom:44px}.onp-m.w{display:flex;flex-direction:column;justify-content:center;gap:0;text-align:center}
+.onp h1{font-size:46px;line-height:1.2;margin:0 0 14px}.onp-p{font-size:19px;line-height:1.65;color:var(--sub);margin:0}
+.onp-b{margin:34px 0 0;display:flex;align-items:center;gap:20px}.onp-m.w .onp-b{justify-content:center;margin-top:52px}.onp-b .pill{font-size:17px;padding:15px 34px}
+.onp-a{display:flex;justify-content:center}.onp-a>img{max-width:100%}.onp-a .y{height:min(56vh,440px);width:auto}.onp-a .h{width:100%;border-radius:22px;aspect-ratio:16/10;object-fit:cover}
+.onp-q{text-align:center}.onp-q .qr{width:220px;height:220px;border-radius:12px}.onp-q p{margin:18px 0 0;font-size:17px;line-height:1.6}.onp-q small{font-size:14px;margin-top:4px}
+.onp-ac{margin:28px 0 0;font-size:15px;line-height:1.6;color:var(--sub)}.onp-ac b{color:var(--ink)}
+.onp-w{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}.onp-w li{position:relative;padding:0 14px}.onp-w li:not(:last-child)::after{content:"";position:absolute;top:44px;left:calc(50% + 56px);right:calc(-50% + 56px);border-top:2px dashed var(--line2)}.onp-w img{width:88px;height:88px;object-fit:contain}.onp-w b{display:block;font-size:19px;margin:16px 0 4px}.onp-w small{font-size:15px;line-height:1.5;color:var(--sub)}
+@media (min-width:1600px){.onp{zoom:1.2;min-height:calc(100vh / 1.2)}}
 </style>
 </head>
 <body>
@@ -5207,7 +5216,7 @@ window.addEventListener('resize',function(){setTimeout(railFit,60);});
 var ONB=null,RD={lv:null,steps:0,done:0},ST1=0,DP=null;
 var SA=(function(){try{return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||(DEMO&&/[?&]sa=1/.test(location.search)));}catch(e){return false;}})();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DP=e;});
-window.addEventListener('appinstalled',function(){DP=null;RD.done=1;if(/^#\/?ready/.test(location.hash)||document.querySelector('.on1[data-r]'))route();});
+window.addEventListener('appinstalled',function(){DP=null;RD.done=1;if(/^#\/?ready/.test(location.hash)||document.querySelector('[data-r]'))route();});
 function onbMark(k){if(ONB)ONB[k]=true;rpc('web_onb',{p_mark:k}).catch(function(){});}
 function onbSet(o){ONB=o&&typeof o==='object'?o:null;if(ONB&&SA&&mine().length){if(!ONB.icon)onbMark('icon');if(!ONB.ready)onbMark('ready');}}
 function onbView(p){if(p==='ready')return vReady();if(p==='start')return vStart();
@@ -5224,16 +5233,22 @@ function inSteps(){var a=appDev==='and',f=function(x){return x.replace(/\{(\w+)\
     [lc('‘홈 화면에 추가’를 눌러요','Toca “Agregar a inicio”'),lc('목록을 아래로 내리면 있어요.','Baja un poco en la lista.'),3],
     [lc('‘추가’를 눌러요','Toca “Agregar”'),lc('홈 화면에 율미 아이콘이 생겨요.','El ícono de Yoolmi aparece en tu pantalla.'),4]];
   return '<ol class="ins">'+S3.map(function(x,i){return '<li><span class="no">'+(i+1)+'</span><div class="inst"><b>'+f(x[0])+'</b><p>'+f(x[1])+'</p></div>'+mkMe(a?'and':'ios',x[2])+'</li>';}).join('')+'</ol>';}
+/* PC 틀: 왼쪽 글 + 버튼, 오른쪽 그림(또는 QR). w = 가운데 한 줄 */
+function onPc(top,txt,btn,art,cls){return '<div class="onp"'+(cls==='r'?' data-r="1"':'')+'><div class="onp-t">'+top+'</div><div class="onp-m'+(art?'':' w')+'"><div>'+txt+'<div class="onp-b">'+btn+'</div></div>'+(art?'<div class="onp-a">'+art+'</div>':'')+'</div></div>';}
 function vReady(){
   var m=mine(),lv=RD.lv||curLevel(),end=endOf(lv),fresh=m.length&&(RD.lv||!ONB||!ONB.ready),gift=fresh&&!RD.lv&&ONB&&ONB.gift;
   var head=fresh?'<h1 class="hand">'+(gift?lc('선물이 도착했어요!','¡Te regalaron un nivel!'):lc('결제됐어요!','¡Tu pago está listo!'))+'</h1><p class="on1-p"><b>'+esc(lvName(lv))+'</b>'+(end?' · '+lc(fmtDate(end)+'까지','hasta el '+fmtDate(end)):'')+'</p>'
     :'<h1 class="hand">'+lc('홈 화면에 추가해요','Agrégalo a tu pantalla')+'</h1>';
   var ic=function(p){return '<div class="on1-ic"><img src="'+IMG+'me-icon-192.png" alt=""><p>'+p+'</p></div>';};
   var ac='<p class="on1-ac">'+lc('이 구글 계정으로 들어와요','Entra siempre con esta cuenta de Google')+'<b>'+esc(S.email||'')+'</b></p>';
+  if(appDev==='pc'&&!SA)return onPc('<span class="hand">Coreana Yoolmi</span>',head.replace('on1-p','onp-p')+
+    '<p class="onp-ac">'+lc('컴퓨터와 휴대폰 모두 이 구글 계정으로 들어와요','En la compu y en el celular, entra con esta cuenta')+'<br><b>'+esc(S.email||'')+'</b></p>'+
+    '<p class="onp-ac">'+lc('다음에 컴퓨터로 올 때','Para volver desde la compu')+'<br><b>coreanayoolmi.com/me</b></p>',
+    '<button class="pill" data-act="rdlater">'+(fresh?lc('컴퓨터에서 시작하기','Empezar en la compu'):lc('닫기','Cerrar'))+'</button>',
+    '<div class="onp-q">'+ME_QR+'<p>'+lc('휴대폰으로도 배우려면<br>카메라로 찍어요','¿También en tu celular?<br>Escanéalo con la cámara')+'</p></div>','r');
   var body,btn,later='<button class="lk" data-act="rdlater">'+(fresh?lc('나중에','Más tarde'):lc('닫기','Cerrar'))+'</button>';
   if(RD.done){body=ic(lc('아이콘이 생겼어요. 이제 홈 화면에서 눌러 들어와요.','El ícono ya está en tu pantalla. Entra desde ahí.'))+ac;btn='<button class="pill" data-act="rdlater">'+lc('여기서 계속하기','Seguir aquí')+'</button>';}
   else if(SA||(ONB&&ONB.icon&&fresh)){body='';btn='<button class="pill" data-act="rdlater">'+lc('수업 시작하기','Empezar')+'</button>';}
-  else if(appDev==='pc'){body='<div class="on1-q">'+ME_QR+'<p>'+lc('휴대폰 카메라로 찍으면 휴대폰에서도 수업이 열려요.','Escanéalo con tu celular y abre tus clases ahí también.')+'</p></div>'+ac;btn='<button class="pill" data-act="rdlater">'+(fresh?lc('컴퓨터에서 시작하기','Empezar en esta compu'):lc('닫기','Cerrar'))+'</button>';}
   else if(RD.steps){return '<div class="on1" data-r="1"><div class="on1-t"><span></span></div><div class="on1-m" style="justify-content:flex-start"><h1 class="hand">'+lc('홈 화면에 추가해요','Agrégalo a tu pantalla')+'</h1>'+inSteps()+
       (appDev==='ios'?'<p class="on1-ac">'+lc('아이콘으로 처음 열면 구글 로그인을 다시 해요. 결제한 이 계정으로 들어와요.','La primera vez que abras el ícono, Google te pedirá entrar de nuevo. Usa esta cuenta:')+'<b>'+esc(S.email||'')+'</b></p>':ac)+'</div><div class="on1-b"><button class="pill" data-act="rdlater">'+lc('다 했어요','Listo')+'</button></div></div>';}
   else{body=ic(lc('아이콘을 누르면 내 수업이 바로 열려요.','Toca el ícono y tus clases se abren al instante.'))+ac;btn='<button class="pill" data-act="rdadd">'+lc('홈 화면에 추가','Agregar a inicio')+'</button>'+later;}
@@ -5249,6 +5264,11 @@ function vStart(){
       nx?['lv-'+nx,lc(lvName(nx)+'으로 올라가요','Pasa a '+lvName(nx)),lc('다 배우면 다음 레벨로','Cuando termines, el siguiente nivel')]:['lv-GE',lc('수료증을 받아요','Recibe tu certificado'),lc('꽃잎까지 모두 마치면','Al completar Pétalo')]];
     body='<h1 class="hand">'+lc('앞으로의 여정이에요','Este es tu camino')+'</h1><ol class="on1-w">'+W.map(function(x){return '<li>'+img(x[0],'','')+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></li>';}).join('')+'</ol>';btn=lc('다음','Siguiente');}
   else{body=img('hero-'+L.id,'','on1-h')+'<h1 class="hand">'+lc('오늘은 5분만 해요','Hoy, solo 5 minutos')+'</h1><p class="on1-p">'+esc(lvName(L.level)+' '+lc(L.no+'강','· Clase '+L.no)+' · '+title(L))+'</p><p class="on1-p">'+lc('멈춘 곳부터 언제든 이어서 봐요.','Después sigues donde te quedaste.')+'</p>';btn=lc('수업 시작하기','Empezar la clase');}
+  if(appDev==='pc'){
+    var pt='<span>'+(i+1)+' / 3</span>'+(i<2?'<button class="lk" data-act="stskip">'+lc('건너뛰기','Saltar')+'</button>':'<span></span>'),pb='<button class="pill" data-act="stnext">'+btn+'</button>';
+    if(i===1)return onPc(pt,body.replace('on1-w','onp-w'),pb,'');
+    var q=body.indexOf('<h1');return onPc(pt,body.slice(q).replace(/on1-p/g,'onp-p'),pb,i===0?img('ym-2','','y'):img('hero-'+L.id,'','h'));
+  }
   return '<div class="on1">'+top+'<div class="on1-m">'+body+'</div><div class="on1-b"><button class="pill" data-act="stnext">'+btn+'</button></div></div>';}
 function stNext(){if(ST1<2){ST1++;route();return;}var L=contLesson();ST1=0;onbMark('seen');location.hash='#/lesson/'+L.id;}
 /* 홈 위 한 줄: '나중에'를 누른 사람에게 다음 방문 때 한 번, 이틀 뒤 한 번 더. 그다음은 묻지 않아요 */
