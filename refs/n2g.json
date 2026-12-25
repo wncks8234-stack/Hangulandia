@@ -1,0 +1,11 @@
+{
+ "key": "N2g",
+ "attach": [
+  "refs/N2g-1.jpg",
+  "refs/N2g-2.jpg",
+  "refs/N2g-3.jpg"
+ ],
+ "prompt": "Draw one new picture for a short animated film. Vertical, 1024x1536.\nAttachments: 1 = the rabbit \"Tosuni\". Copy her face, ears, clothes, body proportions and the drawing style exactly. Do not copy the pose. 2 = the laboratory house, evening sky and colors to use for the background. 3 = the scene just before this one, for the mood and the path. Do not copy the pose.\nScene: early evening. Tosuni has just arrived in front of the round laboratory house. The arched wooden door behind her is already open, and warm golden light shines out. She is NOT touching the door.\nPose: she stands on the path, full body visible, turned slightly to the side (three-quarter view), with a happy little smile. She holds one orange carrot with green leaves in her right paw, in front of her chest. Her left arm hangs down relaxed beside her body.\nBody, very important: same chibi proportions as attachment 1: big round head, small body, short legs. Exactly two arms and two paws. Both arms are short, the same length and thickness, and start at the shoulders just under the head. Both arms are in front of or beside the body, never behind the back. Cream sleeves rolled up, small round white paws. Green gingham headscarf, olive green apron, brown boots. No basket. Only one carrot.\nComposition: Tosuni in the lower middle of the picture, about 40% of the picture height. Keep the top 30% calm, with only the sky and the dome roof. Keep her away from the left and right edges. Softly blurred flowers in the bottom corners.\nStyle: warm brown hand-drawn outlines, soft pastel colors, gentle shading, cozy light, same as the attachments.\nNo text, letters, numbers, logos or watermark. Generate the image now.",
+ "fix_arms": "Keep everything the same. Only fix the arms: two short arms of the same length, right paw holds the carrot, left arm hangs down beside the body.",
+ "fix_face": "Keep the pose and background. Redraw the rabbit's face, ears and body so they match attachment 1 exactly."
+}
