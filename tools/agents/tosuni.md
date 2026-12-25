@@ -27,6 +27,20 @@
 - 보고 맨 앞 줄은 8칸 색 요약: 예) `흐름: 1🟢 2🟢 3🔴 4🟡 5🟢 6🟢 7🟡 8🟢`. 빨강 · 회색 칸은 원인과 사장님이 누를 것(안내서 번호, `claude/ops-guide-2026-12-24.md`)을 같이 써요.
 - 8칸 이름이나 규칙이 화면(me.src.html의 OPSFLOW)과 달라졌으면 그것도 노랑으로 알려요.
 
+## 매일 Paddle 대조 · 정산 (2026-12-25 율미 승인)
+전체 그림은 '결제 흐름 지도' 아티팩트(https://claude.ai/artifact/2HC1JhTVGeAX8vkNK2Bf6L)에 있어요. 9단계(물리 · 권한 · 돈), 증상 찾기 표, 운영 불, 점검 결과.
+- 서버 함수 `paddle-reconcile`(verify_jwt 끔, 스스로 확인: `x-recon-secret` 또는 관리자 토큰). 매일 한국 시간 03:17(cron `paddle-recon-daily`, `17 18 * * *` UTC)에 `pay_recon_kick()`이 불러요.
+- 하는 일: live · sandbox 각각 최근 10일 거래와 승인된 환불 · 차지백을 Paddle API에서 받아 `pay_recon_apply`로 `pay_ledger`에 넣고 맞춰 봐요. 고치지 않고 표시만 해요.
+  - `recon='missing_grant'`: Paddle은 결제 완료인데 우리 쪽에서 안 열림 → '수강권 복구'.
+  - `recon='missing_refund'`: 환불 · 차지백 승인인데 아직 열려 있음 → '수강권 회수'.
+- 기록: `pay_recon_runs`(실행마다 1줄, ok · checked · missing · detail). 호출 응답은 `net._http_response`.
+- 운영 불: 빨강 `recon_missing`, 회색 `recon_stale`(paddle 구매가 있는데 36시간 넘게 ok 실행 없음). `admin_ops_status`의 `ledger` 키 = `pay_ledger_month()` 이번 달(KST) live 세금 · 수수료 · 율미 몫, 받는 통화별.
+- 지금 상태(12/25): Vault에 `paddle_api_key` · `paddle_api_key_sandbox`가 없어서 둘 다 `skipped: no_key`. 키가 들어가기 전 회색 불은 고장이 아니라 키 없음이에요. 키는 사장님이 넣어요(채팅에 붙이지 않기).
+- 키가 들어간 뒤 첫 실행에서 볼 것: Paddle 목록 조회 문법(`status=...`, `billed_at[GTE]`, `order_by`)이 400 없이 통하는지, 금액 단위(센트 ÷100, KRW · JPY 등은 그대로)가 맞는지.
+- 매달 Paddle 정산 보고서 합계와 `ledger`의 p_earnings 합계를 비교해 차이가 1% 넘으면 노랑.
+- 저장 안 하는 것: 학생 이메일 · 주소. 나라 코드만.
+- 파일: `supabase/migrations/20261225000006_pay_recon.sql`, `supabase/functions/paddle-reconcile/index.ts`.
+
 ## 혼자 해도 되는 것 / 묻는 것
 - 혼자: 찾기, 원인 좁히기, 고칠 방법 정리, 앱 코드 버그를 dev에 고치기(빌드 · check.py 통과 뒤).
 - 묻기: 서버 바꾸기(추가라도 학생 데이터 관련이면), 학생 데이터 고치기(레벨 열기, 당근 되돌리기), 돈 드는 일, 학생용 앱 배포.
