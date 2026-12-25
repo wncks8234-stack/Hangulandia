@@ -3,7 +3,7 @@
 "g": "sf",
 "c": 1,
 "q": "___ 주스 주세요!",
-"es": "¡Un zumo de fresa!",
+"es": "¡Un jugo de fresa!",
 "a": "딸기",
 "o": [
 "달기",
@@ -419,7 +419,7 @@
 "g": "dn",
 "c": 3,
 "q": "카페___ 친구를 만나요.",
-"es": "Quedo con un amigo en la cafetería.",
+"es": "Me encuentro con un amigo en el café.",
 "a": "에서",
 "o": [
 "에",
@@ -554,7 +554,7 @@
 "g": "dn",
 "c": 3,
 "q": "강아지가 ___ 사진을 찍었어요.",
-"es": "El perrito era tan mono que le hice una foto.",
+"es": "El perrito era tan lindo que le tomé una foto.",
 "a": "귀여워서",
 "o": [
 "귀엽어서",
@@ -569,7 +569,7 @@
 "g": "dn",
 "c": 3,
 "q": "___ 가방을 샀어요.",
-"es": "Compré un bolso pequeño.",
+"es": "Compré una bolsa pequeña.",
 "a": "작은",
 "o": [
 "작는",

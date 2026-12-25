@@ -258,7 +258,7 @@ cjs = rep(cjs, "[...S.sel].forEach(id=>{if(MENU.find(m=>m.id===id).sk<=0)S.sel.d
 cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", "")
 cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요 · Elige qué vender');return}sheet.classList.remove('on');")
 # answer check / feedback with array answers
-cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|');")
+cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|')||!!(Q.alts&&Q.alts.some(a=>a.join('|')===pk.join('|')));")
 cjs = rep(cjs, "`아쉬워요. 정답은 ${Q.ans}`", "`아쉬워요. 정답은 “${Q.show}” · Era “${Q.show}”`+(Q.ex?`<small style=\"display:block;font-size:12px;opacity:.75;margin-top:2px\">${Q.ex}</small>`:'')")
 cjs = rep(cjs, ":[...Q.ans].map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\">${pk[i]||''}</span>`).join('');",
           ":Q.ans.map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\" style=\"${c.length>2?'min-width:auto;padding:0 8px;font-size:18px':''}\">${pk[i]?chunk(pk[i]):''}</span>`).join('');")
@@ -288,7 +288,7 @@ cjs = rep(cjs, "look();idle();hud();zoom();if(mode==='v')rotate();else loading()
 cjs = rep(cjs, '<div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>',
  '<button class="clsb" aria-label="카페 거리"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="#6E9A55"/><circle cx="16.5" cy="9" r="2.6" fill="#A9CB93"/><path d="M3 19a6 6 0 0 1 12 0z" fill="#6E9A55"/><path d="M13.5 19a4.6 4.6 0 0 1 8.5-1.6V19z" fill="#A9CB93"/></svg><span>카페 거리</span></button><div class="pill-coin"><span class="cc"></span><span class="cv"></span></div><span class="sp1"></span>')
 cjs = rep(cjs, " $('.rotb').onclick=", " $('.clsb').onclick=()=>{if(S.open){toast('영업이 끝나면 볼 수 있어요 · Termina el día primero');return}ourClass('street');try{window.__obEv&&window.__obEv('street')}catch(e){}/* 12/23 점검: 5일차 [카페 거리] 미션이 끝나지 않던 것 */};\n $('.rotb').onclick=")
-cjs = rep(cjs, "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');", "pk.done=true;const ok=pk.join('|')===Q.ans.join('|');if(ok)S.okN=(S.okN||0)+1;")
+cjs = rep(cjs, "pk.done=true;const ok=pk.join('|')===Q.ans.join('|')||!!(Q.alts&&Q.alts.some(a=>a.join('|')===pk.join('|')));", "pk.done=true;const ok=pk.join('|')===Q.ans.join('|')||!!(Q.alts&&Q.alts.some(a=>a.join('|')===pk.join('|')));if(ok)S.okN=(S.okN||0)+1;")
 cjs = rep(cjs, " // ---------- shop ----------", r""" // ---------- 처음 안내 (owner 2026-12-20: 글은 짧게, 토순이 그림과 함께) ----------
  function tour(key,steps,done){if(LS.getItem(key)||window.__tourOn)return;if(navigator.webdriver&&!/[?&]tour/.test(location.search))return;/* 자동 검사에서는 안내를 띄우지 않음 */steps=steps.filter(t=>!t.sel||(()=>{const e=root.querySelector(t.sel);return e&&e.getBoundingClientRect().width>0})());if(!steps.length)return;
   window.__tourOn=1;const o=document.createElement('div');o.className='tour';o.innerHTML='<div class="tsh"></div><div class="thole"></div><div class="tbx"><img alt=""><div class="ttx"><b></b><div class="es"></div><div class="tft"><span class="tdots"></span><button class="tsk">건너뛰기 · Saltar</button><button class="tnx"></button></div></div></div>';root.appendChild(o);
