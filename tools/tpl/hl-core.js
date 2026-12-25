@@ -274,6 +274,8 @@
       changed = true;
     }
     if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
+    try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
     if (applyClass(r)) changed = true;
     if (changed && frameShown()) reloadFrame();
     flushErr();
