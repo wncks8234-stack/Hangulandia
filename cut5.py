@@ -38,5 +38,5 @@ if __name__=='__main__':
     make('A6c','L5c',[(480,900),(350,1220),(200,1340)],[(650,1290,305,185),(668,1160,140,120)],T('A6c',760,900),keep=(570,1070,760,1170),post=can)
     make('D3','L5d',[(380,870),(350,1080)],[(700,1100,280,110)],T('D3',900,1000),fl=(560,768,850,1075,697,840,160),keep=(500,840,590,960))
     make('D4','L5e',[(380,870),(350,1080)],[(700,1100,280,110)],T('D4',900,1000),fl=(560,725,850,1075,700,800,185),keep=(500,840,590,960))
-    for k,sc,cx,by in(('L5a',.80,535,1330),('L5b',.75,535,1420),('L5c',.75,520,1440),('L5d',1.10,540,1215),('L5e',1.10,540,1215)):  # 1080×1920 화면에 놓기: 위는 글자 자리
-        im=cv2.imread(f'art/{k}.png');M=np.float32([[sc,0,540-sc*cx],[0,sc,1590-sc*by]]);cv2.imwrite(f'art/{k}.png',cv2.warpAffine(im,M,(1080,1920),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=tuple(float(v) for v in IV)))
+    for k,sc,cx,by in(('L5a',.78,535,1330),('L5b',.67,535,1420),('L5c',.67,520,1440),('L5d',1.02,540,1215),('L5e',1.02,540,1215)):  # 1080×1920 화면에 놓기: 위는 글자 자리
+        im=cv2.imread(f'art/{k}.png');M=np.float32([[sc,0,540-sc*cx],[0,sc,1640-sc*by]]);cv2.imwrite(f'art/{k}.png',cv2.warpAffine(im,M,(1080,1920),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=tuple(float(v) for v in IV)))

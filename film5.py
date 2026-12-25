@@ -49,18 +49,27 @@ def lv(a,b,g=None):  # 아이보리에서 나타나고 아이보리로 사라짐
         if g:g(f,M,im,t)
         return cv2.addWeighted(f,k,np.full_like(f,IVO),1-k,0) if (k:=ez(seg(t,a,a+.45))*(1-ez(seg(t,b-.4,b-.02))))<1 else f
     return fx
-def LV(t0,t1,name,n,say,L,c):  # 커리큘럼: 레벨 이름 · 강의 수 · 한 줄 약속 · 배우는 것 세 줄
-    return Soft(t0,t1,[(124,ww(name,c)),(60,ww(n)),(26,[' ']),(70,ww(say,c)),(16,[' '])]+[(60,ww(x)) for x in L],270,.09,ew=0)
+def es(l,at,c=None):return [(w,c,at) for w in l.split()]  # 스페인어 줄: 한 번에 떠오름
+def K(t0,t1,ko,sp,n=86,m=50,y=300,dark=False,**kw):  # 한국어 크게(마지막 줄 강조색) + 스페인어 작게 밑에
+    L=[(n,ww(x,(GD if dark else HI) if i==len(ko)-1 else (CR if dark else None))) for i,x in enumerate(ko)]+[(8,[' '])]+[(m,es(x,t0+.45,CR if dark else None)) for x in sp]
+    return Soft(t0,t1,L,y,.13,**{**(DKE if dark else {}),**kw})
+def LV(t0,t1,name,sn,say,ssay,L,c):  # 커리큘럼: 줄마다 한국어 + 스페인어
+    R=[(98,ww(name,c)),(46,es(sn,t0+.3)),(20,[' ']),(68,ww(say,c)),(42,es(ssay,t0+.7,c)),(20,[' '])]
+    for q,(a,b) in enumerate(L):at=t0+1.0+.3*q;R+=[(54,es(a,at)),(36,es(b,at+.15)),(8,[' '])]
+    return Soft(t0,t1,R,272,.09,ew=0)
 def env(f,M,im,t):x,y=pt(M,im,.5,.62);glow(f,x,y,420+24*math.sin(t*2.2),(160,225,255),.30)
 shots=[S(0,[(0,'E5a'),(3.2,'E5b',.3)],(.5,.5,1.0),(.5,.54,1.10),0,gl),S(6.3,[(6.3,'E5c'),(8.0,'E5d',.2)],(.5,.5,1.0),(.5,.53,1.07),.45),
 S(9.6,'E5e',(.5,.5,1.0),(.5,.5,1.05),.45,lap),S(12.4,'P_f',(.5,.5,1.05),(.5,.52,1.0),.45),S(14.6,'P_desk',(.5,.5,1.0),(.5,.5,1.05),.45,book),
 S(19.4,'P_gar',(.5,.5,1.0),(.5,.5,1.05),.45,phone),
 S(24.4,'L5a',(.5,.80,1.0),(.5,.80,1.03),.4,lv(24.75,29.4)),S(29.4,[(29.4,'L5b'),(31.9,'L5c',.25)],(.5,.80,1.0),(.5,.80,1.03),.01,lv(29.4,34.4),ref=False),S(34.4,[(34.4,'L5d'),(36.4,'L5e',.25)],(.5,.80,1.0),(.5,.80,1.03),.01,lv(34.4,39.4,P_(6,36.6)),ref=False),
-S(39.4,'E5b',(.5,.60,1.18),(.5,.5,1.0),.5,gl,ez),S(44.6,'P_d4',(.60,.5,1.0),(.60,.56,1.08),.35),S(47.4,'P_env',(.5,.52,1.0),(.5,.54,1.12),.4,env)]
-caps=[C(.6,5.6,[('Tosuni sacó',83),('tres cosas.',93,'h')]),title(2.0,5.6),C(6.6,9.3,[('Hola, soy Yoolmi.',90),('Yo te enseño.',83,'h')]),C(10.0,14.1,[('Aprende',83),('con las lecciones.',90,'h')]),
-C(14.9,18.9,[('Repasa',83),('con el material.',90,'h')]),C(19.8,23.9,[('Practica',83),('en la app.',90,'h')]),
-LV(24.8,28.95,'Semilla','4 lecciones','Aprendes a leer hangul.',['Consonantes y vocales','Batchim y pronunciación','Lectura real y saludos'],SO),
-LV(29.8,33.95,'Brote','8 lecciones','Conversación cotidiana.',['Presentarte','Pedir en un café','Pasado y futuro'],GR),
-LV(34.8,38.95,'Pétalo','8 lecciones','Gramática y escritura.',['Partículas y verbos','Unir oraciones','Cortesía y tiempos'],PK),
-C(39.9,44.2,[('Lecciones, material y app:',74),('todo en un paquete.',90,'h')]),C(45.0,47.0,[('¡Espera!',100,'h')]),C(47.9,51.2,[('Queda una carta.',90,'h')]),endcap(52.0)]
+S(39.4,'E5b',(.5,.46,1.07),(.5,.5,1.0),.5,gl,ez),S(44.6,'P_d4',(.60,.5,1.0),(.60,.56,1.08),.35),S(47.4,'P_env',(.5,.52,1.0),(.5,.54,1.12),.4,env)]
+caps=[K(.6,5.6,['토순이가 세 가지를 꺼냈어요.'],['Tosuni sacó tres cosas.'],78,50),K(2.0,5.6,['Hangulandia에서'],['Desde Hangulandia'],82,50,1440,True),
+K(6.6,9.3,['안녕하세요, 율미예요.','제가 가르쳐 드릴게요.'],['Hola, soy Yoolmi. Yo te enseño.'],78,46),
+K(10.0,14.1,['강의로 배우고'],['Aprende con las lecciones.'],96,54),K(14.9,18.9,['교재로 복습하고'],['Repasa con el material.'],96,54),K(19.8,23.9,['앱으로 연습해요.'],['Practica en la app.'],96,54),
+LV(24.8,28.95,'씨앗 · 강의 4개','Semilla · 4 lecciones','한글을 읽을 수 있어요.','Aprendes a leer hangul.',[('자음과 모음','Consonantes y vocales'),('받침과 발음','Batchim y pronunciación'),('실전 읽기와 인사','Lectura real y saludos')],SO),
+LV(29.8,33.95,'새싹 · 강의 8개','Brote · 8 lecciones','일상 대화를 배워요.','Conversación cotidiana.',[('자기소개하기','Presentarte'),('카페에서 주문하기','Pedir en un café'),('과거와 미래 말하기','Pasado y futuro')],GR),
+LV(34.8,38.95,'꽃잎 · 강의 8개','Pétalo · 8 lecciones','문법과 글쓰기를 배워요.','Gramática y escritura.',[('조사와 동사','Partículas y verbos'),('문장 잇기','Unir oraciones'),('높임과 시제','Cortesía y tiempos')],PK),
+K(39.9,44.2,['강의, 교재, 앱을','한 패키지에 담았어요.'],['Lecciones, material y app:','todo en un paquete.'],78,44),
+K(45.0,47.0,['잠깐만요!'],['¡Espera!'],100,56),K(47.9,51.2,['편지가 한 통 남았어요.'],['Queda una carta.'],90,54),
+Soft(52.0,60,[(92,ww('율미의 한국어 강의')),(54,es('Curso de coreano con Yoolmi',52.3)),(40,[' ']),(72,ww('강의 · 교재 · 앱',HI)),(48,es('Lecciones · Material · App',52.8,HI))],760,.05,ew=0)]
 if __name__=='__main__':film('E5',shots,caps,51.3,first_dark=False)
