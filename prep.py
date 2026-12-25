@@ -9,11 +9,12 @@ def sp(k,w=None):
     if w and w!=im.width:im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS);im=im.filter(ImageFilter.UnsharpMask(2,80,2)) if w>300 else im
     return im
 # 연구소 바탕
-h=Image.open(M+'cf-lab-st-holo.webp').convert('RGB');sv(h.crop((0,568,852,1846)),'L_holo')
-c=Image.open(M+'cf-lab-st-cap.webp').convert('RGB');sv(c.crop((0,300,852,1578)),'L_cap')
-# 흐린 바탕
 def blur(k,o,r=16,b=1.0):sv(op(k).filter(ImageFilter.GaussianBlur(r)).point(lambda v:min(255,int(v*b))),o)
-blur('A1a','P_kit',14,1.02);blur('E5a','P_desk',34);blur('E3a','P_gar',22)
+def base():  # 앱 연구소 바탕 · 흐린 바탕 (python3 prep.py 로 직접 돌릴 때만)
+    h=Image.open(M+'cf-lab-st-holo.webp').convert('RGB');sv(h.crop((0,568,852,1846)),'L_holo')
+    c=Image.open(M+'cf-lab-st-cap.webp').convert('RGB');sv(c.crop((0,300,852,1578)),'L_cap')
+# 흐린 바탕
+    blur('A1a','P_kit',14,1.02);blur('E5a','P_desk',34);blur('E3a','P_gar',22)
 # 캡슐 빼기
 def clean(k,o,box):
     im=cv2.imread(A+k+'.png');m=np.zeros(im.shape[:2],np.uint8);x0,y0,x1,y1=box;cv2.ellipse(m,((x0+x1)//2,(y0+y1)//2),((x1-x0)//2,(y1-y0)//2),0,0,360,255,-1);s=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA);r=cv2.inpaint(s,cv2.resize(m,(512,768)),9,cv2.INPAINT_TELEA);r=cv2.resize(r,(1024,1536),interpolation=cv2.INTER_CUBIC);a=cv2.GaussianBlur(m,(0,0),4)[...,None]/255.;cv2.imwrite(A+o+'.png',(im*(1-a)+r*a).astype(np.uint8))
@@ -33,6 +34,7 @@ def glass(f,w=520):
     d.line([(W*.25,H*.30),(W*.285,H*.62)],fill=(255,255,255,190),width=int(W*.035));d.ellipse([W*.275,H*.66,W*.31,H*.66+W*.035],fill=(255,255,255,190))
     return im.resize((w,H//S),Image.LANCZOS)
 if __name__=='__main__':
+    base()
     for k in('A3a','A3b','A3b2'):
         im=op(k);print(k,im.size)
     for f in range(0,11):glass(f/10).save(f'art/_glass{f}.png')
