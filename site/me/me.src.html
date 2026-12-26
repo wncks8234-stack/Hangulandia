@@ -834,6 +834,33 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .adbk li{align-items:center;flex-wrap:wrap}.adbk button{margin-left:auto;flex:none;white-space:nowrap}.adbk .adx{border-width:1px}.adg .ader{min-width:0;flex:1}.ader i{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
 @media (min-width:761px){body[style*='--ntc'] .sb{top:var(--ntc);height:calc(100vh - var(--ntc))}}
 @media (max-width:760px){body[style*='--ntc'] .rail{top:calc(12px + var(--ntc))!important}#ylntc{padding-top:calc(9px + env(safe-area-inset-top))}}
+/* 2026-12-26 율미: 내 수업 들어가기 전 화면 — AI 한 줄은 화면 맨 아래. 화면이 짧으면 아이콘 아래로 이어지고 글자와 겹치지 않음 */
+body:not(.fsm) .main:has(.nt2s){padding-bottom:26px!important}
+body:not(.fsm) .ntab.nt2s{min-height:calc(100svh - 52px - var(--ntc,0px));overflow:visible}
+.nt2s .nt2{flex:1;margin-bottom:0}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:32px}.nt2s .ntapp:not([hidden]){margin-top:-16px}
+.nt2s .ntai.nt2ai{margin-top:auto;align-items:center}
+@media (max-width:760px){body:not(.fsm) .main:has(.nt2s){padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}body:not(.fsm) .ntab.nt2s{min-height:calc(100svh - 106px - env(safe-area-inset-bottom) - var(--ntc,0px))}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:20px}body:has(.gs) .nt2s .ntai.nt2ai{margin-bottom:64px}}
+.nt2s .nt2tiles .ntt small{white-space:nowrap}
+@media (max-width:760px) and (max-height:720px){.nt2s .nt2pic,.nt2s .nt2pic>img{height:min(24svh,170px)!important;aspect-ratio:auto!important;object-fit:cover}.nt2s .nt2tiles{margin-top:12px}.nt2s .nt2ti{font-size:20px;margin:3px 0 5px}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:12px}}
+/* 2026-12-26 율미: 위 메뉴와 아래 강의 메뉴를 한 벌로 — 휴대폰은 같은 갈색 막대 + 선 아이콘 + 노란 동그라미, PC는 왼쪽 메뉴와 같은 바탕 + 선 아이콘 */
+.nt2s .nt2tiles{background:var(--side);border-radius:26px;padding:16px 14px 14px;gap:6px!important;box-sizing:border-box}
+.nt2s .nt2tiles .ntt{width:112px!important;gap:0;padding:0}
+.nt2s .nt2tiles .nti{width:44px!important;height:44px!important;margin:0 auto 4px;border-radius:50%;transform:none}
+.nt2s .nt2tiles .nti .ic{width:26px;height:26px;background:none!important;padding:0!important;border-radius:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nt2s .nt2tiles .ntt small{margin-top:2px}
+.nt2s .nt2tiles .ntt:not(.on):hover .nti{background:rgba(63,49,41,.07)!important;transform:none}
+.nt2s .nt2tiles .ntt.on .nti{background:var(--yel)!important;color:#3F3129;outline:0}
+@media (max-width:760px){
+.nt2s .nt2{margin-top:14px}
+.nt2s .nt2tiles{background:#3F3129;border-radius:28px;padding:11px 8px 12px;margin-top:14px}
+.nt2s .nt2tiles .ntt{flex:1 1 0!important;width:auto!important;color:#FBF9F5}
+.nt2s .nt2tiles .nti{color:#E9DCCB}
+.nt2s .nt2tiles .ntt small{color:#CDBBA6!important;font-size:12px}
+.nt2s .nt2tiles .ntt:not(.on):hover .nti{background:none!important}
+.nt2s .nt2go{background:var(--yel)!important;color:#3F3129!important}
+.nt2s .ntapp:not([hidden]){margin-top:-8px}}
+@media (max-width:760px) and (max-height:800px){body:has(.gs) .nt2s .nt2pic,body:has(.gs) .nt2s .nt2pic>img{height:min(19svh,140px)!important;aspect-ratio:auto!important;object-fit:cover}}
+@media (max-width:760px) and (max-height:720px){.nt2s .nt2{margin-top:10px}.nt2s .nt2tiles{padding:6px 8px 8px;margin-top:10px}.nt2s .nt2tiles .nti{width:36px!important;height:36px!important;margin-bottom:0}}
 .rs-q{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:13px}.rs-f{display:grid;gap:8px;max-width:640px;margin-top:8px;justify-items:start}.rs-f input,.rs-f select{font:inherit;font-size:14px;min-height:42px;width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink)}.rs-d{grid-template-columns:auto auto 1fr;align-items:center}.rs-d label{display:flex;align-items:center;gap:6px;font-size:14px}.rs-d label input{width:72px}.rs-d button{grid-column:1/-1}.rs-on{display:flex;gap:12px;align-items:center;max-width:640px;padding:12px 0;margin-top:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.rs-on p{margin:0;flex:1;min-width:0}.rs-on p b{display:block;font-size:14px}@media (max-width:760px){.adbk li>span{flex-basis:100%}.rs-d{grid-template-columns:auto 1fr}.rs-d input[name=note]{grid-column:1/-1}}
 .adg{list-style:none;margin:6px 0 0;padding:0;font-size:13px}.adg li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.adg li span{color:var(--mute);min-width:84px}.adg li small{margin-left:auto}
 @media (max-width:760px){.adr{grid-template-columns:1fr;gap:8px}.adm{flex-direction:row;gap:12px;align-items:center}.adlv{flex-wrap:wrap}.adlva{flex-basis:100%}}
@@ -3676,10 +3703,10 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
   var bar=vid&&q&&!L.done?'<span class="nt2bar"><i style="width:'+q+'%"></i></span>':'';
   var pic='<span class="nt2pic">'+img('hero-'+L.level+'-'+L.no,'','')+(L.open&&vid?'<span class="nt2pl" aria-hidden="true"></span>':'')+(!vid&&L.open?'<span class="nt2soon">'+lc('영상 준비 중','Video en camino')+'</span>':'')+'</span>';
   pic=L.open?'<button class="nt2pb" data-dfull'+(vid?'':' data-ntw="b"')+' aria-label="'+esc(lab)+'">'+pic+'</button>':'<a class="nt2pb" href="#/billing">'+pic+'</a>';
-  var tile=function(k,lab,sm,act,cls){return '<button class="ntt'+(cls||'')+'" '+act+'><span class="nti">'+img(k==='w'?'dk-p':'dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+'</button>';};
+  var tile=function(k,lab,sm,act,cls){return '<button class="ntt'+(cls||'')+'" '+act+'><span class="nti">'+DKI[k]+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+'</button>';};
   var tiles=L.open?tile('v',dkName('v'),!vid?lc('곧 올라와요','Muy pronto'):L.done||!(L.seconds>0)?(lmin(L)?lc(lmin(L)+'분',lmin(L)+' min'):''):lc(rem+'분 남음','Quedan '+rem+' min'),'data-nti="v" aria-expanded="false"',' nt2v'+(vid?'':' off'))+
       tile('b',dkName('b'),pg?String(pg):'','data-nti="b" aria-expanded="false"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-nti="w" aria-expanded="false"'):'';
-  tiles+='<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'))+'</small></button>';
+  tiles+='<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+DKI.a+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'))+'</small></button>';
   var ai='';try{var r=rmAIMsg(L);ai='<a class="ntai nt2ai aitint" href="#/ai" style="'+aiBgCss(myAI())+'">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){}
   return '<section class="ntab nt2s" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="nt2">'+
     '<div class="nt2card">'+pic+'<div class="nt2tx"><span class="nt2lv">'+lv+'</span><h2 class="nt2ti">'+esc(title(L))+'</h2><p class="nt2sb">'+esc(sub)+'</p>'+bar+go+'</div></div>'+
