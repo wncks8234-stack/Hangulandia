@@ -242,6 +242,12 @@ for name in ['Main', 'DetailKoH', 'Privacy', 'Terms']:
                'function chk(){var h=document.querySelector(".hero h1");var ok=h&&h.getBoundingClientRect().height>0;'
                'if(ok){var f=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(done,250)});return}'
                'if(Date.now()-t0>9000){done();return}setTimeout(chk,120)}chk()})();</script>')
+        # 2026-12-27 렉: 화면 밖 칸의 움직임은 멈추고(다시 보이면 이어짐), 인사 영상은 누를 때만 받는다. 보이는 모습은 그대로.
+        guard += '<style>[data-yl-off] *,[data-yl-off] *::before,[data-yl-off] *::after{animation-play-state:paused!important}</style>'
+        scr += ('<script>(function(){if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){'
+                'e.isIntersecting?e.target.removeAttribute("data-yl-off"):e.target.setAttribute("data-yl-off","")})},{rootMargin:"160px"}),n=0;'
+                'function go(){var s=document.querySelectorAll("main>section,main>div,section");if(s.length<4&&n++<60){setTimeout(go,200);return}[].forEach.call(s,function(x){if(!x._yl){x._yl=1;io.observe(x)}})}go()})();</script>')
+        t = re.sub(r'(<video[^>]*?)preload="metadata"', r'\1preload="none"', t)
         t = t.replace('</head>', lcss2 + guard + '</head>', 1)
         t = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + lhtml2 + scr, t, count=1)
     t = re.sub(r'<meta name="viewport"[^>]*>', '', t, count=1)
