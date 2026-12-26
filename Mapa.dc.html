@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="hl-ver" content="20261226.2215-9e9685e">
+<meta name="hl-ver" content="20261226.2224-78c2ca6">
 <meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="한글란디아">
@@ -649,15 +649,9 @@ function all(){return g('yoolmi-grad-SS')==='1'||lv()>=2}
 function read(k){return all()||!!g('yoolmi-book-'+k)||g('yoolmi-hw-SS-w'+k.charAt(2))==='1'}
 function leaves(){var n=0;for(var c=1;c<9;c++)if(['a','b','c'].every(function(b){return read('ss'+c+b)}))n++;return n}
 /* 나무껍질 나팔 — 한 챕터를 마칠 때마다 새잎 하나 (모두 8장) */
-function horn(n){var L=[[70,150,-150],[101,104,-128],[134,77,-110],[166,48,-104],[92,190,48],[126,166,40],[160,146,34],[52,176,196]],o='';
-for(var i=0;i<n;i++){var p=L[i];o+='<g transform="translate('+p[0]+' '+p[1]+') rotate('+p[2]+')"><path d="M0 0C8-15 26-19 42-6 30 11 11 13 0 0Z" fill="#8CCB7F" stroke="#6B3F1D" stroke-width="6" stroke-linejoin="round"/><path d="M7 0C17-4 25-5 33-5" fill="none" stroke="#5E9E58" stroke-width="3.5" stroke-linecap="round"/></g>'}
-return '<svg viewBox="0 0 250 250" aria-hidden="true"><path d="M58 190C38 232 92 244 112 206" fill="none" stroke="#6B3F1D" stroke-width="13" stroke-linecap="round"/><path d="M58 190C38 232 92 244 112 206" fill="none" stroke="#8CCB7F" stroke-width="5" stroke-linecap="round"/>'+
-'<path d="M24 208C62 176 112 120 156 30L228 122C150 146 86 184 46 226 34 234 14 220 24 208Z" fill="#C98B55" stroke="#6B3F1D" stroke-width="9" stroke-linejoin="round"/>'+
-'<path d="M46 226C86 184 150 146 228 122L214 104C142 130 78 172 36 217Z" fill="#A96C3C"/>'+
-'<path d="M66 190C86 172 104 152 118 132M112 162C130 146 146 128 160 104M150 74C146 84 142 92 137 100" fill="none" stroke="#99602F" stroke-width="5" stroke-linecap="round"/>'+
-'<path d="M156 30C174 14 210 32 226 64 240 92 242 116 228 122 212 130 184 112 168 84 154 60 148 38 156 30Z" fill="#6E4526" stroke="#6B3F1D" stroke-width="9" stroke-linejoin="round"/>'+
-'<path d="M158 34C174 22 204 38 219 67 232 92 234 112 226 118" fill="none" stroke="#E9BE8B" stroke-width="7" stroke-linecap="round"/>'+
-'<path d="M72 158L104 194M84 146L118 184" fill="none" stroke="#6B3F1D" stroke-width="13" stroke-linecap="round"/><path d="M72 158L104 194M84 146L118 184" fill="none" stroke="#8CCB7F" stroke-width="6" stroke-linecap="round"/>'+o+'</svg>'}
+function horn(n){var L=[[.26,.61,172],[.78,.6,8],[.71,.15,-128],[.83,.7,62],[.84,.27,-18],[.38,.75,112],[.84,.07,-78],[.76,.45,-8]],o='';
+for(var i=0;i<n;i++){var p=L[i];o+='<g transform="translate('+(57+136*p[0])+' '+(36+200*p[1])+') rotate('+p[2]+')"><path d="M0 0C8-15 26-19 42-6 30 11 11 13 0 0Z" fill="#C6CF45" stroke="#6B3F1D" stroke-width="5" stroke-linejoin="round"/><path d="M7 0C17-4 25-5 33-5" fill="none" stroke="#8E9A2E" stroke-width="3" stroke-linecap="round"/></g>'}
+return '<svg viewBox="0 0 250 250" aria-hidden="true"><g transform="translate(250 0) scale(-1 1)"><image href="media/horn.webp?v=1" x="57" y="36" width="136" height="200"/>'+o+'</g></svg>'}
 var ctx=null;function duck(on){try{window.parent.__hlDuck&&window.parent.__hlDuck(on)}catch(e){}}
 function start(){var K=ko(),pool=[];for(var c=8;c>0;c--)['c','b','a'].forEach(function(b){var k='ss'+c+b;if(read(k))pool=pool.concat(S[k])});
 var sig=String(pool.length),st=(g('yoolmi-horn-n')||'').split(':'),at=st[0]===sig?(+st[1]||0)%pool.length:0,Q=[],N=Math.min(3,pool.length);for(var q=0;q<N;q++)Q.push(pool[(at+q)%pool.length]);
