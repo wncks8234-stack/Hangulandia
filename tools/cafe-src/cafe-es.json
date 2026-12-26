@@ -143,8 +143,8 @@
   "당근 주스": "Jugo de zanahoria",
   "당근 사과 주스": "Jugo de zanahoria y manzana",
   "당근 레몬 에이드": "Limonada de zanahoria",
-  "당근 딸기 스무디": "Smoothie de zanahoria y fresa",
-  "당근 블루베리 스무디": "Smoothie de zanahoria y mora azul",
+  "당근 딸기 스무디": "Batido de zanahoria y fresa",
+  "당근 블루베리 스무디": "Batido de zanahoria y arándanos",
   "당근 쿠키": "Galleta de zanahoria",
   "당근 초코 쿠키": "Galleta de zanahoria y chocolate",
   "당근 버터 쿠키": "Galleta de zanahoria y mantequilla",
@@ -153,7 +153,7 @@
   "당근 케이크": "Pastel de zanahoria",
   "당근 컵케이크": "Cupcake de zanahoria",
   "당근 조각 케이크": "Rebanada de pastel de zanahoria",
-  "당근 롤케이크": "Brazo de gitano de zanahoria",
+  "당근 롤케이크": "Rollo de pastel de zanahoria",
   "당근 티라미수": "Tiramisú de zanahoria",
   "당근 2단 케이크": "Pastel de zanahoria de 2 pisos",
   "당근": "Zanahoria",
@@ -525,6 +525,30 @@
  },
  "rx": [
   [
+   "^1일$",
+   "1 día"
+  ],
+  [
+   "^1번$",
+   "1 vez"
+  ],
+  [
+   "^손님 1명$",
+   "1 cliente"
+  ],
+  [
+   "^맞힌 주문 1개$",
+   "1 pedido acertado"
+  ],
+  [
+   "^엽서 1장$",
+   "1 postal"
+  ],
+  [
+   "^재고 1$",
+   "Queda 1"
+  ],
+  [
    "^(\\d+)등 · (\\d+)개$",
    "#$1 · $2"
   ],
@@ -680,18 +704,57 @@
    "^도감 보너스 \\+([\\d,]+원)$",
    "Bono de colección +$1"
   ],
-  ["^고용하면: (.+)$", "Al contratar: $1"],
-  ["^다음 레벨: (.+)$", "Siguiente nivel: $1"],
-  ["^새싹반(?:이 되면|부터) 고용할 수 있어요$", "Se contrata desde el nivel Brote"],
-  ["^꽃잎반(?:이 되면|부터) 고용할 수 있어요$", "Se contrata desde el nivel Pétalo"],
-  ["^새싹반이 되면 올릴 수 있어요$", "Sube desde el nivel Brote"],
-  ["^꽃잎반이 되면 올릴 수 있어요$", "Sube desde el nivel Pétalo"],
-  ["^매장 넓히기 → (.+)$", "Agrandar → $1"],
-  ["^새싹반이 되면 넓힐 수 있어요$", "Se agranda desde el nivel Brote"],
-  ["^꽃잎반이 되면 넓힐 수 있어요$", "Se agranda desde el nivel Pétalo"],
-  ["^([\\d,]+원)을 써요 · 남는 돈 (-?[\\d,]+원)$", "Gastas $1 · Te quedan $2"],
-  ["^1개 주문 ([\\d,]+원)$", "Pedir $1"],
-  ["^5개 주문 ([\\d,]+원)$", "×5 $1"],
-  ["^(보통 손님|단골 손님|큰손 손님) ([\\d,]+원)$", "$1 $2"]
+  [
+   "^고용하면: (.+)$",
+   "Al contratar: $1"
+  ],
+  [
+   "^다음 레벨: (.+)$",
+   "Siguiente nivel: $1"
+  ],
+  [
+   "^새싹반(?:이 되면|부터) 고용할 수 있어요$",
+   "Se contrata desde el nivel Brote"
+  ],
+  [
+   "^꽃잎반(?:이 되면|부터) 고용할 수 있어요$",
+   "Se contrata desde el nivel Pétalo"
+  ],
+  [
+   "^새싹반이 되면 올릴 수 있어요$",
+   "Sube desde el nivel Brote"
+  ],
+  [
+   "^꽃잎반이 되면 올릴 수 있어요$",
+   "Sube desde el nivel Pétalo"
+  ],
+  [
+   "^매장 넓히기 → (.+)$",
+   "Agrandar → $1"
+  ],
+  [
+   "^새싹반이 되면 넓힐 수 있어요$",
+   "Se agranda desde el nivel Brote"
+  ],
+  [
+   "^꽃잎반이 되면 넓힐 수 있어요$",
+   "Se agranda desde el nivel Pétalo"
+  ],
+  [
+   "^([\\d,]+원)을 써요 · 남는 돈 (-?[\\d,]+원)$",
+   "Gastas $1 · Te quedan $2"
+  ],
+  [
+   "^1개 주문 ([\\d,]+원)$",
+   "Pedir $1"
+  ],
+  [
+   "^5개 주문 ([\\d,]+원)$",
+   "×5 $1"
+  ],
+  [
+   "^(보통 손님|단골 손님|큰손 손님) ([\\d,]+원)$",
+   "$1 $2"
+  ]
  ]
 }
