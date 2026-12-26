@@ -37,7 +37,7 @@ if(ok)b.onclick=function(){if(dn)return;dn=true;put('yoolmi-chatok-'+w,'1');var 
 c.appendChild(r);c.appendChild(dl);var s=E('div','rt-sp');s.setAttribute('aria-hidden','true');for(var k=0;k<4;k++)s.appendChild(E('i'));c.appendChild(s);p.appendChild(c)}
 function met(w){var a=d.querySelector('.mp-chat a.mp-fr[href*="c='+w+'"]');return a?!a.classList.contains('lk'):open(w,1)}
 function list(w){var X=W[w],p=frame(w,L(X.n[0],X.n[1]),L('채널 '+X.ch+' · 이야기를 골라요','Canal '+X.ch+' · Temas'),pickCh);var b=E('div','rt-b');
-for(var n=1;n<9;n++)(function(n){var T=D[w+n],ok=open(w,n),r=E('button','rt-l'+(ok?'':' lk'));r.type='button';r.appendChild(E('i','',n));var s=E('span','',T.t[K()?0:1]);s.appendChild(E('small','',ok?T.c[K()?0:1]:L('이 챕터 비법책 3권을 읽으면 열려요','Se abre con los 3 libros')));r.appendChild(s);if(g('yoolmi-rt-'+w+n))r.appendChild(E('b','',L('마쳤어요','Hecho')));
+for(var n=1;n<9;n++)(function(n){var T=D[w+n],ok=open(w,n),r=E('button','rt-l'+(ok?'':' lk'));r.type='button';r.appendChild(E('i','',n));var s=E('span','',T.t[K()?0:1]);s.appendChild(E('small','',ok?T.c[K()?0:1]:L('이 챕터 강의 조각 3개를 보면 열려요','Se abre con las 3 clases')));r.appendChild(s);if(g('yoolmi-rt-'+w+n))r.appendChild(E('b','',L('마쳤어요','Hecho')));
 if(ok)r.onclick=function(){talk(w,n)};else r.setAttribute('aria-disabled','true');b.appendChild(r)})(n);
 var ox=0;try{ox=(JSON.parse(g('yoolmi-ox')||'[]')||[]).filter(function(x){return !x.r&&x.b===w}).length}catch(e){}
 var q=E('button','rt-g',L('문법 물어보기','Preguntar gramática')+(ox?L(' · 틀린 문제 '+ox,' · '+ox+' errores'):''));q.type='button';q.onclick=function(){shut();(window.parent.__hlGo||function(u){location.href=u})('Carta.dc.html?c='+w)};b.appendChild(q);p.appendChild(b)}

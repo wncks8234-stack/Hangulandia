@@ -37,7 +37,7 @@ Q ¿Qué no hay en el bolso de Sofía?|Un gorro|Un libro|Un paraguas
 @so3|El sábado a las tres|Fechas y horas
 F El sábado es el cumpleaños de Daniel. / Hoy es jueves.
 ¿Qué día del mes es el sábado? => Es veintiséis.
-¿A qué hora nos vemos? => Mmm, yo también trabajo el sábado.
+¿A qué hora nos vemos? => Mmm, trabajo también los sábados.
 ¿Hoy es el cumpleaños de Daniel? => No, hoy es jueves. / El cumpleaños es el sábado.
 F El sábado trabajo en el hospital de nueve a dos.
 Nos vemos a las tres. => ¡Sí, a las tres está bien!
@@ -66,7 +66,7 @@ Ponte un gorro. => ¡Sí, me pongo el gorro!
 Entra en un café. => ¡Buena idea, entro en un café!
 Usa un paraguas grande. => Tampoco puedo usar uno grande. / ¡Hace mucho viento!
 F Ahora el cielo está azul. / La gente no lleva paraguas.
-¿Ahora no llueve? => ¡Sí, ahora no llueve!
+¿Ahora no llueve? => ¡No, ahora no llueve!
 ¿Está despejado? => ¡Sí, está muy despejado!
 ¿Todavía llueve mucho? => No, el cielo está azul.
 Q ¿Qué tiempo hace ahora?|Está despejado|Está lloviendo|Está nevando
@@ -188,15 +188,15 @@ Entonces toma un taxi. => ¡Sí, justo ahí viene un taxi!
 Aunque camines despacio, no llegas tarde. => Tardo veinte minutos. / ¡Entonces llego a las diez y diez!
 Falta una hora para la cita. => ¡No, solo faltan diez minutos!
 F Bajé del taxi. / Hoy me veo con tres amigos. / Pero solo veo a dos.
-¿Uno todavía no llegó? => Sí, ese amigo también llega tarde.
+¿Uno todavía no llegó? => No, ese amigo también llega tarde.
 ¿Llegaron todos? => No, falta uno por llegar.
 ¿Faltan dos por llegar? => No, dos ya llegaron. / Solo falta uno.
 F Llegó el último amigo. / Pero me mira los pies y se ríe mucho. / Ahora estoy descalzo.
 ¿Te quitaste los zapatos? => Sí, me los quité porque me dolían mucho los pies.
-¿Ya no te duelen los pies? => ¡Sí, descalzo es lo más cómodo!
+¿Ya no te duelen los pies? => ¡No, descalzo es lo más cómodo!
 ¿Tu amigo se quitó los zapatos? => No, me los quité yo.
 Q ¿Por qué se rio el amigo?|Porque Daniel está descalzo|Porque Daniel llegó tarde|Porque los zapatos son bonitos
-@da4|Una tarjeta para mi hermano|Partes de la oración
+@da4|Una tarjeta para mi hermano|Componentes de la oración
 F Mi hermano hizo su último examen. / Ya no es estudiante. / Desde el próximo mes atiende a personas enfermas en un hospital grande.
 ¿Ya es médico? => ¡Sí, ya es médico!
 ¡Guau, felicidades! => Gracias. / ¡Ya es médico!
@@ -253,10 +253,10 @@ Q ¿Por qué tomó mucha agua la abuela?|Porque la sopa está salada|Porque no c
 @da7|Un pastel solo para hoy|Tiempo y negación
 F Estoy sentado en un café. / Antes compraba libros aquí todos los días. / Ahora no hay ni un libro.
 ¿Ese lugar era una librería? => Sí, antes era una librería.
-¿Ahora no venden libros? => Sí, ahora solo venden café.
+¿Ahora no venden libros? => No, ahora solo venden café.
 ¿Ahora estás comprando un libro? => No, ya no es una librería.
 F Quedé con Sofía a las dos. / Ahora son las tres. / Sofía tampoco contesta el teléfono.
-¿Sofía todavía no llegó? => Sí, esperé una hora.
+¿Sofía todavía no llegó? => No, llevo una hora esperando.
 Parece que hay mucho trabajo en el hospital. => Yo también lo creo.
 ¿Sofía llegó una hora antes? => No, todavía no llega. / Yo esperé una hora.
 F Ah, llegó un mensaje. / «Lo siento. / Quiero ir, pero hay muchos enfermos y no puedo».
