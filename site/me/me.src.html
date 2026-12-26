@@ -2732,6 +2732,7 @@ function demoRpc(n,b){
   if(n==='my_refund_info'){if(none)return Promise.resolve([]);return Promise.resolve([{level:'LH',ok:true,watched_min:12,limit_min:50}]);}
   if(n==='admin_ops_status')return Promise.resolve(OPSDEMO);
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
+  if(n==='admin_pay_consents')return Promise.resolve([{at:new Date().toISOString(),level:'LH',days:50,gift:false,terms:TERMSV,lang:'es',txn:'txn_01demo',email:'sofia@example.com'}]);
   if(n==='admin_pay_list'){var d=new Date();return Promise.resolve([{at:d.toISOString(),level:'LH',status:'active',amount:9,currency:'USD',env:'sandbox',ends_at:new Date(Date.now()+31*86400000).toISOString(),email:'sofia@example.com'}]);}
   if(n==='admin_students'){var e=new Date(Date.now()+150*86400000).toISOString(),F='2099-12-31T14:59:59Z';return Promise.resolve([{id:'d1',email:'sofia@example.com',name:'Sofía',joined:new Date(Date.now()-21*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'MX',staff:false,carrots:120,coins:30,lessons_done:1,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d3',email:'diego@example.com',name:'Diego',joined:new Date(Date.now()-30*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'PE',staff:false,carrots:0,coins:0,lessons_done:2,levels:{LH:{ends_at:null},SS:{ends_at:e},GE:{ends_at:null}}},{id:'d4',email:'lucia@example.com',name:'Lucía',joined:new Date(Date.now()-45*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'MX',staff:false,carrots:0,coins:0,lessons_done:4,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d5',email:'mateo@example.com',name:'Mateo',joined:new Date().toISOString(),last_seen:new Date().toISOString(),role:'student',country:'AR',staff:false,carrots:0,coins:0,lessons_done:0,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d2',email:'yoolmi@example.com',name:'율미',joined:new Date(Date.now()-40*86400000).toISOString(),last_seen:new Date().toISOString(),role:'admin',country:'KR',staff:true,carrots:0,coins:0,lessons_done:0,levels:{LH:{ends_at:F},SS:{ends_at:F},GE:{ends_at:F}}}]);}
   if(n==='admin_backup_list')return Promise.resolve({now:{lv:'LH',ch:1,books:0,carrots:0,ver:'20261226.0435-x'},list:[{id:3,kind:'before',day:'2026-12-26',at:new Date().toISOString(),lv:'LH',ch:2,books:4,carrots:120},{id:2,kind:'daily',day:'2026-12-25',at:new Date(Date.now()-864e5).toISOString(),lv:'LH',ch:2,books:4,carrots:115},{id:1,kind:'daily',day:'2026-12-24',at:new Date(Date.now()-1728e5).toISOString(),lv:'LH',ch:2,books:3,carrots:90}]});
@@ -4149,7 +4150,7 @@ function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){ret
   ORD.filter(function(l,i){return i>=top;}).map(function(l){var o=own(l),ok=canBuy(l)||!!o,k=ok?null:pbLock(l),dd=PDAY[l];
     var side=ok?'<button class="pgbuy" data-buy="'+l+'">'+(o?lc('다시 결제','Volver a pagar'):lc('결제하기','Comprar'))+'</button>':'<span class="pb-lk">'+PBI.lock+'</span>';
     var sm=o?lc('이용 중 · 다시 사면 '+dd+'일 더해져요','Activo · si vuelves a pagar, +'+dd+' días'):k?esc(k.t)+(k.a?' · '+k.a:''):lf?lc('남은 '+lf+'일 + '+dd+'일 = '+(lf+dd)+'일',lf+' días que te quedan + '+dd+' = '+(lf+dd)+' días'):t('what'+l);
-    return '<div class="pb-row'+(ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+' <span>· '+priceHtml(l)+' · '+lc(dd+'일',dd+' días')+'</span></b><small>'+sm+'</small></div>'+side+(ok?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+'<div class="pb-row"><span class="pb-ri3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span><div class="pb-rt"><b>'+lc('세 레벨 패키지','Los tres niveles')+' <span>· <span data-amt="ALL">'+priceHtml('ALL')+'</span></span></b><small>'+(lf?lc('남은 '+lf+'일 + 250일 = '+(lf+250)+'일',lf+' días que te quedan + 250 = '+(lf+250)+' días'):lc('250일','250 días'))+'</small></div><button class="pgbuy" data-buy="ALL">'+lc('결제하기','Comprar')+'</button><p class="buymsg" id="buy-ALL" role="status" hidden></p></div>'+'</div>';}
+    return '<div class="pb-row'+(ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+' <span>· '+priceHtml(l)+' · '+lc(dd+'일',dd+' días')+'</span></b><small>'+sm+'</small></div>'+side+(ok?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+'<div class="pb-row"><span class="pb-ri3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span><div class="pb-rt"><b>'+lc('세 레벨 패키지','Los tres niveles')+' <span>· <span data-amt="ALL">'+priceHtml('ALL')+'</span></span></b><small>'+(lf?lc('남은 '+lf+'일 + 250일 = '+(lf+250)+'일',lf+' días que te quedan + 250 = '+(lf+250)+' días'):lc('250일','250 días'))+'</small></div><button class="pgbuy" data-buy="ALL">'+lc('결제하기','Comprar')+'</button><p class="buymsg" id="buy-ALL" role="status" hidden></p></div>'+'</div>'+termsLine();}
 function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
   var tb=[['pay',lc('결제 내역','Pagos')],['lv',lc('레벨 결제','Niveles')],['gift',lc('선물하기','Regalar')]];
   if(!tb.some(function(x){return x[0]===PG.tab;}))PG.tab='pay';
@@ -4191,7 +4192,10 @@ function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<di
       s==='GE'?'':li(lc('다음 레벨','Siguiente nivel'),lc((s==='LH'?'새싹':'꽃잎')+'은 들어 있지 않아요. 시험에 합격한 뒤 따로 사요.',(s==='LH'?'Brote':'Pétalo')+' no está incluido. Se compra aparte al aprobar el examen.')))+
     li(lc('환불','Reembolso'),lc('14일 안이고 유료 영상을 50분 넘게 보지 않았으면 전액 돌려드려요. 아르헨티나는 10일 안이면 언제나 전액이에요.','Total dentro de 14 días si viste hasta 50 minutos de clases pagas. En Argentina, dentro de 10 días siempre es total.'))+
     li(lc('계정','Cuenta'),lc('한 사람만 쓸 수 있어요.','Es para una sola persona.'))+'</dl></details>';}
-function lvBuy(s){return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p><p class="lp-n lp-e">'+lc('결제하면 <a class="lk" href="/terms">이용약관</a>에 동의하는 거예요','Al pagar aceptas los <a class="lk" href="/terms#es">términos de uso</a>')+'</p>';}
+/* 16:53 사장님: 결제할 때 약관 동의 기록(서버 pay_consents). 약관을 고치면 이 날짜도 같이 바꾸기. 동의 문장은 결제 버튼이 있는 곳마다 보여야 함 */
+var TERMSV='2026-12-26-draft';
+function termsLine(){return '<p class="lp-n lp-e">'+lc('결제하면 <a class="lk" href="/terms">이용약관</a>에 동의하는 거예요','Al pagar aceptas los <a class="lk" href="/terms#es">términos de uso</a>')+'</p>';}
+function lvBuy(s){return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>'+termsLine();}
 function lvHead(s){var sv=s==='ALL'&&lvSave(),lf=lvLeft();return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+(lf?lc(lf+'일 + '+PDAY[s]+'일',lf+' + '+PDAY[s]+' días'):lc(PDAY[s]+'일 동안',PDAY[s]+' días'))+'</small></h2><div class="lp-pr">'+(sv?'<s>'+esc(sv.sum)+'</s>':'')+'<b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div></div>';}
 function lvPanel(rec){var s=BP.sel||rec||'LH',ok=canBuy(s);
   var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+(l===rec?'<em>'+lc('추천','Para ti')+'</em>':'')+(l==='ALL'?LV3():lvIcon(l,''))+'<span>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</span></button>';};
@@ -4577,7 +4581,7 @@ function ofClick(el){
   if(el.dataset.ofc){var k=el.dataset.ofc;OF.say=OF.say===k?'':k;route();}
 }
 function vAdPay(){
-  if(AD.pay===null&&!AD.payBusy){AD.payBusy=true;payCfg().then(function(){return Promise.all([rpc('admin_pay_list',{p_limit:30}),rpc('admin_pay_blocked',{p_limit:30}).catch(function(){return [];})]);}).then(function(a){var r=a[0];AD.blk=a[1]||[];AD.pay=r||[];AD.payBusy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.pay=[];AD.payBusy=false;AD.payErr=1;if(/^#\/?admin/.test(location.hash))route();});}
+  if(AD.pay===null&&!AD.payBusy){AD.payBusy=true;payCfg().then(function(){return Promise.all([rpc('admin_pay_list',{p_limit:30}),rpc('admin_pay_blocked',{p_limit:30}).catch(function(){return [];}),rpc('admin_pay_consents',{p_limit:50}).catch(function(){return [];})]);}).then(function(a){var r=a[0];AD.blk=a[1]||[];AD.cons=a[2]||[];AD.pay=r||[];AD.payBusy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.pay=[];AD.payBusy=false;AD.payErr=1;if(/^#\/?admin/.test(location.hash))route();});}
   var env=PAY.cfg&&PAY.cfg.env,st=env==='live'?'<b class="ok">실제 결제 중</b>':env==='sandbox'?'<b>테스트 모드</b> · 관리자 계정에만 결제창이 떠요':'<b>결제 꺼짐</b> · 학생에게는 "질문하기로 알려 주세요"가 보여요';
   var S5=[['학생','결제 화면에서 구매하기','카드 · PayPal · 애플페이 · 구글페이'],
     ['Paddle','돈을 받아요','영국 회사 · 판매 대행(판매자는 Paddle)'],
@@ -4597,7 +4601,7 @@ function vAdPay(){
   if(P===null)list='<p class="sm">불러오는 중…</p>';
   else if(!P.length)list='<p class="sm">'+(AD.payErr?'불러오지 못했어요. 새로고침해 주세요.':'아직 결제가 없어요.')+'</p>';
   else list='<ul class="adg">'+P.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+lvName(x.level)+' · US$'+(+x.amount).toFixed(2)+' · '+esc(String(x.email||'').split('@')[0])+(x.env==='sandbox'?' · 테스트':'')+'<small>'+(x.status==='refunded'?'환불됨':x.status==='active'?adKDate(x.ends_at)+'까지':esc(x.status))+'</small></li>';}).join('')+'</ul>';
-  return '<p class="sm" style="margin:0 0 18px">지금 상태: '+st+'</p><h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list;
+  return '<p class="sm" style="margin:0 0 18px">지금 상태: '+st+'</p><h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list+'<h2 class="adh">약관 동의 기록</h2>'+((AD.cons||[]).length?'<ul class="adg">'+AD.cons.map(function(x){var d=new Date(x.at);return '<li><span>'+adDate(x.at)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Seoul'})+'</span>'+(x.level==='ALL'?'세 레벨':lvName(x.level))+' '+x.days+'일'+(x.gift?' · 선물':'')+' · '+esc(x.email||'')+'<small>약관 '+esc(x.terms)+' · '+(x.lang==='es'?'스페인어':'한국어')+' 화면 · '+esc(x.txn||'')+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요. 결제하면 동의한 시각이 여기 남아요.</p>');
 }
 function adDetail(x){
   var plus=function(base,m){var d=new Date(base.getTime()+9*3600000);d.setUTCMonth(d.getUTCMonth()+m);return localISO(d);};
@@ -4685,7 +4689,7 @@ function buy(l){
     if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
     PAY.busy=true;buyMsg(l,esc(t('paying')));
     /* 결제표: 서버가 살 수 있는지 확인하고 줘요. 결제 알림 때 다시 확인해요. */
-    Promise.all([payJs(),rpc('pay_ticket',{p_level:l,p_gift_to:null})]).then(function(a){var P=a[0],tk=a[1]||{};
+    Promise.all([payJs(),rpc('pay_ticket_v2',{p_level:l,p_gift_to:null,p_terms:TERMSV,p_lang:lang})]).then(function(a){var P=a[0],tk=a[1]||{};
       if(!tk.ok){PAY.busy=false;S.can=S.can||{};S.can[l]=false;route();toast(t('payNo'));return;}
       payInit(P,c);PAY.lv=l;
       P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
@@ -4974,7 +4978,7 @@ function giftBox(){
     '<form class="gform" data-gf="1"><div class="glv" role="group">'+lvs+'</div>'+
     '<label class="sm" for="gto">'+t('giftTo')+'</label><input id="gto" name="to" type="email" autocomplete="off" placeholder="nombre@gmail.com" value="'+esc(GF.to)+'" required>'+
     '<p class="sm">'+t('giftCheck')+' '+t('appSeed')+'</p>'+
-    '<button class="pill" type="submit">'+t('giftBtn')+'</button><p class="buymsg" id="buy-gift" role="status" hidden></p></form>'+
+    '<button class="pill" type="submit">'+t('giftBtn')+'</button><p class="buymsg" id="buy-gift" role="status" hidden></p>'+termsLine()+'</form>'+
     (sent?'<h2 class="st">'+t('giftSent')+'</h2>'+sent:'');
 }
 function giftMsg(g){
@@ -4990,7 +4994,7 @@ function giftBuy(to){
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
     if(!c||!c.token||!pr||!uid){buyMsg('gift',esc(t('buySoon')));return;}
     PAY.busy=true;buyMsg('gift',esc(t('paying')));
-    Promise.all([payJs(),rpc('pay_ticket',{p_level:l,p_gift_to:to})]).then(function(a){var P=a[0],tk=a[1]||{};
+    Promise.all([payJs(),rpc('pay_ticket_v2',{p_level:l,p_gift_to:to,p_terms:TERMSV,p_lang:lang})]).then(function(a){var P=a[0],tk=a[1]||{};
       if(!tk.ok){PAY.busy=false;buyMsg('gift',esc(t('payErr')));return;}
       payInit(P,c);PAY.lv='gift';PAY.gift={to:to,lv:l,n:(S.gifts||[]).length};
       P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
