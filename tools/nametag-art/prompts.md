@@ -36,3 +36,20 @@ Rules:
 - Plain white background. No shadow on the background, no glow, no sparkles.
 - Picture size 1536 x 1024.
 ```
+
+## 3번 · 맵 '한글 이야기' 두루마리 (첨부: style.png, shape-3.png) — 12/26 12:03 사장님 확정
+
+```
+Same art style as before (picture 1). Picture 2 is a rough shape of an old Korean paper scroll hanging open. Redraw it as a polished storybook object in the same style: warm dark-brown rounded outlines, soft flat colors, gentle two-tone shading.
+
+- Top and bottom: one straight wooden roller each, with light wood grain and a small gold knob at both ends. The two rollers look the same.
+- Middle: warm cream hanji paper with straight left and right edges, very soft paper fibers, and a thin light-brown border line near the edges.
+
+Rules:
+- Keep the same position, size and proportions as picture 2. Straight front view, no perspective, no curl.
+- Leave the middle of the paper empty and plain: a picture and a title will be placed there later. No text, no letters, no numbers, no icons, no seal.
+- Plain white background. No shadow on the background, no glow, no sparkles.
+- Picture size 1024 x 1024.
+```
+
+받은 뒤: 위 막대 · 종이 · 아래 막대 세 조각으로 잘라 Mapa.dc.html의 두루마리(scOpen · scRodT 움직임)에 넣기. 펼쳐지는 움직임과 가운데 세종대왕 그림 · 제목은 그대로. 한국어 390×844, 스페인어 360×640에서 확인하고 테스트 앱(dev)에만.
