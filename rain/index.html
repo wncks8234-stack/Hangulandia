@@ -234,7 +234,7 @@ let gave=0,run=null,resetAt=null;
 const LVM=[1,1.5,2,3],LVC=['#5FB548','#E7A91C','#EE7B35','#D8386B'];let lv=Math.max(0,Math.min(3,+get('rain-lv','0')||0));const LVP=()=>lv===3?POOL:POOL.filter(w=>w[2]===lv);
 const rankOf=n=>1+RIVAL.filter(x=>x[1]>n).length,above=n=>RIVAL.filter(x=>x[1]>n).pop();
 if(!PLANT&&!LEARN.length)LEARN.push(...POOL.filter(w=>w[2]===0).slice(0,8)); // 혼자 열었을 때(점검용)
-let guest=false,wet=[],busy=false,state='home',drops=[],back2=[],bag=[],missed=[],hits=0,n0=0,streak=0,heat=MAX,next=0,last=0,rain=[],bits=[],W=0,H=0,FY=0,tut=false,rk=99,nb=false,goal=false;
+let guest=false,wet=[],state='home',drops=[],back2=[],bag=[],missed=[],hits=0,n0=0,streak=0,heat=MAX,next=0,last=0,rain=[],bits=[],W=0,H=0,FY=0,tut=false,rk=99,nb=false,goal=false;
 const F=()=>Math.min(1,n0/FULL),EZ=()=>PLANT?1-(1-F())**2.4:hits/15,gap=()=>PLANT?6-5*EZ():6.5-2.3*EZ(),fall=()=>PLANT?16-11.7*EZ():21-9.5*EZ(); // 처음부터 눈에 띄게 빨라지고 100번째부터 한계속도
 const SPD=()=>PLANT?Math.min(10,1+(n0/10|0)):1+(hits/5|0);let spd=1;
 function faster(){const v=SPD();if(v<=spd)return;spd=v;if(PLANT)tempo();if(!(PLANT&&(SEA.includes(n0)||n0>=FULL)))pop(L.fast);if(!reduce)$('cam').animate?.([{scale:1},{scale:1.035},{scale:1}],{duration:520,easing:'ease-out'});gust=1;score()}
@@ -260,9 +260,7 @@ const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j
 /* 단어 순서: 내가 외운 단어 → 씨앗 → 새싹 → 꽃잎이 점점 섞임. 놓친 단어는 여섯 개 뒤에 한 번 더 */
 function pickW(){const b=back2[0];if(b&&(b.at<=n0||(!PLANT&&!bag[0].length)))return back2.shift().w;
   if(!PLANT)return bag[0].pop();if(!bag[0].length)bag[0]=shuffle(LVP());return bag[0].pop();
-  const R=Math.random(),l=n0<20?0:n0<50?(R<.6?0:1):(R<.3?0:R<.7?1:2);
-  if(n0<20&&LEARN.length>=5&&bag[3].length)return bag[3].pop();
-  if(!bag[l].length)bag[l]=shuffle(POOL.filter(w=>w[2]===l));return bag[l].pop()}
+  }
 const short1=()=>{const i=bag[0].findIndex(w=>w[0].length<=2);return i<0?pickW():bag[0].splice(i,1)[0]};
 function start(){guest=false;bag=[0,1,2].map(l=>shuffle(POOL.filter(w=>w[2]===l)));bag[3]=shuffle([...LEARN]);bag[0]=PLANT?shuffle(LVP()):bag[3].slice(0,ROUND);tut=PLANT?!best:get('rain-tut','')!=='1';
   if(tut){const i=bag[0].findIndex(w=>{const k=KEY.get(w);return k.length<=4&&![...k].some(c=>BASE[c])});bag[0].push(...bag[0].splice(i,1))}
@@ -335,7 +333,7 @@ let ft=0,fi=0,em=0;const SEQ=[1,2,3,2,1,3];for(const n of[2,3])new Image().src=`
 function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
   if(!reduce&&(ft+=dt)>.17){ft=0;fi=(fi+1)%6;$('fl').src=`../media/camp-flame-${SEQ[fi]}.webp`}
   if(PLANT){if(shk>.2){const a=Math.random()*6.283;$('shk').style.transform=`translate(${Math.cos(a)*shk}px,${Math.sin(a)*shk}px)`;shk*=Math.pow(.0008,dt)}else if(shk){shk=0;$('shk').style.transform=''}}
-  if(hst>0)hst-=dt;else if(state==='play'){if(ice>0)ice=Math.max(0,ice-dt);const dt0=dt;{const s=$('scene').classList;s.toggle('frz',ice>0);s.toggle('last',PLANT&&heat<=2.05)}next-=dt*(ice>0?.4:1);const first=tut&&!hits&&!missed.length;
+  if(hst>0)hst-=dt;else if(state==='play'){if(ice>0)ice=Math.max(0,ice-dt);{const s=$('scene').classList;s.toggle('frz',ice>0);s.toggle('last',PLANT&&heat<=2.05)}next-=dt*(ice>0?.4:1);const first=tut&&!hits&&!missed.length;
     if(next<=0&&(!first||!drops.length))next=(PLANT||drops.length<(hits<10?2:3))&&spawn()?gap()*(wave>0?.42:1):.3;
     for(const d of [...drops]){d.p+=dt*(ice>0?.35:1)/d.f*d.v;if(first)d.p=Math.min(d.p,.3)+(d.p<.3?dt*.12:0);if(d.p>=1){miss(d);if(state!=='play')break}else place(d)}}
   cx.clearRect(0,0,W,H);cx.lineCap='round';

@@ -19,7 +19,7 @@
   var hold = function (v) { want = v; if (busy) return; if (v == null) { if (root.style.getPropertyValue('--wtm')) { cnt(real()); setLv(null); } return; } setLv(v); setTimeout(function () { if (!busy && want === v) cnt(v); }, 60); };
   var riseEnd = null, rise = function (a, b, ms, cb) { cancelAnimationFrame(anim); if (riseEnd) riseEnd(); /* 급하게 여닫아 앞 움직임이 끊겨도 마무리는 꼭 함 */ var over = 0, done = riseEnd = function () { if (over) return; over = 1; if (riseEnd === done) riseEnd = null; cb && cb(); }, t0 = performance.now(); if (RM()) { setLv(b); done(); return; } (function f() { var q = cl((performance.now() - t0) / ms); setLv(mix(a, b, eio(q))); if (q < 1) anim = requestAnimationFrame(f); else done(); })(); };
   var slosh = function () { try { var f = D.querySelector('.wt-fill'); if (f && f.animate && !RM()) f.animate([0, -3.2, 2.6, -1.8, 1, 0].map(function (r) { return { transform: 'scaleX(1.12) rotate(' + r + 'deg)' }; }), { duration: 1300, easing: 'ease-in-out' }); } catch (e) {} };
-  var box = function (el) { return W.__hlBox ? W.__hlBox(el) : el.getBoundingClientRect(); };
+  
   var DROP = '<svg viewBox="0 0 20 25" width="20" height="25" style="display:block"><path d="M10 1C12 6 18 10 18 16a8 8 0 0 1-16 0C2 10 8 6 10 1Z" fill="#BCE1F6" stroke="#5FA6D3" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   /* 햇빛 점 하나에서 물방울이 떨어져 a% → b% */
   var pour = function (dot, a, b) {

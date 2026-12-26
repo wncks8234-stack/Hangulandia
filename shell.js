@@ -155,7 +155,7 @@ noZoom(document);
     x.innerHTML = (es ? 'Saltar' : '건너뛰기') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg>'; x.setAttribute('aria-label', es ? 'Saltar' : '건너뛰기');
     x.addEventListener('click', function(e){ e.stopPropagation(); introClose(); });
     if (opt.closable === false) x.style.display = 'none';
-    var sk = null, taps = 0, lastTap = 0;
+    var sk = null;
     if (opt.closable === false) {
       sk = document.createElement('button'); sk.type = 'button';
       sk.textContent = es ? 'Saltar' : '건너뛰기';
@@ -213,7 +213,7 @@ noZoom(document);
     if (PRE) {
       hint = document.createElement('div'); hint.setAttribute('aria-live', 'polite');
       hint.style.cssText = 'position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;color:#F6EFE3;text-align:center;opacity:0;transition:opacity 1.2s ease;pointer-events:none;font-family:"Yoolmi Hand",system-ui,sans-serif';
-      var h1 = es ? 'Sube el volumen' : '소리를 켜 주세요', h2 = es ? '소리를 켜 주세요' : 'Sube el volumen';
+      var h1 = es ? 'Sube el volumen' : '소리를 켜 주세요';
       hint.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6EFE3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:.85"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><div style="font-weight:700;font-size:19px;letter-spacing:.02em">' + h1 + '</div>';
       ov.appendChild(hint);
       setTimeout(function(){ if (hint) hint.style.opacity = '1'; }, 1600);
@@ -401,9 +401,9 @@ noZoom(document);
     if (nm && nm !== 'Main.dc.html') { hlBackAnim = Date.now(); show('Main.dc.html'); return 'nav'; }
     return false;
   }
-  function hlToast(){ var es = LS.getItem('yoolmi-lang') === 'es'; var t = document.getElementById('hl-bye'); if (!t) { t = document.createElement('div'); t.id = 'hl-bye'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:86vw;padding:10px 18px;border-radius:999px;background:rgba(63,49,41,.9);color:#FFFBF3;font:700 14px/1.3 "Yoolmi Hand","Fredoka","Noto Sans KR",sans-serif;text-align:center;pointer-events:none;transition:opacity .3s'; document.body.appendChild(t); } t.textContent = es ? 'Desliza atrás otra vez para salir' : '한 번 더 뒤로 가면 앱을 닫아요'; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = '0'; }, 2000); }
+  
   /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
-  var hlNav = null, hlLoadArm = false, hlBackAnim = 0;
+  var hlLoadArm = false, hlBackAnim = 0;
   /* Screen pool (owner 2026-12-06: switching tabs must not stutter). The main tabs stay loaded in their own
      frames; switching shows the kept frame at once. A screen that is not loaded yet loads behind the current
      one and swaps in only when ready, so there is never a blank or half-drawn screen. The visible frame always
@@ -441,7 +441,7 @@ noZoom(document);
     var g = o.firstChild, far = w + pad * 2, t0 = Date.now(), IN = 420, OUT = 480; g.animate([{ transform: 'translateX(' + (-far * dir) + 'px)' }, { transform: 'none' }], { duration: IN, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'both' });
     return { el: o, covered: function(f){ setTimeout(f, Math.max(0, IN + 10 - (Date.now() - t0))); }, open: function(){ o.style.clipPath = 'path("M0 0H' + w + 'V' + top + 'H0Z")'; g.animate([{ transform: 'none' }, { transform: 'translateX(' + far * dir + 'px)' }], { duration: OUT, easing: 'cubic-bezier(.6,0,.75,.95)', fill: 'both' }).onfinish = function(){ o.remove(); }; setTimeout(function(){ o.remove(); }, OUT + 200); }, kill: function(){ o.remove(); } }; }
   function swapTo(fr){ var cur = F(); if (fr !== cur) trStop(); var fromK = cur && cur.__key || '', dotX = null; try { var hb = trNav(cur), ha = hb && hb.querySelector('a[href^="Main"]'), hr = ha && ha.getBoundingClientRect(); if (hr && hr.width) dotX = [hr.left + hr.width / 2, hr.top + hr.height / 2]; } catch(e){} if (fr === cur) { afterShow(fr); return; }
-    /* owner 2026-12-10: 새 화면이 준비될 때까지 지금 화면을 그대로 두고, 그 위로 새 화면을 페이드인 (빈 화면 깜빡임 없음) */ [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== cur && x !== fr && x.style.display !== 'none' && (x.id === 'hl-f' || x.hasAttribute('data-hl-frame'))) { x.style.display = 'none'; x.style.zIndex = ''; } }); /* owner 2026-12-10: 단어 탐험(퀴즈 화면)은 나갈 때 스스로 마을 화면으로 바뀌어서 겹쳐 보이면 이상함 → 퀴즈에서 나갈 때는 바로 숨김 */ if (0 && cur && /^Quiz/.test(cur.__key || '')) { /* 2026-12-26: 바로 숨기면 새 화면이 준비되는 0.2~0.5초 동안 빈 베이지 화면이 보여서, 다른 화면처럼 그대로 두고 겹쳐 넘김 */ cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; cur.style.zIndex = ''; setHidden(cur, true); cur = null; } if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.zIndex = ''; try { var cw = cur.contentWindow; voiceHush(cw); cw.speechSynthesis && cw.speechSynthesis.cancel(); [].forEach.call(cur.contentDocument.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
+    /* owner 2026-12-10: 새 화면이 준비될 때까지 지금 화면을 그대로 두고, 그 위로 새 화면을 페이드인 (빈 화면 깜빡임 없음) */ [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== cur && x !== fr && x.style.display !== 'none' && (x.id === 'hl-f' || x.hasAttribute('data-hl-frame'))) { x.style.display = 'none'; x.style.zIndex = ''; } }); /* owner 2026-12-10: 단어 탐험(퀴즈 화면)은 나갈 때 스스로 마을 화면으로 바뀌어서 겹쳐 보이면 이상함 → 퀴즈에서 나갈 때는 바로 숨김 */   if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.zIndex = ''; try { var cw = cur.contentWindow; voiceHush(cw); cw.speechSynthesis && cw.speechSynthesis.cancel(); [].forEach.call(cur.contentDocument.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
     fr.id = 'hl-f'; /* owner 2026-12-10: 화면 전환 때 새 화면이 자리 잡은 뒤 부드럽게 나타나기 (맵 위치 튐·단어 탐험 버퍼링·홈 AI 버벅임 가림) */ clearTimeout(fr.__fadeT); fr.style.transition = 'none'; fr.style.opacity = '0'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); var fk = fr.__key || ''; fr.style.zIndex = '3';
     if (cur) cur.__hlLeave = Date.now() + 3000;
     if (fk === 'misc') { try { W.__hlCafeRot && W.__hlCafeRot(); } catch(e){} } /* 카페는 보이기 전에 먼저 가로로 돌려 둠 */
@@ -519,7 +519,7 @@ noZoom(document);
     var dk = function(){ var z = window.__hlD(); return z.getUTCFullYear() * 10000 + (z.getUTCMonth() + 1) * 100 + z.getUTCDate(); };
     var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
     var done = function(){ var d = dk(), o = {}; o.book = LS.getItem('yoolmi-hpq-book') === String(d); o.voc = LS.getItem('yoolmi-hpq-voc') === String(d); var c = J('yoolmi-hpq-chat'); o.chat = !!(c && c.d === d && (c.n || 0) >= 5); return o; };
-    var seen = function(){ var s = J('yoolmi-hpq-shown'); return s && s.d === dk() ? s : { d: dk(), k: [] }; };
+    
     var prev = done();
     var aiKey = function(){ try { var eq = J('yoolmi-equip') || {}, ow = J('yoolmi-owned') || []; return eq.ai && ow.indexOf(eq.ai) >= 0 ? eq.ai : 'ai_star'; } catch(e){ return 'ai_star'; } };
     var left = function(){ try { var H = J('yoolmi-hp'); if (!H || H.d !== dk()) return null; var o = done(); return Math.max(0, H.b + (o.book ? 1 : 0) + (o.voc ? 1 : 0) + (o.chat ? 1 : 0) + (H.r || 0) + (H.a || 0) - H.u); } catch(e){ return null; } };
@@ -552,10 +552,7 @@ noZoom(document);
       try { W.__hlSfx && W.__hlSfx('ok'); } catch(e){}
       hideT = setTimeout(function(){ try { b.remove(); } catch(e){} }, 6700);
     } catch(e){} };
-    var check = function(){ return; /* 2026-12-26 하트 없앰: 체력 +1 알림 끔 */ try { var now = done(), s = seen(), nw = null;
-      ['book', 'voc', 'chat'].forEach(function(k){ if (now[k] && !prev[k] && s.k.indexOf(k) < 0 && !nw) nw = k; });
-      prev = now; if (!nw) return; s.k.push(nw); LS.setItem('yoolmi-hpq-shown', JSON.stringify(s)); run(function(){ show(nw); });
-    } catch(e){} };
+    var check = function(){ return; /* 2026-12-26 하트 없앰: 체력 +1 알림 끔 */  };
     /* owner 2026-12-13: AI 알림 — 물 줄 준비 끝 · 오늘 미션 한 칸 남음 · 카페(냉장고 빔, 오늘의 메뉴). 한 번에 하나씩, 겹치지 않게 */
     var Q = [], busyT = 0;
     var run = function(fn){ Q.push(fn); if (!busyT) next(); };
@@ -692,51 +689,21 @@ noZoom(document);
 /* Tosuni scroll on Map, Village (farm and cafe screens, not inside games): same size, position and open/closed state as on home. Drawn inside the screen page so it gets the same scaling as home (owner 2026-12-05) */
 (function tsnBoot(){ var W = window; try {
   var D = document, LS = W.localStorage; if (!D.getElementById('hl-f') || !D.body) { setTimeout(tsnBoot, 200); return; } var FR = function(){ return D.getElementById('hl-f'); };
-  var CSS = "#hl-tsn{position:fixed;left:0;z-index:40;display:none;align-items:center;gap:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top .25s ease}#hl-tsn.drag{transition:none}"
-   + "#hl-tsn .h{position:relative;flex:none;width:44px;height:58px;border:0;background:transparent;padding:0;cursor:pointer;-webkit-touch-callout:none;touch-action:none;outline:none;z-index:2}"
-   + "#hl-tsn .pp{position:absolute;left:0;top:4px;width:34px;height:50px;box-sizing:border-box;border-radius:0 10px 10px 0;border:2px solid #8A766B;border-left:0;background:#FFFBF3;box-shadow:0 3px 0 rgba(94,58,39,.16);display:flex;align-items:center;justify-content:center;padding-right:2px}"
-   + "#hl-tsn .rod{position:absolute;left:30px;top:0;width:11px;height:58px;box-sizing:border-box;border-radius:6px;border:2px solid #8A5E3B;background:linear-gradient(90deg,#C49A6C,#E9C79A 45%,#B98D5E);box-shadow:0 3px 0 rgba(94,58,39,.16);transition:transform .5s cubic-bezier(.3,.7,.3,1)}"
-   + "#hl-tsn .ic{display:block;width:20px;height:20px}"
-   + "#hl-tsn .dot{position:absolute;left:24px;top:-6px;z-index:3;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#F2A65A;border:2px solid #fff;color:#fff;font:800 11.5px/16px \'Noto Sans KR\',sans-serif;font-style:normal;text-align:center}"
-   + "#hl-tsn .b{position:relative;margin-left:-8px;display:flex;align-items:center;gap:8px;max-width:min(260px,calc(100vw - 64px));min-height:50px;box-sizing:border-box;padding:7px 8px 7px 16px;border-radius:0 14px 14px 0;border:2px solid #8A766B;border-left:0;background:#FFFBF3;box-shadow:0 3px 0 rgba(94,58,39,.15);color:#3F3129;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;clip-path:inset(-6px -6px -6px 0);transition:clip-path .55s cubic-bezier(.3,.7,.3,1),opacity .2s ease}"
-   + "#hl-tsn .b .t{display:block;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:700;font-size:14.5px;line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}#hl-tsn .b .s{display:block;margin-top:1px;font-size:11.5px;font-weight:700;line-height:1.3;color:#9C7A2A;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif}"
-   + "#hl-tsn .lb{display:block;font:700 10.5px/1.2 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#C07A2C;margin-bottom:1px}"
-   + "#hl-tsn .ar{flex:none;width:26px;height:26px;border-radius:50%;background:#FFD39A;border:1.6px solid #8A766B;box-sizing:border-box;display:flex;align-items:center;justify-content:center}"
-   + "#hl-tsn.off .b{clip-path:inset(-6px 100% -6px 0);opacity:0;pointer-events:none;transition:clip-path .35s ease,opacity .15s ease .2s}#hl-tsn.on .rod{opacity:0}#hl-tsn.on .h .pp{border-radius:0}"
-   + "#hl-tsn .sw{display:block;-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);-webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:0 0;mask-position:0 0}#hl-tsn .sw.go{animation:hlSw .9s cubic-bezier(.35,.6,.3,1) both}#hl-tsn .s.sw.go{animation-delay:.18s}@keyframes hlSw{0%{-webkit-mask-position:100% 0;mask-position:100% 0}100%{-webkit-mask-position:0 0;mask-position:0 0}}"
-   + "@media (prefers-reduced-motion:reduce){#hl-tsn .sw.go{animation:none}#hl-tsn .b{transition:none}}";
-  var HTML = '<button type="button" class="h" aria-label="Hangulandia AI"><span class="pp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/><circle cx="19.5" cy="4.5" r="1.8" fill="#9BD3A8"/></svg></span><span class="rod"></span><i class="dot"></i></button><button type="button" class="b"><span style="flex:1;min-width:0;display:block"><span class="lb"></span><span class="t sw"></span><span class="s sw"></span></span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#3F3129" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+  
+  
   var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
-  var tNow = function(){ var t = parseFloat(LS.getItem('yoolmi-tsn-y')); return isNaN(t) ? 0.4 : Math.max(0, Math.min(1, t)); };
-  var cur = null; /* { cd, w, hb, bb, dot, drag, noClick } */
-  var geo = function(cd){ var g = J('yoolmi-tsn-geo'); var H = cd.documentElement.clientHeight || 700; if (!g || !(g.b > g.a)) g = { a: 150, b: H - 160 }; return { a: g.a, b: Math.min(g.b, H - 120) }; };
-  var mount = function(){ var cw, cd; try { cw = FR().contentWindow; cd = cw.document; } catch(e){ return null; } if (!cd || !cd.body) return null; if (cd.__hlTsnC && cd.getElementById('hl-tsn')) { cur = cd.__hlTsnC; return cur; }
-    var st = cd.createElement('style'); st.textContent = CSS; cd.head.appendChild(st);
-    var w = cd.createElement('div'); w.id = 'hl-tsn'; w.className = 'off'; w.innerHTML = HTML; cd.body.appendChild(w);
-    var C = { cd: cd, cw: cw, w: w, hb: w.querySelector('.h'), bb: w.querySelector('.b'), dot: w.querySelector('.dot'), drag: null, noClick: 0 };
-    C.hb.addEventListener('click', function(){ if (Date.now() - C.noClick < 400) return; var open = LS.getItem('yoolmi-tsn-open') !== '0'; LS.setItem('yoolmi-tsn-open', open ? '0' : '1'); try { if (W.__hlSfx) W.__hlSfx('tap'); } catch(e){} render(); });
-    C.bb.addEventListener('click', function(){ var m = J('yoolmi-tsn-msg') || {}; try { (W.__hlGo || function(u){ FR().contentWindow.location.replace(u); })(m.h || 'Main.dc.html'); } catch(e){} });
-    var tm = 0;
-    C.hb.addEventListener('pointerdown', function(ev){ if (LS.getItem('yoolmi-tsn-open') !== '0') return; var t0 = parseFloat(w.style.top) || 0; C.drag = { y0: ev.clientY, top0: t0, top: t0, goal: t0, go: false }; tm = setTimeout(function(){ if (!C.drag) return; C.drag.go = true; w.classList.add('drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch(e){} }, 420); });
-    cd.addEventListener('pointermove', function(ev){ var g0 = C.drag; if (!g0) return; if (!g0.go) { if (Math.abs(ev.clientY - g0.y0) > 10) { clearTimeout(tm); C.drag = null; } return; } ev.preventDefault(); var g = geo(cd); g0.goal = Math.max(g.a, Math.min(g.b, g0.top0 + ev.clientY - g0.y0)); if (!g0.raf) { var step = function(){ if (!C.drag || !C.drag.go) return; g0.top += (g0.goal - g0.top) * 0.18; if (Math.abs(g0.goal - g0.top) < 0.4) g0.top = g0.goal; w.style.top = g0.top + 'px'; g0.raf = cw.requestAnimationFrame(step); }; g0.raf = cw.requestAnimationFrame(step); } }, { passive: false });
-    var up = function(){ clearTimeout(tm); var g0 = C.drag; if (g0 && g0.raf) cw.cancelAnimationFrame(g0.raf); if (g0 && g0.go) { var g = geo(cd); LS.setItem('yoolmi-tsn-y', Math.max(0, Math.min(1, (g0.goal - g.a) / (g.b - g.a))).toFixed(3)); C.noClick = Date.now(); } C.drag = null; w.classList.remove('drag'); render(); };
-    cd.addEventListener('pointerup', up); cd.addEventListener('pointercancel', up);
-    cur = C; cd.__hlTsnC = C; return C; };
+  
+   /* { cd, w, hb, bb, dot, drag, noClick } */
+  
+  
   var eligible = function(){ /* owner 2026-12-07: 맵·마을에서도 한글란디아 AI를 두루마리로 */ try {
-    var cw = FR().contentWindow, cd = cw.document, p = cw.location.pathname;
+    var cw = FR().contentWindow;
     return false; /* owner 2026-12-10: 맵에서도 AI 두루마리 없음 (홈에만). 다른 화면은 미션 완료 말풍선(aiPing)만 */
-    if (/Quiz/.test(p) && cd.documentElement.getAttribute('data-tsn') !== '1') return false;
-    if (/Mapa/.test(p) && cd.documentElement.getAttribute('data-tsn') === '0') return false;
-    if (/[?&]diary=1/.test(cw.location.search)) return false;
-    if (cd.getElementById('hl-tour')) return false;
-    var ms = cd.querySelectorAll('[aria-modal="true"]'); for (var i = 0; i < ms.length; i++) { if (ms[i].getClientRects().length) return false; }
-    if (D.getElementById('hl-sp') || D.getElementById('hl-story')) return false;
-    if (LS.getItem('yoolmi-tour-main') !== 'done' && LS.getItem('yoolmi-tour') !== 'done') return false;
-    return true; } catch(e) { return false; } };
+     } catch(e) { return false; } };
   var mainW = function(){ var fs = D.querySelectorAll('iframe'); for (var i = 0; i < fs.length; i++) { try { var w0 = fs[i].contentWindow; if (/Main\.dc\.html/.test(w0.location.pathname)) return w0; } catch(e){} } return null; };
   var aiCss = null, lastPos = null;
   var getCss = function(md){ if (aiCss) return aiCss; var out = [], kf = {}, need = {}; var take = function(r){ if (r.type === 1 && /tsn|aiv/.test(r.selectorText || '')) { out.push(r.cssText); var an = (r.style.animationName || '').split(','); for (var k = 0; k < an.length; k++) { var n = an[k].trim(); if (n && n !== 'none') need[n] = 1; } return true; } return false; };
-    for (var i = 0; i < md.styleSheets.length; i++) { var rs; try { rs = md.styleSheets[i].cssRules; } catch(e){ continue; } for (var j = 0; j < rs.length; j++) { var r = rs[j]; if (r.type === 7) kf[r.name] = r.cssText; else if (r.type === 4) { var inner = []; for (var q = 0; q < r.cssRules.length; q++) { var n0 = out.length; if (take(r.cssRules[q])) { inner.push(out.pop()); } } if (inner.length) out.push('@media ' + r.conditionText + '{' + inner.join('') + '}'); } else take(r); } }
+    for (var i = 0; i < md.styleSheets.length; i++) { var rs; try { rs = md.styleSheets[i].cssRules; } catch(e){ continue; } for (var j = 0; j < rs.length; j++) { var r = rs[j]; if (r.type === 7) kf[r.name] = r.cssText; else if (r.type === 4) { var inner = []; for (var q = 0; q < r.cssRules.length; q++) {  if (take(r.cssRules[q])) { inner.push(out.pop()); } } if (inner.length) out.push('@media ' + r.conditionText + '{' + inner.join('') + '}'); } else take(r); } }
     for (var n in need) if (kf[n]) out.push(kf[n]);
     out.push('#hl-ai{position:fixed;z-index:40;left:0;top:150px}#hl-ai .tsn{position:relative!important;left:2px!important;top:0!important;opacity:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px!important}#hl-ai .tsn-al{display:none!important}#hl-ai .tsn .tsn-b{position:relative!important;bottom:auto!important;margin:0!important;max-width:min(232px,calc(100vw - 96px))!important;transform-origin:0 50%!important}');
     aiCss = out.join('\n'); return aiCss; };

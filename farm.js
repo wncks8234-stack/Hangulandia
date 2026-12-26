@@ -199,7 +199,7 @@ let lt=0;function draw(now){const dt=Math.min(.04,(now-lt)/1000||0);lt=now;if(de
  PT=PT.filter(q=>(q.t+=dt)<q.l);for(const q of PT){const u=q.t/q.l;q.vy+=(q.k==='soil'||q.k==='water'?430:q.k==='leaf'?120:0)*dt;if(q.k!=='soil'&&q.k!=='water'){q.vx*=.96;q.vy*=.97}q.x+=q.vx*dt;q.y+=q.vy*dt;c.globalAlpha=(1-u)*(q.k==='dust'?.3:1);
   if(q.k==='ring'){c.strokeStyle='#FFE9A8';c.lineWidth=5*(1-u);c.beginPath();c.arc(q.x,q.y,14+34*(1-(1-u)*(1-u)),0,7);c.stroke();continue}
   c.fillStyle=q.k==='dust'?'#E4C29A':q.c;c.beginPath();if(q.k==='leaf'){c.save();c.translate(q.x,q.y);c.rotate(q.a+q.w*q.t);c.ellipse(0,0,q.r,q.r*.5,0,0,7);c.restore()}else c.arc(q.x,q.y,q.k==='dust'?q.r*(1+u*.8):q.r*(q.k==='spark'?1-u:1),0,7);c.fill()}c.globalAlpha=1}
-const UPY=48,UP=(d=0)=>`translateY(${-UPY-d}px)`;let P=[],got=0,miss=[],second=false;
+const UPY=48,UP=(d=0)=>`translateY(${-UPY-d}px)`;let P=[],got=0,miss=[];
 function plants(){$('pls').innerHTML='';P=K.map((k,i)=>{const n=K.length,x=195-30+(i-(n-1)/2)*Math.min(74,60.8*(n>5?1:1.08));const e=el(`<div class="pl" style="left:${x}px;top:-30px"><div class="clip"><img class="car" src="media/hf-carrot.webp" alt=""></div><img class="mo" src="media/hf-mound.webp" alt=""><img class="ho" src="media/qf-hole.webp?v=1" alt=""><img class="sp" src="media/bd-sprout.webp" alt=""></div>`,$('pls'));return{e,x,c:e.querySelector('.car'),m:e.querySelector('.mo'),h:e.querySelector('.ho'),s:e.querySelector('.sp')}})}
 const op=(e,a,z,ms=300,o)=>an(e,[{opacity:a},{opacity:z}],ms,o);
 function basket(n){$('bas').src=$('basf').src='media/qf-basket-'+(n<1?0:n<5?1:2)+'.webp'}
@@ -225,7 +225,7 @@ async function go1(t){const a=AT,d=Math.hypot(t.x-a.x,(t.y-a.y)*.7);if(d<6){AT=t
  const D=380*n;fm('far','step',0);for(let i=0;i<n;i++){if(i)later(()=>fm('far','step'),380*i);later(()=>puff('dust',a.x+(t.x-a.x)*(i+1)/n+88,F+a.y+(t.y-a.y)*(i+1)/n+176,3),380*i+300)}
  an($('shd'),q,D,lin);await an($('far'),k,D,lin).finished;an($('far'),[{transform:tf(t.x,t.y,t.f)},{transform:tf(t.x,t.y,t.f)}],1);idle()}
 const toSt=e=>{const sc=innerScale(),s=$('st').getBoundingClientRect(),b=e.getBoundingClientRect();return[(b.left+b.width/2-s.left)/sc,(b.top+b.height/2-s.top)/sc]};
-async function intro(short){const g=$('goal'),fx=$('fx'),T=$('tl'),A=$('tos'),cam=$('cam');
+async function intro(short){const g=$('goal'),fx=$('fx'),T=$('tl'),A=$('tos');
  later(()=>{an($('dawn'),[{opacity:0},{opacity:1}],1300,{easing:'ease-in-out'});$('orb').style.transform='translate(-20px,250px)'},250);later(()=>sky(1),800);later(()=>an($('dawn'),[{opacity:1},{opacity:0}],1300,{easing:'ease-in-out'}),1560);later(()=>{$('stars').classList.remove('on');$('moon').classList.remove('on')},500);
  /* 첫 화면의 밭 자리에서 제자리로 */if(LIFT){an($('field'),[{transform:`translateY(${LIFT}px)`},{transform:`translateY(${LIFT}px)`,offset:.35},{transform:'none'}],1500)}
  await wait(o.tidy||900);

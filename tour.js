@@ -46,7 +46,7 @@
     var ov = D.createElement('div'); ov.id = 'hl-tour'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', ko ? '토순이 안내' : 'Guía de Tosuni');
     ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="tw"><img class="ts" alt=""><div class="tb"><i class="tail"></i><div class="tt"><div><span class="th"></span><span class="tn"></span></div><button type="button" class="tx" hidden></button></div><div class="tk"></div><div class="te"></div><div class="tf"><span class="tp"><i></i></span><span class="tg"></span></div></div></div>';
     D.body.appendChild(ov);
-    var hole = ov.querySelector('.hole'), tw = ov.querySelector('.tw'), ts = ov.querySelector('.ts'), tb = ov.querySelector('.tb'), hint = ov.querySelector('.tg'), tx = ov.querySelector('.tx');
+    var hole = ov.querySelector('.hole'), tw = ov.querySelector('.tw'), ts = ov.querySelector('.ts'), hint = ov.querySelector('.tg'), tx = ov.querySelector('.tx');
     ['pointerdown', 'pointerup', 'touchstart', 'touchmove', 'wheel'].forEach(function (ev) { ov.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === 'touchmove' || ev === 'wheel') e.preventDefault(); }, { passive: false }); });
     var i = 0, busy = false;
     function rectOf(el) {

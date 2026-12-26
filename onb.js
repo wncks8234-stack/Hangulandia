@@ -89,7 +89,7 @@
     }, 500);
     return function () { clearTimeout(go); fin(); };
   }
-  function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  
   function rectOf(ov, el) {
     if (!el) return null; var gm = el.closest && el.closest('.gm'), wat = gm && el.matches('.cz-w'); if (gm && el.matches('.plant-sway')) el = el.closest('.pl-btn') || el; /* 그림 둘레 빈 곳은 뺌 */ var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
     if (wat) { /* 게임 홈: 물뿌리개 그림과 이름까지 한 칸으로 */ var a = [r.left, r.top, r.right, r.bottom]; [].forEach.call(el.querySelectorAll(':scope>img'), function (e) { var b = e.getBoundingClientRect(); a = [Math.min(a[0], b.left), Math.min(a[1], b.top), Math.max(a[2], b.right), Math.max(a[3], b.bottom + b.height * .72)]; }); r = { left: a[0], top: a[1], right: a[2], bottom: a[3], width: a[2] - a[0], height: a[3] - a[1] }; }
@@ -185,7 +185,7 @@
     go(k0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
-  /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
+  /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (art/plant/cut.py)
      씨앗 = 별이 모여 흙에 쏙 → 씨앗이 잠에서 깸 · 새싹 = 비구름이 비를 뿌려 쏙쏙 자람 · 꽃잎 = 꽃바람에 꽃 낙하산을 탄 씨앗 */
   function plantStage(plant, tint, names, run, done) {
     var KO = ko(), T = [], over = false, run0 = run;
