@@ -32,7 +32,7 @@ await go('Clases');await click(es?/enlace/i:/링크/,1500);await chk('cls_link')
 await go('Clases');const av=(await allBtns()).find(b=>b.y<90&&b.x<90);if(av){await p.mouse.click(av.x+av.w/2,av.y+av.h/2);await p.waitForTimeout(1200);}await chk('cls_profile');
 // NIVEL
 await go('Nivel');await chk('nivel');await click(es?/Conversación/:/새싹/);await chk('nivel_ss');await click(es?/Personajes/:/등장인물/,1500);await chk('nivel_chars');
-await go('Nivel');await click(es?/Historia/:/한글 나라 이야기/,2500);await chk('nivel_story');
+await go('Nivel');await click(es?/Historia/:/한글란디아 이야기/,2500);await chk('nivel_story');
 await go('Nivel');await body().evaluate(b=>{const s=[...b.querySelectorAll('*')].find(e=>{const cs=getComputedStyle(e);return /auto|scroll/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+50});if(s)s.scrollTop=s.scrollHeight;});await p.waitForTimeout(600);await chk('nivel_bottom');
 // CARTA
 await go('Carta');await chk('carta');await click(es?/Sofía/:/소피아/,3500);await chk('carta_so');
