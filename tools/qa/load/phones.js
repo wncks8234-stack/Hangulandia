@@ -1,0 +1,26 @@
+// 폰 크기 전부 × 화면 전부: 가려진 버튼 · 화면 밖 · 잘린 글자 · 작은 버튼 자동 검사 + 그림
+const L=require('/tmp/lib.js'),fs=require('fs');const D=JSON.parse(fs.readFileSync('/tmp/dev.json'));
+const part=+process.argv[2]||0,N=+process.argv[3]||1,lang=process.env.LG||'ko';
+const S=Object.keys(D).map(k=>k.split('x').map(Number)).filter(([w,h])=>w<h&&w>=300).filter((_,i)=>i%N===part);
+const audit=()=>{const R=[],W=innerWidth,H=innerHeight,vis=e=>{for(let x=e;x&&x!==document;x=x.parentElement){const c=getComputedStyle(x);if(c.visibility==='hidden'||c.display==='none'||+c.opacity<.06)return false}return true};
+const nm=e=>((e.getAttribute('aria-label')||e.textContent||'').trim().replace(/\s+/g,' ').slice(0,26)||e.className||e.tagName);
+const modal=[...document.querySelectorAll('[aria-modal=true]')].find(m=>m.getClientRects().length&&vis(m));
+if(document.documentElement.scrollWidth>W+2)R.push('옆으로 밀림 '+(document.documentElement.scrollWidth-W));
+for(const e of document.querySelectorAll('button,a[href],[role=button],input')){if(modal&&!modal.contains(e))continue;const r=e.getBoundingClientRect();if(r.width<3||r.height<3||!vis(e)||getComputedStyle(e).pointerEvents==='none')continue;if(r.bottom<=0||r.top>=H||r.right<=0||r.left>=W)continue;
+ let sc=e.parentElement,scr=false;while(sc&&sc!==document.body){const c=getComputedStyle(sc);if(/(auto|scroll)/.test(c.overflowY+c.overflowX)&&(sc.scrollHeight>sc.clientHeight+2||sc.scrollWidth>sc.clientWidth+2)){scr=true;break}sc=sc.parentElement}
+ if(!scr&&(r.right>W+4||r.left<-4||r.bottom>H+4||r.top<-4))R.push('화면 밖 '+nm(e)+' '+[r.left,r.top,r.right,r.bottom].map(Math.round));
+ const cx=Math.min(W-1,Math.max(0,r.left+r.width/2)),cy=Math.min(H-1,Math.max(0,r.top+r.height/2));const h=document.elementFromPoint(cx,cy);if(h&&h!==e&&!e.contains(h)&&!h.contains(e)&&!scr)R.push('가려짐 '+nm(e)+' ← '+nm(h)+'('+h.tagName+'.'+String(h.className.baseVal||h.className).slice(0,20)+')');
+ if((r.width<34||r.height<30)&&!scr)R.push('작음 '+nm(e)+' '+Math.round(r.width)+'×'+Math.round(r.height))}
+const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const done=new Set();while(n=tw.nextNode()){if(!n.data.trim())continue;const p=n.parentElement;if(done.has(p)||/STYLE|SCRIPT/.test(p.tagName)||!vis(p)||modal&&!modal.contains(p))continue;done.add(p);const g=document.createRange();g.selectNodeContents(n);const r=g.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>H)continue;
+ if((r.right>W+2||r.left<-2)&&r.left<W&&r.right>0){let q=p,ok=false;while(q&&q!==document.body){const c=getComputedStyle(q);if(/(auto|scroll)/.test(c.overflowX)||/marq|lmq/.test(q.className))ok=true;q=q.parentElement}if(!ok)R.push('글자 화면 밖 '+n.data.trim().slice(0,24))}
+ let q=p;for(let i=0;i<3&&q;i++,q=q.parentElement){const c=getComputedStyle(q);if(c.overflow!=='visible'&&/hidden|clip/.test(c.overflowX+c.overflowY)){const b=q.getBoundingClientRect();if(b.width>8&&b.height>8&&(r.right>b.right+3||r.left<b.left-3||r.bottom>b.bottom+5||r.top<b.top-5)&&c.webkitLineClamp==='none'){R.push('글자 잘림 '+n.data.trim().slice(0,28));}break}}
+ const fs=parseFloat(getComputedStyle(p).fontSize)*(p.getBoundingClientRect().width/(p.offsetWidth||1)||1);if(fs<10.5&&n.data.trim().length>2)R.push('작은 글자 '+n.data.trim().slice(0,20)+' '+fs.toFixed(1))}
+return[...new Set(R)]};
+(async()=>{for(const[w,h]of S){const{b,p}=await L.start({w,h,wait:3500,ls:{'yoolmi-lang':lang,'yoolmi-onb-flow':'done','yoolmi-onb-map':'done','yoolmi-app-onb':'done','yoolmi-onb-farm':'done','yoolmi-onb-vil':'done','yoolmi-tent-LH':'1','yoolmi-cafe-onb':JSON.stringify({st:'done',m:{},c:{}}),'yoolmi-hw-LH-w1':'1','yoolmi-shop-tour':'1',...['cons','vow','make','dcons'].reduce((o,k)=>(o['yoolmi-book-'+k]='1',o),{})}});
+const go=async(k,u,t=2600,pre)=>{try{if(u)await p.evaluate(u=>__hlGo(u),u);if(pre)await pre();await p.waitForTimeout(t);const f=await p.cur();const r=await f.evaluate(audit);await p.screenshot({path:`/tmp/sw/${lang}-${w}x${h}-${k}.jpg`,type:'jpeg',quality:70});r.forEach(x=>console.log([w+'x'+h,k,x].join('\t')))}catch(e){console.log([w+'x'+h,k,'실패 '+e.message.slice(0,80)].join('\t'))}};
+await go('홈','',1500);await go('식물','',900,()=>p.tapSel('button.pl-btn'));await go('AI','',1300,()=>p.tapSel('[data-tsn] .tsn-h'));await p.touchscreen.tap(w/2,14);await p.waitForTimeout(700);
+await go('물주기','',2300,()=>p.tapSel('[data-tour="water"]'));await p.evaluate(()=>history.back());await p.waitForTimeout(900);await go('상점','',1700,()=>p.tapSel('[data-tour="shop"]'));await p.evaluate(()=>history.back());await p.waitForTimeout(600);
+await go('맵','Mapa.dc.html',3200);await go('강의','',2200,()=>p.touchscreen.tap(w/2,h*.44));
+await go('단어','Quiz.dc.html#words',3600);await go('마을','Quiz.dc.html',2400);await go('텃밭','',5200,async()=>{const f=await p.cur();await f.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(e=>/텃밭|[Hh]uerto/.test(e.getAttribute('aria-label')||'')&&e.offsetWidth>150);b&&b.click()})});
+await go('카페','Cafe.dc.html?tab=1',2800);await go('연구실','Cafe.dc.html?lab=1',5200);await go('레벨','Nivel.dc.html',2400);await go('설정','Nivel.dc.html#settings',2200);await go('채팅','Carta.dc.html',2600);
+if(p.errs.length)console.log([w+'x'+h,'오류',p.errs.slice(0,3).join(' / ')].join('\t'));await b.close()}process.exit()})()

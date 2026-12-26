@@ -6031,7 +6031,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.rt){rmSet(el.dataset.rt);return;}
   if(el.dataset.bv){if(el.dataset.sel)BD.id=el.dataset.sel;BD.v=el.dataset.bv;var d0=document.documentElement;d0.classList.add('pgnav');route();setTimeout(function(){d0.classList.remove('pgnav');},600);return;}
   if(el.dataset.dev){appTab=el.dataset.dev;route();return;}
-  if(el.dataset.copy){try{navigator.clipboard.writeText(el.dataset.copy).then(function(){moOk(el,lang==='ko'?'복사했어요':'Copiado');});}catch(x){}return;}
+  if(el.dataset.copy){var cpv=el.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(cpv):Promise.reject()).then(function(){moOk(el,lang==='ko'?'복사했어요':'Copiado');}).catch(function(){prompt('',cpv);});return;}
   if(el.dataset.tour){var tv=el.dataset.tour;if(tv==='next'){TR.step++;route();}else if(tv==='skip'||tv==='end'){tourDone();TR.step=0;if(tv==='skip')route();}else if(tv==='again'){try{localStorage.removeItem('yl-tour');}catch(x){}TR.step=1;route();}return true;}
   if(el.dataset.ob!==undefined){if(el.dataset.ob==='next'&&OB.ai){el.disabled=true;var w=document.getElementById('ob1');if(w)w.classList.add('leave');setTimeout(function(){saveAI(OB.ai,function(){AX.anim=true;route();});},axReduce()?0:450);}return;}
   if(el.dataset.obmin){OB.min=+el.dataset.obmin;route();return;}
