@@ -220,7 +220,7 @@ button{font-family:inherit;color:inherit}
 #cafe:has(.sheet.on) .hud .clsb{display:none}#cafe .svc,#cafe .hud .cv,#cafe .rcn b{white-space:nowrap}/* 12/26: 원화 값이 길어져도 한 줄, 창이 열리면 카페 거리 버튼을 숨겨 돈 칸이 가리지 않게 */
 #cafe .rotb{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;margin-left:6px;cursor:pointer;flex:none;padding:0}
 #cafe .rot .rgo{background:#F2A06A!important;color:#fff;text-decoration:none!important;opacity:1!important;font-size:17px!important;font-weight:700;border-radius:999px!important;padding:12px 34px!important}
-body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
+html.ugd,html.ugd body{background:#1B3B5C!important}html.ugd #lab{box-shadow:0 0 0 100vmax #1B3B5C!important}html.ugd #lab:before{opacity:.1}body.lab #lab{display:block}body.lab #cafe{visibility:hidden}
 """
 import cafe_sp; BASE_CSS += cafe_sp.CSS
 
@@ -413,7 +413,7 @@ ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[
 # 12/22 온보딩: 첫 레시피(당근 주스) 연구는 바리스타 토순이가 당근을 대신 냄, 마스터하면 "카페로 가요!"
 ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
 ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
-ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.b1=isHid(R[id])&&id===hidToday()&&hidOpen()?1:0;S.step=isHid(R[id])&&!S.b1?'pick':'menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
+ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.ev=null;S.b1=isHid(R[id])&&id===hidToday()&&hidOpen()?1:0;S.step=isHid(R[id])&&!S.b1?'pick':'menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
 ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
 lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
 
@@ -595,7 +595,7 @@ PAGE = """<!DOCTYPE html>
 <script>%s
 fit();if(TABMODE){cafeLobby()}else if(!LABMODE){if(LAND)document.getElementById('cafe').className='ph h';Cafe(document.getElementById('cafe'),LAND?'h':'v')}
 </script>
-<script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';const _o=onbS();openLab(QS.get('r')||(_o.st==='lab'?'ju1':null));labLoading();setTimeout(onbLabSay,2600);if(_o.st==='lab')onbAuto();setInterval(()=>{try{const HO=window.HLOnb;if(!HO||!HO.grown||onbS().st==='lab'||!window.__labNeed)return;const op=id=>{try{return !window.__labNeed(id)&&!((JSON.parse(localStorage.getItem('yoolmi-cafe-rec')||'{}')||{})[id]||{}).m}catch(e){return false}};const anyM=()=>{try{const R=JSON.parse(localStorage.getItem('yoolmi-cafe-rec')||'{}')||{};return Object.keys(R).some(k=>R[k]&&R[k].m)}catch(e){return false}};HO.grown([{id:'lab-ck',when:()=>op('ck1'),steps:[{c:'lab',p:'wow',k:'새 기계를 켰어!\\n이번엔 외운 단어로 쿠키를 만들어.',e:'¡Encendí una máquina nueva!\\nAhora haces galletas con tus palabras.'},{c:'lab',p:'talk',k:'실험 게임도 새로 생겼어. 처음 하는 게임은 내가 알려 줄게.',e:'También hay juegos nuevos. Te explico los primeros.'}]},{id:'lab-ca',when:()=>op('ca1'),steps:[{c:'lab',p:'joy',k:'케이크 기계도 켰어! 유레카!\\n이번엔 문장을 만들어 케이크를 구워.',e:'¡También la de pasteles! ¡Eureka!\\nAhora haces frases para hornear.'}]},{id:'lab-hid',when:anyM,steps:[{c:'lab',p:'think',k:'쉿… 비밀 레시피를 찾았어.\\n하루에 한 번만 도전할 수 있어!',e:'Shh… encontré una receta secreta.\\n¡Solo una vez al día!'}]}])}catch(e){}},2500)}})();</script>
+<script>(function(){%s})();(function(){if(LABMODE){document.title='레시피 연구소 · Laboratorio';const _o=onbS();openLab(QS.get('r')||(_o.st==='lab'?'ju1':null));labLoading();setTimeout(onbLabSay,2600);if(_o.st==='lab')onbAuto();setInterval(()=>{try{const HO=window.HLOnb;if(!HO||!HO.grown||onbS().st==='lab'||!window.__labNeed)return;const op=id=>{try{return !window.__labNeed(id)&&!((JSON.parse(localStorage.getItem('yoolmi-cafe-rec')||'{}')||{})[id]||{}).m}catch(e){return false}};const anyM=()=>{try{const R=JSON.parse(localStorage.getItem('yoolmi-cafe-rec')||'{}')||{};return Object.keys(R).some(k=>R[k]&&R[k].m)}catch(e){return false}};HO.grown([{id:'lab-ck',when:()=>op('ck1'),steps:[{c:'lab',p:'wow',k:'새 기계를 켰어!\\n이번엔 외운 단어로 쿠키를 만들어.',e:'¡Encendí una máquina nueva!\\nAhora haces galletas con tus palabras.'},{c:'lab',p:'talk',k:'실험 게임도 새로 생겼어. 처음 하는 게임은 내가 알려 줄게.',e:'También hay juegos nuevos. Te explico los primeros.'}]},{id:'lab-ca',when:()=>op('ca1'),steps:[{c:'lab',p:'joy',k:'케이크 기계도 켰어! 유레카!\\n이번엔 문장을 만들어 케이크를 구워.',e:'¡También la de pasteles! ¡Eureka!\\nAhora haces frases para hornear.'}]},{id:'lab-hid',when:anyM,steps:[{c:'lab',p:'think',k:'쉿… 지하에 비밀 연구실이 있어.\\n오늘 메뉴를 하나 만들면 B1에 불이 켜져!',e:'Shh… hay un laboratorio secreto abajo.\\n¡Prepara un menú hoy y se enciende B1!'}]}])}catch(e){}},2500)}})();</script>
 <script>%s</script>
 </body></html>""" % (BASE_CSS, lcss_fixed, glob_cc, SHARED, cjs, ljs, I18N)
 
