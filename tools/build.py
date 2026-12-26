@@ -81,6 +81,8 @@ def main():
             sys.exit(n + ': support.js tag missing')
         s = s.replace('<script src="support.js"></script>', '<script src="tour.js"></script><script src="onb.js"></script><script src="support.js"></script>', 1)
         open(p, 'w').write(s)
+    if a.channel == 'test':  # 단어 비(모닥불): 사장님 확인 전이라 시험 앱에만
+        subprocess.check_call([sys.executable, os.path.join(T, 'rain-src', 'build_rain.py'), '--app', out])
     core = open(os.path.join(T, 'tpl', 'hl-core.js')).read()
     core = core.replace('__HL_VER__', ver).replace('__HL_CHANNEL__', a.channel).replace('__HL_CFG__', json.dumps(cfg))
     open(os.path.join(out, 'hl-core.js'), 'w').write(core)

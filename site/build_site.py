@@ -331,6 +331,7 @@ with open(os.path.join(OUT, '_headers'), 'a') as _h:
     _h.write(f'\n/_me/{_me_font}\n  Content-Type: font/woff\n  Cache-Control: public, max-age=31536000, immutable\n'
              '\n/_me/me.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: no-cache\n'
              '\n/me.html\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex\n'
+             '\n/_me/rain/a/*\n  Cache-Control: public, max-age=604800\n'
              '\n/_me/pdfjs/*\n  Content-Type: text/javascript; charset=utf-8\n  Cache-Control: public, max-age=604800\n')
 
 # 탭 아이콘(파비콘): 토순이 얼굴. blobs/의 토순이 그림에서 만들어요 (Pillow 필요)

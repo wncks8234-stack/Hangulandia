@@ -1,2 +1,5 @@
 .build/
 node_modules/
+
+site/me/rain/
+site/me/__pycache__/
