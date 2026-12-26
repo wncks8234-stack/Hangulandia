@@ -167,17 +167,17 @@ let H=844,F=506,LIFT=0;
 function fit(){const w=host.clientWidth,h=host.clientHeight,s=Math.min(w/390,Math.max(w>600?0:h/720,Math.min(h/720,1.5)));H=Math.round(h/s);F=H-338;const st=$('st');st.style.height=H+'px';st.style.transform=`scale(${s}) translateX(-50%)`;$('field').style.top=F+'px';st.style.setProperty('--ex',Math.max(0,Math.min(40,(w/s-390)/2))+'px');
 $('end').style.top=Math.max(20,(F-350)/2-8)+'px';lay();fitCv()}
 /* 소리: 카페 캡슐 뽑기와 같은 것 */
-let AC=null;const gac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
-function tn(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03)}
-function nz(c,t0,d,fr,q,v){const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t0)}
-const MUTE=(()=>{try{return localStorage.getItem('yoolmi-sfx')==='0'}catch(e){return false}})();function sfx(k){if(fast||MUTE)return;const c=gac();if(!c)return;const t=c.currentTime+.01,v=.7;try{
+let AC=null,OUT=null;/* 2026-12-27: 앱 셸의 소리 길을 같이 씀 → 효과음 크기 · 끄기가 바로 먹음. 셸이 없을 때만 따로 */const gac=()=>{try{const F=window.__hlFxOut;if(F){const r=F();OUT=r&&r.out;return r&&r.c}if(localStorage.getItem('yoolmi-sfx')==='0')return null;if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();OUT=AC.destination;return AC}catch(e){return null}};
+function tn(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(OUT||c.destination);o.start(t0);o.stop(t0+d+.03)}
+function nz(c,t0,d,fr,q,v){const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(OUT||c.destination);s.start(t0)}
+function sfx(k){if(fast)return;const c=gac();if(!c)return;const t=c.currentTime+.01,v=.7;try{
  if(k==='bell'){tn(c,t,1568,1568,.5,'sine',.2*v);tn(c,t+.13,2093,2093,.7,'sine',.17*v)}
  else if(k==='drop'){tn(c,t,190,70,.16,'sine',.5*v);nz(c,t,.06,900,2,.25*v);tn(c,t+.12,240,120,.08,'sine',.18*v)}
  else if(k==='rip'){nz(c,t,.16,2600,1.2,.45*v);nz(c,t+.05,.12,4200,1.5,.25*v)}
- else if(k==='tik'){tn(c,t,2200,1500,.045,'triangle',.2*v);nz(c,t,.03,3500,5,.25*v)}
+ else if(k==='tik'){tn(c,t,2200,1500,.045,'triangle',.4*v);nz(c,t,.03,3500,5,.4*v)}
  else if(k==='ppok'){tn(c,t,1100,260,.11,'sine',.7*v);nz(c,t,.05,1800,1.5,.4*v);tn(c,t+.03,520,180,.09,'triangle',.2*v)}
- else if(k==='good')[660,880].forEach((f,n)=>tn(c,t+.08+n*.09,f,f,.25,'sine',.18*v));
- else if(k==='open')[523,659,784,1047,1319].forEach((f,n)=>tn(c,t+.08+n*.08,f,f,.4,'triangle',.15*v))}catch(e){}}
+ else if(k==='good')[660,880].forEach((f,n)=>tn(c,t+.08+n*.09,f,f,.25,'sine',.34*v));
+ else if(k==='open')[523,659,784,1047,1319].forEach((f,n)=>tn(c,t+.08+n*.08,f,f,.4,'triangle',.28*v))}catch(e){}}
 /* 멈춤· */
 /* 인트로 빠르기: 1보다 크면 천천히 */
 const SLOW=1.15;let SP=1;const later=(f,ms)=>setTimeout(f,ms*SP);
@@ -318,7 +318,7 @@ async function ask(i,n,N,re){
  bob&&bob.cancel();bob=null;op(kl,1,0,240).finished.then(()=>kl.remove(),()=>{});OKS[i]=ok;try{o.onAns(d,ok,!!re)}catch(e){console.error(e)}
  {const b0=cd.querySelector('.bl');if(b0)b0.textContent=k.ans}if(d.f==='sound'||d.f==='listen'&&ok)later(()=>o.say(d.w||d.say),420);
  if(ok){if(k.x&&!d.sc)sm.textContent=k.x;if(LAYQ)LAYQ();await pull(i);await wait(k.x&&k.x.length>30?1500:900)}
- else{fm('far','think');an(p.c,[{transform:UP(0)},{transform:UP(3)},{transform:UP(0)}],420);await wait(700);
+ else{try{window.parent.__hlSfx&&window.parent.__hlSfx('no')}catch(e){}fm('far','think');an(p.c,[{transform:UP(0)},{transform:UP(3)},{transform:UP(0)}],420);await wait(700);
   $('slip').querySelector('p').innerHTML=(k.f==='type'?`<b>${esc(k.ans)}</b><br>`:'')+esc(k.x||T('다시 이어 봐요.','Inténtalo otra vez.'));$('slip').querySelector('.btn').textContent=T('다음','Siguiente');$('slip').classList.add('on');await new Promise(res=>next=res);chk();$('slip').classList.remove('on');
   miss.push(i);ANS[i]=me;an(p.c,[{transform:UP(0)},{transform:'none'}],420,{easing:'cubic-bezier(.5,0,.8,.5)'});await wait(400);an(p.m,[{opacity:0},{opacity:0}],1);fm('far','pat',idle);await wait(1150);an(p.m,[{opacity:1},{opacity:1}],1);an(p.s,[{opacity:1,transform:'scale(.95)'},{opacity:1,transform:'scale(.95)'}],1);await wait(120)}
  an($('q'),[{opacity:1},{opacity:0}],300);await wait(320);LAYQ=null;DONE();return ok}
