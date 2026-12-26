@@ -57,6 +57,11 @@ for name in SCREENS:
         check_js(logic[1], page)
 
 # 카페(엔진 없는 한 장짜리)도 문법 확인
+# 캠프 코드가 L.이름()으로 부르는 것이 화면에 있는지 (2026-12-27: 이름이 바뀌어 텐트가 안 열리던 것)
+quiz = read('Quiz.dc.html')
+have = set(re.findall(r'^\s*(?:async )?([A-Za-z_]\w*)\s*\([^()\n]*\)\s*\{', quiz + '\n' + read('common.js') if os.path.exists(os.path.join(OUT, 'common.js')) else quiz, re.M))
+for name in sorted(set(re.findall(r'\bL2?\.(vk\w+|HL_\w+|onb\w+|voc\w+|st[A-Z]\w+)\(', quiz)) - have):
+    need(False, 'Quiz.dc.html: 없는 기능을 부름 L.' + name)
 for i, code in enumerate(re.findall(r'<script>(.*?)</script>', read('Cafe.dc.html'), re.S)):
     check_js(code, 'Cafe.dc.html 스크립트 %d' % (i + 1))
 
