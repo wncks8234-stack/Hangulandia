@@ -4,6 +4,8 @@
 → **L3~L6 · S1~S6 · G1~G6 16장은 이 파일로 다시 받음.** L1 · L2(받음, 우리 그림체)와 G7은 prompts.md 그대로. 예전에 받은 사실적인 L3~L5 · S1~S6 · G1~G6은 쓰지 않음.
 편마다 새 대화. 첫 장(L3 · S1 · G1)에만 첨부 3장: refs/3-people.png, refs/1-style.png, 받은 L2 그림. [공통] + 장면 + [끝줄]. 저장 이름은 L3v2처럼. 얼굴이 사실적으로 나오면 바로 멈추고 고치기.
 
+20:29 율미: "그렇게 해 보자. 근데 너무 과하지 않게. AI 같지 않도록." → 센 빛 · 번쩍임 · 잔장식을 빼고, 손으로 그린 듯 담백하게. 검사할 때도 이것을 먼저 봄.
+
 ## [공통]
 ```
 Use image generation. Do not write SVG or code.
@@ -14,7 +16,9 @@ Attachments: (1) our app's people, (2) our app's world and light, (3) a finished
 Style, the same in EVERY picture: our app's cute hand-drawn storybook style.
 - People look like (1) and (3): big round head, whole body only about 3 heads tall, simple rounded hands, very small dark dot eyes or short curved closed eyes, a tiny nose or no nose, a tiny mouth, soft pink round cheeks. Adults and old people too. Faces stay this simple even in a close view.
 - Clear soft dark-brown outlines around every person and object, rounded simple shapes, flat soft colors with one gentle shadow tone, a little paper grain.
-- What makes it elegant is the light and the space: one clear light source, a calm composition, few objects, something close to the camera and a quiet background.
+- Elegant means simple and quiet: few objects, plenty of empty calm space, a small palette of 4 or 5 soft colors, ordinary soft light.
+- It must feel drawn by one person with a pencil and flat paint: slightly uneven lines, small natural imperfections, plain backgrounds with little detail, relaxed everyday poses.
+- Keep it understated. NO dramatic light beams, NO strong glow, NO orange-and-teal movie lighting, NO blurred bokeh, NO shiny highlights, NO tiny decorative details everywhere, NO perfectly symmetrical staging. Softer and flatter light than in (3).
 NOT realistic: no realistic face or body proportions, no detailed hair strands, no anime or webtoon look, no semi-realistic painting, not glossy, not 3D, no sparkles, no crowded decoration.
 This is real history: only people, no animal characters.
 ABSOLUTELY no readable text, letters, numbers, logos or watermark. Paper, books and signs are blank or show only soft blurred brush marks.
@@ -23,12 +27,12 @@ Portrait 1024 x 1536, full-bleed. Keep everything important inside the central 8
 
 ## [끝줄] 모든 장 끝에
 ```
-Same cute storybook look as attachments (1) and (3): big round heads, about 3 heads tall, dot eyes, pink cheeks, thick soft brown outlines, flat soft colors. Not realistic.
+Same cute storybook look as attachments (1) and (3): big round heads, about 3 heads tall, dot eyes, pink cheeks, thick soft brown outlines, flat soft colors. Simple, quiet and hand-drawn, not dramatic, not polished. Not realistic.
 ```
 
 **L3v2**
 ```
-Picture 3: a wide view of a Joseon palace courtyard at night under a deep blue sky with a thin moon. Rounded simple tiled roofs with brown outlines. All the buildings are dark except one window with warm light, and the round simple shadow of a seated king reading behind the paper. Soft pools of warm light on the stone ground. Nobody outside.
+Picture 3: a wide view of a Joseon palace courtyard at night under a deep blue sky with a thin moon. Rounded simple tiled roofs with brown outlines. All the buildings are dark except one window with warm light, and the round simple shadow of a seated king reading behind the paper. A little warm light on the stone ground. Nobody outside.
 ```
 
 **L4v2**
@@ -68,7 +72,7 @@ Picture 4: the same office at night, but now the shelves are completely empty an
 
 **S5v2**
 ```
-Picture 5: inside a dark railway warehouse in 1945, wooden walls and boxes. A door has just been opened and one beam of warm light falls on an old open box full of tied paper bundles. A Korean man in simple brown work clothes kneels beside it, eyes wide as small dots, one hand on the papers.
+Picture 5: inside a dark railway warehouse in 1945, wooden walls and boxes. A door has just been opened and soft daylight falls on an old open box full of tied paper bundles. A Korean man in simple brown work clothes kneels beside it, eyes wide as small dots, one hand on the papers.
 ```
 
 **S6v2**
@@ -83,7 +87,7 @@ Picture 1: a quiet museum hall today. In the middle, one very old Korean book wi
 
 **G2v2**
 ```
-Picture 2: the old stitched Korean book lies open, large in the picture. A small round hand in a white cotton glove gently lifts one thin page. The pages show only soft blurred columns of brush marks. Warm light shines through the lifted page. Simple outlined shapes.
+Picture 2: the old stitched Korean book lies open, large in the picture. A small round hand in a white cotton glove gently lifts one thin page. The pages show only soft blurred columns of brush marks. Simple outlined shapes.
 ```
 
 **G3v2**
