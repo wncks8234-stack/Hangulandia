@@ -182,7 +182,7 @@
      No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
      at most once per 20 s, plus when the app is hidden or closed (battery). */
   var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
-  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|rt-|trip-rcv))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|rt-|trip-rcv|onb-at-))/;  /* per-device keys: never uploaded, never wiped by a server state */
   var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
