@@ -2433,7 +2433,9 @@ body:has(.ax-st3) .main{overflow:clip}
 .sb .nvi,.sb .nvi svg{width:22px;height:22px}
 .sb .nv:hover{background:rgba(63,49,41,.05);color:var(--ink)}
 .sb .nv.on{background:#C9952A;color:#fff;font-weight:700}
-html[data-tint=SS] .sb .nv.on{background:#6E9A4C}html[data-tint=GE] .sb .nv.on{background:#C96A84}
+/* 2026-12-27: AI 화면은 배경 색(data-tint)을 비우므로, 메뉴는 늘 남아 있는 data-lvl을 봐요 */
+html[data-lvl=SS] .sb .nv.on{background:#6E9A4C}html[data-lvl=GE] .sb .nv.on{background:#C96A84}
+html[data-tint=""][data-lvl=LH]{--side:#F7F0E2}html[data-tint=""][data-lvl=SS]{--side:#F0F3E7}html[data-tint=""][data-lvl=GE]{--side:#F6EDEC}
 .sb .nv.on:hover{color:#fff}
 .sb .ft{font-size:14px;gap:12px;padding:0 6px}}
 @media (max-width:760px){.mtop{display:none!important}.main>.wrap{padding-top:8px}}
@@ -5954,7 +5956,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
   if(parts[0]==='lesson'&&/^p\d+$/.test(parts[2]||'')){if(SEGH!==h){SEGH=h;SEGQ={id:parts[1],no:+parts[2].slice(1)};}}else SEGH='';
   var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,pick:vPick,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vUp,words:function(){setTimeout(function(){prOpen('wd');},0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
-  try{var tn=S&&mine().length&&parts[0]!=='ai'?curLevel():'';document.documentElement.setAttribute('data-tint',tn);}catch(x){}
+  try{var lvn=S&&mine().length?curLevel():'',tn=parts[0]!=='ai'?lvn:'';document.documentElement.setAttribute('data-tint',tn);document.documentElement.setAttribute('data-lvl',lvn);}catch(x){}
   /* 2026-12-25 율미: 처음 AI 고르기는 결제한 학생이 AI 학습 플래너에 처음 들어올 때만 (다른 화면은 막지 않아요) */
   var ov=onbView(parts[0]);
   $root.innerHTML=ov?ov:parts[0]==='ai'&&needOnboard()?shell('ai',vOnboard()):parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
