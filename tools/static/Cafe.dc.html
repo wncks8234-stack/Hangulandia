@@ -2981,19 +2981,19 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
  const gWait=t=>new Promise(r=>setTimeout(r,t));
  /* 12/23 사장님: 뽑기 전용 화면 — 문방구 캡슐 뽑기(시안 1) + 캡슐 깨기 무대(시안 3). 화면은 모든 뽑기가 같이 씀.
     캡슐은 등급 색(보통 크림 · 희귀 하늘 · 특별 금), 톡톡 두 번 금 가고 세 번째에 '뽁!', 열리면 무대 배경이 등급마다 다름. 5번 뽑기는 처음부터. */
- let GAC=null;const gac=()=>{try{if(!GAC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;GAC=new C()}if(GAC.state==='suspended')GAC.resume();return GAC}catch(e){return null}};
- const gVol=()=>{try{if(localStorage.getItem('yoolmi-sfx')==='0')return 0;const n=parseInt(localStorage.getItem('yoolmi-sfx-v100'),10);return n>=0&&n<=100?Math.min(1.4,1.6*Math.pow(n/100,1.3)):.8}catch(e){return .8}};
- function gTone(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03)}
- function gNoise(c,t0,d,fr,q,v){const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const sr=c.createBufferSource();sr.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;sr.connect(f);f.connect(g);g.connect(c.destination);sr.start(t0)}
+ let GAC=null,GOUT=null;/* 2026-12-27: 앱 셸의 소리 길을 같이 씀 (크기 · 끄기 설정이 바로 먹음) */const gac=()=>{try{const F=window.__hlFxOut;if(F){const r=F();GOUT=r&&r.out;return r&&r.c}if(!GAC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;GAC=new C()}if(GAC.state!=='running')GAC.resume();GOUT=GAC.destination;return GAC}catch(e){return null}};
+ const gVol=()=>{try{if(localStorage.getItem('yoolmi-sfx')==='0')return 0;if(window.__hlFxOut)return .8;const n=parseInt(localStorage.getItem('yoolmi-sfx-v100'),10);return n>=0&&n<=100?Math.min(1.4,1.6*Math.pow(n/100,1.3)):.8}catch(e){return .8}};
+ function gTone(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(GOUT||c.destination);o.start(t0);o.stop(t0+d+.03)}
+ function gNoise(c,t0,d,fr,q,v){const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const sr=c.createBufferSource();sr.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;sr.connect(f);f.connect(g);g.connect(GOUT||c.destination);sr.start(t0)}
  function gsfx(k){const v=gVol();if(!v)return;const c=gac();if(!c)return;const t=c.currentTime+.01;try{
-  if(k==='crank'){for(let n=0;n<7;n++){gNoise(c,t+n*.1,.035,2400,6,.5*v);gTone(c,t+n*.1,900,700,.03,'square',.04*v)}}
+  if(k==='crank'){for(let n=0;n<7;n++){gNoise(c,t+n*.1,.035,2400,6,1.1*v);gTone(c,t+n*.1,900,700,.03,'triangle',.16*v)}}
   else if(k==='drop'){gTone(c,t,190,70,.16,'sine',.5*v);gNoise(c,t,.06,900,2,.25*v);gTone(c,t+.12,240,120,.08,'sine',.18*v)}
   else if(k==='rip'){gNoise(c,t,.16,2600,1.2,.45*v);gNoise(c,t+.05,.12,4200,1.5,.25*v)}
   else if(k==='tik'){gTone(c,t,2200,1500,.045,'triangle',.28*v);gNoise(c,t,.03,3500,5,.35*v)}
   else if(k==='ppok'){gTone(c,t,1100,260,.11,'sine',.7*v);gNoise(c,t,.05,1800,1.5,.4*v);gTone(c,t+.03,520,180,.09,'triangle',.2*v)}
-  else if(k==='n'){[660,880].forEach((f,n)=>gTone(c,t+.08+n*.09,f,f,.25,'sine',.18*v))}
-  else if(k==='r'){[660,830,990,1320].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.3,'triangle',.16*v))}
-  else if(k==='s'){[523,659,784,1047,1319].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.4,'triangle',.17*v));for(let n=0;n<10;n++)gTone(c,t+.5+n*.05,1800+Math.random()*1600,2400,.12,'sine',.06*v)}}catch(e){}}
+  else if(k==='n'){[660,880].forEach((f,n)=>gTone(c,t+.08+n*.09,f,f,.25,'sine',.3*v))}
+  else if(k==='r'){[660,830,990,1320].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.3,'triangle',.26*v))}
+  else if(k==='s'){[523,659,784,1047,1319].forEach((f,n)=>gTone(c,t+.08+n*.08,f,f,.4,'triangle',.26*v));for(let n=0;n<10;n++)gTone(c,t+.5+n*.05,1800+Math.random()*1600,2400,.12,'sine',.06*v)}}catch(e){}}
  /* 12/23 사장님: 무대 뒤 = 카페. 보통은 조용한 카페, 희귀는 손님들이 소곤소곤, 특별은 손님들이 몰려와 박수 */
  function gCrowd(){const C=['#F6A96B','#FFD58A','#A9CB93','#F3A59A','#9FD3E8','#C9B2E8'];
   return `<div class="gcrowd"></div><div class="gconf">${Array.from({length:22},(_,k)=>`<i style="left:${(k*4.6+Math.random()*3).toFixed(1)}%;background:${C[k%C.length]};animation-delay:${(Math.random()*2.8).toFixed(2)}s;animation-duration:${(2.4+Math.random()*1.4).toFixed(2)}s"></i>`).join('')}</div>`}
