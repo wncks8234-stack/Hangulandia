@@ -1,8 +1,9 @@
 // 영업 문제 3모양 전체 검사: 은행의 모든 문제로 모양마다 만들어 봄. node tools/qa/cafe/q3_check.js [show]
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..','..','..');
-const h=fs.readFileSync(path.join(R,'tools/static/Cafe.dc.html'),'utf8');const i=h.indexOf('window.__QB=')+12;let d=0,j=i,q=0;for(;j<h.length;j++){const c=h[j];if(q){if(c==='\\')j++;else if(c==='"')q=0}else if(c==='"')q=1;else if(c==='{')d++;else if(c==='}'&&--d===0)break}
-global.window={__QB:JSON.parse(h.slice(i,j+1))};
-const Q3=new Function('window',fs.readFileSync(path.join(R,'tools/cafe-src/q3.js'),'utf8')+';return Q3')(window);
+const h=fs.readFileSync(path.join(R,'.build/out/Cafe.dc.html'),'utf8');
+const cut=(a,b)=>{const i=h.indexOf(a);return h.slice(i,h.indexOf(b,i))};
+global.window={__QB:JSON.parse(cut('window.__QB=',';\n').slice(12))};
+const Q3=new Function('window',cut('const Q3=','function makeQ(m)')+';return Q3')(window);
 const bad=[],cnt={},ex={};
 for(const p of ['juE','juH','ckE','ckH','caE','caH'])for(const x of window.__QB[p])for(const s of ['pick','err','order'])for(let n=0;n<12;n++){
  const k=p.slice(0,2),o=Q3.make(k,x,s),id=p+'/'+s+'/'+x[0];

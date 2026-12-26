@@ -1,5 +1,5 @@
 // 앱을 진짜처럼 켜고 터치로 다니는 도우미
-const T=require('/tmp/tg.js');const {chromium}=require('playwright');
+const T=require('./tg.js');const {chromium}=require('playwright');
 exports.T=T;exports.start=async(o={})=>{const b=await chromium.launch({args:['--autoplay-policy=user-gesture-required']});
 const c=await b.newContext({viewport:{width:o.w||390,height:o.h||780},isMobile:true,hasTouch:true,deviceScaleFactor:o.s||1});
 await c.addInitScript(o=>{if(!sessionStorage.getItem('qa')){sessionStorage.setItem('qa','1');localStorage.clear();for(const k in o)localStorage.setItem(k,o[k])}},Object.assign({},T.BASE,{'yoolmi-lang':'ko','yoolmi-ai-pick':'1','yoolmi-paid':'1','yoolmi-hw-LH-w1':'1','yoolmi-book-cons':'1'},o.ls||{}));

@@ -3,8 +3,7 @@
 # 빌드 → 배치(칸·길 BFS·그리는 순서) → 영업 끝까지 → 큰손 2메뉴 → 화분 옮기기 → 꾸미기·뽑기 → 단계별 스크린샷(/tmp/cafe-qa)
 set -e
 cd "$(dirname "$0")/../.."
-python3 tools/cafe-art/anchors.py
-python3 tools/cafe-src/build_cafe.py >/dev/null
+python3 art/cafe/anchors.py
 python3 tools/build.py --channel test >/dev/null
 python3 tools/check.py | tail -1
 NODE_PATH=${NODE_PATH:-/opt/node22/lib/node_modules} node tools/qa/smoke.js | tail -1

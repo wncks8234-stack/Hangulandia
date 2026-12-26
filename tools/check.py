@@ -1,64 +1,101 @@
 #!/usr/bin/env python3
-"""Static release gate. Usage: python3 tools/check.py --channel test|prod  (checks .build/out)"""
-import argparse, json, os, re, sys
+"""올리기 전 검사(브라우저 없이): python3 tools/check.py [--channel test|prod]   — .build/out 과 assets 를 본다."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '.build', 'out')
 SCREENS = ['Main', 'Mapa', 'Quiz', 'Carta', 'Nivel']
-BUDGET_KB = 2560  # 2026-12-13: Quiz reached 2500 KB (word explore); raised a little so deploys keep working. Slim Quiz before raising again.
-ap = argparse.ArgumentParser(); ap.add_argument('--channel', default='test'); a = ap.parse_args()
-bad = []
-def need(ok, msg):
-    if not ok: bad.append(msg)
-ver = json.load(open(os.path.join(OUT, 'version.json')))
-need(ver['channel'] == a.channel, 'version.json channel %s != %s' % (ver['channel'], a.channel))
-idx = open(os.path.join(OUT, 'index.html')).read()
-need('<meta name="hl-ver" content="%s">' % ver['version'] in idx, 'index.html missing version stamp')
-need('hl-core.js' in idx, 'index.html does not load hl-core.js')
-for n in SCREENS:
-    p = os.path.join(OUT, n + '.dc.html'); s = open(p).read()
-    need('<meta name="hl-ver" content="%s">' % ver['version'] in s, n + ': version stamp missing or different')
-    need('window.__comp' not in s, n + ': test hook window.__comp left in build')
-    need(s.count('id="hl-tpl"') == 1, n + ': inert template wrapper missing')
-    need(os.path.getsize(p) // 1024 < BUDGET_KB, n + ': over size budget %d KB' % BUDGET_KB)
-    need("ls.getItem('yoolmi-data-v') !== '6'" not in s, n + ': legacy data wipe would delete data on version bump')
-    need(not re.search(r'service_role|sb_secret_', s), n + ': server secret in client file')
-    # every screen's logic must parse; a syntax error silently leaves the screen without its logic
-    import subprocess, tempfile
-    for k, m in enumerate(re.finditer(r'<script(?![^>]*src=)[^>]*>(.*?)</script>', s, flags=re.S)):
-        js = m.group(1)
-        if 'class Component' not in js: continue
-        with tempfile.NamedTemporaryFile('w', suffix='.mjs', delete=False) as tf: tf.write(js)
-        r = subprocess.run(['node', '--check', tf.name], capture_output=True, text=True); os.unlink(tf.name)
-        need(r.returncode == 0, n + ': logic has a syntax error: ' + (r.stderr.strip().splitlines() or [''])[-1][:160])
-# 2026-12-22: Main + Quiz load the shared word-group record moves from vgrp.js (was the same inline code in both)
-need(os.path.exists(os.path.join(OUT, 'vgrp.js')), 'vgrp.js missing from build')
-for n in ('Main', 'Quiz'):
-    need(open(os.path.join(OUT, n + '.dc.html')).read().count('<script src="vgrp.js"></script>') == 1, n + ': vgrp.js tag missing')
-need(os.path.exists(os.path.join(OUT, 'motion.js')) and "'motion.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'motion.js missing or not precached')
-need(os.path.exists(os.path.join(OUT, 'water.js')) and "'water.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'water.js missing or not precached')
-need(os.path.exists(os.path.join(OUT, 'voice.js')) and "'voice.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'voice.js missing or not precached')
-_vs = {}  # 녹음 파일 번호(?v=N)는 모두 같아야 함: 하나만 올리면 옛 소리가 남음
-for f in SCREENS + ['Cafe']:
-    for v in re.findall(r"\.mp3\?v=(\d+)", open(os.path.join(OUT, f + '.dc.html')).read()): _vs.setdefault(v, f)
-need(len(_vs) <= 1, 'recording version ?v=N differs between screens: %s' % _vs)
-need("'vgrp.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'sw.js does not precache vgrp.js')
-for f in os.listdir(OUT):
-    if f.endswith(('.html', '.js', '.json')):
-        t = open(os.path.join(OUT, f), errors='ignore').read()
-        need(not re.search(r'service_role|sb_secret_', t), f + ': server secret in client file')
-# 2026-12-20: word-mission group table (VG in Main) must follow the word data (vocData in Quiz), or learned words stop counting
-try:
-    _q = open(os.path.join(ROOT, 'src', 'screens', 'Quiz.dc.html')).read(); _m = open(os.path.join(ROOT, 'src', 'screens', 'Main.dc.html')).read()
-    _j = _q.find('\nvocData()'); _D, _ = json.JSONDecoder().raw_decode(_q[_q.find('{', _j + 12):])
-    _i = _m.find('const VG = ('); _V, _ = json.JSONDecoder().raw_decode(_m[_i + len('const VG = ('):])
-    for _c in ('LH', 'SS', 'GE'):
-        need(_V.get(_c) == [[g[4], len(g[5])] for g in _D[_c]], 'Main VG (word mission groups) out of date for ' + _c + ': regenerate from Quiz vocData')
-except Exception as _e:
-    need(False, 'VG check failed: %s' % _e)
-if a.channel == 'prod':
-    need('hl-reset-ep' not in idx and 'reset=1' not in idx, 'prod: remote reset code still in index.html')
-cfg = json.load(open(os.path.join(ROOT, 'tools', 'config.json')))[a.channel]
-need(not cfg.get('authEnabled') or (cfg.get('supabaseUrl') and cfg.get('anonKey')), 'config: auth enabled without url/key')
-if bad:
-    print('CHECK FAILED'); [print(' -', b) for b in bad]; sys.exit(1)
-print('check ok', a.channel, ver['version'])
+MAX_KB = 1300  # 화면 하나의 크기. 넘으면 자료를 src/data로 옮길 것
+problems = []
+
+
+def need(ok, message):
+    if not ok:
+        problems.append(message)
+
+
+def read(name):
+    with open(os.path.join(OUT, name), encoding='utf-8') as f:
+        return f.read()
+
+
+def check_js(code, where):
+    """문법이 틀리면 화면이 말없이 멈추므로 미리 확인"""
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f:
+        f.write(code)
+    r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True)
+    os.unlink(f.name)
+    need(r.returncode == 0, where + ': 문법 오류 ' + (r.stderr.strip().splitlines() or [''])[-1][:160])
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--channel', default='test')
+channel = ap.parse_args().channel
+version = json.loads(read('version.json'))
+stamp = '<meta name="hl-ver" content="%s">' % version['version']
+index, sw = read('index.html'), read('sw.js')
+need(version['channel'] == channel, 'version.json 채널이 %s' % version['channel'])
+
+# 껍데기와 화면은 같은 판이어야 함
+need(stamp in index and 'hl-core.js' in index, 'index.html: 판 표시나 hl-core.js가 없음')
+for name in SCREENS:
+    page = name + '.dc.html'
+    s = read(page)
+    need(stamp in s, page + ': 판 표시가 없거나 다름')
+    need(s.count('id="hl-tpl"') == 1, page + ': 틀 감싸기가 없음')
+    need('window.__comp' not in s, page + ': 시험용 window.__comp가 남음')
+    need(os.path.getsize(os.path.join(OUT, page)) < MAX_KB * 1024, page + ': %d KB를 넘음' % MAX_KB)
+    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S)
+    need(logic, page + ': 화면 코드가 없음')
+    if logic:
+        check_js(logic[1], page)
+
+# 부르는 스크립트가 모두 있고, 오프라인에서도 열리게 저장 목록에 있는지
+files = sorted(os.listdir(OUT))
+for page in [f for f in files if f.endswith('.dc.html')] + ['index.html']:
+    for src in re.findall(r'<script src="([\w-]+\.js)"', read(page)):
+        need(src in files, '%s가 부르는 %s가 없음' % (page, src))
+        need('"%s"' % src in sw, 'sw.js 저장 목록에 %s가 없음' % src)
+
+# 녹음 파일 번호(?v=N)는 voice.js 한 곳에만. 둘로 갈라지면 옛 소리가 남음
+for f in files:
+    if f.endswith(('.dc.html', '.js')) and f != 'voice.js':
+        need(not re.search(r'\.mp3\?v=\d', read(f)), f + ': 녹음 번호를 직접 적음 (hlVo.v를 쓸 것)')
+
+# 비밀 키 · 자리표 · 시험용 코드
+text = {f: read(f) for f in files if f.endswith(('.html', '.js', '.json'))}
+for f, s in text.items():
+    need(not re.search(r'service_role|sb_secret_', s), f + ': 서버 비밀 키가 들어 있음')
+    need(not re.search(r'__(HL_VER|HL_CFG|HL_CHANNEL|PACKS|FILES|PACK_VER|SCRIPTS)__|/\*@data', s), f + ': 채우지 않은 자리표')
+    if f.endswith('.js') and not f.startswith('data-'):
+        check_js(s, f)
+if channel == 'prod':
+    need('hl-reset-ep' not in index and 'reset=1' not in index, 'prod: 시험용 초기화 코드가 남음')
+    need('demo.html' not in files and 'rain' not in files, 'prod: 시험용 파일이 남음')
+with open(os.path.join(ROOT, 'src', 'config.json'), encoding='utf-8') as f:
+    config = json.load(f)[channel]
+need(not config.get('authEnabled') or (config.get('supabaseUrl') and config.get('anonKey')), 'config.json: 로그인 주소나 키가 없음')
+
+# 아무 데서도 안 쓰는 그림은 설치 용량만 늘림
+used = '\n'.join(text.values())
+with open(os.path.join(ROOT, 'assets', 'meta.json'), encoding='utf-8') as f:
+    kinds = json.load(f)
+stored = set(os.listdir(os.path.join(ROOT, 'assets', 'opt')))
+need(stored == set(kinds), 'assets/meta.json과 assets/opt가 다름: %s' % sorted(stored ^ set(kinds))[:3])
+unused = [f for f in kinds if f not in used]
+need(not unused, '안 쓰는 그림 %d개 (assets/opt와 meta.json에서 지울 것): %s' % (len(unused), unused[:3]))
+missing = {f for f in re.findall(r'_blob/([0-9a-f]{32})', used) if f not in kinds}
+need(not missing, '없는 그림을 부름: %s' % sorted(missing)[:3])
+
+if problems:
+    print('CHECK FAILED')
+    for p in problems:
+        print(' -', p)
+    sys.exit(1)
+print('check ok', channel, version['version'])

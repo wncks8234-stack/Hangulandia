@@ -10,35 +10,55 @@ Push to `dev` → `.github/workflows/deploy-test.yml` runs: sync e2e test → bu
 If any step fails nothing is published; the live test app stays on the last good build.
 Production bundle: run the `release-prod` workflow by hand; download the `hangulandia-prod` artifact.
 
-## Layout
+## Layout (reorganised 2026-12-27)
+Everything that ships is made from `src/` + `assets/` by one script, `tools/build.py`. `.build/` is never edited or committed.
+
 | path | what |
 | --- | --- |
-| `src/screens/*.dc.html` | the 6 screens (template `<x-dc>` + logic class) |
-| `src/chat/` | old Carta (chat) build sources, reference only. `src/screens/Carta.dc.html` was edited after the last assembly, so **edit Carta.dc.html directly; do not run `assemble.py`** (it would drop those edits) |
-| `assets/opt/` + `assets/meta.json` | images/fonts by content id, packed into `packs/*.bin` at build |
-| `assets/media/` | intro videos, BGM |
-| `tools/build.py` | build: `python3 tools/build.py --channel test|prod` → `.build/out/` |
-| `tools/tpl/` | shell (`index.html`, `shell.js`), service worker, install banner, `hl-core.js` |
-| `tools/check.py` | static release gate |
-| `tools/qa/smoke.js` | every screen loads with zero script errors (browser) |
-| `tools/qa/sync-e2e.js` | login/sync (changed keys only, two-phone merge)/carrots/paid/delete/version guard against a mock with the SQL rules |
-| `supabase/migrations/` | database schema, RLS, functions (apply in order) |
-| `tools/config.json` | per-channel Supabase URL + publishable key + `authEnabled` |
+| `src/screens/` | the six screens. `Main` `Mapa` `Quiz` `Carta` `Nivel`: template (`<x-dc>`) + logic (`class Component extends HLScreen(DCLogic)`). `Cafe`: cafe + recipe lab, a plain page without the engine |
+| `src/shared/` | code used by more than one screen: `common.js` (HLScreen: language, level, voice, music, romanisation), `keyboard.js` (Korean keyboard), `motion.js` `tour.js` `onb.js` `vgrp.js` `water.js` `farm.js` `lab.js` |
+| `src/data/quiz/` | words, quiz bank, voice-file tables (JSON). Screens read them as `HL_WORDS`, `HL_QUESTIONS`, `HL_VOICE` |
+| `src/data/cafe/` | cafe world, Spanish texts, guest quiz, extra juice questions. `/*@data cafe/world*/null` in `Cafe.dc.html` is filled in at build. The cafe quiz bank itself is made from `src/data/quiz` by `tools/cafe_bank.py` |
+| `src/shell/` | app frame: `index.html` (start screen + the one frame all screens open in), `shell.js` (navigation, music, sound), `hl-core.js` (login + sync), `sw.js` (offline), `install.js`, `head.html` (common `<head>` of the five screens; goes in at `<!--@app-->`) |
+| `src/static/` | screen engine `support.js`, manifest, icons |
+| `src/pages/` | pages opened outside the app (account deletion, test demo) |
+| `src/rain/` | the "word rain" game (test app + student space) |
+| `src/config.json` | per-channel Supabase URL, publishable key, `authEnabled` |
+| `assets/opt/` + `assets/meta.json` | pictures/fonts by content id (`/_blob/<id>`), packed into `packs/*.bin` and downloaded once at install |
+| `assets/media/` | named pictures, voice files (`vs-` words, `ss-` sentences, `vn-` normal speed), music; downloaded when first used |
+| `site/` | homepage + student space (coreanayoolmi.com), see `site/README.md` |
+| `supabase/` | database migrations and functions |
+| `art/` | where pictures come from: ChatGPT prompts, reference sheets, cutting scripts. Not shipped |
+| `content/` | where texts and sounds come from: recording scripts, music, radio talk, exam bank. Not shipped |
+| `tools/` | `build.py`, `check.py` (static gate), `qa/` (browser tests), `agents/` |
+
+**Where did it go?** `tools/tpl/*` → `src/shell` or `src/shared` · `tools/static` → `src/static` · `tools/cafe-src` → `src/screens/Cafe.dc.html` + `src/data/cafe` ·
+`tools/rain-src` → `src/rain` · `tools/<name>-art` → `art/<name>` · `tools/{story-films,real-desk,promo}` → `art/` · `tools/{voice,audio,radio,exam,…}` → `content/` ·
+`vocData()`, `vocAuMap()`, `_g2B`, `_auS` inside the screens → `src/data/quiz/*.json`.
+
+### Rules that keep it tidy
+- **Data does not live in screens.** New words, questions and sound tables go into `src/data`.
+- **Used by two screens → `src/shared`.** A screen overrides an `HLScreen` method only when it really differs.
+- **Scripts a screen loads** are listed once, in `SCREENS` in `tools/build.py`.
+- **Delete, don't switch off.** No `if (false)`, no flags that are never set; git remembers. `check.py` fails on packed pictures nobody uses.
+- Screens always run inside the shell (`head.html` sends a directly opened screen there), so music, taps and intro videos have one implementation, in `shell.js`.
+- After tidying code that must not change anything: `node tools/qa/compare.js <build before> <build after>`.
 
 ## Local run
 ```
-python3 tools/build.py --channel test
-python3 tools/check.py --channel test
+python3 tools/build.py                 # test channel
+python3 tools/check.py
 npm i --no-save playwright@1.56.0 && npx playwright install chromium
-node tools/qa/smoke.js
-HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.js
+node tools/qa/smoke.js                 # every screen opens without errors
+sh tools/qa/cafe-all.sh                # cafe: layout, a full day of business, guests, decorating
+HL_FORCE_AUTH=1 python3 tools/build.py && node tools/qa/sync-e2e.js
 ```
 
 ## Release rules (update safety)
 1. **Versions.** Every build stamps one `APP_VERSION` into the shell and all screens. If the shell and a screen differ (stale cache),
    `hl-core.js` updates the service worker and reloads once; a second mismatch is reported to `client_errors`.
 2. **Stored data.** `yoolmi-data-v` is the device data version (now 6). Never change the shape of a stored value without adding a
-   step to `STEPS` in `tools/tpl/hl-core.js` and bumping `LATEST`. Steps convert, never delete. The old per-screen guard only wipes
+   step to `STEPS` in `src/shell/hl-core.js` and bumping `LATEST`. Steps convert, never delete. The old per-screen guard only wipes
    data older than 6.
 3. **Server changes are additive.** New columns/functions only; to change a function signature add `name_v2` and keep the old one
    until no client calls it. Apply migrations to a dev project first.
@@ -52,7 +72,7 @@ HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.
   `get_my_state`, `save_state_v2`, `delete_my_account`, `log_client_error`; admin: `admin_set_enrollment`,
   `admin_adjust_carrots`, `admin_find_student` (require `profiles.role = 'admin'`, logged in `admin_log`).
 - Carrots and paid status are server-decided (no carrot caps since 2026-12-03). Paid = an `active` row in `enrollments`.
-- **Sync (2026-12-13, `save_state_v2`)**: `tools/tpl/hl-core.js` keeps `hl-sync-base` (last agreed record), `hl-sync-ts` (server
+- **Sync (2026-12-13, `save_state_v2`)**: `src/shell/hl-core.js` keeps `hl-sync-base` (last agreed record), `hl-sync-ts` (server
   time it came from) and `hl-sync-coins`. It sends only changed/deleted `yoolmi-*` keys plus the carrot *change*. If another phone
   saved in between, the server merges: keys matching `hl_merge_val`'s list (talk cards, vocab, missions, water, level, owned…)
   grow (numbers → max, arrays → union, objects → per key); other keys: newest wins. Saves fire from the `storage` event
@@ -67,7 +87,7 @@ HL_FORCE_AUTH=1 python3 tools/build.py --channel test && node tools/qa/sync-e2e.
    (Facebook: same, after Meta app review.)
 2. Authentication → URL configuration: add redirect URLs — `https://wncks8234-stack.github.io/Hangulandia/`,
    `https://wncks8234-stack.github.io/Hangulandia/delete-account.html`, and the production domain.
-3. Set `"authEnabled": true` for the channel in `tools/config.json`, push to `dev`.
+3. Set `"authEnabled": true` for the channel in `src/config.json`, push to `dev`.
 Until then the app keeps the old local-only login (no server calls).
 
 ## Account deletion (Google Play requirement)
@@ -76,7 +96,7 @@ Until then the app keeps the old local-only login (no server calls).
 
 ## Screen fitting (every phone)
 - Screens are laid out at 390 px wide and scaled to the phone width; height between 680 and 980 layout px
-  (`tools/tpl/head.html`). Taller phones get more space at the bottom; shorter ones scale down to fit.
+  (`src/shell/head.html`). Taller phones get more space at the bottom; shorter ones scale down to fit.
 - The page never zooms or slides: pinch and double-tap zoom are blocked from first paint, and any page-level scroll is
   reset (inner lists still scroll). Shell `html/body` are fixed.
 - Android wrapper (WebView) must also set: `setSupportZoom(false)`, `setBuiltInZoomControls(false)`,
