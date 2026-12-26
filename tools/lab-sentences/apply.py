@@ -33,4 +33,7 @@ else:
     assert not set(S.values()) & {i for i, _ in audio} and not set(S) & {k for _, k in audio}, '번호나 문장이 겹침'
     q = q[:a + e - 1] + ',' + ','.join(f'"{k}":"{i}"' for i, k in audio) + q[a + e - 1:]
     for i, _ in audio: shutil.copy(os.path.join(src, f's{i}.mp3'), os.path.join(R, 'assets', 'media', f'ss-{i}.mp3'))
+    ex = os.path.join(R, 'tools', 'cafe-src', 'cafe-ex-es.json'); X = json.load(open(ex, encoding='utf-8'))
+    for b in items: X.setdefault(*b['x'])
+    json.dump(X, open(ex, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(Q, 'w', encoding='utf-8').write(q); print('넣음', len(items))
