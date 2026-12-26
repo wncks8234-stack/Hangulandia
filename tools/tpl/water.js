@@ -13,7 +13,7 @@
 
   /* ---------- 물 높이 ---------- */
   var root = D.documentElement, busy = 0, want = null, anim = 0;
-  var cnt = function (v) { try { var e = D.querySelector('.wt-cnt'); if (!e || !e.textContent) return; var n = e.firstChild; while (n && n.nodeType !== 3) n = n.firstChild; if (n) n.nodeValue = Math.round(v) + '%'; } catch (e) {} };
+  var cnt = function (v) { try { [].forEach.call(D.querySelectorAll('.wt-cnt'), function (e) { if (!e.textContent) return; var n = e.firstChild; while (n && n.nodeType !== 3) n = n.firstChild; if (n) n.nodeValue = Math.round(v) + '%'; }); } catch (e) {} };
   var setLv = function (v) { if (v == null) root.style.removeProperty('--wtm'); else { root.style.setProperty('--wtm', v + '%'); cnt(v); } };
   var real = function () { var f = D.querySelector('.wt-fill'); return f ? parseFloat(f.style.height) || 0 : 0; };
   var hold = function (v) { want = v; if (busy) return; if (v == null) { if (root.style.getPropertyValue('--wtm')) { cnt(real()); setLv(null); } return; } setLv(v); setTimeout(function () { if (!busy && want === v) cnt(v); }, 60); };
