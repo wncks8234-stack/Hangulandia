@@ -27,7 +27,8 @@ function head(w,t,sub,back,root){var h=E('div','rt-h');h.appendChild(E('span','r
 var n=E('div','rt-n',t);if(sub)n.appendChild(E('small','',sub));s.appendChild(n);var g2=E('span','rt-sg');for(var k=0;k<4;k++)g2.appendChild(E('i'));s.appendChild(g2);h.appendChild(s);
 var x=E('button','rt-x',root?'✕':'‹');x.type='button';if(!root)x.style.fontSize='30px';x.setAttribute('aria-label',root?L('닫기','Cerrar'):L('돌아가기','Volver'));x.onclick=back;h.appendChild(x);return h}
 function frame(w,t,sub,back,root){hush();if(!R){R=E('div','rt');R.setAttribute('role','dialog');d.body.appendChild(R)}R.innerHTML='';R.setAttribute('aria-label',t);R.appendChild(head(w,t,sub,back,root));var p=E('div','rt-p');R.appendChild(p);return p}
-function shut(){hush();if(R){R.remove();R=null}}
+var call=null;/* 맵에서 울린 무전을 받은 때: 끝나면 목록이 아니라 맵으로 */
+function shut(){hush();if(R){R.remove();R=null}if(call){var f=call;call=null;f()}}
 /* 로딩: 신호를 잡는 무전기 */
 function start(){hush();shut();R=E('div','rt');R.setAttribute('role','dialog');R.setAttribute('aria-label',L('무전기','Radio'));var x=E('div','rt-ld'),v=E('div');for(var i=0;i<3;i++)v.appendChild(E('u'));var m=E('img');m.src='media/radio-icon-call.webp';m.alt='';v.appendChild(m);x.appendChild(v);var b=E('b','',L('치익… 신호를 찾고 있어요','Bzz… buscando señal'));b.setAttribute('role','status');x.appendChild(b);R.appendChild(x);d.body.appendChild(R);R.onclick=function(){R.onclick=null;pickCh()};wait(function(){if(R){R.onclick=null;pickCh()}},1700)}
 /* 채널: 소피아 · 다니엘 */
@@ -43,7 +44,7 @@ var ox=0;try{ox=(JSON.parse(g('yoolmi-ox')||'[]')||[]).filter(function(x){return
 var q=E('button','rt-g',L('문법 물어보기','Preguntar gramática')+(ox?L(' · 틀린 문제 '+ox,' · '+ox+' errores'):''));q.type='button';q.onclick=function(){shut();(window.parent.__hlGo||function(u){location.href=u})('Carta.dc.html?c='+w)};b.appendChild(q);p.appendChild(b)}
 function talk(w,n){var T=D[w+n],C=CN[cc()],step=0,help=[],log=[],quiet=g('yoolmi-rt-text')==='1';
 /* 그 대화의 친구 말이 모두 녹음됐을 때만 소리로 (몇 문장만 소리가 나는 일 없게) */var vo=function(s){return s[2]||(window.hlVo&&window.hlVo.f(s[0].replace('{P}',C[0])))||0};/* 번호가 없어도 녹음표에 있으면 소리로 */var full=T.T.every(function(t){var a=vo;return t[0].every(a)&&t[1].every(function(o){return o[2].every(a)})});var F=function(p){return p.map(function(s){return [s[0].replace('{P}',C[0]),s[1].replace('{P}',C[1]),full&&vo(s)||0]})};
-var p0=frame(w,L(W[w].n[0],W[w].n[1]),n+'. '+T.t[K()?0:1],function(){list(w)});var b=E('div','rt-b'),a=E('div','rt-a');p0.appendChild(b);R.appendChild(a);
+var p0=frame(w,L(W[w].n[0],W[w].n[1]),n+'. '+T.t[K()?0:1],function(){call?shut():list(w)});var b=E('div','rt-b'),a=E('div','rt-a');p0.appendChild(b);R.appendChild(a);
 var down=function(){b.scrollTo({top:b.scrollHeight,behavior:'smooth'})};
 var note=function(s){if(!help.some(function(x){return x[0]===s[0]}))help.push(s)};
 /* 말풍선. 녹음이 다 있는 친구 말만 소리로 먼저, 아니면 글자로 */
@@ -66,11 +67,11 @@ function end(){hush();lamp(0);b.innerHTML='';a.innerHTML='';a.__b=false;
 var row=function(s,me){var m=E('div','rt-m'+(me?' me':'')),u=E('div','rt-u');s.forEach(function(x){var k=E('span','rt-s',x[0]);k.lang='ko';if(x[2])k.addEventListener('click',function(){hush();play(x[2],k)});u.appendChild(k);var e=E('span','rt-e',x[1]);e.lang='es';e.style.display='block';u.appendChild(e)});m.appendChild(u);b.appendChild(m)};
 if(help.length){b.appendChild(E('div','rt-z',L('스페인어로 본 문장, 한 번 더','Frases que viste en español, una vez más')));row(help,false)}
 b.appendChild(E('div','rt-z',L('오늘 나눈 대화','La conversación de hoy')));log.forEach(function(x){row(x[0],x[1])});b.scrollTop=0;
-var k=E('button','rt-go',L('마치기','Terminar'));k.type='button';k.onclick=function(){list(w)};a.appendChild(k);
+var k=E('button','rt-go',L('마치기','Terminar'));k.type='button';k.onclick=function(){call?shut():list(w)};a.appendChild(k);
 var h=help.filter(function(x){return x[2]}),i=0,nx=function(){if(i<h.length)play(h[i++][2],null,function(){wait(nx,500)})};if(!quiet)wait(nx,600)}
 /* 소리를 못 켜는 곳: 처음부터 글자로 (녹음이 있는 대화에서만 보임) */
 if(full){var z=E('button','rt-t',quiet?L('소리로 듣기','Con sonido'):L('글자로 하기','Sin sonido'));z.type='button';z.style.margin='0';z.onclick=function(){quiet=!quiet;put('yoolmi-rt-text',quiet?'1':'0');talk(w,n)};R.firstChild.insertBefore(z,R.firstChild.lastChild)}
 turn()}
-window.__radio=list;window.__radioOn=start;window.__radioD=D;
+window.__radioOpen=open;window.__radioCall=function(w,n,done){if(R)return;put('yoolmi-chatok-'+w,'1');var o=d.querySelector('.mp-chat a.mp-fr[href*="c='+w+'"]');o&&o.classList.remove('nw');call=done||function(){};talk(w,n)};window.__radio=list;window.__radioOn=start;window.__radioD=D;
 d.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('.mp-chat summary'):null;if(!a)return;e.preventDefault();e.stopPropagation();if(!R)start()},true);
 setInterval(function(){if(au&&(d.hidden||!(window.innerWidth>0)))hush()},700)})();
