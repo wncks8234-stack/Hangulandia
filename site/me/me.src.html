@@ -4166,7 +4166,7 @@ var LV3=function(){return '<span class="l3">'+lvIcon('LH','')+lvIcon('SS','')+lv
 /* 16:00 사장님: 강의 · 교재 · 앱은 실사로(책상 사진 rd-*.webp, 만드는 법 tools/real-desk). 강의는 '4강 × 50분'처럼 */
 function lvShot(s){return img('rd-'+s,lc('노트북 속 율미 강의, 한국어 교재, 휴대폰 속 한글란디아 앱','Clase de Yoolmi en la laptop, libro de coreano y la app Hangulandia en el celular'),'lp-h').replace(' loading="lazy"','');}
 function lvGets(s){var n=s==='ALL'?S.lessons.length:lessonsOf(s).length,it=function(a,b){return '<li><b>'+a+'</b><span>'+b+'</span></li>';};
-  return '<ul class="lp-l">'+it(lc('강의','Clases'),lc(n+'개 × 50분',n+' × 50 min'))+it(lc('교재','Libros'),lc('PDF '+n+'권',n+' PDF'))+it(lc('앱','App'),lc('매일 연습','cada día'))+'</ul>';}
+  return '<ul class="lp-l">'+it(lc('강의','Clases'),lc(n+'개 × 50분',n+' × 50 min'))+it(lc('교재','Libros'),lc('PDF '+n+'권',n+' PDF'))+it(lc('앱','App'),/* 16:40 사장님: 앱은 산 레벨까지 열림(누구나 씨앗부터 시작) */lc(lvName(s==='ALL'?'GE':s)+'까지','hasta '+lvName(s==='ALL'?'GE':s)))+'</ul>';}
 function lvBuy(s){return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>';}
 function lvHead(s){var sv=s==='ALL'&&lvSave(),lf=lvLeft();return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+(lf?lc(lf+'일 + '+PDAY[s]+'일',lf+' + '+PDAY[s]+' días'):lc(PDAY[s]+'일 동안',PDAY[s]+' días'))+'</small></h2><div class="lp-pr">'+(sv?'<s>'+esc(sv.sum)+'</s>':'')+'<b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div></div>';}
 function lvPanel(rec){var s=BP.sel||rec||'LH',ok=canBuy(s);
