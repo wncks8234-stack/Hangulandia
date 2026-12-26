@@ -401,7 +401,7 @@ assert 'a/' not in re.sub(r"[A-Za-z]a/|data/|media/cf-", '', cjs).replace("'a/",
 # ---------------- lab script ----------------
 ljs = L[L.rindex('<script>') + 8:L.rindex('</script>')]
 ljs = rep(ljs, ljs[ljs.index('const QB='):ljs.index(';\nconst POOL')], 'const QB=window.__QB')
-ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3,stock:0,hid:d>=3,day:0,pr:0}));\nObject.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;\nconst S={carrots:60,view:'home',mac:'ju',d:1};",
+ljs = rep(ljs, "const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3&&k+d!=='ck3',stock:0,hid:d>=3&&k+d!=='ck3',day:0,pr:0}));\nObject.assign(R.ju1,{mast:true,stock:8});Object.assign(R.ju2,{mast:true,stock:0});Object.assign(R.ck1,{mast:true,stock:22});R.ck2.learn=9;R.ca1.learn=2;\nconst S={carrots:60,view:'home',mac:'ju',d:1};",
           "const R=REC;const S={get carrots(){return carrots()},set carrots(v){setCarrots(v)},view:'home',mac:'ju',d:1};")
 ljs = rep(ljs, "const P=document.getElementById('p');", "const P=document.getElementById('lab');")
 # lab back: home -> cafe ; machine -> home
@@ -413,7 +413,7 @@ ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[
 # 12/22 온보딩: 첫 레시피(당근 주스) 연구는 바리스타 토순이가 당근을 대신 냄, 마스터하면 "카페로 가요!"
 ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
 ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
-ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.step='menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
+ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.b1=isHid(R[id])&&id===hidToday()&&hidOpen()?1:0;S.step=isHid(R[id])&&!S.b1?'pick':'menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
 ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
 lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
 
@@ -433,21 +433,22 @@ const USED={};
 function drawQ(k,d){const p=k+(d===1?'E':'H'),L=window.__QB[p]||window.__QB[k+'E'];USED[p]=USED[p]||[];if(USED[p].length>=L.length)USED[p]=[];
  let i;do{i=Math.floor(Math.random()*L.length)}while(USED[p].includes(i));USED[p].push(i);return L[i]}
 /* shared recipe store: research progress + fridge stock (same fridge for lab and cafe) */
-const HORD=['ju4','ck3','ca3','ju5','ck4','ca4','ju3','ck5','ca5'];
+const HORD=['ju4','ca3','ju5','ck4','ca4','ju3','ck5','ca5'];
 const dayKey=()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()};
-const hidToday=()=>{const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return HORD[((i%%9)+9)%%9]};
-const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3,stock:0,mk:0,hid:d>=3,day:0,pr:0}));
+const hidToday=()=>{const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return HORD[((i%%8)+8)%%8]};
+const REC=(()=>{const R={};['ju','ck','ca'].forEach(k=>[1,2,3,4,5].forEach(d=>R[k+d]={k,d,learn:0,mast:d>=3&&k+d!=='ck3',stock:0,mk:0,hid:d>=3&&k+d!=='ck3',day:0,pr:0}));
  const sv=jget('yoolmi-cafe-rec',null);
  if(sv){Object.keys(sv).forEach(id=>{if(R[id])Object.assign(R[id],{learn:sv[id].l|0,mast:R[id].hid||!!sv[id].m,stock:sv[id].s|0,mk:sv[id].k|0,day:sv[id].h|0,pr:sv[id].p|0,lp:sv[id].q|0})})}
  else{ /* first visit: carry over the old Hangul cafe practice */
   try{const F=jget('yoolmi-fac',{})||{};const n={};[F.e,F.c,F.x].forEach(o=>{if(o&&typeof o==='object')Object.keys(o).forEach(id=>{const p=String(id).split('-')[0];n[p]=(n[p]||0)+1})});
    const MX={1:30,2:20,3:12};[['ju',1,'juE'],['ju',2,'juH'],['ck',1,'ckE'],['ck',2,'ckH'],['ca',1,'caE'],['ca',2,'caH']].forEach(([k,d,p])=>{const c=Math.min(10,n[p]||0);if(c){R[k+d].learn=c;if(c>=10){R[k+d].mast=true;R[k+d].stock=MX[d]}}})}catch(e){}}
+ if(sv&&sv.ck3&&!sv.ck3.v)Object.assign(R.ck3,{mast:false,stock:0,lp:0,learn:0});/* 2026-12-26: 마카롱은 이제 '어려움' 쿠키. 히든이던 때의 기록은 레시피로 치지 않음 */
  {const t=dayKey();Object.keys(R).forEach(id=>{const r=R[id];if(r.day!==t){r.day=t;r.pr=0;if(r.hid)r.stock=0}})}
  return R})();
-function saveRec(){if(window.__helping)return;const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0,h:r.day|0,p:r.pr|0,q:r.lp|0}});jset('yoolmi-cafe-rec',o)}
+function saveRec(){if(window.__helping)return;const o={};Object.keys(REC).forEach(id=>{const r=REC[id];o[id]={v:1,l:r.learn,m:r.mast?1:0,s:r.stock,k:r.mk|0,h:r.day|0,p:r.pr|0,q:r.lp|0}});jset('yoolmi-cafe-rec',o)}
 const MKIND={ju:'글자 만들기',ck:'단어 만들기',ca:'문장 만들기'};
-const MENU=Object.keys(REC).filter(id=>!REC[id].hid||id===hidToday()||REC[id].stock>0).map(id=>{const r=REC[id];return {id,d:r.d,hid:r.hid,mx:r.hid?10:{1:30,2:20}[r.d],img:`media/cf-m-${id}.webp`,
- get ok(){return r.hid?REC[id].stock>0:REC[id].mast},get kind(){return r.hid?(REC[id].stock>0?'오늘의 히든 메뉴':'연구소에서 오늘의 히든 메뉴를 생산해요'):REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
+const MENU=Object.keys(REC).filter(id=>!REC[id].hid||id===hidToday()||REC[id].stock>0).map(id=>{const r=REC[id];return {id,d:r.d,hid:r.hid,mx:r.hid?10:{1:30,2:20,3:10}[r.d],img:`media/cf-m-${id}.webp`,
+ get ok(){return r.hid?REC[id].stock>0:REC[id].mast},get kind(){return r.hid?(REC[id].stock>0?'오늘의 히든 메뉴':'오늘 다른 메뉴를 하나 만들면 연구소 지하가 열려요'):REC[id].mast?MKIND[r.k]:`연구소에서 ${(r.d===3?15:10)-REC[id].learn}문제 더 맞히면 팔 수 있어요`},
  get sk(){return REC[id].stock},set sk(v){REC[id].stock=Math.max(0,v);saveRec()}}});
 function loadCafe(){const d={coins:30,earned:0,exp:0,tables:[1,1,null,null],own:{'room:wood':0,'table:wood':0,'chair:wood':0},eq:{room:'wood',table:'wood',chair:'wood'},day:0,setTab:'room',sel:[],tab:'오늘의 상점',staff:{},stamps:0};
  const v=jget('yoolmi-cafe',null)||{};const S=Object.assign(d,v);S.sel=new Set((S.sel||[]).filter(id=>REC[id]&&REC[id].mast));
