@@ -42,7 +42,7 @@
   Content-Type: application/manifest+json
   Cache-Control: no-cache
 
-/me.html
+/me
   Cache-Control: no-cache
   X-Robots-Tag: noindex
 
