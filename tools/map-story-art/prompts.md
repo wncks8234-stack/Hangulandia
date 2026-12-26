@@ -1,0 +1,38 @@
+# 맵 이야기 그림 17장 (ChatGPT, 2026-12-26 사장님 "필요한 그림 있으면 챗지피티한테 받자")
+
+첨부(대화 처음에 한 번): refs/1-cast.jpg, refs/2-world.jpg, refs/3-screens.jpg. 한 대화에서 1번부터 한 장씩.
+이야기: Docs "맵 이야기 시나리오". 이미 앱에 있어 다시 그리지 않는 것: 여우 · 곰 · 다람쥐 · 부엉이 · 강아지(`cf-*`), 배경(`jr-*`), 나무 팻말(`jr-m-*`), 토순이.
+
+## 공통 문장 (모든 요청 앞에)
+Image 1 is the cast of my app (cafe friends and the rabbit), image 2 is the world, image 3 shows how they are used on a phone. Draw in exactly the style of image 1: hand-drawn picture-book look, soft flat colours, warm dark-brown outline of the same thickness, rounded chibi proportions (large head, small body), small oval dark eyes, light peach cheeks. Very light simple shading only. No glow, no sparkles, no gradients that look airbrushed, no 3D look. Plain pure white background, no ground, no cast shadow, no text, letters or numbers anywhere, no frame lines. Leave clear white space between the drawings so each can be cut out.
+
+## 친구 (한 장에 같은 친구 5자세, 한 줄)
+친구 공통: One horizontal row of 5 poses of the same character, same size, same clothes, feet on the same invisible line. Body turned 3/4 to the left. Poses in this order: (1) standing calmly, (2) startled and shy, one paw near the mouth, small round mouth, (3) speaking kindly with one paw raised, (4) laughing with closed eyes, both paws together, (5) walking.
+
+1. **사슴**: a gentle young deer standing on two legs, warm caramel fur with a few cream spots, tiny antler buds, cream muzzle, a sage-green knitted scarf and a small acorn button. (기준 그림. 그림체가 1-cast와 맞는지 먼저 확인)
+2. **까치**: a cheerful magpie, black head and back, white belly, blue wing tips, a thin red ribbon tie; wings used like hands. Pose 5 is flying to the left instead of walking.
+3. **파랑새**: a tiny round bluebird, soft sky-blue with cream belly, a small yellow neckerchief. Pose 2 has one wing held close as if it hurts, never crying. Pose 5 is flying to the left.
+4. **코끼리**: a big soft grey-lilac elephant, pink inner ears, a wide cream sun-hat with a green band. Replace pose 1 with lying asleep on its side, seen from its large round back, and pose 5 with kneeling down so someone can climb on.
+5. **닭**: a proud but friendly white rooster, small red comb, a mustard-yellow vest. Pose 1 is sleeping while standing, pose 3 is crowing with the head up.
+6. **너구리**: a Korean raccoon dog shopkeeper, brown-grey fur, dark eye patches, a cream apron and a small teal cap. Pose 3 is handing over a small blank paper ticket.
+7. **산양 할머니**: a kind old mountain goat grandmother, cream-white fur, small curved horns, round glasses, a lavender shawl, leaning on a wooden walking stick in every pose.
+8. **있는 친구의 새 자세 4개**: The fox, bear, owl and squirrel exactly as in image 1 (same faces, clothes, colours). One row: the fox curled up asleep in its apron and beret; the bear sitting, seen from behind, shoulders low; the owl asleep with a small nightcap; the squirrel happily holding up a yellow school bag.
+
+## 꽃잎 주민 (토순이와 같은 토끼 얼굴, 옷으로 구별)
+주민 공통: All are rabbits of the same family as the explorer rabbit in image 1, same face shape and outline, each with a clearly different fur tint and clothes. Two poses each, standing 3/4 to the left: first worried, then smiling and waving. Two rows of 4 drawings.
+
+9. **1~4화 주민**: florist (pink apron, holding one flower), postman (navy cap, leather letter bag), fisherman-boatman (straw hat, blue vest, one wooden oar), bridge keeper (grey work vest, small wooden mallet).
+10. **5~8화 주민**: wall builder (terracotta overalls, trowel), gardener (green dungarees, straw basket), lantern keeper (indigo robe, long lighting pole), baby rabbit (cream onesie, sitting).
+11. **문지기 할아버지와 어린 토순이**: one row of 5: an old gatekeeper rabbit with white eyebrows, short white beard and a simple indigo hanbok, (1) sitting on a stool turned away, (2) turning to look, (3) laughing and holding out an old key; a small child rabbit in a yellow hanbok, (4) looking up curiously, (5) running happily.
+
+## 물건 (글자는 앱이 올리므로 모두 비워 둠)
+12. **말 돌**: six blank stepping stones seen slightly from above, warm cream-beige like the path stones in image 2: two small round pebbles, two wide ovals, two long flat ones. The flat top of each is clean and empty, so a word can be written on it. Under them the same six stones in a cool, dim grey-violet version, identical shapes.
+13. **씨앗 물건**: six separate objects in two rows: a small broken wooden footbridge with only its posts, the same bridge repaired, a gate made of green vines closed, the same gate open, a wooden water barrel with a blank name tag, a blank wooden village signboard with a small tiled roof.
+14. **새싹 물건 A**: a big fallen tree lying across a path, seen from the front with a clear cut end (rings visible), a forest gate made of two twisted trees closed, the same gate open, a wooden door with a blank calendar sheet hanging on it.
+15. **새싹 물건 B**: a stone and wood clock tower whose clock face is blank with no numbers and no hands, a large round boulder, a small rock spring blocked by a stone, the same spring flowing.
+16. **꽃잎 물건 A**: a three-shelf wooden flower stand with blank tags, a folded cream letter with a flower seal, the same letter unfolded and empty, an old patched rowing boat, a new red-and-blue rowing boat, a plain green rowing boat. Boats are seen from behind, slightly above.
+17. **꽃잎 물건 B**: a broken low palace stone wall with a gap, the same wall repaired with a small tiled top, a hanging paper lantern unlit, the same lantern lit with a soft warm yellow paper colour (no glow around it), a floating paper lantern.
+
+## 검사
+개수 · 자세 순서, 같은 얼굴과 옷, 흰 배경, 글자 없음, 테두리 두께가 1-cast와 같은지. 틀리면 같은 대화에서 그 부분만 최대 2번. 받은 뒤 잘라서 `ms-*.webp`로 만들고, 앱에 넣기 전에 화면을 사장님께 먼저 보여 드림.
+순서: 1(확인) → 12 → 8 → 2 → 9 → 13, 나머지. 앞의 6장이면 각 레벨 1화 첫 장면을 만들 수 있음.
