@@ -1,0 +1,288 @@
+@so1|¿No eres Daniel?|Preséntate
+F ¡Hola, Daniel! / Soy Sofía.
+Yo no soy Daniel. => ¿Cómo? / ¿No eres Daniel? / ¡Perdón!
+¿Cómo? / ¿Quién eres? => Soy Sofía. / ¿Eh? / ¿No eres Daniel? / ¡Perdón!
+Sí, soy Sofía. => ¿Cómo? / ¡Sofía soy yo!
+F Soy de España. / Trabajo en un hospital. / No soy médica.
+¿Eres enfermera? => ¡Sí, exacto! / Soy enfermera.
+¿A qué te dedicas? => Soy enfermera.
+¿Eres médica? => No, no soy médica. / Soy enfermera.
+F Daniel es mi amigo. / Tiene veintiséis años. / Daniel trabaja en una empresa.
+¿De qué país es Daniel? => Es de México.
+¿Cuántos años tienes, Sofía? => Tengo veinticuatro años.
+¿Daniel también es enfermero? => No, Daniel trabaja en una empresa.
+F Yo soy de España y Daniel es de México. / ¿De qué país eres?
+Soy de {P}. => ¡Mucho gusto!
+Soy Daniel. => Jaja, ¡no eres Daniel! / ¿De qué país eres?
+Soy estudiante. => ¿Eres estudiante? / ¿De qué país eres?
+Q ¿Quién es Daniel?|Es amigo de Sofía y es de México|Es amigo de Sofía y es enfermero|Es de España y trabaja en una empresa
+@so2|¡No está mi bolso!|Cosas y lugares
+F ¡Ayúdame, por favor! / No está mi bolso. / Dentro del bolso hay un libro y un paraguas.
+¿Dónde estás ahora? => Estoy en un café.
+¿El bolso está encima de la silla? => No, no está encima de la silla.
+¿El paraguas está en casa? => No, el paraguas está dentro del bolso.
+F No está encima de la silla. / Debajo de la silla hay un gato.
+¿Está debajo del escritorio? => No, tampoco está debajo del escritorio.
+¿Está al lado de la puerta? => ¿Al lado de la puerta? / ¡Ah, hay un bolso!
+¿Está debajo de la silla? => No, debajo de la silla hay un gato.
+F ¡Ah! / Al lado de la puerta hay dos bolsos. / Dentro del bolso grande hay un gorro. / Dentro del bolso pequeño hay un libro y un paraguas.
+¡El bolso pequeño es el de Sofía! => ¡Sí, el bolso pequeño es el mío!
+¡El bolso grande es el de Sofía! => No, dentro de mi bolso no hay ningún gorro.
+¡Los dos bolsos son de Sofía! => No, solo tengo un bolso.
+F ¡Gracias! / Este café está delante de la escuela. / Está al lado del banco.
+¿Delante de la escuela y al lado del banco? => Sí, exacto. / ¡Nos vemos!
+¿Está dentro de la escuela? => No, está delante de la escuela.
+¿Está dentro del banco? => No, está al lado del banco.
+Q ¿Qué no hay en el bolso de Sofía?|Un gorro|Un libro|Un paraguas
+@so3|El sábado a las tres|Fechas y horas
+F El sábado es el cumpleaños de Daniel. / Hoy es jueves.
+¿Qué día del mes es el sábado? => Es veintiséis.
+¿A qué hora nos vemos? => Mmm, yo también trabajo el sábado.
+¿Hoy es el cumpleaños de Daniel? => No, hoy es jueves. / El cumpleaños es el sábado.
+F El sábado trabajo en el hospital de nueve a dos.
+Nos vemos a las tres. => ¡Sí, a las tres está bien!
+Nos vemos a la una. => ¿A la una? / A esa hora estoy en el hospital.
+Nos vemos a las diez. => ¿A las diez? / A esa hora estoy en el hospital.
+F Nosotros nos vemos a las tres. / Daniel llega a las cuatro.
+¿Por qué nos vemos a las tres? => ¡A las tres compramos el regalo!
+¿Daniel llega una hora después? => ¡Sí, en ese rato compramos el regalo!
+¿Daniel también llega a las tres? => No, Daniel llega a las cuatro.
+F Daniel lee todos los días. / No toma café. / ¿Qué regalo está bien?
+Un libro está bien. => Es verdad. / ¡Compremos un libro!
+Un café está bien. => Daniel no toma café.
+A las cuatro está bien. => Jaja, la hora es a las cuatro. / ¿Y el regalo?
+Q ¿Qué hacen a las tres?|Compran el regalo|Se ven con Daniel|Trabajan en el hospital
+@so4|No puedo usar el paraguas|Clima y ropa
+F Ahora miro por la ventana. / Hay muchas nubes en el cielo. / Toda la gente lleva paraguas.
+¿Está lloviendo? => Sí, llueve mucho.
+¿Está nevando? => No, no nieva. / Está lloviendo.
+¿El cielo está despejado? => No, hay muchas nubes. / Está lloviendo.
+F Ahora voy a salir. / Pero mis zapatos son de vestir.
+Como llueve, ponte botas de lluvia. => Es verdad, ¡me pongo las botas amarillas!
+Como llueve, ponte los zapatos de vestir. => Está lloviendo. / Los zapatos de vestir no van bien.
+Como llueve, ponte guantes. => Guantes tengo. / ¿Pero y los zapatos?
+F ¡Uy, hace muchísimo viento! / Por eso no puedo usar el paraguas.
+Ponte un gorro. => ¡Sí, me pongo el gorro!
+Entra en un café. => ¡Buena idea, entro en un café!
+Usa un paraguas grande. => Tampoco puedo usar uno grande. / ¡Hace mucho viento!
+F Ahora el cielo está azul. / La gente no lleva paraguas.
+¿Ahora no llueve? => ¡Sí, ahora no llueve!
+¿Está despejado? => ¡Sí, está muy despejado!
+¿Todavía llueve mucho? => No, el cielo está azul.
+Q ¿Qué tiempo hace ahora?|Está despejado|Está lloviendo|Está nevando
+@so5|Voy al hospital|Emociones y salud
+F Hola… hoy no trabajo en el hospital. / Pero ahora voy al hospital.
+¿Dónde te duele? => Pues… me duele la garganta.
+¿Por qué vas al hospital? => Voy porque me duele la garganta.
+¿Hoy también trabajas en el hospital? => No, ¡hoy voy porque estoy enferma!
+F Me duele la garganta y no como. / Solo tomo agua.
+Toma agua tibia. => Sí, el agua tibia me va bien.
+Si te duele mucho, descansa. => Gracias. / Hoy descanso.
+Si te duele, come mucho. => No puedo comer porque me duele la garganta.
+F Tengo muchos amigos y hablo mucho. / Pero hoy estoy callada.
+¿Estás callada porque estás enferma? => Sí, no hablo porque me duele la garganta.
+¿Eres una persona activa? => Sí, soy activa. / Hoy estoy callada porque estoy enferma.
+¿Eres una persona callada? => No, yo hablo mucho. / Solo hoy estoy callada.
+F ¡Oh, viene Daniel! / Me da fruta y té caliente.
+Daniel es muy cariñoso. => Sí, es un amigo cariñoso. / ¡Me siento bien!
+¿Daniel también está enfermo? => No, Daniel no está enfermo. / La enferma soy yo.
+¿Sofía le da el té? => No, me lo da Daniel.
+Q ¿Por qué va hoy Sofía al hospital?|Porque le duele la garganta|Porque trabaja|Porque Daniel está enfermo
+@so6|No tengo manos|Cafés y tiendas
+F Ahora estoy en un café. / Voy a comprar bebidas. / Pero hoy no hay café. / Solo hay té y jugo.
+Un té helado, por favor. => Un té helado, ¡bien!
+Un jugo de fresa, por favor. => Un jugo de fresa, ¡bien!
+Un americano, por favor. => Hoy no hay café. / Solo hay té y jugo.
+F Yo también tomo uno. / En total son diez mil wones. / Lo mío cuesta cuatro mil wones.
+Entonces lo mío cuesta seis mil wones. => Exacto, son seis mil wones.
+Entonces lo mío cuesta cuatro mil wones. => No, lo mío cuesta cuatro mil wones.
+Entonces lo mío cuesta diez mil wones. => No, diez mil wones son por los dos vasos.
+F Uy, hay demasiada gente en el café. / No hay sillas. / Afuera hace frío.
+Entonces pídelo para llevar. => Sí, ¡me lo llevo!
+Entonces tómalo en una silla. => ¡No hay ni una silla!
+Entonces tómalo afuera. => Afuera hace demasiado frío.
+F En las manos tengo el bolso y el celular. / ¡Pero las bebidas son dos vasos!
+¿Necesitas una bolsa? => ¡Sí, necesito una bolsa!
+Di: «Una bolsa, por favor». => Ah, es verdad. / ¡Una bolsa, por favor!
+Compra un jugo más. => No, ¡ya no tengo manos!
+Q ¿Por qué necesita Sofía una bolsa?|Porque no tiene manos libres|Porque no tiene dinero|Porque no hay sillas
+@so7|Voy a buscar mi celular|Ayer y mañana
+F Ay, me duelen las piernas. / Ayer caminé tres horas. / Fui hacia arriba, muy arriba.
+¿Fuiste a la montaña? => ¡Sí, subí una montaña con una amiga!
+¿Adónde fuiste? => Fui a la montaña.
+¿Ayer descansaste en casa? => No, caminé tres horas. / Fui a la montaña.
+F En la montaña saqué fotos con el celular. / Después tomé el autobús. / Pero en el autobús no tenía el celular.
+¿El celular está en la montaña? => Sí, está en la montaña…
+¿Miraste dentro del bolso? => Sí, tampoco estaba en el bolso. / Está en la montaña.
+¿Sacaste fotos en el autobús? => No, en el autobús no tenía el celular.
+F Mañana es domingo. / No voy al hospital. / Voy a volver a la montaña.
+¿Vas a buscar el celular? => ¡Sí, seguro que lo encuentro!
+Yo también voy a ir contigo. => ¿De verdad? / ¡Gracias!
+¿Mañana vas a trabajar en el hospital? => No, los domingos descanso.
+F Ayer llevé zapatos de vestir. / Me dolieron mucho los pies. / Ahora estoy buscando otros zapatos.
+¿Mañana vas a llevar tenis? => Sí, mañana voy a llevar tenis.
+¿Mañana también vas a llevar zapatos de vestir? => No, ¡con esos me duelen los pies!
+¿Ahora estás yendo a la montaña? => No, ahora estoy en casa. / A la montaña voy mañana.
+Q ¿Dónde está el celular?|Está en la montaña|Está en el autobús|Está dentro del bolso
+@so8|Mi mamá viene a Corea|Sueños y viaje
+F ¡El próximo mes mi mamá viene a Corea! / Mi mamá quiere ver el mar. / ¿Qué lugar está bien?
+Si van a Busan, pueden ver el mar. => ¿Busan? / ¡Me gusta!
+Si van a Jeju, pueden ver el mar. => ¡Jeju también está bien! / Esta vez vamos a Busan y la próxima a Jeju.
+Está bien ir a la montaña. => Mi mamá quiere ver el mar.
+F En Busan quiero comer tteokbokki. / Pero mi mamá no puede comer comida picante.
+Tu mamá puede comer kimbap. => ¡Es verdad! / El kimbap no pica.
+También hay tteokbokki que no pica. => ¿De verdad? / ¡Entonces podemos comerlo juntas!
+Come tteokbokki picante con tu mamá. => Mi mamá no puede comer comida picante.
+F Mi mamá solo habla español. / El mesero del restaurante solo habla coreano.
+Sofía puede pedir. => ¡Es verdad! / Yo puedo hablar coreano.
+Tu mamá puede pedir. => Mi mamá no habla coreano.
+Pueden hablar en español con el mesero. => El mesero solo habla coreano.
+F ¿A qué lugar de Corea quieres ir más?
+Yo quiero ir a Seúl. => ¡En Seúl puedes ver el palacio Gyeongbokgung!
+Yo quiero ir a Jeju. => ¡En Jeju puedes comer mandarinas!
+Yo también quiero ir a Busan. => ¡Entonces nos vemos en Busan!
+Q ¿Por qué no come tteokbokki la mamá?|Porque no puede comer picante|Porque quiere ver el mar|Porque no habla coreano
+@da1|Un día con muchos regalos|Sustantivos y partículas
+F Ahora estoy en la oficina. / Un compañero de la oficina me dio flores. / Por la mañana Sofía me dio un libro. / Hoy hay muchos regalos.
+¿Hoy es tu cumpleaños? => ¡Sí, exacto! / Es mi cumpleaños.
+¿Qué día especial es hoy? => ¡Hoy es mi cumpleaños!
+¿Daniel le dio flores a su compañero? => No, mi compañero me las dio a mí.
+F Son tres flores. / Pero en la oficina no hay florero. / Así que puse las flores en mi vaso.
+Entonces, ¿con qué tomas agua? => Jaja, hoy tomo con un vaso de papel.
+¿Las flores están en el vaso? => Sí, las flores en el vaso también son bonitas.
+¿Pusiste las flores en un florero? => No, las puse en el vaso porque no hay florero.
+F Hago una fiesta en casa. / El trabajo termina a las seis. / De la oficina a mi casa hay una hora.
+Voy a tu casa a las siete y media. => Sí, te espero en casa.
+Voy a tu casa a las seis y media. => A esa hora estoy en el autobús.
+Voy a la oficina a las seis. => La fiesta no es en la oficina, es en casa.
+F Sofía trae la fruta. / El pastel lo compré yo. / Pero somos cinco personas y hay tres vasos.
+Yo llevo dos vasos. => ¿De verdad? / ¡Gracias!
+Yo llevo un pastel. => Gracias, pero el pastel ya lo compré yo.
+Yo llevo fruta. => La fruta la trae Sofía.
+Q ¿Cuántos vasos más hacen falta en la fiesta?|Dos|Tres|Cinco
+@da2|Tomé tres vasos de agua|Verbos y adjetivos
+F Ahora estoy en la cocina. / El agua hirvió y puse los fideos. / Si espero tres minutos, puedo comer.
+¿Estás cocinando ramen? => Sí, tengo hambre y estoy cocinando ramen.
+Yo también quiero comer. => ¡Jaja, la próxima vez comemos juntos!
+¿Ya te lo comiste todo? => No, todavía tengo que esperar tres minutos.
+F Hoy como este ramen por primera vez. / Tomé tres vasos de agua, pero todavía me duele la boca. / También me salen lágrimas.
+¿El ramen pica mucho? => ¡Sí, pica muchísimo!
+Si tomas leche, se te pasa. => ¡Buena idea!
+¿Te pasa algo triste? => No, me salen lágrimas por comer el ramen.
+F Quiero tomar leche, pero en el refrigerador solo hay agua. / Por eso ahora me estoy poniendo los zapatos.
+¿Vas a comprar leche? => Sí, voy a la tienda de enfrente.
+¡Apaga el fuego antes de irte! => ¡Ah, es verdad! / Gracias.
+¿Vas a tomar la leche del refrigerador? => No, en el refrigerador solo hay agua.
+F Ya volví. / Tomé leche y ya no me duele la boca. / Pero el ramen está frío.
+Si lo hierves otra vez, estará caliente. => Es verdad, lo hiervo otra vez.
+¿Todavía te duele la boca? => No, tomé leche y estoy bien.
+¿El ramen está demasiado caliente? => No, está frío porque estuve mucho rato afuera.
+Q ¿Por qué compró leche Daniel?|Porque el ramen pica|Porque quiere ponerla en el ramen|Porque no hay agua
+@da3|Zapatos nuevos|Modificadores
+F Salí con zapatos nuevos. / Son muy bonitos. / Pero no puedo caminar rápido. / Me duelen mucho los pies.
+¿Los zapatos te quedan chicos? => Sí, me quedan un poco chicos.
+Descansa un poco y sigue. => Quiero descansar, pero tengo una cita.
+¿Te duelen porque son zapatos viejos? => No, son zapatos nuevos, me los puse hoy por primera vez.
+F La cita es a las diez. / Ahora son las nueve y cincuenta. / Si camino despacio, tardo veinte minutos.
+Entonces toma un taxi. => ¡Sí, justo ahí viene un taxi!
+Aunque camines despacio, no llegas tarde. => Tardo veinte minutos. / ¡Entonces llego a las diez y diez!
+Falta una hora para la cita. => ¡No, solo faltan diez minutos!
+F Bajé del taxi. / Hoy me veo con tres amigos. / Pero solo veo a dos.
+¿Uno todavía no llegó? => Sí, ese amigo también llega tarde.
+¿Llegaron todos? => No, falta uno por llegar.
+¿Faltan dos por llegar? => No, dos ya llegaron. / Solo falta uno.
+F Llegó el último amigo. / Pero me mira los pies y se ríe mucho. / Ahora estoy descalzo.
+¿Te quitaste los zapatos? => Sí, me los quité porque me dolían mucho los pies.
+¿Ya no te duelen los pies? => ¡Sí, descalzo es lo más cómodo!
+¿Tu amigo se quitó los zapatos? => No, me los quité yo.
+Q ¿Por qué se rio el amigo?|Porque Daniel está descalzo|Porque Daniel llegó tarde|Porque los zapatos son bonitos
+@da4|Una tarjeta para mi hermano|Partes de la oración
+F Mi hermano hizo su último examen. / Ya no es estudiante. / Desde el próximo mes atiende a personas enfermas en un hospital grande.
+¿Ya es médico? => ¡Sí, ya es médico!
+¡Guau, felicidades! => Gracias. / ¡Ya es médico!
+¿Tu hermano va al hospital porque está enfermo? => No, mi hermano ya es médico.
+F Sofía también trabaja en un hospital. / Pero no es médica. / Aun así, mi hermano le preguntó mucho sobre el trabajo del hospital.
+Sofía es enfermera. => Exacto. / Por eso conoce bien el trabajo del hospital.
+¿Sofía le explicó bien? => Sí, se lo explicó con mucho detalle.
+¿Sofía le preguntó a tu hermano? => No, mi hermano le preguntó a Sofía.
+F Quiero escribirle una tarjeta en coreano a mi hermano. / Mi hermano aprende coreano, pero no puede leer textos largos.
+Escribe con frases cortas y fáciles. => Sí, escribo solo una frase.
+Escribe con frases largas y difíciles. => Si es larga, mi hermano no puede leerla.
+¿Tu hermano no sabe nada de coreano? => Sabe un poco. / Puede leer textos cortos.
+F La escribí así. / «Estoy muy feliz porque ya eres médico». ¿Qué te parece?
+A tu hermano le va a gustar mucho. => Gracias. / ¡Hoy se la mando!
+Es corta y se nota tu cariño. => Qué bien. / ¡Hoy se la mando!
+¿Daniel ya es médico? => No, mi hermano lo es. / Yo trabajo en una empresa.
+Q ¿Cómo es el hermano?|Es médico y aprende coreano|Es enfermero y amigo de Sofía|Es estudiante y va al hospital
+@da5|Me pasé una estación|Unir oraciones
+F Esperé el autobús treinta minutos. / Llueve mucho y por eso no viene. / También se me mojó toda la ropa.
+¿No tienes paraguas? => No, dejé el paraguas en casa.
+Debes tener mucho frío. => Sí, tengo frío porque la ropa está mojada.
+¿Acabas de llegar a la parada? => No, esperé treinta minutos.
+F Sofía dijo que, si llueve, el metro es más rápido. / La estación está cerca, pero no tengo paraguas.
+Compra un paraguas y ve. => Bien. / ¡Ahí hay una tienda!
+Si está cerca, ve corriendo. => ¡Sí, voy corriendo rápido!
+Ve despacio con el paraguas. => No puedo, porque no tengo paraguas.
+F Ya estoy en el metro. / Tengo que bajar en la tercera estación. / Pero, eh… ¡ahora es la cuarta estación!
+¡Te pasaste una estación! => Sí, tengo que regresar.
+Solo te falta una estación más. => No, ¡ya me pasé!
+Todavía te faltan dos estaciones. => No, tenía que bajar en la tercera estación.
+F Ya estoy delante de la casa de Sofía. / El metro estaba calentito y me dormí un rato. / Ahora tengo frío otra vez y quiero tomar té.
+Pídele un té a Sofía. => Sí, le pido un té caliente.
+¿Adónde vas en carro? => ¡Jaja, no el 차 de manejar, sino el 차 de tomar!
+Si tienes calor, toma agua fresca. => No, tengo frío porque la ropa está mojada.
+Q ¿Por qué no bajó Daniel en la tercera estación?|Porque se durmió|Porque llovía|Porque fue a comprar un paraguas
+@da6|La sopa de la abuela|Honoríficos
+F Vine a la casa de la abuela vecina. / La abuela está en su cuarto. / Pero el cuarto está oscuro y muy silencioso.
+¿La abuela está durmiendo? => Sí, parece que está durmiendo.
+¿Hablo bajito? => Sí, parece que la abuela está durmiendo.
+¿La abuela salió? => No, está en su cuarto. / Parece que está durmiendo.
+F ¡Acaba de despertarse! / Le conté de nosotros. / La abuela quiere saludarte.
+Buenos días, abuela. => La abuela se ríe.
+Abuela, ¿durmió bien? => La abuela dice que durmió bien.
+Abuela, ¿dormiste bien? (informal) => La abuela se sorprendió un poco. / ¿Probamos a saludarla otra vez?
+F La abuela me pregunta: «¿Ya comiste?». / Yo no comí. / La abuela tampoco ha comido todavía.
+Prepárele comida a la abuela. => Sí, le preparo una sopa.
+Coma junto con la abuela. => Sí, preparo una sopa.
+¿La abuela ya comió? => No, todavía no ha comido. / Yo preparo una sopa.
+F Le preparé una sopa. / La abuela comió un poco y tomó tres vasos de agua. / Yo también tomé mucha agua.
+¿La sopa está muy salada? => Sí… le puse demasiada sal.
+¿La sopa está muy rica? => Si estuviera rica, no habría tomado tres vasos de agua.
+¿La abuela preparó la sopa? => No, se la preparé yo.
+Q ¿Por qué tomó mucha agua la abuela?|Porque la sopa está salada|Porque no comió|Porque hace calor
+@da7|Un pastel solo para hoy|Tiempo y negación
+F Estoy sentado en un café. / Antes compraba libros aquí todos los días. / Ahora no hay ni un libro.
+¿Ese lugar era una librería? => Sí, antes era una librería.
+¿Ahora no venden libros? => Sí, ahora solo venden café.
+¿Ahora estás comprando un libro? => No, ya no es una librería.
+F Quedé con Sofía a las dos. / Ahora son las tres. / Sofía tampoco contesta el teléfono.
+¿Sofía todavía no llegó? => Sí, esperé una hora.
+Parece que hay mucho trabajo en el hospital. => Yo también lo creo.
+¿Sofía llegó una hora antes? => No, todavía no llega. / Yo esperé una hora.
+F Ah, llegó un mensaje. / «Lo siento. / Quiero ir, pero hay muchos enfermos y no puedo».
+¿No puede venir porque está ocupada? => Sí, hoy el hospital está muy ocupado.
+¿No viene porque no quiere? => No, quiere venir, pero no puede.
+¿No puede venir porque está enferma? => No, hay muchos enfermos en el hospital.
+F Compré un pastel para Sofía. / Hay que comerlo hoy. / Sofía trabaja hasta la noche.
+Llévaselo ahora al hospital. => ¡Buena idea! / Voy ahora.
+Dáselo mañana cuando se vean. => Mañana ya no se puede comer. / Es solo hasta hoy.
+Llévalo a la casa de Sofía. => Sofía está en el hospital hasta la noche.
+Q ¿Por qué va Daniel al hospital?|Porque quiere darle el pastel|Porque está enfermo|Porque Sofía está enferma
+@da8|Shh, el bebé duerme|Causativa y pasiva
+F ¡Shh! / Tuve en brazos al bebé de un amigo durante una hora. / Ya se le cerraron los ojos.
+¿Dormiste al bebé? => Sí, lo acabo de dormir.
+Hablo bajito. => Gracias. / Lo acabo de dormir.
+¿Daniel se durmió? => No, yo dormí al bebé.
+F Ay… la ventana estaba abierta y entró el viento. / La puerta se cerró de golpe. / El bebé está llorando.
+¿El ruido de la puerta despertó al bebé? => Sí, se despertó…
+Cierra la ventana. => Sí, ya la cerré. / Pero el bebé se despertó.
+¿Daniel cerró la puerta? => No, se cerró con el viento. / Por eso se despertó el bebé.
+F Lo volví a cargar, pero sigue llorando. / Le di leche hace cuatro horas.
+Parece que tiene hambre. => Ah, tienes razón. / Le doy leche.
+Dale leche al bebé. => Sí, ahora se la doy.
+Tome usted la leche. => ¿Yo? / ¡Yo no tengo hambre!
+F Le di toda la leche y le hice caras graciosas. / Ahora el bebé se ríe a carcajadas.
+¿Hiciste reír al bebé? => ¡Sí, lo hice reír! / Ahora lo duermo otra vez.
+¿El bebé hizo reír a Daniel? => No, ¡yo hice reír al bebé!
+¿El bebé todavía llora? => No, ahora se ríe.
+Q ¿Por qué se despertó el bebé?|Porque la puerta se cerró de golpe|Porque tenía hambre|Porque Daniel lo despertó
