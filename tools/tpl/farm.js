@@ -72,7 +72,7 @@
 #hf #note::before{content:'';position:absolute;inset:0;background:rgba(28,30,62,.55);opacity:0;transition:opacity .4s}
 #hf #note.on::before{opacity:1}
 #hf #pg{left:0;right:0;top:64px;bottom:0;border-radius:26px 26px 0 0;background:#fffaf0;transform:translateY(105%)}
-#hf #pg>.in{display:flex;flex-direction:column;height:100%;padding:16px 24px 22px}
+#hf #pg::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:70px;background:#fffaf0}#hf #pg>.in{display:flex;flex-direction:column;height:100%;padding:16px 24px 22px}
 #hf #pg header{display:flex;justify-content:space-between;align-items:center}
 #hf #pg header b{font-size:26px}
 #hf #pg header .txt{color:#7b5c47}
@@ -162,7 +162,7 @@ const ORB=[[-60,330],[16,52],[90,30],[172,6],[250,40],[318,150],[352,330],[326,8
 const LIT=['.76,.86','1,1','1.03,1','1,1','.98,1','.93,1','.78,.9','.74,.85'];
 $('skies').innerHTML=SKY.map(s=>`<div class="sky" style="background:linear-gradient(${s} 70%)"></div>`).join('');$('skies').style.inset=0;$('hills').firstChild.style.backgroundImage=`url(media/fm-hill-${lev.toLowerCase()==='lh'?'lh':lev.toLowerCase()==='ge'?'ge':'ss'}.webp?v=1)`;
 function sky(n){$('moon').classList.toggle('on',n===0);[...$('skies').children].forEach((e,i)=>e.classList.toggle('on',i<=n));const o=ORB[n],m=n===7;$('orb').style.transform=`translate(${o[0]}px,${o[1]}px)`;$('rays').style.filter=n>4?'sepia(.35) saturate(1.7) hue-rotate(-14deg) brightness(.98)':lev==='LH'?'sepia(.25) saturate(2) hue-rotate(-6deg) brightness(.99)':'none';$('omoon').classList.toggle('on',m);$('hills').classList.toggle('nt',m||n===0);
- $('stars').classList.toggle('on',m||n===0);$('rays').classList.toggle('on',n>0&&n<7);$('clouds').style.opacity=m||n===0?.12:.95;ambient(m||!n?'fire':'pollen');const l=LIT[n].split(',');$('field').style.filter=`brightness(${l[0]}) saturate(${l[1]})`;$('top').style.color=n>5||n===0?'#fff':'#3d2b22'}
+ $('stars').classList.toggle('on',m||n===0);$('rays').classList.toggle('on',n>0&&n<7);$('clouds').style.opacity=m||n===0?.12:.95;ambient(m||!n?'fire':'pollen');const l=LIT[n].split(',');$('field').style.filter=$('act').style.filter=`brightness(${l[0]}) saturate(${l[1]})`;$('top').style.color=n>5||n===0?'#fff':'#3d2b22'}
 let H=844,F=506,LIFT=0;
 function fit(){const w=host.clientWidth,h=host.clientHeight,s=Math.min(w/390,Math.max(w>600?0:h/720,Math.min(h/720,1.5)));H=Math.round(h/s);F=H-338;const st=$('st');st.style.height=H+'px';st.style.transform=`scale(${s}) translateX(-50%)`;$('field').style.top=F+'px';st.style.setProperty('--ex',Math.max(0,Math.min(40,(w/s-390)/2))+'px');
 $('end').style.top=Math.max(20,(F-350)/2-8)+'px';lay();fitCv()}
@@ -365,7 +365,7 @@ async function openNote(){const n=$('note'),g=$('pg'),q=x=>[...$('nl').querySele
 
 let brief=false;const catchStop=e=>{if(e!=='stop'){console.error(e);close()}};
 async function play(short){try{brief=short;SP=short?1:SLOW;await intro(short);SP=1;brief=false;for(let i=0;i<K.length;i++){if(!i)farmer('hi');await ask(i,i+1,K.length);sky(Math.min(6,2+Math.round((i+1)*4/K.length)))}await wait(900);await finish()}catch(e){catchStop(e)}}
-async function again(){try{$('end').classList.remove('on');host.querySelectorAll('.lab').forEach(e=>e.remove());$('end').style.pointerEvents='none';const L=miss;miss=[];op($('far'),1,0,220);op($('shd'),.2,0,220);await wait(700);await grow(L);AT={x:-190,y:HOME.y,f:1};an($('far'),[{opacity:1},{opacity:1}],1);for(let j=0;j<L.length;j++)await ask(L[j],j+1,L.length,1);await finish(1)}catch(e){catchStop(e)}}
+async function again(){try{$('end').classList.remove('on');host.querySelectorAll('.lab').forEach(e=>e.remove());$('end').style.pointerEvents='none';const L=miss;miss=[];op($('far'),1,0,220);op($('shd'),.2,0,220);$('orb').style.transform='translate(262px,6px)';await wait(700);await grow(L);AT={x:-190,y:HOME.y,f:1};an($('far'),[{opacity:1},{opacity:1}],1);for(let j=0;j<L.length;j++)await ask(L[j],j+1,L.length,1);await finish(1)}catch(e){catchStop(e)}}
 function close(more){if(dead)return;run++;const a=host.animate([{opacity:1},{opacity:0}],{duration:RM?1:320,fill:'forwards'});try{window.__hlKB&&window.__hlKB.hide()}catch(e){}try{o.onClose(!!more)}catch(e){console.error(e)}const f=()=>{if(dead)return;dead=true;removeEventListener('resize',fit);live.forEach(x=>{try{x.cancel()}catch(e){}});host.remove();API.on=false;if(more&&o.onMore)o.onMore()};a.finished.then(f,f)}
 const quit=()=>{const q=$('ask2'),[y,n]=q.querySelectorAll('button');q.querySelector('b').textContent=T('그만할까요?','¿Salir?');q.querySelector('p').textContent=T('맞힌 문제는 저장돼 있어요','Tus aciertos ya están guardados');y.textContent=T('계속하기','Seguir');n.textContent=T('그만하기','Salir');q.classList.remove('hide');y.onclick=()=>q.classList.add('hide');n.onclick=()=>close()};
 $('qx').onclick=quit;$('qx').setAttribute('aria-label',T('그만하기','Salir'));

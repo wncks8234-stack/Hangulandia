@@ -155,6 +155,7 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('cafe coin gift (grant) reaches the phone', DB.cafe === 37 && JSON.parse((await LS(A.p, 'yoolmi-cafe')) || '{}').coins === 37, 'server=' + DB.cafe + ' phone=' + (await LS(A.p, 'yoolmi-cafe')));
   await A.c.close();
   // B: delete account from the settings hook
+  await B.p.waitForFunction(() => { const f = document.getElementById('hl-f'); return f && f.contentWindow && f.contentWindow.YM; }, null, { timeout: 60000 });   /* 느린 기계에서 화면이 다시 열리는 중일 수 있음 */
   const del = await B.p.evaluate(async () => { const f = document.getElementById('hl-f'); const r = await f.contentWindow.YM.deleteAccount(); return r; });
   await B.p.waitForTimeout(2500);
   ok('delete account succeeds', del && del.ok === true);
