@@ -284,7 +284,7 @@
   function gate(href) {
     var st = get(), KO = ko(), early = ['seed', 'home', 'story', 'book'].indexOf(st) >= 0;
     var isW = /Quiz\.dc\.html#words/.test(href), isV = !isW && /Quiz\.dc\.html(\?|$|#(?!words))/.test(href), isC = /Cafe\.dc\.html/.test(href) && !/lab=1/.test(href);
-    if (early && (isW || isV || isC)) return st === 'book' ? (KO ? '책 1권을 먼저 읽어 주세요' : 'Primero lee un libro') : (KO ? '한글 이야기를 먼저 봐 주세요' : 'Primero mira la historia del hangul');
+    if (early && (isW || isV || isC)) return st === 'book' ? (KO ? '책 1권을 먼저 읽어 주세요' : 'Primero lee un libro') : (KO ? '한글의 역사를 먼저 봐 주세요' : 'Primero mira la historia del hangul');
     if (isC && !cafeOpen()) return KO ? '레시피를 얻고 메뉴를 만들면 카페 문이 열려요' : 'El café se abre cuando haces tu primera receta';
     return '';
   }
