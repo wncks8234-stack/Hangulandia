@@ -36,6 +36,11 @@ for n in ('Main', 'Quiz'):
     need(open(os.path.join(OUT, n + '.dc.html')).read().count('<script src="vgrp.js"></script>') == 1, n + ': vgrp.js tag missing')
 need(os.path.exists(os.path.join(OUT, 'motion.js')) and "'motion.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'motion.js missing or not precached')
 need(os.path.exists(os.path.join(OUT, 'water.js')) and "'water.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'water.js missing or not precached')
+need(os.path.exists(os.path.join(OUT, 'voice.js')) and "'voice.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'voice.js missing or not precached')
+_vs = {}  # 녹음 파일 번호(?v=N)는 모두 같아야 함: 하나만 올리면 옛 소리가 남음
+for f in SCREENS + ['Cafe']:
+    for v in re.findall(r"\.mp3\?v=(\d+)", open(os.path.join(OUT, f + '.dc.html')).read()): _vs.setdefault(v, f)
+need(len(_vs) <= 1, 'recording version ?v=N differs between screens: %s' % _vs)
 need("'vgrp.js'" in open(os.path.join(OUT, 'sw.js')).read(), 'sw.js does not precache vgrp.js')
 for f in os.listdir(OUT):
     if f.endswith(('.html', '.js', '.json')):

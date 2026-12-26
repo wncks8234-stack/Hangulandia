@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """무전 대화 → 맵에 넣기.  ko.json(대화 원본) + es.txt(스페인어) + app.js/app.css → src/screens/Mapa.dc.html
-녹음을 더하면 tools/voice/radio-list.tsv 번호표를 _auS에 넣은 뒤 다시 실행 (녹음이 다 있는 말만 소리로 먼저 나옴)."""
+한 대화의 말이 모두 녹음되면 앱이 녹음표(voice.js)에서 찾아 저절로 소리로 나옴. 새 문장은 tools/voice/miss-list.tsv처럼 녹음해서 put_miss.py로 넣음."""
 import json,re,os,sys
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(H,'..','..');P=os.path.join(R,'src/screens/Mapa.dc.html')
 K=json.load(open(H+'/ko.json'));SP=lambda s:[a.strip() for a in re.split(r'(?<=[.?!])\s+',s) if a.strip()]
@@ -13,7 +13,7 @@ for l in open(H+'/es.txt'):
     elif l[:2]=='F ':cur['T'].append([SL(l[2:]),[]])
     elif l[:2]=='Q ':cur['q'],*cur['a']=l[2:].split('|')
     elif l:a,r=l.split(' => ');cur['T'][-1][1].append((SL(a),SL(r)))
-s=open(P).read();A=json.loads(re.search(r'_auS = (\{.*?\})\)',s)[1]);W=json.loads(re.search(r'_auW = (\{.*?\})\)',s)[1])
+s=open(P).read();sys.path.insert(0,os.path.join(R,'tools','voice'));import vo;W,A=vo.maps()  # 녹음표 원본은 Quiz.dc.html
 au=lambda t:'ss-'+A[t] if t in A else 'vs-'+W[t] if t in W else 0
 bad=0;miss={}
 def pair(k,e,w):
@@ -38,5 +38,4 @@ js=open(H+'/app.js').read().replace('__DATA__',json.dumps(D,ensure_ascii=False,s
 css=open(H+'/app.css').read().replace('\n','')
 b='<!--radio--><style>'+css+'</style><script>'+js+'</script><!--/radio-->'
 s=re.sub(r'<!--radio-->.*?<!--/radio-->','',s,flags=re.S);i=s.rindex('</body>');open(P,'w').write(s[:i]+b+s[i:])
-n=2533;open(R+'/tools/voice/radio-list.tsv','w').write(''.join('s%04d\t%s\n'%(n+i,t) for i,t in enumerate(miss)))
-print('대화',len(D),'녹음 필요',len(miss),'글자',sum(map(len,miss)))
+print('대화',len(D),'녹음 필요',len(miss),list(miss)[:5],'글자',sum(map(len,miss)))

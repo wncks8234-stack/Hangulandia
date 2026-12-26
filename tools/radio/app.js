@@ -10,11 +10,11 @@ function E(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textC
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var R=null,au=null,run=0,tm=[],busy=false;
 function duck(v){try{window.parent.__hlDuck&&window.parent.__hlDuck(v)}catch(e){}}
-function hush(){run++;busy=false;tm.forEach(clearTimeout);tm=[];if(au){try{au.pause()}catch(e){}au=null}duck(false);if(R)[].forEach.call(R.querySelectorAll('.rt-s.on'),function(x){x.classList.remove('on')})}
-function again(id,el){if(busy)return;if(au){try{au.pause()}catch(e){}}if(R)[].forEach.call(R.querySelectorAll('.rt-s.on'),function(x){x.classList.remove('on')});play(id,el)}
+function hush(){run++;busy=false;tm.forEach(clearTimeout);tm=[];if(au){try{au.stop()}catch(e){}au=null}duck(false);if(R)[].forEach.call(R.querySelectorAll('.rt-s.on'),function(x){x.classList.remove('on')})}
+function again(id,el){if(busy)return;if(au){try{au.stop()}catch(e){}}if(R)[].forEach.call(R.querySelectorAll('.rt-s.on'),function(x){x.classList.remove('on')});play(id,el)}
 function wait(f,ms){var r=run;tm.push(setTimeout(function(){if(r===run)f()},ms))}
 /* 녹음 파일만 씀. 기기 음성으로 넘어가지 않음 */
-function play(id,el,end){var r=run,a=new Audio('media/'+id+'.mp3?v=3'),dn=false;au=a;duck(true);if(el)el.classList.add('on');var f=function(ok){if(dn)return;dn=true;if(el)el.classList.remove('on');if(r!==run)return;duck(false);end&&end(ok)};a.onended=function(){f(true)};a.onerror=function(){f(false)};var p=a.play();if(p&&p.catch)p.catch(function(){f(false)})}
+function play(id,el,end){var r=run,dn=false;au=window.hlVo;duck(true);if(el)el.classList.add('on');var f=function(ok){if(dn)return;dn=true;if(el)el.classList.remove('on');if(r!==run)return;duck(false);end&&end(ok)};if(au)au.play(id,f);else f(false)}
 /* 누르고 있는 동안만 스페인어 */
 function hold(el,es,on,off,used){var t=0,h=false,x=0,y=0;el.__h=function(){return h};
 el.addEventListener('pointerdown',function(e){if(e.button)return;h=false;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(function(){h=true;put('yoolmi-rt-hold','1');on();el.classList.add('es');used&&used()},260)});
@@ -42,7 +42,7 @@ if(ok)r.onclick=function(){talk(w,n)};else r.setAttribute('aria-disabled','true'
 var ox=0;try{ox=(JSON.parse(g('yoolmi-ox')||'[]')||[]).filter(function(x){return !x.r&&x.b===w}).length}catch(e){}
 var q=E('button','rt-g',L('문법 물어보기','Preguntar gramática')+(ox?L(' · 틀린 문제 '+ox,' · '+ox+' errores'):''));q.type='button';q.onclick=function(){shut();(window.parent.__hlGo||function(u){location.href=u})('Carta.dc.html?c='+w)};b.appendChild(q);p.appendChild(b)}
 function talk(w,n){var T=D[w+n],C=CN[cc()],step=0,help=[],log=[],quiet=g('yoolmi-rt-text')==='1';
-/* 그 대화의 친구 말이 모두 녹음됐을 때만 소리로 (몇 문장만 소리가 나는 일 없게) */var full=T.T.every(function(t){var a=function(s){return s[2]};return t[0].every(a)&&t[1].every(function(o){return o[2].every(a)})});var F=function(p){return p.map(function(s){return [s[0].replace('{P}',C[0]),s[1].replace('{P}',C[1]),full&&s[2]||0]})};
+/* 그 대화의 친구 말이 모두 녹음됐을 때만 소리로 (몇 문장만 소리가 나는 일 없게) */var vo=function(s){return s[2]||(window.hlVo&&window.hlVo.f(s[0].replace('{P}',C[0])))||0};/* 번호가 없어도 녹음표에 있으면 소리로 */var full=T.T.every(function(t){var a=vo;return t[0].every(a)&&t[1].every(function(o){return o[2].every(a)})});var F=function(p){return p.map(function(s){return [s[0].replace('{P}',C[0]),s[1].replace('{P}',C[1]),full&&vo(s)||0]})};
 var p0=frame(w,L(W[w].n[0],W[w].n[1]),n+'. '+T.t[K()?0:1],function(){list(w)});var b=E('div','rt-b'),a=E('div','rt-a');p0.appendChild(b);R.appendChild(a);
 var down=function(){b.scrollTo({top:b.scrollHeight,behavior:'smooth'})};
 var note=function(s){if(!help.some(function(x){return x[0]===s[0]}))help.push(s)};
@@ -59,7 +59,7 @@ function hint(){var i=E('div','rt-i',g('yoolmi-rt-hold')?'':L('문장을 꾹 누
 function opts(q,A,pick){a.innerHTML='';if(q)a.appendChild(q);shuf(A).forEach(function(o){var e=E('button','rt-o',o.k);e.type='button';e.lang='ko';hold(e,o.e,function(){e.lang='es';e.textContent=o.e},function(){e.lang='ko';e.textContent=o.k},function(){put('yoolmi-rt-hold','1')});e.addEventListener('click',function(){if(e.__h()||e.classList.contains('no')||a.__b)return;pick(o,e)});a.appendChild(e)});a.appendChild(hint());a.__b=false;setTimeout(down,60)}
 var J=function(p,i){return p.map(function(s){return s[i]}).join(' ')};
 function turn(){var t=T.T[step];a.__b=true;a.style.visibility='hidden';say(F(t[0]),false,function(){a.style.visibility='';opts(null,t[1].map(function(o){var x=F(o[1]);return {ok:o[0],p:x,r:F(o[2]),k:J(x,0),e:J(x,1)}}),function(o,e){a.__b=true;hush();
-var rep=o.r;if(w==='so'&&n===1&&step===3&&o.ok&&cc()==='MX')rep=[['아, 다니엘하고 같아요!','¡Ah, igual que Daniel!',0]].concat(rep);
+var rep=o.r;if(w==='so'&&n===1&&step===3&&o.ok&&cc()==='MX')rep=F([['아, 다니엘하고 같아요!','¡Ah, igual que Daniel!']]).concat(rep);
 if(!o.ok)e.classList.add('no');say(o.p,true,function(){say(rep,false,function(){if(o.ok){step++;if(step<4)turn();else last()}else{a.__b=false;if(e.isConnected)e.classList.add('no');down()}})})})})}
 function last(){a.style.visibility='';var q=E('div','rt-q',T.q[0]);hold(q,T.q[1],function(){q.textContent=T.q[1]},function(){q.textContent=T.q[0]});opts(q,T.a.map(function(x,i){return {k:x[0],e:x[1],ok:!i}}),function(o,e){if(!o.ok){e.classList.add('no');var h=a.querySelector('.rt-i');h.textContent=L('앞에서 들은 말을 다시 떠올려 봐요','Recuerda lo que escuchaste antes');return}a.__b=true;e.classList.add('ok');put('yoolmi-rt-'+w+n,'1');wait(end,900)})}
 function end(){hush();lamp(0);b.innerHTML='';a.innerHTML='';a.__b=false;

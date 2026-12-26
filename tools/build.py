@@ -83,6 +83,8 @@ def main():
             sys.exit(n + ': support.js tag missing')
         s = s.replace('<script src="support.js"></script>', '<script src="tour.js"></script><script src="onb.js"></script>' + ('<script src="farm.js"></script>' if n == 'Quiz' else '') + '<script src="support.js"></script>', 1)
         open(p, 'w').write(s)
+    sys.path.insert(0, os.path.join(T, 'voice')); import vo
+    open(os.path.join(out, 'voice.js'), 'w').write(vo.js())  # 한국어 목소리 한 곳 (다섯 화면 · 카페와 같은 코드)
     if a.channel == 'test':  # 단어 비(다이어리 배지 퀴즈): 사장님 확인 전이라 시험 앱에만
         subprocess.check_call([sys.executable, os.path.join(T, 'rain-src', 'build_rain.py'), '--app', out])
     core = open(os.path.join(T, 'tpl', 'hl-core.js')).read()
@@ -97,7 +99,7 @@ def main():
             sys.exit('prod build: TEST-ONLY block not found in index.html')
     open(p, 'w').write(s)
     sw = os.path.join(out, 'sw.js')
-    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','water.js','motion.js','farm.js','lab.js'].map")
+    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','voice.js','water.js','motion.js','farm.js','lab.js'].map")
     w = w.replace("const B=new URL", "/* app " + ver + " */const B=new URL", 1)
     w = w.replace("const APP='__APP__'", "const APP='" + ver + "'", 1)
     open(sw, 'w').write(w)

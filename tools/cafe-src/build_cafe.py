@@ -552,16 +552,12 @@ _no = sorted({x[3] for k in ('caE','caH') for x in QB[k] if len(x)>3 and x[3]} -
 if _no: print('스페인어 해설이 없는 문제 %d개 (cafe-ex-es.json에 추가): %s' % (len(_no), _no[:5]), file=__import__('sys').stderr)
 SHARED += "window.__exT=(function(){let ko=false;try{ko=localStorage.getItem('yoolmi-lang')==='ko'}catch(e){}if(ko)return k=>k;const M="+json.dumps(_ex, ensure_ascii=False, separators=(',', ':'))+";return k=>M[k]||k})();\n['caE','caH'].forEach(p=>(window.__QB[p]||[]).forEach(x=>{if(x[3])x[3]=window.__exT(x[3])}));\n"
 
-AU_JS = ("/* 12/22 사장님: 카페·연구소 한국어 소리 = 앱과 같은 녹음(Sulafat). 없으면 기기 음성 */"
- "var AUW=" + json.dumps(AUW, ensure_ascii=False, separators=(',',':')) + ",AUS=" + json.dumps(AUS, ensure_ascii=False, separators=(',',':')) + ";"
- "(function(){var A=null,un=false;function el(){if(!A){A=new Audio();A.preload='auto'}return A}"
- r"function tts(t,r){try{var ss=window.speechSynthesis;if(!ss)return;var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';var v=ss.getVoices().find(function(x){return /^ko/i.test(x.lang)});if(v)u.voice=v;u.rate=r||.8;ss.cancel();ss.speak(u)}catch(e){}}"
- r"function file(t){var k=String(t||'').replace(/\u2060/g,'').replace(/\s+/g,' ').trim();if(!k)return '';var k2=k.replace(/[.!?~,]+$/,'');var id=AUW[k]||AUW[k2];if(id)return 'vs-'+id;id=AUS[k]||AUS[k2]||AUS[k2+'.'];return id?'ss-'+id:''}"
- "/* 아이폰: 첫 터치 때 같은 소리 칸을 한 번 깨워 두면 뒤에 오는 재생이 막히지 않음 */"
- "function unlock(){if(un)return;un=true;try{var ss=window.speechSynthesis;if(ss){var u0=new SpeechSynthesisUtterance(' ');u0.volume=0;ss.speak(u0)}}catch(e){}try{var a=el();a.muted=true;a.src='media/ss-0001.mp3?v=3';var p=a.play();if(p&&p.then)p.then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false;un=false});else{a.pause();a.muted=false}}catch(e){un=false}}"
- "['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});"
- r"window.hlKo=function(t,r){var f=file(t);try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(!f){tts(t,r);return false}var a=el(),fb=false,back=function(){if(fb)return;fb=true;tts(t,r)};try{a.pause();a.muted=false;a.onerror=back;a.src='media/'+f+'.mp3?v=3';var p=a.play();if(p&&p.catch)p.catch(function(er){if(!er||er.name!=='AbortError')back()})}catch(e){back()}return true};"
- "window.hlKoHas=function(t){return !!file(t)}})();")
+__import__('sys').path.insert(0, os.path.join(H, '..', 'voice'))
+import vo
+# 카페·연구소 한국어 소리 = 앱과 같은 녹음(12/27: 앱 화면과 같은 코드 tools/tpl/voice.js). 아직 녹음이 없는 글만 기기 음성
+AU_JS = (vo.js() +
+ r"(function(){function tts(t,r){try{var ss=window.speechSynthesis;if(!ss)return;var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';var v=ss.getVoices().find(function(x){return /^ko/i.test(x.lang)});if(v)u.voice=v;u.rate=r||.8;ss.cancel();ss.speak(u)}catch(e){}}"
+ "window.hlKo=function(t,r){if(hlVo.say(t))return true;hlVo.stop();tts(t,r);return false};window.hlKoHas=function(t){return !!hlVo.f(t)}})();")
 def _rr_js():
     """12/22 사장님: 카페·연구소 듣기 문제 밑 로마자 발음 = 앱(Carta)과 같은 국립국어원 표기"""
     c = open(os.path.join(H, '..', '..', 'src', 'screens', 'Carta.dc.html')).read()
