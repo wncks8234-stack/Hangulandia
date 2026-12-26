@@ -564,6 +564,8 @@ noZoom(document);
     } catch(e){} }
   W.__hlWarm = function(){ if (warmOn) return; warmOn = true; var go = function(){ setTimeout(warmNext, 700); }; if (document.readyState === 'complete') go(); else W.addEventListener('load', go); };
   W.__hlDropCache = function(){ var cur = F(); Object.keys(frames).forEach(function(k){ var fr = frames[k]; if (fr !== cur) { try { fr.remove(); } catch(e){} delete frames[k]; } }); lru = cur && cur.__key ? [cur.__key] : []; };
+  /* 2026-12-26: 껍데기에서 띄우는 창(앱 종료 등)도 앱 글씨체로. 화면이 다 뜬 뒤 미리 받아 둠 */
+  setTimeout(function(){ try { new FontFace('Yoolmi Hand', "url('_blob/fdf719355f79415321576ee0daa9ad2c')", { sizeAdjust: '110%' }).load().then(function(f){ document.fonts.add(f); }).catch(function(){}); } catch(e){} }, 4000);
   W.__hlGo = function(u){ /* 12/22 사장님: 뒤로 가기가 엉뚱한 화면으로 가던 것 → 화면 이동은 기록을 건드리지 않음(location.replace) */ show(u); };
   W.addEventListener('popstate', function(){
     if (!hlArmed) return; hlArmed = false;
