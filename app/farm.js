@@ -56,8 +56,8 @@
 #hf #slip.on{transform:none}
 #hf #slip p{font-size:19px;line-height:1.45;word-break:keep-all}
 #hf #slip button{width:100%;margin-top:14px;height:50px}
-#hf #end{left:24px;right:24px;text-align:center;color:#fff;opacity:0;transition:opacity 1s}
-#hf #end.on{opacity:1}
+#hf #end{left:24px;right:24px;text-align:center;color:#fff;opacity:0;visibility:hidden;transition:opacity 1s}
+#hf #end.on{opacity:1;visibility:visible}
 #hf #end h1{left:0;right:0;top:0;font-size:33px;font-weight:400;line-height:1.3}
 #hf #end p{left:0;right:0;top:200px;font-size:18px;line-height:1.5}
 #hf #end .btn{left:40px;right:40px;top:247px;height:50px;color:#3d2b22}
