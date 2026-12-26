@@ -62,7 +62,7 @@ h2.st{font-size:15px;margin:28px 0 8px}
 .ls .s{font-size:12px;color:var(--sub);text-align:right}
 .ls li.cur .t{font-weight:700}
 .ls li.lock .t,.ls li.lock .n{color:#B3A79C}
-.free{font-size:12px;font-weight:700;color:var(--gold);background:var(--yel2);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+:not(html).free{font-size:12px;font-weight:700;color:var(--gold);background:var(--yel2);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
 .as{padding-top:4px}
 .bx{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .bx:first-child{padding-top:0}
@@ -959,15 +959,19 @@ body:has(#ntapp:not([hidden])) .gs{visibility:hidden}
 .pb-go{width:100%;text-align:center;min-height:54px;font-size:17px;border:0;cursor:pointer;box-sizing:border-box}
 .pb-tr{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.5;color:var(--sub);text-align:center}.pb-tr svg{width:16px;height:16px;flex:none;color:#5D8A4E}
 .pb-free{display:flex;justify-content:center;margin-top:8px}
-.lp,.li3,.tr2,.lp-n,.lp-k,.li3n,.tres2 .prose{word-break:keep-all;overflow-wrap:anywhere}.lp-n{text-wrap:balance}.lp{max-width:560px}.lp-h{aspect-ratio:390/182;background-size:100% auto;background-repeat:no-repeat;border-radius:20px 20px 0 0;-webkit-mask:linear-gradient(#000 72%,transparent 97%);mask:linear-gradient(#000 72%,transparent 97%)}
-.lp-t{display:flex;border-bottom:1px solid var(--line);margin:4px 0 16px}.lp-t button{font:inherit;font-size:16px;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--sub);cursor:pointer}.lp-t img{width:28px;height:28px}.lp-t button[aria-selected=true]{color:var(--ink);font-weight:800;border-bottom-color:#C9952A}.lp-t span{display:flex;flex-direction:column;line-height:1.2;text-align:left}.lp-t em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
-.lp-w{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.lp-w h2{font-size:20px;line-height:1.35;margin:0;text-wrap:balance}.lp-w small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:3px}.lp-p{font-size:27px;line-height:1.2;white-space:nowrap}.lp-p .reg{display:none}
-.lp-l{list-style:none;padding:0;margin:16px 0 0}.lp-l li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}.lp-l span{color:var(--sub);text-align:right}
-.lp-go{display:block;width:100%;box-sizing:border-box;border:0;min-height:54px;margin-top:16px;padding:14px;font-size:17px;text-align:center;cursor:pointer;font-family:inherit}.lp-n,.lp-x{font-size:14px;line-height:1.6;color:var(--sub);text-align:center;margin:12px 0 0;max-width:560px}.lp-k{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 0;font-weight:700;font-size:15px}.lp-k svg{width:18px;height:18px;flex:none;color:var(--mute)}
-.lp-a{font:inherit;font-size:15.5px;color:inherit;display:flex;width:100%;align-items:center;gap:10px;min-height:56px;margin-top:18px;padding:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;text-align:left}.lp-a>span{flex:1}.lp-a b{color:var(--gold)}.lp-a b span{white-space:nowrap}
-.li3{list-style:none;padding:0;margin:0;max-width:560px}.li3 li{display:flex;gap:16px;align-items:flex-start;padding-bottom:22px;position:relative}.li3 li:not(:last-child)::before{content:"";position:absolute;left:27px;top:60px;bottom:2px;border-left:3px dotted #D9CBB4}.li3 img{width:56px;height:56px;flex:none}.li3 b{font-size:19px}.li3 p{margin:0;font-size:16px}.li3 small{font-size:14px;color:var(--sub)}
-.li3n{margin:0;max-width:560px;font-size:15px;line-height:1.6;color:var(--sub);text-wrap:pretty}.li3q{font-size:20px;margin:26px 0 12px}.li3b{display:flex;flex-direction:column;gap:10px;max-width:560px}.li3b .pill{text-align:center;font-size:16px;font-family:inherit;border:0;cursor:pointer;min-height:52px;box-sizing:border-box;padding:14px 12px}.li3b .ghost{border:1px solid var(--line2)}.li3a{max-width:560px;text-align:center;font-size:14px;margin:12px 0 0}
-.tr2{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.tr2 img{width:64px;height:64px;flex:none}.tr2 small{font-size:14px;color:var(--sub)}.tr2 h1{font-size:27px;line-height:1.25;margin:2px 0 0;text-wrap:balance}.tr2s{list-style:none;padding:0;margin:14px 0 0;display:flex;max-width:560px}.tr2s li{flex:1;display:flex;flex-direction:column;font-size:14px;color:var(--sub)}.tr2s b{font-size:17px;color:var(--ink)}.tr2h{font-size:20px;margin:26px 0 12px}
+.lp,.li3,.tr2,.lp-n,.li3n,.li3b,.li3a,.lvft,.tres2{max-width:560px;word-break:keep-all;overflow-wrap:anywhere}
+.wrap>h1.lvh1,h1.hi.lvh1{font-size:29px;line-height:1.3;margin:12px 0 18px}
+.lp-h{aspect-ratio:390/160;background-size:100% auto;background-repeat:no-repeat;border-radius:20px 20px 0 0;-webkit-mask:linear-gradient(#000 72%,transparent 97%);mask:linear-gradient(#000 72%,transparent 97%)}
+.lp-t{display:flex;border-bottom:1px solid var(--line2);margin:0 0 20px}.lp-t button{font:inherit;font-size:17px;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:6px 0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--sub);cursor:pointer}.lp-t img{width:28px;height:28px}.lp-t button[aria-selected=true]{color:var(--ink);font-weight:800;border-bottom-color:#C9952A}.lp-t span{display:flex;flex-direction:column;line-height:1.2;text-align:left}.lp-t em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.lp-w{display:flex;justify-content:space-between;align-items:center;gap:14px}.lp-w h2{font-size:19px;font-weight:700;line-height:1.4;margin:0;text-wrap:balance}.lp-p{font-size:30px;font-weight:800;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}.lp-p .reg{display:none}
+.lp-l{list-style:none;padding:0;margin:14px 0 0}.lp-l li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45;color:var(--sub)}.lp-l span{color:var(--ink);font-weight:600;text-align:right}
+.lp-go{display:block;width:100%;box-sizing:border-box;border:0;min-height:56px;margin-top:14px;padding:15px;font-size:18px;text-align:center;cursor:pointer;font-family:inherit}.lp-n{font-size:15.5px;line-height:1.6;color:var(--sub);text-align:center;margin:12px 0 0;text-wrap:balance}.lp-n .lk,.li3a .lk{font-size:inherit;min-height:0;padding:0}.lp-e{margin-top:2px}.lp-e b{font-weight:600;color:var(--ink)}
+.lp-k{margin:14px 0 4px}.lp-k p{display:flex;align-items:center;gap:9px;margin:0;font-size:16.5px;line-height:1.5;color:var(--ink)}.lp-k svg{width:20px;height:20px;flex:none;color:var(--sub)}
+.lp-a{font:inherit;font-size:16.5px;color:inherit;display:flex;width:100%;align-items:center;gap:12px;min-height:60px;margin-top:22px;padding:8px 0;background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer;text-align:left}.lp-a>span{flex:1;line-height:1.4}.lp-a b{color:var(--gold);white-space:nowrap}
+.li3{list-style:none;padding:0;margin:0}.li3 li{position:relative}.li3 li+li{border-top:1px solid var(--line)}.li3 button{font:inherit;color:inherit;display:flex;width:100%;align-items:center;gap:16px;padding:14px 0;min-height:84px;background:none;border:0;text-align:left;cursor:pointer}.li3 img{width:54px;height:54px;flex:none}.li3 button>span{flex:1}.li3 span b{display:block;font-size:20px;line-height:1.35}.li3 small{display:block;font-size:16px;line-height:1.4;color:var(--sub)}.li3p{font-size:18px;font-weight:700;white-space:nowrap}
+.li3n{margin:14px 0 0;font-size:16.5px;line-height:1.65;color:var(--sub)}.li3q{font-size:22px;line-height:1.35;margin:30px 0 14px}.li3b{display:flex;flex-direction:column;gap:10px}.li3b .pill{text-align:center;font-size:18px;font-family:inherit;border:0;cursor:pointer;min-height:56px;box-sizing:border-box;padding:15px 12px}.li3b .ghost{border:1.5px solid #CDBFA9;font-weight:600}.li3a{text-align:center;font-size:16px;margin:18px 0 0}
+.tr2{text-align:center;padding-top:8px}.tr2 img{width:92px;height:92px}.tr2 small{display:block;font-size:16px;color:var(--gold);font-weight:700;margin-top:4px}.tr2 h1{font-size:31px;line-height:1.3;margin:0}.tr2 p{font-size:17px;line-height:1.55;margin:4px 0 0}.tr2 .tr2s{font-size:15.5px;color:var(--sub);margin:8px 0 26px}.tr2s b{color:var(--ink)}.tr2s i{display:inline-block;width:5px}.tr2s .nwr{white-space:nowrap}.tq .sm{font-size:15px;line-height:1.6}.tq .tqo button{font-size:20px}.tq .tqe{font-size:16px}
+.lvft{margin-top:26px}.lvft .pb-help{margin:0;padding:4px 0}.lvft .pb-help summary{font-size:16px;font-weight:600;color:var(--ink);min-height:52px}.lvft p,.lvft label{font-size:15.5px;line-height:1.65;color:var(--sub)}.lvft p.sm .lk{font-size:15px}
 .pgw{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14.5px;color:var(--sub)}.pgw img{width:24px;height:24px}.pb-ri3{display:flex;flex:none;width:40px}.pb-ri3 img{width:20px;height:20px;margin-right:-6px}
 .pb-rows{display:flex;flex-direction:column;gap:10px;max-width:560px}
 /* 2026-12-25 결제 관리 시안 2 */
@@ -3142,7 +3146,7 @@ function aiLock(h){return '<div class="axlk"><div class="axlk-bg" aria-hidden="t
 var GS={open:null};
 function gsFlag(k,v){try{if(v===undefined)return localStorage.getItem('yl-gs-'+k);localStorage.setItem('yl-gs-'+k,v);}catch(e){return null;}}
 function gsItems(){var l1=byId('LH-1'),dc=false;try{dc=!!(dcToday()||Object.keys((dcLd()||{}).seen||{}).length);}catch(e){}
-  return [{k:'test',ok:!!S.test,h:'#/test',b:lc('레벨 테스트 보기','Haz el test de nivel'),s:lc('3분 · 나에게 맞는 레벨','3 min · tu nivel ideal')},
+  return [{k:'test',ok:!!S.test,h:'#/test',b:lc('레벨 테스트 보기','Haz el test de nivel'),s:lc('10분 · 나에게 맞는 레벨','10 min · tu nivel ideal')},
     {k:'l1',ok:!!(l1&&(l1.done||l1.seconds>0)),h:'#/lesson/LH-1',b:lc('씨앗 1강 맛보기','Prueba la clase 1 de Semilla'),s:lc('영상과 교재 앞부분','El inicio del video y del material')},
     {k:'card',ok:dc,h:'#/home',b:lc('오늘의 카드 뽑기','Saca la carta del día'),s:lc('하루 한 문장','Una frase al día')},
     {k:'ask',ok:!!gsFlag('ask'),h:'#/help',b:lc('율미에게 질문하기','Pregúntale a Yoolmi'),s:lc('궁금한 것 무엇이든','Lo que quieras saber')}];}
@@ -4008,38 +4012,39 @@ function kstDay(d){return new Date(new Date(d).getTime()+32400000).toISOString()
 function tdone(){return !S.admin&&!!(S.test&&S.test.at&&kstDay(S.test.at)===kstDay(Date.now()));}
 function lvRec(){var le=lastEnded();if(S.test&&S.test.best==='SS'&&canBuy('SS')&&!(le&&le.level==='GE'))return 'SS';if(le&&canBuy(le.level))return le.level;return S.test?'LH':null;}
 function lvLeft(){var m=mine().map(function(p){return daysTo(p.ends_at);}).filter(function(d){return d<3650;});return m.length?Math.max.apply(null,m):0;}
-function lvPanel(rec){var s=BP.sel||rec||'LH',all=s==='ALL',ok=canBuy(s),n=all?S.lessons.length:lessonsOf(s).length,d=PDAY[s],lf=lvLeft();
-  var li=function(a,b){return '<li>'+a+'<span>'+b+'</span></li>';};
+/* 2026-12-26 15:35 사장님 '가독성' → 토론 뒤: 글자 16px 이상, 한 레벨에 한 줄 설명, 화면마다 할 일 하나, 가격과 버튼이 첫 화면에 */
+function lvGets(s){var all=s==='ALL',n=all?S.lessons.length:lessonsOf(s).length,d=PDAY[s],lf=lvLeft(),li=function(a,b){return '<li>'+a+'<span>'+b+'</span></li>';};
+  return '<ul class="lp-l">'+li(lc('율미 녹화 강의','Clases grabadas'),lc(n+'개',String(n)))+li(lc('PDF 교재','Material en PDF'),lc(n+'권',String(n)))+
+    li(lc('한글란디아 앱','App Hangulandia'),lc('매일 연습','práctica diaria'))+li(lc('이용 기간','Acceso'),lf?lc('남은 '+lf+'일 + '+d+'일',lf+' + '+d+' días'):lc(d+'일',d+' días'))+
+    li(lc('환불','Reembolso'),lc('14일 안 · 영상 50분까지','14 días · hasta 50 min'))+'</ul>';}
+function lvBuy(s){return '<button class="pill lp-go" data-buy="'+s+'">'+(s==='ALL'?lc('세 레벨 결제하기','Pagar los tres niveles'):lc(lvName(s)+' 결제하기','Pagar '+lvName(s)))+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p>'+
+  '<p class="lp-n">'+lc('한 번만 결제해요. 자동 결제는 없어요.','Pagas una sola vez, sin cobros automáticos.')+'</p>'+
+  '<p class="lp-n lp-e">'+lc('<b>'+esc(S.email||'')+'</b> 계정에 열려요.','Se abre en <b>'+esc(S.email||'')+'</b>.')+' <button class="lk" data-act="swacct">'+lc('바꾸기','Cambiar')+'</button></p>';}
+function lvHead(s){return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'</h2><b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div>';}
+function lvPanel(rec){var s=BP.sel||rec||'LH',all=s==='ALL',ok=canBuy(s);
   var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+lvIcon(l,'')+'<span>'+esc(lvName(l))+(l===rec?'<em>'+lc('추천','Para ti')+'</em>':'')+'</span></button>';};
   return '<section class="lp"><div class="lp-h" style="background-image:url('+IMG+'hero-'+({LH:'LH-1',SS:'SS-1',GE:'GE-8',ALL:'GE-1'})[s]+'.webp)"></div>'+
-    '<div class="lp-t" role="tablist">'+['LH','SS','GE'].map(tab).join('')+'</div>'+
-    '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+lc(LVX[s][0],LVX[s][1])+'</small></h2><b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div>'+
-    '<ul class="lp-l">'+li(lc('율미 녹화 강의','Clases grabadas de Yoolmi'),lc(n+'개',String(n)))+li(lc('PDF 교재','Material en PDF'),lc(n+'권 · 인쇄 가능',n+' · para imprimir'))+
-      li(lc('한글란디아 앱','App Hangulandia'),s==='LH'||all?lc('매일 10~20분 연습','10–20 min al día'):lc('씨앗부터 연습','empieza en Semilla'))+
-      li(lc('이용 기간','Tiempo de acceso'),lf?lc('남은 '+lf+'일 + '+d+'일',lf+' + '+d+' días'):lc(d+'일',d+' días'))+'</ul>'+
-    (ok?'<button class="pill lp-go" data-buy="'+s+'">'+(all?lc('세 레벨 한꺼번에 시작하기','Empezar los tres niveles'):lc(lvName(s)+' 시작하기','Empezar '+lvName(s)))+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p>'+
-        '<p class="lp-n">'+lc('한 번만 결제해요. 자동 결제는 없어요.','Pagas una sola vez. Sin cobros automáticos.')+'<br>'+lc('14일 안 · 영상 50분 이하면 전액 환불','Reembolso: 14 días y hasta 50 min vistos')+'</p>'
-      :lvLocked(s))+
-    (all?'':'<button class="lp-a" data-act="bp" data-l="ALL"><span>'+lc('세 레벨 한꺼번에 · 180일','Los tres niveles · 180 días')+'</span><b><span data-amt="ALL">'+priceHtml('ALL')+'</span> ›</b></button>')+'</section>';}
-function lvLocked(l){
-  if(l==='GE')return '<p class="lp-k">'+PBI.lock+'<span>'+lc('새싹 시험에 합격하면 열려요','Se abre al aprobar el examen de Brote')+'</span></p>'+(mine().some(function(p){return p.level==='SS';})?'<p class="lp-n"><a class="lk" href="#/up">'+lc('새싹 시험 보러 가기','Ir al examen de Brote')+' →</a></p>':'<p class="lp-n">'+lc('새싹을 마치고 만나요.','Te espera al terminar Brote.')+'</p>');
-  return '<p class="lp-k">'+PBI.lock+'<span>'+(tdone()?t('lockT'):lc('레벨 테스트를 보면 살 수 있는지 알려 드려요','Haz el test de nivel para saber si puedes empezar aquí'))+'</span></p>'+
-    (tdone()?'<p class="lp-n">'+lc('오늘 테스트에서는 씨앗이 나왔어요. 내일 다시 볼 수 있어요.','Tu test de hoy dio Semilla. Puedes repetirlo mañana.')+'</p>':'<a class="pill lp-go" href="#/test" data-tr="1">'+t('testGo')+'</a>');}
-function lvIntro(){var row=function(l){return '<li>'+lvIcon(l,'')+'<div><b>'+esc(lvName(l))+'</b><p>'+lc(LVW[l][0],LVW[l][1])+'</p><small>'+lc(LVX[l][0],LVX[l][1])+'</small></div></li>';};
-  return '<h1 class="hi hand">'+lc('한글란디아는 세 레벨이에요','Hangulandia tiene tres niveles')+'</h1><ol class="li3">'+['LH','SS','GE'].map(row).join('')+'</ol>'+
-    '<p class="li3n">'+lc('레벨마다 녹화 강의 · 교재 · 앱이 들어 있어요. 시험에 합격하면 다음 레벨이 열려요.','Cada nivel incluye clases grabadas, material y la app. Al aprobar el examen se abre el siguiente.')+'</p>'+
-    '<h2 class="li3q">'+lc('어디서 시작할까요?','¿Dónde empiezas?')+'</h2><div class="li3b"><button class="pill" data-act="bpgo" data-l="LH">'+lc('한글이 처음이에요','Soy principiante')+'</button><a class="pill ghost" href="#/test" data-tr="1">'+lc('조금 읽을 수 있어요 · 레벨 테스트','Ya leo un poco · Test de nivel')+'</a></div>'+
-    '<p class="li3a"><button class="lk" data-act="bpgo" data-l="LH">'+lc('레벨과 가격 보기','Ver niveles y precios')+' →</button> · <a class="lk" href="#/lesson/LH-1">'+lc('씨앗 1강 무료로 보기','Clase 1 gratis')+' →</a></p>';}
-function lvFoot(){return '<details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'</summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+giftBox()+legal();}
-function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded(),rec=lvRec();
-  return shell('billing','<h1 class="hi hand">'+lc('어느 레벨부터 할까요?','¿Con qué nivel empiezas?')+'</h1>'+(le?'<p class="prose">'+esc(endedT(le))+' '+endedP()+'</p>':'')+lvPanel(rec)+
-    '<p class="sm pb-ac"><b>'+esc(S.email||'')+'</b><br>'+lc('이 계정에 열려요. 공부할 사람의 계정이 맞나요?','Se abre en esta cuenta. ¿Es la de quien va a estudiar?')+' <button class="lk" data-act="swacct">'+lc('다른 계정으로','Cambiar')+'</button></p>'+
-    '<p class="lp-x"><a class="lk" href="#/billing/levels">'+lc('레벨 설명 다시 보기','Ver qué es cada nivel')+'</a>'+(le?' · <button class="lk" data-act="billh">'+lc('결제 내역 · 영수증','Pagos y recibos')+'</button>':'')+'</p>'+lvFoot());}
+    '<div class="lp-t" role="tablist">'+['LH','SS','GE'].map(tab).join('')+'</div>'+lvHead(s)+(ok?'':lvLocked(s))+lvGets(s)+(ok?lvBuy(s):'')+
+    (all?'<p class="lp-n">'+lc('다음 레벨 강의는 시험에 합격하면 열려요.','Las clases del siguiente nivel se abren al aprobar el examen.')+'</p>':
+      '<button class="lp-a" data-act="bp" data-l="ALL"><span>'+lc('세 레벨을 한 번에 사면 더 싸요','Los tres niveles juntos cuestan menos')+'</span><b><span data-amt="ALL">'+priceHtml('ALL')+'</span> ›</b></button>')+'</section>';}
+function lvLocked(l){var ge=l==='GE',td=tdone();
+  return '<div class="lp-k"><p>'+PBI.lock+'<span>'+(ge?lc('새싹 시험에 합격하면 살 수 있어요','Podrás comprarlo al aprobar el examen de Brote'):td?lc('오늘 테스트는 씨앗이 나왔어요. 내일 다시 볼 수 있어요','Hoy tu test dio Semilla. Puedes repetirlo mañana'):lc('레벨 테스트에 합격하면 바로 살 수 있어요','Aprueba el test de nivel y cómpralo al momento'))+'</span></p>'+
+    (ge?(mine().some(function(p){return p.level==='SS';})?'<a class="pill lp-go" href="#/up">'+lc('새싹 시험 보기','Hacer el examen de Brote')+'</a>':''):td?'':'<a class="pill lp-go" href="#/test" data-tr="1">'+lc('레벨 테스트 보기','Hacer el test de nivel')+'</a>')+'</div>';}
+function lvIntro(){var row=function(l){return '<li><button data-act="bpgo" data-l="'+l+'">'+lvIcon(l,'')+'<span><b>'+esc(lvName(l))+'</b><small>'+lc(LVW[l][0],LVW[l][1])+'</small></span><b class="li3p" data-amt="'+l+'">'+priceHtml(l)+'</b></button></li>';};
+  return '<h1 class="hi hand lvh1">'+lc('씨앗에서 꽃잎까지, 세 레벨','Tres niveles, paso a paso')+'</h1><ol class="li3">'+['LH','SS','GE'].map(row).join('')+'</ol>'+
+    '<p class="li3n">'+lc('레벨마다 강의, 교재, 앱이 모두 들어 있어요.','Cada nivel incluye clases, material y la app.')+'<br>'+lc('시험에 합격하면 다음 레벨로 올라가요.','Subes de nivel al aprobar el examen.')+'</p>'+
+    '<h2 class="li3q">'+lc('한글을 읽을 수 있나요?','¿Ya lees hangul?')+'</h2><div class="li3b"><button class="pill" data-act="bpgo" data-l="LH">'+lc('아니요, 처음이에요','No, empiezo de cero')+'</button><a class="pill ghost" href="#/test" data-tr="1">'+lc('네, 레벨 테스트를 볼래요','Sí, quiero hacer el test')+'</a></div>'+
+    '<p class="li3a"><a class="lk" href="#/lesson/LH-1">'+lc('먼저 1강을 무료로 볼래요','Primero quiero ver la clase 1 gratis')+' →</a></p>';}
+function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('환불 · 세금 · 결제가 안 될 때','Reembolsos · impuestos · ayuda')+'</summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p></details>'+
+  (gift?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+legal()+'</div>';}
+function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded();
+  return shell('billing','<h1 class="hi hand lvh1">'+lc('어느 레벨부터 할까요?','¿Con qué nivel empiezas?')+'</h1>'+(le?'<p class="li3n">'+esc(endedT(le))+' '+endedP()+'</p>':'')+lvPanel(lvRec())+
+    '<p class="lp-n"><a class="lk" href="#/billing/levels">'+lc('레벨 설명 보기','Ver qué es cada nivel')+'</a>'+(le?' · <button class="lk" data-act="billh">'+lc('결제 내역 보기','Ver mis pagos')+'</button>':'')+'</p>'+lvFoot(1));}
 function vBilling(){
   if(mine().length)return vBillPaid();
   payLocal();
   if((S.test||lastEnded())&&!/levels/.test(location.hash))return vPick();
-  return shell('billing',lvIntro()+lvFoot());
+  return shell('billing',lvIntro()+lvFoot(1));
 }
 /* ---------- 관리자 화면 (2026-12-22 율미 결정: 관리자 계정만 버튼이 보이고, 학생을 관리) ---------- */
 var AD={q:'',list:null,busy:false,sel:null,log:null,lv:null,err:'',close:null,tab:'ops',pay:null};
@@ -4782,13 +4787,11 @@ function testAnswer(k){
 }
 /* 2026-12-26 사장님: 테스트 뒤에는 추천 레벨을 정해 주고, 그 레벨을 사면 받는 것과 가격을 바로 안내. 결과는 씨앗 또는 새싹뿐(꽃잎은 새싹 시험으로만) */
 function testResult(r){
-  var lv=r.level==='SS'?'SS':'LH',hv=mine().some(function(p){return p.level===lv;}),nm=S.name?lc(S.name+'에게는 ',S.name+', '):'';
-  var sc=[[r.h,6],[r.l,7],[r.g,12]].map(function(x,i){return '<li><span>'+TSEC[lang][i]+'</span><b>'+(x[0]||0)+' / '+x[1]+'</b></li>';}).join('');
-  var h='<div class="tr2">'+lvIcon(lv,'')+'<div><small>'+lc('레벨 테스트 결과 · 추천 레벨','Tu resultado · nivel para ti')+'</small><h1 class="hand">'+esc(nm)+lc(lvName(lv)+'이 딱 맞아요',(nm?'tu nivel es ':'Tu nivel es ')+lvName(lv))+'</h1></div></div>'+
-    '<p class="prose">'+(lv==='LH'?lc('한글부터 차근차근 배워요. 여기서 익힌 읽기와 발음이 다음 레벨의 바탕이 돼요.','Aprende hangul paso a paso. Lo que lees y pronuncias aquí es la base de los demás niveles.'):lc('한글을 잘 읽어요. 이제 생활에서 쓰는 말을 배울 차례예요.','Lees muy bien el hangul. Ahora toca aprender frases para tu día a día.'))+'</p><ul class="tr2s">'+sc+'</ul>';
-  if(hv){var nx=contLesson();h+='<p class="trb"><a class="pill" href="#/lesson/'+(nx?nx.id:lv+'-1')+'">'+lc(nx?nx.no+'강 이어서 보기':'내 수업으로',nx?'Seguir con la clase '+nx.no:'Ir a mi clase')+'</a> <span class="sm">'+lc(lvName(lv)+'은 이미 있어요','Ya tienes '+lvName(lv))+'</span></p>';}
-  else{payLocal();h+='<h2 class="tr2h">'+lc(lvName(BP.sel||lv).replace('ALL','세 레벨 패키지')+'를 사면 받는 것'.replace('를',BP.sel==='ALL'?'를':'을'),'Lo que recibes')+'</h2>'+lvPanel(lv);if(lv==='LH')h+='<p class="lp-n"><a class="lk" href="#/lesson/LH-1">'+lc('결제 전에 1강 무료로 보기','Mira la clase 1 gratis antes de pagar')+' →</a></p>';}
-  return '<div class="tres2">'+h+'<p class="lp-x">'+(tdone()?lc('레벨 테스트는 하루에 한 번이에요. 내일 다시 볼 수 있어요.','El test es una vez al día. Puedes repetirlo mañana.'):'<button class="lk" data-tr="1">'+lc('테스트 다시 보기','Repetir el test')+'</button>')+'</p></div>';
+  var lv=r.level==='SS'?'SS':'LH',hv=mine().some(function(p){return p.level===lv;}),ot=lv==='SS'?'LH':'SS',sc=[[r.h,6],[r.l,7],[r.g,12]].map(function(x,i){return '<span class="nwr">'+TSEC[lang][i]+' <b>'+(x[0]||0)+'/'+x[1]+'</b></span>';}).join(' <i></i> ');
+  var h='<div class="tr2">'+lvIcon(lv,'')+'<small>'+lc('추천 레벨','Tu nivel')+'</small><h1 class="hand">'+lc(lvName(lv)+'부터 시작해요','Empieza por '+lvName(lv))+'</h1><p>'+(lv==='LH'?lc('한글부터 차근차근 배우면 돼요.','Aprende hangul paso a paso.'):lc('한글을 잘 읽어요. 이제 말해 볼 차례예요.','Ya lees bien. Ahora toca hablar.'))+'</p><p class="tr2s">'+sc+'</p></div>';
+  if(hv){var nx=contLesson();h+='<p class="lp-n">'+lc(lvName(lv)+'은 이미 있어요.','Ya tienes '+lvName(lv)+'.')+'</p><a class="pill lp-go" href="#/lesson/'+(nx?nx.id:lv+'-1')+'">'+lc(nx?nx.no+'강 이어서 보기':'내 수업으로',nx?'Seguir con la clase '+nx.no:'Ir a mi clase')+'</a>';}
+  else{payLocal();h+='<section class="lp">'+lvHead(lv)+lvGets(lv)+lvBuy(lv)+'<button class="lp-a" data-act="bpgo" data-l="'+(lv==='SS'?'LH':'ALL')+'"><span>'+(lv==='SS'?lc('씨앗부터 하고 싶어요','Prefiero empezar por Semilla'):lc('세 레벨을 한 번에 사면 더 싸요','Los tres niveles juntos cuestan menos'))+'</span><b><span data-amt="'+(lv==='SS'?'LH':'ALL')+'">'+priceHtml(lv==='SS'?'LH':'ALL')+'</span> ›</b></button></section>';}
+  return '<div class="tres2">'+h+'<p class="lp-n">'+(tdone()?lc('레벨 테스트는 내일 다시 볼 수 있어요.','Puedes repetir el test mañana.'):'<button class="lk" data-tr="1">'+lc('테스트 다시 보기','Repetir el test')+'</button>')+'</p>'+lvFoot(0)+'</div>';
 }
 
 /* ---------- 선물하기 (사는 사람 카드로 결제 → 받는 사람 구글 메일로 열림) ---------- */
