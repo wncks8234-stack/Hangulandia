@@ -23,7 +23,7 @@ def bank_from_quiz():
         if not p: continue
         if p.startswith('ju'): row = [b['tg'], b['jm'], b['tl'], b.get('mode', '')]
         elif p.startswith('ck'): row = [b['es'], b['sy'], b['ds']]
-        else: row = [b['es'], b['ch'], b['ds'], (b.get('x') or [''])[0]]
+        else: row = [b['es'], b['ch'], b['ds'], (b.get('x') or [''])[0], b.get('s') or 1]
         out.setdefault(p, []).append(row)
     return out
 def au_maps():
