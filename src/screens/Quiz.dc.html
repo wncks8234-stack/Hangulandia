@@ -2017,8 +2017,8 @@ function mount(m){var F=dat(m);if(!F||!F.z)return;css();m.__vf=1;m.__key=m.getAt
 
    L2.innerHTML=h;C.insertBefore(L2,C.querySelector('.dk'))}catch(e){}}
   /* 12/26 사장님: 집은 그 땅에서 외운 묶음 수(누적)로 자람. "처음에는 누추한 곳에서 자다가 점점 호텔급으로". 모습 = 씨앗 3 · 새싹 3 · 꽃잎 4, 작아지지 않음. 지금 집은 2번째 모습.
-     12/26 20:38 새 그림을 모두 넣음(HA 전부 1). HA = 그림이 있는 모습. 새 그림 camp-tent-1.webp, -1-lit, 마지막 모습의 -day … 를 media에 넣고 1로 바꾸면 켜짐 */
-  var HT=[[0,5,18],[0,10,40],[0,10,35,70]],HA=[[1,1,1],[1,1,1],[1,1,1,1]],WGP=[[[.42,.73,.36],[.52,.73,.42],[.5,.74,.4]],[[.55,.52,.36],[.51,.57,.5],[.5,.5,.7]],[[.4,.62,.4],[.5,.7,.7],[.5,.66,.8],[.5,.62,.8]]];
+     12/26 20:38 새 그림을 넣음. 23:32 율미 "새싹 · 꽃잎은 너무 AI 같음, 반복 무늬" → 새싹 3, 꽃잎 3 · 4는 끔(다시 받는 중). HA = 그림이 있는 모습. 새 그림 camp-tent-1.webp, -1-lit, 마지막 모습의 -day … 를 media에 넣고 1로 바꾸면 켜짐 */
+  var HT=[[0,5,18],[0,10,40],[0,10,35,70]],HA=[[1,1,1],[1,1,0],[1,1,0,0]],WGP=[[[.42,.73,.36],[.52,.73,.42],[.5,.74,.4]],[[.55,.52,.36],[.51,.57,.5],[.5,.5,.7]],[[.4,.62,.4],[.5,.7,.7],[.5,.66,.8],[.5,.62,.8]]];
   function hshow(i,w){for(var v=w;v>0;v--)if(HA[i][v-1])return v;return HA[i].indexOf(1)+1}
   function hst(i){var n=0;try{var L=LG(),c=(Z[i]||{}).c,m2=L.vocKn(c)||{};(L.vocData()[c]||[]).forEach(function(g2,gi){if(g2[5].length&&g2[5].every(function(w,wi){return m2[gi+'-'+wi]}))n++})}catch(e){}
    var v=hshow(i,HT[i].filter(function(t){return n>=t}).length),x=HA[i].indexOf(1,v)+1,a=HT[i][v-1],f=x?(n-a)/(HT[i][x-1]-a):0;return {n:n,v:v,left:x?HT[i][x-1]-n:0,wk:f<=0?0:f<.34?1:f<.67?2:3}}
