@@ -136,8 +136,11 @@
       place(); requestAnimationFrame(place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); ov._pt1 = setTimeout(place, 450); ov._pt2 = setTimeout(place, 1000);
       if (s.anim) { try { clean = s.anim(fx, R, ov) || null; } catch (e) {} }
     }
+    /* 2026-12-26: 안내 중에 앱을 끄면 다음에 하던 말부터 (전에는 늘 첫 말부터) */
+    var KEY = opt.key ? 'yoolmi-onb-at-' + opt.key : '';
     function go(k) {
       if (k >= ST.length) { fin(false); return; }
+      if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
       busy = true; bub.style.opacity = '0'; who.style.opacity = '0';
       var s = ST[k];
       var run = function () { setTimeout(function () { i = k; show(); bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, s.wait || 0); };
@@ -145,7 +148,7 @@
       run();
     }
     function fin(skipped, el) {
-      COOL = Date.now() + 3500;
+      COOL = Date.now() + 3500; if (KEY) try { ls().removeItem(KEY); } catch (e) {}
       if (clean) { try { clean(); } catch (e) {} clean = null; }
       W.removeEventListener('resize', place); ov.style.opacity = '0';
       setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
@@ -164,13 +167,14 @@
       go(i + 1);
     });
     W.addEventListener('resize', place);
-    go(0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
+    var k0 = 0; if (KEY) try { k0 = Math.min(ST.length - 1, Math.max(0, parseInt(ls().getItem(KEY) || '0', 10) || 0)); } catch (e) {}
+    go(k0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
   /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
      씨앗 = 별이 모여 흙에 쏙 → 씨앗이 잠에서 깸 · 새싹 = 비구름이 비를 뿌려 쏙쏙 자람 · 꽃잎 = 꽃바람에 꽃 낙하산을 탄 씨앗 */
   function plantStage(plant, tint, names, run, done) {
-    var KO = ko(), T = [], over = false;
+    var KO = ko(), T = [], over = false, run0 = run;
     var ov = D.createElement('div'); ov.id = 'hl-seed';
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:' + tint + ';background-color:transparent;transition:background-color .9s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
     D.body.appendChild(ov);
@@ -196,6 +200,15 @@
     var sfx = function (n) { try { W.parent && W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} };
     var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; if (plant) { plant.style.transition = ''; plant.style.opacity = '1'; } }); at(ms + 850, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
     var K = { S: S, L: L, Y: Y, vw: vw, vh: vh, cx: L + S / 2, gy: Y + S * .8, at: at, img: img, go: go, put: put, say: say, sfx: sfx, end: end, last: function (how) { put(plant && plant.src ? plant.src : 'seed2', how || 'hop'); }, wob: function () { if (cur) go(cur, [{ transform: 'none' }, { transform: 'rotate(-1.6deg)' }, { transform: 'rotate(1.6deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], 480); } };
+    /* 2026-12-26: 전화를 받거나 인터넷이 끊긴 사이 이야기가 혼자 지나가던 것 → 돌아오면 이 장면을 처음부터 다시(12초) */
+    /* (앱이 가려지면 setInterval은 쉬게 되어 있어 setTimeout으로 확인) */
+    var cut = false, look = function () {
+      if (!ov.isConnected || (over && !cut)) return; var bad = D.hidden;
+      try { bad = bad || !!(W.parent && W.parent.__hlIsOffline && W.parent.__hlIsOffline()); } catch (e) {}
+      if (bad && !cut) { cut = true; over = true; started = true; T.forEach(clearTimeout); }
+      else if (!bad && cut) { ov.remove(); if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } plantStage(plant, tint, names, run0, done); return; }
+      setTimeout(look, 300);
+    }; setTimeout(look, 300); D.addEventListener('visibilitychange', function f() { if (!ov.isConnected) { D.removeEventListener('visibilitychange', f); return; } if (D.hidden && !over) { cut = true; over = true; started = true; T.forEach(clearTimeout); } });
     var started = false, start = function () { if (started) return; started = true; ov.style.backgroundColor = tint; run(K); };
     if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) { run = function (k) { k.last(''); k.say.apply(null, names.t); k.end(4200); }; start(); return; }
     /* 그림이 다 온 뒤에 시작(늦으면 2.5초 뒤 그냥 시작) */

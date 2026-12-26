@@ -115,7 +115,7 @@ noZoom(document);
        this is exactly the old music-off file's soundtrack, so only one video needs to ship */
     var music = false; /* 음악이 영상 안에 들어 있어 아리랑을 따로 틀지 않음 */
     { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
-    ov = document.createElement('div');
+    ov = document.createElement('div'); ov.id = 'hl-story'; /* 2026-12-26: 이 이름이 없어서 영상이 나오는 동안 뒤에서 AI 안내가 같이 시작되던 것 */
     setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) { c.style.opacity = '0'; setTimeout(function(){ c.remove(); }, 450); } }, 1200);
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글 나라 이야기');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center';
@@ -149,6 +149,13 @@ noZoom(document);
     snd.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>' + (es ? 'Activar sonido' : '소리 켜기');
     snd.addEventListener('click', function(e){ e.stopPropagation(); vid.muted = false; snd.style.display = 'none'; if (music) { started = true; } if (music) ariPlay(vid.currentTime || 0); else { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
     vid.addEventListener('ended', introClose);
+    /* 2026-12-26: 전화 · 다른 소리 때문에 폰이 영상을 멈추면 멈춘 그림만 남던 것 → 이어 보기 안내. 늦게 받아질 때 빈 화면이던 것 → 불러오는 중 안내 */
+    var tip = document.createElement('div'); tip.setAttribute('role', 'status'); tip.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;padding:12px 22px;border-radius:999px;background:#FFFBF3;border:1.6px solid #8A766B;color:#3F3129;font:700 16px/1.3 Yoolmi Hand,system-ui,sans-serif;white-space:nowrap;pointer-events:none';
+    var tipOn = function(t){ tip.textContent = t; tip.style.display = t ? 'block' : 'none'; };
+    ov.appendChild(tip);
+    vid.addEventListener('pause', function(){ setTimeout(function(){ if (!ov || !vid.paused || held || vid.ended || document.hidden || errBox || (W.__hlIsOffline && W.__hlIsOffline())) return; tipOn(es ? 'Toca para seguir viendo' : '눌러서 이어 보기'); }, 350); });
+    vid.addEventListener('playing', function(){ if (!held) tipOn(''); });
+    setTimeout(function(){ if (ov && !errBox && (vid.currentTime || 0) < 0.2) { tipOn(es ? 'Cargando la historia…' : '이야기를 불러오는 중이에요…'); } }, 2500);
     var started = false, held = false, firstChk = false, t0 = Date.now() + PRE;
     /* start only once a few seconds are buffered, so the first seconds never stutter */
     var buf = function(){ try { if (vid.readyState >= 4) return true; var r = vid.buffered; if (!r.length) return false; var need = Math.min(8, (vid.duration || 8) - 0.1); return r.end(r.length - 1) - (vid.currentTime || 0) >= need; } catch(e){ return true; } };
@@ -168,7 +175,7 @@ noZoom(document);
       else if (hidPlay) { hidPlay = false; var q = vid.play(); if (q && q.catch) q.catch(function(){ muteStart(); }); } };
     document.addEventListener('visibilitychange', onVis);
     var errBox = null;
-    var showErr = function(){ if (!ov || errBox) return; if (Date.now() < t0) { setTimeout(showErr, t0 - Date.now() + 200); return; } var T = es ? { t: 'No se pudo cargar el video', s: 'Revisa tu conexión e inténtalo otra vez.', r: 'Reintentar', k: 'Saltar' } : { t: '영상을 불러오지 못했어요', s: '인터넷 연결을 확인하고 다시 해 주세요.', r: '다시 보기', k: '건너뛰기' };
+    var showErr = function(){ if (!ov || errBox) return; if (W.__hlIsOffline && W.__hlIsOffline()) return; tipOn(''); if (Date.now() < t0) { setTimeout(showErr, t0 - Date.now() + 200); return; } var T = es ? { t: 'No se pudo cargar el video', s: 'Revisa tu conexión e inténtalo otra vez.', r: 'Reintentar', k: 'Saltar' } : { t: '영상을 불러오지 못했어요', s: '인터넷 연결을 확인하고 다시 해 주세요.', r: '다시 보기', k: '건너뛰기' };
       errBox = document.createElement('div'); errBox.setAttribute('role', 'alert');
       errBox.style.cssText = 'position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);z-index:3;background:#FFFBF3;border:1.8px solid #8A766B;border-radius:20px;padding:18px 16px 14px;text-align:center;color:#4A3A32;font:700 16px/1.4 system-ui,sans-serif';
       errBox.innerHTML = '<div>' + T.t + '</div><div style="font-weight:400;font-size:13.5px;margin-top:4px;opacity:.8">' + T.s + '</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-a="r" style="flex:1;min-height:44px;border-radius:999px;border:1.6px solid #8A766B;background:#C3DFD8;font:700 15px system-ui,sans-serif;color:#4A3A32">' + T.r + '</button><button type="button" data-a="k" style="flex:1;min-height:44px;border-radius:999px;border:1.6px solid #8A766B;background:#fff;font:700 15px system-ui,sans-serif;color:#4A3A32">' + T.k + '</button></div>';
@@ -198,7 +205,9 @@ noZoom(document);
     if (PRE) setTimeout(kick, PRE); else kick();
     ov.addEventListener('click', function(){ if (vid.paused && !held) { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
   }
-  W.__hlIntro = { play: introPlay, close: introClose, playing: function(){ return !!ov || !!(ari && !ari.paused); } };
+  /* 2026-12-26: 인터넷 끊김 화면이나 '건너뛸까요?' 창이 떠 있는 동안 영상 · 소리도 같이 멈췄다가 그 자리부터 */
+  var holdN = 0; var introHold = function(on){ if (!ov || !vid) { holdN = 0; return; } if (on) { if (!vid.paused) { holdN = 1; try { vid.pause(); } catch(e){} } } else if (holdN) { holdN = 0; var q = vid.play(); if (q && q.catch) q.catch(function(){}); } };
+  W.__hlIntro = { hold: introHold, open: function(){ return !!ov; }, play: introPlay, close: introClose, playing: function(){ return !!ov || !!(ari && !ari.paused); } };
   /* first launch as an installed app: show the intro video once */
   try {
     var standalone = (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || W.navigator.standalone === true;
@@ -288,7 +297,7 @@ noZoom(document);
     var ping = function(cb){ var done = false, t = setTimeout(function(){ if (!done) { done = true; cb(false); } }, 6000);
       try { fetch('version.json?ping=' + Date.now(), { cache: 'no-store' }).then(function(r){ if (done) return; done = true; clearTimeout(t); cb(!!(r && r.ok)); }, function(){ if (done) return; done = true; clearTimeout(t); cb(false); }); } catch(e){ clearTimeout(t); cb(false); } };
     var frameOff = function(on){ try { var w = F() && F().contentWindow; if (w && w.__hlOffline) w.__hlOffline(on); } catch(e){} };
-    var show = function(){ if (document.getElementById('hl-off')) return; off = true; frameOff(true);
+    var show = function(){ if (document.getElementById('hl-off')) return; off = true; frameOff(true); try { W.__hlIntro && W.__hlIntro.hold(true); } catch(e){}
       var o = document.createElement('div'); o.id = 'hl-off'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true');
       o.innerHTML = '<style>#hl-off{position:fixed;inset:0;z-index:2147483646;background:#FBF6EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;box-sizing:border-box;text-align:center;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;animation:hlOffF .25s ease}@keyframes hlOffF{from{opacity:0}}#hl-off img{width:150px;height:auto;margin-bottom:6px;animation:hlOffB 2.4s ease-in-out infinite}@keyframes hlOffB{50%{transform:translateY(-6px) rotate(-3deg)}}#hl-off svg{display:block;margin:0 auto 4px}#hl-off b{font-size:22px;line-height:1.3;word-break:keep-all}#hl-off p{margin:0;font-size:15px;line-height:1.5;color:#8A766B;max-width:300px;word-break:keep-all}#hl-off button{margin-top:14px;width:min(260px,80vw);height:50px;border:0;border-radius:16px;background:#F4D36B;color:#3F3129;font:inherit;font-size:17px;font-weight:700;cursor:pointer}#hl-off small{font-size:13px;color:#A08C7C;min-height:18px}</style>'
         + '<svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 14a33 33 0 0 1 46 0M11 21a23 23 0 0 1 32 0M18 28a13 13 0 0 1 18 0" fill="none" stroke="#C9B8A6" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="35" r="3.5" fill="#C9B8A6"/><path d="M8 4l38 32" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/></svg>'
@@ -298,7 +307,7 @@ noZoom(document);
       var bt = o.querySelector('button'), sm = o.querySelector('small'); bt.textContent = es() ? 'Reintentar' : '다시 시도';
       bt.onclick = function(){ sm.textContent = es() ? 'Comprobando…' : '연결을 확인하는 중…'; check(function(ok){ if (!ok) sm.textContent = es() ? 'Todavía sin conexión' : '아직 연결되지 않았어요'; }); };
       document.body.appendChild(o); clearInterval(tmr); tmr = setInterval(function(){ check(); }, 5000); };
-    var hide = function(){ var o = document.getElementById('hl-off'); clearInterval(tmr); if (!o) return; off = false; fails = 0; if (launch) { location.reload(); return; } o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); }, 260); frameOff(false); try { W.__hlResync && W.__hlResync('back'); } catch(e){} };
+    var hide = function(){ var o = document.getElementById('hl-off'); clearInterval(tmr); if (!o) return; off = false; fails = 0; if (launch) { location.reload(); return; } o.style.transition = 'opacity .25s'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); }, 260); frameOff(false); try { W.__hlIntro && W.__hlIntro.hold(false); } catch(e){} try { W.__hlResync && W.__hlResync('back'); } catch(e){} };
     var check = function(cb){ if (!navigator.onLine) { cb && cb(false); return; } ping(function(ok){ if (ok) hide(); cb && cb(ok); }); };
     W.__hlIsOffline = function(){ return off; };
     W.addEventListener('offline', function(){ show(); });
@@ -316,7 +325,7 @@ noZoom(document);
   /* 12/22 사장님: 뒤로 가기 확인 창 (앱 공통 모양, 버튼 그림자 없음) */
   function hlAsk(title, sub, yes, no, onYes, onNo, ai){ hlFont(); var o = document.getElementById('hl-ask'); if (o) o.remove(); o = document.createElement('div'); o.id = 'hl-ask'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
     o.innerHTML = '<style>#hl-ask{position:fixed;inset:0;z-index:2147483600;background:rgba(40,28,22,.5);display:flex;align-items:center;justify-content:center;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;animation:hlAskF .2s ease}@keyframes hlAskF{from{opacity:0}}#hl-ask .hb{display:block;width:min(320px,calc(100vw - 40px));background:#FFFBF3;border-radius:22px;padding:22px 18px 16px;box-sizing:border-box;text-align:center;color:#3F3129;animation:hlAskP .28s cubic-bezier(.3,1.4,.5,1)}@keyframes hlAskP{from{transform:scale(.88);opacity:0}}#hl-ask b{display:block;font-size:20px;line-height:1.3;word-break:keep-all}#hl-ask p{margin:6px 0 16px;font-size:14px;color:#8A766B;line-height:1.4;word-break:keep-all}#hl-ask .r{display:flex;gap:8px}#hl-ask button{flex:1;height:46px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}#hl-ask .n{background:#F2E6D8;color:#5B3A1E}#hl-ask .ai{display:flex;flex-direction:column;align-items:center;gap:4px;margin:-4px 0 8px}#hl-ask .ai img{width:56px;height:56px;object-fit:contain}#hl-ask .ai span{font-size:11.5px;font-weight:700;color:#C07A2C;letter-spacing:.04em}#hl-ask .y{background:#F4D36B;color:#3F3129}</style><div class="hb"><b></b><p></p><div class="r"><button type="button" class="y"></button><button type="button" class="n"></button></div></div>';
-    if (ai) { var hd = document.createElement('div'); hd.className = 'ai'; hd.innerHTML = '<img alt="" src="media/' + String(ai).replace('ai_', 'ai-').replace(/[^a-z-]/g, '') + '.webp"><span>HANGULANDIA AI</span>'; var bx = o.querySelector('.hb'); bx.insertBefore(hd, bx.firstChild); } o.querySelector('b').textContent = title; o.querySelector('p').textContent = sub || ''; if (!sub) o.querySelector('p').style.display = 'none'; o.querySelector('.y').textContent = yes; o.querySelector('.n').textContent = no;
+    if (ai) { var hd = document.createElement('div'); hd.className = 'ai'; hd.innerHTML = '<img alt="" src="media/' + String(ai).replace('ai_', 'ai-').replace(/[^a-z-]/g, '') + '.webp"><span>HANGULANDIA AI</span>'; var bx = o.querySelector('.hb'); bx.insertBefore(hd, bx.firstChild); } o.querySelector('b').textContent = title; o.querySelector('p').textContent = sub || ''; if (!sub) { o.querySelector('p').style.display = 'none'; o.querySelector('b').style.marginBottom = '16px'; } o.querySelector('.y').textContent = yes; o.querySelector('.n').textContent = no;
     var done = false; var close = function(){ if (done) return; done = true; o.__no = null; o.style.pointerEvents = 'none'; if (!o.animate || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) { o.remove(); return; } var hb = o.querySelector('.hb'); if (o.__fold) { [].forEach.call(hb.children, function(c){ c.animate([{ opacity: 0 }], { duration: 110, fill: 'forwards' }); }); hb.animate([{ transform: 'none' }, { transform: o.__fold, offset: .92 }, { transform: o.__fold, opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' }).onfinish = function(){ o.remove(); }; o.animate([{ backgroundColor: 'rgba(40,28,22,0)' }], { duration: 260, fill: 'forwards' }); setTimeout(function(){ o.remove(); }, 380); return; } hb && hb.animate([{ transform: 'none' }, { transform: 'scale(.95)' }], { duration: 170, easing: 'ease-in', fill: 'forwards' }); o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).onfinish = function(){ o.remove(); }; setTimeout(function(){ o.remove(); }, 260); };
     /* 2026-12-26 사장님 확정: AI가 묻는 창은 화면의 AI 구슬에서 펼쳐지고 그리로 돌아감 */ setTimeout(function(){ try { if (!o.isConnected || done || W.matchMedia('(prefers-reduced-motion: reduce)').matches) return; var a = F() && F().contentDocument.querySelector('[data-tsn] .tsn-ai'), r = a && a.getBoundingClientRect(); if (!r || r.width < 9 || r.top <= 0) return; var hb = o.querySelector('.hb'); hb.style.animation = 'none'; var b = hb.getBoundingClientRect(); o.__fold = 'translate(' + (r.left + r.width / 2 - b.left - b.width / 2) + 'px,' + (r.top + r.height / 2 - b.top - b.height / 2) + 'px) scale(.14,.2)'; hb.animate([{ transform: o.__fold }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.25,1)' }); [].forEach.call(hb.children, function(c){ c.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }], { duration: 440 }); }); } catch(e){} }, 0);
     o.__no = function(){ close(); onNo && onNo(); };
@@ -335,7 +344,7 @@ noZoom(document);
     var f = F(), d, w; try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return false; }
     if (!d || f.style.display === 'none') return false;
     /* 처음 쓰는 사람 안내 중 → 건너뛸지 물어봄 */
-    var ob = d.getElementById('hl-onb'); if (ob) { var es0 = LS.getItem('yoolmi-lang') === 'es'; hlAsk(es0 ? '¿Saltar la guía?' : '안내를 건너뛸까요?', es0 ? 'Puedes volver a verla desde los personajes.' : '나중에 토순이를 누르면 다시 들을 수 있어요.', es0 ? 'Saltar' : '건너뛰기', es0 ? 'Seguir' : '계속 보기', function(){ var sk = ob.querySelector('.sk'); if (sk) sk.click(); else ob.remove(); }); return true; }
+    var ob = d.getElementById('hl-onb'); if (ob) { var es0 = LS.getItem('yoolmi-lang') === 'es'; hlAsk(es0 ? '¿Saltar la guía?' : '안내를 건너뛸까요?', d.defaultView && /Main/.test(d.defaultView.location.pathname) ? (es0 ? 'Si dudas, toca a tu IA cuando quieras.' : '궁금할 때 AI를 누르면 할 일을 알려 줘요.') : (es0 ? 'Puedes volver a verla desde los personajes.' : '나중에 토순이를 누르면 다시 들을 수 있어요.'), es0 ? 'Saltar' : '건너뛰기', es0 ? 'Seguir' : '계속 보기', function(){ var sk = ob.querySelector('.sk'); if (sk) sk.click(); else ob.remove(); }); return true; }
     /* 화면이 직접 정한 뒤로 가기 (하는 중이면 '그만둘까요?' 등) */
     try { if (w.__hlBack) { hlBackAnim = Date.now(); var r0 = w.__hlBack(); if (r0) return r0; hlBackAnim = 0; } } catch(e){}
     var tr = d.getElementById('hl-tour'); if (tr) { var sk = [].slice.call(tr.querySelectorAll('button')).filter(function(b){ return /건너뛰기|Saltar|닫기|Cerrar/.test(b.textContent + (b.getAttribute('aria-label') || '')); })[0]; if (sk) sk.click(); else tr.remove(); return true; }
@@ -368,8 +377,8 @@ noZoom(document);
   function keyOf(U){ var n = U.pathname.split('/').pop(); if (!POOL[n]) return 'misc'; return n + (n === 'Quiz.dc.html' && U.hash === '#words' ? '#words' : ''); }
   function sameDoc(fr, U){ try { var L = fr.contentWindow.location; return L.pathname === U.pathname && L.search === U.search; } catch(e){ return false; } }
   function setHidden(fr, on){ try { var d = fr.contentDocument, w = fr.contentWindow; if (!d) return;
-      Object.defineProperty(d, 'hidden', { configurable: true, get: function(){ return on; } });
-      Object.defineProperty(d, 'visibilityState', { configurable: true, get: function(){ return on ? 'hidden' : 'visible'; } });
+      Object.defineProperty(d, 'hidden', { configurable: true, get: function(){ return on || document.hidden; } }); /* 2026-12-26: 화면을 한 번 옮긴 뒤에는 앱을 가려도(전화 · 다른 앱) 화면이 '보이는 중'으로 알던 것 */
+      Object.defineProperty(d, 'visibilityState', { configurable: true, get: function(){ return on || document.hidden ? 'hidden' : 'visible'; } });
       if (on) { try { w.dispatchEvent(new w.PageTransitionEvent('pagehide', { persisted: true })); } catch(e){} try { w.speechSynthesis && w.speechSynthesis.cancel(); } catch(e){} try { [].forEach.call(d.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
       d.dispatchEvent(new w.Event('visibilitychange'));
       if (!on) { try { w.dispatchEvent(new w.PageTransitionEvent('pageshow', { persisted: true })); } catch(e){} try { w.dispatchEvent(new w.Event('focus')); } catch(e){} }
@@ -570,9 +579,11 @@ noZoom(document);
   W.__hlGo = function(u){ /* 12/22 사장님: 뒤로 가기가 엉뚱한 화면으로 가던 것 → 화면 이동은 기록을 건드리지 않음(location.replace) */ show(u); };
   W.addEventListener('popstate', function(){
     if (!hlArmed) return; hlArmed = false;
-    if (document.getElementById('hl-sp')) { history.back(); return; }
+    var spB = document.getElementById('hl-sp'); if (spB && !spB.classList.contains('out')) { history.back(); return; }
     if (document.getElementById('hl-off')) { hlArm(); return; } /* 인터넷 끊김 화면에서는 그대로 */
     var ask = document.getElementById('hl-ask'); if (ask) { ask.__no && ask.__no(); hlArm(); return; }
+    /* 2026-12-26: 이야기 영상 중 뒤로 가기 → '앱을 종료할까요? 오늘 남은 할 일' 대신 영상을 멈추고 건너뛸지 물음 */
+    if (W.__hlIntro && W.__hlIntro.open()) { var esI = LS.getItem('yoolmi-lang') === 'es'; W.__hlIntro.hold(true); hlAsk(esI ? '¿Saltar la historia?' : '이야기를 건너뛸까요?', '', esI ? 'Saltar' : '건너뛰기', esI ? 'Seguir viendo' : '이어 보기', function(){ W.__hlIntro.close(); }, function(){ W.__hlIntro.hold(false); }); hlArm(); return; }
     var hb = hlBack(); if (hb === 'nav') { hlArm(); return; } if (hb) { hlArm(); return; }
     /* 12/22 사장님: 홈에서 뒤로 → '앱을 닫을까요?' 창 */
     var es = LS.getItem('yoolmi-lang') === 'es';
@@ -582,6 +593,7 @@ noZoom(document);
     var sub = es ? 'Tu progreso ya está guardado.' : '오늘 한 공부는 저장되어 있어요.';
     if (TL && TL.left && TL.left.length) sub = (es ? 'Hoy te falta: ' : '오늘 남은 할 일: ') + TL.left.slice(0, 3).map(function(r){ return es ? r.t + ' (' + r.n + ')' : r.t + ' ' + r.n + ((UN[r.k] || ['개'])[0]); }).join(', ');
     else if (TL && (TL.ok || (TL.left && !TL.left.length))) sub = es ? '¡Terminaste todo lo de hoy. Buen trabajo!' : '오늘 할 일을 다 했어요. 수고했어요!';
+    var obS = LS.getItem('yoolmi-app-onb'); if ((obS && obS !== 'done') || !LS.getItem('yoolmi-story')) sub = es ? 'La próxima vez seguirás desde aquí.' : '다음에 여기서 이어서 할 수 있어요.'; /* 2026-12-26: 첫 안내 중인 학생에게 남은 할 일을 말하던 것 */
     hlAsk(es ? '¿Cerramos la app?' : '앱을 종료할까요?', sub, es ? 'Cerrar' : '종료', es ? 'Seguir' : '더 할래요', function(){ hlBye = Date.now(); try { sessionStorage.setItem('hl-bye', String(hlBye)); } catch(e){} try { var n = history.length - 1; if (n > 0) history.go(-n); else history.back(); } catch(e){} setTimeout(function(){ try { W.close(); } catch(e){} }, 300); }, function(){ hlArm(); }, (TL && TL.ai) || 'ai_star');
   });
   /* frame management */
