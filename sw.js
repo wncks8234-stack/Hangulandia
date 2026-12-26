@@ -1,5 +1,5 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='ee9369de76';const APP='20261226.1715-5269e26';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='ee9369de76';const APP='20261226.1722-94d408d';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const PACKS=["assets-1.bin", "assets-2.bin", "assets-3.bin", "assets-4.bin"];
 const B=new URL(self.registration.scope).pathname;const SHELL=["", "Cafe.dc.html", "Carta.dc.html", "Main.dc.html", "Mapa.dc.html", "Nivel.dc.html", "Quiz.dc.html", "common.js", "data-questions.js", "data-voice.js", "data-words.js", "farm.js", "film.js", "hl-core.js", "icon-192.png", "icon-512.png", "index.html", "install.js", "keyboard.js", "lab.js", "manifest.webmanifest", "motion.js", "onb.js", "shell.js", "support.js", "tour.js", "vgrp.js", "voice.js", "water.js"].map(x=>B+x);
 async function unpack(){const c=await caches.open(CACHE);/* pictures unchanged since last time: keep them, no re-download */if(await c.match('/_blob/__packs_ok__'))return;const idx=await (await fetch(B+'packs/index.json?v='+V,{cache:'no-store'})).json();
