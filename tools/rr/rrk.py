@@ -27,6 +27,9 @@ def word(w,pred=False):
             if c=='ㅇ': fin[i]='ng';continue
             fin[i]=stay;on[i+1]=mv;continue
         if O=='h':  # coda + ㅎ
+            if (S[i+1][1]==20 and S[i+1][2] in(0,4,8,16,17,20)) or (S[i+1][1]==6 and S[i+1][2] in(0,20)):  # 히·혀: 잡혀 japyeo, 닫혀 dachyeo
+                hm={'ㄱ':('','k'),'ㄵ':('n','ch'),'ㄷ':('','ch'),'ㄺ':('l','k'),'ㄼ':('l','p'),'ㅂ':('','p'),'ㅈ':('','ch')}.get(c)
+                if hm: fin[i],on[i+1]=hm;continue
             if c in('ㄱ','ㄲ','ㄺ'): fin[i]='k';on[i+1]='' if (pred and i+1==lastH) else 'h';continue
             if c in('ㄷ',):fin[i]='t';on[i+1]='' if (pred and i+1==lastH) else 'h';continue
             if c in('ㅂ','ㄼ'): fin[i]='p';on[i+1]='' if (pred and i+1==lastH) else 'h';continue

@@ -17,7 +17,7 @@ function hlRR(s, LEX, NOUN) { /* 2026-12-22 국립국어원 로마자 표기법(
     for (let i = 0; i < n - 1; i++) {
       const c = S[i][2]; if (!c) continue; const O = on[i + 1];
       if (O === '') { if (c === 21) continue; let [st, mv] = LIA[c]; if ((c === 7 || c === 25 || c === 13) && S[i + 1][1] === 20) mv = c === 7 ? 'j' : 'ch'; fin[i] = st; on[i + 1] = mv; continue; }
-      if (O === 'h') {
+      if (O === 'h') { { /* 히 · 혀 앞에서는 합쳐짐: 잡혀 japyeo, 닫혀 dachyeo (국어의 로마자 표기법) */ const hv = S[i + 1][1], hc = S[i + 1][2]; if ((hv === 20 && [0, 4, 8, 16, 17, 20].indexOf(hc) >= 0) || (hv === 6 && (hc === 0 || hc === 20))) { const hm = { 1: ['', 'k'], 5: ['n', 'ch'], 7: ['', 'ch'], 9: ['l', 'k'], 11: ['l', 'p'], 17: ['', 'p'], 22: ['', 'ch'] }[c]; if (hm) { fin[i] = hm[0]; on[i + 1] = hm[1]; continue; } } }
         const keepH = !(pred && i + 1 === lastH) || (NOUN && NOUN[Array.from(w).slice(0, i + 1).join('')]);
         if (c === 1 || c === 2 || c === 9) { fin[i] = 'k'; on[i + 1] = keepH ? 'h' : ''; continue; }
         if (c === 7) { fin[i] = 't'; on[i + 1] = keepH ? 'h' : ''; continue; }
