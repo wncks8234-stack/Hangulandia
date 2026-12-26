@@ -1,0 +1,10 @@
+/ko            /DetailKoH.dc.html   200
+/privacy       /Privacy.dc.html     200
+/terms         /Terms.dc.html       200
+/Home.dc.html  /                    302
+/Pay.dc.html   /                    302
+/HomeBooked.dc.html /              302
+/Clase.dc.html /                   302
+/me            /me.html             200
+/app           https://wncks8234-stack.github.io/Hangulandia/app/    302
+/app/*         https://wncks8234-stack.github.io/Hangulandia/app/:splat    302

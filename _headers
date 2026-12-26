@@ -1,0 +1,54 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/_blob/1875c90d33a233346c77abfb31e81340
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/40d83a295a1c66f325cee14a57d94379
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/4ae2f3e8fe168f210267c56143163929
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/8e150f0461a7f077d1d8513d6d69c049
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/a48d9b09b7f38e96b8dd49434d0b16f5
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/e5b0db7dd8ce5238dcb2c05c06de14bc
+  Content-Type: image/webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/74a26e3cf6ca62be60b4478188688448
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_me/yh-349c00b211.woff
+  Content-Type: font/woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/_me/me.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+/me.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/_me/rain/a/*
+  Cache-Control: public, max-age=604800
+
+/_me/pdfjs/*
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=604800

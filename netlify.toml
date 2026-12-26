@@ -1,0 +1,4 @@
+# 홈페이지(coreanayoolmi.com) 완성본. dev의 site/build_site.py 결과만 넣는다.
+[build]
+  publish = "."
+  command = ""
