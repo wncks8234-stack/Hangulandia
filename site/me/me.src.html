@@ -2503,6 +2503,7 @@ function fromHash(){
 function login(pick){
   if(DEMO)return;
   var back=location.origin+'/me';
+  try{if(/^#\/lesson\//.test(location.hash))sessionStorage.setItem('yl-next',location.hash);}catch(e){} /* 앱에서 강의로 바로 왔는데 로그인이 먼저면, 로그인 뒤 그 강의로 */
   location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(back)+(pick?'&prompt=select_account':'');
 }
 var refreshing=null;
@@ -3572,7 +3573,7 @@ function vRoom(id){
       '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock"><div class="dkco">'+rmAI(L)+'</div><span class="sep sep0"></span>'+['v','b','w','a'].map(function(k){if(k==='w')return '<button data-pr="1"><span class="dki">'+img('dk-p','','')+'</span>'+dkName(k)+'</button>';return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '</div></div>'+
     '<div class="rai-mob">'+rmAI(L)+'</div>'+'';
-  setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);mountBook(L);},0);
+  setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);segFromLink(L);mountBook(L);},0);
   return shell('lessons',h);
 }
 
@@ -4401,7 +4402,14 @@ function devId(){try{var k=localStorage.getItem('yl_dev');if(!k){k=(crypto.rando
    조각을 본 기록: 이 기기(yl-pt-강의) + 계정(web_part_seen, 12/26 율미 승인) — 앱에서 본 조각과 이어져요. 시청 시간 · 환불 계산은 기존 web_progress 그대로(v2는 '다 봄'만 더 엄격). */
 var PT={d:null,busy:false};
 var PTBK={"LH-1": ["cons", "vow", "make"], "LH-2": ["dcons", "cvow", "make2"], "LH-3": ["bat", "gyeop", "brule"], "LH-4": ["sim4", "sign4", "word4"], "SS-1": ["ss1a", "ss1b", "ss1c"], "SS-2": ["ss2a", "ss2b", "ss2c"], "SS-3": ["ss3a", "ss3b", "ss3c"], "SS-4": ["ss4a", "ss4b", "ss4c"], "SS-5": ["ss5a", "ss5b", "ss5c"], "SS-6": ["ss6a", "ss6b", "ss6c"], "SS-7": ["ss7a", "ss7b", "ss7c"], "SS-8": ["ss8a", "ss8b", "ss8c"], "GE-1": ["ge1a", "ge1b", "ge1c"], "GE-2": ["ge2a", "ge2b", "ge2c"], "GE-3": ["ge3a", "ge3b", "ge3c"], "GE-4": ["ge4a", "ge4b", "ge4c"], "GE-5": ["ge5a", "ge5b", "ge5c"], "GE-6": ["ge6a", "ge6b", "ge6c"], "GE-7": ["ge7a", "ge7b", "ge7c"], "GE-8": ["ge8a", "ge8b", "ge8c"]},PTBN={"cons": ["자음", "Consonantes"], "vow": ["모음", "Vocales"], "make": ["글자 만들기", "Formar sílabas"], "dcons": ["쌍자음", "Consonantes dobles"], "cvow": ["복합 모음", "Vocales compuestas"], "make2": ["글자 만들기", "Formar sílabas"], "bat": ["받침", "Batchim"], "gyeop": ["겹받침", "Batchim compuesto"], "brule": ["발음 규칙", "Reglas de pronunciación"], "sim4": ["비슷한 글자", "Sílabas parecidas"], "sign4": ["간판과 메뉴판", "Letreros y menú"], "word4": ["노래·시 단어와 인사", "Palabras y saludos"], "ss1a": ["이름 말하기", "Decir mi nombre"], "ss1b": ["숫자와 나이", "Números y edad"], "ss1c": ["나라와 직업", "País y profesión"], "ss2a": ["이것은 무엇입니까?", "¿Qué es esto?"], "ss2b": ["어디에 있어요?", "¿Dónde está?"], "ss2c": ["우리 동네 장소", "Lugares del barrio"], "ss3a": ["날짜를 말해요", "Decir la fecha"], "ss3b": ["시간을 말해요", "Decir la hora"], "ss3c": ["생일과 하루 일과", "Cumpleaños y rutina"], "ss4a": ["날씨를 말해요", "Hablar del clima"], "ss4b": ["사계절", "Las cuatro estaciones"], "ss4c": ["옷과 색깔", "La ropa y los colores"], "ss5a": ["기분을 말해요", "Las emociones"], "ss5b": ["성격을 말해요", "La personalidad"], "ss5c": ["어디가 아파요?", "¿Dónde te duele?"], "ss6a": ["돈과 세는 말", "Dinero y contadores"], "ss6b": ["카페와 분식집에서", "En la cafetería"], "ss6c": ["편의점과 시장에서", "En la tienda y el mercado"], "ss7a": ["과거·현재·미래", "Pasado, presente y futuro"], "ss7b": ["어제 뭐 했어요?", "¿Qué hiciste ayer?"], "ss7c": ["주말에 뭐 할 거예요?", "¿Qué harás el fin de semana?"], "ss8a": ["나의 가족", "Mi familia"], "ss8b": ["할 수 있어요, 하고 싶어요", "Puedo, quiero"], "ss8c": ["한국 여행을 떠나요", "De viaje por Corea"], "ge1a": ["명사와 대명사", "Sustantivos y pronombres"], "ge1b": ["조사 ① 은/는 · 이/가 · 을/를", "Partículas ①"], "ge1c": ["조사 ② 에 · 에서 · 와/과", "Partículas ②"], "ge2a": ["동사", "Verbos"], "ge2b": ["어간과 어미", "Raíz y desinencia"], "ge2c": ["형용사와 문장 만들기", "Adjetivos y oraciones"], "ge3a": ["관형사", "Determinantes"], "ge3b": ["어근과 접사", "Lexema y afijo"], "ge3c": ["부사와 문장 만들기", "Adverbios y oraciones"], "ge4a": ["문장의 구조", "Estructura de la oración"], "ge4b": ["문장 성분", "Componentes de la oración"], "ge4c": ["문장 만들기와 번역", "Crear y traducir oraciones"], "ge5a": ["문장의 짜임과 홑문장", "Oración simple"], "ge5b": ["안은 문장", "Oración incrustada"], "ge5c": ["이어진 문장", "Oración conectada"], "ge6a": ["종결 표현", "Expresiones de cierre"], "ge6b": ["높임 표현", "Expresiones de cortesía"], "ge6c": ["존댓말과 반말", "Lenguaje cortés y cercano"], "ge7a": ["과거 표현", "El pasado"], "ge7b": ["현재와 미래 표현", "Presente y futuro"], "ge7c": ["진행 · 완료와 부정 표현", "Progreso, resultado y negación"], "ge8a": ["사동 표현", "Causativas"], "ge8b": ["피동 표현", "Pasivas"], "ge8c": ["사동 · 피동 정리와 마무리", "Repaso y cierre"]};
-var SEG=null,curPl=null;
+var SEG=null,curPl=null,SEGQ=null,SEGH='';
+/* 조각마다 실제로 본 초(이 기기) — 나눠 보고 이어 봐도 60%가 쌓이게 */
+function ptwAll(id){try{return JSON.parse(localStorage.getItem('yl-ptw-'+id)||'{}')||{};}catch(e){return {};}}
+function ptwPut(id,no,w){try{var a=ptwAll(id);a[no]=Math.round(w);localStorage.setItem('yl-ptw-'+id,JSON.stringify(a));}catch(e){}}
+/* 앱의 영상 그림(#/lesson/강의/p번호)으로 들어오면 그 조각을 열고, 보던 곳이 그 조각 안이면 거기부터 */
+function segFromLink(L){if(!SEGQ||SEGQ.id!==L.id||!L.open)return;if(PT.d===null){var n=0,w=setInterval(function(){if(PT.d!==null||++n>40){clearInterval(w);if(PT.d!==null)segFromLink(L);}},250);return;}
+  var no=SEGQ.no;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+  var at=L.seconds>p.s+5&&L.seconds<p.e-5?L.seconds-3:p.s;segStart(L,no,at);if(!fsOn())fsSet(true);}
 function ptLoad(after){if(PT.busy)return;PT.busy=true;rpc('web_parts',{}).then(function(d){PT.busy=false;PT.d=Array.isArray(d)?d:[];if(after)after();}).catch(function(){PT.busy=false;PT.d=PT.d||[];});}
 function ptOf(id){var a=PT.d||[];for(var i=0;i<a.length;i++)if(a[i].lesson===id)return a[i];return null;}
 function ptSeen(id){var a=[];try{a=JSON.parse(localStorage.getItem('yl-pt-'+id)||'[]')||[];}catch(e){}var P=ptOf(id);if(P)(P.seen||[]).forEach(function(n){if(a.indexOf(n)<0)a.push(n);});return a;}
@@ -4414,14 +4422,14 @@ function ptBar(L){
   return '<div id="ptbar" class="ptbar" data-id="'+esc(L.id)+'"><span class="pth">'+lc('조각으로 보기','Por partes')+'</span>'+P.parts.map(function(p){var dn=seen.indexOf(p.no)>=0,on=SEG&&SEG.id===L.id&&SEG.no===p.no;
     return '<button class="ptc'+(dn?' dn':'')+(on?' on':'')+'" data-pt="'+esc(L.id)+'" data-ptn="'+p.no+'" aria-pressed="'+(on?'true':'false')+'"><b>'+(dn?'✓':p.no)+'</b><span>'+esc(lang==='ko'?p.ko:(p.es||p.ko))+'</span><small>'+lc(ptMin(p)+'분',ptMin(p)+' min')+'</small></button>';}).join('')+'</div>';}
 function ptRedraw(L){var b=document.getElementById('ptbar');if(b)b.outerHTML=ptBar(L);var o=document.querySelector('#ptbar .ptc.on');if(o){var r=o.parentNode;r.scrollLeft=Math.max(0,o.offsetLeft-(r.clientWidth-o.offsetWidth)/2);}}
-function segStart(L,no){var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
-  SEG={id:L.id,no:no,s:p.s,e:p.e,w:0,prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);
-  if(curPl&&curPlay&&curPlay.id===L.id){try{curPl.setCurrentTime(p.s);curPl.play();}catch(e){}}}
+function segStart(L,no,at){if(at===undefined)ptwPut(L.id,no,0);var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+  SEG={id:L.id,no:no,s:p.s,e:p.e,at:at===undefined?p.s:at,w:at===undefined?0:Math.max(+ptwAll(L.id)[no]||0,0),prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);
+  if(curPl&&curPlay&&curPlay.id===L.id){try{curPl.setCurrentTime(SEG.at);curPl.play();}catch(e){}}}
 var PW={id:'',w:{},prev:-1};
-function ptFree(L,t){/* 조각을 고르지 않고 그냥 이어 봐도, 한 조각을 60% 넘게 보면 본 조각으로 */var P=ptOf(L.id);if(!P||!(P.parts||[]).length)return;if(PW.id!==L.id){PW={id:L.id,w:{},prev:-1};}
-  var d=t-PW.prev;PW.prev=t;if(!(d>0&&d<2.5))return;var p=P.parts.filter(function(x){return t>=x.s&&t<x.e;})[0];if(!p)return;PW.w[p.no]=(PW.w[p.no]||0)+d;
+function ptFree(L,t){/* 조각을 고르지 않고 그냥 이어 봐도, 한 조각을 60% 넘게 보면 본 조각으로 */var P=ptOf(L.id);if(!P||!(P.parts||[]).length)return;if(PW.id!==L.id){PW={id:L.id,w:ptwAll(L.id),prev:-1};}
+  var d=t-PW.prev;PW.prev=t;if(!(d>0&&d<2.5))return;var p=P.parts.filter(function(x){return t>=x.s&&t<x.e;})[0];if(!p)return;PW.w[p.no]=(PW.w[p.no]||0)+d;if(Math.floor(PW.w[p.no]/5)!==Math.floor((PW.w[p.no]-d)/5))ptwPut(L.id,p.no,PW.w[p.no]);
   if(PW.w[p.no]>=(p.e-p.s)*0.6&&ptSeen(L.id).indexOf(p.no)<0){ptMark(L.id,p.no);ptRedraw(L);}}
-function segTick(L,t){if(!SEG||SEG.id!==L.id){try{ptFree(L,t);}catch(e){}return;}if(SEG.fin)return;if(SEG.prev>=0&&t>SEG.prev&&t-SEG.prev<2.5&&t>=SEG.s-1)SEG.w+=t-SEG.prev;SEG.prev=t;
+function segTick(L,t){if(!SEG||SEG.id!==L.id){try{ptFree(L,t);}catch(e){}return;}if(SEG.fin)return;if(SEG.prev>=0&&t>SEG.prev&&t-SEG.prev<2.5&&t>=SEG.s-1){SEG.w+=t-SEG.prev;if(SEG.w-(SEG.wp||0)>5){SEG.wp=SEG.w;ptwPut(L.id,SEG.no,SEG.w);}}SEG.prev=t;
   if(t>=SEG.e-0.4){SEG.fin=true;try{curPl.pause();}catch(e){}if(SEG.w>=(SEG.e-SEG.s)*0.6)ptMark(L.id,SEG.no);ptRedraw(L);segAfter(L);}}
 function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],k=A.indexOf(SEG.p),nx=A[k+1],R=SEG.p.recall,ko=lang==='ko';
   var bkn=SEG.p.book&&PTBN[SEG.p.book]?PTBN[SEG.p.book][ko?0:1]:'';
@@ -4497,7 +4505,7 @@ function hookProgress(f,L){
     if(!window.playerjs)return;
     var pl=new window.playerjs.Player(f),dur=L.duration||0;
     pl.on('ready',function(){curPl=pl;
-      if(SEG&&SEG.id===L.id){try{pl.setCurrentTime(SEG.s);}catch(e){}}else if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
+      if(SEG&&SEG.id===L.id){try{pl.setCurrentTime(SEG.at);pl.play();}catch(e){}}else if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
       pl.getDuration&&pl.getDuration(function(d){dur=d;});
       pl.on('timeupdate',function(d){var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
       pl.on('play',function(){raiVid('play',L);});
@@ -5549,7 +5557,9 @@ function moMark(from,j,k){var c=document.querySelectorAll('.kxomr button')[j],t=
   t.animate([{opacity:0},{opacity:0}],{duration:400});m.animate([{transform:'none'},{transform:'translate('+(z.left+z.width/2-from.left-from.width/2)+'px,'+(z.top-from.top-4)+'px) scale(.62)'}],{duration:420,easing:'cubic-bezier(.5,-.1,.3,1)',fill:'both'}).onfinish=function(){m.remove();};}
 function route(){
   if(!S)return;
+  try{var nx0=sessionStorage.getItem('yl-next');if(nx0){sessionStorage.removeItem('yl-next');if(location.hash!==nx0&&!/^#\/(ready|billing)/.test(location.hash)){location.hash=nx0;return;}}}catch(e){}
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
+  if(parts[0]==='lesson'&&/^p\d+$/.test(parts[2]||'')){if(SEGH!==h){SEGH=h;SEGQ={id:parts[1],no:+parts[2].slice(1)};}}else SEGH='';
   var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vBook,words:function(){setTimeout(function(){prOpen('wd');},0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   try{var tn=S&&mine().length&&parts[0]!=='ai'?curLevel():'';document.documentElement.setAttribute('data-tint',tn);}catch(x){}
   /* 2026-12-25 율미: 처음 AI 고르기는 결제한 학생이 AI 학습 플래너에 처음 들어올 때만 (다른 화면은 막지 않아요) */
