@@ -49,7 +49,7 @@ const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.
     R("b.innerHTML='<b style=\"font-size:11px;color:#8A5A12\">율미 선생님의 특별 문제</b>';g.el.appendChild(b)","b.innerHTML=`<b style=\"font-size:11px;color:#8A5A12\"><span>${SG.name}</span> <span>특별 문제</span></b>`;g.el.appendChild(b)")
     i=s.index(' function walkY(g,seat)'); j=s.index(' function orderY(g)'); s=s[:i]+s[j:]
     i=s.index(' function orderY(g)'); j=s.index(' function walk(e,k,x,y,done,ms)')
-    s=s[:i]+r""" /* 12/25: 특별 손님은 보너스 — 맞히면 메뉴 1개 서빙 + 코인, 틀려도 재료·코인·콤보·별 손해 없음 (사장님 12/20 15:44) */
+    s=s[:i]+r""" /* 12/25: 특별 손님은 보너스 — 맞히면 메뉴 1개 서빙 + 지폐, 틀려도 재료·지폐·콤보·별 손해 없음 (사장님 12/20 15:44) */
  function orderY(g){if(S.busy||g.solved)return;S.busy=true;const Q=g.ym,SG=SPG[g.G.k],O=shuf([Q.a,...Q.o]),long=O.some(o=>o.length>7);let sel=-1;sheet.classList.add('on');
   const esc1=t=>t.replace('\"','“').replace('\"','”');
   const head=`<div class="who"><span class="face" style="background:#FFF0C4"><img src="${SG.face}" style="height:64px;border-radius:50%"></span><div class="say">${SG.say[0]}<small>${SG.say[1]}</small></div></div>
@@ -58,7 +58,7 @@ const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.
    sheet.innerHTML=`<div class="qz qy">${head}${Q.l?`<div class="ask"><span class="lsn"><button type="button" class="ply">듣기 · Oír</button></span></div>`:''}<div class="ysent">${bl}</div><div class="opts ${long?'lg':''}">${O.map((o,i)=>`<button class="opt yo ${sel>=0?(o===Q.a?'good':i===sel?'bad':'used'):''}" data-i="${i}">${o}</button>`).join('')}</div>${fb||''}</div>`;
    const pl=sheet.querySelector('.ply');if(pl)pl.onclick=()=>sayKo(Q.l);
    sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(sel>=0)return;sel=+b.dataset.i;g.solved=1;const ok=O[sel]===Q.a;cafeFx(ok?'ok':'no');if(!ok)(S.wrongs=S.wrongs||[]).push({k:'',nm:SG.name,menu:SG.name,task:'특별 문제',ask:Q.q.replace(/___/g,'＿'),listen:Q.l||'',show:Q.a,ex:Q.x,pick:O[sel],to:0});
-    draw(`<div class="fb ${ok?'ok':'no'}">${ok?'정답이에요! 보너스 코인을 받아요 · ¡Correcto!':'아쉬워요. 괜찮아요, 줄어드는 건 없어요 · No pierdes nada'}</div><div class="yx">${Q.x}</div><button class="big">${ok?'서빙하기 · Servir':'다음에 또 도전할게요 · Otra vez será'}</button>`);
+    draw(`<div class="fb ${ok?'ok':'no'}">${ok?'정답이에요! 보너스 지폐를 받아요 · ¡Correcto!':'아쉬워요. 괜찮아요, 줄어드는 건 없어요 · No pierdes nada'}</div><div class="yx">${Q.x}</div><button class="big">${ok?'서빙하기 · Servir':'다음에 또 도전할게요 · Otra vez será'}</button>`);
     sheet.querySelector('.big').onclick=()=>{sheet.classList.remove('on');if(ok){if(g.G.k==='ym')S.stamps++;S.combo++;showCombo();make(g)}else{S.spMiss=(S.spMiss|0)+1;leave(g,false)}}})}
   if(/dbg/.test(location.search))window.__q={ans:[Q.a]};draw();if(Q.l)setTimeout(()=>sayKo(Q.l),350)}
 """+s[j:]
@@ -86,7 +86,7 @@ const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.
     R("items=['꾸미기','뽑기'].includes(S.tab)","items=['꾸미기','뽑기','도감'].includes(S.tab)")
     R("${S.tab==='뽑기'?gacha_():S.tab==='꾸미기'?deco_():","${S.tab==='뽑기'?gacha_():S.tab==='도감'?dogam_():S.tab==='꾸미기'?deco_():")
     R("sheet.querySelector('.x').onclick=idle;{const mb=sheet.querySelector('.mvbtn');","sheet.querySelector('.x').onclick=idle;if(S.tab==='도감')dogamBind();{const mb=sheet.querySelector('.mvbtn');")
-    R(" function shop(){",r""" /* 12/25 사장님: 물건 도감. 뽑기로 모으는 물건 전부를 테마별로. 없는 물건은 그림자. 모은 수 → 친구를 도와줄 때 내 몫 코인 +10~50% (12/20 결정). 가진 목록(own)만 세므로 새로 저장하는 것 없음 */
+    R(" function shop(){",r""" /* 12/25 사장님: 물건 도감. 뽑기로 모으는 물건 전부를 테마별로. 없는 물건은 그림자. 모은 수 → 친구를 도와줄 때 내 몫 지폐 +10~50% (12/20 결정). 가진 목록(own)만 세므로 새로 저장하는 것 없음 */
  const DGN=[[15,10],[30,20],[50,30],[80,40]];
  const dgAll=()=>GM.flatMap(m=>m.slots).flatMap(k=>TS(k).filter(t=>!(XP[k]&&!XP[k][t.id])).map(t=>({k,t:t.id,own:(k+':'+t.id) in S.own})));
  const dgPct=()=>{const A=dgAll(),n=A.filter(x=>x.own).length;return n>=A.length?50:DGN.reduce((p,[a,b])=>n>=a?b:p,0)};
@@ -95,7 +95,7 @@ const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.
  const dgRows=()=>{const A=dgAll(),R=THEMES.map(t=>({id:t.id,nm:t.name,L:A.filter(x=>x.t===t.id)}));R.push({id:'_o',nm:'토순이 옷 더',L:A.filter(x=>OUTF.some(o=>o.id===x.t))},{id:'_z',nm:'낱개 물건',L:A.filter(x=>x.t.startsWith('lz-'))});return R.filter(r=>r.L.length)};
  function dogam_(){const R=dgRows(),A=R.flatMap(r=>r.L),n=A.filter(x=>x.own).length,T=A.length,p=dgPct(),nx=[...DGN,[T,50]].find(([a])=>n<a);if(!DGO)DGO=(R.find(r=>r.L.some(x=>x.own)&&r.L.some(x=>!x.own))||R[0]).id;
   const sp=Object.keys(SPG).filter(k=>SPG[k].ready&&SPG[k].cls.includes(CLS));
-  return `<div class="dgw"><div class="dgh"><div class="dgn"><b>${n}</b> / ${T}<small>모은 물건<i class="esi">Tu colección</i></small></div><div class="dgp"><div class="dgbar"><i style="width:${Math.round(100*n/(nx?nx[0]:T))}%"></i></div><p>${nx?`<span>${nx[0]-n}개 더 모으면 친구를 도울 때 내 코인 +${nx[1]}%</span>`:'<span>모두 모았어요!</span>'}${p?`<em>지금 +${p}%</em>`:''}</p></div></div>
+  return `<div class="dgw"><div class="dgh"><div class="dgn"><b>${n}</b> / ${T}<small>모은 물건<i class="esi">Tu colección</i></small></div><div class="dgp"><div class="dgbar"><i style="width:${Math.round(100*n/(nx?nx[0]:T))}%"></i></div><p>${nx?`<span>${nx[0]-n}개 더 모으면 친구를 도울 때 내 지폐 +${nx[1]}%</span>`:'<span>모두 모았어요!</span>'}${p?`<em>지금 +${p}%</em>`:''}</p></div></div>
   ${sp.length?`<div class="dgs">${sp.map(k=>`<div><img src="${SPG[k].face}" alt=""><p><b>${SPG[k].name}</b><em>올 확률 ${spOdds(k)}%</em><small>${KOU()?SPG[k].how[0]:SPG[k].how[1]}</small></p></div>`).join('')}</div>`:''}
   ${R.map(r=>{const m=r.L.filter(x=>x.own).length,f=m===r.L.length;return `<div class="dgr ${r.id===DGO?'on':''} ${f?'full':''}" data-r="${r.id}"><button class="dgt"><b>${r.nm}</b><span>${f?'완성 · ':''}${m}/${r.L.length}</span></button><div class="dgg">${r.id===DGO?r.L.map(dgCell).join(''):''}</div></div>`}).join('')}</div>`}
  const KOU=()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return true}};
