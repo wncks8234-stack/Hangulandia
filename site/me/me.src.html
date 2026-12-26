@@ -867,6 +867,8 @@ body:has(#ntapp:not([hidden])) .gs{visibility:hidden}
 .nt2s .nt2tiles .ntt{flex:1 1 0!important;width:auto!important;color:#FBF9F5}
 .nt2s .nt2tiles .nti,.nt2s .nt2tiles .nti img{width:50px!important;height:50px!important}.nt2s .nt2tiles .nti{margin-bottom:5px}.nt2s .nt2tiles .ntt.on{color:var(--yel)}
 .nt2s .nt2tiles .ntt small{color:#CDBBA6!important;font-size:12px}
+/* 2026-12-26 고양이: 폭 370 이하 폰(Galaxy S8+ 360 · Fold 접힘 344)에서 스페인어 「Material · palabras」가 칸 밖으로 5~10px 넘쳐서 작은 줄만 조금 작게 */
+@media (max-width:370px){.nt2s .nt2tiles .ntt small{font-size:11px;letter-spacing:-.1px}}
 
 .nt2s .nt2go{background:var(--yel)!important;color:#3F3129!important}
 .nt2s .ntapp{width:100%}.nt2s .ntapp:not([hidden]){margin-top:-6px}}
