@@ -834,12 +834,14 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .adbk li{align-items:center;flex-wrap:wrap}.adbk button{margin-left:auto;flex:none;white-space:nowrap}.adbk .adx{border-width:1px}.adg .ader{min-width:0;flex:1}.ader i{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
 @media (min-width:761px){body[style*='--ntc'] .sb{top:var(--ntc);height:calc(100vh - var(--ntc))}}
 @media (max-width:760px){body[style*='--ntc'] .rail{top:calc(12px + var(--ntc))!important}#ylntc{padding-top:calc(9px + env(safe-area-inset-top))}}
-/* 2026-12-26 율미: 내 수업 들어가기 전 화면 — AI 한 줄은 화면 맨 아래. 화면이 짧으면 아이콘 아래로 이어지고 글자와 겹치지 않음 */
+/* 2026-12-26 율미: 내 수업 들어가기 전 화면 — AI 한 줄은 제목 바로 아래(안내 문구 대신). 화면이 짧으면 아이콘 아래로 이어지고 글자와 겹치지 않음 */
 body:not(.fsm) .main:has(.nt2s){padding-bottom:26px!important}
 body:not(.fsm) .ntab.nt2s{min-height:calc(100svh - 52px - var(--ntc,0px));overflow:visible}
 .nt2s .nt2{flex:1;margin-bottom:0}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:32px}.nt2s .ntapp:not([hidden]){margin-top:-16px}
-.nt2s .ntai.nt2ai{margin-top:auto;align-items:center}
-@media (max-width:760px){body:not(.fsm) .main:has(.nt2s){padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}body:not(.fsm) .ntab.nt2s{min-height:calc(100svh - 106px - env(safe-area-inset-bottom) - var(--ntc,0px))}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:20px}body:has(.gs) .nt2s .ntai.nt2ai{margin-bottom:64px}}
+.nt2say{display:inline-flex;align-items:center;gap:10px;margin-top:12px;max-width:480px;font-size:15px;line-height:1.45;color:var(--sub);text-align:left;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}.nt2say .ntaif{width:34px;height:34px}.nt2say:hover span{text-decoration:underline}
+@media (max-width:760px){.nt2say{display:flex;margin-top:8px;font-size:14px}}
+@media (min-width:761px){.nt2s .nt2{justify-content:center;padding-bottom:6vh}}
+@media (max-width:760px){body:not(.fsm) .main:has(.nt2s){padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}body:not(.fsm) .ntab.nt2s{min-height:calc(100svh - 106px - env(safe-area-inset-bottom) - var(--ntc,0px))}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:20px}body:has(.gs) .nt2s .nt2{padding-bottom:48px}}
 .nt2s .nt2tiles .ntt small{white-space:nowrap}
 @media (max-width:760px) and (max-height:720px){.nt2s .nt2pic,.nt2s .nt2pic>img{height:min(24svh,170px)!important;aspect-ratio:auto!important;object-fit:cover}.nt2s .nt2tiles{margin-top:12px}.nt2s .nt2ti{font-size:20px;margin:3px 0 5px}.nt2s .nt2tiles,.nt2s .ntapp{margin-bottom:12px}}
 /* 2026-12-26 율미: 위 메뉴와 아래 강의 메뉴를 한 벌로 — 휴대폰은 같은 갈색 막대 + 선 아이콘 + 노란 동그라미, PC는 왼쪽 메뉴와 같은 바탕 + 선 아이콘 */
@@ -3707,10 +3709,10 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
   var tiles=L.open?tile('v',dkName('v'),!vid?lc('곧 올라와요','Muy pronto'):L.done||!(L.seconds>0)?(lmin(L)?lc(lmin(L)+'분',lmin(L)+' min'):''):lc(rem+'분 남음','Quedan '+rem+' min'),'data-nti="v" aria-expanded="false"',' nt2v'+(vid?'':' off'))+
       tile('b',dkName('b'),pg?String(pg):'','data-nti="b" aria-expanded="false"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-nti="w" aria-expanded="false"'):'';
   tiles+='<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+DKI.a+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'))+'</small></button>';
-  var ai='';try{var r=rmAIMsg(L);ai='<a class="ntai nt2ai aitint" href="#/ai" style="'+aiBgCss(myAI())+'">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){}
+  var ai='';try{var r=rmAIMsg(L);if(L.open)ai='<a class="nt2say" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){}
   return '<section class="ntab nt2s" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="nt2">'+
-    '<div class="nt2card">'+pic+'<div class="nt2tx"><span class="nt2lv">'+lv+'</span><h2 class="nt2ti">'+esc(title(L))+'</h2><p class="nt2sb">'+esc(sub)+'</p>'+bar+go+'</div></div>'+
-    '<div class="nttiles nt2tiles">'+tiles+'</div><div class="ntapp" id="ntapp" hidden></div>'+ai+'</div></section>';}
+    '<div class="nt2card">'+pic+'<div class="nt2tx"><span class="nt2lv">'+lv+'</span><h2 class="nt2ti">'+esc(title(L))+'</h2>'+(ai||'<p class="nt2sb">'+esc(sub)+'</p>')+bar+go+'</div></div>'+
+    '<div class="nttiles nt2tiles">'+tiles+'</div><div class="ntapp" id="ntapp" hidden></div></div></section>';}
 var dkZ=10;
 function dkMob(){return window.innerWidth<=760||window.innerHeight<=520;}
 /* 휴대폰: 영상은 위에 고정, 아래는 교재·AI·질문·앱 중 하나. 가로로 돌리면 나란히 */
