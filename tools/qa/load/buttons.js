@@ -1,5 +1,5 @@
 // 버튼마다: 이동 · 소리 · 화면 변화 기록
-const L=require('/tmp/lib.js'),fs=require('fs');const LSX={'yoolmi-onb-flow':'done','yoolmi-onb-map':'done','yoolmi-app-onb':'done','yoolmi-onb-farm':'done','yoolmi-onb-vil':'done','yoolmi-shop-tour':'1','yoolmi-tent':'1','yoolmi-onb-tentin':'1','yoolmi-camp-LH':'1','yoolmi-onb-camp':'done','yoolmi-coins':'500','yoolmi-cafe-onb':JSON.stringify({st:'done',m:{},c:{}}),...['cons','vow','make','dcons'].reduce((o,k)=>(o['yoolmi-book-'+k]='1',o),{})};
+const L=require('./lib.js'),fs=require('fs');const LSX={'yoolmi-onb-flow':'done','yoolmi-onb-map':'done','yoolmi-app-onb':'done','yoolmi-onb-farm':'done','yoolmi-onb-vil':'done','yoolmi-shop-tour':'1','yoolmi-tent':'1','yoolmi-onb-tentin':'1','yoolmi-camp-LH':'1','yoolmi-onb-camp':'done','yoolmi-coins':'500','yoolmi-cafe-onb':JSON.stringify({st:'done',m:{},c:{}}),...['cons','vow','make','dcons'].reduce((o,k)=>(o['yoolmi-book-'+k]='1',o),{})};
 const lv=process.argv[2]||'LH';if(lv==='SS'){LSX['yoolmi-level']=JSON.stringify({level:1,place:1});LSX['yoolmi-cls']='SS'}
 const SC=[['홈','Main.dc.html',3000],['맵','Mapa.dc.html',4000],['단어','Quiz.dc.html#words',4500],['마을','Quiz.dc.html',3000],['레벨과 계정','Nivel.dc.html',2600],['카페 앞','Cafe.dc.html?tab=1',3500],['연구소','Cafe.dc.html?lab=1',5500],['채팅','Carta.dc.html',3000]];
 const only=process.env.ONLY;

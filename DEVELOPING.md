@@ -16,7 +16,7 @@ Everything that ships is made from `src/` + `assets/` by one script, `tools/buil
 | path | what |
 | --- | --- |
 | `src/screens/` | the six screens. `Main` `Mapa` `Quiz` `Carta` `Nivel`: template (`<x-dc>`) + logic (`class Component extends HLScreen(DCLogic)`). `Cafe`: cafe + recipe lab, a plain page without the engine |
-| `src/shared/` | code used by more than one screen: `common.js` (HLScreen: language, level, voice, music, romanisation), `keyboard.js` (Korean keyboard), `motion.js` `tour.js` `onb.js` `vgrp.js` `water.js` `farm.js` `lab.js` |
+| `src/shared/` | code used by more than one screen: `voice.js` (`hlVo`: every Korean recording plays here), `common.js` (HLScreen: language, level, music, romanisation), `keyboard.js` (Korean keyboard), `motion.js` `tour.js` `onb.js` `vgrp.js` `water.js` `farm.js` `lab.js` |
 | `src/data/quiz/` | words, quiz bank, voice-file tables (JSON). Screens read them as `HL_WORDS`, `HL_QUESTIONS`, `HL_VOICE` |
 | `src/data/cafe/` | cafe world, Spanish texts, guest quiz, extra juice questions. `/*@data cafe/world*/null` in `Cafe.dc.html` is filled in at build. The cafe quiz bank itself is made from `src/data/quiz` by `tools/cafe_bank.py` |
 | `src/shell/` | app frame: `index.html` (start screen + the one frame all screens open in), `shell.js` (navigation, music, sound), `hl-core.js` (login + sync), `sw.js` (offline), `install.js`, `head.html` (common `<head>` of the five screens; goes in at `<!--@app-->`) |

@@ -1,5 +1,5 @@
 // 폰 크기 전부 × 화면 전부: 가려진 버튼 · 화면 밖 · 잘린 글자 · 작은 버튼 자동 검사 + 그림
-const L=require('/tmp/lib.js'),fs=require('fs');const D=JSON.parse(fs.readFileSync('/tmp/dev.json'));
+const L=require('./lib.js'),fs=require('fs');const D=JSON.parse(fs.readFileSync('/tmp/dev.json'));
 const part=+process.argv[2]||0,N=+process.argv[3]||1,lang=process.env.LG||'ko';
 const S=Object.keys(D).map(k=>k.split('x').map(Number)).filter(([w,h])=>w<h&&w>=300).filter((_,i)=>i%N===part);
 const audit=()=>{const R=[],W=innerWidth,H=innerHeight,vis=e=>{for(let x=e;x&&x!==document;x=x.parentElement){const c=getComputedStyle(x);if(c.visibility==='hidden'||c.display==='none'||+c.opacity<.06)return false}return true};
