@@ -4416,7 +4416,11 @@ function ptRedraw(L){var b=document.getElementById('ptbar');if(b)b.outerHTML=ptB
 function segStart(L,no){var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
   SEG={id:L.id,no:no,s:p.s,e:p.e,w:0,prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);
   if(curPl&&curPlay&&curPlay.id===L.id){try{curPl.setCurrentTime(p.s);curPl.play();}catch(e){}}}
-function segTick(L,t){if(!SEG||SEG.id!==L.id||SEG.fin)return;if(SEG.prev>=0&&t>SEG.prev&&t-SEG.prev<2.5&&t>=SEG.s-1)SEG.w+=t-SEG.prev;SEG.prev=t;
+var PW={id:'',w:{},prev:-1};
+function ptFree(L,t){/* 조각을 고르지 않고 그냥 이어 봐도, 한 조각을 60% 넘게 보면 본 조각으로 */var P=ptOf(L.id);if(!P||!(P.parts||[]).length)return;if(PW.id!==L.id){PW={id:L.id,w:{},prev:-1};}
+  var d=t-PW.prev;PW.prev=t;if(!(d>0&&d<2.5))return;var p=P.parts.filter(function(x){return t>=x.s&&t<x.e;})[0];if(!p)return;PW.w[p.no]=(PW.w[p.no]||0)+d;
+  if(PW.w[p.no]>=(p.e-p.s)*0.6&&ptSeen(L.id).indexOf(p.no)<0){ptMark(L.id,p.no);ptRedraw(L);}}
+function segTick(L,t){if(!SEG||SEG.id!==L.id){try{ptFree(L,t);}catch(e){}return;}if(SEG.fin)return;if(SEG.prev>=0&&t>SEG.prev&&t-SEG.prev<2.5&&t>=SEG.s-1)SEG.w+=t-SEG.prev;SEG.prev=t;
   if(t>=SEG.e-0.4){SEG.fin=true;try{curPl.pause();}catch(e){}if(SEG.w>=(SEG.e-SEG.s)*0.6)ptMark(L.id,SEG.no);ptRedraw(L);segAfter(L);}}
 function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],k=A.indexOf(SEG.p),nx=A[k+1],R=SEG.p.recall,ko=lang==='ko';
   var bkn=SEG.p.book&&PTBN[SEG.p.book]?PTBN[SEG.p.book][ko?0:1]:'';
