@@ -1807,8 +1807,7 @@ html.bmon{overflow:hidden}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* AI 멘트 사전: 한 번에 한 마디, 7초 */
-.ax-txt:not(.first):not(.tuning) #axsay{display:none}
-.ax-txt.tuning .aim{display:none}
+.ax-txt:not(.first) #axsay{display:none}
 .aim{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px}
 .aim-tx{display:flex;flex-direction:column;gap:3px}
 .aim-1{font-size:14px;opacity:.7}
@@ -2330,6 +2329,25 @@ body:has(.gs [data-gs=close]) .axlk-c{left:calc(50% - 130px)}}
 .ax-st3 .tn-mode button::after,.ax-st3 .tn-opt button::after{inset:-3px -3px -2px -3px}
 .ax-st3 .tn-mode button small{display:block;margin:0;text-align:center}
 .ax-tune.in .tn-wrap{gap:12px}}
+
+/* 2026-12-27 율미: 성격 판을 AI 아래로. 왼쪽 = AI + 성격 판, 오른쪽 = 공부 스타일 · 목표 · 하루 양 */
+.tn-low{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.ax-st3 .tn-low .tn-cap{font-size:13.5px;color:#6F6055}.ax-st3 .tn-low:has(.tn-hello) .tn-cap{display:none}
+.ax-st3 .tn-low .tn-pad{width:min(100%,250px);box-sizing:border-box}
+.ax-st3 .tn-low .tn-ax,.ax-st3 .tn-low .tn-hello b,.ax-st3 .tn-low .tn-pvm,.ax-st3 .tn-low .tn-pvm span,.ax-st3 .tn-apply span{color:#3F3129!important}.ax-st3 .tn-low .tn-pvm i{color:#6F6055!important}
+.ax.dark .tn-low .tn-cap{color:#F3EEDC}.ax.dark .tn-low .tn-gx,.ax.dark .tn-low .tn-gy{background:rgba(80,60,50,.12)}
+.ax-st3 .ax-hero>.tn-apply{width:100%;box-sizing:border-box}
+.ax-st3 .ax-tune.in .tn-side>.tn-k:first-of-type{margin-top:6px!important}
+@media (min-width:761px){.ax-st3 .tn-low .tn-pvm{display:block;margin:2px 0 0;padding:0 6px;background:none;width:100%;max-width:330px;box-sizing:border-box;font-size:15px;line-height:1.5;text-align:center;min-height:5.6em}.ax-st3 .tn-low .tn-pvm i{display:block;font-style:normal;margin-bottom:2px}.ax.dark .tn-low .tn-pvm,.ax.dark .tn-low .tn-pvm span,.ax.dark .tn-low .tn-pvm i{color:#F3EEDC!important}}
+@media (min-width:1000px){
+.ax-st3 .ax-hero>.ax-top{justify-content:flex-start;gap:12px;padding:38px 26px 18px;min-height:0}
+.ax-st3 .ax-hero .ax-orbw{width:204px;height:204px;flex:none}.ax-st3 .ax-hero .ax-orb.big{width:188px;height:188px}
+.ax-st3 .ax-hero>.ax-top .ax-txt{width:100%;margin-top:10px}
+.ax-st3 .ax-hero>.tn-apply{grid-column:2}
+.ax-st3 .ax-hero>.ax-tune{grid-row:1}.ax-st3 .ax-hero>.ax-spark{grid-row:1;grid-column:2}
+}
+body:has(.ax-st3) .main{overflow:clip}
+@media (max-width:760px){.ax-txt .aim.ax-say{min-height:178px;box-sizing:border-box;justify-content:center}.ax-st3 .tn-low .tn-pad{width:min(100%,230px)}.ax-st3 .tn-low .tn-pvm{width:100%;box-sizing:border-box;text-align:left}}
 
 /* 하루 목표: 강의 · 교재 · 앱 */
 .dg{list-style:none;margin:6px 0 0;padding:0;max-width:460px}
@@ -2954,19 +2972,25 @@ var TPAL={ai_star:{g:[[127,178,255],[255,150,110]],m0:[[200,205,255],[255,215,18
 function tpal(){return TPAL[myAI().id]||TPAL.ai_star;}
 function tuneMist(x,k){var c=tpal()[k?'m1':'m0'],m=c[0].map(function(v,i){return Math.round(v+(c[1][i]-v)*x);});return 'rgb('+m.join(',')+')';}
 function tuneGlow(x){var c=tpal().g,m=c[0].map(function(v,i){return Math.round(v+(c[1][i]-v)*x);});return 'rgb('+m.join(',')+')';}
-function tuneCard(gl,inner){var x=TUNE.x,y=TUNE.y;
-  return (inner?'<div class="ax-tune in"><p class="tn-ttl"><b>'+lc('내 AI 튜닝','Ajusta tu IA')+'</b><span>'+lc('점을 끌어 성격을 정해요','Mueve el punto')+'</span></p>':'<section class="ax-card ax-glass ax-tune" style="--i:1"><div class="ax-h"><b>'+lc('내 AI 튜닝','Ajusta tu IA')+'</b><span>'+lc('점을 끌어서 성격을 정해요','Arrastra el punto para darle personalidad')+'</span></div>')+
-  '<div class="tn-wrap"><p class="tn-pvm" aria-live="polite"><i>'+lc('이렇게 말해요','Así te hablará')+'</i><span id="tnpvm">'+esc(tuneLine(contLesson().no))+'</span></p><div class="tn-pad" id="tnpad" role="slider" tabindex="0" aria-label="'+lc('성격','Personalidad')+'" aria-valuetext="'+esc(tuneName())+'">'+
+/* 2026-12-27 율미: 성격 판은 AI 바로 아래, 나머지 설정은 오른쪽 → 화면 길이가 짧아져요 */
+function tunePad(){var x=TUNE.x,y=TUNE.y;
+  return '<div class="tn-low"><small class="tn-cap">'+lc('점을 끌어 성격을 정해요','Mueve el punto y elige su personalidad')+'</small>'+
+  '<div class="tn-pad" id="tnpad" role="slider" tabindex="0" aria-label="'+lc('성격','Personalidad')+'" aria-valuetext="'+esc(tuneName())+'">'+
     '<span class="tn-ax tn-t">'+lc('말 길게','Habla más')+'</span><span class="tn-ax tn-b">'+lc('말 짧게','Habla menos')+'</span><span class="tn-ax tn-l">'+lc('차분','Tranquila')+'</span><span class="tn-ax tn-r">'+lc('따뜻','Cálida')+'</span>'+
     '<i class="tn-gx"></i><i class="tn-gy"></i>'+(TFIRST?'<span class="tn-hello" id="tnhi"><i class="tn-hand"></i><b>'+lc('점을 끌어 보세요','Arrastra el punto')+'</b></span>':'')+'<i class="tn-dot" id="tndot" style="left:'+(8+x*84)+'%;top:'+(8+(1-y)*84)+'%"></i></div>'+
+  '<p class="tn-pvm" aria-live="polite"><i>'+lc('이렇게 말해요','Así te hablará')+'</i><span id="tnpvm">'+esc(tuneLine(contLesson().no))+'</span></p></div>';}
+function tuneApplyBar(){return '<div class="tn-apply" id="tnap"'+(tuneDirty()?'':' hidden')+'><span>'+lc('바꾼 설정이 있어요','Tienes cambios sin aplicar')+'</span><button class="lk" data-tnrv="1">'+lc('되돌리기','Deshacer')+'</button><button class="pill" data-tnok="1">'+lc('적용하기','Aplicar')+'</button></div>';}
+function tuneCard(gl,inner){var x=TUNE.x,y=TUNE.y;
+  return (inner?'<div class="ax-tune in"><p class="tn-ttl"><b>'+lc('내 AI 튜닝','Ajusta tu IA')+'</b></p>':'<section class="ax-card ax-glass ax-tune" style="--i:1"><div class="ax-h"><b>'+lc('내 AI 튜닝','Ajusta tu IA')+'</b><span>'+lc('점을 끌어서 성격을 정해요','Arrastra el punto para darle personalidad')+'</span></div>')+
+  '<div class="tn-wrap">'+
   '<div class="tn-side">'+
     '<p class="tn-pv" id="tnpv">“'+esc(tuneLine(contLesson().no))+'”</p>'+
-    '<small class="tn-k">'+lc('공부 스타일','Estilo de estudio')+'</small><div class="tn-mode">'+TST.map(function(s,i){var D=[['지난 강 먼저 복습','Primero repasa la clase anterior'],['수업 순서대로','Sigue el orden de las clases'],['퀴즈 한 판 더','Un quiz extra cada día']][i],G=['↺','→','↗'][i];return '<button data-tnst="'+i+'" aria-pressed="'+(TUNE.st===i)+'"'+(TUNE.st===i?' class="on"':'')+'><i>'+G+'</i><b>'+esc(lang==='ko'?s[0]:s[1])+'</b><small>'+esc(lang==='ko'?D[0]:D[1])+'</small></button>';}).join('')+'</div>'+(gl||'')+'</div></div><div class="tn-apply" id="tnap"'+(tuneDirty()?'':' hidden')+'><span>'+lc('바꾼 설정이 있어요','Tienes cambios sin aplicar')+'</span><button class="lk" data-tnrv="1">'+lc('되돌리기','Deshacer')+'</button><button class="pill" data-tnok="1">'+lc('적용하기','Aplicar')+'</button></div>'+(inner?'</div>':'</section>');}
+    '<small class="tn-k">'+lc('공부 스타일','Estilo de estudio')+'</small><div class="tn-mode">'+TST.map(function(s,i){var D=[['지난 강 먼저 복습','Primero repasa la clase anterior'],['수업 순서대로','Sigue el orden de las clases'],['퀴즈 한 판 더','Un quiz extra cada día']][i],G=['↺','→','↗'][i];return '<button data-tnst="'+i+'" aria-pressed="'+(TUNE.st===i)+'"'+(TUNE.st===i?' class="on"':'')+'><i>'+G+'</i><b>'+esc(lang==='ko'?s[0]:s[1])+'</b><small>'+esc(lang==='ko'?D[0]:D[1])+'</small></button>';}).join('')+'</div>'+(gl||'')+'</div></div>'+(inner?'</div>':'</section>');}
 function tuneLive(){var nm=document.getElementById('tnnm'),pv=document.getElementById('tnpv'),dot=document.getElementById('tndot'),ax=document.querySelector('.ax');if(!dot)return;
   dot.style.left=(8+TUNE.x*84)+'%';dot.style.top=(8+(1-TUNE.y)*84)+'%';
   var n=tuneName()+' · '+TST[TUNE.st][lang==='ko'?0:1];if(nm&&nm.textContent!==n){nm.textContent=n;nm.classList.remove('flip');void nm.offsetWidth;nm.classList.add('flip');}
   var ln=tuneLine(contLesson().no);if(pv)pv.textContent='“'+ln+'”';var pm=document.getElementById('tnpvm');if(pm)pm.textContent=ln;tuneBar();
-  var tt=document.getElementById('axtt');if(tt&&tt.textContent!==tuneName()){tt.textContent=tuneName();tt.classList.remove('flip');void tt.offsetWidth;tt.classList.add('flip');}var sy=document.getElementById('axsay');if(sy&&sy.dataset.tn)sy.textContent=ln;
+  var tt=document.getElementById('axtt');if(tt&&tt.textContent!==tuneName()){tt.textContent=tuneName();tt.classList.remove('flip');void tt.offsetWidth;tt.classList.add('flip');};
   if(ax){ax.style.setProperty('--tg',tuneGlow(TUNE.x));ax.style.setProperty('--tc1',tuneMist(TUNE.x,0));ax.style.setProperty('--tc2',tuneMist(TUNE.x,1));ax.style.setProperty('--tb',(5.5-TUNE.y*3.5).toFixed(2)+'s');}}
 (function(){var drag=false;function at(e){var p=document.getElementById('tnpad');if(!p)return;var r=p.getBoundingClientRect();TUNE.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));TUNE.y=Math.min(1,Math.max(0,1-(e.clientY-r.top)/r.height));tuneLive();}
   document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#tnpad')){drag=true;window.__tnDrag=1;var hi=document.getElementById('tnhi');if(hi)hi.remove();try{e.target.closest('#tnpad').setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();at(e);}});
@@ -3163,13 +3187,13 @@ function vAI(){GLD={};tuneDef();try{if(TFIRST&&!localStorage.getItem('yl-tf')){v
     /* 2026-12-24 율미: AI 코치 정리(카드 3개) + 더 몽환적으로. 코치 한 줄 · 오늘 할 일 · 내 목표 */
     var cl=contLesson(),A=appToday(),aDone=A&&A.it.length?(A.done?A.it.length:0):0,aTot=A&&A.it.length?A.it.length:0;
     var todo=todoList(cl,pk||'mid'),left=todo.filter(function(x){return !x.ok;}).length+(aTot&&!A.done?1:0);
-    var greet=TFIRST?(window.innerWidth>=1000?lc('처음 만났네요! 옆에서 제 성격과 목표를 정해 주세요. 정한 대로 말하고, 앱에서도 똑같이 도와줄게요.','¡Hola, es nuestra primera vez! Aquí al lado elige mi personalidad y tu meta. Hablaré así aquí y también en la app.'):lc('처음 만났네요! 아래에서 제 성격과 목표를 정해 주세요. 정한 대로 말하고, 앱에서도 똑같이 도와줄게요.','¡Hola, es nuestra primera vez! Abajo elige mi personalidad y tu meta. Hablaré así aquí y también en la app.')):left?(sk>1?lc(sk+'일째예요! ',sk+' días seguidos. '):'')+tuneLine(cl.no):lc('오늘 할 일을 다 했어요! 앱에서 재밌게 복습해 볼까요?','¡Terminaste todo por hoy! ¿Repasamos jugando en la app?');
+    var greet=TFIRST?(window.innerWidth>=1000?lc('처음 만났네요! 아래에서 제 성격을, 옆에서 목표를 정해 주세요. 정한 대로 말하고, 앱에서도 똑같이 도와줄게요.','¡Hola, es nuestra primera vez! Elige abajo mi personalidad y al lado tu meta. Hablaré así aquí y también en la app.'):lc('처음 만났네요! 아래에서 제 성격과 목표를 정해 주세요. 정한 대로 말하고, 앱에서도 똑같이 도와줄게요.','¡Hola, es nuestra primera vez! Abajo elige mi personalidad y tu meta. Hablaré así aquí y también en la app.')):left?(sk>1?lc(sk+'일째예요! ',sk+' días seguidos. '):'')+tuneLine(cl.no):lc('오늘 할 일을 다 했어요! 앱에서 재밌게 복습해 볼까요?','¡Terminaste todo por hoy! ¿Repasamos jugando en la app?');
     var nx=cl.video?'<a class="pill ax-go" href="#/lesson/'+cl.id+'">'+lc('시작하기 · ','Empezar · ')+esc(t('lessonN',{n:cl.no}))+'</a>':(cl.pdf&&cl.open?'<button class="pill ax-go" data-pdf="'+esc(cl.pdf)+'">'+lc(cl.no+'강 교재 열기','Abrir material de la clase '+cl.no)+'</button>':'<a class="pill ax-go" href="#/app">'+lc('앱 열기','Abrir la app')+'</a>');
     var own=(S.ai&&S.ai.owned)||['ai_star'];
     var ais=AIS.map(function(x){var has=own.indexOf(x.id)>=0,on=a.id===x.id;return has?'<button class="ax-ai'+(on?' on':'')+'" data-ai="'+x.id+'" aria-pressed="'+on+'" style="--b1:'+x.c1+';--b2:'+x.c2+'"><span>'+aiFace(x,'')+'</span><small>'+esc(x[lang])+'</small></button>':'';}).join('');
     var hero='<section class="ax-hero ax-card ax-glass" style="--i:0"><span class="ax-mist" aria-hidden="true"><i></i><i></i><i></i></span><i class="ax-spark" style="left:18%;top:22%"></i><i class="ax-spark" style="right:16%;top:34%;animation-delay:-1.5s;width:7px;height:7px"></i><i class="ax-spark" style="left:30%;bottom:20%;animation-delay:-2.6s;width:6px;height:6px"></i>'+'<div class="ax-top"><div class="ax-orbw">'+orb('big')+'</div><div class="ax-txt'+(TFIRST?' first':'')+'"><small class="ax-tt" id="axtt">'+esc(tuneName())+'</small><b class="ax-nm3">'+esc(a[lang])+'<small>'+lc('나의 AI 학습 플래너','Tu planificador IA')+'</small></b>'+
       '<p class="ax-say" id="axsay"'+(left?' data-tn="1"':'')+' data-t="'+esc(greet)+'">'+esc(greet)+'</p>'+(TFIRST?'':'<div class="aim ax-say" id="axaim" aria-live="polite"></div>')+
-      '</div></div></section>';
+      '</div>'+tunePad()+'</div></section>';
     /* 2026-12-24 율미: '트레이너 바꾸기'는 맨 위가 아니라 튜닝 칸 아래로 */
     var trs='<div class="ax-trw"><button class="lk ax-trb" data-axtr="1" aria-expanded="'+!!AX.tr+'">'+lc('AI 바꾸기','Cambiar de IA')+' ›</button>'+(AX.tr?'<div class="ax-ais n'+own.length+'">'+ais+'</div>'+(own.length<AIS.length?'<p class="ax-more">'+lc('다른 AI는 앱 상점에서 당근으로 데려올 수 있어요','Puedes traer otras IA desde la tienda de la app con zanahorias')+'</p>':''):'')+'</div>';
     var rows=todo.map(function(x){return '<li class="ax-li'+(x.ok?' ok':'')+'"><span class="ax-ic">'+x.ic+'</span><span><b>'+esc(x.b)+'</b><small>'+esc(x.s)+'</small></span>'+(x.ok?'<i class="ax-ck" aria-label="ok"></i>':x.a)+'</li>';}).join('')+
@@ -3186,7 +3210,7 @@ function vAI(){GLD={};tuneDef();try{if(TFIRST&&!localStorage.getItem('yl-tf')){v
     var gl='<div class="tn-goal"><small class="tn-k">'+lc('학습 목표 · '+lvName(lv)+' 끝내기','Meta de estudio · terminar '+lvName(lv))+'</small>'+(p.past&&!TDG?'<p class="dg-l tn-past">'+lc('새 목표 날짜를 골라 주세요','Elige una nueva fecha para tu meta')+'</p>':'')+'<div class="tn-opt">'+axGoalOpts().map(function(o){var on=gw===o.w;return '<button data-tng="'+o.iso+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'><b>'+(o.lab||lc(o.w+'주',o.w+' sem.'))+'</b><small>'+fmtShort(o.iso)+'</small></button>';}).join('')+'</div>'+
       dgCard()+
       '</div>';
-    h='<div class="ax-st3">'+hero.replace(/<\/section>$/,tuneCard(gl,1)+trs+'<p class="ax-how">'+lc('목표와 진도에 맞춰 미리 만든 학습 규칙으로 오늘 할 일을 추천해요','Te recomienda qué hacer hoy con reglas de estudio ya preparadas, según tu meta y tu avance')+'</p></section>')+'</div>';
+    h='<div class="ax-st3">'+hero.replace(/<\/section>$/,tuneCard(gl,1)+tuneApplyBar()+trs+'<p class="ax-how">'+lc('목표와 진도에 맞춰 미리 만든 학습 규칙으로 오늘 할 일을 추천해요','Te recomienda qué hacer hoy con reglas de estudio ya preparadas, según tu meta y tu avance')+'</p></section>')+'</div>';
   }
   var out='<div class="ax'+(dark?' dark':'')+(AX.anim&&!axReduce()?' in':'')+'" style="'+cssv+';--tg:'+tuneGlow(TUNE.x)+';--tc1:'+tuneMist(TUNE.x,0)+';--tc2:'+tuneMist(TUNE.x,1)+';--tb:'+(5.5-TUNE.y*3.5).toFixed(2)+'s">'+h+'</div>';AX.anim=false;
   if(!isPaid())return shell('ai',bg+aiLock(out));
