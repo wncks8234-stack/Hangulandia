@@ -257,17 +257,17 @@
     const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h;const e=t.content.firstChild;p.appendChild(e);return e};
     const rnd=(a,b)=>a+Math.random()*(b-a),speak=t=>{try{o.say(t)}catch(e){}};
     const mk=o.k,sel=o.id,col={ju1:'#F59B3C',ju2:'#F08A3E',ju3:'#F2788F',ju4:'#F3C94B',ju5:'#9A6BC4'}[o.id]||'#F2A7C0';
-const MUTE=(()=>{try{return localStorage.getItem('yoolmi-sfx')==='0'}catch(e){return false}})();let AC=null;const gac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
-function tn(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03)}
-function nz(c,t0,d,fr,q,v){const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t0)}
-function sfx(k){if(MUTE)return;const c=gac();if(!c)return;const t=c.currentTime+.01,v=.7;try{
+let AC=null,OUT=null;/* 2026-12-27: 앱 셸의 소리 길을 같이 씀 → 효과음 크기 · 끄기가 바로 먹음. 셸이 없을 때만 따로 */const gac=()=>{try{const F=window.__hlFxOut;if(F){const r=F();OUT=r&&r.out;return r&&r.c}if(localStorage.getItem('yoolmi-sfx')==='0')return null;if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();OUT=AC.destination;return AC}catch(e){return null}};
+function tn(c,t0,f0,f1,d,ty,v){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(OUT||c.destination);o.start(t0);o.stop(t0+d+.03)}
+function nz(c,t0,d,fr,q,v){const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*Math.pow(1-k/n,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(OUT||c.destination);s.start(t0)}
+function sfx(k){if(k==='no0'){try{window.parent.__hlSfx&&window.parent.__hlSfx('no')}catch(e){}return}const c=gac();if(!c)return;const t=c.currentTime+.01,v=.7;try{
  if(k==='bell'){tn(c,t,1568,1568,.5,'sine',.2*v);tn(c,t+.13,2093,2093,.7,'sine',.17*v)}
  else if(k==='drop'){tn(c,t,190,70,.16,'sine',.5*v);nz(c,t,.06,900,2,.25*v);tn(c,t+.12,240,120,.08,'sine',.18*v)}
  else if(k==='rip'){nz(c,t,.16,2600,1.2,.45*v);nz(c,t+.05,.12,4200,1.5,.25*v)}
- else if(k==='tik'){tn(c,t,2200,1500,.045,'triangle',.2*v);nz(c,t,.03,3500,5,.25*v)}
+ else if(k==='tik'){tn(c,t,2200,1500,.045,'triangle',.4*v);nz(c,t,.03,3500,5,.4*v)}
  else if(k==='ppok'){tn(c,t,1100,260,.11,'sine',.7*v);nz(c,t,.05,1800,1.5,.4*v);tn(c,t+.03,520,180,.09,'triangle',.2*v)}
- else if(k==='good')[660,880].forEach((f,n)=>tn(c,t+.08+n*.09,f,f,.25,'sine',.18*v));
- else if(k==='open')[523,659,784,1047,1319].forEach((f,n)=>tn(c,t+.08+n*.08,f,f,.4,'triangle',.15*v))}catch(e){}}
+ else if(k==='good')[660,880].forEach((f,n)=>tn(c,t+.08+n*.09,f,f,.25,'sine',.34*v));
+ else if(k==='open')[523,659,784,1047,1319].forEach((f,n)=>tn(c,t+.08+n*.08,f,f,.4,'triangle',.28*v))}catch(e){}}
 
 const G={read:['scan',T('글자','Sílaba'),T('보고 읽기','leer')],choose:['pipe',T('단어','Palabra'),T('뜻에 맞는 단어','significado')],pick:['crane',T('글자','Sílaba'),T('듣고 쓰기','oír y escribir')],dial:['dial',T('글자','Sílaba'),T('모음 바꾸기','cambiar la vocal')],write:['dict',T('단어','Palabra'),T('받아쓰기','dictado')],fix:['swap',mk==='ca'?T('고치기','Corregir'):T('단어','Palabra'),T('바뀐 조각 찾기','pieza cambiada')],order:['train',mk==='ca'?T('순서','Orden'):T('단어','Palabra'),T('차례로 넣기','en orden')]};
 /* ar = 그림 비율, nm · go = 레시피 순서표 */

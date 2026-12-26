@@ -19,32 +19,46 @@ noZoom(document);
   var isOn = function(){ try { return LS.getItem('yoolmi-bgm') !== '0'; } catch(e){ return true; } };
   var ac = null, buf = null, P = null, loading = null;
   /* volume: three steps each for music and effects; music ducks while a Korean voice is speaking */
-  var VOLB = { '1': 0.16, '2': 0.35, '3': 0.6 }, VOLS = { '1': 0.45, '2': 1, '3': 1.7 };
+  var VOLB = { '1': 0.16, '2': 0.35, '3': 0.6 }, VOLS = { '1': 0.45, '2': 1, '3': 1.5 };
   var v100 = function(k){ var n = parseInt(LS.getItem(k), 10); return (n >= 0 && n <= 100) ? n / 100 : -1; };  /* owner 2026-12-13: settings sliders (0-100) win over the old 3 steps */
   var bgmVol = function(){ try { var n = v100('yoolmi-bgm-v100'); if (n >= 0) return 0.7 * Math.pow(n, 1.3); return VOLB[LS.getItem('yoolmi-bgm-vol') || '2'] || 0.35; } catch(e){ return 0.35; } };
-  var sfxVol = function(){ try { var n = v100('yoolmi-sfx-v100'); if (n >= 0) return 2 * Math.pow(n, 1.3); return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
+  var sfxVol = function(){ try { var n = v100('yoolmi-sfx-v100'); if (n >= 0) return n <= 0.58 ? 2 * Math.pow(n, 1.3) : 0.985 + (n - 0.58) * 1.226; /* 2026-12-27: 가장 크게 해도 말소리를 넘지 않게 (예전 2배 → 1.5배) */ return VOLS[LS.getItem('yoolmi-sfx-vol') || '2'] || 1; } catch(e){ return 1; } };
   var duckOn = false, sfxG = null;
   function bgmTarget(){ return Math.max(0.0001, bgmVol() * (duckOn ? 0.28 : 1) * ((SC.cur !== 'main' && SC.P) ? 0 : 1)); }
-  var SC = { cur: 'main', want: 'main', bufs: {}, pos: {}, P: null };
-  function scTarget(){ return Math.max(0.0001, bgmVol() * 0.9 * (duckOn ? 0.28 : 1)); }
+  var SC = { cur: 'main', want: 'main', bufs: {}, pos: {}, P: null, use: [] };
+  /* 2026-12-27: 노래마다 크기가 달라서(-15.3 ~ -18.1 LUFS) 홈 노래(-18.1 LUFS)에 맞춤. 새 노래를 넣으면 ffmpeg ebur128로 재서 10^((-18.1 - 잰 값) / 20)을 적기 */
+  var SCG = { calm: 0.75, explore: 0.776, cafe: 0.785, cafe2: 0.776, cafe3: 0.785, cafe4: 0.724 };
+  function scTarget(){ return Math.max(0.0001, bgmVol() * (SCG[SC.cur] || 0.78) * (duckOn ? 0.28 : 1)); }
   /* 2026-12-27 사장님: 노래가 바뀔 때 뚝 끊김 → 지수 곡선(처음에 확 줄어듦) 대신 둥근 곡선으로 천천히 겹침 */
   function fadeG(g, to, sec){ var t = ac.currentTime, v = Math.max(0.0001, g.value); g.cancelScheduledValues(t); g.setValueAtTime(v, t); for (var i = 1; i <= 14; i++) g.linearRampToValueAtTime(v + (to - v) * (0.5 - 0.5 * Math.cos(Math.PI * i / 14)), t + sec * i / 14); }
   function scRamp(sec){ if (!SC.P || !ac) return; try { fadeG(SC.P.g.gain, scTarget(), sec); } catch(e){} }
   function bgmRamp(sec){ scRamp(sec); if (!P || !ac) return; try { fadeG(P.g.gain, bgmTarget(), sec); } catch(e){} }
   function sfxOut(c){ if (!sfxG) { sfxG = c.createGain(); sfxG.connect(c.destination); } try { sfxG.gain.value = sfxVol(); } catch(e){} return sfxG; }
-  W.__hlDuck = function(on){ on = !!on; if (on === duckOn) return; duckOn = on; bgmRamp(on ? 0.2 : 0.7); };
-  setInterval(function(){ try { var fw = document.getElementById('hl-f'); var sp = !!(W.speechSynthesis && W.speechSynthesis.speaking); try { if (fw && fw.contentWindow && fw.contentWindow.speechSynthesis && fw.contentWindow.speechSynthesis.speaking) sp = true; } catch(e){} W.__hlDuck(sp); } catch(e){} }, 180);
+  /* 말소리가 나는 동안 음악 줄이기. 2026-12-27: 녹음 음성(mp3)일 때는 음악이 그대로였고, 무전기 · 나팔은 줄였다가 0.2초 만에 도로 커지던 것 →
+     모든 화면의 소리 칸(audio)을 지켜보고 '지금 정말 나고 있는지'로만 정함. 끊기거나 실패하거나 화면을 나가도 음악이 꼭 돌아옴 */
+  var VO = [], duckEnd = 0, ttsT = 0;
+  function voiceOn(a){ try { if (a.paused || a.ended || a.muted || a.error || !a.ownerDocument.defaultView) return false; var t = a.currentTime, n = Date.now(); if (t !== a.__hlP) { a.__hlP = t; a.__hlT = n; } return n - a.__hlT < 4000; /* 받다가 멈춘 소리는 4초만 기다림 */ } catch(e){ return false; } }
+  function ttsOn(){ var sp = false; try { sp = !!(W.speechSynthesis && W.speechSynthesis.speaking); } catch(e){} try { var fw = document.getElementById('hl-f'); if (fw.contentWindow.speechSynthesis.speaking) sp = true; } catch(e){} if (!sp) { ttsT = 0; return false; } if (!ttsT) ttsT = Date.now(); return Date.now() - ttsT < 30000; /* 크롬에서 '말하는 중'이 안 풀릴 때 */ }
+  function duckChk(){ var on = false; if (VO.length) { VO = VO.filter(function(a){ try { return !a.paused && !a.ended && !!a.ownerDocument.defaultView; } catch(e){ return false; } }); on = VO.some(voiceOn); } if (!on) on = ttsOn(); var n = Date.now(); if (on) duckEnd = n + 250; else if (duckOn && n < duckEnd) on = true; /* 이어지는 말 사이에 음악이 들썩이지 않게 */ if (on === duckOn) return; duckOn = on; bgmRamp(on ? 0.2 : 0.7); }
+  function voiceIn(a){ if (a.muted) return; a.__hlP = -1; a.__hlT = Date.now(); if (VO.indexOf(a) < 0) VO.push(a); duckChk(); }
+  /* 화면을 나가면 그 화면의 말소리도 멈춤 (w가 없으면 모두) */
+  function voiceHush(w){ VO.forEach(function(a){ try { var v = a.ownerDocument.defaultView; if (!w || v === w || (v && v.parent === w)) a.pause(); } catch(e){} }); duckChk(); }
+  W.__hlDuck = function(){ duckChk(); };
+  setInterval(duckChk, 180);
   function ctx(){ if (!ac) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null; ac = new AC(); } return ac; }
+  /* 아이폰은 전화 · 시리 뒤에 'interrupted'라는 상태가 됨. 'suspended'만 보면 소리가 안 돌아옴 */
+  function wake(c){ try { if (c && c.state !== 'running' && c.state !== 'closed' && !document.hidden) { var q = c.resume(); if (q && q.catch) q.catch(function(){}); } } catch(e){} }
+  /* 앞뒤 빈 소리를 자르고, 되풀이되는 자리에서 '틱' 소리가 나지 않게 끝 12ms · 처음 2ms만 부드럽게 (2026-12-27) */
+  function loopOf(b){ var d = b.getChannelData(0), a = 0, e = d.length - 1, sr = b.sampleRate; while (a < e && Math.abs(d[a]) < 2e-4) a++; while (e > a && Math.abs(d[e]) < 2e-4) e--;
+    var fi = Math.floor(sr * 0.002), fo = Math.floor(sr * 0.012); for (var h = 0; h < b.numberOfChannels; h++) { var x = b.getChannelData(h), i; for (i = 0; i < fi && a + i < e; i++) x[a + i] *= i / fi; for (i = 0; i < fo && e - i > a; i++) x[e - i] *= Math.sin(Math.PI / 2 * i / fo); }
+    return { buf: b, ls: a / sr, le: (e + 1) / sr }; }
   function load(){
     if (buf) return Promise.resolve(buf);
     if (loading) return loading;
     var c = ctx(); if (!c) return Promise.reject(new Error('noac'));
     var dec = function(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error('bgm ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ try { var pp = c.decodeAudioData(ab, res, rej); if (pp && pp.catch) pp.catch(function(){}); } catch(e){ rej(e); } }); }); };
     loading = dec('_blob/9643e4b47ae01f47f7c319f90a132140').catch(function(){ return dec('_blob/ede1f2e7ee57eb032bc4442f70d0a180'); }).then(function(b){
-      var d = b.getChannelData(0), a = 0, e = d.length - 1;
-      while (a < e && Math.abs(d[a]) < 2e-4) a++;
-      while (e > a && Math.abs(d[e]) < 2e-4) e--;
-      buf = { buf: b, ls: a / b.sampleRate, le: (e + 1) / b.sampleRate }; return buf;
+      buf = loopOf(b); return buf;
     });
     loading.catch(function(){ loading = null; });
     return loading;
@@ -56,7 +70,7 @@ noZoom(document);
     if (!isOn()) return;
     if (ov || (ari && !ari.paused)) return;
     var c = ctx(); if (!c) return;
-    try { if (c.state === 'suspended') c.resume(); } catch(e){}
+    wake(c);
     if (P || start._busy) return;
     start._busy = true;
     load().then(function(lp){
@@ -79,14 +93,16 @@ noZoom(document);
     try { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.5); s.stop(ac.currentTime + 0.55); } catch(e){ try { s.stop(); } catch(e2){} }
   }
   /* ---- scene music: a second loop that replaces the main track inside a game (quiz farm / cafe = calm, word explore = explore) ---- */
-  function scLoad(n){ if (SC.bufs[n]) return Promise.resolve(SC.bufs[n]); var c = ctx(); if (!c) return Promise.reject(new Error('noac')); return fetch('media/bgm-' + n + '.m4a').then(function(r){ if (!r.ok) throw new Error('scene ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ try { var pp = c.decodeAudioData(ab, res, rej); if (pp && pp.catch) pp.catch(function(){}); } catch(e){ rej(e); } }); }).then(function(b){ var d = b.getChannelData(0), a = 0, e = d.length - 1; while (a < e && Math.abs(d[a]) < 2e-4) a++; while (e > a && Math.abs(d[e]) < 2e-4) e--; SC.bufs[n] = { buf: b, ls: a / b.sampleRate, le: (e + 1) / b.sampleRate }; return SC.bufs[n]; }); }
+  function scLoad(n){ if (SC.bufs[n]) { scKeep(n); return Promise.resolve(SC.bufs[n]); } var c = ctx(); if (!c) return Promise.reject(new Error('noac')); return fetch('media/bgm-' + n + '.m4a').then(function(r){ if (!r.ok) throw new Error('scene ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ try { var pp = c.decodeAudioData(ab, res, rej); if (pp && pp.catch) pp.catch(function(){}); } catch(e){ rej(e); } }); }).then(function(b){ SC.bufs[n] = loopOf(b); scKeep(n); return SC.bufs[n]; }); }
+  /* 풀어 놓은 노래는 한 곡에 40~55MB. 카페 노래를 다 들으면 300MB가 되어 폰이 앱을 꺼 버릴 수 있어서 마지막 두 곡만 둠 (2026-12-27) */
+  function scKeep(n){ var i = SC.use.indexOf(n); if (i >= 0) SC.use.splice(i, 1); SC.use.push(n); while (SC.use.length > 2) delete SC.bufs[SC.use.shift()]; }
   function scStop(sec){ if (!SC.P) return; sec = sec || 0.8; var s = SC.P.src, g = SC.P.g; try { SC.pos[SC.P.n] = (ac.currentTime - SC.P.t0) % SC.P.L; /* 다시 오면 듣던 곳부터 */ } catch(e){} SC.P = null; try { fadeG(g.gain, 0.0001, sec); s.stop(ac.currentTime + sec + 0.1); } catch(e){ try { s.stop(); } catch(e2){} } }
   function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || (SC.P && SC.P.n === n) || !isOn()) return; scStop(2.4); var g = c.createGain(), at = SC.pos[n] || 0; g.gain.value = 0.0001; g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls + at); SC.P = { src: s, g: g, n: n, t0: c.currentTime - at, L: lp.le - lp.ls }; bgmRamp(2.4); /* 12/22 사장님: 새 곡이 준비된 뒤에 지금 곡과 겹치며 바뀜 (빈 틈 없음) */ }).catch(function(){ if (SC.cur === n) { SC.cur = SC.want = 'main'; scStop(1.6); bgmRamp(1.6); } }); }
   /* 2026-12-27 사장님: 미션은 비법책이 아니라 강의 영상을 보면 체크. 그 책에 이어진 강의 조각을 다 봤으면 챕터 진도(yoolmi-book-*)를 채움. 영상이 아직 없는 챕터만 비법책으로 대신 */
   W.__hlPartMark = function(){ try { var C = JSON.parse(LS.getItem('yoolmi-lparts') || 'null'); if (!C || !Array.isArray(C.d)) return 0; var my = JSON.parse(LS.getItem('yoolmi-lpart') || '{}') || {}, n = 0; C.d.forEach(function(L){ if (!L.ready || !L.open) return; var by = {}; (L.parts || []).forEach(function(p){ if (!p.book) return; var ok = L.done || (L.seen || []).indexOf(p.no) >= 0 || (my[L.lesson] || []).indexOf(p.no) >= 0; by[p.book] = (by[p.book] !== false) && ok; }); for (var k in by) if (by[k] && LS.getItem('yoolmi-book-' + k) !== '1') { LS.setItem('yoolmi-book-' + k, '1'); LS.setItem('yoolmi-lpck', ((LS.getItem('yoolmi-lpck') || '') + ',' + k).replace(/^,/, '')); n++; } }); return n; } catch(e){ return 0; } };
   setInterval(function(){ var s = (LS.getItem('yoolmi-lparts') || '').length + '|' + (LS.getItem('yoolmi-lparts') || '').slice(0, 24) + (LS.getItem('yoolmi-lpart') || ''); if (s !== W.__hlPmS) { W.__hlPmS = s; W.__hlPartMark(); } }, 1500);
   W.__hlScene = function(n){ n = (n === 'calm' || n === 'explore' || /^cafe[234]?$/.test(n)) ? n : 'main'; if (n === SC.want) return; SC.want = n; clearTimeout(SC.tm); /* 화면을 빠르게 지나갈 때는 바꾸지 않고, 머문 화면의 노래로 */ SC.tm = setTimeout(function(){ if (n === SC.cur) return; SC.cur = n; if (n === 'main') { scStop(2.4); bgmRamp(2.4); } else scPlay(n); }, 450); };
-  function gesture(){ var c = ctx(); try { if (c && c.state === 'suspended') c.resume(); } catch(e){} if (isOn() && !P && !(ari && !ari.paused) && !ov) { if (!buf && document.getElementById('hl-sp')) { if (!gesture._w) { gesture._w = setInterval(function(){ if (buf || !document.getElementById('hl-sp')) { clearInterval(gesture._w); gesture._w = null; if (isOn() && !P && !ov) start(); } }, 250); } try { load(); } catch(e){} return; } start(); } }
+  function gesture(){ var c = ctx(); wake(c); if (isOn() && !P && !(ari && !ari.paused) && !ov) { if (!buf && document.getElementById('hl-sp')) { if (!gesture._w) { gesture._w = setInterval(function(){ if (buf || !document.getElementById('hl-sp')) { clearInterval(gesture._w); gesture._w = null; if (isOn() && !P && !ov) start(); } }, 250); } try { load(); } catch(e){} return; } start(); } }
 
   /* ---- intro video (full screen) + Arirang that keeps going after the video ---- */
   var ari = null, ariG = null, ariSrc = null;
@@ -98,7 +114,7 @@ noZoom(document);
       try { if (c) { ariSrc = c.createMediaElementSource(ari); ariG = c.createGain(); ariSrc.connect(ariG); ariG.connect(c.destination); } } catch(e){ ariSrc = null; ariG = null; }
       ari.addEventListener('ended', function(){ if (isOn()) start(); });
     }
-    try { if (c && c.state === 'suspended') c.resume(); } catch(e){}
+    wake(c);
     if (ariG && c) { ariG.gain.cancelScheduledValues(c.currentTime); ariG.gain.setValueAtTime(0.9, c.currentTime); } else { ari.volume = 0.9; }
     try { ari.currentTime = at || 0; } catch(e){}
     var pr = ari.play(); if (pr && pr.catch) pr.catch(function(){});
@@ -226,22 +242,25 @@ noZoom(document);
   } catch(e){}
   W.__hlBgm = { start: start, stop: stop, gesture: gesture, isOn: isOn, playing: function(){ return !!P || !!(ari && !ari.paused); } };
   W.addEventListener('pagehide', function(){ save(!!P); });
-  document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else if (isOn()) { ac.resume(); if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
+  document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); voiceHush(); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else { wake(ac); /* 음악을 껐어도 효과음은 나야 함 */ if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
   W.addEventListener('storage', function(e){ if (e && e.key === 'yoolmi-bgm') { if (e.newValue === '0') { stop(); scStop(); } else { start(); if (SC.cur !== 'main') scPlay(SC.cur); } } if (e && (e.key === 'yoolmi-bgm-vol' || e.key === 'yoolmi-bgm-v100')) bgmRamp(0.3); });
   W.__hlVol = function(){ bgmRamp(0.3); };
   document.addEventListener('pointerdown', gesture);
+  /* 아이폰 사파리는 pointerdown을 '누름'으로 쳐 주지 않을 때가 있어서 손을 뗄 때도 소리를 깨움 */
+  var UNL = ['pointerup', 'touchend', 'click', 'keydown'], unlock = function(){ if (!ac || ac.state !== 'running' || (isOn() && !P)) gesture(); };
+  UNL.forEach(function(n){ document.addEventListener(n, unlock, { capture: true, passive: true }); });
   /* tap sound (synthesised "tok" droplet), follows the music switch */
   var sfxOn = function(){ try { return LS.getItem('yoolmi-sfx') !== '0'; } catch(e){ return true; } };
   var tapBuf = null, tapLast = 0;
   function tapMake(c){ var sr = c.sampleRate, d = 0.09, n = Math.floor(sr * (d + 0.03)), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), ph = 0, pk = 0;
     for (var i = 0; i < n; i++) { var t = i / sr; if (t < d) { var f = 1100 + (520 - 1100) * Math.pow(t / d, 0.6); ph += 2 * Math.PI * f / sr; x[i] = Math.sin(ph) * Math.min(1, t / 0.002) * Math.exp(-t / 0.022); } else x[i] = 0; if (Math.abs(x[i]) > pk) pk = Math.abs(x[i]); }
-    for (var j = 0; j < n; j++) x[j] = x[j] / pk * 0.45; return b; }
+    for (var j = 0; j < n; j++) x[j] = x[j] / pk * 0.34; return b; }
   function tap(ev){
     try {
       if (!sfxOn()) return; var el = ev.target && ev.target.closest ? ev.target.closest('button,a[href],[role=button],[role=tab],[role=radio],[role=switch],summary') : null;
       if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || el.closest('[data-nosfx]')) return;
       var now = Date.now(); if (now - tapLast < 45) return; tapLast = now;
-      var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} }
+      var c = ctx(); if (!c) return; wake(c);
       if (!tapBuf) tapBuf = tapMake(c); var s = c.createBufferSource(); s.buffer = tapBuf; s.connect(sfxOut(c)); s.start();
     } catch(e){}
   }
@@ -252,14 +271,14 @@ noZoom(document);
     if (k === 'ok') { var NT = [[0, 783.99, .12], [.1, 1046.5, .12], [.2, 1318.5, .25]];
       for (i = 0; i < n; i++) { t = i / sr; var v = 0; for (var q = 0; q < 3; q++) { var u = t - NT[q][0]; if (u < 0) continue; var f = NT[q][1], e = Math.min(1, u / 0.003) * Math.exp(-u / NT[q][2]); v += e * (Math.sin(2 * Math.PI * f * u) + 0.3 * Math.sin(2 * Math.PI * f * 4 * u) + 0.12 * Math.sin(2 * Math.PI * f * 2.76 * u)); } x[i] = v; }
     } else { var ph = 0; for (i = 0; i < n; i++) { t = i / sr; var f2 = 420 - 170 * Math.min(1, t / 0.32); ph += 2 * Math.PI * f2 / sr; x[i] = t < 0.32 ? Math.sin(ph) * Math.min(1, t / 0.01) * Math.exp(-t / 0.14) * (1 + 0.25 * Math.sin(2 * Math.PI * 14 * t)) : 0; } }
-    for (i = 0; i < n; i++) if (Math.abs(x[i]) > pk) pk = Math.abs(x[i]); for (i = 0; i < n; i++) x[i] = x[i] / pk * 0.5; return b; }
+    for (i = 0; i < n; i++) if (Math.abs(x[i]) > pk) pk = Math.abs(x[i]); for (i = 0; i < n; i++) x[i] = x[i] / pk * (k === 'ok' ? 0.31 : 0.27); return b; }
   /* extra sounds: win = finish fanfare, coin = carrot gained, pop = card found, swish = entering a place */
-  function fxMake2(c, k){ var sr = c.sampleRate, d = { win: 1.5, coin: 0.36, pop: 0.16, swish: 0.34, paper: 0.95, land: 0.5, clack: 0.22, flow: 1.0, ding: 0.6, scan: 1.1 }[k], n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), pk = 0, i, t, ph = 0, lp = 0, pk2 = 0;
+  function fxMake2(c, k){ var sr = c.sampleRate, d = { win: 1.5, coin: 0.36, pop: 0.16, swish: 0.34, paper: 0.95, land: 0.5, clack: 0.22, flow: 1.0, ding: 0.6, scan: 1.1 }[k], n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0), pk = 0, i, t, ph = 0, lp = 0, pk2 = 0, pp = 0;
     var NT = k === 'win' ? [[0, 523.25, .16], [.12, 659.25, .16], [.24, 783.99, .16], [.38, 1046.5, .5], [.38, 1318.5, .5]] : [[0, 1975.5, .05], [.07, 2637, .14]];
     for (i = 0; i < n; i++) { t = i / sr; var v = 0;
       if (k === 'win' || k === 'coin') { for (var q = 0; q < NT.length; q++) { var u = t - NT[q][0]; if (u < 0) continue; var f = NT[q][1], e = Math.min(1, u / 0.003) * Math.exp(-u / NT[q][2]); v += e * (Math.sin(2 * Math.PI * f * u) + (k === 'win' ? 0.3 * Math.sin(2 * Math.PI * f * 4 * u) + 0.12 * Math.sin(2 * Math.PI * f * 2.76 * u) : 0.2 * Math.sin(2 * Math.PI * f * 2 * u))); } }
       else if (k === 'pop') { var f2 = 480 + 520 * Math.pow(Math.min(1, t / 0.1), 0.7); ph += 2 * Math.PI * f2 / sr; v = Math.sin(ph) * Math.min(1, t / 0.004) * Math.exp(-t / 0.045); }
-      else if (k === 'paper') { /* page turn made from noise: soft rustle with small crackles, then a low flap as the page lands */ var w0 = Math.random() * 2 - 1; lp += 0.08 * (w0 - lp); var hp = w0 - lp; var e1 = t < 0.62 ? Math.pow(Math.sin(Math.PI * t / 0.62), 2) : 0; if (Math.random() < 0.006 * e1) pk2 = 1; pk2 *= 0.93; var e2 = t > 0.55 ? Math.exp(-(t - 0.55) / 0.07) * Math.min(1, (t - 0.55) / 0.01) : 0; ph += 0.05 * (w0 - ph); v = hp * e1 * 0.55 + (Math.random() * 2 - 1) * pk2 * 0.5 * e1 + ph * e2 * 3.2; }
+      else if (k === 'paper') { /* page turn made from noise: soft rustle with small crackles, then a low flap as the page lands */ var w0 = Math.random() * 2 - 1; lp += 0.08 * (w0 - lp); var hp = w0 - lp; hp = pp = pp + 0.34 * (hp - pp); /* 쉭 하는 높은 소리를 깎아 종이 소리만 */ var e1 = t < 0.62 ? Math.pow(Math.sin(Math.PI * t / 0.62), 2) : 0; if (Math.random() < 0.006 * e1) pk2 = 1; pk2 *= 0.93; var e2 = t > 0.55 ? Math.exp(-(t - 0.55) / 0.07) * Math.min(1, (t - 0.55) / 0.01) : 0; ph += 0.05 * (w0 - ph); v = hp * e1 * 0.55 + (Math.random() * 2 - 1) * pk2 * 0.5 * e1 + ph * e2 * 3.2; }
       else if (k === 'land') { /* machine settles: low hum that drops in pitch + soft thump */ var f3 = 150 - 60 * Math.min(1, t / 0.35); ph += 2 * Math.PI * f3 / sr; var w1 = Math.random() * 2 - 1; lp += 0.02 * (w1 - lp); v = (Math.sin(ph) + 0.35 * Math.sin(2 * ph)) * Math.min(1, t / 0.03) * Math.exp(-t / 0.16) + lp * 6 * Math.exp(-t / 0.05); }
       else if (k === 'clack') { /* two quick plastic clicks: snap into place */ var c1 = t, c2 = t - 0.055, z = 0; [c1, c2].forEach(function(u, j){ if (u >= 0) { z += (Math.random() * 2 - 1) * Math.exp(-u / 0.004) * (j ? 1 : 0.6) + Math.sin(2 * Math.PI * (j ? 1850 : 1400) * u) * Math.exp(-u / 0.018) * (j ? 0.9 : 0.5); } }); v = z; }
       else if (k === 'flow') { /* liquid running through the hose: filtered noise with small bubbles */ var w2 = Math.random() * 2 - 1; lp += 0.06 * (w2 - lp); var env = Math.min(1, t / 0.12) * Math.min(1, (d - t) / 0.25); if (Math.random() < 0.0025) pk2 = 1; pk2 *= 0.995; var bf = 500 + 900 * (1 - pk2); ph += 2 * Math.PI * bf / sr; v = lp * env * 2.2 + Math.sin(ph) * pk2 * 0.35 * env; }
@@ -267,7 +286,7 @@ noZoom(document);
       else if (k === 'scan') { /* hologram appears: rising shimmer */ var f4 = 600 + 700 * Math.min(1, t / 0.9); ph += 2 * Math.PI * f4 / sr; var trem = 0.6 + 0.4 * Math.sin(2 * Math.PI * 18 * t); v = (Math.sin(ph) + 0.5 * Math.sin(1.5 * ph) + 0.25 * Math.sin(3.01 * ph)) * trem * Math.min(1, t / 0.15) * Math.min(1, (d - t) / 0.3); }
       else { var w = Math.random() * 2 - 1; var a = 0.04 + 0.3 * Math.sin(Math.PI * Math.min(1, t / d)); lp += a * (w - lp); v = lp * Math.pow(Math.sin(Math.PI * Math.min(1, t / d)), 1.5); }
       x[i] = v; if (Math.abs(v) > pk) pk = Math.abs(v); }
-    var lv = { win: 0.5, coin: 0.32, pop: 0.38, swish: 0.3, paper: 0.34, land: 0.34, clack: 0.36, flow: 0.16, ding: 0.26, scan: 0.13 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
+    var lv = { win: 0.34, coin: 0.21, pop: 0.34, swish: 0.24, paper: 0.26, land: 0.32, clack: 0.36, flow: 0.18, ding: 0.19, scan: 0.13 }[k]; /* 2026-12-27: 말소리 > 효과음 > 음악이 되게 다시 맞춤 */ for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
 
   /* cafe sounds (12/21 owner): bell = door bell when a guest comes in, clink = cup set on the table, till = register "cha-ching" when paying,
      pour = short pour while Tosuni makes a drink, combo = rising sparkle, crank = gacha handle turns, drop = capsule rolls out, tada = happy news (hire, expand) */
@@ -284,8 +303,22 @@ noZoom(document);
       else if (k === 'tada') { /* happy news: C-E-G then a soft high chord */ [[0, 523.25, .14], [0.11, 659.25, .14], [0.22, 783.99, .16], [0.36, 1046.5, .55], [0.36, 1318.5, .55], [0.36, 1568, .55]].forEach(function(q){ var u = t - q[0]; if (u >= 0) v += Math.min(1, u / 0.004) * Math.exp(-u / q[2]) * (Math.sin(2 * Math.PI * q[1] * u) + 0.25 * Math.sin(2 * Math.PI * q[1] * 2 * u)); }); }
       else if (k === 'chirp') { /* guest says hello: tiny two-note voice */ var f5 = t < 0.1 ? 880 + 300 * (t / 0.1) : 1320 - 200 * ((t - 0.1) / 0.15); ph += 2 * Math.PI * f5 / sr; v = Math.sin(ph) * Math.min(1, t / 0.01) * (t < 0.1 ? 1 : Math.exp(-(t - 0.1) / 0.06)) * (t > 0.09 && t < 0.11 ? 0.3 : 1); }
       x[i] = v; if (Math.abs(v) > pk) pk = Math.abs(v); }
-    var lv = { bell: 0.22, clink: 0.3, till: 0.3, pour: 0.14, combo: 0.26, crank: 0.3, drop: 0.32, tada: 0.36, chirp: 0.14 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
-  W.__hlSfx = function(k){ try { if (!sfxOn()) return; var c = ctx(); if (!c) return; if (c.state === 'suspended') { try { c.resume(); } catch(e){} } var ex3 = /^(bell|clink|till|pour|combo|crank|drop|tada|chirp)$/.test(k), ex = ex3 || /^(win|coin|pop|swish|paper|land|clack|flow|ding|scan)$/.test(k); if (!ex) k = k === 'ok' ? 'ok' : 'no'; if (!fxBuf[k]) fxBuf[k] = ex3 ? fxMake3(c, k) : ex ? fxMake2(c, k) : fxMake(c, k); var s = c.createBufferSource(); s.buffer = fxBuf[k]; s.connect(sfxOut(c)); s.start(c.currentTime + 0.03); } catch(e){} };
+    var lv = { bell: 0.22, clink: 0.28, till: 0.24, pour: 0.18, combo: 0.23, crank: 0.34, drop: 0.32, tada: 0.32, chirp: 0.14 }[k]; for (i = 0; i < n; i++) x[i] = x[i] / (pk || 1) * lv; return b; }
+  /* 이름이 다른 옛 부르기. 2026-12-27: 'tap'을 부르면 틀렸을 때 소리가 나던 것 고침. 모르는 이름은 아무 소리도 안 냄 */
+  var FXN = /^(ok|no|win|coin|pop|swish|paper|land|clack|flow|ding|scan|bell|clink|till|pour|combo|crank|drop|tada|chirp)$/, fxAt = {}, fxN = 0;
+  W.__hlSfx = function(k){ try { if (!sfxOn() || document.hidden) return; if (k === 'tap') { if (Date.now() - tapLast < 400) return; /* 누를 때 이미 났음 */ tapLast = Date.now(); } if (k === 'magic') k = 'combo'; if (k !== 'tap' && !FXN.test(k)) return;
+      var now = Date.now(); if (now - (fxAt[k] || 0) < 70 || fxN >= 6) return; fxAt[k] = now; /* 빨리 눌러도 겹겹이 쌓이지 않게 */ var c = ctx(); if (!c) return; wake(c);
+      var b = k === 'tap' ? (tapBuf || (tapBuf = tapMake(c))) : fxBuf[k] || (fxBuf[k] = /^(ok|no)$/.test(k) ? fxMake(c, k) : /^(bell|clink|till|pour|combo|crank|drop|tada|chirp)$/.test(k) ? fxMake3(c, k) : fxMake2(c, k));
+      var s = c.createBufferSource(); s.buffer = b; s.connect(sfxOut(c)); s.start(c.currentTime + 0.03); fxN++; var dn = false, end = function(){ if (!dn) { dn = true; fxN--; } }; s.onended = end; setTimeout(end, b.duration * 1000 + 400); } catch(e){} };
+  /* 텃밭 · 연구소 · 뽑기 · 연필처럼 소리를 스스로 만드는 화면도 여기 것 하나를 같이 씀 → 크기 · 끄기 설정이 바로 먹고, AudioContext가 늘어나지 않음 */
+  W.__hlFxOut = function(){ if (!sfxOn() || document.hidden) return null; var c = ctx(); if (!c) return null; wake(c); return { c: c, out: sfxOut(c) }; };
+  /* 화면마다: 말소리 지켜보기 + 손 뗄 때 깨우기. 화면 안의 화면(다이어리)도 */
+  function audWire(w, inner){ try { if (!w || w.__hlAudW || !w.HTMLMediaElement) return; w.__hlAudW = 1; var d = w.document, mp = w.HTMLMediaElement.prototype, op = mp.play;
+      mp.play = function(){ var r = op.apply(this, arguments); try { if (this.tagName === 'AUDIO') voiceIn(this); } catch(e){} return r; };
+      w.__hlFxOut = W.__hlFxOut; if (!w.__hlSfx) w.__hlSfx = W.__hlSfx; if (!w.__hlTap) w.__hlTap = W.__hlTap;
+      UNL.forEach(function(n){ d.addEventListener(n, unlock, { capture: true, passive: true }); }); if (inner) d.addEventListener('pointerdown', tap, true);
+      var nest = function(fr){ try { if (fr.contentWindow.location.href !== 'about:blank' && fr.contentDocument.readyState === 'complete') audWire(fr.contentWindow, true); } catch(e){} };
+      d.addEventListener('load', function(e){ if (e.target && e.target.tagName === 'IFRAME') nest(e.target); }, true); [].forEach.call(d.querySelectorAll('iframe'), nest); } catch(e){} }
   document.addEventListener('pointerdown', tap, true);
   /* warm up the decode early so the first screen starts quickly */
   /* but never while the loading screen animates: decoding the music blocks the page for a moment */
@@ -384,7 +417,7 @@ noZoom(document);
   function setHidden(fr, on){ try { var d = fr.contentDocument, w = fr.contentWindow; if (!d) return;
       Object.defineProperty(d, 'hidden', { configurable: true, get: function(){ return on || document.hidden; } }); /* 2026-12-26: 화면을 한 번 옮긴 뒤에는 앱을 가려도(전화 · 다른 앱) 화면이 '보이는 중'으로 알던 것 */
       Object.defineProperty(d, 'visibilityState', { configurable: true, get: function(){ return on || document.hidden ? 'hidden' : 'visible'; } });
-      if (on) { try { w.dispatchEvent(new w.PageTransitionEvent('pagehide', { persisted: true })); } catch(e){} try { w.speechSynthesis && w.speechSynthesis.cancel(); } catch(e){} try { [].forEach.call(d.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
+      if (on) { voiceHush(w); try { w.dispatchEvent(new w.PageTransitionEvent('pagehide', { persisted: true })); } catch(e){} try { w.speechSynthesis && w.speechSynthesis.cancel(); } catch(e){} try { [].forEach.call(d.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
       d.dispatchEvent(new w.Event('visibilitychange'));
       if (!on) { try { w.dispatchEvent(new w.PageTransitionEvent('pageshow', { persisted: true })); } catch(e){} try { w.dispatchEvent(new w.Event('focus')); } catch(e){} }
     } catch(e){} }
@@ -408,7 +441,7 @@ noZoom(document);
     var g = o.firstChild, far = w + pad * 2, t0 = Date.now(), IN = 420, OUT = 480; g.animate([{ transform: 'translateX(' + (-far * dir) + 'px)' }, { transform: 'none' }], { duration: IN, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'both' });
     return { el: o, covered: function(f){ setTimeout(f, Math.max(0, IN + 10 - (Date.now() - t0))); }, open: function(){ o.style.clipPath = 'path("M0 0H' + w + 'V' + top + 'H0Z")'; g.animate([{ transform: 'none' }, { transform: 'translateX(' + far * dir + 'px)' }], { duration: OUT, easing: 'cubic-bezier(.6,0,.75,.95)', fill: 'both' }).onfinish = function(){ o.remove(); }; setTimeout(function(){ o.remove(); }, OUT + 200); }, kill: function(){ o.remove(); } }; }
   function swapTo(fr){ var cur = F(); if (fr !== cur) trStop(); var fromK = cur && cur.__key || '', dotX = null; try { var hb = trNav(cur), ha = hb && hb.querySelector('a[href^="Main"]'), hr = ha && ha.getBoundingClientRect(); if (hr && hr.width) dotX = [hr.left + hr.width / 2, hr.top + hr.height / 2]; } catch(e){} if (fr === cur) { afterShow(fr); return; }
-    /* owner 2026-12-10: 새 화면이 준비될 때까지 지금 화면을 그대로 두고, 그 위로 새 화면을 페이드인 (빈 화면 깜빡임 없음) */ [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== cur && x !== fr && x.style.display !== 'none' && (x.id === 'hl-f' || x.hasAttribute('data-hl-frame'))) { x.style.display = 'none'; x.style.zIndex = ''; } }); /* owner 2026-12-10: 단어 탐험(퀴즈 화면)은 나갈 때 스스로 마을 화면으로 바뀌어서 겹쳐 보이면 이상함 → 퀴즈에서 나갈 때는 바로 숨김 */ if (0 && cur && /^Quiz/.test(cur.__key || '')) { /* 2026-12-26: 바로 숨기면 새 화면이 준비되는 0.2~0.5초 동안 빈 베이지 화면이 보여서, 다른 화면처럼 그대로 두고 겹쳐 넘김 */ cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; cur.style.zIndex = ''; setHidden(cur, true); cur = null; } if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.zIndex = ''; try { var cw = cur.contentWindow; cw.speechSynthesis && cw.speechSynthesis.cancel(); [].forEach.call(cur.contentDocument.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
+    /* owner 2026-12-10: 새 화면이 준비될 때까지 지금 화면을 그대로 두고, 그 위로 새 화면을 페이드인 (빈 화면 깜빡임 없음) */ [].forEach.call(document.querySelectorAll('iframe'), function(x){ if (x !== cur && x !== fr && x.style.display !== 'none' && (x.id === 'hl-f' || x.hasAttribute('data-hl-frame'))) { x.style.display = 'none'; x.style.zIndex = ''; } }); /* owner 2026-12-10: 단어 탐험(퀴즈 화면)은 나갈 때 스스로 마을 화면으로 바뀌어서 겹쳐 보이면 이상함 → 퀴즈에서 나갈 때는 바로 숨김 */ if (0 && cur && /^Quiz/.test(cur.__key || '')) { /* 2026-12-26: 바로 숨기면 새 화면이 준비되는 0.2~0.5초 동안 빈 베이지 화면이 보여서, 다른 화면처럼 그대로 두고 겹쳐 넘김 */ cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.display = 'none'; cur.style.zIndex = ''; setHidden(cur, true); cur = null; } if (cur) { cur.removeAttribute('id'); cur.setAttribute('data-hl-frame', '1'); cur.style.zIndex = ''; try { var cw = cur.contentWindow; voiceHush(cw); cw.speechSynthesis && cw.speechSynthesis.cancel(); [].forEach.call(cur.contentDocument.querySelectorAll('audio,video'), function(m){ try { m.pause(); } catch(x){} }); } catch(e){} }
     fr.id = 'hl-f'; /* owner 2026-12-10: 화면 전환 때 새 화면이 자리 잡은 뒤 부드럽게 나타나기 (맵 위치 튐·단어 탐험 버퍼링·홈 AI 버벅임 가림) */ clearTimeout(fr.__fadeT); fr.style.transition = 'none'; fr.style.opacity = '0'; fr.style.display = 'block'; try { var fw = fr.contentWindow; fw.dispatchEvent(new fw.Event('resize')); } catch(e){} setHidden(fr, false); afterShow(fr); var fk = fr.__key || ''; fr.style.zIndex = '3';
     if (cur) cur.__hlLeave = Date.now() + 3000;
     if (fk === 'misc') { try { W.__hlCafeRot && W.__hlCafeRot(); } catch(e){} } /* 카페는 보이기 전에 먼저 가로로 돌려 둠 */
@@ -426,7 +459,7 @@ noZoom(document);
       fr.style.transition = 'opacity .22s ease'; fr.style.opacity = '1'; if (Date.now() - hlBackAnim < 1500) { hlBackAnim = 0; try { fr.animate([{ transform: 'translateX(-28%)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); if (cur) cur.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(30%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function(){ try { this.cancel(); } catch(e){} }; } catch(e){} } setTimeout(function(){ if (cur && cur !== F()) { cur.style.display = 'none'; setHidden(cur, true); } if (F() === fr) fr.style.zIndex = ''; }, 240); };
     if (/Mapa/.test(fk)) { /* owner 2026-12-10: 맵은 현재 챕터로 자리 잡은 뒤에만 보여 주기 (시간 대신 맵이 알려 줄 때까지 기다림) */ var t0 = Date.now(); try { fw.__mpReady = false; } catch(e){} var poll = function(){ if (F() !== fr) return; var w2 = null; try { w2 = fr.contentWindow; } catch(e){} var el = Date.now() - t0; if ((w2 && w2.__mpReady && el >= 120) || (w2 && !w2.__mpBusy && !w2.__mpReady && el >= 350) || el >= 2500) { fin(); return; } fr.__fadeT = setTimeout(poll, 40); }; fr.__fadeT = setTimeout(poll, 40); }
     else fr.__fadeT = setTimeout(fin, /Main/.test(fk) ? 380 : 160); }
-  function afterShow(fr){ try { var ws = 'main'; try { ws = (fr.contentWindow && fr.contentWindow.__hlWantScene) || 'main'; } catch(e2){} W.__hlScene(ws); } catch(e){} /* 12/22: 화면이 원하는 노래(카페 등)를 덮어쓰지 않게 */
+  function afterShow(fr){ try { var ws = 'main'; try { ws = (fr.contentWindow && fr.contentWindow.__hlWantScene) || (/[?&]lab=1/.test(fr.contentWindow.location.search) ? 'calm' : 'main'); /* 연구소도 마을 노래 (2026-12-26 사장님) */ } catch(e2){} W.__hlScene(ws); } catch(e){} /* 12/22: 화면이 원하는 노래(카페 등)를 덮어쓰지 않게 */
     if (hlLoadArm) { hlLoadArm = false; setTimeout(hlArm, 0); }
     try { var d = fr.contentDocument; if (d && d.title) document.title = d.title; } catch(e){}
     try { history.replaceState(history.state, '', './'); } catch(e){}
@@ -607,6 +640,7 @@ noZoom(document);
     var fr = F(); fr.src = src; fr.style.display = 'block';
   };
   function wire(fr, d, l){
+      audWire(fr.contentWindow);
       /* links that leave the site open at the top level instead of inside the frame */
       d.addEventListener('pointerdown', tap, true);
       d.addEventListener('pointerdown', gesture, true);
