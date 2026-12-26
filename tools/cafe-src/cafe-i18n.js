@@ -8,7 +8,7 @@
   return out==null?null:out};
  const pick=(t)=>{const s=t.trim();const i=s.lastIndexOf(' · ');if(i<0)return null;const a=s.slice(0,i),b=s.slice(i+3);
   if(H.test(a)&&!H.test(b)&&LAT.test(b))return t.replace(s,KO?a:b);if(!H.test(a)&&LAT.test(a)&&H.test(b))return t.replace(s,KO?b:a);return null};
- const fix=(n)=>{const el=n.parentElement;if(!el||skp(el))return;const v=n.nodeValue;if(KO){if(KODROP[v.trim()]){n.nodeValue='';return}const o=pick(v);if(o!=null&&o!==v)n.nodeValue=o;return}
+ const fix=(n)=>{const el=n.parentElement;if(!el||skp(el)||(KO&&el.matches('.prn')))return;/* 12/26: 한국어 화면에서 로마자 발음이 지워지던 것 */const v=n.nodeValue;if(KO){if(KODROP[v.trim()]){n.nodeValue='';return}const o=pick(v);if(o!=null&&o!==v)n.nodeValue=o;return}
   let o=pick(v);if(o==null)o=tr(v);if(o!=null&&o!==v)n.nodeValue=o};
  const fixA=(e)=>{if(KO||skp(e))return;for(const a of ['aria-label','title','placeholder']){const v=e.getAttribute(a);if(!v)continue;const o=pick(v)||tr(v);if(o&&o!==v)e.setAttribute(a,o)}};
  const sub=(e)=>{if(skp(e))return;const p=e.parentElement;if(!p)return;if(KO){e.style.display='none';return}const es=(e.textContent||'').trim();if(!es)return;let first=true;

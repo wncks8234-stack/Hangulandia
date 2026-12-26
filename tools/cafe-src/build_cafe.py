@@ -260,11 +260,11 @@ cjs = rep(cjs, "S.yoolmi=location.hash.includes('yoolmi')||Math.random()<0.2;", 
 cjs = rep(cjs, "function openShop(){sheet.classList.remove('on');", "function openShop(){if(!S.sel.size){toast('팔 메뉴를 골라 주세요 · Elige qué vender');return}sheet.classList.remove('on');")
 # answer check / feedback with array answers
 cjs = rep(cjs, "const ok=pk.join('')===Q.ans;", "const ok=pk.join('|')===Q.ans.join('|')||!!(Q.alts&&Q.alts.some(a=>a.join('|')===pk.join('|')));")
-cjs = rep(cjs, "`아쉬워요. 정답은 ${Q.ans}`", "`아쉬워요. 정답은 “${Q.show}” · Era “${Q.show}”`+(Q.ex?`<small style=\"display:block;font-size:12px;opacity:.75;margin-top:2px\">${Q.ex}</small>`:'')")
+cjs = rep(cjs, "`아쉬워요. 정답은 ${Q.ans}`", "(isKo()?`아쉬워요. 정답은 “${Q.show}”`:`Casi. Era “${Q.show}”`)+(Q.ex?`<small style=\"display:block;font-size:14px;font-weight:400;color:#6B5444;margin-top:3px\">${Q.ex}</small>`:'')")
 cjs = rep(cjs, ":[...Q.ans].map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\">${pk[i]||''}</span>`).join('');",
           ":Q.ans.map((c,i)=>`<span class=\"s ${pk[i]?'':'e'} ${last===i?'fill':''}\" style=\"${c.length>2?'min-width:auto;padding:0 8px;font-size:18px':''}\">${pk[i]?chunk(pk[i]):''}</span>`).join('');")
 cjs = rep(cjs, "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\">${o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb",
-          "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>2?'font-size:17px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
+          "<div class=\"opts\">${Q.opts.map((o,i)=>`<button class=\"opt ${used.has(i)?'used':''}\" data-i=\"${i}\" style=\"${o.length>5?'font-size:19px':o.length>3?'font-size:22px':o.length>2?'font-size:27px':''}\">${o[0]==='+'?'-'+chunk(o):o}</button>`).join('')}</div><div class=\"fb ${cls||''}\">${fb||''}</div></div>`;\n   const hb")
 cjs = rep(cjs, "draw(ok?'맞아요! 토순이가 만들어요':", "draw(ok?(pk.shown?`정답은 “${Q.show}” 토순이가 만들어요 · La respuesta es esta`:`맞아요! “${Q.show}” 토순이가 만들어요 · ¡Correcto!`):")
 # back button -> app
 cjs = rep(cjs, " $('.back').onclick=()=>{if(!S.open)idle()};", r""" $('.back').onclick=()=>{if(S.open){toast('영업이 끝나면 나갈 수 있어요 · Termina el día primero');return}if(sheet.classList.contains('on')){idle();return}leaveAsk()};
