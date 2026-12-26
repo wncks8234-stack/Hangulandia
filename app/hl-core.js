@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261225.1443-e9407eb', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261226.1438-d2f2513', channel: 'prod', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -20,6 +20,38 @@
       .then(function (a) { var v = a && a[0] ? a[0].value : null; try { W.sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} return v; })
       .catch(function () { return null; });
   };
+
+  /* ---------- 공지 (2026-12-26 율미): 관리자 화면에서 켜면 맨 위에 한 줄. 로그인 없이 읽음. x로 닫으면 그 공지는 이 기기에서 다시 안 보임 ---------- */
+  (function () {
+    var N = null, t0 = 0;
+    var ko = function () { return (LS.getItem('yoolmi-lang') || '') === 'ko'; };
+    function draw() {
+      try {
+        var el = document.getElementById('hl-ntc'), f = document.getElementById('hl-f'), src = (f && f.getAttribute('src')) || '';
+        var on = N && N.on === true && N.id && LS.getItem('hl-notice-x') !== N.id && !/Cafe/.test(src), tx = on ? (ko() ? N.ko : N.es) : '';   /* 카페는 화면을 가로로 돌려 쓰므로 나온 뒤에 */
+        if (!tx) { if (el) el.remove(); return; }
+        if (!el) {
+          el = document.createElement('div'); el.id = 'hl-ntc'; el.setAttribute('role', 'status');
+          el.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:2147483000;display:flex;align-items:center;background:#FFF1C9;color:#4A3626;padding:calc(6px + env(safe-area-inset-top)) 4px 6px 18px;font:15px/1.4 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;word-break:keep-all";
+          var p = document.createElement('p'); p.style.cssText = 'margin:0;flex:1;text-align:center'; el.appendChild(p);
+          var b = document.createElement('button'); b.textContent = '\u00d7'; b.style.cssText = 'flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font:22px/1 sans-serif;cursor:pointer';
+          b.addEventListener('click', function () { try { LS.setItem('hl-notice-x', N && N.id || ''); } catch (e) {} draw(); }); el.appendChild(b);
+          (document.body || document.documentElement).appendChild(el);
+        }
+        el.lang = ko() ? 'ko' : 'es'; el.lastChild.setAttribute('aria-label', ko() ? '닫기' : 'Cerrar'); if (el.firstChild.textContent !== tx) el.firstChild.textContent = tx;
+      } catch (e) {}
+    }
+    function load() {
+      draw();
+      var c = HL.cfg; if (!c || !c.supabaseUrl || !c.anonKey || !W.fetch || document.hidden || Date.now() - t0 < 290000) return;
+      t0 = Date.now();
+      W.fetch(c.supabaseUrl + '/rest/v1/app_config?select=value&key=eq.notice', { headers: { apikey: c.anonKey }, cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) { N = a[0] ? a[0].value : null; draw(); } }).catch(function () { t0 = 0; });
+    }
+    HL.notice = load;
+    setTimeout(load, 1500); setInterval(load, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  })();
 
   /* ---------- 1) data migrations ----------
      Baseline is yoolmi-data-v=6. Add a step here whenever a stored value changes shape.
@@ -150,7 +182,7 @@
      No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
      at most once per 20 s, plus when the app is hidden or closed (battery). */
   var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
-  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|rt-|trip-rcv|onb-at-))/;  /* per-device keys: never uploaded, never wiped by a server state */
   var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
@@ -383,6 +415,13 @@
       if (!OK[fn]) return Promise.resolve({ state: 'error' });
       if (!sb || !user) return Promise.resolve({ state: 'login' });
       return sb.rpc(fn, args || {}).then(function (res) { return res.error ? { state: 'error' } : (res.data || { state: 'error' }); }, function () { return { state: 'error' }; });
+    },
+    /* 2026-12-26 율미: 맵 챕터 안 강의 조각 — 이 세 서버 함수만 (조각 목록 · 재생 주소 · 진도 저장) */
+    lesson: function (fn, args) {
+      var OK = { web_parts: 1, web_play_v2: 1, web_save_progress_v2: 1, web_part_seen_mark: 1 };
+      if (!OK[fn] || !sb) return Promise.resolve(null);
+      if (!user && fn !== 'web_parts') return Promise.resolve({ ok: false, why: 'login' });
+      return sb.rpc(fn, args || {}).then(function (res) { return res.error ? null : res.data; }, function () { return null; });
     },
     /* 2026-12-24 사장님: 앱 안에서는 계정 탈퇴 없이 앱 기록만 처음으로(reset_my_app_data). 로그인은 그대로 */
     resetApp: function () {

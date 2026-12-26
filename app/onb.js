@@ -57,9 +57,9 @@
     /* 12/22 사장님: 고른 AI 모습 그대로 (홈 AI 아이콘을 그대로 복사) */
     try {
       var src0 = D.querySelector('[data-tsn] .tsn-ai');
-      if (src0 && src0.getBoundingClientRect().width > 20 && getComputedStyle(src0).opacity !== '0') {
+      if (src0 && parseFloat(getComputedStyle(src0).width) > 20) { /* 12/26: 홈 AI가 접혀 있어도(투명) 고른 AI 모습 그대로 */
         var cp = function (a, b) { var cs = getComputedStyle(a), t = ''; for (var q = 0; q < cs.length; q++) { var n = cs[q]; if (/^(transition|will-change|cursor|pointer-events|position|left|top|right|bottom|inset|margin|z-index)/.test(n)) continue; t += n + ':' + cs.getPropertyValue(n) + ';'; } b.setAttribute('style', t); for (var c = 0; c < a.children.length; c++) cp(a.children[c], b.children[c]); };
-        var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.removeAttribute('onclick');
+        var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.style.opacity = '1'; cl.style.inset = 'auto'; cl.style.flex = 'none'; cl.removeAttribute('onclick');
         var w = D.createElement('div'); w.className = 'ai2'; w.appendChild(cl); return w;
       }
     } catch (e) {}
@@ -91,7 +91,8 @@
   }
   function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function rectOf(ov, el) {
-    if (!el) return null; var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
+    if (!el) return null; var gm = el.closest && el.closest('.gm'), wat = gm && el.matches('.cz-w'); if (gm && el.matches('.plant-sway')) el = el.closest('.pl-btn') || el; /* 그림 둘레 빈 곳은 뺌 */ var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
+    if (wat) { /* 게임 홈: 물뿌리개 그림과 이름까지 한 칸으로 */ var a = [r.left, r.top, r.right, r.bottom]; [].forEach.call(el.querySelectorAll(':scope>img'), function (e) { var b = e.getBoundingClientRect(); a = [Math.min(a[0], b.left), Math.min(a[1], b.top), Math.max(a[2], b.right), Math.max(a[3], b.bottom + b.height * .72)]; }); r = { left: a[0], top: a[1], right: a[2], bottom: a[3], width: a[2] - a[0], height: a[3] - a[1] }; }
     var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1;
     return { left: (r.left - o.left) / z, top: (r.top - o.top) / z, width: r.width / z, height: r.height / z, bottom: (r.bottom - o.top) / z, right: (r.right - o.left) / z, cx: (r.left + r.width / 2 - o.left) / z, cy: (r.top + r.height / 2 - o.top) / z };
   }
@@ -111,7 +112,7 @@
     var i = -1, busy = false, clean = null, lastC = '', R = null;
     function place() {
       var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
-      if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 140; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
+      if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 105; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
       else { hole.className = 'hole no'; hole.style.left = (vw / 2) + 'px'; hole.style.top = (vh / 2) + 'px'; hole.style.width = '0px'; hole.style.height = '0px'; hole.firstChild.style.display = 'none'; }
       var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(172, bh + 20), top;
       if (!R) top = Math.round(vh * 0.52);
@@ -135,8 +136,11 @@
       place(); requestAnimationFrame(place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); ov._pt1 = setTimeout(place, 450); ov._pt2 = setTimeout(place, 1000);
       if (s.anim) { try { clean = s.anim(fx, R, ov) || null; } catch (e) {} }
     }
+    /* 2026-12-26: 안내 중에 앱을 끄면 다음에 하던 말부터 (전에는 늘 첫 말부터) */
+    var KEY = opt.key ? 'yoolmi-onb-at-' + opt.key : '';
     function go(k) {
       if (k >= ST.length) { fin(false); return; }
+      if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
       busy = true; bub.style.opacity = '0'; who.style.opacity = '0';
       var s = ST[k];
       var run = function () { setTimeout(function () { i = k; show(); bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, s.wait || 0); };
@@ -144,7 +148,7 @@
       run();
     }
     function fin(skipped, el) {
-      COOL = Date.now() + 3500;
+      COOL = Date.now() + 3500; if (KEY) try { ls().removeItem(KEY); } catch (e) {}
       if (clean) { try { clean(); } catch (e) {} clean = null; }
       W.removeEventListener('resize', place); ov.style.opacity = '0';
       setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
@@ -163,13 +167,14 @@
       go(i + 1);
     });
     W.addEventListener('resize', place);
-    go(0); requestAnimationFrame(function () { ov.style.opacity = '1'; });
+    var k0 = 0; if (KEY) try { k0 = Math.min(ST.length - 1, Math.max(0, parseInt(ls().getItem(KEY) || '0', 10) || 0)); } catch (e) {}
+    go(k0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
   /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
      씨앗 = 별이 모여 흙에 쏙 → 씨앗이 잠에서 깸 · 새싹 = 비구름이 비를 뿌려 쏙쏙 자람 · 꽃잎 = 꽃바람에 꽃 낙하산을 탄 씨앗 */
   function plantStage(plant, tint, names, run, done) {
-    var KO = ko(), T = [], over = false;
+    var KO = ko(), T = [], over = false, run0 = run;
     var ov = D.createElement('div'); ov.id = 'hl-seed';
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483002;pointer-events:auto;background:' + tint + ';background-color:transparent;transition:background-color .9s ease;overflow:hidden;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif';
     D.body.appendChild(ov);
@@ -195,6 +200,15 @@
     var sfx = function (n) { try { W.parent && W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} };
     var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; if (plant) { plant.style.transition = ''; plant.style.opacity = '1'; } }); at(ms + 850, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
     var K = { S: S, L: L, Y: Y, vw: vw, vh: vh, cx: L + S / 2, gy: Y + S * .8, at: at, img: img, go: go, put: put, say: say, sfx: sfx, end: end, last: function (how) { put(plant && plant.src ? plant.src : 'seed2', how || 'hop'); }, wob: function () { if (cur) go(cur, [{ transform: 'none' }, { transform: 'rotate(-1.6deg)' }, { transform: 'rotate(1.6deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], 480); } };
+    /* 2026-12-26: 전화를 받거나 인터넷이 끊긴 사이 이야기가 혼자 지나가던 것 → 돌아오면 이 장면을 처음부터 다시(12초) */
+    /* (앱이 가려지면 setInterval은 쉬게 되어 있어 setTimeout으로 확인) */
+    var cut = false, look = function () {
+      if (!ov.isConnected || (over && !cut)) return; var bad = D.hidden;
+      try { bad = bad || !!(W.parent && W.parent.__hlIsOffline && W.parent.__hlIsOffline()); } catch (e) {}
+      if (bad && !cut) { cut = true; over = true; started = true; T.forEach(clearTimeout); }
+      else if (!bad && cut) { ov.remove(); if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } plantStage(plant, tint, names, run0, done); return; }
+      setTimeout(look, 300);
+    }; setTimeout(look, 300); D.addEventListener('visibilitychange', function f() { if (!ov.isConnected) { D.removeEventListener('visibilitychange', f); return; } if (D.hidden && !over) { cut = true; over = true; started = true; T.forEach(clearTimeout); } });
     var started = false, start = function () { if (started) return; started = true; ov.style.backgroundColor = tint; run(K); };
     if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) { run = function (k) { k.last(''); k.say.apply(null, names.t); k.end(4200); }; start(); return; }
     /* 그림이 다 온 뒤에 시작(늦으면 2.5초 뒤 그냥 시작) */
@@ -283,7 +297,7 @@
   function gate(href) {
     var st = get(), KO = ko(), early = ['seed', 'home', 'story', 'book'].indexOf(st) >= 0;
     var isW = /Quiz\.dc\.html#words/.test(href), isV = !isW && /Quiz\.dc\.html(\?|$|#(?!words))/.test(href), isC = /Cafe\.dc\.html/.test(href) && !/lab=1/.test(href);
-    if (early && (isW || isV || isC)) return st === 'book' ? (KO ? '책 1권을 먼저 읽어 주세요' : 'Primero lee un libro') : (KO ? '한글 이야기를 먼저 봐 주세요' : 'Primero mira la historia del hangul');
+    if (early && (isW || isV || isC)) return st === 'book' ? (KO ? '책 1권을 먼저 읽어 주세요' : 'Primero lee un libro') : (KO ? '한글의 역사를 먼저 봐 주세요' : 'Primero mira la historia del hangul');
     if (isC && !cafeOpen()) return KO ? '레시피를 얻고 메뉴를 만들면 카페 문이 열려요' : 'El café se abre cuando haces tu primera receta';
     return '';
   }
