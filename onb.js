@@ -104,7 +104,7 @@
     var old = D.getElementById('hl-onb'); if (old) old.remove();
     var ov = D.createElement('div'); ov.id = 'hl-onb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     var pg = '';
-    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글 나라 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
+    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글란디아 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
     ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="f">' + pg + '<div class="h"></div></div></div>';
     D.body.appendChild(ov);
     var hole = ov.querySelector('.hole'), who = ov.querySelector('.who'), bub = ov.querySelector('.bub'), fx = ov.querySelector('.fx');
@@ -125,7 +125,7 @@
     function show() {
       var s = ST[i];
       bub.querySelector('.n').textContent = (NAME[s.c] || NAME.ai)[KO ? 0 : 1];
-      bub.querySelector('.x').textContent = KO ? s.k : (s.e || s.k);
+      var av = s.c === 'ai' && s.a ? s.a[aiSk()] : null; bub.querySelector('.x').textContent = av ? av[KO ? 0 : 1] : KO ? s.k : (s.e || s.k);
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
       bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
       if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
@@ -215,18 +215,18 @@
     var n = names.i.length; names.i.forEach(function (x) { var im = new Image(); im.onload = im.onerror = function () { if (--n <= 0) start(); }; im.src = 'media/pl-' + x + '.webp'; }); setTimeout(start, 2500);
   }
   function lightSeed(plant, done) {
-    var t2 = ['별이 잿빛 들판에 내려와 씨앗이 되었어요.\n함께 키워서 한글 나라를 되살려요!', 'La estrella bajó al campo de ceniza y se hizo semilla. ¡Cuídala y revive Hangulandia!'];
+    var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
       var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
       k.at(150, function () { k.put('soil', 'rise'); });
-      k.at(500, function () { k.say('한글을 아끼고 바르게 쓰는 마음들이 하나둘 모였어요.', 'Se juntaron los corazones que cuidan el hangul.'); });
+      k.at(500, function () { k.say('고운 말들이 하나둘 모였어요.', 'Las palabras bonitas se fueron juntando.'); });
       for (var q = 0; q < 12; q++) (function (q) { var a = q / 12 * 6.283 + .3, w = 16 + (q % 4) * 6, R = Math.max(k.vw, 320) * (.52 + (q % 3) * .08), x0 = Math.cos(a) * R, y0 = Math.sin(a) * R * .8, e = k.img('star', w, cx - w / 2, ty - w / 2, 'opacity:0;');
         k.go(e, [{ opacity: 0, transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0) scale(.4)' }, { opacity: 1, transform: 'translate(' + (x0 * .82 - y0 * .16) + 'px,' + (y0 * .82 + x0 * .1) + 'px) rotate(80deg) scale(1)', offset: .25 }, { opacity: 1, transform: 'translate(' + (x0 * .38 - y0 * .22) + 'px,' + (y0 * .38 + x0 * .2) + 'px) rotate(220deg) scale(1)', offset: .68 }, { opacity: 0, transform: 'translate(0,0) rotate(360deg) scale(.5)' }], 2300, { delay: 700 + q * 95 }); })(q);
       var g = D.createElement('i'); g.style.cssText = 'position:absolute;left:' + (cx - B * 1.3) + 'px;top:' + (ty - B * 1.3) + 'px;width:' + B * 2.6 + 'px;height:' + B * 2.6 + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,160,.75),rgba(255,226,140,0) 66%);opacity:0;z-index:3'; D.getElementById('hl-seed').appendChild(g);
       var st = k.img('star', B, cx - B / 2, ty - B / 2, 'opacity:0;z-index:4;');
       var dy = k.gy - ty - S * .04;
       k.at(2700, function () { k.sfx('swish'); k.go(st, [{ opacity: 0, transform: 'scale(.1) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(8deg)', offset: .6 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], 700, { easing: 'ease-out' }); k.go(g, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }], 800); });
-      k.at(3050, function () { k.say('그 마음들이 하나로 뭉쳐 작은 별이 되었어요.', 'Se unieron en uno solo y nació una pequeña estrella.'); });
+      k.at(3050, function () { k.say('모인 말이 작은 별이 되었어요.', 'Juntas se hicieron una pequeña estrella.'); });
       k.at(5200, function () { var f = [], m = 10; for (var i = 0; i <= m; i++) { var u = i / m, e = u * u * .55 + u * .45; f.push({ opacity: 1, transform: 'translate(' + Math.sin(u * 6.283) * S * .11 * (1 - u * .6) + 'px,' + dy * e + 'px) rotate(' + Math.sin(u * 6.283) * 14 + 'deg) scale(' + (1 - u * .42) + ')' }); } k.go(st, f, 1900, { easing: 'linear' }); k.go(g, f.map(function (x) { return { opacity: .9, transform: x.transform }; }), 1900, { easing: 'linear' }); });
       k.at(7080, function () { k.sfx('land'); st.remove(); k.go(g, [{ opacity: 1, transform: 'translate(0,' + dy + 'px) scale(.6)' }, { opacity: 0, transform: 'translate(0,' + dy + 'px) scale(1.7)' }], 800); k.put('seed1', 'pop');
         for (var i = 0; i < 8; i++) { var a = Math.PI + (i + .5) / 8 * Math.PI, e = k.img('star', 18, cx - 9, k.gy - 18, 'z-index:4;'); k.go(e, [{ opacity: 1, transform: 'scale(.4)' }, { opacity: 1, transform: 'translate(' + Math.cos(a) * S * .34 + 'px,' + Math.sin(a) * S * .3 + 'px) scale(1) rotate(120deg)', offset: .6 }, { opacity: 0, transform: 'translate(' + Math.cos(a) * S * .42 + 'px,' + Math.sin(a) * S * .16 + 'px) scale(.5) rotate(200deg)' }], 900, { easing: 'ease-out' }); } });

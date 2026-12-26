@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261226.1437-80174f2', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261226.1441-2ac0310', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -499,7 +499,7 @@
           if (code) trail('session ok');
           if (code && LS.getItem('hl-auth-from-app') === '1' && !(W.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
             LS.removeItem('hl-auth-from-app');
-            setTimeout(function () { try { var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#3F7D4E;color:#fff;font:700 14px/1.4 Noto Sans KR,sans-serif;padding:11px 18px;border-radius:14px;max-width:86vw;text-align:center'; b.textContent = es ? '¡Listo! Vuelve a la app de Hangulandia.' : '로그인됐어요! 한글나라 앱으로 돌아가면 이어져요.'; (document.body || document.documentElement).appendChild(b); setTimeout(function () { try { b.remove(); } catch (e) {} }, 8000); } catch (e) {} }, 300);
+            setTimeout(function () { try { var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div'); b.style.cssText = 'position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#3F7D4E;color:#fff;font:700 14px/1.4 Noto Sans KR,sans-serif;padding:11px 18px;border-radius:14px;max-width:86vw;text-align:center'; b.textContent = es ? '¡Listo! Vuelve a la app de Hangulandia.' : '로그인됐어요! 한글란디아 앱으로 돌아가면 이어져요.'; (document.body || document.documentElement).appendChild(b); setTimeout(function () { try { b.remove(); } catch (e) {} }, 8000); } catch (e) {} }, 300);
           }
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
           var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-sp-tap', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
