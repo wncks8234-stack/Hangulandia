@@ -75,6 +75,7 @@ def main():
     shutil.copy(os.path.join(T, 'tpl', 'motion.js'), os.path.join(out, 'motion.js'))  # 공통 움직임 (다섯 화면)
     shutil.copy(os.path.join(T, 'tpl', 'water.js'), os.path.join(out, 'water.js'))  # 물 주기 한 바퀴 화면 (Main)
     shutil.copy(os.path.join(T, 'tpl', 'farm.js'), os.path.join(out, 'farm.js'))  # 새 텃밭 퀴즈 화면 (Quiz)
+    shutil.copy(os.path.join(T, 'tpl', 'lab.js'), os.path.join(out, 'lab.js'))  # 새 연구소 놀이 화면 (Cafe)
     for n in SCREENS:
         p = os.path.join(out, n + '.dc.html')
         s = open(p).read()
@@ -96,7 +97,7 @@ def main():
             sys.exit('prod build: TEST-ONLY block not found in index.html')
     open(p, 'w').write(s)
     sw = os.path.join(out, 'sw.js')
-    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','water.js','motion.js','farm.js'].map")
+    w = open(sw).read().replace("'install.js','shell.js'].map", "'install.js','shell.js','hl-core.js','tour.js','onb.js','vgrp.js','water.js','motion.js','farm.js','lab.js'].map")
     w = w.replace("const B=new URL", "/* app " + ver + " */const B=new URL", 1)
     w = w.replace("const APP='__APP__'", "const APP='" + ver + "'", 1)
     open(sw, 'w').write(w)

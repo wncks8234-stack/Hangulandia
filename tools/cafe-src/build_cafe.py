@@ -413,8 +413,6 @@ ljs = rep(ljs, "r.stock=Math.min(MAX[r.d],r.stock+add);", "r.stock=Math.min(MAX[
 # 12/22 온보딩: 첫 레시피(당근 주스) 연구는 바리스타 토순이가 당근을 대신 냄, 마스터하면 "카페로 가요!"
 ljs = rep(ljs, "const locked=r=>!r.mast&&needs(r).length>0;", "const locked=r=>!(window.__onbFree&&window.__onbFree(r)&&!(()=>{try{return !!localStorage.getItem('yoolmi-app-onb')}catch(e){return false}})())&&!r.mast&&needs(r).length>0;window.__labNeed=id=>{const r=R[id];return r&&locked(r)?(needs(r)[0]||''):''};")
 ljs = rep(ljs, "cost=r=>LCOST[r.k+r.d]||5", "cost=r=>(window.__onbFree&&window.__onbFree(r))?0:(LCOST[r.k+r.d]||5)")
-ljs = rep(ljs, "<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>", "${master&&window.__onbMaster&&window.__onbMaster()?`<button class=\"go onbgo\">${T('카페로 가요!','¡Al café!')}</button>`:`<button class=\"go\">${T('연구소로','Volver al laboratorio')}</button>`}")
-ljs = rep(ljs, "sh.querySelector('.go').onclick=()=>{S.view='home';window.__labQ=0;sh.className='sheet';hub()}}", "sh.querySelector('.go').onclick=()=>{if(sh.querySelector('.onbgo')){window.__onbGoCafe&&window.__onbGoCafe();return}S.view='home';sh.className='sheet';hub()}}")
 ljs = rep(ljs, "render();\n", "window.__labOpen=(id)=>{if(id&&R[id]){S.mac=R[id].k;S.d=R[id].d;S.step='menu';S.view=locked(R[id])?'home':'book'}else S.view='home';render()};\n")
 ljs = ljs.replace("'a/", "'media/cf-").replace('"a/', '"media/cf-').replace('`a/', '`media/cf-').replace("(a/", "(media/cf-").replace("url(a/", "url(media/cf-")
 lcss_fixed = CSS.replace('url(a/', 'url(media/cf-')
@@ -563,7 +561,7 @@ def _rr_js():
     return 'window.hlRR=function(s,LEX,NOUN)' + c[j:k+1] + ';'
 SHARED = AU_JS + _rr_js() + "window.__hlBack=function(){try{var lab=document.getElementById('lab');if(lab&&lab.offsetParent!==null&&window.__hlBackLab)return window.__hlBackLab();if(window.__hlBackCafe)return window.__hlBackCafe()}catch(e){}return false};" + SHARED
 PAGE = """<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="onb.js"></script><script src="lab.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>
 <style>%s
 %s
