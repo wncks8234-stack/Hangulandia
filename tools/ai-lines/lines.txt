@@ -144,7 +144,7 @@ bubble | 앱 미션 세 개 대기 중! / 톡톡 터뜨리러 가자 | ¡Tres mi
 bubble | 토순이가 손 흔드는 중! / 앱에서 같이 놀자 | ¡Tosuni te está saludando! / Juguemos en la app
 bubble | 단어 방울 터뜨리기 할래? / 앱에서 톡톡톡! | ¿Jugamos a reventar palabras? / ¡Tap, tap, en la app!
 bubble | 오늘 미션은 뭘까? / 앱 열고 확인하자! | ¿Cuál será la misión de hoy? / ¡Abre la app y descúbrelo!
-firefly | 앱에서 오늘 미션이 기다려요 / 오늘 미션을 해 봐요 | Tu misión de hoy te espera en la app / Haz tu misión de hoy
+firefly | 앱에서 오늘 미션이 기다려요 / 천천히 하나씩 해 봐요 | Tu misión de hoy te espera en la app / Hazla con calma
 firefly | 작은 단어도 별이 돼요 / 앱에서 단어 몇 개만 봐요 | Cada palabra puede ser estrella / Repasa unas palabras en la app
 firefly | 잠깐 앱에 들러도 좋아요 / 미션 세 개를 해 봐요 | Puedes pasar un momento por la app / Haz tres misiones
 firefly | 짧은 시간도 소중해요 / 앱을 잠깐 열어 봐요 | Un rato corto también vale / Abre la app un momento
