@@ -1,0 +1,32 @@
+// 결제 · 진도 · 카페 공격 시험. 저장소의 migrations로 서버 사본을 만들어 돌려요(실제 서버 안 씀).
+// 준비: 빈 폴더에서 npm i @electric-sql/pglite 후 이 파일과 base.mjs를 복사해 REPO=<저장소> node server-attack.mjs
+import {up} from './base.mjs';const {db,bad}=await up();console.log('실패',bad.length,bad.join('\n'));
+const q=async(s,p)=>(await db.query(s,p)).rows;const one=async(s,p)=>Object.values((await q(s,p))[0]||{})[0];
+let ok=0,no=0;const T=(n,a,b)=>{const p=JSON.stringify(a)===JSON.stringify(b);p?ok++:no++;console.log(p?'통과':'실패',n,p?'':JSON.stringify(a)+' ≠ '+JSON.stringify(b))};
+const U='11111111-1111-1111-1111-111111111111',V='22222222-2222-2222-2222-222222222222';
+const as=u=>db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:u,role:'authenticated'})]);
+await db.exec(`insert into auth.users(id,email) values('${U}','u@x.com'),('${V}','v@x.com');insert into profiles(id) values('${U}'),('${V}') on conflict do nothing;
+insert into pay_prices(price_id,env,level,months,usd) values('p1','live','LH',1,9.99) on conflict do nothing;`);
+if(!(await one("select count(*)::int from web_lessons where id='LH-2'")))await db.exec("insert into web_lessons(id,level,no,title_ko,title_es) values('LH-2','LH',2,'a','a')");
+const grant=(e,t,u=U)=>one("select pay_grant($1,'transaction.completed','live',$2,$3,'p1',9.99,'USD','MX','{}')",[e,t,u]);
+const refund=(e,t)=>one("select pay_refund($1,'adjustment.updated','live',$2,'{}')",[e,t]);
+T('정상 결제',(await grant('e1','t1')).ok,true);T('같은 알림 두 번',(await grant('e1','t1')).dup,true);T('다른 알림 같은 거래',(await grant('e2','t1')).already,true);
+T('환불',(await refund('r1','t1')).ok,true);T('환불 뒤 닫힘',await one("select web_has_level($1,'LH')",[U]),false);
+await refund('r2','t2');T('환불이 먼저 온 결제',(await grant('e3','t2')).why,'refunded_first');T('안 열림',await one("select web_has_level($1,'LH')",[U]),false);
+await refund('r3','g1');T('환불이 먼저 온 선물',(await one("select pay_gift('e4','transaction.completed','live','g1',$1,'new@x.com','p1',9,'USD','MX','{}')",[U])).why,'refunded_first');
+T('정상 선물 대기',(await one("select pay_gift('e5','transaction.completed','live','g2',$1,'new@x.com','p1',9,'USD','MX','{}')",[U])).to,'waiting');
+T('대기 선물 환불',(await refund('r4','g2')).gift,'refunded');
+await grant('e6','t3');await as(U);
+const save=(s,d,f='web_save_progress_v2')=>one(`select ${f}('LH-2',$1,$2)`,[s,d]);
+T('짧은 길이로 속이기 v2',(await save(1,1)).done,false);T('옛 함수로 속이기',(await save(3000,3000,'web_save_progress')).done,false);
+T('다시 짧은 길이',(await save(3000,10)).done,false);
+await db.exec("update web_progress set watched_s=3100,updated_at=now()-interval '1 minute'");T('정말 다 본 학생',(await save(2990,3000)).done,true);
+const w0=await one("select web_paid_watched($1,'LH')",[U]);T('초기화',(await one('select reset_or_delete_my_account()')).mode,'reset');T('초기화 뒤 시청 시간 유지',await one("select web_paid_watched($1,'LH')",[U]),w0);
+T('초기화 뒤 진도 0',await q('select seconds,done from web_progress'),[{seconds:0,done:false}]);T('환불 불가 유지',(await one('select my_refund_info()'))[0].ok,false);
+await one("select pay_flag('f1','adjustment.updated','live','t3','{}')");T('부분 환불은 열림 유지',await one("select web_has_level($1,'LH')",[U]),true);
+await db.exec(`update profiles set role='admin' where id='${V}'`);await as(V);const st=await one('select admin_ops_status_v2()');T('운영 현황 노랑 불',st.lights.filter(x=>x.key==='pay_check').map(x=>x.n),[3]);
+await as(U);let d='';try{await one('select admin_ops_status_v2()')}catch(e){d=e.message}T('학생은 운영 현황 못 봄',d,'admin only');
+for(const [f,a] of [['pay_flag','text,text,text,text,jsonb'],['pay_grant','text,text,text,text,uuid,text,numeric,text,text,jsonb'],['pay_refund','text,text,text,text,jsonb']])T(f+' 학생 실행 금지',await one(`select has_function_privilege('authenticated','public.${f}(${a})','execute')`),false);
+const cafe=async l=>{try{return (await one('select cafe_profile_save_v2($1,$2::jsonb,false)',['내 카페',JSON.stringify(l)])).ok}catch(e){return e.message}};
+T('보통 카페 저장',await cafe({eq:{room:'berry',win:'lz-win-hangul'},col:{room:0},pos:{wall:['L',1,2]},staff:{server:2}}),true);T('코드가 섞인 카페',await cafe({eq:{room:'berry"><img src=x onerror=1>'}}),'bad look');T('따옴표만 섞인 카페',await cafe({eq:{room:'a" onerror=1 x="'}}),'bad look');
+console.log(ok,'통과',no,'실패');

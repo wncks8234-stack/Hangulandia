@@ -26,9 +26,14 @@ async function rpc(fn: string, args: Record<string, unknown>, token = SRK) {
   if (!r.ok) throw new Error(fn + " " + r.status + " " + t.slice(0, 200));
   return t ? JSON.parse(t) : null;
 }
-const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "COP", "HUF", "TWD", "ISK"]);
+// 소수점 없는 돈만 (Paddle 지원 통화 표, 2026-12-27 확인). COP · HUF는 소수 두 자리라 넣으면 금액이 100배로 적혀요.
+const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "ISK"]);
 const money = (v: unknown, cur: string) => (ZERO_DEC.has(cur) ? Number(v ?? 0) : Number(v ?? 0) / 100);
 const BASE: Record<string, string> = { live: "https://api.paddle.com", sandbox: "https://sandbox-api.paddle.com" };
+
+const isFull = (a: any) => a.type === "full" || ((a.items ?? []).length > 0 && a.items.every((i: any) => i?.type === "full"));
+const refunded = (list: any[]) => (list ?? []).find((a: any) => a.status === "approved" &&
+  (a.action === "chargeback" || a.action === "chargeback_warning" || (a.action === "refund" && isFull(a))));
 
 async function paddle(env: string, path: string) {
   const key = await rpc("ops_paddle_key", { p_env: env });
@@ -82,7 +87,11 @@ Deno.serve(async (req) => {
     if (action === "grant") {
       if (!paid) return json({ ok: false, why: "not_paid", paddle: view, state });
       if (state?.purchase?.status === "active" || state?.gift) return json({ ok: true, done: "already", paddle: view, state });
-      const common = { p_event_id: "repair:" + txn, p_event_type: "transaction.completed", p_env: env, p_txn: txn };
+      // 이미 돈을 돌려준 거래는 다시 열지 않아요 (Paddle은 환불 뒤에도 거래 상태가 '완료'예요)
+      const ra = await paddle(env, "/adjustments?transaction_id=" + encodeURIComponent(txn));
+      if (!("data" in ra)) return json({ ok: false, why: "paddle_error", state });
+      if (refunded(ra.data)) return json({ ok: false, why: "refunded", paddle: view, state });
+      const common = { p_event_id: "repair:" + txn + ":" + Date.now().toString(36), p_event_type: "transaction.completed", p_env: env, p_txn: txn };
       const out = tx.custom_data?.gift_to
         ? await rpc("pay_gift", { ...common, p_buyer: view.user, p_to_email: String(tx.custom_data.gift_to), p_price: price,
             p_amount: view.amount, p_currency: cur, p_country: tx.address?.country_code ?? null, p_payload: { repair: true, by: me } })
@@ -96,10 +105,11 @@ Deno.serve(async (req) => {
       const r = await paddle(env, "/adjustments?transaction_id=" + encodeURIComponent(txn));
       if ("noKey" in r) return json({ ok: false, why: "no_key", state });
       if (!("data" in r)) return json({ ok: false, why: "paddle_error", state });
-      const adj = (r.data ?? []).find((a: any) => (a.action === "refund" || a.action === "chargeback") && a.status === "approved");
+      const adj = refunded(r.data ?? []);
       if (!adj) return json({ ok: false, why: "no_refund", paddle: view, state });
-      if (!state?.purchase || state.purchase.status !== "active") return json({ ok: true, done: "already", paddle: view, state });
-      const out = await rpc("pay_refund", { p_event_id: "repair-refund:" + txn, p_event_type: "adjustment.updated", p_env: env, p_txn: txn,
+      const waiting = state?.gift?.status === "waiting"; // 받는 사람이 아직 안 들어온 선물도 닫아요
+      if (!waiting && (!state?.purchase || state.purchase.status !== "active")) return json({ ok: true, done: "already", paddle: view, state });
+      const out = await rpc("pay_refund", { p_event_id: "repair-refund:" + txn + ":" + Date.now().toString(36), p_event_type: "adjustment.updated", p_env: env, p_txn: txn,
         p_payload: { repair: true, by: me, adjustment: adj.id, action: adj.action } });
       await rpc("ops_log", { p_admin: me, p_action: "repair_revoke", p_detail: { txn, env, out } }).catch(() => {});
       return json({ ok: !!out?.ok, done: "revoke", out, paddle: view, state: await rpc("admin_repair_state", { p_txn: txn }) });

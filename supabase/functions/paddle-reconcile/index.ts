@@ -25,7 +25,8 @@ async function rpc(fn: string, args: Record<string, unknown>, token = SRK) {
   if (!r.ok) throw new Error(fn + " " + r.status + " " + t.slice(0, 200));
   return t ? JSON.parse(t) : null;
 }
-const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "COP", "HUF", "TWD", "ISK"]);
+// 소수점 없는 돈만 (Paddle 지원 통화 표, 2026-12-27 확인). COP · HUF는 소수 두 자리라 넣으면 금액이 100배로 적혀요.
+const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "ISK"]);
 const money = (v: unknown, cur: string) => (v == null ? null : ZERO_DEC.has(cur) ? Number(v) : Number(v) / 100);
 const BASE: Record<string, string> = { live: "https://api.paddle.com", sandbox: "https://sandbox-api.paddle.com" };
 
@@ -64,9 +65,13 @@ async function runEnv(env: string) {
       };
     });
     const adjs = (await list(env, key, "/adjustments?status=approved&per_page=200&order_by=id[DESC]"))
-      .filter((a: any) => a.action === "refund" || a.action === "chargeback")
+      .filter((a: any) => ["refund", "chargeback", "chargeback_warning"].includes(a.action))
       .slice(0, 400)
-      .map((a: any) => ({ txn: a.transaction_id, action: a.action, amount: money(a.totals?.total, a.currency_code ?? "USD") }));
+      .map((a: any) => {
+        const full = a.action !== "refund" || a.type === "full" || ((a.items ?? []).length > 0 && a.items.every((i: any) => i?.type === "full"));
+        return { txn: a.transaction_id, action: a.action === "chargeback_warning" ? "chargeback" : full ? a.action : "partial_refund",
+          amount: money(a.totals?.total, a.currency_code ?? "USD") };
+      });
     const out = await rpc("pay_recon_apply", { p_env: env, p_txns: rows, p_adjs: adjs, p_err: null });
     return { env, ...out };
   } catch (e) {

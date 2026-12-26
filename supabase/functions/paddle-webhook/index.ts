@@ -46,7 +46,8 @@ async function rpc(fn: string, args: Record<string, unknown>) {
   return t;
 }
 // 돈 금액: Paddle은 가장 작은 단위 문자열("2900")로 보내요
-const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "COP", "HUF", "TWD", "ISK"]);
+// 소수점 없는 돈만 (Paddle 지원 통화 표, 2026-12-27 확인). COP · HUF는 소수 두 자리라 넣으면 금액이 100배로 적혀요.
+const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "ISK"]);
 function money(v: unknown, cur: string) {
   const n = Number(v ?? 0);
   return ZERO_DEC.has(cur) ? n : n / 100;
@@ -73,10 +74,19 @@ async function saveCard(d: any) {
   if (c && d.id) { try { await rpc("pay_set_card", { p_txn: d.id, p_card: c }); } catch (e) { console.error("card", String(e)); } }
 }
 
+// 전액 환불인지: 부가세 돌려받기나 일부 금액만 돌려준 것은 수강권을 닫지 않아요 (우리 주문은 상품이 늘 하나)
+function isFull(d: any) {
+  if (d.type === "full") return true;
+  const it = Array.isArray(d.items) ? d.items : [];
+  return it.length > 0 && it.every((i: any) => i?.type === "full");
+}
+const REVOKE = new Set(["refund", "chargeback", "chargeback_warning"]); // 경고 단계에서도 돈은 이미 돌아가요
+const LOOK = new Set(["chargeback_reverse", "chargeback_warning_reverse"]); // 돈이 다시 들어옴 → 사람이 보고 다시 열어요
+
 function slim(ev: any) {
   const d = ev.data ?? {};
   return {
-    event_type: ev.event_type, occurred_at: ev.occurred_at, id: d.id, status: d.status, action: d.action,
+    event_type: ev.event_type, occurred_at: ev.occurred_at, id: d.id, status: d.status, action: d.action, adj_type: d.type,
     transaction_id: d.transaction_id, origin: d.origin, currency_code: d.currency_code,
     totals: d.details?.totals ? { grand_total: d.details.totals.grand_total, tax: d.details.totals.tax } : undefined,
     items: (d.items ?? []).map((i: any) => ({ price_id: i.price?.id ?? i.price_id, quantity: i.quantity })),
@@ -131,9 +141,13 @@ Deno.serve(async (req) => {
       await saveCard(d);
       return new Response(out, { headers: { "Content-Type": "application/json" } });
     }
-    if ((type === "adjustment.created" || type === "adjustment.updated") &&
-        (d.action === "refund" || d.action === "chargeback") && d.status === "approved") {
-      const out = await rpc("pay_refund", { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.transaction_id, p_payload: slim(ev) });
+    if ((type === "adjustment.created" || type === "adjustment.updated") && d.status === "approved" && (REVOKE.has(d.action) || LOOK.has(d.action))) {
+      const args = { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.transaction_id, p_payload: slim(ev) };
+      if (LOOK.has(d.action) || (d.action === "refund" && !isFull(d))) {
+        await rpc("pay_flag", args);
+        return new Response("flagged");
+      }
+      const out = await rpc("pay_refund", args);
       return new Response(out, { headers: { "Content-Type": "application/json" } });
     }
     await rpc("pay_note", { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.id ?? d.transaction_id ?? null, p_payload: slim(ev) });
