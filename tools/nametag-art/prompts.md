@@ -62,7 +62,7 @@ Redraw all eight objects as ONE matching icon set, in the storybook style of pic
 
 Keep the same 4 x 2 grid and the same order as picture 1:
 Top row: 1) an open folded treasure map with a red dotted path and a red X, 2) a brown explorer backpack with a small carrot charm, 3) a light blue watering can, 4) a woven basket full of carrots.
-Bottom row: 5) one large takeaway cafe cup with a carrot on the label, 6) an open book with a small green sprout on the left page, 7) a brown spiral notebook with a yellow pencil, 8) a round glass flask with orange carrot juice.
+Bottom row: 5) one large takeaway cafe cup with a carrot on the label, 6) an open honey-yellow leather explorer's handbook with small brass corners and a small green sprout drawn on the left page, 7) a brown spiral notebook with a yellow pencil, 8) a round glass flask with orange carrot juice.
 
 What must match in all eight:
 - The same warm dark-brown outline (#6E4426) with the same thickness, rounded and smooth.

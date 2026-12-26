@@ -10,18 +10,18 @@
 ## 대화 1 · 씨앗 (첨부 camp-tent.png)
 1. `camp-tent-1` 누추한 첫 잠자리: A humble, shabby but cute first shelter, the "before" version of this tent: a small low lean-to made of an old faded cream cloth with several patches, tied with rope to two crooked sticks, one corner drooping, a thin straw mat inside, one small dented pot. No flag, no bunting, no crate. Clearly smaller and poorer than the reference, but cozy, not scary or sad.
 2. `camp-tent-3` 호텔급 텐트: The luxury glamping version of this tent, like a five-star hotel tent: a tall cream canvas pavilion with two side rooms, scalloped awning with gold trim over a wooden deck, a short red carpet at the door, two potted round trees, warm bulb strings and lanterns (all off), the same bunting and the yellow flag on top.
-3. `camp-tent-3-day`: Exactly the same picture as the last one, same size and position, but a bright morning: door curtains open and tied, light beige inside, flowers blooming at the base.
+3. `camp-tent-3-day`: Exactly the same picture as the last one, same size and position, but a bright morning: door curtains open and tied, light beige inside, flowers blooming at the base. Same pure white background, same outline, nothing else in the picture, no text.
 
 ## 대화 2 · 새싹 (첨부 camp-treehouse.png)
 1. `camp-treehouse-1` 누추한 첫 나무집: The "before" version of this tree house on the same tree: only a few uneven old planks laid on the branch, a small roof made of big leaves and one patched cloth, a knotted rope instead of the ladder. No red roof, no walls, no balcony, no lantern. Clearly poorer than the reference, but cute and cozy.
 2. `camp-treehouse-3` 나무 위 호텔: The luxury tree-top hotel version on the same tree, now bigger: three connected red-roof rooms on different branches, round windows, rope bridges, a wide balcony with flower boxes, a spiral wooden staircase around the trunk, a little round lookout at the top, many lanterns (all off).
-3. `camp-treehouse-3-day`: Exactly the same picture as the last one, same size and position, but a bright morning: windows and doors open, white curtains, small flowers in the bushes.
+3. `camp-treehouse-3-day`: Exactly the same picture as the last one, same size and position, but a bright morning: windows and doors open, white curtains, small flowers in the bushes. Same pure white background, same outline, nothing else in the picture, no text.
 
 ## 대화 3 · 꽃잎 (첨부 camp-petalhouse.png)
 1. `camp-petalhouse-1` 누추한 첫 꽃집: The "before" version of this flower house: a tiny one-room hut with cracked cream walls, a roof of only a few small faded pink petals with one petal patched with cloth, one small window, a crooked little plank door, a broken low fence. No tower, no big flower. Clearly poorer and smaller than the reference, but cute and cozy.
 2. `camp-petalhouse-3` 꽃 여관: The bigger inn version of the reference house: two floors, a small balcony, round side rooms on both sides with their own petal roofs, a taller tower with the pink flower on top, a flower arch at the gate.
 3. `camp-petalhouse-4` 꽃 호텔: The grand flower hotel, the finest house of all: wide three-floor building with layered pink petal roofs, two towers with pink flowers at different heights, rows of round windows and balconies, a big double door with an awning and a short pink carpet, climbing roses, a small round fountain in front. Luxurious but still cute and rounded, same colors, not too detailed.
-4. `camp-petalhouse-4-day`: Exactly the same picture as the last one, same size and position, but a bright morning: windows and doors open, white curtains, flowers fully bloomed, water sparkling.
+4. `camp-petalhouse-4-day`: Exactly the same picture as the last one, same size and position, but a bright morning: windows and doors open, white curtains, flowers fully bloomed, clear light-blue water in the fountain. No sparkles. Same pure white background, same outline, nothing else in the picture, no text.
 
 ## 받은 뒤
 - 검사: 글자 없음, 흰 배경, 외곽선 두께, day 그림이 밤 그림과 같은 자리인지, 첫 모습이 무섭거나 슬퍼 보이지 않는지.

@@ -23,9 +23,9 @@ No elevator, no floor objects, no characters, no text, no letters, no numbers.
 
 ## 그림 3. 엘리베이터 타는 토순이 2자세 (1536×1024)
 ```
-Use image 3 as the exact character: same face, same ears, same goggles, same white lab coat, same outline color and thickness, same proportions. Do not redesign her.
+Use image 3 as the exact character: same face, same ears, same goggles, same white lab coat, same outline color and thickness, same proportions. Do not redesign her. Her paws are empty: no flask, no test tube, no bag, no sparkles.
 Draw the same bunny twice, side by side, full body, same size, feet on the same line, with clear space between them:
-LEFT: seen from slightly behind, looking up at the floor display above the elevator door, one paw on the bag strap, curious.
+LEFT: seen from slightly behind, looking up at the floor display above the elevator door, one paw at her chin, curious.
 RIGHT: facing right, one paw stretched out to press a button at chest height, happy.
 Background: one flat pure magenta (#FF00FF). No elevator, no buttons, no text, no shadow.
 ```

@@ -65,19 +65,19 @@ Juicy, shiny cut faces, a few tiny juice drops on the wood.
 ## 7. 착즙기 (1536×1024, 첨부 2, 5)
 ```
 SHEET, 6 items in 3 columns and 2 rows. Each item is the SAME cute countertop juicer-blender, exactly the same size, position and angle: glossy white and mint base with one round dial, tall clear glass jar with a handle on the right and a spout on the left, coral lid. Only the inside of the jar changes:
-1: empty clean jar. 2: orange carrot juice. 3: orange-gold carrot apple juice. 4: pink strawberry smoothie. 5: pale yellow sparkling lemonade. 6: purple blueberry smoothie.
-Juice fills 70 percent of the jar, with a small swirl and foam on top.
+1: empty clean jar. 2: orange carrot juice. 3: orange-gold carrot apple juice. 4: pink strawberry smoothie. 5: pale yellow fizzy lemonade. 6: purple blueberry smoothie.
+Juice fills 70 percent of the jar, with a small swirl and foam on top. The glass is painted as opaque pale blue-white glass with highlights: the magenta background must NOT show through it.
 ```
 
 ## 8. 따르는 유리병 (1536×1024, 첨부 2 + 받은 7번)
 ```
-SHEET, 5 items: three in the top row, two in the bottom row. The glass jar of the juicer from the attached picture, without base and without lid, tilted to the LEFT as if pouring, spout at the lower left, same size and same angle five times. A little juice is left inside. Do NOT draw the falling stream.
+SHEET, 5 items: three in the top row, two in the bottom row. The glass jar from the juicer picture you just drew in this chat, without base and without lid, tilted to the LEFT as if pouring, spout at the lower left, same size and same angle five times. A little juice is left inside. Do NOT draw the falling stream. The glass is painted as opaque pale blue-white glass with highlights: the magenta background must NOT show through it.
 Colors in order: orange, orange-gold, pink, pale yellow with bubbles, purple.
 ```
 
 ## 9. 얼음만 든 컵 (1536×1024, 첨부 2)
 ```
-SHEET, 5 items: three in the top row, two in the bottom row. Redraw the five glasses of the attached juice sheet with EXACTLY the same cup shape, size, proportions and angle as each original, but empty: only 4 to 5 shiny ice cubes inside. No juice, no straw, no fruit, no cream.
+SHEET, 5 items: three in the top row, two in the bottom row. Redraw the five glasses of the attached juice sheet with EXACTLY the same cup shape, size, proportions and angle as each original, but empty: only 4 to 5 shiny ice cubes inside. No juice, no straw, no fruit, no cream. The glass is painted as opaque pale blue-white glass with highlights: the magenta background must NOT show through it.
 ```
 
 # 다. 쿠키: 반죽하기 → 모양 내기 → 굽기
@@ -99,7 +99,7 @@ Raw dough is matte, soft and pale. No carrot decoration yet.
 
 ## 12. 구운 뒤 (1536×1024, 첨부 3 + 받은 11번)
 ```
-SHEET, exactly the same 5 trays, same size and same cookie positions as the attached raw trays, but now baked: puffed up, golden edges, warm shine. Still no carrot decoration and no chocolate stripes. No steam.
+SHEET, exactly the same 5 trays, same size and same cookie positions as the raw trays you just drew in this chat, but now baked: puffed up, golden edges, warm shine. Still no carrot decoration and no chocolate stripes. No steam.
 ```
 
 ## 13. 오븐 (1536×1024, 첨부 3, 5)

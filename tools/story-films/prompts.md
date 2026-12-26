@@ -15,9 +15,10 @@
 Use image generation. Do not write SVG or code.
 We are making a short film for a Korean-learning app for teenagers and adults, one full-screen picture at a time. I will send the scenes one by one. Draw only ONE picture per message.
 
-Attachments: (1) the film's art style, (2) Tosuni, our bunny character, (3) how the people look. From (3) copy only the people's design, not its layout, letters or flat empty background.
+Attachments: (1) the film's art style, (2) how the people look. From (1) copy only the drawing style, light and colors, never its characters. From (2) copy only the people's design, not its layout, letters, question marks or flat empty background.
+This is real history: only real people and places. No bunny, no animal characters, no cute mascots, no fantasy.
 
-Style for every picture: the same hand-drawn style as (1) and (2): soft warm brown outlines with slightly uneven pencil-like weight, soft painted colors, one clear light source, real depth with something close to the camera, the subject in the middle and a distant background. Calm, quiet, grown-up mood. Small natural expressions, no big open-mouth smiles unless I ask.
+Style for every picture: the same hand-drawn style as (1): soft warm brown outlines with slightly uneven pencil-like weight, soft painted colors, one clear light source, real depth with something close to the camera, the subject in the middle and a distant background. Calm, quiet, grown-up mood. Small natural expressions, no big open-mouth smiles unless I ask.
 Not glossy, not 3D, no photo realism, no sparkles, no glitter, no crowded decoration.
 ABSOLUTELY no readable text, letters, numbers, logos or watermark. Paper, books and signs are blank or show only soft blurred brush marks.
 Portrait 1024 x 1536, full-bleed. Keep everything important inside the central 80% of the width, and keep the top 25% simple and calm because subtitles go there.
@@ -42,7 +43,7 @@ Picture 3: deep night, a wide view of a Joseon palace courtyard under a dark blu
 
 **L4** · 책상 앞의 세종대왕
 ```
-Picture 4: inside that lit room, King Sejong in his red royal robe and black hat, as in attachment (3) but calm and thoughtful, sits at a low desk. One hand holds a brush, the other lightly touches his own lips and throat as he feels how a sound is made. Piles of old books and blank papers around him, candle light from the left, dark room behind.
+Picture 4: inside that lit room, King Sejong in his red royal robe and black hat, as in attachment (2) but calm and thoughtful, sits at a low desk. One hand holds a brush, the other lightly touches his own lips and throat as he feels how a sound is made. Piles of old books and blank papers around him, candle light from the left, dark room behind.
 ```
 
 **L5** · 빈 종이와 붓을 위에서 봄 (글자는 Claude가 영상에서 얹음)
@@ -89,7 +90,7 @@ Picture 5: inside a dark railway warehouse in 1945, high brick walls, wooden box
 
 **S6** · 완성된 큰 사전
 ```
-Picture 6: a warm room full of soft daylight in the 1950s. Several thick dictionaries with plain dark-blue covers stand in a row on a table, no title on them. The same people, now a little older with some grey hair, stand behind the table. One of them rests a hand on a book, eyes wet, smiling quietly.
+Picture 6: a warm room full of soft daylight in the 1950s. Six thick dictionaries with plain dark-blue covers stand in a row on a table, no title on them. The same people, now a little older with some grey hair, stand behind the table. One of them rests a hand on a book, eyes wet, smiling quietly.
 ```
 
 **S7** · 낱말 카드를 건네는 토순이

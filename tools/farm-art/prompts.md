@@ -5,7 +5,7 @@
 
 ## 공통 (토순이 요청마다 앞에)
 ```
-Use the attached rabbit as the exact character: same face, cream fur, pink inner ears, green gingham headscarf tied at the side, olive-green overalls apron, white shirt, red-brown striped boots, same thick dark-brown outline and flat soft colours. Draw a sprite sheet: one horizontal row, equal spacing, plain pure white background, no text, no numbers, no frame lines, no shadows on the ground. The rabbit is the same size in every pose and the feet stand on the same invisible ground line (unless the pose is in the air). The poses must read as consecutive animation frames, each only a small change from the one before. Facing right, 3/4 view.
+Use the attached rabbit as the exact character: same face, cream fur, pink inner ears, green gingham headscarf tied at the side, olive-green overalls apron, white shirt, red-brown striped boots, same thick dark-brown outline and flat soft colours. Draw a sprite sheet, 1536 x 1024: up to 3 frames go in one row; 4 to 6 frames go in two rows of up to 3, read left to right, then the second row. Equal cells, wide equal spacing, plain pure white background, no text, no numbers, no frame lines, no shadows on the ground. The rabbit is the same size in every pose and the feet stand on the same invisible ground line in each row (unless the pose is in the air). The poses must read as consecutive animation frames, each only a small change from the one before. In every frame she faces LEFT, 3/4 view, like in the attached pictures, because the garden is on her left.
 ```
 
 ## 토순이
@@ -47,9 +47,9 @@ Use the attached rabbit as the exact character: same face, cream fur, pink inner
 ```
 
 ## 배경
-### 1. 새싹 풍경 (기준, 가로 3:1)
+### 1. 새싹 풍경 (기준, 아래 절반만 풍경)
 ```
-Look at the three attached images. Image 1 is the garden field with the wooden fence, image 2 is the farmer rabbit, image 3 shows the current app screens. Draw a new background landscape that will sit directly behind that fence, in exactly the same hand-drawn picture-book style, soft flat colours, gentle paper texture; far things are paler with thinner, lighter outlines. A very wide, low countryside view, 3:1: three layers of soft rolling green hills, on the middle hill a tiny Korean village of four or five small hanok houses with grey-blue tiled roofs at different sizes and angles, a narrow winding path, a few round trees and two pine trees, one small stone wall, small vegetable rows. Keep the centre calm and low, taller things toward the left and right thirds. No sky, no clouds, no sun: everything above the hills is plain pure white. The hills fill the bottom edge. Left and right edges end at the same hill height so it can repeat sideways. No people, animals, text or fence. Do not copy the same tree or house twice.
+Look at the three attached images. Image 1 is the garden field with the wooden fence, image 2 is the farmer rabbit, image 3 shows the current app screens. Draw a new background landscape that will sit directly behind that fence, in exactly the same hand-drawn picture-book style, soft flat colours, gentle paper texture; far things are paler with thinner, lighter outlines. Picture size 1536 x 1024. The scenery is a very wide, low countryside band that fills only the bottom half of the picture: three layers of soft rolling green hills, on the middle hill a tiny Korean village of four or five small hanok houses with grey-blue tiled roofs at different sizes and angles, a narrow winding path, a few round trees and two pine trees, one small stone wall, small vegetable rows. Keep the centre calm and low, taller things toward the left and right thirds. No sky, no clouds, no sun: everything above the hills, the whole top half, is plain pure white. The hills fill the bottom edge. Left and right edges end at the same hill height so it can repeat sideways. No people, animals, text or fence. Do not copy the same tree or house twice.
 ```
 ### 2. 씨앗 풍경
 ```
@@ -61,7 +61,7 @@ Keep the houses, path and hills of the first landscape in exactly the same place
 ```
 ### 4. 밤 풍경
 ```
-Keep the houses, path and hills of the first landscape in exactly the same places, but now a calm night: deep blue-green hills, darker roofs, warm yellow light in the hanok windows with a soft small glow. No sky, moon or stars. All the same rules.
+Keep the houses, path and hills of the first landscape in exactly the same places, but now a calm night: deep blue-green hills, darker roofs, warm yellow light in the hanok windows, flat colour, no glow around them. No sky, moon or stars. All the same rules.
 ```
 ### 5. 구름 5개
 ```

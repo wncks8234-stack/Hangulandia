@@ -24,17 +24,18 @@ MOST IMPORTANT: the art style must not change. This is an EDIT of my existing pi
 - same amount of detail: large simple roof tiles (about 8 to 10 rows across), no tiny realistic tiles, no wood grain, no stone texture
 Not realistic, not watercolour, not ink painting, not anime background, not 3D.
 
-Right now the cafe looks like a European cottage. Change only the building parts so it has a gentle Korean hanok feeling. A cozy neighbourhood hanok cafe, NOT a palace and NOT a temple.
+Right now the cafe looks like a European cottage. Change only the building parts so it has a slight, gentle Korean hanok feeling: at first glance it is still my same carrot cafe. A cozy neighbourhood cafe, NOT a palace and NOT a temple.
 
-Start with STAGE 2 (picture 2). Keep from picture 2: the same camera angle, the building on the left side at the same size, the path curving to the front, the warm honey and cream colours, the soft evening sky, the round wooden carrot sign, the brown outlines and the soft storybook colouring.
+Start with STAGE 2 (picture 2). Keep from picture 2: the same camera angle, the building on the left side at the same size, the path curving to the front, the warm honey and cream colours, the soft evening sky, the round wooden carrot sign, the brown outlines and the soft storybook colouring, the climbing leaves and small white flowers on the house, and the small table with two chairs in front.
 
 Change to hanok:
 - roof: low Korean tiled roof (giwa) in soft light warm grey like picture 5 (never black), rows of rounded tiles, eaves that curve up gently at the corners, round roof-end tiles. No chimney.
 - walls: cream plaster between plain honey-coloured wooden pillars and beams, on a low stone base
 - window and door: wooden lattice (changsal) with warm light shining through hanji paper; one part of the window open so the cakes and drinks inside can be seen
-- a narrow wooden porch (toenmaru) with one flat cushion and a small low table with a tea cup
-- yard: a low stone wall with small roof tiles on top, two or three brown onggi jars, one persimmon branch
-- instead of the striped awning, a simple cream cloth canopy tied to the eaves
+- a narrow wooden porch (toenmaru) along the front
+- two brown onggi jars next to the door instead of the barrel
+- the yellow and white awning stays, a little smaller, under the eaves
+Change nothing else and add nothing else.
 
 Keep EMPTY: the lower right part of the picture (right 55%, bottom 55%) is only path and grass. My app places a character there. The top left and top right corners stay calm (sky, leaves), because small labels sit there.
 
@@ -51,7 +52,7 @@ It must look clearly smaller and simpler than stage 2. Same empty area at the lo
 ## 3단계 소문난 카페
 ```
 Now STAGE 3, the same cafe after it became famous, in exactly the same art style, outlines, camera angle and colours as the picture you just made and as picture 6. Edit picture 3, do not invent a new scene.
-It is clearly the stage 2 house grown bigger: same grey tiled roof, same wooden pillars, same lattice windows with warm light, same round carrot sign, now with two floors. The upper floor is an open wooden pavilion (numaru) with a simple railing and one low table. The yard has two low tables with cushions, stepping stones, the low tiled stone wall, a few onggi jars and a small persimmon tree. A few plain cream paper lanterns hang under the eaves.
+It is clearly the stage 2 house grown bigger: same grey tiled roof, same wooden pillars, same lattice windows with warm light, same round carrot sign, now with two floors. The upper floor is an open wooden pavilion (numaru) with a simple railing and one low table. The yard keeps the tables, chairs and stepping stones of picture 3, plus a few onggi jars. Two plain cream paper lanterns hang under the eaves. Nothing else is added.
 Lively, but not crowded and not a palace. Same empty area at the lower right, same rules.
 ```
 
