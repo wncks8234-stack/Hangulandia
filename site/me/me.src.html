@@ -2326,6 +2326,24 @@ body:has(.gs [data-gs=close]) .axlk-c{left:calc(50% - 130px)}}
 .dg-l{margin:8px 0 4px!important;font-size:14px;line-height:1.5;color:#5B4636;text-align:left;word-break:keep-all}
 .dg-p button{padding:8px 12px!important}
 
+/* 고른 표시 = AI 빛 */
+@property --gla{syntax:'<angle>';inherits:false;initial-value:0deg}
+.ax-st3 .tn-mode,.ax-st3 .tn-opt{position:relative}
+.ax-st3 .tn-mode button::after,.ax-st3 .tn-opt button::after{content:none!important}
+.ax-st3 .tn-mode button,.ax-st3 .tn-opt button{z-index:1;transform:none!important}
+.ax-st3 .tn-mode button b,.ax-st3 .tn-opt button b{transition:color .3s}
+.ax-st3 .tn-mode button:not(.on):hover b,.ax-st3 .tn-opt button:not(.on):hover b{color:color-mix(in srgb,var(--a3) 80%,#3F3129)}
+.ax-st3 .tn-mode button.on b,.ax-st3 .tn-opt button.on b{font-weight:700}
+.glw{position:absolute;z-index:0;border-radius:18px;opacity:0;pointer-events:none;overflow:hidden;--g1:color-mix(in srgb,var(--a2) 24%,#fff);--g2:color-mix(in srgb,var(--tg) 24%,#fff);background:linear-gradient(110deg,var(--g1),#fff 34%,var(--g2) 62%,var(--g1));background-size:240% 100%;animation:glF 7s linear infinite;transition:opacity .25s}
+.glw.on{opacity:1}
+.glw::before,.glw::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.glw::before{background:color-mix(in srgb,var(--a2) 48%,#fff)}
+.glw::after{padding:2.5px;opacity:0;background:conic-gradient(from var(--gla),transparent 0 52%,var(--a2) 72%,var(--a3) 86%,#fff 96%,transparent)}
+.glw.run::after{animation:glR 1.15s .12s cubic-bezier(.4,.1,.3,1) both}
+@keyframes glF{to{background-position:-240% 0}}
+@keyframes glR{0%{--gla:0deg;opacity:0}15%{opacity:1}75%{opacity:1}100%{--gla:400deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){.glw,.glw.run::after{animation:none}}
+
 /* 2026-12-25 질문하기 = 율미와 대화(누르기만) */
 .chz-cs{}
 .chz-ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:q}.chz-ol li{counter-increment:q}
@@ -2843,7 +2861,22 @@ var TSAVED=JSON.parse(JSON.stringify(TUNE)),TDG=null,TDP=null;
 function tuneLoad(){if(TLOAD)return;TLOAD=true;rpc('web_tune_get').then(function(v){if(v&&typeof v.x==='number'){TUNE={x:+v.x,y:+v.y,st:+v.st||0};TSAVED=JSON.parse(JSON.stringify(TUNE));TFIRST=false;try{localStorage.setItem('yl-tune',JSON.stringify(TUNE));}catch(e){}if(/#\/ai/.test(location.hash))route();}}).catch(function(){});}
 function tuneSave(){TSAVED=JSON.parse(JSON.stringify(TUNE));TFIRST=false;try{localStorage.setItem('yl-tune',JSON.stringify(TUNE));}catch(e){}rpc('web_tune_set',{p:{x:+TUNE.x.toFixed(3),y:+TUNE.y.toFixed(3),st:TUNE.st}}).catch(function(){toast(t('netErr'));});}
 function tuneDirty(){var p=plan();return Math.abs(TUNE.x-TSAVED.x)>.01||Math.abs(TUNE.y-TSAVED.y)>.01||TUNE.st!==TSAVED.st||(TDG&&TDG!==p.goal)||(TDD&&!dgSame(TDD,DGL));}
-function tuneBar(){var b=document.getElementById('tnap'),d=tuneDirty();if(b)b.hidden=!d;var x=document.querySelector('.ax-txt');if(x)x.classList.toggle('tuning',!!d||!!window.__tnDrag);}
+/* 2026-12-26 율미: 고른 표시 = AI 빛. 앞에 고른 자리에서 새 자리로 미끄러져 가서 감싸고, 테두리에 빛이 한 바퀴 돌아요 */
+var GLD={};
+function aiGlide(still){[].forEach.call(document.querySelectorAll('.ax-st3 .tn-mode,.ax-st3 .tn-opt'),function(g,n){
+  var k=g.classList.contains('tn-mode')?'m':g.classList.contains('dg-p')?'p':'g',on=g.querySelector('button.on'),e=g.querySelector('.glw'),new0=!e;
+  if(new0){e=document.createElement('i');e.className='glw';e.setAttribute('aria-hidden','true');g.appendChild(e);}
+  if(!on||!on.offsetWidth){e.classList.remove('on');GLD[k]=null;return;}
+  var R={x:on.offsetLeft-4,y:on.offsetTop-2,w:on.offsetWidth+8,h:on.offsetHeight+4},P=GLD[k],same=P&&P.x===R.x&&P.y===R.y&&P.w===R.w&&P.h===R.h;
+  var set=function(q){e.style.left=q.x+'px';e.style.top=q.y+'px';e.style.width=q.w+'px';e.style.height=q.h+'px';};
+  set(R);e.classList.add('on');GLD[k]=R;if(same||still||axReduce()||!e.animate)return;
+  var f=function(q,o){return {left:q.x+'px',top:q.y+'px',width:q.w+'px',height:q.h+'px',opacity:o==null?1:o};};
+  if(P){var M=P.y===R.y?{x:Math.min(P.x,R.x),y:R.y+3,w:Math.max(P.x+P.w,R.x+R.w)-Math.min(P.x,R.x),h:R.h-6}:{x:(P.x+R.x)/2,y:(P.y+R.y)/2,w:(P.w+R.w)/2*.8,h:(P.h+R.h)/2*.8};
+    e.animate([f(P),Object.assign(f(M),{offset:.42}),f(R)],{duration:460,easing:'cubic-bezier(.3,.7,.2,1)'});}
+  else e.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+  e.classList.remove('run');void e.offsetWidth;e.classList.add('run');});}
+window.addEventListener('resize',function(){aiGlide(true);});
+function tuneBar(){aiGlide();var b=document.getElementById('tnap'),d=tuneDirty();if(b)b.hidden=!d;var x=document.querySelector('.ax-txt');if(x)x.classList.toggle('tuning',!!d||!!window.__tnDrag);}
 function tunePick(sel,el){document.querySelectorAll(sel).forEach(function(x){var on=x===el;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});tuneBar();}
 function tuneApply(btn){if(btn)btn.disabled=true;var p=plan(),g=TDG&&TDG!==p.goal?TDG:null,k=null;tuneSave();if(TDD||!DGL)dgSave(dgCur());TDD=null;
   var fin=function(){TDG=TDP=null;if(k)HB.anim=true;route();setTimeout(function(){var o=document.querySelector('.ax-hero .ax-orb');if(o){o.classList.remove('flash');void o.offsetWidth;o.classList.add('flash');}},30);toast(lc('바꾼 설정을 적용했어요!','¡Listo, cambios aplicados!'));};
@@ -3025,7 +3058,7 @@ try{window.YLAIM=YLAIM;}catch(e){}
   window.addEventListener('resize',function(){[].forEach.call(document.querySelectorAll('.ax-orb.big'),function(o){if(o._sp){o._sp.cv.remove();o._sp=null;}});});
 })();
 
-function vAI(){if(isPaid()){tuneLoad();dgLoad();}setTimeout(function(){var e=document.getElementById('axaim');if(e&&!e.innerHTML)YLAIM.mount(e);},0);
+function vAI(){GLD={};setTimeout(function(){aiGlide(true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){aiGlide(true);});},0);if(isPaid()){tuneLoad();dgLoad();}setTimeout(function(){var e=document.getElementById('axaim');if(e&&!e.innerHTML)YLAIM.mount(e);},0);
   var a=myAI(),p=plan(),pk=todayPick(),lv=curLevel(),b=baseMin(lv),ko=lang==='ko',dark=a.id==='ai_firefly';
   var mm=function(k,base){return Math.max(5,Math.round((base||b)*MULT[k]/5)*5);};
   if(!p.goal&&!AX.seen&&!AX.chat){AX.chat='goal';}
