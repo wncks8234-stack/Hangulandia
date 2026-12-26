@@ -5,7 +5,7 @@
    hlVo.typed(글) → 학생이 직접 쓴 글: 통째로 → 낱말씩 → 글자씩 이어서      hlVo.stop() → 멈춤 */
 (function () {
   if (window.hlVo) return;
-  var W = window.HL_VOICE.words, S = window.HL_VOICE.sentences, PEND = window.HL_VOICE.pending, V = '3';
+  var W = window.HL_VOICE.words, S = window.HL_VOICE.sentences, PEND = window.HL_VOICE.pending, V = '4';
   var A = null, C = null, un = false, run = 0;
   var norm = function (t) { return String(t == null ? '' : t).replace(/\u2060/g, '').replace(/\s+/g, ' ').trim(); };
   /* 띄어쓰기와 문장 부호만 다른 글은 같은 녹음. 묻는 말(?)은 억양이 달라서 따로 */
