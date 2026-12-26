@@ -1,4 +1,4 @@
-# 맵 이야기 그림 17장 (ChatGPT, 2026-12-26 사장님 "필요한 그림 있으면 챗지피티한테 받자")
+# 맵 이야기 그림 18장 (ChatGPT, 2026-12-26 사장님 "필요한 그림 있으면 챗지피티한테 받자")
 
 첨부(대화 처음에 한 번): refs/1-cast.jpg, refs/2-world.jpg, refs/3-screens.jpg. 한 대화에서 1번부터 한 장씩.
 이야기: Docs "맵 이야기 시나리오". 이미 앱에 있어 다시 그리지 않는 것: 여우 · 곰 · 다람쥐 · 부엉이 · 강아지(`cf-*`), 배경(`jr-*`), 나무 팻말(`jr-m-*`), 토순이.
@@ -25,6 +25,9 @@ Image 1 is the cast of my app (cafe friends and the rabbit), image 2 is the worl
 10. **5~8화 주민**: wall builder (terracotta overalls, trowel), gardener (green dungarees, straw basket), lantern keeper (indigo robe, long lighting pole), baby rabbit (cream onesie, sitting).
 11. **할아버지 둘과 어린 토순이**: two rows. Row one, an old boatman rabbit with grey fur, a wide reed hat and a faded blue vest: lying asleep with the hat over his face; awake, smiling, holding one wooden oar. Row two, 5 drawings: an old gatekeeper rabbit with white eyebrows, short white beard and a simple indigo hanbok, (1) sitting on a stool turned away, (2) turning to look, (3) laughing and holding out an old key; a small child rabbit in a yellow hanbok, (4) looking up curiously, (5) running happily.
 
+## 꽃잎 동행 (12/26 16:29 사장님 확정: 꼬마 해치 '마루')
+18. **마루**: a small young Korean haechi (the gentle guardian animal said to keep fire away), the size of the rabbit's knee, walking on four short legs. Our own design: warm cream-white body, soft jade-green curls on the head, chest and tail tip, two tiny rounded ears, one small soft bump in the middle of the forehead instead of a horn, a short round nose, quiet kind eyes, a small old brass bell on an indigo cord. Not pink, not orange, no long fangs, no fierce face, not a lion cub, not based on any existing city mascot. One horizontal row of 6 poses, same size, feet on the same line: (1) sitting calmly, looking up to the left, (2) head tilted, puzzled, (3) eyes closed, remembering something, (4) nodding with a small smile, (5) walking to the left seen from behind at 3/4, (6) sitting proudly like a guardian, front view. Below them, one separate drawing of the empty collar of curls seen from the front, and eight small separate pale-pink petals in a row.
+
 ## 물건 (글자는 앱이 올리므로 모두 비워 둠)
 12. **말 돌**: six blank stepping stones seen slightly from above, warm cream-beige like the path stones in image 2: two small round pebbles, two wide ovals, two long flat ones. The flat top of each is clean and empty, so a word can be written on it. Under them the same six stones in a cool, dim grey-violet version, identical shapes.
 13. **씨앗 물건**: six separate objects in two rows: a small broken wooden footbridge with only its posts, the same bridge repaired, a gate made of green vines closed, the same gate open, a wooden water barrel with a blank name tag, a blank wooden village signboard with a small tiled roof.
@@ -35,4 +38,4 @@ Image 1 is the cast of my app (cafe friends and the rabbit), image 2 is the worl
 
 ## 검사
 개수 · 자세 순서, 같은 얼굴과 옷, 흰 배경, 글자 없음, 테두리 두께가 1-cast와 같은지. 틀리면 같은 대화에서 그 부분만 최대 2번. 받은 뒤 잘라서 `ms-*.webp`로 만들고, 앱에 넣기 전에 화면을 사장님께 먼저 보여 드림.
-순서: 1(확인) → 12 → 8 → 2 → 9 → 13, 나머지. 앞의 6장이면 각 레벨 1화 첫 장면을 만들 수 있음.
+순서: 1(확인) → 12 → 18 → 8 → 2 → 9 → 13, 나머지. 앞의 7장이면 각 레벨 1화 첫 장면을 만들 수 있음.
