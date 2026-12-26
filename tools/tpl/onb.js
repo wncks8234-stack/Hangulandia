@@ -156,7 +156,7 @@
       if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
       var s = ST[k], stay = s.sit && lastC === 'ai';
       busy = true; bub.style.opacity = '0'; if (!stay) who.style.opacity = '0'; if (s.sit) sitOn();
-      var run = function () { setTimeout(function () { i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
+      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
       if (s.pre) { try { var r = s.pre(); if (r && r.then) { r.then(run, run); return; } } catch (e) {} }
       run();
     }

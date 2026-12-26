@@ -14,7 +14,7 @@ function hush(){run++;busy=false;tm.forEach(clearTimeout);tm=[];if(au){try{au.pa
 function again(id,el){if(busy)return;if(au){try{au.pause()}catch(e){}}if(R)[].forEach.call(R.querySelectorAll('.rt-s.on'),function(x){x.classList.remove('on')});play(id,el)}
 function wait(f,ms){var r=run;tm.push(setTimeout(function(){if(r===run)f()},ms))}
 /* 녹음 파일만 씀. 기기 음성으로 넘어가지 않음 */
-function play(id,el,end){var r=run,a=new Audio('media/'+id+'.mp3?v=2'),dn=false;au=a;duck(true);if(el)el.classList.add('on');var f=function(ok){if(dn)return;dn=true;if(el)el.classList.remove('on');if(r!==run)return;duck(false);end&&end(ok)};a.onended=function(){f(true)};a.onerror=function(){f(false)};var p=a.play();if(p&&p.catch)p.catch(function(){f(false)})}
+function play(id,el,end){var r=run,a=new Audio('media/'+id+'.mp3?v=3'),dn=false;au=a;duck(true);if(el)el.classList.add('on');var f=function(ok){if(dn)return;dn=true;if(el)el.classList.remove('on');if(r!==run)return;duck(false);end&&end(ok)};a.onended=function(){f(true)};a.onerror=function(){f(false)};var p=a.play();if(p&&p.catch)p.catch(function(){f(false)})}
 /* 누르고 있는 동안만 스페인어 */
 function hold(el,es,on,off,used){var t=0,h=false,x=0,y=0;el.__h=function(){return h};
 el.addEventListener('pointerdown',function(e){if(e.button)return;h=false;x=e.clientX;y=e.clientY;clearTimeout(t);t=setTimeout(function(){h=true;put('yoolmi-rt-hold','1');on();el.classList.add('es');used&&used()},260)});
