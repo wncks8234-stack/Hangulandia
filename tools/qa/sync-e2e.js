@@ -175,6 +175,31 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('buying the next level opens it at once (recheck)', got === 1 && (await LS(D2.p, 'yoolmi-app-max')) === '1' && (await lv()) === 0, 'got=' + got);
   await D2.c.close(); DB.appLevel = null;
 
+  // R: 관리자가 사라진 기록을 되돌림 (2026-12-26): 지워진 기록을 받은 폰이 되돌린 기록을 그대로 받아야 함. 그 사이 폰에서 새로 한 것도 남아야 함
+  DB.deleted = false; DB.errors = []; DB.ops = []; DB.items = {}; DB.carrots = 120; DB.cafe = 0;
+  const full = Object.assign({}, BASE, { 'yoolmi-hw-LH-w1': '1', 'yoolmi-hw-LH-w2': '1', 'yoolmi-book-lv1': '1', 'yoolmi-book-lv2': '1', 'yoolmi-owned': '["a"]' }); delete full['hl-reset-ep'];
+  const wiped = Object.assign({}, BASE); delete wiped['hl-reset-ep'];
+  DB.state = Object.assign({}, wiped); DB.at = stamp(); DB.carrots = 0;
+  const R = await device(Object.assign({}, BASE, { 'mock-session': '1' }));
+  let notice = null; await R.p.route('**/rest/v1/app_config*', (rt) => rt.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(notice && /notice/.test(rt.request().url()) ? [{ value: notice }] : []) }));
+  await R.p.goto('http://localhost:8791/Hangulandia/', { waitUntil: 'commit' }); await R.p.waitForTimeout(9000);
+  ok('phone starts with the lost record', (await LS(R.p, 'yoolmi-hw-LH-w1')) === null && (await LS(R.p, 'yoolmi-coins')) === '0');
+  await put(R.p, { 'yoolmi-wr-ssang': '[2]' });   /* 되돌리기 직전에 폰에서 한 공부(아직 안 올라감) */
+  DB.state = Object.assign({}, full); DB.items = { 'yoolmi-owned': '["a"]' }; DB.carrots = 120; DB.at = stamp();   /* admin_backup_restore */
+  await show(R.p); await R.p.waitForTimeout(6000);
+  ok('restored record reaches the phone', (await LS(R.p, 'yoolmi-hw-LH-w2')) === '1' && (await LS(R.p, 'yoolmi-book-lv2')) === '1' && (await LS(R.p, 'yoolmi-owned')) === '["a"]', 'hw2=' + (await LS(R.p, 'yoolmi-hw-LH-w2')));
+  ok('restored carrots reach the phone', (await LS(R.p, 'yoolmi-coins')) === '120', await LS(R.p, 'yoolmi-coins'));
+  ok('server keeps the restored record and the new study', DB.state['yoolmi-hw-LH-w2'] === '1' && DB.state['yoolmi-wr-ssang'] === '[2]' && DB.carrots === 120, JSON.stringify({ hw: DB.state['yoolmi-hw-LH-w2'], wr: DB.state['yoolmi-wr-ssang'], c: DB.carrots }));
+  const ntc = () => R.p.evaluate(() => { const e = document.getElementById('hl-ntc'); return e ? e.firstChild.textContent : null; });
+  ok('no notice when it is off', (await ntc()) === null);
+  notice = { on: true, id: 'n1', ko: '공지예요', es: 'Aviso' };
+  await R.p.reload({ waitUntil: 'commit' }); await R.p.waitForTimeout(7000);
+  ok('notice shows in the app language', (await ntc()) === 'Aviso', String(await ntc()));
+  if (process.env.HL_SHOT) await R.p.screenshot({ path: process.env.HL_SHOT });
+  await R.p.click('#hl-ntc button'); ok('notice closes and stays closed', (await ntc()) === null && (await LS(R.p, 'hl-notice-x')) === 'n1');
+  ok('no script errors on device R', R.p.__errs.length === 0, R.p.__errs.join(' | '));
+  await R.c.close();
+
   // C: shell and screen from different releases -> one reload, then reported
   DB.deleted = false; DB.errors = []; verOverride = 'OLD-RELEASE';
   const C = await device(Object.assign({}, BASE, { 'mock-session': '1' }));

@@ -830,6 +830,11 @@ body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-ra
 .adlva{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1}.adlva input{min-height:40px;border:1px solid var(--line2);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
 .adx{border-color:#C9584A!important;color:#A6473C}
 .adk{display:flex;gap:8px;flex-wrap:wrap}.adk input{min-height:40px;border:1px solid var(--line2);border-radius:10px;padding:0 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}.adk input[type=number]{width:150px}.adk input[type=text]{flex:1;min-width:180px}
+#ylntc{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF1C9;color:#4A3626;padding:9px 48px;font-size:14px;line-height:1.45;text-align:center}#ylntc p{margin:0}#ylntc button{position:absolute;right:4px;top:50%;margin-top:-20px;width:40px;height:40px;font-size:20px;color:inherit}
+.adbk li{align-items:center;flex-wrap:wrap}.adbk button{margin-left:auto;flex:none;white-space:nowrap}.adbk .adx{border-width:1px}.adg .ader{min-width:0;flex:1}.ader i{display:block;font-style:normal;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+@media (min-width:761px){body[style*='--ntc'] .sb{top:var(--ntc);height:calc(100vh - var(--ntc))}}
+@media (max-width:760px){body[style*='--ntc'] .rail{top:calc(12px + var(--ntc))!important}#ylntc{padding-top:calc(9px + env(safe-area-inset-top))}}
+.rs-q{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:13px}.rs-f{display:grid;gap:8px;max-width:640px;margin-top:8px;justify-items:start}.rs-f input,.rs-f select{font:inherit;font-size:14px;min-height:42px;width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink)}.rs-d{grid-template-columns:auto auto 1fr;align-items:center}.rs-d label{display:flex;align-items:center;gap:6px;font-size:14px}.rs-d label input{width:72px}.rs-d button{grid-column:1/-1}.rs-on{display:flex;gap:12px;align-items:center;max-width:640px;padding:12px 0;margin-top:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.rs-on p{margin:0;flex:1;min-width:0}.rs-on p b{display:block;font-size:14px}@media (max-width:760px){.adbk li>span{flex-basis:100%}.rs-d{grid-template-columns:auto 1fr}.rs-d input[name=note]{grid-column:1/-1}}
 .adg{list-style:none;margin:6px 0 0;padding:0;font-size:13px}.adg li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.adg li span{color:var(--mute);min-width:84px}.adg li small{margin-left:auto}
 @media (max-width:760px){.adr{grid-template-columns:1fr;gap:8px}.adm{flex-direction:row;gap:12px;align-items:center}.adlv{flex-wrap:wrap}.adlva{flex-basis:100%}}
 /* 홈 (2026-12-22 시안 A + AI 먼저) */
@@ -2493,6 +2498,20 @@ function title(L){return lang==='ko'?L.title_ko:L.title_es;}
 function fmtDate(iso){var d=new Date(iso);return lang==='ko'?d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});}
 function daysTo(iso){return Math.max(0,Math.ceil((new Date(iso)-Date.now())/86400000));}
 var $root=document.getElementById('root');
+/* 2026-12-26 율미: 관리자 공지(app_config 'notice', 로그인 없이 읽음). 앱의 hl-core.js도 같은 글을 보여요 */
+var NTC=null,NTCt=0;
+function ylNotice(load){
+  var draw=function(){var x='';try{x=localStorage.getItem('yl-notice-x')||'';}catch(_){}
+    var el=document.getElementById('ylntc'),on=NTC&&NTC.on===true&&NTC.id&&x!==NTC.id,txt=on?(/^ko/.test(document.documentElement.lang)?NTC.ko:NTC.es):'';
+    if(!on||!txt){if(el)el.remove();document.body.style.removeProperty('--ntc');return;}
+    if(!el){el=document.createElement('div');el.id='ylntc';el.setAttribute('role','status');document.body.insertBefore(el,document.body.firstChild);}
+    el.innerHTML='<p>'+esc(txt)+'</p><button data-ntx="'+esc(NTC.id)+'" aria-label="'+(txt===NTC.ko?'닫기':'Cerrar')+'">×</button>';
+    document.body.style.setProperty('--ntc',el.offsetHeight+'px');};
+  if(!load){draw();return;}
+  if(load!==1&&Date.now()-NTCt<3e5){draw();return;}NTCt=Date.now();
+  if(DEMO){NTC=/[?&]notice=1/.test(location.search)?{on:true,id:'d',ko:RSN[1][1],es:RSN[1][2]}:null;draw();return;}
+  fetch(SB+'/rest/v1/app_config?select=value&key=eq.notice',{headers:{apikey:KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(a){if(a){NTC=a[0]?a[0].value:null;draw();}}).catch(function(){});
+}
 function toast(m){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on');},2200);}
 
 /* ---------- auth ---------- */
@@ -2607,6 +2626,11 @@ function demoRpc(n,b){
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
   if(n==='admin_pay_list'){var d=new Date();return Promise.resolve([{at:d.toISOString(),level:'LH',status:'active',amount:9,currency:'USD',env:'sandbox',ends_at:new Date(Date.now()+31*86400000).toISOString(),email:'sofia@example.com'}]);}
   if(n==='admin_students'){var e=new Date(Date.now()+150*86400000).toISOString(),F='2099-12-31T14:59:59Z';return Promise.resolve([{id:'d1',email:'sofia@example.com',name:'Sofía',joined:new Date(Date.now()-21*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'MX',staff:false,carrots:120,coins:30,lessons_done:1,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d3',email:'diego@example.com',name:'Diego',joined:new Date(Date.now()-30*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'PE',staff:false,carrots:0,coins:0,lessons_done:2,levels:{LH:{ends_at:null},SS:{ends_at:e},GE:{ends_at:null}}},{id:'d4',email:'lucia@example.com',name:'Lucía',joined:new Date(Date.now()-45*86400000).toISOString(),last_seen:new Date().toISOString(),role:'student',country:'MX',staff:false,carrots:0,coins:0,lessons_done:4,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d5',email:'mateo@example.com',name:'Mateo',joined:new Date().toISOString(),last_seen:new Date().toISOString(),role:'student',country:'AR',staff:false,carrots:0,coins:0,lessons_done:0,levels:{LH:{ends_at:e},SS:{ends_at:null},GE:{ends_at:null}}},{id:'d2',email:'yoolmi@example.com',name:'율미',joined:new Date(Date.now()-40*86400000).toISOString(),last_seen:new Date().toISOString(),role:'admin',country:'KR',staff:true,carrots:0,coins:0,lessons_done:0,levels:{LH:{ends_at:F},SS:{ends_at:F},GE:{ends_at:F}}}]);}
+  if(n==='admin_backup_list')return Promise.resolve({now:{lv:'LH',ch:1,books:0,carrots:0,ver:'20261226.0435-x'},list:[{id:3,kind:'before',day:'2026-12-26',at:new Date().toISOString(),lv:'LH',ch:2,books:4,carrots:120},{id:2,kind:'daily',day:'2026-12-25',at:new Date(Date.now()-864e5).toISOString(),lv:'LH',ch:2,books:4,carrots:115},{id:1,kind:'daily',day:'2026-12-24',at:new Date(Date.now()-1728e5).toISOString(),lv:'LH',ch:2,books:3,carrots:90}]});
+  if(n==='admin_student_errors')return Promise.resolve([{msg:'save_state_v5: TypeError: Failed to fetch',n:3,last:new Date().toISOString(),web:false},{msg:"TypeError: Cannot read properties of undefined (reading 'id')",n:1,last:new Date(Date.now()-2*864e5).toISOString(),web:false}]);
+  if(n==='admin_backup_restore')return Promise.resolve({ok:true});
+  if(n==='admin_notice_set')return Promise.resolve({ok:!!(!b.p_on||(b.p_ko&&b.p_es)),why:'empty',notice:{on:b.p_on,id:'x',ko:b.p_ko,es:b.p_es}});
+  if(n==='admin_extend_all')return Promise.resolve({ok:true,students:4,n:5,applied:b.p_apply});
   if(n==='admin_app_status'){return Promise.resolve({d1:{lv:'LH',ch:2,fin:null,ago:1},d3:{lv:'LH',ch:3,fin:null,ago:9},d4:{lv:null,ch:null,fin:'LH',ago:0}});}
   if(n==='admin_student_log')return Promise.resolve([{at:new Date().toISOString(),action:'set_access',detail:{level:'LH',ends:'2027-05-21'},by:'yoolmi@example.com'}]);
 
@@ -3996,11 +4020,37 @@ function adApp(x){
   return '<span class="ada">앱 · '+w+' · '+(n==null?'막 시작했어요':n>=7?'<b>'+n+'일째 안 들어옴</b>':n===0?'오늘 접속':n===1?'어제 접속':n+'일 전 접속')+'</span>';
 }
 function adLoad(){adAppLoad();AD.busy=true;AD.err='';rpc('admin_students',{p_q:AD.q||null}).then(function(r){AD.list=r||[];AD.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(e){AD.busy=false;AD.err=String(e&&e.message||e);if(/^#\/?admin/.test(location.hash))route();});}
-function adLog(id){AD.lv=null;rpc('admin_level_info',{p_user:id}).then(function(r){AD.lv=r||{};if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.lv={err:1};});AD.log=null;rpc('admin_student_log',{p_user:id}).then(function(r){AD.log=r||[];if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.log=[];});}
-var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'카페 코인',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
+/* 2026-12-26 율미: 앱 기록 사본(7일)으로 되돌리기 + 그 학생이 겪은 오류 */
+function adRescue(id){AD.bk=null;AD.er=null;AD.bkq=null;
+  rpc('admin_backup_list',{p_user:id}).then(function(r){if(AD.sel!==id)return;AD.bk=r||{};if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.bk={err:1};if(AD.sel===id)route();});
+  rpc('admin_student_errors',{p_user:id}).then(function(r){if(AD.sel!==id)return;AD.er=r||[];if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.er=[];});}
+function adWhere(o){return (o.lv?lvName(o.lv)+' 챕터 '+o.ch:o.fin?lvName(o.fin)+' 마침':'기록 없음')+' · 책 '+(o.books||0)+'권 · 당근 '+(o.carrots||0);}
+function adErrKo(m){return /failed to fetch|load failed|networkerror|\[offline\]/i.test(m)?'인터넷이 끊겼어요':/jwt|token|not signed in/i.test(m)?'로그인이 풀렸어요':/quota|too large/i.test(m)?'폰 저장 공간이나 기록이 꽉 찼어요':'앱 오류';}
+function adRescueBox(x){
+  var h='<h3>앱 기록 되돌리기</h3>',b=AD.bk;
+  if(!b)h+='<p class="sm">불러오는 중…</p>';
+  else if(b.err)h+='<p class="sm">불러오지 못했어요. 새로고침해 주세요.</p>';
+  else{
+    h+='<p class="sm">'+(b.now?'지금: '+adWhere(b.now)+(b.now.ver?' · 앱 '+esc(String(b.now.ver).split('-')[0]):''):'앱을 아직 시작하지 않았어요.')+'</p>';
+    if((b.list||[]).length)h+='<ul class="adg adbk">'+b.list.map(function(o){var d=adDate(o.at),q=AD.bkq===o.id,
+      nm=o.kind==='before'?adDate(o.at)+' '+new Date(o.at).toLocaleTimeString('ko',{hour:'2-digit',minute:'2-digit'})+' · 바뀌기 바로 전':adDate(o.day+'T12:00:00+09:00');
+      return '<li><span>'+nm+'</span>'+adWhere(o)+(q?'<button class="chip adx" data-adbk="'+o.id+'" data-go="1">정말 되돌릴까요?</button>':'<button class="lk" data-adbk="'+o.id+'">이 기록으로</button>')+'</li>';}).join('')+'</ul>'+
+      '<p class="sm">공부 기록, 당근, 산 물건이 그날로 돌아가요. 지금 기록도 남겨 둬서 다시 취소할 수 있어요. 학생은 앱을 껐다가 켜면 보여요.</p>';
+    else if(b.now)h+='<p class="sm">사본이 아직 없어요. 매일 새벽 4시쯤 만들고 7일 동안 둬요.</p>';
+  }
+  h+='<h3>이 학생이 겪은 오류</h3>';
+  if(AD.er===null||AD.er===undefined)h+='<p class="sm">불러오는 중…</p>';
+  else if(!AD.er.length)h+='<p class="sm">최근 30일 동안 없어요.</p>';
+  else h+='<ul class="adg">'+AD.er.map(function(e){return '<li><span>'+adDate(e.last)+'</span><div class="ader">'+adErrKo(e.msg)+' · '+e.n+'번 · '+(e.web?'홈페이지':'앱')+'<i>'+esc(e.msg)+'</i></div></li>';}).join('')+'</ul>';
+  return h;
+}
+function adLog(id){adRescue(id);AD.lv=null;rpc('admin_level_info',{p_user:id}).then(function(r){AD.lv=r||{};if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.lv={err:1};});AD.log=null;rpc('admin_student_log',{p_user:id}).then(function(r){AD.log=r||[];if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.log=[];});}
+var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'카페 코인',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
 function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
   if(g.action==='set_access')s+=' · '+lvName(d.level)+' '+(d.close?'닫음':(d.ends+'까지'));
   else if(g.action==='adjust_carrots'||g.action==='adjust_cafe_coins')s+=' '+(d.delta>0?'+':'')+d.delta+(d.note?' · '+d.note:'');
+  else if(g.action==='state_restore')s+=' · '+(d.kind==='before'?'바뀌기 전 기록으로':d.day+' 기록으로');
+  else if(g.action==='bulk_extend')s+=' · '+lvName(d.level)+' +'+d.days+'일'+(d.note?' · '+d.note:'');
   else if(d.level)s+=' · '+lvName(d.level);
   return s;}
 function vAdmin(){
@@ -4041,11 +4091,12 @@ function ofPos(cx,by,w){return 'left:'+((cx-w/2)/OFW*100).toFixed(2)+'%;bottom:'
 var OPS={d:null,busy:0,err:0,fix:{},res:''};
 var OPSDEMO={at:new Date().toISOString(),level:'red',lights:[
   {lv:'red',key:'pay_open',n:1,text:'결제는 됐는데 강의가 안 열린 학생이 1명 있어요',todo:'학생 옆 \'수강권 복구\'를 눌러요',items:[{txn:'txn_01demo0000000000000001',name:'Valeria',why:'no_ticket',at:new Date(Date.now()-36e5).toISOString(),env:'live'}]},
+  {lv:'yellow',key:'app_errors',n:4,text:'앱에서 최근 24시간 오류가 4번 났어요 (학생 2명)',todo:'한두 명이면 인터넷 끊김일 수 있어요. 같은 오류가 늘어나면 Claude에게 보여 줘요',items:[{msg:'save_state_v5: TypeError: Failed to fetch',n:3,u:2}]},
   {lv:'yellow',key:'no_video',n:19,text:'영상이 아직 없는 강의가 19개예요',todo:'영상을 올리고 강의에 연결해요'},
   {lv:'yellow',key:'iv_result',n:1,text:'결과를 아직 안 넣은 면담이 1개예요',todo:'면담 탭에서 합격 · 다시를 눌러요'}],
   month:[{cur:'USD',sum:76.97,n:4},{cur:'MXN',sum:199,n:1}],pays:{ok:5,blocked:1,refunds:0},students:5,
   ending:[{name:'Sofía',level:'LH',ends_at:new Date(Date.now()+2*864e5).toISOString()}],videos:{done:1,all:20},keys:{bunny:false,paddle:false}};
-function opsLoad(){if(OPS.busy)return;OPS.busy=1;OPS.err=0;(DEMO?Promise.resolve(OPSDEMO):rpc('admin_ops_status',{})).then(function(r){OPS.d=r;OPS.busy=0;if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();}).catch(function(){OPS.busy=0;OPS.err=1;OPS.d={};if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();});}
+function opsLoad(){if(OPS.busy)return;OPS.busy=1;OPS.err=0;(DEMO?Promise.resolve(OPSDEMO):rpc('admin_ops_status_v2',{})).then(function(r){OPS.d=r;OPS.busy=0;if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();}).catch(function(){OPS.busy=0;OPS.err=1;OPS.d={};if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();});}
 var OPSWORD={red:'바로 처리할 일이 있어요',yellow:'오늘 확인할 일이 있어요',green:'모두 정상이에요',grey:'확인이 안 되는 곳이 있어요'};
 var OPSWHY={no_ticket:'결제표 없음',unknown_price:'모르는 가격',no_user:'계정 없음',bad_email:'선물 메일 이상',price_mismatch:'가격 다름'};
 function opsMoney(m){if(!m||!m.length)return '0';return m.map(function(x){return (x.cur==='USD'?'US$':x.cur+' ')+(+x.sum).toLocaleString('ko',{maximumFractionDigits:2});}).join(' · ');}
@@ -4069,8 +4120,10 @@ function vAdOps(){
       return '<li><b>'+esc(i.name||'학생')+'</b><span>'+adDate(i.at)+(i.why?' · '+esc(OPSWHY[i.why]||i.why):'')+(i.env==='sandbox'?' · 테스트':'')+'</span>'+
         '<button data-act="opsfix" data-txn="'+esc(i.txn)+'" data-do="'+(x.key==='pay_open'?'grant':'revoke')+'"'+(f==='busy'?' disabled':'')+'>'+(f==='busy'?'확인 중…':x.key==='pay_open'?'수강권 복구':'수강권 회수')+'</button></li>';}).join('')+'</ul>';
     if(x.key==='no_video')it='';
+    if(x.key==='app_errors')it='<ul class="ops-it">'+(x.items||[]).map(function(i){return '<li><b>'+i.n+'번 · '+i.u+'명</b><span>'+adErrKo(i.msg)+' · '+esc(i.msg)+'</span></li>';}).join('')+'</ul>';
     if(x.key==='web_errors')it='<ul class="ops-it">'+(x.items||[]).map(function(i){return '<li><b>'+i.n+'번 · '+i.u+'명</b><span>'+esc(i.msg)+'</span></li>';}).join('')+'</ul>';
     return '<li><i class="ops-dot '+x.lv+'"></i><div><p>'+esc(x.text)+'</p><p>'+esc(x.todo)+'</p>'+it+'</div></li>';}).join('')+'</ul>';
+  h+=opsRescue(d);
   if((d.ending||[]).length)h+='<h2 class="adh">3일 안에 끝나는 학생</h2><ul class="adg">'+d.ending.map(function(e){return '<li><span>'+adDate(e.ends_at)+'</span>'+esc(e.name||'학생')+' · '+lvName(e.level)+'<small>학생 화면에 무료 연장 안내가 떠요</small></li>';}).join('')+'</ul>';
   h+='<h2 class="adh">결제 번호로 직접 확인</h2><p class="sm" style="margin:0">학생이 "결제했는데 안 열려요"라고 하면, Paddle 영수증의 결제 번호(txn_로 시작)를 넣고 확인을 눌러요. 확인은 아무것도 바꾸지 않아요.</p>'+
     '<div class="ops-fix"><input id="opsTxn" placeholder="txn_01…" autocomplete="off" spellcheck="false"><button data-act="opsfix" data-do="check">확인</button></div>'+(OPS.res?'<p class="ops-res">'+OPS.res+'</p>':'');
@@ -4099,6 +4152,35 @@ function opsFlow(d){
     return '<li class="ofl-n '+lv+'"><span class="ofl-i">'+(i+1)+'</span><b><i class="ops-dot '+lv+'"></i>'+esc(n.t)+'</b><small>'+esc(n.s)+'</small><em>'+esc(why||({green:'정상',yellow:'',grey:'',red:''})[lv]||'')+'</em><u>'+esc(n.w)+'</u></li>';}).join('');
   return '<h2 class="adh">운영 흐름 한눈에</h2><p class="sm" style="margin:0 0 4px">학생이 들어와서 다음 레벨까지 가는 길이에요. 칸 색이 지금 상태예요. 토순이도 이 8칸 순서로 점검해요.</p><ol class="ofl">'+nodes+'</ol>';
 }
+/* 2026-12-26 율미: 문제가 생겼을 때 — 공지 띄우기 · 이용 기간 한 번에 늘리기 */
+var RS={ko:null,es:null,days:'2',lv:'',note:'',cnt:null,batch:'',msg:'',busy:0};
+var RSN=[['연결이 느려요','지금 연결이 느릴 수 있어요. 고치고 있어요. 공부 기록은 안전해요.','La conexión puede estar lenta. Ya lo estamos arreglando. Tu progreso está a salvo.'],
+  ['강의가 안 나와요','지금 강의 영상이 안 나올 수 있어요. 고치고 있어요. 교재와 앱은 쓸 수 있어요.','Puede que los videos no carguen. Ya lo estamos arreglando. El material y la app funcionan.'],
+  ['로그인이 안 돼요','지금 로그인이 안 될 수 있어요. 고치고 있어요. 조금 뒤에 다시 와 주세요.','Puede que no puedas entrar. Ya lo estamos arreglando. Vuelve en un rato, por favor.'],
+  ['해결됐어요','문제가 해결됐어요. 기다려 줘서 고마워요!','¡Problema resuelto! Gracias por tu paciencia.']];
+function opsRescue(d){
+  var n=d.notice||{},on=n.on===true,ko=RS.ko===null?(on?n.ko:''):RS.ko,es=RS.es===null?(on?n.es:''):RS.es;
+  var h='<h2 class="adh">공지 띄우기</h2><p class="sm" style="margin:0">앱과 학생 공간 맨 위에 한 줄로 보여요. 켜고 끄면 5분 안에 바뀌어요.</p>';
+  if(on)h+='<div class="rs-on"><i class="ops-dot yellow"></i><p><b>지금 보이는 공지</b>'+esc(n.ko)+'<br>'+esc(n.es)+'</p><button class="chip" data-act="rsoff">공지 끄기</button></div>';
+  h+='<div class="rs-q">'+RSN.map(function(q,i){return '<button class="lk" data-act="rspick" data-i="'+i+'">'+q[0]+'</button>';}).join('')+'</div>'+
+    '<form class="rs-f" data-rsn><input name="ko" maxlength="120" value="'+esc(ko||'')+'" placeholder="한국어" aria-label="공지 한국어"><input name="es" maxlength="160" lang="es" value="'+esc(es||'')+'" placeholder="Español" aria-label="공지 스페인어"><button class="chip" type="submit">'+(on?'이 글로 바꾸기':'공지 켜기')+'</button></form>';
+  h+='<h2 class="adh">이용 기간 한 번에 늘리기</h2><p class="sm" style="margin:0">오류로 며칠 못 쓴 학생들에게 날짜를 더해 줘요. 지금 이용 중인 학생만이고, 되돌리려면 한 명씩 고쳐야 해요.</p>'+
+    '<form class="rs-f rs-d" data-rsx><label><input name="days" type="number" min="1" max="14" value="'+esc(RS.days)+'" aria-label="며칠">일</label><select name="lv" aria-label="레벨">'+[['','모든 레벨'],['LH','씨앗만'],['SS','새싹만'],['GE','꽃잎만']].map(function(o){return '<option value="'+o[0]+'"'+(RS.lv===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><input name="note" maxlength="120" value="'+esc(RS.note)+'" placeholder="이유 (예: 12월 26일 영상 오류)" aria-label="이유"><button class="chip" type="submit">몇 명인지 보기</button></form>';
+  if(RS.cnt!==null)h+=RS.cnt.students?'<div class="rs-on"><p><b>학생 '+RS.cnt.students+'명 · 이용권 '+RS.cnt.n+'개에 '+esc(RS.days)+'일을 더해요</b></p><button class="chip adx" data-act="rsgo"'+(RS.busy?' disabled':'')+'>'+(RS.busy?'늘리는 중…':'늘리기')+'</button></div>':'<p class="ops-res">지금 이용 중인 학생이 없어요.</p>';
+  if(RS.msg)h+='<p class="ops-res">'+esc(RS.msg)+'</p>';
+  return h;
+}
+function rsNotice(on,ko,es){
+  rpc('admin_notice_set',{p_on:on,p_ko:ko||null,p_es:es||null}).then(function(r){
+    if(!r||!r.ok){toast(r&&r.why==='empty'?'한국어와 스페인어를 모두 써 주세요':'너무 길어요. 조금 줄여 주세요');return;}
+    RS.ko=RS.es=null;if(OPS.d)OPS.d.notice=r.notice;toast(on?'공지를 켰어요':'공지를 껐어요');route();ylNotice(1);}).catch(function(){toast(t('netErr'));});}
+function rsExtend(go){
+  if(RS.busy)return;RS.busy=1;RS.msg='';
+  rpc('admin_extend_all',{p_days:+RS.days,p_level:RS.lv||null,p_note:RS.note||null,p_batch:RS.batch,p_apply:!!go}).then(function(r){RS.busy=0;
+    if(!r||!r.ok){RS.cnt=null;RS.msg=({days:'1일에서 14일까지만 돼요.',note:'이유를 적어 주세요.',already:'이미 늘렸어요. 두 번 더해지지 않았어요.'})[r&&r.why]||'처리하지 못했어요.';route();return;}
+    if(!go){RS.cnt=r;route();return;}
+    RS.cnt=null;RS.msg='학생 '+r.students+'명에게 '+RS.days+'일을 더했어요. 학생마다 변경 기록에 남았어요.';RS.note='';AD.list=null;OPS.d=null;route();
+  }).catch(function(){RS.busy=0;RS.msg='연결이 끊겼어요. 학생 한 명의 끝나는 날을 확인한 뒤, 안 늘었으면 \'늘리기\'를 다시 눌러요. 두 번 더해지지 않아요.';route();});}
 function opsGuide(){
   var G=[
    ['1. 운영 현황이 안 열려요','인터넷을 확인하고 새로고침해요.','그래도 안 되면 supabase.com에 들어가 프로젝트가 멈춤(Paused)인지 봐요. 멈췄으면 Restore를 눌러요.','그래도 안 되면 Claude에게 "운영 현황이 안 열려"라고 말해요.'],
@@ -4109,7 +4191,9 @@ function opsGuide(){
    ['6. 빨강: 환불됐는데 강의가 열려 있음','\'수강권 회수\'를 눌러요. Paddle에서 환불이 승인된 것만 닫아요.','아직 승인 전이면 "환불 없음"이라고 나와요. 하루 뒤 다시 눌러요.'],
    ['7. 학생이 환불을 원해요','결제 후 14일 안이고, 유료 영상을 50분 이하로 봤으면 전액 환불이에요. 결제 관리 창에 본 시간이 보여요.','아르헨티나 학생은 10일 안이면 무조건 전액이에요.','환불은 학생이 paddle.net에서 신청하거나, 사장님이 Paddle → Transactions에서 Refund를 눌러요. 그러면 강의는 자동으로 닫혀요.'],
    ['8. 노랑: 영상이 없는 강의','Bunny 유료 라이브러리에 올릴 때 이름을 LH-2처럼(레벨-번호) 지어요.','연결은 Claude에게 "LH-2 영상 연결해 줘"라고 말해요.'],
-   ['9. 노랑: 면담 결과 미입력','면담 탭에서 그 학생의 합격 · 다시를 눌러요.']];
+   ['9. 노랑: 면담 결과 미입력','면담 탭에서 그 학생의 합격 · 다시를 눌러요.'],
+   ['10. 학생의 앱 기록이 사라졌어요','학생 탭에서 그 학생을 눌러 \'앱 기록 되돌리기\'를 봐요.','챕터와 책 수를 보고 사라지기 전 날짜의 \'이 기록으로\'를 눌러요.','학생에게: "Ya recuperamos tu progreso. Cierra la app y vuelve a abrirla." 라고 보내요.'],
+   ['11. 앱이나 홈페이지가 여러 학생에게 안 돼요','이 화면의 \'공지 띄우기\'에서 맞는 글을 골라 켜요.','운영 현황의 앱 오류 칸을 Claude에게 보여 줘요. 새 버전 때문이면 "앱 이전 버전으로 돌려 줘"라고 말해요.','고쳐지면 \'해결됐어요\'로 바꾸고, 하루 뒤에 공지를 꺼요. 못 쓴 날만큼 이용 기간을 한 번에 늘려 줘요.']];
   return '<h2 class="adh">이게 보이면 → 이렇게</h2><div class="ops-g">'+G.map(function(g){return '<details><summary>'+esc(g[0])+'</summary><ol>'+g.slice(1).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></details>';}).join('')+'</div>';
 }
 var OPSRES={already:'이미 정상이에요. 바꿀 것이 없어요.',grant:'수강권을 열었어요.',revoke:'수강권을 닫았어요.'};
@@ -4318,6 +4402,7 @@ function adDetail(x){
     '<h3>레벨 이용 기간</h3><p class="sm">홈페이지 학생 공간과 앱이 함께 열리고 닫혀요. +개월은 지금 끝나는 날(없으면 오늘)부터 더해요.</p>'+rows+
     adLvBox(x)+
     '<h3>당근 주기 · 빼기</h3><form class="adk" data-adk="'+x.id+'"><input type="number" name="n" placeholder="예: 50 또는 -20" required aria-label="당근 수"><input type="text" name="note" placeholder="이유 (꼭 적기)" required aria-label="이유"><button class="chip" type="submit">적용</button></form>'+
+    adRescueBox(x)+
     '<h3>변경 기록</h3>'+log+'</div>';
 }
 function adLvBox(x){
@@ -5591,7 +5676,8 @@ function moRoll(el,a,b){if(!el||axReduce()||!(b>a)||b-a>12)return;var n=[];for(v
 /* 답 → 답안지 */
 function moMark(from,j,k){var c=document.querySelectorAll('.kxomr button')[j],t=c&&c.querySelector('b');if(!t||!t.animate)return;var z=t.getBoundingClientRect(),m=document.createElement('span');m.className='momk';m.textContent=['❶','❷','❸','❹'][k];m.style.cssText='left:'+from.left+'px;top:'+from.top+'px;width:'+from.width+'px';document.body.appendChild(m);
   t.animate([{opacity:0},{opacity:0}],{duration:400});m.animate([{transform:'none'},{transform:'translate('+(z.left+z.width/2-from.left-from.width/2)+'px,'+(z.top-from.top-4)+'px) scale(.62)'}],{duration:420,easing:'cubic-bezier(.5,-.1,.3,1)',fill:'both'}).onfinish=function(){m.remove();};}
-function route(){
+document.addEventListener('visibilitychange',function(){if(!document.hidden)ylNotice(2);});setTimeout(function(){ylNotice(1);},1200);setInterval(function(){if(!document.hidden)ylNotice(2);},6e4);
+function route(){setTimeout(function(){ylNotice(2);},0);
   if(!S)return;
   try{var nx0=sessionStorage.getItem('yl-next');if(nx0){sessionStorage.removeItem('yl-next');if(location.hash!==nx0&&!/^#\/(ready|billing)/.test(location.hash)){location.hash=nx0;return;}}}catch(e){}
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
@@ -5611,7 +5697,7 @@ function route(){
   if(parts[0]==='help')gsFlag('ask','1');setTimeout(gsMount,60);
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axtr],[data-tng],[data-tnp],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-tour],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr],[data-obre]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-adbk],[data-ntx],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axtr],[data-tng],[data-tnp],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-bkd],[data-bks],[data-bkok],[data-bkc],[data-ivr],[data-ivx],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-tour],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr],[data-obre]');if(!el)return;
   if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofms||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxmo||el.dataset.ofxe||el.dataset.ofxq||el.dataset.ofxc||el.dataset.ofxd||el.dataset.ofxu){ofClick(el);return;}
   if((el.dataset.tng||el.dataset.tnp||el.dataset.axtr||el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
@@ -5635,6 +5721,9 @@ document.addEventListener('click',function(e){
     rpc('admin_iv_result',{p_slot:+el.dataset.ivs,p_result:rs}).then(function(){toast('기록했어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(el.dataset.ivx){rpc('admin_iv_del',{p_slot:+el.dataset.ivx}).then(function(r){toast(r&&r.ok?'지웠어요':'예약된 칸은 지울 수 없어요');ivaLoad();}).catch(function(){toast(t('netErr'));});return;}
   if(el.dataset.adul){adUnlock(AD.sel,el.dataset.adul,el.dataset.adon==='1');return;}
+  if(el.dataset.ntx){try{localStorage.setItem('yl-notice-x',el.dataset.ntx);}catch(_){}ylNotice(0);return;}
+  if(el.dataset.adbk){var bi=+el.dataset.adbk,bu=AD.sel;if(!el.dataset.go){AD.bkq=bi;route();return;}if(AD.bkb)return;AD.bkb=1;
+    rpc('admin_backup_restore',{p_id:bi,p_user:bu}).then(function(r){AD.bkb=0;toast(r&&r.ok?'되돌렸어요':'그 사본은 이미 지워졌어요');adLoad();adLog(bu);}).catch(function(){AD.bkb=0;toast(t('netErr'));});return;}
   if(el.dataset.ads){AD.sel=AD.sel===el.dataset.ads?null:el.dataset.ads;AD.close=null;if(AD.sel)adLog(AD.sel);route();return;}
   if(el.dataset.adclose){AD.close=AD.sel+el.dataset.adclose;route();return;}
   if(el.dataset.adset){var lv0=el.dataset.adset,en=el.dataset.adend;if(el.dataset.adpick){var di=document.querySelector('[data-addate="'+lv0+'"]');en=di&&di.value;if(!en){toast('날짜를 골라 주세요');return;}}adSet(AD.sel,lv0,en);return;}
@@ -5671,6 +5760,9 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='bmx'){billClose();}
   else if(el.dataset.act==='bmgo'){billClose();}
   else if(el.dataset.act==='ext'){bmExtGo(el.dataset.lv);}
+  else if(el.dataset.act==='rspick'){var rq=RSN[+el.dataset.i];RS.ko=rq[1];RS.es=rq[2];route();}
+  else if(el.dataset.act==='rsoff')rsNotice(false);
+  else if(el.dataset.act==='rsgo')rsExtend(1);
   else if(el.dataset.act==='opsre'){OPS.d=null;OPS.res='';route();}
   else if(el.dataset.act==='opsfix'){var tx=el.dataset.txn||((document.getElementById('opsTxn')||{}).value||'').trim();opsFix(tx,el.dataset.do);}
   else if(el.dataset.act==='bmlv'){BM.lv=el.dataset.lv||'';bmDraw();var bd=document.querySelector('.bmbd');if(bd)bd.scrollTop=0;}
@@ -5689,6 +5781,8 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){var t0=e.target;if(t0&&t0.dataset&&t0.dataset.hup)haUpload(t0);});
 document.addEventListener('submit',function(e){var f=e.target;
+  if(f.hasAttribute('data-rsn')){e.preventDefault();RS.ko=f.ko.value;RS.es=f.es.value;rsNotice(true,RS.ko,RS.es);return;}
+  if(f.hasAttribute('data-rsx')){e.preventDefault();RS.days=f.days.value;RS.lv=f.lv.value;RS.note=f.note.value.trim();RS.cnt=null;if(!RS.note){RS.msg='이유를 적어 주세요.';route();return;}RS.batch='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);rsExtend(0);return;}
   if(f.dataset&&f.dataset.ofxs){e.preventDefault();ofSave(f.dataset.ofxs,f);return;}
   if(f.dataset&&f.dataset.hm){e.preventDefault();haSave(f);return;}
   if(f.dataset&&f.dataset.iva){e.preventDefault();IVA.day=f.d.value;IVA.start=f.t.value;IVA.n=+f.n.value;
