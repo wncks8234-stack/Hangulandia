@@ -1332,7 +1332,7 @@ function quizH(r){r.__seq=null;const sh=$('.sheet'),res=[],id=r.k+r.d;let n=0,al
    <div class="hopts">${x.o.map((o,i)=>`<button class="hopt ${sel==null?'':i===x.a?'right':i===sel?'wrong':'dim'}" data-i="${i}">${o}</button>`).join('')}</div><div class="fb ${cls||''}">${fb||''}</div>`;
    const sp=sh.querySelector('#spk');if(sp)sp.onclick=()=>say(x.l);sh.querySelector('.lgxb').onclick=()=>lgQuit(r,res,()=>{alive=false});
    sh.querySelectorAll('.hopt').forEach(b=>b.onclick=()=>{if(sel!=null)return;const i=+b.dataset.i,ok=i===x.a;res.push(ok?'ok':'no');
-    draw(i,ok?`맞아요! <small>${x.x}</small>`:`정답은 “${x.o[x.a]}”<small>${x.x}</small>`,ok?'ok':'no');make(r,ok);
+    draw(i,ok?`맞아요! <small>${window.__exT?window.__exT(x.x):x.x}</small>`:`정답은 “${x.o[x.a]}”<small>${window.__exT?window.__exT(x.x):x.x}</small>`,ok?'ok':'no');make(r,ok);
     setTimeout(()=>{if(!alive)return;n++;if(n<3)q();else finish(r,res)},ok?1300:2800)})};
   draw(null)}
  q()}

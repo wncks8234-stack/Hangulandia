@@ -535,6 +535,11 @@ function labLoading(){const lab=document.getElementById('lab');if(!lab)return;co
  const end=()=>{if(fin)return;fin=true;bar.style.width='100%%';setTimeout(()=>{L.style.transition='opacity .45s';L.style.opacity=0;setTimeout(()=>L.remove(),480)},Math.max(150,2400-(Date.now()-t0)))};
  const chk=()=>{const d=imgs.filter(i=>i.complete).length;bar.style.width=Math.round(100*d/Math.max(1,imgs.length))+'%%';if(d>=imgs.length)end();else if(!fin)setTimeout(chk,120)};chk();setTimeout(end,4000)}
 """ % json.dumps(QB, ensure_ascii=False, separators=(',', ':'))
+# 12/26 사장님: 해설도 스페인어로 (케이크 문제 · 특별 손님 · 히든 메뉴). 표: cafe-ex-es.json — 한국어 해설과 글자가 똑같을 때만 바뀌니, 해설을 고치면 표도 같이 고칠 것
+_ex = json.load(open(os.path.join(H,'cafe-ex-es.json')))
+_no = sorted({x[3] for k in ('caE','caH') for x in QB[k] if len(x)>3 and x[3]} - set(_ex))
+if _no: print('스페인어 해설이 없는 문제 %d개 (cafe-ex-es.json에 추가): %s' % (len(_no), _no[:5]), file=__import__('sys').stderr)
+SHARED += "window.__exT=(function(){let ko=false;try{ko=localStorage.getItem('yoolmi-lang')==='ko'}catch(e){}if(ko)return k=>k;const M="+json.dumps(_ex, ensure_ascii=False, separators=(',', ':'))+";return k=>M[k]||k})();\n['caE','caH'].forEach(p=>(window.__QB[p]||[]).forEach(x=>{if(x[3])x[3]=window.__exT(x[3])}));\n"
 
 AU_JS = ("/* 12/22 사장님: 카페·연구소 한국어 소리 = 앱과 같은 녹음(Sulafat). 없으면 기기 음성 */"
  "var AUW=" + json.dumps(AUW, ensure_ascii=False, separators=(',',':')) + ",AUS=" + json.dumps(AUS, ensure_ascii=False, separators=(',',':')) + ";"

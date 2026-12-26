@@ -34,11 +34,11 @@ const Q3=(()=>{
  const cPick=x=>{const c=cand(x);if(!c.length)return null;const r=Math.random(),t=r<.5?'josa':r<.8?'form':'word',g=c.filter(y=>y.t===t);return pk(g.length?g:c)};
  const joinQ=a=>a.reduce((t,c)=>c[0]==='+'?t+c.slice(1):(t?t+' ':'')+c,'');
  /* 2026-12-26 율미: 조사 문제의 해설은 그 조사 이야기만(예전에는 문장의 다른 설명이 나옴) */
- const JX=(ch,c)=>{let es=0;try{es=localStorage.getItem('yoolmi-lang')==='es'}catch(e){}const b=c.p.slice(1),w=(ch[c.i-1]||''),k=bat(w);
+ const JX=(ch,c)=>{let es=0;try{es=localStorage.getItem('yoolmi-lang')!=='ko'}catch(e){}const b=c.p.slice(1),w=(ch[c.i-1]||''),k=bat(w);
   if(b==='에'||b==='에서')return es?'“에”: hora, destino o dónde está algo. “에서”: dónde se hace algo.':'"에"는 시간 · 가는 곳 · 있는 곳, "에서"는 무언가를 하는 곳에 써요.';
-  if(b==='로'||b==='으로')return es?(b==='로'?`“${w}” termina en vocal o ㄹ, por eso va “로”.`:`“${w}” termina en consonante, por eso va “으로”.`):(b==='로'?(k===8?`"${w}"은 받침이 ㄹ이라서 "로"예요.`:`"${w}"는 받침이 없어서 "로"예요.`):`"${w}"은 받침(${T[k]})이 있어서 "으로"예요.`);
+  if(b==='로'||b==='으로')return es?(b==='로'?`“${w}” no tiene batchim (o es ㄹ), por eso va “로”.`:`“${w}” tiene batchim, por eso va “으로”.`):(b==='로'?(k===8?`"${w}"은 받침이 ㄹ이라서 "로"예요.`:`"${w}"는 받침이 없어서 "로"예요.`):`"${w}"은 받침(${T[k]})이 있어서 "으로"예요.`);
   const v=(bat(b)>0?'이':'가')+' 맞아요';
-  return es?(k>0?`“${w}” termina en consonante (${T[k]}), por eso va “${b}”.`:`“${w}” termina en vocal, por eso va “${b}”.`):(k>0?`"${w}"은 받침(${T[k]})이 있어서 "${b}"${v}.`:`"${w}"는 받침이 없어서 "${b}"${v}.`)};
+  return es?(k>0?`“${w}” tiene batchim (${T[k]}), por eso va “${b}”.`:`“${w}” no tiene batchim, por eso va “${b}”.`):(k>0?`"${w}"은 받침(${T[k]})이 있어서 "${b}"${v}.`:`"${w}"는 받침이 없어서 "${b}"${v}.`)};
  /* 2026-12-26 율미: 순서 맞추기에서 말 덩어리(낱말+조사)를 바꿔도 맞는 문장. 숫자는 처음 덩어리 자리 */
  const ALT=[[/^어제\/(친구를\/만났|밥을\/먹었|집에서\/쉬었|영화를\/봤|비빔밥을\/먹었|한국어를\/공부했|책을\/읽었|엄마한테\/전화했)어요/,'102'],[/^저는\/매일\/운동해요/,'102'],[/^교실에\/아무도\/없어요/,'102'],[/^오늘\/(날씨가\/좋아요|기분이\/나빠요)/,'102'],[/^(더워서\/카디건을|화창해서\/샌들을|추워서\/창문을|더우니까\/창문을|걸으면서\/음악을|요리하다가\/손을|제주에서\/귤을)\//,'102'],[/^천천히\/조심해서\/말했어요/,'102'],[/^같이\/(공원에|밥)\//,'102'],[/^문이\/저절로\//,'102'],[/^날씨가\/정말\//,'102'],[/^(머리가|물이)\/너무\//,'102'],[/^제가\/혼자\/다\//,'102 021']];
  const altOf=t=>{const g=[];t.forEach(c=>{if(c[0]==='+'&&g.length)g[g.length-1].push(c);else g.push([c])});const k=g.map(x=>x.map(y=>y.replace(/^\+/,'')).join('')).join('/'),h=ALT.find(a=>a[0].test(k));return h?h[1].split(' ').map(o=>[...[...o].map(n=>g[+n]),...g.slice(o.length)].flat()):[]};

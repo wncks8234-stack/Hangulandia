@@ -27,7 +27,7 @@ def apply(s):
     i=s.index('const YQ=['); j=s.index('];',i)+2
     s=s[:i]+r"""/* 12/25 사장님: 특별 손님(율미 · 소피아 · 다니엘) 92문제 — 검토 시트 "3D 카페" 48~139행. c=반(1 씨앗 2 새싹 3 꽃잎) b=앱 책 id l=들려줄 말.
    확률은 놓은 물건으로(시트 13~15행). 그림이 없는 손님은 ready:0 → 안 나옴 */
-const SPQ=__CAFE_SPQ__;
+const SPQ=__CAFE_SPQ__.map(q=>Object.assign(q,{x:window.__exT(q.x)}));
 const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.webp',ready:1,cls:[1,2,3],base:20,up:[['kw',null,10],['cloth',['hanok'],10]],say:['진짜 한국어 문제예요! 맞혀 볼래요?','¡Una pregunta de coreano de verdad!'],how:['한글 소품 +10 · 한복 +10','Adorno hangul +10 · Hanbok +10']},
  sf:{name:'소피아',es:'Sofía',face:'a/sf_face.webp',ready:__SF_READY__,cls:[1,2],base:10,up:[['tp',['berry','winter'],15],['cloth',['berry'],10]],say:['읽기랑 쓰기는 저랑 같이 연습해요!','¡Practiquemos lectura y escritura!'],how:['컵케이크 스탠드 · 토끼 인형 +15 · 딸기 모자 +10','Torre de cupcakes o conejito +15 · Gorro de fresa +10']},
  dn:{name:'다니엘',es:'Daniel',face:'a/dn_face.webp',ready:__DN_READY__,cls:[3],base:10,up:[['cp',['wood','bunsik','mint'],15],['cloth',['wood'],10]],say:['문법이 궁금해요. 도와줄래요?','Tengo una duda de gramática. ¿Me ayudas?'],how:['계산대 · 호출 벨 · 테이크아웃 컵 +15 · 바리스타 앞치마 +10','Caja, timbre o vasos +15 · Delantal de barista +10']}};
