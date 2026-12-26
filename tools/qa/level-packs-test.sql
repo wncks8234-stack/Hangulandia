@@ -41,7 +41,7 @@ begin
     if sqlerrm not like 'ZZDONE%' then raise exception '시험 중 오류: % / %', sqlerrm, r; end if;
     r := substr(sqlerrm, 7);
   end;
-  w := '1=falsefalsetrue;2=LHfalse;3=tomorrow;4=SStruefalse;5=20false;6=120/120false12;7=true;8=170/120;9=70false0LHactive70 SSended-1;10=false-1;11=180falsefalse2;12=truefalse2;13=truetrue180;14=false-1;';
+  w := '1=falsefalsetrue;2=LHfalse;3=tomorrow;4=SStruefalse;5=20false;6=120/120false12;7=true;8=170/120;9=70false0LHactive70 SSended-1;10=false-1;11=250falsefalse2;12=truefalse2;13=truetrue250;14=false-1;';
   if r <> w then raise exception E'다름\n나온 값 %\n바란 값 %', r, w; end if;
   raise notice '레벨 패키지 시험 14가지 통과';
 end $t$;

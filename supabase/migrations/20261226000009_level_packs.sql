@@ -1,8 +1,8 @@
 -- !! 2026-12-26: 진짜 서버에는 아직 적용 안 함(사장님 허락 뒤). 서버 사본 시험은 통과: tools/qa/level-packs-test.sql
--- 사장님 2026-12-26 14:56 ~ 15:04: 레벨별 패키지 + 6개월(180일) 패키지, 월 구독 없음.
+-- 사장님 2026-12-26 14:56 ~ 15:04: 레벨별 패키지 + 세 레벨(250일, 15:47 결정) 패키지, 월 구독 없음.
 -- 1) 레벨 테스트에서 새싹 기준(한글 6/6 · 생활 표현 5/7)이 나오면 새싹을 바로 살 수 있음(상담 없음). 꽃잎은 새싹 시험 합격으로만.
 -- 2) 레벨 테스트는 하루 한 번(한국 날짜). 3) 이어서 사면 어느 레벨이든 남은 날이 더해짐.
--- 4) 전에 산 레벨은 지금 이용 중인 더 높은 레벨이 끝날 때까지 같이 열림. 5) 180일 패키지: 세 레벨 모두, 다음 레벨은 합격하면 열림.
+-- 4) 전에 산 레벨은 지금 이용 중인 더 높은 레벨이 끝날 때까지 같이 열림. 5) 250일 패키지: 세 레벨 모두, 다음 레벨은 합격하면 열림.
 -- 함수 모양(인자 · 돌려주는 값)은 그대로, 칸은 더하기만.
 alter table public.web_purchases add column if not exists pack boolean not null default false;
 alter table public.pay_prices drop constraint pay_prices_level_check, add constraint pay_prices_level_check check (level in ('LH','SS','GE','ALL'));
@@ -10,7 +10,7 @@ alter table public.pay_tickets drop constraint pay_tickets_level_check, add cons
 
 create or replace function public.level_days(p_level text)
  returns integer language sql immutable set search_path to 'public' as $$
-  select case p_level when 'LH' then 50 when 'SS' then 100 when 'GE' then 100 when 'ALL' then 180 end;
+  select case p_level when 'LH' then 50 when 'SS' then 100 when 'GE' then 100 when 'ALL' then 250 end;
 $$;
 create or replace function public.level_ord(p_level text)
  returns integer language sql immutable set search_path to 'public' as $$
