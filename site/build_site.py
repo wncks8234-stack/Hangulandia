@@ -365,6 +365,15 @@ a{display:inline-block;padding:12px 22px;border-radius:999px;border:2px solid #3
 <p lang="ko">이 주소의 페이지를 찾지 못했어요.</p>
 <nav><a class="y" href="/">Ir al inicio</a><a href="/ko" lang="ko">한국어 첫 화면</a></nav></main></body></html>
 """)
+# 2026-12-26: 저장소를 연결하던 날 앱(main)이 약 30초 홈페이지에 올라갔다. 그때 들어온 브라우저에 남은 앱 서비스워커를 스스로 지우는 파일. 지우지 말 것.
+open(os.path.join(OUT, 'sw.js'), 'w').write("""self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys())await caches.delete(k);
+  const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  await self.registration.unregister();
+  for(const c of cs){try{await c.navigate(c.url)}catch(_){}}
+})()));
+""")
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n')
 # 2026-12-24 Google Search Console 소유권 확인(구글 로그인 화면에 'Coreana Yoolmi' 이름을 띄우는 브랜딩 인증에 필요). 지우지 말 것.
 open(os.path.join(OUT, 'googled68489bda04a0e74.html'), 'w').write('google-site-verification: googled68489bda04a0e74.html')
