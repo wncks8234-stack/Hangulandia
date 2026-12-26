@@ -91,7 +91,8 @@
   }
   function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function rectOf(ov, el) {
-    if (!el) return null; var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
+    if (!el) return null; var gm = el.closest && el.closest('.gm'), wat = gm && el.matches('.cz-w'); if (gm && el.matches('.plant-sway')) el = el.closest('.pl-btn') || el; /* 그림 둘레 빈 곳은 뺌 */ var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
+    if (wat) { /* 게임 홈: 물뿌리개 그림과 이름까지 한 칸으로 */ var a = [r.left, r.top, r.right, r.bottom]; [].forEach.call(el.querySelectorAll(':scope>img'), function (e) { var b = e.getBoundingClientRect(); a = [Math.min(a[0], b.left), Math.min(a[1], b.top), Math.max(a[2], b.right), Math.max(a[3], b.bottom + b.height * .72)]; }); r = { left: a[0], top: a[1], right: a[2], bottom: a[3], width: a[2] - a[0], height: a[3] - a[1] }; }
     var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1;
     return { left: (r.left - o.left) / z, top: (r.top - o.top) / z, width: r.width / z, height: r.height / z, bottom: (r.bottom - o.top) / z, right: (r.right - o.left) / z, cx: (r.left + r.width / 2 - o.left) / z, cy: (r.top + r.height / 2 - o.top) / z };
   }
@@ -111,7 +112,7 @@
     var i = -1, busy = false, clean = null, lastC = '', R = null;
     function place() {
       var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
-      if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 140; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
+      if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 105; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
       else { hole.className = 'hole no'; hole.style.left = (vw / 2) + 'px'; hole.style.top = (vh / 2) + 'px'; hole.style.width = '0px'; hole.style.height = '0px'; hole.firstChild.style.display = 'none'; }
       var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(172, bh + 20), top;
       if (!R) top = Math.round(vh * 0.52);
