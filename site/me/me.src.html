@@ -759,6 +759,8 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .ax-st3 .tn-ax{font-family:'Yoolmi Hand',inherit;font-size:15px!important}
 .ax-st3 .tn-apply{border:0!important;border-top:1px dashed rgba(91,70,54,.18)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:14px 4px 0!important}.ax-st3 .tn-apply .pill{background:#5B4636!important;color:#fff!important;box-shadow:none!important}
 /* 2026-12-25 율미: 내 수업 PC = E, 휴대폰 = A (ntabPage) */
+/* 2026-12-26 20:38 율미: 내 수업(PC) 배경 그림. 레벨마다 한옥 마당 · 돌담길 · 벚꽃 궁궐. 휴대폰에는 없음 */
+.nt2bg{display:none}@media (min-width:1000px) and (min-height:640px){.nt2bg{display:block;position:fixed;left:264px;right:0;bottom:0;height:min(44vh,calc((100vw - 264px)/3));background:50% 100%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%);opacity:.85;pointer-events:none;z-index:0}.nt2{position:relative;z-index:1}body.fsm .nt2bg{display:none}}
 body:not(.fsm) .ntab.nt2s{border:0!important;background:none!important;border-radius:0;max-width:none;min-height:0}
 .nt2{display:flex;flex-direction:column;align-items:center;width:100%;max-width:680px;margin:9vh auto 40px;padding:0 16px;text-align:center}
 .nt2card{display:flex;flex-direction:column;align-items:center;width:100%}
@@ -3982,7 +3984,7 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
       tile('b',dkName('b'),pg?String(pg):'','data-nti="b" aria-expanded="false"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-nti="w" aria-expanded="false"'):'';
   tiles+='<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'))+'</small></button>';
   var ai='';try{var r=rmAIMsg(L);if(L.open)ai='<a class="nt2say" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){}
-  return '<section class="ntab nt2s" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="nt2">'+
+  return '<section class="ntab nt2s" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="nt2bg" aria-hidden="true" style="background-image:url(/_me/img/room-'+(/^(LH|SS|GE)$/.test(L.level)?L.level:'LH')+'.webp)"></div><div class="nt2">'+
     '<div class="nt2card">'+pic+'<div class="nt2tx"><span class="nt2lv">'+lv+'</span><h2 class="nt2ti">'+esc(title(L))+'</h2>'+(ai||'<p class="nt2sb">'+esc(sub)+'</p>')+bar+go+'</div></div>'+
     '<div class="nttiles nt2tiles">'+tiles+'</div><div class="ntapp" id="ntapp" hidden></div></div></section>';}
 var dkZ=10;
