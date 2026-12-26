@@ -1726,6 +1726,8 @@ html.ugd,html.ugd body{background:#1B3B5C!important}html.ugd #lab{box-shadow:0 0
 #lab .evk .nw{position:absolute;right:-3px;top:-3px;width:17px;height:17px;border-radius:50%;background:#E0662A;border:3px solid #F6FBFB}
 #lab .evk.s.lit b{color:#FFE08A}#lab .evk.s.lit:before{content:"";position:absolute;left:50%;top:-9px;width:78px;height:78px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,102,.95) 70%,rgba(255,214,102,0));animation:b1g 2.6s ease-in-out infinite}
 #lab .evk.nope b{animation:pkNo .5s ease}
+/* '그만할까요?' 창이 닫힐 때 부드럽게 */
+@media (prefers-reduced-motion:no-preference){#hlb #ask2{transition:opacity .19s ease-in,visibility .19s,display .19s allow-discrete}#hlb #ask2.hide{opacity:0;pointer-events:none}#hlb #ask2>.in{transition:transform .19s ease-in}#hlb #ask2.hide>.in{transform:translateY(-50%) scale(.96)}}
 #lab .evr{position:absolute;left:50%;top:30px;width:60px;height:60px;margin:-30px;border-radius:50%;border:4px solid #FFD25E;pointer-events:none}
 #lab .ev.first .evk{animation:evPo .5s cubic-bezier(.3,1.5,.5,1) both}#lab .ev.first .evk:nth-child(2){animation-delay:.07s}#lab .ev.first .evk:nth-child(3){animation-delay:.14s}#lab .ev.first .evk:nth-child(4){animation-delay:.21s}@keyframes evPo{from{opacity:0;transform:translateY(16px) scale(.8)}}
 #lab .ev.first .evl i:before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);animation:evSh 1.1s .35s ease-in-out both}@keyframes evSh{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
