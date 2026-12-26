@@ -59,14 +59,14 @@ NOSCRIPT = {
                   [('/', 'Español'), ('/privacy', '개인정보 처리방침'), ('/terms', '이용약관')]),
 }
 PATHS = {'Main': '/', 'DetailKoH': '/ko', 'Privacy': '/privacy', 'Terms': '/terms'}
-REDIRECTS = """/ko            /DetailKoH.dc.html   200
-/privacy       /Privacy.dc.html     200
-/terms         /Terms.dc.html       200
+# Cloudflare Pages는 .html을 뗀 주소로 파일을 보여 줌(me.html = /me). 200 규칙의 목적지에 .html을 쓰면 돌고 돌아서 안 열림
+REDIRECTS = """/ko            /DetailKoH.dc   200
+/privacy       /Privacy.dc     200
+/terms         /Terms.dc       200
 /Home.dc.html  /                    302
 /Pay.dc.html   /                    302
 /HomeBooked.dc.html /              302
 /Clase.dc.html /                   302
-/me            /me.html             200
 /app           https://wncks8234-stack.github.io/Hangulandia/app/    302
 /app/*         https://wncks8234-stack.github.io/Hangulandia/app/:splat    302
 """
@@ -336,7 +336,7 @@ _me_font = build_me.build(OUT)
 with open(os.path.join(OUT, '_headers'), 'a') as _h:
     _h.write(f'\n/_me/{_me_font}\n  Content-Type: font/woff\n  Cache-Control: public, max-age=31536000, immutable\n'
              '\n/_me/me.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: no-cache\n'
-             '\n/me.html\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex\n'
+             '\n/me\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex\n'
              '\n/_me/rain/a/*\n  Cache-Control: public, max-age=604800\n'
              '\n/_me/pdfjs/*\n  Content-Type: text/javascript; charset=utf-8\n  Cache-Control: public, max-age=604800\n')
 
