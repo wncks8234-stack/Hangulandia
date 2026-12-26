@@ -38,7 +38,7 @@ DATA_FILES = {
     'data-questions': ('HL_QUESTIONS', 'quiz/questions'),
     'data-voice': ('HL_VOICE', {'words': 'quiz/voice-words', 'sentences': 'quiz/voice-sentences', 'pending': 'quiz/voice-pending'}),
 }
-PACKS = 4
+PACK_SIZE = {'first': 690000, 'later': 1380000}
 
 
 def read(*path):
@@ -109,31 +109,64 @@ def cafe():
     return re.sub(r'/\*@data ([\w/-]+)\*/null', lambda m: compact(data(m[1])), read(SRC, 'screens', 'Cafe.dc.html'))
 
 
+def picture_groups(kinds):
+    """그림을 언제 받을지. 0 = 첫 실행에 기다리는 것(기본 + 씨앗), m = 맵 비법책 그림, s = 새싹 단어, g = 꽃잎 단어: 들어간 뒤 조용히(sw.js more).
+    x = 부를 때만(노래 webm: mp4를 못 푸는 기기). 다른 화면에서도 쓰는 그림은 늘 0."""
+    def ids(text):
+        return [i for i in dict.fromkeys(re.findall('[0-9a-f]{32}', text)) if i in kinds]
+    words = data('quiz/words')
+    books = ''
+    keep = set(ids(compact(words['LH'])))
+    for f in sorted(os.listdir(OUT)):
+        if f.startswith('data-words') or not f.endswith(('.js', '.html')):
+            continue
+        text = read(OUT, f)
+        if f == 'Mapa.dc.html':
+            i = text.index('{', text.index('bookData0() {') + len('bookData0() {'))
+            _, n = json.JSONDecoder().raw_decode(text[i:])
+            books, text = text[i:i + n], text[:i] + text[i + n:]
+        keep.update(ids(text))
+    group = {}
+    for g, names in (('m', ids(books)), ('s', ids(compact(words['SS']))), ('g', ids(compact(words['GE'])))):
+        for f in names:
+            if f not in keep:
+                group.setdefault(f, g)
+    group.update({f: 'x' for f, kind in kinds.items() if kind == 'video/webm'})
+    return group
+
+
 def pack_images():
-    """assets/opt의 그림 · 글꼴을 묶음 몇 개로. 설치 때 한 번에 받고, 서비스 워커가 풀어 둔다."""
+    """assets/opt의 그림 · 글꼴을 작은 묶음으로. 서비스 워커가 풀어 두고, 끊겨도 받은 묶음은 다시 받지 않는다."""
     kinds = json.loads(read(ASSETS, 'meta.json'))
     folder = os.path.join(ASSETS, 'opt')
-    packs, sizes = [[] for _ in range(PACKS)], [0] * PACKS
-    for f in sorted(kinds, key=lambda f: (-os.path.getsize(os.path.join(folder, f)), f)):
-        i = sizes.index(min(sizes))
-        packs[i].append(f)
-        sizes[i] += os.path.getsize(os.path.join(folder, f))
-    index, digest = {'packs': []}, hashlib.sha1()
+    group = picture_groups(kinds)
+    order = {f: n for n, f in enumerate(group)}
+    index, size = {'packs': []}, {}
     os.makedirs(os.path.join(OUT, 'packs'))
-    for n, names in enumerate(packs, 1):
-        body, items = bytearray(), []
-        for f in sorted(names):
-            with open(os.path.join(folder, f), 'rb') as fh:
-                d = fh.read()
-            items.append({'id': f, 'o': len(body), 'n': len(d), 't': kinds[f]})
-            body += d
-        digest.update(body)
-        file = 'assets-%d.bin' % n
+
+    def save(g, items, body):
+        file = 'p-%s.bin' % hashlib.sha1(body).hexdigest()[:12]  # 이름 = 내용: 옛 앱이 새 묶음을 잘못 잘라 쓰는 일이 없게
         with open(os.path.join(OUT, 'packs', file), 'wb') as fh:
             fh.write(body)
-        index['packs'].append({'file': file, 'items': items})
-    write('packs/index.json', compact(index))
-    return digest.hexdigest()[:10], [p['file'] for p in index['packs']], sum(sizes)
+        index['packs'].append({'file': file, 'g': g, 'n': len(body), 'items': items})
+        size[g] = size.get(g, 0) + len(body)
+
+    for g in '0msgx':
+        limit = PACK_SIZE['first' if g == '0' else 'later']
+        body, items = bytearray(), []
+        for f in sorted((f for f in kinds if group.get(f, '0') == g), key=lambda f: (order.get(f, 0), f)):
+            with open(os.path.join(folder, f), 'rb') as fh:
+                d = fh.read()
+            if items and len(body) + len(d) > limit:
+                save(g, items, body)
+                body, items = bytearray(), []
+            items.append({'id': f, 'o': len(body), 'n': len(d), 't': kinds[f]})
+            body += d
+        if items:
+            save(g, items, body)
+    text = compact(index)
+    write('packs/index.json', text)
+    return hashlib.sha1(text.encode()).hexdigest()[:10], size
 
 
 def git_rev():
@@ -187,15 +220,15 @@ def main():
         subprocess.check_call([sys.executable, os.path.join(SRC, 'rain', 'build_rain.py'), '--app', OUT])
 
     # 그림 묶음 · 소리 · 서비스 워커
-    pack_version, pack_files, pack_bytes = pack_images()
+    pack_version, pack_size = pack_images()
     shutil.copytree(os.path.join(ASSETS, 'media'), os.path.join(OUT, 'media'))
     saved = [''] + sorted(f for f in os.listdir(OUT)
                           if f.endswith(('.js', '.png', '.webmanifest', '.dc.html')) or f == 'index.html')
     write('sw.js', read(SRC, 'shell', 'sw.js').replace('__PACK_VER__', pack_version).replace('__HL_VER__', version)
-          .replace('__PACKS__', json.dumps(pack_files)).replace('__FILES__', json.dumps(saved)))
+          .replace('__FILES__', json.dumps(saved)))
     write('version.json', json.dumps({'version': version, 'channel': a.channel}))
     write('.nojekyll', '')
-    print('built %s %s -> .build/out (그림 묶음 %.1f MB)' % (a.channel, version, pack_bytes / 1048576))
+    print('built %s %s -> .build/out (그림 묶음 %.1f MB, 첫 실행 %.1f MB)' % (a.channel, version, sum(pack_size.values()) / 1048576, pack_size['0'] / 1048576))
 
 
 if __name__ == '__main__':
