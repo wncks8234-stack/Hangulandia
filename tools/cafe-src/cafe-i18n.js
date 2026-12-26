@@ -1,6 +1,6 @@
 /* owner 2026-12-22: 카페 화면은 고른 언어 하나로 — 버튼·안내만 바꾸고, 손님 말·문제·연구소(#lab)는 그대로. 표: tools/cafe-src/cafe-es.json */
 (function(){const ES=__CAFE_ES__;const KO=(()=>{try{return (localStorage.getItem('yoolmi-lang')||'es')==='ko'}catch(e){return false}})();
- const ALLOW='.qhd,.ansb,.hintb,.lsn,.rch,.rstamp,.tp,.tag2>small';const skp=(e)=>!!e.closest(SKIP)&&!e.closest(ALLOW);const H=/[가-힣]/,LAT=/[A-Za-zÁÉÍÓÚáéíóúñ¡¿]/,SKIP='#lab,.qz,.opts,.opw,.opt,.opt2,.ticket,.req,.bub,.talk,.say,.say2,.ask,.wrr,.wra,.wrt,.wrh,.tk,.rk-kwt,.ymtag,script,style,[data-noi18n]';
+ const ALLOW='.qhd,.ansb,.hintb,.lsn,.rch,.rstamp,.tp,.tag2>small';const skp=(e)=>!!e.closest(SKIP)&&!e.closest(ALLOW);const H={test:s=>/[가-힣]/.test(String(s).replace(/\d원/g,''))}/* 12/26: 3,000원 같은 값은 스페인어 화면에도 그대로 */,LAT=/[A-Za-zÁÉÍÓÚáéíóúñ¡¿]/,SKIP='#lab,.qz,.opts,.opw,.opt,.opt2,.ticket,.req,.bub,.talk,.say,.say2,.ask,.wrr,.wra,.wrt,.wrh,.tk,.rk-kwt,.ymtag,script,style,[data-noi18n]';
  const RX=(ES.rx||[]).map(r=>[new RegExp(r[0]),r[1]]);const T=ES.t||{};const KODROP={'Gira tu teléfono':1,'Cosas que aún no tienes · cambian cada día de café':1};
  const one=(s)=>{if(T[s]!=null)return T[s];for(const [re,to] of RX){const m=s.match(re);if(m){const out=to.replace(/\$(\d)/g,(_,i)=>{const g=m[+i]||'';return T[g]!=null?T[g]:g});if(!H.test(out))return out}}return null};
  const tr=(t)=>{const s=t.replace(/\u00a0/g,' ').trim();if(!s||!H.test(s))return null;let out=one(s);

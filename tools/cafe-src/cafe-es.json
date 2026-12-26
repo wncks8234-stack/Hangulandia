@@ -174,7 +174,7 @@
   "받은 손님": "Clientes atendidos",
   "맞힌 주문": "Pedidos correctos",
   "버린 재료": "Ingredientes perdidos",
-  "오늘 번 지폐": "Billetes de hoy",
+  "오늘 번 돈": "Ganaste hoy",
   "오늘의 영업 결과": "Resultado del día",
   "주문 완료": "Pedido listo",
   "서빙하기": "Servir",
@@ -627,7 +627,7 @@
    "¡Racha de $1!"
   ],
   [
-   "^콤보 (\\d+)!( \\+\\d+)?$",
+   "^콤보 (\\d+)!( \\+[\\d,]+원)?$",
    "¡Combo $1!$2"
   ],
   [
@@ -675,7 +675,7 @@
    "Completo · $1/$2"
   ],
   [
-   "^도감 보너스 \\+(\\d+)$",
+   "^도감 보너스 \\+([\\d,]+원)$",
    "Bono de colección +$1"
   ],
   ["^고용하면: (.+)$", "Al contratar: $1"],
@@ -686,6 +686,10 @@
   ["^꽃잎반이 되면 올릴 수 있어요$", "Sube desde el nivel Pétalo"],
   ["^매장 넓히기 → (.+)$", "Agrandar → $1"],
   ["^새싹반이 되면 넓힐 수 있어요$", "Se agranda desde el nivel Brote"],
-  ["^꽃잎반이 되면 넓힐 수 있어요$", "Se agranda desde el nivel Pétalo"]
+  ["^꽃잎반이 되면 넓힐 수 있어요$", "Se agranda desde el nivel Pétalo"],
+  ["^([\\d,]+원)을 써요 · 남는 돈 (-?[\\d,]+원)$", "Gastas $1 · Te quedan $2"],
+  ["^1개 주문 ([\\d,]+원)$", "Pedir $1"],
+  ["^5개 주문 ([\\d,]+원)$", "×5 $1"],
+  ["^(보통 손님|단골 손님|큰손 손님) ([\\d,]+원)$", "$1 $2"]
  ]
 }

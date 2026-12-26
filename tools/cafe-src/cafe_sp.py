@@ -53,7 +53,7 @@ const SPG={ym:{name:'율미 선생님',es:'la profe Yoolmi',face:'a/yoolmi_face.
  function orderY(g){if(S.busy||g.solved)return;S.busy=true;const Q=g.ym,SG=SPG[g.G.k],O=shuf([Q.a,...Q.o]),long=O.some(o=>o.length>7);let sel=-1;sheet.classList.add('on');
   const esc1=t=>t.replace('\"','“').replace('\"','”');
   const head=`<div class="who"><span class="face" style="background:#FFF0C4"><img src="${SG.face}" style="height:64px;border-radius:50%"></span><div class="say">${SG.say[0]}<small>${SG.say[1]}</small></div></div>
-  <div class="ticket" style="background:#FFF6D8"><div class="tt"><span>${SG.name}</span> <span>특별 문제</span><small>${Q.es||'힌트 없는 어려운 문제 · Sin pista en español'}</small></div><div class="pr"><span class="cc s"></span>${price(g)}</div></div>`;
+  <div class="ticket" style="background:#FFF6D8"><div class="tt"><span>${SG.name}</span> <span>특별 문제</span><small>${Q.es||'힌트 없는 어려운 문제 · Sin pista en español'}</small></div><div class="pr"><span class="cc s"></span>+${WN(price(g))}</div></div>`;
   function draw(fb){let n=0;const bl=esc1(Q.q).replace(/___/g,()=>`<span class="yb">${sel>=0?(Q.a.includes(', ')?Q.a.split(', ')[n++]:Q.a):'?'}</span>`);
    sheet.innerHTML=`<div class="qz qy">${head}${Q.l?`<div class="ask"><span class="lsn"><button type="button" class="ply">듣기 · Oír</button></span></div>`:''}<div class="ysent">${bl}</div><div class="opts ${long?'lg':''}">${O.map((o,i)=>`<button class="opt yo ${sel>=0?(o===Q.a?'good':i===sel?'bad':'used'):''}" data-i="${i}">${o}</button>`).join('')}</div>${fb||''}</div>`;
    const pl=sheet.querySelector('.ply');if(pl)pl.onclick=()=>sayKo(Q.l);
