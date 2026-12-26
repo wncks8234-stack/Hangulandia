@@ -1307,7 +1307,7 @@ function labFeed(r){const hb=$('.hb.nl.c2'),cap=hb.querySelector('.ncap.nmc'),hd
  hb.classList.add('feeding');try{hlSfx&&hlSfx('swish')}catch(e){}
  const lab=hd.querySelector('.nhc span'),c1=S.carrots,c0=c1+cs;if(lab)lab.textContent=c0;
  if(lab){const hc=hd.querySelector('.nhc');hc.classList.add('spend');const f=document.createElement('b');f.className='nhm';f.textContent='−'+cs;hc.appendChild(f);setTimeout(()=>{f.remove();hc.classList.remove('spend')},1500)}
- const S1=800,DT=130;
+ const S1=620,DT=100;
  for(let i=0;i<n;i++){const k=document.createElement('img');k.src='a/v-carrot.webp';k.className='fdc';k.style.left=(sx-11)+'px';k.style.top=(ry-14)+'px';hb.appendChild(k);
   const dx=tx-sx,sp=dx<0?-1:1,roll=Math.round(Math.abs(dx)/22*90)*sp;
   k.animate([
@@ -1320,10 +1320,10 @@ function labFeed(r){const hb=$('.hb.nl.c2'),cap=hb.querySelector('.ncap.nmc'),hd
   setTimeout(()=>{k.remove();cart.classList.remove('plop');void cart.offsetWidth;cart.classList.add('plop');try{hlSfx&&hlSfx('pop')}catch(e){}},S1+300+i*DT);
   if(lab)setTimeout(()=>{lab.textContent=Math.max(c1,c0-Math.round(cs*(i+1)/n))},150+i*DT)}
  const T1=S1+300+(n-1)*DT;
- setTimeout(()=>{if(lab)lab.textContent=c1;cart.classList.remove('plop');cart.classList.add('mix');try{hlSfx&&hlSfx('flow')}catch(e){}},T1+200);
- setTimeout(()=>{if(sv){const p0=sv.querySelector('.pi');if(p0){const L=Math.ceil(p0.getTotalLength()),lq=document.createElementNS('http://www.w3.org/2000/svg','path');lq.setAttribute('d',p0.getAttribute('d'));lq.setAttribute('class','plq m-'+r.k);lq.style.strokeDasharray=L;lq.style.strokeDashoffset=L;sv.appendChild(lq);lq.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:800,easing:'ease-in',fill:'forwards'})}}},T1+650);
- setTimeout(()=>{cap.classList.add('on');mcFx(cap,'work')},T1+1450);
- setTimeout(()=>quiz(r),T1+2900)}
+ setTimeout(()=>{if(lab)lab.textContent=c1;cart.classList.remove('plop');cart.classList.add('mix');try{hlSfx&&hlSfx('flow')}catch(e){}},T1+100);
+ setTimeout(()=>{if(sv){const p0=sv.querySelector('.pi');if(p0){const L=Math.ceil(p0.getTotalLength()),lq=document.createElementNS('http://www.w3.org/2000/svg','path');lq.setAttribute('d',p0.getAttribute('d'));lq.setAttribute('class','plq m-'+r.k);lq.style.strokeDasharray=L;lq.style.strokeDashoffset=L;sv.appendChild(lq);lq.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:800,easing:'ease-in',fill:'forwards'})}}},T1+350);
+ setTimeout(()=>{cap.classList.add('on');mcFx(cap,'work')},T1+900);
+ setTimeout(()=>quiz(r),T1+1700)}
 /* 기계 크기: 남은 칸에 비율 그대로 맞춤 */
 function nmFit(){const w=$('.nmw'),c=w&&w.querySelector('.ncap.nmc');if(!c)return;let [a,b]=c.dataset.ar.split('/').map(Number),ar=a/b,H=Math.min(w.clientHeight,w.clientWidth*.86/ar,430)*(c.classList.contains('m-ca')?.78:c.classList.contains('m-ck')?.95:.86);if(innerHeight<700)H*=.86;/* 작은 폰: 기계 조금 더 작게 (owner 12-20) */{const st0=w.closest('.nstg'),av=(st0?st0.clientWidth:w.clientWidth)-150;if(av>120)H=Math.min(H,av/ar)}/* 기계 조금 작게 (owner 12-17) */c.style.setProperty('height',H+'px','important');c.style.setProperty('width',H*ar+'px','important');w.style.setProperty('--cw',H*ar+'px');w.style.setProperty('--ch',H+'px');const st=w.closest('.nstg');if(st){const cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),z=(sr.width/(st.offsetWidth||1))||1;st.style.setProperty('--gy',((cr.top-sr.top)/z+H/2)+'px');st.style.setProperty('--gh',H+'px')}}
 /* 기계 움직임 (2026-12-17): 주스 = 링 궤도(구슬이 앞뒤로) + 주스 줄기, 오븐 = 창 불빛, 케이크 = 로봇 팔 */
@@ -1354,11 +1354,11 @@ function start(r){S.view='quiz';window.__labQ=1;S.carrots-=cost(r);if(r.mast){r.
 if(typeof window.hlSfx!=='function')window.hlSfx=k=>{try{const f=(window.parent&&window.parent.__hlSfx)||window.__hlSfx;f&&f(k)}catch(e){}};
 /* owner 2026-12-15: 기계마다 내용이 맞는 게임을 더 섞음. 3판은 따로따로 뽑아 같은 게임이 겹칠 수 있음 → 세 칸이 같으면 777 보너스 */
 /* 2026-12-26: 게임 = 레시피 순서 (tools/tpl/lab.js). 뽑기 3칸 · 별 · 777은 없앰, 오늘의 히든만 깜짝 실험 */
-const GPOOL={ju:['crane','dial','scan'],ck:['pipe','train','dict'],ca:['swap','train','stack']};
+const GPOOL={ju:['crane','dial','scan'],ck:['pipe','train','dict'],ca:['swap','cream','stack']};
 /* 쉬움·보통은 같은 게임, 보통에서 새 게임 1개를 더해요 (주스 보통 = 다이얼 금고, 쿠키 보통 = 받아쓰기) */
 const GP=r=>GPOOL[r.k];
-const GNAME={crane:['재료 고르기','Elegir'],dial:['섞기','Mezclar'],scan:['맛보기','Probar'],pipe:['반죽 고르기','La masa'],train:['순서대로 넣기','En orden'],dict:['굽기','El horno'],swap:['빵 고르기','El bizcocho'],stack:['장식하기','La decoración'],catch:['',''],fix:['','']};
-const GHOW={crane:['소리를 듣고 자음과 모음을 제자리에 넣어 한 글자를 써요','Escucha y pon la consonante y la vocal en su lugar'],dial:['모음 접시를 돌려 들은 소리를 만들고 섞기를 눌러요','Gira el plato de vocales y mezcla'],scan:['글자를 읽고 같은 소리를 골라요','Lee la sílaba y elige su sonido'],pipe:['뜻에 맞는 단어 반죽을 골라요','Elige la palabra que corresponde'],train:['앞에서부터 차례로 넣어요','Pon las piezas en orden'],dict:['단어를 듣고 자모로 써요','Escucha la palabra y escríbela'],swap:['틀린 조각을 찾아 맞는 조각으로 바꿔요','Busca la pieza cambiada y cámbiala'],stack:['문장을 듣고 차례로 만들어요','Escucha la frase y ármala'],catch:['',''],fix:['','']};
+const GNAME={crane:['재료 넣기','Ingredientes'],dial:['섞기','Mezclar'],scan:['완성하기','El toque final'],pipe:['반죽하기','La masa'],train:['모양 내기','La forma'],cream:['크림 바르기','La crema'],dict:['굽기','El horno'],swap:['틀 찍기','El molde'],stack:['데코하기','La decoración'],catch:['',''],fix:['','']};
+const GHOW={crane:['소리를 듣고 자음과 모음을 제자리에 넣어 한 글자를 써요','Escucha y pon la consonante y la vocal en su lugar'],dial:['모음 접시를 돌려 들은 소리를 만들고 섞기를 눌러요','Gira el plato de vocales y mezcla'],scan:['글자를 읽고 같은 소리를 골라요','Lee la sílaba y elige su sonido'],pipe:['뜻에 맞는 단어 반죽을 골라요','Elige la palabra que corresponde'],train:['글자를 앞에서부터 차례로 놓아 단어를 만들어요','Pon las sílabas en orden'],cream:['낱말을 앞에서부터 차례로 놓아 문장을 만들어요','Pon las palabras en orden'],dict:['단어를 듣고 자모로 써요','Escucha la palabra y escríbela'],swap:['틀린 조각을 찾아 맞는 조각으로 바꿔요','Busca la pieza cambiada y cámbiala'],stack:['문장을 듣고 차례로 만들어요','Escucha la frase y ármala'],catch:['',''],fix:['','']};
 const isHan=w=>/^[가-힣]{2,4}$/.test(w);
 function diaWords(){try{const a=JSON.parse(localStorage.getItem('yoolmi-dia-words')||'[]')||[];return a.filter(x=>Array.isArray(x)&&isHan(String(x[0]))&&x[1])}catch(e){return []}}
 const labScale=()=>{const l=document.getElementById('lab')||P;const b=l.getBoundingClientRect();return (b.width/(l.offsetWidth||b.width))||1};
@@ -1366,7 +1366,7 @@ const labScale=()=>{const l=document.getElementById('lab')||P;const b=l.getBound
 
 /* 게임 설명 화면 (owner 2026-12-17): 아이콘을 누르면 빛줄기가 올라가 홀로그램으로 게임 방법을 보여 줘요 */
 function gdOpen(g0){const ko=LKO(),T=(a,c)=>ko?a:c,P=$('#lab')||document.body;let el=$('.gd');if(el)el.remove();
- const ALL=['crane','dial','scan','pipe','train','dict','swap','stack'];
+ const ALL=['crane','dial','scan','pipe','train','dict','swap','cream','stack'];
  const where=g=>MK.filter(k=>GPOOL[k].includes(g)).map(k=>({ju:T('주스','Jugo'),ck:T('쿠키','Galleta'),ca:T('케이크','Pastel')})[k]).join(' · ');
  el=document.createElement('div');el.className='gd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
  el.innerHTML=`<div class="gdh"><button class="gdx" aria-label="${T('닫기','Cerrar')}">‹</button><b>${T('게임 설명','Cómo se juega')}</b></div><div class="gds"><p class="gd0">${T('아래 게임을 눌러 보세요','Toca un juego')}</p></div><div class="gdg">${ALL.map(g=>`<button data-g="${g}"><img src="a/lab-gi-${g}.webp" alt=""><b>${GNAME[g][ko?0:1]}</b></button>`).join('')}</div>`;
@@ -1387,7 +1387,7 @@ window.__hlBackLab=()=>{if(window.HLLab&&window.HLLab.on)return window.HLLab.bac
 function quiz(r){/* 2026-12-26 사장님: 새 놀이 화면 (tools/tpl/lab.js). 여기는 당근 · 연구 칸 · 냉장고만 */const ko=LKO(),LB=window.HLLab;if(!LB||LB.on)return;const hb=$('.hb.nl.c2'),cp=$('.ncap');
  if(hb&&cp&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const H=hb.getBoundingClientRect(),q=cp.getBoundingClientRect(),z=(H.width/(hb.offsetWidth||1))||1;hb.style.transformOrigin=`${(q.left+q.width/2-H.left)/z}px ${(q.top+q.height/2-H.top)/z}px`;hb.animate([{transform:'none'},{transform:'scale(3.4)'}],{duration:900,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})}
  let dia=[];try{dia=diaWords()}catch(e){}const bat=r.d>=2&&(RANK()>0||LSG('yoolmi-hw-LH-w3')==='1');/* 노란 받침 칸: 씨앗 3챕터를 끝낸 뒤 */
- LB.open({k:r.k,d:isHid(r)?2:r.d,id:r.k+r.d,ko,name:ko?MN[r.k][r.d]:MNE[r.k+r.d],hid:isHid(r),mask:isHid(r)?n=>hidMask(r,n).join(''):null,bat,words:r.d===1?dia:[],say,test:window.__labTest,onDone:(res,g)=>award(r,res,g),onCafe:()=>{window.__onbGoCafe&&window.__onbGoCafe()},onClose:()=>{S.view='home';window.__labQ=0;hub()}})}
+ LB.open({k:r.k,d:isHid(r)?(RANK()>0||LSG('yoolmi-hw-LH-w2')==='1'?2:1):r.d,id:r.k+r.d,ko,name:ko?MN[r.k][r.d]:MNE[r.k+r.d],hid:isHid(r),mask:isHid(r)?n=>hidMask(r,n).join(''):null,bat,words:r.d===1?dia:[],say,test:window.__labTest,onDone:(res,g)=>award(r,res,g),onCafe:()=>{window.__onbGoCafe&&window.__onbGoCafe()},more:()=>isHid(r)||(r.mast&&r.stock>=MAX[r.d])||S.carrots<cost(r)?0:(cost(r)||-1),onMore:()=>{S.__more=r},onClose:()=>{S.view='home';window.__labQ=0;hub();const m=S.__more;if(m){/* 한 번 더: 당근 연출 없이 바로 */S.__more=null;S.busy=1;setTimeout(()=>{S.busy=0;S.view='quiz';window.__labQ=1;S.carrots-=cost(m);if(m.mast){m.pr=(m.pr|0)+1;if(typeof saveRec==='function')saveRec()}quiz(m)},380)}}})}
 /* 한 판의 보상: 연구 = 3문제 중 2개 이상이면 한 칸, 1개면 반 칸. 생산 = 맞힌 수만큼 3 · 6 · 10개 */
 function award(r,res,g){const ok=res.filter(Boolean).length,lp0=LP(r);let add=0,master=false;if(typeof wmAdd==='function')wmAdd('lab');
  if(!r.mast){r.lp=Math.min(LNEED(r.d),lp0+(ok>=2?2:ok));if(r.lp>=LNEED(r.d)){r.mast=true;master=true;add=MAX[r.d]}}
