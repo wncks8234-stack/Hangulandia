@@ -5,14 +5,14 @@ star | 어제까지 {과목은} {p}%예요 / 오늘은 {과목}부터 해요 | H
 star | 오늘은 {과목} 차례예요 / 조금만 해도 한 칸 자라요 | Hoy toca {materia} / Con un poquito avanzas un paso
 star | 다른 건 아주 잘 가고 있어요 / 오늘은 {과목}에 힘을 줘 봐요 | Lo demás va muy bien / Hoy démosle un empujón {a_materia}
 star | 다른 데서 많이 자랐어요 / 오늘은 {과목}도 키워 봐요 | Vas muy bien en lo demás / Hoy le toca {a_materia}
-bubble | 퐁! 어제까지 {과목은} {p}%야 / 오늘은 {과목} 먼저 놀자! | ¡Pop! Llevas el {p}% {de_materia} / ¡Hoy jugamos primero con {materia}!
-bubble | 둥실~ 오늘은 {과목} 차례! / 조금만 퐁 하고 하자 | ¡Yupi! Hoy toca {materia} / ¡Solo un ratito, pop!
+bubble | 어제까지 {과목은} {p}%야 / 오늘은 {과목} 먼저 놀자! | Llevas el {p}% {de_materia} / ¡Hoy jugamos primero con {materia}!
+bubble | 둥실~ 오늘은 {과목} 차례! / 딱 조금만 하고 놀자 | ¡Yupi! Hoy toca {materia} / ¡Solo un ratito y listo!
 bubble | {과목} 친구가 기다려! / 오늘 먼저 놀아 주자 | ¡Te espera {materia}! / Juguemos primero con eso
-bubble | 퐁! {과목} 방울이 떠 있어 / 오늘 하나 터뜨려 볼래? | ¡Pop! Flota una burbuja {de_materia} / ¿La reventamos hoy?
-firefly | 어제까지 {과목} 별은 {p}%만 켜졌어요 / 오늘은 {과목}에 별을 켜 봐요 | La estrella {de_materia} brilla al {p}% / Hoy encendámosla
-firefly | {과목} 쪽 하늘이 아직 어두워요 / 작은 별 하나면 밝아져요 | El cielo {de_materia} sigue oscuro / Una estrellita lo ilumina
-firefly | 오늘은 {과목} 별부터 / 하나씩 천천히 켜요 | Hoy, primero {materia} / Una a una, despacio
-firefly | {과목} 쪽 별 하나가 깜빡여요 / 오늘은 그 별을 지켜 줘요 | Parpadea una estrella {de_materia} / Hoy cuidemos esa luz
+bubble | {과목} 방울이 떠 있어 / 오늘 하나 터뜨려 볼래? | Flota una burbuja {de_materia} / ¿La reventamos hoy?
+firefly | 어제까지 {과목} 별은 {p}%만 켜졌어요 / 오늘은 {과목}부터 해 봐요 | La estrella {de_materia} brilla al {p}% / Hoy empecemos por {materia}
+firefly | {과목} 쪽 하늘이 아직 어두워요 / 오늘은 {과목} 하나만 해요 | El cielo {de_materia} sigue oscuro / Hoy haz solo un poco {de_materia}
+firefly | 오늘은 {과목} 별부터 / 조금씩 천천히 해요 | Hoy, primero {materia} / Poquito a poco
+firefly | {과목} 쪽 별 하나가 깜빡여요 / 오늘은 {과목}에 5분만 써요 | Parpadea una estrella {de_materia} / Hoy dale 5 minutos {a_materia}
 ink | 어제까지 {과목은} {p}%이오 / 오늘은 {과목}부터 하시오 | Hasta ayer llevaba el {p}% {de_materia} / Hoy empiece por {materia}
 ink | {과목} 쪽 먹이 아직 옅소 / 오늘은 그쪽에 먼저 붓을 드시오 | La tinta {de_materia} aún está clara / Hoy empiece por ahí
 ink | 급한 일부터 하는 법이오 / 오늘은 {과목} 차례요 | Lo urgente va primero / Hoy toca {materia}
@@ -23,14 +23,14 @@ star | 모두 잘 가고 있어요 / 오늘은 {강}강부터 이어 가요 | To
 star | 이 속도면 {날} 졸업이에요 / 오늘도 한 걸음 가요 | A este ritmo terminas el {fecha} / Demos otro paso hoy
 star | 배운 게 차곡차곡 쌓이고 있어요 / 오늘은 {강}강으로 가요 | Lo que aprendes se va sumando / Hoy vamos a la clase {강}
 star | 이 속도가 딱 좋아요 / 오늘도 같은 걸음으로 가요 | Este ritmo es perfecto / Hoy, con el mismo paso
-bubble | 퐁! 다 잘하고 있어! / 오늘은 {강}강부터 가자! | ¡Pop! ¡Todo va genial! / ¡Hoy vamos con la clase {강}!
+bubble | 우와, 다 잘하고 있어! / 오늘은 {강}강부터 가자! | ¡Todo va genial! / ¡Hoy vamos con la clase {강}!
 bubble | 둥실둥실 순항 중! / 이대로 {날}까지 가자 | ¡Vamos flotando! / ¡Así hasta el {fecha}!
-bubble | 퐁! 오늘의 놀이는 {강}강! / 끝까지 보면 방울 하나 퐁! | ¡Pop! ¡El juego de hoy es la clase {강}! / ¡Al terminarla, pop, una burbuja!
-bubble | 오늘도 둥실둥실 / 같은 속도로 퐁퐁 가자 | Hoy también flotamos / ¡Al mismo ritmo, pop pop!
-firefly | 별이 고루 빛나고 있어요 / 오늘은 {강}강 별부터 켜요 | Todas tus estrellas brillan por igual / Hoy, primero la clase {강}
+bubble | 오늘의 놀이는 {강}강! / 끝까지 보면 방울 하나! | ¡El juego de hoy es la clase {강}! / ¡Al terminarla, ganas una burbuja!
+bubble | 오늘도 둥실둥실 / 같은 속도로 쭉 가자 | Hoy también flotamos / ¡Sigamos al mismo ritmo!
+firefly | 별이 고루 빛나고 있어요 / 오늘은 {강}강을 봐요 | Todas tus estrellas brillan por igual / Hoy veamos la clase {강}
 firefly | 하늘이 맑게 개었어요 / 이 길로 가면 {날}에 닿아요 | El cielo está despejado / Así llegas el {fecha}
-firefly | 오늘도 하늘이 고와요 / {강}강에서 별 하나 더 켜요 | Hoy el cielo brilla bonito / Encendamos otra estrella en la clase {강}
-firefly | 별은 서두르지 않아요 / 이 빠르기로 걸어가요 | Las estrellas no tienen prisa / Sigamos a este paso
+firefly | 오늘도 하늘이 고와요 / {강}강을 이어서 봐요 | Hoy el cielo brilla bonito / Sigamos con la clase {강}
+firefly | 별은 서두르지 않아요 / 오늘도 {강}강을 천천히 봐요 | Las estrellas no tienen prisa / Veamos la clase {강} con calma
 ink | 고루 잘하고 있소 / 오늘은 {강}강부터 이어 하시오 | Todo va en orden / Hoy siga con la clase {강}
 ink | 이대로면 {날}에 마치겠소 / 오늘도 한 걸음 가시오 | Así terminará el {fecha} / Dé otro paso hoy
 ink | 물 흐르듯 잘 가고 있소 / {강}강을 이어 보시오 | Va como el agua que corre / Siga con la clase {강}
@@ -40,12 +40,12 @@ ink | 서두를 것 없소 / 오늘도 한 획이면 족하오 | No hace falta a
 star | 목표보다 앞서 있어요! / 오늘은 쉬엄쉬엄 해도 돼요 | ¡Vas por delante! / Hoy puedes ir con calma
 star | 생각보다 빨리 자라고 있어요 / 오늘은 복습 하나면 충분해요 | Creces más rápido de lo pensado / Hoy basta con un repaso
 star | 여유가 생겼어요 / 좋아하는 것부터 골라 해요 | Ganaste un poco de aire / Elige lo que más te guste
-bubble | 퐁퐁! 목표보다 빨라! / 오늘은 가볍게 놀자 | ¡Pop pop! ¡Vas más rápido que tu meta! / Hoy algo ligerito
+bubble | 우와, 목표보다 빨라! / 오늘은 가볍게 놀자 | ¡Vas más rápido que tu meta! / Hoy algo ligerito
 bubble | 와, 벌써 여기까지! / 복습 하나만 톡 하자 | ¡Guau, ya llegaste aquí! / Solo un repasito
 bubble | 저금해 둔 방울이 많아! / 오늘은 노는 날로 할까? | ¡Tienes burbujas ahorradas! / ¿Hoy es día de juego?
-firefly | 별이 길보다 먼저 떴어요 / 오늘은 천천히 걸어도 돼요 | Tus estrellas van adelantadas / Hoy puedes ir despacio
-firefly | 밤하늘이 벌써 환해요 / 지난 별 하나만 다시 봐요 | El cielo ya está claro / Repasemos una estrella
-firefly | 앞서 켠 별이 길을 비춰요 / 오늘은 풍경을 즐겨요 | Tus estrellas ya iluminan el camino / Hoy disfruta el paisaje
+firefly | 별이 길보다 먼저 떴어요 / 오늘은 복습만 해도 돼요 | Tus estrellas van adelantadas / Hoy basta con repasar
+firefly | 밤하늘이 벌써 환해요 / 지난 강을 한 번 더 봐요 | El cielo ya está claro / Repasemos la clase anterior
+firefly | 앞서 켠 별이 길을 비춰요 / 오늘은 가볍게 복습해요 | Tus estrellas ya iluminan el camino / Hoy, un repaso ligero
 ink | 계획보다 앞서 있소 / 오늘은 쉬어 가도 좋소 | Va por delante del plan / Hoy puede descansar un poco
 ink | 걸음이 빠르구려 / 익힌 것 하나만 되짚어 보시오 | Avanza rápido / Repase solo una cosa
 ink | 곳간이 넉넉하구려 / 오늘은 익힌 글을 즐기시오 | Tiene el granero lleno / Hoy disfrute lo aprendido
@@ -54,17 +54,17 @@ ink | 곳간이 넉넉하구려 / 오늘은 익힌 글을 즐기시오 | Tiene e
 star | {이름}, 반가워요! / 오늘은 1강 하나만 봐요 | ¡Hola, {nombre}! / Hoy solo vemos la clase 1
 star | 오늘부터 같이 해요 / 첫걸음은 1강이에요 | Desde hoy, juntos / El primer paso es la clase 1
 bubble | 퐁! {이름}, 안녕! / 1강부터 같이 놀자! | ¡Pop! ¡Hola, {nombre}! / ¡Empecemos con la clase 1!
-bubble | 첫날이다, 두근두근! / 1강 하나만 퐁 해 보자 | ¡Primer día, qué emoción! / Solo la clase 1, pop
-firefly | {이름}, 어서 와요 / 첫 별은 1강에서 켜요 | Qué bueno tenerte aquí, {nombre} / La primera estrella está en la clase 1
-firefly | 오늘 첫 별이 떠요 / 1강을 보면 반짝 켜져요 | Hoy nace tu primera estrella / Se enciende con la clase 1
+bubble | 첫날이다, 두근두근! / 1강 하나만 같이 보자 | ¡Primer día, qué emoción! / Veamos juntos la clase 1
+firefly | {이름}, 어서 와요 / 1강부터 같이 봐요 | Qué bueno tenerte aquí, {nombre} / Empecemos con la clase 1
+firefly | 오늘 첫 별이 떠요 / 1강을 함께 봐요 | Hoy nace tu primera estrella / Veamos juntos la clase 1
 ink | {이름}, 반갑소 / 1강부터 차근히 보시오 | Le doy la bienvenida, {nombre} / Empiece con calma por la clase 1
 ink | 첫 획을 긋는 날이오 / 1강 하나면 족하오 | Hoy da su primer trazo / Con la clase 1 basta
 
 ## morn
 star | 좋은 아침이에요! | ¡Buenos días!
 star | 아침 공부, 멋져요! | ¡Estudiar temprano, genial!
-bubble | 퐁! 잘 잤어? | ¡Pop! ¿Dormiste bien?
-bubble | 아침 방울 퐁퐁! | ¡Burbujas de la mañana!
+bubble | 잘 잤어? | ¿Dormiste bien?
+bubble | 아침 방울이 떴다! | ¡Burbujas de la mañana!
 firefly | 별이 잠든 아침이에요 | Las estrellas duermen ya
 firefly | 맑은 아침이에요 | Qué mañana tan clara
 ink | 아침이 밝았소 | Ha amanecido
@@ -73,7 +73,7 @@ ink | 이른 붓이 귀하오 | El pincel temprano vale oro
 ## night
 star | 하루를 마무리하는 시간이에요 | Ya casi termina el día
 star | 자기 전에 살짝만 해요 | Un poquito antes de dormir
-bubble | 밤에도 퐁! | ¡Pop, también de noche!
+bubble | 밤에도 와 줬네, 좋아! | ¡Qué bueno verte de noche!
 bubble | 졸리면 5분만 하자 | Si tienes sueño, solo 5 minutos
 firefly | 별이 뜨는 시간이에요 | Es la hora de las estrellas
 firefly | 조용한 밤이에요 | Qué noche tan tranquila
@@ -83,7 +83,7 @@ ink | 밤 공부도 멋이 있소 | Estudiar de noche tiene su encanto
 ## wkend
 star | 주말에도 와 줬네요! | ¡Viniste también el fin de semana!
 star | 주말엔 가볍게 해요 | El fin de semana, algo ligero
-bubble | 주말이다, 퐁퐁! | ¡Fin de semana, pop pop!
+bubble | 야호, 주말이다! | ¡Yupi, fin de semana!
 bubble | 주말 놀이 시간이다! | ¡Es finde, hora de jugar!
 firefly | 느긋한 주말이에요 | Qué fin de semana tan tranquilo
 firefly | 주말 하늘은 여유로워요 | El cielo del fin de semana va sin prisa
@@ -97,12 +97,12 @@ star | {강}강, 여기까지 잘 왔어요 / 오늘은 남은 부분을 봐요 
 star | 율미가 기다리고 있어요 / {강}강을 이어 봐요 | Yoolmi te está esperando / Sigamos con la clase {강}
 bubble | {강}강 거의 다 봤어! / 다 보면 다음 강이 퐁 열려! | ¡Ya casi terminas la clase {강}! / ¡Al terminar, pop, se abre otra!
 bubble | 아까 보던 거 기억나? / 거기서부터 둥실 이어 가자 | ¿Te acuerdas de lo que estabas viendo? / Sigamos desde ahí
-bubble | 퐁! 강의 방울이 반쯤 찼어 / 마저 채우러 가자! | ¡Pop! La burbuja de la clase va por la mitad / ¡Vamos a llenarla!
+bubble | 강의 방울이 반쯤 찼어 / 마저 채우러 가자! | La burbuja de la clase va por la mitad / ¡Vamos a llenarla!
 bubble | {분}분 놀이 시작할까? / {강}강 끝까지 보기! | ¿Empezamos un juego de {min} minutos? / ¡Ver la clase {강} hasta el final!
-firefly | {강}강 별이 거의 켜졌어요 / 다 켜면 다음 별자리가 열려요 | La estrella de la clase {강} casi brilla / Al encenderla se abre otra constelación
-firefly | 멈춘 자리에 빛이 남아 있어요 / 거기서 다시 걸어요 | Donde paraste aún hay luz / Sigamos desde ahí
-firefly | {강}강 별이 조용히 기다려요 / 이어서 빛을 켜 봐요 | La estrella de la clase {강} te espera / Sigamos encendiéndola
-firefly | 길은 천천히 가도 돼요 / {분}분이면 다음 별이에요 | Se puede caminar despacio / En {min} minutos llega la siguiente estrella
+firefly | {강}강 별이 거의 켜졌어요 / {강}강을 끝까지 봐요 | La estrella de la clase {강} casi brilla / Terminemos la clase {강}
+firefly | 멈춘 자리에 빛이 남아 있어요 / {강}강을 이어서 봐요 | Donde paraste aún hay luz / Sigamos con la clase {강}
+firefly | {강}강 별이 조용히 기다려요 / 멈춘 곳부터 이어서 봐요 | La estrella de la clase {강} te espera / Sigamos desde donde quedaste
+firefly | 길은 천천히 가도 돼요 / {분}분이면 끝까지 봐요 | Se puede caminar despacio / En {min} minutos la terminas
 ink | {강}강이 조금 남았소 / 끝까지 보면 다음 강이 열리오 | Le falta poco para terminar la clase {강} / Al terminarla se abre la siguiente
 ink | 보던 대목에서 이어 보시오 / {분}분이면 족하오 | Siga desde donde se quedó / Con {min} minutos basta
 ink | 펼친 책은 끝까지 읽는 법이오 / {강}강을 마저 보시오 | Lo que se empieza se termina / Termine la clase {강}
@@ -111,10 +111,10 @@ ink | 배움은 이어야 깊어지오 / 보던 대목을 펴시오 | El saber c
 ## nextlec
 star | {강}강이 열렸어요! / 새로운 걸 배우러 가요 | ¡Se abrió la clase {강}! / Vamos a aprender algo nuevo
 star | 지난 강을 다 봤어요, 잘했어요 / 오늘은 {강}강을 시작해요 | Terminaste la clase anterior, ¡bien hecho! / Hoy empieza la clase {강}
-bubble | 퐁! {강}강 문이 열렸어! / 새 친구 만나러 가자 | ¡Pop! ¡Se abrió la clase {강}! / Vamos a conocer amigos nuevos
-bubble | 다음 판 열렸다! / {강}강으로 퐁 출발! | ¡Siguiente ronda! / ¡A la clase {강}, pop!
-firefly | 새 별자리가 떴어요 / {강}강에서 기다리고 있어요 | Apareció una constelación nueva / Te espera en la clase {강}
-firefly | 길 끝에 새 빛이 보여요 / {강}강으로 걸어가요 | Al final del camino hay una luz nueva / Vamos a la clase {강}
+bubble | {강}강 문이 열렸어! / 새 친구 만나러 가자 | ¡Se abrió la clase {강}! / Vamos a conocer amigos nuevos
+bubble | 다음 판 열렸다! / {강}강으로 출발! | ¡Siguiente ronda! / ¡Vamos a la clase {강}!
+firefly | 새 별자리가 떴어요 / {강}강을 시작해요 | Apareció una constelación nueva / Empecemos la clase {강}
+firefly | 길 끝에 새 빛이 보여요 / 이제 {강}강을 봐요 | Al final del camino hay una luz nueva / Ahora, la clase {강}
 ink | 새 장이 펼쳐졌소 / {강}강을 펴 보시오 | Se abrió un nuevo capítulo / Abra la clase {강}
 ink | 한 장을 넘겼소 / 이제 {강}강을 펴시오 | Ya pasó una página / Ahora abra la clase {강}
 
@@ -124,13 +124,13 @@ star | 쓴 만큼 오래 기억에 남아요 / 교재 한 쪽만 해요 | Lo que
 star | 교재는 천천히 봐도 좋아요 / 모르는 곳엔 표시만 해 둬요 | El material se puede ver con calma / Marca lo que no entiendas
 star | 읽고 바로 풀면 더 쏙 들어와요 / 오늘은 교재부터 펴요 | Leer y resolver enseguida ayuda más / Hoy empezamos por el material
 bubble | 연필 챙겼어? / 교재에 슥슥 써 보자 | ¿Tienes el lápiz? / ¡A escribir en el material!
-bubble | 교재 속에 숨은 글자 찾기! / 펴면 놀이 시작, 퐁 | ¡A buscar letras escondidas! / Abre el material y empieza el juego, pop
+bubble | 교재 속에 숨은 글자 찾기! / 펴면 놀이 시작! | ¡A buscar letras escondidas! / Abre el material y empieza el juego
 bubble | 손으로 쓰면 쏙 들어와! / 교재 펴고 슥슥 | ¡Lo que escribes a mano se queda! / Abre el material y a escribir
-bubble | 한 쪽 다 보면 방울 하나 퐁! / 교재 펴러 가자 | ¡Una página, una burbuja, pop! / Vamos a abrir el material
-firefly | 조용히 글자를 써 봐요 / 손끝에서 별이 떠요 | Escribe con calma / La estrella nace en tu mano
-firefly | 고요한 시간에 써 봐요 / 한 줄씩 천천히요 | Escribe en un momento tranquilo / Línea a línea, despacio
-firefly | 교재를 펴면 작은 불이 켜져요 / 한 줄씩 비춰 봐요 | Al abrir el material se enciende una luz / Ilumina línea por línea
-firefly | 글자 사이에도 별이 숨어 있어요 / 교재에서 찾아봐요 | Entre las letras también hay estrellas / Búscalas en el material
+bubble | 한 쪽 다 보면 방울 하나! / 교재 펴러 가자 | ¡Una página, una burbuja! / Vamos a abrir el material
+firefly | 조용히 글자를 써 봐요 / 교재에 한 줄만 써 봐요 | Escribe con calma / Escribe una línea en el material
+firefly | 고요한 시간에 써 봐요 / 교재를 펴고 한 줄씩 써요 | Escribe en un momento tranquilo / Abre el material y escribe línea por línea
+firefly | 교재를 펴면 작은 불이 켜져요 / 교재를 한 줄씩 읽어 봐요 | Al abrir el material se enciende una luz / Lee el material línea por línea
+firefly | 글자 사이에도 별이 숨어 있어요 / 교재에서 아는 글자를 찾아봐요 | Entre las letras también hay estrellas / Busca en el material las letras que ya conoces
 ink | 벼루에 먹을 갈 때요 / 교재를 펴시오 | Es hora de preparar la tinta / Abra el material
 ink | 한 줄을 써도 바르게 쓰시오 / 교재가 기다리고 있소 | Aunque sea una línea, escríbala bien / El material le espera
 ink | 글은 손으로 익히는 법이오 / 교재를 펴고 써 보시오 | Las letras se aprenden a mano / Abra el material y escriba
@@ -140,14 +140,14 @@ star | 앱 미션이 기다려요 / 단어, 퀴즈, 책 읽기예요 | Te espera
 star | 오늘 앱에도 할 일이 있어요 / 미션 세 개면 돼요 | Hoy también hay algo en la app / Bastan tres misiones
 star | 단어는 조금씩 자주가 좋아요 / 오늘은 미션 세 개 해요 | Las palabras, poquito y seguido / Hoy, tres misiones
 star | 잠깐이면 충분해요 / 앱에서 단어 몇 개만 봐요 | Con un ratito basta / Repasa unas palabras en la app
-bubble | 앱 미션 세 개 대기 중! / 퐁퐁퐁 터뜨리러 가자 | ¡Tres misiones esperando! / ¡Vamos a reventarlas, pop pop pop!
+bubble | 앱 미션 세 개 대기 중! / 톡톡 터뜨리러 가자 | ¡Tres misiones esperando! / ¡Vamos por ellas!
 bubble | 토순이가 손 흔드는 중! / 앱에서 같이 놀자 | ¡Tosuni te está saludando! / Juguemos en la app
-bubble | 퐁! 단어 방울 터뜨리기 할래? / 앱에서 톡톡톡! | ¡Pop! ¿Jugamos a reventar palabras? / ¡Tap, tap, en la app!
-bubble | 오늘 미션은 뭘까? / 앱 열고 퐁 확인! | ¿Cuál será la misión de hoy? / ¡Abre la app y descúbrelo!
-firefly | 앱에 별 세 개가 떴어요 / 하나씩 켜러 가요 | En la app hay tres estrellas / Vamos a encenderlas
-firefly | 작은 단어도 별이 돼요 / 앱에서 몇 개만 모아요 | Cada palabra puede ser estrella / Junta unas cuantas en la app
-firefly | 앱 속 작은 하늘이 열렸어요 / 별 세 개를 모아 봐요 | Se abrió el cielito de la app / Junta tres estrellas
-firefly | 짧은 시간도 빛이 돼요 / 앱에서 잠시 머물러요 | Un rato corto también brilla / Quédate un momento en la app
+bubble | 단어 방울 터뜨리기 할래? / 앱에서 톡톡톡! | ¿Jugamos a reventar palabras? / ¡Tap, tap, en la app!
+bubble | 오늘 미션은 뭘까? / 앱 열고 확인하자! | ¿Cuál será la misión de hoy? / ¡Abre la app y descúbrelo!
+firefly | 앱에 별 세 개가 떴어요 / 오늘 미션을 해 봐요 | En la app hay tres estrellas / Haz tu misión de hoy
+firefly | 작은 단어도 별이 돼요 / 앱에서 단어 몇 개만 봐요 | Cada palabra puede ser estrella / Repasa unas palabras en la app
+firefly | 앱 속 작은 하늘이 열렸어요 / 미션 세 개를 해 봐요 | Se abrió el cielito de la app / Haz tres misiones
+firefly | 짧은 시간도 빛이 돼요 / 앱을 잠깐 열어 봐요 | Un rato corto también brilla / Abre la app un momento
 ink | 앱 미션 세 개가 기다리오 / 단어, 퀴즈, 책 읽기요 | Esperan tres misiones en la app / Palabras, quiz y lectura
 ink | 단어를 닦을 때가 되었소 / 앱을 여시오 | Es hora de pulir palabras / Abra la app
 ink | 티끌 모아 태산이오 / 앱에서 단어를 익히시오 | Poco a poco se va lejos / Repase palabras en la app
@@ -159,12 +159,12 @@ star | 오늘 할 일을 다 했어요 / 내일 또 만나요 | Terminaste todo 
 star | 약속한 만큼 다 했어요! / 이제 마음 편히 쉬어요 | ¡Cumpliste lo que te propusiste! / Ahora, a descansar
 star | 오늘의 나를 칭찬해 줘요 / 내일도 기다릴게요 | Felicítate por lo de hoy / Mañana te espero
 bubble | 퐁! 다 했다! / 내일 또 놀자! | ¡Pop! ¡Terminamos! / ¡Mañana jugamos otra vez!
-bubble | 오늘 미션 전부 퐁퐁! / 최고야! | ¡Todas las misiones, pop pop! / ¡Eres lo máximo!
-bubble | 목표 클리어, 퐁퐁퐁! / 오늘 진짜 멋졌어 | ¡Meta cumplida, pop pop pop! / ¡Hoy estuviste genial!
+bubble | 오늘 미션 전부 성공! / 최고야! | ¡Todas las misiones logradas! / ¡Eres lo máximo!
+bubble | 목표 클리어! / 오늘 진짜 멋졌어 | ¡Meta cumplida! / ¡Hoy estuviste genial!
 bubble | 다 터뜨렸다! / 이제 뒹굴뒹굴 타임 | ¡No quedó ni una burbuja! / Ahora, a relajarse
 firefly | 오늘 별을 다 켰어요 / 편히 쉬어요 | Encendiste todas las estrellas / Descansa con calma
 firefly | 오늘 하늘이 가득 찼어요 / 와 줘서 고마워요 | Hoy el cielo está lleno / Gracias por venir
-firefly | 정한 별을 모두 켰어요 / 이 하늘을 간직해요 | Encendiste todas las estrellas que elegiste / Guarda este cielo
+firefly | 정한 별을 모두 켰어요 / 오늘은 이제 쉬어요 | Encendiste todas las estrellas que elegiste / Hoy ya puedes descansar
 firefly | 오늘은 여기까지면 충분해요 / 고요히 쉬어요 | Hasta aquí basta por hoy / Descansa en silencio
 ink | 오늘 공부를 마쳤소 / 내일 또 봅시다 | Terminó el estudio de hoy / Hasta mañana
 ink | 하루치를 다 하였소 / 장하오 | Completó lo del día / Bien hecho
@@ -175,9 +175,9 @@ ink | 오늘의 글이 참 고르오 / 내일 또 청하겠소 | Qué parejo que
 star | 더 하고 싶으면 / 단어 퀴즈 하나 어때요? | Si quieres más / ¿Qué tal un quiz de palabras?
 star | 여유가 있다면 / 단어 탐험 한 번 어때요? | Si tienes tiempo / ¿Qué tal una exploración de palabras?
 bubble | 더 놀래? / 퀴즈 텃밭 가자! | ¿Más? / ¡Vamos al huerto de quiz!
-bubble | 아직 힘 남았어? / 단어 탐험 퐁 가자! | ¿Te queda energía? / ¡A explorar palabras, pop!
-firefly | 남은 시간엔 / 단어 탐험에서 별을 모아요 | Con el tiempo que queda / Junta estrellas en la exploración
-firefly | 아직 시간이 남았어요 / 퀴즈로 별 하나 더 켜요 | Aún queda tiempo / Enciende otra estrella con un quiz
+bubble | 아직 힘 남았어? / 단어 탐험 하러 가자! | ¿Te queda energía? / ¡A explorar palabras!
+firefly | 남은 시간엔 / 단어 탐험을 해 봐요 | Con el tiempo que queda / Juega a explorar palabras
+firefly | 아직 시간이 남았어요 / 퀴즈 한 판만 더 해요 | Aún queda tiempo / Haz un quiz más
 ink | 여력이 있으면 / 퀴즈 하나 풀어 보시오 | Si le queda energía / Resuelva un quiz
 ink | 흥이 남았다면 / 단어 탐험을 떠나 보시오 | Si le quedan ganas / Explore algunas palabras
 
@@ -186,14 +186,14 @@ star | 이번 주 {일}일 공부했어요 / 꾸준한 게 제일 멋져요 | Es
 star | 이번 주도 잘 오고 있어요 / 하루만 더 오면 {일+1}일이에요 | Esta semana vas muy bien / Un día más y son {días+1}
 star | 이번 주 꾸준함이 보여요 / 오늘 하루도 더해요 | Esta semana se nota tu constancia / Sumemos el día de hoy
 star | 이번 주 {일}일, 대단해요 / 오늘도 하나 더해 봐요 | Esta semana van {días} días, ¡genial! / Sumemos uno más hoy
-bubble | 이번 주 {일}일이나 했어! / 퐁퐁 기록 중! | ¡Esta semana, {días} días! / ¡Y seguimos contando, pop pop!
+bubble | 이번 주 {일}일이나 했어! / 기록 쌓이는 중! | ¡Esta semana, {días} días! / ¡Y seguimos contando!
 bubble | 이번 주 방울 {일}개! / 하나 더 불어 보자 | ¡{días} burbujas esta semana! / Soplemos otra
-bubble | 이번 주 퐁퐁 {일}번! / 오늘도 하나 추가하자 | ¡Esta semana viniste {días} días, pop! / ¡Sumemos uno hoy!
+bubble | 이번 주 방울 {일}개! / 오늘도 하나 추가하자 | ¡Esta semana viniste {días} días! / ¡Sumemos uno hoy!
 bubble | 이번 주 방울이 둥실 늘었어! / 오늘 방울도 불어 보자 | ¡Esta semana hay más burbujas! / Soplemos la de hoy
 firefly | 이번 주 별을 {일}일 켰어요 / 작은 별자리가 생겼어요 | Esta semana encendiste {días} estrellas / Ya hay una constelación
-firefly | 이번 주 하늘에 별 {일}개 / 하나 더 이으면 더 밝아요 | {días} estrellas esta semana / Una más y brilla más
-firefly | 이번 주 하늘이 밝아졌어요 / 오늘 별도 켜 봐요 | Esta semana el cielo se iluminó / Encendamos la de hoy
-firefly | 작은 별 {일}개가 모였어요 / 천천히 이어 가요 | Esta semana se juntaron {días} estrellitas / Sigamos despacio
+firefly | 이번 주 하늘에 별 {일}개 / 오늘도 공부하면 하나 더 늘어요 | {días} estrellas esta semana / Si estudias hoy, sumas una más
+firefly | 이번 주 하늘이 밝아졌어요 / 오늘도 조금만 해요 | Esta semana el cielo se iluminó / Hoy también, un poquito
+firefly | 작은 별 {일}개가 모였어요 / 오늘도 천천히 이어 가요 | Esta semana se juntaron {días} estrellitas / Hoy sigamos despacio
 ink | 이번 주 {일}일을 공부하였소 / 꾸준함이 으뜸이오 | Esta semana estudió {días} días / La constancia es lo primero
 ink | 이번 주 {일}일을 채웠소 / 하루 더하면 더욱 좋겠소 | Completó {días} de los siete días / Uno más sería aún mejor
 ink | 한 주를 성실히 보냈소 / 오늘 몫도 이어 가시오 | Ha sido una semana constante / Continúe con lo de hoy
@@ -203,7 +203,7 @@ ink | 이번 주 {일}일 붓을 들었소 / 그 정성이 귀하오 | Esta sema
 star | 벌써 {d}일째예요! / 매일 오는 게 제일 멋져요 | ¡Ya son {d} días! / Venir cada día es lo mejor
 star | {d}일 동안 매일 왔어요 / 이 꾸준함, 정말 대단해요 | Viniste cada día durante {d} días / Esa constancia es admirable
 bubble | 퐁퐁! {d}일 연속! / 이 기세로 쭉 가자! | ¡Pop pop! ¡{d} días seguidos! / ¡Sigamos así!
-bubble | {d}일 연속 퐁퐁 기록! / 방울 탑이 높아졌어! | ¡Racha de {d} días, pop pop! / ¡La torre de burbujas creció!
+bubble | {d}일 연속 기록! / 방울 탑이 높아졌어! | ¡Racha de {d} días! / ¡La torre de burbujas creció!
 firefly | 별 {d}개가 이어졌어요 / 나만의 별자리가 생겼어요 | {d} estrellas unidas / Ya tienes tu constelación
 firefly | {d}일 동안 별을 이었어요 / 별자리가 더 길어졌어요 | Llevas {d} días uniendo estrellas / Tu constelación creció
 ink | {d}일을 이어 왔소 / 꾸준함이 으뜸이오 | {d} días seguidos / La constancia es lo primero
@@ -213,10 +213,10 @@ ink | {d}일, 하루도 거르지 않았소 / 꾸준하면 산도 옮기는 법�
 star | {레벨} 졸업이 코앞이에요! / 조금만 더 가면 돼요 | ¡Ya casi terminas {nivel}! / Solo un poco más
 star | 거의 다 왔어요 / 끝까지 같이 가요 | Ya casi llegamos / Vamos juntos hasta el final
 star | 처음 온 날을 기억해요? / 이제 끝이 바로 앞이에요 | ¿Recuerdas tu primer día? / El final ya está aquí cerca
-bubble | 두근두근! {레벨} 졸업 직전! / 마지막까지 퐁 하자 | ¡Qué emoción! ¡Casi terminas {nivel}! / ¡Pop hasta el final!
+bubble | 두근두근! {레벨} 졸업 직전! / 마지막까지 같이 가자 | ¡Qué emoción! ¡Casi terminas {nivel}! / ¡Vamos juntos hasta el final!
 bubble | 거의 다 왔어! / 조금만 더 둥실! | ¡Ya casi! / ¡Un poquito más!
-bubble | 결승선이 손에 닿아! / 마지막 퐁퐁 가자! | ¡Ya casi tocas la meta! / ¡Vamos por las últimas burbujas!
-firefly | 별자리가 거의 완성됐어요 / 마지막 별만 남았어요 | Tu constelación está casi lista / Solo falta la última estrella
+bubble | 결승선이 손에 닿아! / 조금만 더 가자! | ¡Ya casi tocas la meta! / ¡Vamos por las últimas burbujas!
+firefly | 별자리가 거의 완성됐어요 / 남은 강만 보면 졸업이에요 | Tu constelación está casi lista / Solo faltan las últimas clases
 firefly | 새벽이 가까워요 / {레벨}의 끝이 보여요 | Ya se acerca el amanecer / Se ve el final de {nivel}
 firefly | 마지막 몇 걸음이에요 / 뒤돌아보면 별이 가득해요 | Son los últimos pasos / Mira atrás: está lleno de estrellas
 ink | 끝이 보이오 / 마지막 획까지 정성을 다하시오 | Ya se ve el final / Ponga esmero hasta el último trazo
@@ -226,10 +226,10 @@ ink | 산마루가 눈앞이오 / 숨을 고르고 오르시오 | La cumbre est�
 ## exam
 star | {레벨} 강의를 다 봤어요! / 이제 졸업 시험만 남았어요 | ¡Viste todas las clases de {nivel}! / Solo queda el examen final
 star | 준비됐다면 / 졸업 시험에 도전해 봐요 | Cuando quieras / Prueba el examen final
-bubble | 퐁! 강의 다 봤어! / 이제 졸업 시험 퐁 하자! | ¡Pop! ¡Viste todo! / ¡Ahora el examen final, pop!
+bubble | 강의 다 봤어, 대단해! / 이제 졸업 시험 보러 가자! | ¡Viste todas las clases! / ¡Ahora, el examen final!
 bubble | 마지막 관문 등장! / 졸업 시험, 퐁 하고 넘자! | ¡Llegó el reto final! / ¡A superar el examen, pop!
-firefly | 모든 별을 다 켰어요 / 이제 별자리를 이어 볼 차례예요 | Encendiste todas las estrellas / Ahora toca unir la constelación
-firefly | 마지막 별 하나가 남았어요 / 시험으로 별자리를 완성해요 | Queda la última estrella / Completa la constelación con el examen
+firefly | 모든 별을 다 켰어요 / 이제 졸업 시험을 봐요 | Encendiste todas las estrellas / Ahora toca el examen final
+firefly | 마지막 별 하나가 남았어요 / 졸업 시험을 보러 가요 | Queda la última estrella / Vamos al examen final
 ink | 배움을 다 마쳤소 / 이제 시험으로 매듭을 지으시오 | Terminó el aprendizaje / Ciérrelo con el examen
 ink | 마지막 획을 그을 때요 / 졸업 시험을 치르시오 | Es hora del último trazo / Presente el examen final
 
@@ -239,7 +239,7 @@ star | 새 강의 영상이 도착했어요 / 시간 날 때 봐요 | Llegó el 
 bubble | 퐁! 새 강의 도착! / 따끈따끈할 때 보자 | ¡Pop! ¡Llegó una clase nueva! / ¡Está recién salida del horno!
 bubble | 새 강의 방울 둥실! / 제일 먼저 보러 가자 | ¡Burbuja de clase nueva! / ¡Vamos a verla ya!
 firefly | 새 별이 하나 떴어요 / 율미의 새 강의예요 | Apareció una estrella nueva / Es la clase nueva de Yoolmi
-firefly | 하늘에 새 별이 걸렸어요 / 가까이 가서 봐요 | Hay una estrella nueva en el cielo / Acerquémonos a verla
+firefly | 하늘에 새 별이 걸렸어요 / 새 강의를 보러 가요 | Hay una estrella nueva en el cielo / Vamos a ver la clase nueva
 ink | 새 강의가 올라왔소 / 율미가 보낸 것이오 | Llegó una clase nueva / La envía Yoolmi
 ink | 새 가르침이 열렸소 / 한번 들어 보시오 | Hay una lección nueva / Escúchela cuando guste
 
@@ -248,18 +248,18 @@ star | {레벨} 레벨이 시작됐어요! / 여기까지 온 거, 정말 멋져
 star | 한 단계 자랐어요 / 새 레벨 1강부터 가요 | Subiste un nivel / Empecemos por la clase 1
 bubble | 퐁퐁퐁! {레벨} 됐다! / 새 판에서 또 놀자! | ¡Pop pop pop! ¡Ya estás en {nivel}! / ¡A jugar en el nuevo nivel!
 bubble | 방울이 한 칸 높이 떴어! / 1강부터 둥실 가자 | ¡La burbuja subió más alto! / Vamos flotando a la clase 1
-firefly | 새 하늘이 열렸어요 / {레벨}의 첫 별을 켜요 | Se abrió un cielo nuevo / Enciende la primera estrella de {nivel}
-firefly | 별자리 하나를 완성했어요 / 이제 다음 하늘로 가요 | Completaste una constelación / Ahora, al siguiente cielo
+firefly | 새 하늘이 열렸어요 / {레벨} 1강부터 봐요 | Se abrió un cielo nuevo / Empieza con la clase 1 de {nivel}
+firefly | 별자리 하나를 완성했어요 / 다음 레벨 1강을 봐요 | Completaste una constelación / Veamos la clase 1 del siguiente nivel
 ink | 한 고개를 넘었소 / {레벨} 1강을 펴시오 | Superó una etapa / Abra la clase 1 de {nivel}
 ink | 새 종이를 펼칠 때요 / 첫 획을 정성껏 그으시오 | Es hora de una hoja nueva / Haga el primer trazo con esmero
 
 ## goalnear
 star | 목표 날짜가 다가와요 / {날}까지 같이 가요 | Se acerca tu meta / Vamos hasta el {fecha}
 star | 졸업이 보이기 시작해요 / 매일 조금씩이면 돼요 | Ya se empieza a ver la meta / Un poco cada día basta
-bubble | {날}이 둥실 다가와! / 하루 하나씩 퐁퐁 가자 | ¡Ya viene el {fecha}! / ¡Uno por día, pop pop!
+bubble | {날}이 둥실 다가와! / 하루 하나씩 하자 | ¡Ya viene el {fecha}! / ¡Uno por día!
 bubble | 골인 지점이 보여! / 남은 거 같이 세어 보자 | ¡Ya se ve la meta! / Contemos lo que falta
-firefly | {날}이 가까워져요 / 남은 별을 세어 봐요 | Se acerca el {fecha} / Contemos las estrellas que faltan
-firefly | 목적지 별이 가까워요 / 서두르지 않아도 닿아요 | La estrella de destino está cerca / Llegarás sin prisa
+firefly | {날}이 가까워져요 / 남은 강을 확인해 봐요 | Se acerca el {fecha} / Mira qué clases te faltan
+firefly | 목적지 별이 가까워요 / 하루 하나씩만 해도 돼요 | La estrella de destino está cerca / Basta con una cosa al día
 ink | {날}이 머지않았소 / 남은 것을 헤아려 보시오 | El {fecha} ya no está lejos / Revise lo que falta
 ink | 끝을 잘 맺을 때요 / 하루 한 걸음이면 되오 | Es hora de terminar bien / Un paso al día basta
 
@@ -270,18 +270,18 @@ star | 배운 단어, 기억나요? / 퀴즈로 확인해 봐요 | ¿Recuerdas l
 star | 퀴즈는 틀려도 괜찮아요 / 틀린 게 제일 오래 남아요 | En el quiz, equivocarse está bien / Los errores se recuerdan mejor
 star | 기다리는 시간에 딱 좋아요 / 퀴즈 하나 풀어 봐요 | Perfecto para un ratito de espera / Resuelve un quiz
 star | 어제보다 하나만 더 맞혀 봐요 / 5분이면 돼요 | Acierta una más que ayer / Con 5 minutos basta
-bubble | 바쁘면 5분만 해도 돼! / 단어 퀴즈 하나 퐁? | ¡Si tienes poco tiempo, 5 minutos! / ¿Un quiz, pop?
+bubble | 바쁘면 5분만 해도 돼! / 단어 퀴즈 하나 할래? | ¡Si tienes poco tiempo, 5 minutos! / ¿Hacemos un quiz?
 bubble | 퀴즈 방울 하나 터뜨릴래? / 5분이면 끝! | ¿Reventamos una burbuja de quiz? / ¡En 5 minutos!
 bubble | 퀴즈 방울 5개 터뜨리기! / 몇 개 맞힐까? | ¡Reto de 5 burbujas de quiz! / ¿Cuántas aciertas?
-bubble | 잠깐 시간 있어? 퀴즈 퐁! / 5분이면 끝나! | ¿Tienes un ratito? ¡Quiz, pop! / ¡En 5 minutos se acaba!
-bubble | 버스 기다려? 퀴즈 퐁! / 한 판이면 시간 순삭 | ¿Esperando el bus? ¡Quiz, pop! / Una partida y el tiempo vuela
+bubble | 잠깐 시간 있어? 퀴즈 하자! / 5분이면 끝나! | ¿Tienes un ratito? ¡Hagamos un quiz! / ¡En 5 minutos se acaba!
+bubble | 버스 기다려? 퀴즈 어때! / 한 판이면 시간 순삭 | ¿Esperando el bus? ¡Haz un quiz! / Una partida y el tiempo vuela
 bubble | 손가락 준비 운동! / 퀴즈 한 판만 톡톡 | ¡Calienta los dedos! / Una partida, tap, tap
 firefly | 바쁜 날엔 작은 별 하나면 돼요 / 단어 퀴즈 5분 어때요? | En días ocupados basta una estrellita / ¿5 minutos de quiz?
-firefly | 잠깐 하늘을 봐요 / 퀴즈 하나에 별 하나예요 | Mira el cielo un momento / Un quiz, una estrella
-firefly | 기억은 별처럼 깜빡여요 / 퀴즈로 다시 밝혀요 | La memoria parpadea como una estrella / Avívala con un quiz
-firefly | 조용히 5분만 머물러요 / 단어 별을 다시 켜요 | Quédate 5 minutos en calma / Volvamos a encender las palabras
+firefly | 잠깐 하늘을 봐요 / 단어 퀴즈를 하나 풀어요 | Mira el cielo un momento / Haz un quiz de palabras
+firefly | 기억은 별처럼 깜빡여요 / 퀴즈로 단어를 다시 봐요 | La memoria parpadea como una estrella / Repasa las palabras con un quiz
+firefly | 조용히 5분만 머물러요 / 단어 퀴즈를 풀어 봐요 | Quédate 5 minutos en calma / Haz un quiz de palabras
 firefly | 별똥별처럼 짧은 퀴즈예요 / 하나만 풀어 봐요 | Un quiz breve, como una estrella fugaz / Resuelve solo uno
-firefly | 어제 별이 아직 보이나요? / 퀴즈로 찾아봐요 | ¿Aún ves la estrella de ayer? / Búscala con un quiz
+firefly | 어제 별이 아직 보이나요? / 배운 단어를 퀴즈로 확인해요 | ¿Aún ves la estrella de ayer? / Comprueba con un quiz lo que viste
 ink | 바쁘면 5분이라도 좋소 / 단어 퀴즈 하나 어떻소? | Si tiene poco tiempo, 5 minutos bastan / ¿Qué tal un quiz?
 ink | 짧은 글공부도 공부요 / 퀴즈 하나 풀어 보시오 | El estudio corto también vale / Resuelva un quiz
 ink | 옛것을 익혀 새것을 아는 법이오 / 지난 단어를 퀴즈로 익히시오 | Repasar lo viejo enseña lo nuevo / Repase palabras con un quiz
@@ -293,12 +293,12 @@ ink | 배운 것을 꺼내 보아야 내 것이오 / 퀴즈를 펴시오 | Lo ap
 star | 오늘의 카드 문장, 들어 봤어요? / 따라 읽으면 발음이 좋아져요 | ¿Escuchaste la frase de hoy? / Repetirla mejora tu pronunciación
 star | 오늘 카드 문장이 예뻐요 / 소리 내어 한 번 읽어 봐요 | La frase de hoy es muy bonita / Léela una vez en voz alta
 star | 오늘 카드를 누구에게 보여 줄래요? / 소리 내어 읽고 나눠 봐요 | ¿A quién le mostrarías tu tarjeta de hoy? / Léela en voz alta y compártela
-bubble | 오늘 카드 소리 들었어? / 따라 하면 입이 퐁 풀려! | ¿Escuchaste la tarjeta? / ¡Repítela y se te suelta la lengua!
+bubble | 오늘 카드 소리 들었어? / 따라 하면 입이 풀려! | ¿Escuchaste la tarjeta? / ¡Repítela y se te suelta la lengua!
 bubble | 카드 따라 하기 놀이! / 세 번 따라 하면 성공! | ¡Juego de repetir la tarjeta! / ¡Tres veces y lo logras!
-bubble | 오늘 카드로 상황극 하자! / 주인공은 너야, 퐁! | ¡Actuemos la tarjeta de hoy! / ¡El papel principal es tuyo, pop!
+bubble | 오늘 카드로 상황극 하자! / 주인공은 바로 너! | ¡Actuemos la tarjeta de hoy! / ¡El papel principal es tuyo!
 firefly | 오늘의 한 문장이 기다려요 / 소리 내어 읽어 봐요 | La frase de hoy te espera / Léela en voz alta
 firefly | 오늘의 문장이 반짝여요 / 귀 기울여 들어 봐요 | La frase de hoy brilla / Escúchala con atención
-firefly | 카드의 문장을 마음에 담아요 / 하루에 하나면 돼요 | Guarda la frase de la tarjeta / Una al día basta
+firefly | 카드의 문장을 마음에 담아요 / 한 번만 소리 내어 읽어요 | Guarda la frase de la tarjeta / Léela en voz alta una vez
 ink | 오늘의 글 한 줄이 있소 / 소리 내어 읊어 보시오 | Hay una línea para hoy / Recítela en voz alta
 ink | 좋은 글은 소리 내어 읽는 법이오 / 한 번 들어 보시오 | Una buena frase se lee en voz alta / Escúchela una vez
 ink | 오늘의 글귀를 벽에 붙여 두시오 / 볼 때마다 눈에 익을 것이오 | Ponga la frase de hoy en la pared / Se aprende al verla
@@ -307,12 +307,12 @@ ink | 오늘의 글귀를 벽에 붙여 두시오 / 볼 때마다 눈에 익을 
 star | 헷갈리는 게 있었나요? / 율미에게 물어봐요 | ¿Algo te confundió? / Pregúntale a Yoolmi
 star | 궁금한 건 바로 물어봐요 / 율미가 답해 줘요 | Si tienes dudas, pregunta / Yoolmi te responde
 star | 작은 궁금증도 좋아요 / 율미에게 편하게 물어봐요 | Cualquier duda pequeña vale / Pregúntale a Yoolmi con confianza
-bubble | 궁금한 거 있어? / 율미한테 퐁 물어보자! | ¿Tienes dudas? / ¡Pregúntale a Yoolmi, pop!
+bubble | 궁금한 거 있어? / 율미한테 물어보자! | ¿Tienes dudas? / ¡Pregúntale a Yoolmi!
 bubble | 모르는 거 생겼어? / 율미한테 질문 슝! | ¿Algo no quedó claro? / ¡Mándale tu duda a Yoolmi!
 bubble | 물음표 방울 모으는 중! / 율미한테 하나 던져 봐 | ¡Estoy juntando burbujas de preguntas! / Mándale una a Yoolmi
-firefly | 잘 안 보이는 별이 있었나요? / 율미가 비춰 줄 거예요 | ¿Hubo algo que no se veía claro? / Yoolmi te lo ilumina
-firefly | 어두운 곳이 있었나요? / 질문하면 환해져요 | ¿Quedó algo a oscuras? / Al preguntar se ilumina
-firefly | 질문은 길을 비추는 등불이에요 / 율미가 같이 봐 줘요 | Una pregunta es un farol en el camino / Yoolmi la mira contigo
+firefly | 잘 안 보이는 별이 있었나요? / 율미에게 물어봐요 | ¿Hubo algo que no se veía claro? / Pregúntale a Yoolmi
+firefly | 어두운 곳이 있었나요? / 율미에게 질문을 남겨요 | ¿Quedó algo a oscuras? / Déjale tu pregunta a Yoolmi
+firefly | 질문은 길을 비추는 등불이에요 / 율미에게 하나 물어봐요 | Una pregunta es un farol en el camino / Hazle una pregunta a Yoolmi
 ink | 막힌 글이 있소? / 율미에게 물어보시오 | ¿Algo le hizo dudar? / Pregúntele a Yoolmi
 ink | 묻는 것은 부끄럽지 않소 / 율미에게 물어보시오 | Preguntar no es vergüenza / Pregúntele a Yoolmi
 ink | 묻는 이가 먼저 깨치오 / 율미에게 여쭈어 보시오 | Quien pregunta entiende antes / Consúltelo con Yoolmi
@@ -324,12 +324,12 @@ star | 와 줘서 고마워요 / 오늘은 조금만 해도 충분해요 | Graci
 star | 며칠 쉬면 더 잘 떠오르기도 해요 / 한 쪽만 다시 봐요 | A veces, tras una pausa se recuerda mejor / Repasemos una página
 bubble | 퐁! 돌아왔구나! / 복습 한 쪽만 톡 해 보자 | ¡Pop! ¡Volviste! / Una página de repaso y ya
 bubble | 보고 싶었어, 둥실~ / 오늘은 살살 몸 풀기! | ¡Te extrañé un montón! / ¡Hoy solo calentamos!
-bubble | 방울 안 터뜨리고 기다렸지! / 지난 강 한 쪽만 퐁 | ¡Guardé tus burbujas! / Una página de la clase anterior, pop
+bubble | 방울 안 터뜨리고 기다렸지! / 지난 강 한 쪽만 보자 | ¡Guardé tus burbujas! / Veamos una página de la clase anterior
 bubble | 어서 와, 자리 데워 놨어! / 오늘은 딱 조금만 놀자 | ¡Pasa, te guardé tu lugar! / Hoy jugamos solo un ratito
-firefly | 기다리고 있었어요 / 지난 별부터 다시 켜 봐요 | Te estaba esperando / Volvamos a encender la estrella anterior
-firefly | 별은 그대로 있어요 / 한 쪽만 다시 비춰 봐요 | Tus estrellas siguen ahí / Ilumina de nuevo una página
-firefly | 구름이 잠깐 지나갔을 뿐이에요 / 천천히 이어 걸어요 | Solo pasó una nube / Sigamos caminando despacio
-firefly | 돌아온 발소리가 반가워요 / 작은 빛 하나면 돼요 | Qué lindo oír tus pasos / Basta con una lucecita
+firefly | 기다리고 있었어요 / 지난 강을 한 쪽만 다시 봐요 | Te estaba esperando / Repasa una página de la clase anterior
+firefly | 별은 그대로 있어요 / 오늘은 한 쪽만 봐요 | Tus estrellas siguen ahí / Hoy veamos solo una página
+firefly | 구름이 잠깐 지나갔을 뿐이에요 / 한 쪽만 천천히 읽어요 | Solo pasó una nube / Lee una página con calma
+firefly | 돌아온 발소리가 반가워요 / 한 쪽만 봐도 충분해요 | Qué lindo oír tus pasos / Con una página basta
 ink | 어서 오시오, 반갑소! / 익힌 글부터 한 쪽 읽어 보시오 | ¡Adelante, qué gusto! / Relea una página de lo aprendido
 ink | 먹은 마르지 않았소 / 짧은 복습으로 붓을 적시오 | La tinta no se ha secado / Moje el pincel con un repaso breve
 ink | 쉬어 가는 것도 길의 일부요 / 오늘은 가볍게 펴 보시오 | Descansar también es parte del camino / Hoy abra el material con calma
@@ -342,12 +342,12 @@ star | 처음부터 안 해도 돼요 / 배운 곳부터 이어져요 | No hace 
 star | 바쁜 날들이었나 봐요 / 오늘은 편하게 5분만 해요 | Seguro fueron días ocupados / Hoy, tranquilamente, 5 minutos
 bubble | 퐁퐁! 이게 얼마 만이야! / 오늘은 딱 한 쪽만 놀자 | ¡Pop pop! ¡Cuánto tiempo! / Hoy jugamos una página y ya
 bubble | 우와, 진짜 왔다! / 살살 다시 둥실 떠 보자 | ¡Guau, de verdad volviste! / A flotar otra vez, poquito a poco
-bubble | 처음부터 안 해도 돼! / 하던 데서 퐁 이어 가자 | ¡No hay que empezar de cero! / Seguimos donde quedamos, pop
-bubble | 까먹었어도 괜찮아! / 한 쪽 보면 퐁 떠올라 | ¡Si se te olvidó algo, no pasa nada! / Una página y, pop, vuelve
-firefly | 오래 기다린 별이 반짝였어요 / 오늘은 하나만 켜요 | La estrella que esperaba acaba de brillar / Hoy encendamos solo una
-firefly | 길은 사라지지 않았어요 / 걷던 자리에서 다시 걸어요 | El camino no desapareció / Retomemos desde donde estabas
-firefly | 흐린 날이 지나면 별이 더 밝아요 / 한 쪽만 조용히 펴요 | Después de las nubes, las estrellas brillan más / Abre una página en calma
-firefly | 다시 와 줘서 고마워요 / 짧게 머물러도 좋아요 | Gracias por volver a este cielo / Puedes quedarte un ratito
+bubble | 처음부터 안 해도 돼! / 하던 데서 이어 가자 | ¡No hay que empezar de cero! / Seguimos donde quedamos
+bubble | 까먹었어도 괜찮아! / 한 쪽 보면 다시 떠올라 | ¡Si se te olvidó algo, no pasa nada! / Con una página, te vuelve a la mente
+firefly | 오래 기다린 별이 반짝였어요 / 오늘은 한 쪽만 봐요 | La estrella que esperaba acaba de brillar / Hoy veamos solo una página
+firefly | 길은 사라지지 않았어요 / 지난 강을 한 쪽만 펴 봐요 | El camino no desapareció / Abre una página de la clase anterior
+firefly | 흐린 날이 지나면 별이 더 밝아요 / 오늘은 한 쪽만 읽어요 | Después de las nubes, las estrellas brillan más / Hoy lee solo una página
+firefly | 다시 와 줘서 고마워요 / 한 쪽만 보고 쉬어도 돼요 | Gracias por volver a este cielo / Ve una página y descansa
 ink | 오랜만이오, 잘 지내셨소? / 오늘은 한 쪽만 다시 읽으시오 | ¡Cuánto tiempo! ¿Cómo ha estado? / Hoy relea solo una página
 ink | 다시 붓을 든 것이 장하오 / 첫 획은 가벼워도 되오 | Volver a tomar el pincel ya es un mérito / El primer trazo puede ser ligero
 ink | 처음으로 돌아갈 것 없소 / 익힌 데서 이어 가면 되오 | No hace falta volver al principio / Siga desde lo ya aprendido
@@ -360,9 +360,9 @@ star | 다시 시작하는 날이에요 / 오늘은 한 쪽이 전부예요 | Ho
 bubble | 퐁!!! 진짜 너야? / 새로 온 것처럼 신나게 한 쪽! | ¡¡Pop!! ¿De verdad eres tú? / ¡Una página con toda la emoción!
 bubble | 네 방울들, 하나도 안 터졌어! / 천천히 구경부터 하자 | ¡Tus burbujas siguen enteras! / Primero demos una vuelta tranquila
 bubble | 오랜만이라 더 반가워! / 오늘은 한 쪽만 둥실 | ¡Después de tanto tiempo, qué gusto! / Hoy una página, flotando
-firefly | 아주 먼 별도 결국 빛이 닿아요 / 다시 와 줘서 고마워요 | Hasta la luz de una estrella lejana llega / Gracias por volver
-firefly | 하늘을 그대로 두었어요 / 아는 별부터 찾아봐요 | Dejé tu cielo tal como estaba / Busca primero las estrellas que conoces
-firefly | 긴 시간이 지나고 다시 만났어요 / 오늘은 한 쪽만 봐요 | Nos encontramos otra vez / Hoy veamos solo una página
+firefly | 아주 먼 별도 결국 빛이 닿아요 / 오늘은 한 쪽만 봐요 | Hasta la luz de una estrella lejana llega / Hoy veamos solo una página
+firefly | 하늘을 그대로 두었어요 / 아는 글자부터 읽어 봐요 | Dejé tu cielo tal como estaba / Lee primero lo que ya conoces
+firefly | 긴 시간이 지나고 다시 만났어요 / 지난 강을 한 쪽만 펴 봐요 | Nos encontramos otra vez / Abre una página de la clase anterior
 ink | 멀리 다녀오셨구려! / 아는 글자부터 찾아 읽으시오 | ¡Viene usted de lejos! / Empiece por las letras que reconozca
 ink | 벗이 먼 데서 오니 어찌 기쁘지 않겠소? / 오늘은 한 쪽만 함께 봅시다 | Qué alegría cuando un amigo vuelve de lejos / Veamos juntos una página
 ink | 쌓은 공은 사라지지 않소 / 천천히 다시 펴 보시오 | Lo ya logrado no se pierde / Vuelva a abrirlo con calma
@@ -370,40 +370,40 @@ ink | 쌓은 공은 사라지지 않소 / 천천히 다시 펴 보시오 | Lo ya
 ## goalpast
 star | 여기까지 온 것만으로도 멋져요 / 새 목표 날짜를 골라 볼까요? | Llegar hasta aquí ya es genial / ¿Elegimos una nueva fecha?
 star | 목표는 언제든 다시 정해도 돼요 / 지금 속도에 맞춰 봐요 | La meta se puede cambiar cuando quieras / Ajustémosla a tu ritmo
-bubble | 목표 새로고침, 퐁! / 새 날짜 하나 콕 찍어 보자 | ¡Meta nueva, pop! / Elijamos otra fecha
+bubble | 목표 새로고침! / 새 날짜 하나 콕 찍어 보자 | ¡Meta nueva! / Elijamos otra fecha
 bubble | 날짜는 바꾸면 그만이야! / 새 방울 하나 띄우자 | ¡La fecha se cambia y listo! / Soltemos una burbuja nueva
-firefly | 별은 날짜를 재촉하지 않아요 / 새로 닿을 날을 골라요 | Las estrellas no miran el calendario / Elige un nuevo día de llegada
-firefly | 길이 조금 더 길었을 뿐이에요 / 다음 별까지 다시 정해요 | El camino era un poco más largo / Marquemos la siguiente estrella
+firefly | 별은 날짜를 재촉하지 않아요 / 새 목표 날짜를 골라요 | Las estrellas no miran el calendario / Elige una nueva fecha
+firefly | 길이 조금 더 길었을 뿐이에요 / 새 날짜를 정해 봐요 | El camino era un poco más largo / Fijemos una nueva fecha
 ink | 때는 다시 정하면 되오 / 새 날짜를 골라 보시오 | El plazo puede volver a fijarse / Elija una nueva fecha
 ink | 늦게 익은 열매가 달다 하였소 / 새 목표를 적어 보시오 | La fruta que madura despacio es más dulce / Anote una nueva meta
 
 ## behind
 star | 목표까지 조금만 더하면 돼요 / 플래너에서 양을 맞춰 봐요 | Para llegar a tu meta falta un poquito más / Ajusta la cantidad en el planificador
 star | 천천히 가도 끝까지 가면 돼요 / 날짜를 늦춰도 괜찮아요 | Despacio también se llega / Puedes mover la fecha
-bubble | 목표가 살짝 앞서 있네! / 한 쪽 더? 아니면 날짜를 퐁? | ¡La meta va un poquito adelante! / ¿Una página más o movemos la fecha?
+bubble | 목표가 살짝 앞서 있네! / 한 쪽 더? 아니면 날짜를 바꿀까? | ¡La meta va un poquito adelante! / ¿Una página más o movemos la fecha?
 bubble | 계획도 말랑말랑해도 돼 / 네 속도에 톡 맞추자 | ¡Los planes también son flexibles! / Ajustémoslo a tu ritmo
-firefly | 목적지 별이 조금 멀어요 / 걸음이나 날짜를 바꿔 봐요 | La estrella de destino está un poco lejos / Cambia el paso o la fecha
-firefly | 하늘은 넓고 시간은 있어요 / 편한 빠르기로 맞춰요 | El cielo es amplio y hay tiempo / Busca un paso cómodo
+firefly | 목적지 별이 조금 멀어요 / 하루 양이나 날짜를 바꿔 봐요 | La estrella de destino está un poco lejos / Cambia la cantidad diaria o la fecha
+firefly | 하늘은 넓고 시간은 있어요 / 하루 양을 편하게 맞춰요 | El cielo es amplio y hay tiempo / Ajusta la cantidad diaria a tu gusto
 ink | 계획을 고치는 것도 지혜요 / 분량이나 날짜를 살피시오 | Corregir el plan también es sabiduría / Revise la cantidad o la fecha
 ink | 걸음에 길을 맞추시오 / 무리할 것 없소 | Ajuste el camino a su paso / No hace falta forzarse
 
 ## endsoon
 star | 이용 기간이 {남은날} 남았어요 / 중요한 것부터 같이 봐요 | Te {quedan} de acceso / Veamos primero lo importante
 star | 남은 시간도 알차게 써요 / 오늘은 이것 하나 먼저예요 | Aprovechemos lo que queda / Hoy, esto primero
-bubble | 아직 {남은날} 남았어! / 제일 재밌는 것부터 퐁! | ¡Todavía {quedan}! / ¡Primero lo más divertido, pop!
-bubble | 마지막까지 같이 가자, 퐁! / 제일 중요한 것부터 하나 | ¡Vamos juntos hasta el final, pop! / Primero, lo más importante
-firefly | 새벽까지 {남은날} 남았어요 / 켜고 싶은 별부터 골라요 | Aún {quedan} hasta el amanecer / Elige primero la estrella que más quieras
-firefly | 아직 시간이 남았어요 / 하나씩 켜면 돼요 | Aún queda tiempo / Encendámoslas una a una
+bubble | 아직 {남은날} 남았어! / 제일 재밌는 것부터 하자! | ¡Todavía {quedan}! / ¡Primero lo más divertido!
+bubble | 마지막까지 같이 가자! / 제일 중요한 것부터 하나 | ¡Vamos juntos hasta el final! / Primero, lo más importante
+firefly | 새벽까지 {남은날} 남았어요 / 꼭 보고 싶은 강부터 봐요 | Aún {quedan} hasta el amanecer / Empieza por la clase que más quieras ver
+firefly | 아직 시간이 남았어요 / 하루에 하나씩 봐요 | Aún queda tiempo / Ve una cosa al día
 ink | 기한이 {남은날} 남았소 / 중한 것부터 보시오 | Le {quedan} de acceso / Empiece por lo esencial
 ink | 마무리에 정성을 들일 때요 / 하루 한 가지면 되오 | Es momento de cerrar con esmero / Basta una cosa al día
 
 ## enough
 star | 이용 기간이 넉넉해요 / 지금 속도면 충분히 마쳐요 | Tienes acceso de sobra / A este ritmo terminas bien
 star | 서두르지 않아도 돼요 / 이용 기간은 {남은날} 남았어요 | No hay prisa / Te {quedan} de acceso
-bubble | 이용 기간 부자네, 퐁! / 천천히 놀아도 다 해 | ¡Cuánto acceso te queda, pop! / Jugando con calma, llegas
+bubble | 이용 기간 부자네! / 천천히 놀아도 다 해 | ¡Cuánto acceso te queda! / Jugando con calma, llegas
 bubble | 아직 {남은날}이나 있어! / 느긋하게 둥실둥실 | ¡Todavía {quedan}! / Con calma, flotando
 firefly | 이용 기간은 아직 넉넉해요 / 천천히 고르게 가요 | Aún te queda bastante acceso / Despacio y parejo
-firefly | 이용 기간이 {남은날} 남았어요 / 별을 하나씩 켜기에 충분해요 | Te {quedan} de acceso / Alcanza para encenderlas una a una
+firefly | 이용 기간이 {남은날} 남았어요 / 지금 속도로 해도 충분해요 | Te {quedan} de acceso / A este ritmo te alcanza
 ink | 기한이 넉넉하오 / 이 걸음이면 무난히 닿소 | El plazo es amplio / A este paso llegará sin apuro
 ink | 이용 기한은 {남은날} 남았소 / 하루 한 획씩 쌓으시오 | Le {quedan} de acceso / Sume un trazo cada día
 
@@ -412,8 +412,8 @@ star | 벌써 하나 끝냈어요! / 흐름 좋을 때 하나 더 해요 | ¡Ya 
 star | 시작이 정말 좋아요 / 남은 것도 금방이에요 | ¡Qué buen comienzo! / Lo que falta es rápido
 bubble | 하나 퐁 터뜨렸다! / 다음 방울도 가자! | ¡Una burbuja menos, pop! / ¡A por la siguiente!
 bubble | 오, 손 풀렸는데? / 이 기세로 하나 더! | ¡Ya entraste en calor! / ¡Otra con ese impulso!
-firefly | 오늘의 첫 별이 켜졌어요 / 다음 별도 가까이 있어요 | Ya brilla la primera estrella de hoy / La siguiente está cerca
-firefly | 하나 켜니 길이 보여요 / 천천히 다음으로 가요 | Con una luz ya se ve el camino / Vamos despacio a la siguiente
+firefly | 오늘의 첫 별이 켜졌어요 / 이어서 다음 할 일을 해요 | Ya brilla la primera estrella de hoy / Sigue con lo próximo de tu lista
+firefly | 하나 켜니 길이 보여요 / 다음 할 일도 해 봐요 | Con una luz ya se ve el camino / Haz también lo siguiente
 ink | 하나를 마쳤구려 / 내친김에 다음도 보시오 | Ya terminó una / Siga con la próxima
 ink | 첫 획이 바르오 / 이어서 한 획 더 그으시오 | El primer trazo salió bien / Añada otro
 
@@ -422,8 +422,8 @@ star | 하나만 더 하면 오늘 끝이에요 / 마지막 하나, 같이 해�
 star | 거의 다 했어요! / 마지막 하나가 기다려요 | ¡Ya casi está todo! / Te espera la última
 bubble | 하나 남았다, 두근두근! / 마지막 방울 퐁 하자! | ¡Queda una, qué emoción! / ¡Reventemos la última!
 bubble | 다 왔어, 진짜로! / 하나만 톡 하면 끝 | ¡Ya casi, de verdad! / Una más y listo
-firefly | 마지막 별 하나가 남았어요 / 켜면 오늘 하늘이 완성돼요 | Queda una última estrella / Al encenderla, el cielo de hoy se completa
-firefly | 끝이 조용히 보여요 / 빛 하나만 더해요 | Ya se ve el final / Suma una luz más
+firefly | 마지막 별 하나가 남았어요 / 하나만 더 하면 오늘은 끝이에요 | Queda una última estrella / Una cosa más y terminas por hoy
+firefly | 끝이 조용히 보여요 / 남은 하나를 마저 해요 | Ya se ve el final / Termina lo último que falta
 ink | 한 가지 남았소 / 마저 하면 오늘 몫을 다 채우오 | Falta una sola cosa / Con ella completa el día
 ink | 마지막 한 획이오 / 정성껏 그으시오 | Es el último trazo / Hágalo con esmero
 
@@ -433,10 +433,10 @@ star | 영상보다 교재가 먼저 왔어요 / 아는 글자부터 찾아봐�
 star | 영상이 오기 전 예습 시간이에요 / 교재를 살짝 펴 봐요 | Es tiempo de adelantar un poco / Abre el material antes del video
 bubble | {강}강 영상은 오는 중, 둥실~ / 교재로 먼저 맛보기! | ¡El video de la clase {강} viene flotando! / ¡Probemos con el material!
 bubble | 영상 올 때까지 예습 놀이! / 교재 슥 펴 보자 | ¡Mientras llega el video, juguemos! / Abramos el material
-bubble | 미리 보면 영상이 두 배 재밌어! / 교재부터 퐁 | ¡Si lo ves antes, el video es más divertido! / Primero el material, pop
-firefly | {강}강 영상은 아직 오는 길이에요 / 교재로 먼저 불을 밝혀요 | El video de la clase {강} viene en camino / Enciende una luz con el material
-firefly | 새벽 전에도 별은 보여요 / 교재에서 먼저 찾아봐요 | Antes del alba también hay estrellas / Búscalas en el material
-firefly | 영상을 기다리는 고요한 시간이에요 / 한 쪽 펴 볼까요? | Un rato tranquilo mientras llega el video / ¿Abrimos una página?
+bubble | 미리 보면 영상이 두 배 재밌어! / 교재부터 펴 보자 | ¡Si lo ves antes, el video es más divertido! / Primero abramos el material
+firefly | {강}강 영상은 아직 오는 길이에요 / 오늘은 교재를 먼저 봐요 | El video de la clase {강} viene en camino / Hoy veamos primero el material
+firefly | 새벽 전에도 별은 보여요 / 교재에서 아는 글자를 찾아봐요 | Antes del alba también hay estrellas / Busca en el material lo que ya conoces
+firefly | 영상을 기다리는 고요한 시간이에요 / 교재를 한 쪽만 펴 봐요 | Un rato tranquilo mientras llega el video / Abre una página del material
 ink | {강}강 영상은 아직 오는 중이오 / 교재로 먼저 익히시오 | El video de la clase {강} viene en camino / Empiece por el material
 ink | 미리 읽으면 귀가 열리오 / 교재를 펴 보시오 | Leer antes abre el oído / Abra el material
 ink | 밭을 먼저 갈아 두는 법이오 / 교재 한 쪽을 보시오 | Primero se prepara la tierra / Vea una página del material
@@ -444,10 +444,10 @@ ink | 밭을 먼저 갈아 두는 법이오 / 교재 한 쪽을 보시오 | Prim
 ## dgoal
 star | 오늘 교재 목표는 {쪽}! / 정한 만큼만 하면 돼요 | Tu meta de material hoy: {pág} / Con eso basta
 star | 직접 정한 목표라 더 멋져요 / 오늘도 그만큼만 가요 | Es una meta que elegiste tú / Hoy, solo eso
-bubble | 오늘 교재 {쪽}, 콜? / 딱 거기까지만 퐁! | ¿Hoy {pág} de material? ¡Va! / ¡Solo hasta ahí, pop!
+bubble | 오늘 교재 {쪽}, 콜? / 딱 거기까지만 하자! | ¿Hoy {pág} de material? ¡Va! / ¡Solo hasta ahí!
 bubble | 네가 정한 만큼이면 돼! / 더 하면 보너스 방울 | ¡Con lo que elegiste basta! / Si haces más, burbuja extra
-firefly | 오늘 켤 교재 별은 {쪽}이에요 / 정한 만큼이면 충분해요 | Tu luz de hoy: {pág} de material / Con eso es suficiente
-firefly | 스스로 정한 빛이 오래가요 / 오늘 몫만 켜요 | La luz que uno elige dura más / Enciende solo la de hoy
+firefly | 오늘 교재는 {쪽}이에요 / 정한 만큼만 읽어요 | Hoy toca leer {pág} de material / Con eso es suficiente
+firefly | 스스로 정한 빛이 오래가요 / 오늘 정한 만큼만 읽어요 | La luz que uno elige dura más / Lee solo lo que te propusiste hoy
 ink | 오늘 교재 몫은 {쪽}이오 / 정한 만큼이면 족하오 | Su parte de hoy: {pág} de material / Con eso basta
 ink | 스스로 세운 뜻이 가장 굳세오 / 오늘 몫을 펴시오 | La meta propia es la más firme / Abra lo de hoy
 
@@ -455,9 +455,9 @@ ink | 스스로 세운 뜻이 가장 굳세오 / 오늘 몫을 펴시오 | La me
 star | 오늘 교재를 벌써 폈네요! / {남쪽}만 더 하면 목표예요 | ¡Ya abriste el material hoy! / Te {falta} para tu meta
 star | 읽던 흐름이 아직 살아 있어요 / 이어서 {남쪽}만 봐요 | Vas con buen ritmo / Ya solo {falta}
 bubble | 책장 넘기는 소리 좋다! / {남쪽}만 더 슥슥 | ¡Qué bien suena esa página! / Solo {falta}
-bubble | 교재 방울이 차오른다! / {남쪽} 더 채우면 퐁! | ¡La burbuja del material se va llenando! / Solo {falta} y ¡pop!
-firefly | 교재에 불빛이 켜져 있어요 / {남쪽}만 더 밝혀요 | Hay luz en tu material / Solo {falta} por iluminar
-firefly | 펼친 곳에서 이어 읽어요 / {남쪽} 남았어요 | Sigue desde la página abierta / Ya solo {falta}
+bubble | 교재 방울이 차오른다! / {남쪽} 더 채우자! | ¡La burbuja del material se va llenando! / ¡Solo {falta}!
+firefly | 교재에 불빛이 켜져 있어요 / {남쪽}만 더 읽어요 | Hay luz en tu material / Solo {falta} por leer
+firefly | 펼친 곳에서 이어 읽어요 / {남쪽}만 더 보면 돼요 | Sigue desde la página abierta / Ya solo {falta}
 ink | 책을 이미 펴셨구려 / {남쪽}만 더 읽으시오 | Ya abrió el material / Solo le {falta}
 ink | 읽던 대목이 기다리오 / {남쪽}이면 되오 | Le espera donde se quedó / Solo {falta}
 
@@ -466,7 +466,7 @@ star | 식물에게 물을 줄 수 있어요! / 앱에서 식물을 키워 줘�
 star | 식물이 물을 기다려요 / 앱에서 한 번만 눌러 줘요 | Tu planta espera agua / Riégala en la app
 bubble | 물뿌리개 준비 완료! / 앱에서 쏴아 퐁! | ¡Regadera lista! / ¡A regar en la app, pop!
 bubble | 식물이 꿀꺽하고 싶대! / 앱으로 물 주러 가자 | ¡Tu planta tiene sed! / Vamos a regarla en la app
-firefly | 이슬이 가득 모였어요 / 앱에서 식물에게 나눠 줘요 | Ya juntaste rocío / Compártelo con tu planta en la app
+firefly | 이슬이 가득 모였어요 / 앱에서 식물에 물을 줘요 | Ya juntaste rocío / Riega tu planta en la app
 firefly | 새잎이 돋을 준비를 해요 / 앱에서 물을 줘요 | Está por brotar una hoja / Riégala en la app
 ink | 물 줄 때가 되었소 / 앱에서 식물을 돌보시오 | Llegó la hora de regar / Cuide su planta en la app
 ink | 때맞춘 비가 싹을 키우오 / 앱을 열어 물을 주시오 | La lluvia a tiempo hace crecer / Abra la app y riegue
@@ -474,20 +474,20 @@ ink | 때맞춘 비가 싹을 키우오 / 앱을 열어 물을 주시오 | La ll
 ## review
 star | 복습형답게 시작해요 / 지난 강 한 쪽부터 봐요 | Como te gusta: primero, repasar / Empieza con una página de la clase anterior
 star | 아는 걸 다시 보면 자신감이 생겨요 / 지난 강을 펴 봐요 | Ver lo que ya sabes da confianza / Abre la clase anterior
-bubble | 복습 방울 먼저 퐁! / 지난 강 한 쪽 다시 보기 | ¡Primero la burbuja de repaso! / Una página de la clase anterior
+bubble | 복습 방울 먼저 톡! / 지난 강 한 쪽 다시 보기 | ¡Primero la burbuja de repaso! / Una página de la clase anterior
 bubble | 어, 이거 아는 건데? / 그 기분 느끼러 가자! | ¿Y esto? ¡Si ya me lo sé! / ¡Vamos por esa sensación!
-firefly | 켜 둔 별을 다시 닦아요 / 지난 강 한 쪽이에요 | Pulamos una estrella ya encendida / Una página de la clase anterior
-firefly | 아는 별이 길을 알려 줘요 / 지난 강부터 봐요 | Las estrellas conocidas guían / Primero, la clase anterior
+firefly | 켜 둔 별을 다시 닦아요 / 지난 강 한 쪽을 다시 봐요 | Pulamos una estrella ya encendida / Repasa una página de la clase anterior
+firefly | 아는 별이 길을 알려 줘요 / 지난 강부터 펴 봐요 | Las estrellas conocidas guían / Abre primero la clase anterior
 ink | 옛글을 다시 읽으면 뜻이 새롭소 / 지난 강을 펴시오 | Releer da un sentido nuevo / Abra la clase anterior
 ink | 터가 단단해야 집이 서오 / 지난 강 한 쪽을 보시오 | La casa se sostiene en buenos cimientos / Repase una página anterior
 
 ## reto
 star | 도전형답게 한 판 더 어때요? / 퀴즈로 실력을 확인해요 | ¿Una más, como te gusta? / Comprueba tu nivel con un quiz
 star | 어려운 걸 고르는 모습이 멋져요 / 오늘도 한 판 더 해요 | Me gusta que elijas el reto / Hoy, una partida más
-bubble | 도전 모드 켜졌다! / 퀴즈 한 판 더 퐁! | ¡Modo reto activado! / ¡Otra partida de quiz, pop!
+bubble | 도전 모드 켜졌다! / 퀴즈 한 판 더! | ¡Modo reto activado! / ¡Otra partida de quiz!
 bubble | 최고 기록 깨 볼래? / 보너스 판으로 가자! | ¿Superamos tu récord? / ¡A la partida extra!
-firefly | 더 높은 별에 손을 뻗어요 / 퀴즈 한 판을 더해요 | Alcanza una estrella más alta / Suma una partida de quiz
-firefly | 조용한 도전이 가장 빛나요 / 오늘 한 판 더 해요 | El reto en calma es el que más brilla / Hoy, una partida más
+firefly | 더 높은 별에 손을 뻗어요 / 퀴즈를 한 판 더 해요 | Alcanza una estrella más alta / Haz otra partida de quiz
+firefly | 조용한 도전이 가장 빛나요 / 오늘 퀴즈 한 판 더 해요 | El reto en calma es el que más brilla / Hoy, un quiz más
 ink | 뜻이 높으니 걸음도 힘차오 / 퀴즈 한 판을 더 두시오 | Con metas altas, el paso es firme / Juegue una partida más
 ink | 한 고개 더 넘어 보시겠소? / 퀴즈로 겨뤄 보시오 | ¿Sube una cuesta más? / Mídase con un quiz
 
@@ -496,18 +496,18 @@ star | 어제도 오고 오늘도 왔어요! / 이런 날이 쌓여 실력이 �
 star | 어제 배운 게 아직 따끈해요 / 이어서 하면 더 쉬워요 | Lo de ayer sigue fresco / Seguir hoy es más fácil
 bubble | 이틀 연속 퐁퐁! / 우리 좀 잘 맞는데? | ¡Dos días seguidos, pop pop! / ¡Qué buen equipo!
 bubble | 어제 그 기세 그대로! / 오늘도 둥실 가자 | ¡Con el impulso de ayer! / Hoy también flotamos
-firefly | 어제의 별 옆에 하나 더 켜요 / 나란히 있으면 더 밝아요 | Otra estrella junto a la de ayer / Juntas brillan más
-firefly | 이어진 날들이 길이 돼요 / 오늘도 한 걸음 걸어요 | Los días seguidos hacen camino / Hoy, un paso más
+firefly | 어제의 별 옆에 하나 더 켜요 / 오늘 할 일도 하나 해요 | Otra estrella junto a la de ayer / Haz también algo de hoy
+firefly | 이어진 날들이 길이 돼요 / 오늘도 하나만 해 봐요 | Los días seguidos hacen camino / Hoy también, haz una cosa
 ink | 어제에 이어 오늘도 오셨구려 / 그 마음이 곧 실력이오 | Vino ayer y vuelve hoy / Esa constancia ya es saber
 ink | 날마다 한 획이면 글이 되오 / 오늘 획을 그으시오 | Un trazo al día se vuelve texto / Haga el de hoy
 
 ## midway
 star | 벌써 {레벨} 절반을 왔어요! / 온 만큼만 더 가면 돼요 | ¡Ya vas por la mitad de {nivel}! / Falta lo mismo que ya hiciste
 star | 절반까지 온 건 정말 대단해요 / 남은 반도 같이 가요 | Llegar a la mitad es todo un logro / Vamos juntos por la otra mitad
-bubble | {레벨} 반쪽 완성, 퐁! / 나머지 반도 채우자 | ¡Media burbuja de {nivel}, pop! / ¡A llenar la otra mitad!
+bubble | {레벨} 반쪽 완성! / 나머지 반도 채우자 | ¡Media burbuja de {nivel}! / ¡A llenar la otra mitad!
 bubble | 여기가 딱 가운데야! / 이제 내리막 둥실~ | ¡Justo a la mitad! / Desde aquí, a flotar~
-firefly | 별자리의 반이 이어졌어요 / 모양이 보이기 시작해요 | Media constelación está unida / Ya se ve la forma
-firefly | 하늘의 가운데까지 왔어요 / 천천히 건너가요 | Llegaste al centro del cielo / Crucemos despacio
+firefly | 별자리의 반이 이어졌어요 / 남은 반도 같이 봐요 | Media constelación está unida / Veamos juntos la otra mitad
+firefly | 하늘의 가운데까지 왔어요 / 다음 강으로 천천히 가요 | Llegaste al centro del cielo / Sigamos despacio con la próxima clase
 ink | 반을 이루었소 / 남은 반도 이 마음으로 가시오 | Completó la mitad / Siga la otra con el mismo ánimo
 ink | 산 중턱에 이르렀소 / 경치 한번 보고 오르시오 | Llegó a media montaña / Mire el paisaje y continúe
 
@@ -516,7 +516,7 @@ star | 소리 내어 읽으면 더 오래 남아요 / 오늘 한 줄만 크게 �
 star | 자기 전 5분 복습이 참 좋아요 / 오늘 배운 것만 떠올려요 | Repasar 5 minutos antes de dormir ayuda mucho / Recuerda solo lo de hoy
 star | 틀린 건 표시해 두면 좋아요 / 내일 그것만 다시 봐요 | Marca lo que falles / Mañana revisa solo eso
 star | 아는 단어로 내 이야기를 만들어요 / 한 문장이면 돼요 | Usa las palabras para hablar de ti / Con una frase basta
-bubble | 입으로 해야 진짜 퐁! / 크게 한 번 읽어 봐 | ¡Decirlo en voz alta es la clave, pop! / Léelo una vez bien fuerte
+bubble | 입으로 해야 진짜 내 말! / 크게 한 번 읽어 봐 | ¡Decirlo en voz alta es la clave! / Léelo una vez bien fuerte
 bubble | 거울 보고 따라 해 봐! / 입 모양이 보이면 쉬워 | ¡Repite frente al espejo! / Ver tu boca lo hace más fácil
 bubble | 단어에 별명 붙여 봐! / 웃기면 절대 안 까먹어 | ¡Ponle un apodo a cada palabra! / Si te da risa, no se olvida
 bubble | 친구한테 한 단어 알려 줘 봐! / 가르치면 쏙 들어와 | ¡Enséñale una palabra a alguien! / Enseñando se aprende
@@ -533,16 +533,16 @@ ink | 남에게 가르치면 두 번 배우오 / 한마디 일러 주어 보시�
 star | 한국은 지금 {한시}예요 / 오늘 카드 문장도 들어 봐요 | En Corea {corea} / Escucha también la frase de hoy
 star | 한국은 지금 {한시}예요 / 율미의 하루도 흘러가요 | En Corea {corea} / También avanza el día de Yoolmi
 bubble | 한국은 지금 {한시}래! / 거기까지 둥실 날아가 볼까? | ¡En Corea {corea}! / ¿Volamos hasta allá?
-bubble | 지금 한국 시계는 {한시}! / 오늘 카드도 퐁 들어 봐! | ¡Ahora en Corea {corea}! / ¡Escucha también la tarjeta, pop!
-firefly | 한국 하늘은 지금 {한시}예요 / 같은 하늘을 보고 있어요 | Bajo el cielo de Corea {corea} / Compartimos el mismo cielo
-firefly | 먼 곳의 시계가 {한시}예요 / 배운 말이 거기까지 닿아요 | Allá lejos {corea} / Tus palabras llegan hasta ahí
+bubble | 지금 한국 시계는 {한시}! / 오늘 카드도 들어 봐! | ¡Ahora en Corea {corea}! / ¡Escucha también la tarjeta!
+firefly | 한국 하늘은 지금 {한시}예요 / 오늘 카드 문장을 들어 봐요 | Bajo el cielo de Corea {corea} / Escucha la frase de hoy
+firefly | 먼 곳의 시계가 {한시}예요 / 오늘 문장을 소리 내어 읽어요 | Allá lejos {corea} / Lee en voz alta la frase de hoy
 ink | 한국은 지금 {한시}요 / 오늘의 글귀도 들어 보시오 | En Corea {corea} / Escuche también la frase de hoy
 ink | 저 먼 한국은 {한시}요 / 오늘의 글귀를 읊어 보시오 | Allá en Corea {corea} / Recite la frase de hoy
 
 ## lunch
 star | 점심은 맛있게 먹었어요? | ¿Ya comiste?
 star | 한낮의 짧은 공부, 좋아요 | Un ratito de estudio al mediodía, ¡bien!
-bubble | 점심 먹고 퐁! | ¡Después de comer, pop!
+bubble | 점심 먹고 한 판? | ¿Una partida después de comer?
 bubble | 배부르니까 가볍게 가자! | ¡Con la panza llena, algo ligero!
 firefly | 해가 높이 뜬 시간이에요 | El sol está en lo alto
 firefly | 한낮에도 별은 거기 있어요 | De día también están las estrellas
@@ -562,7 +562,7 @@ ink | 등불을 켤 때가 되었소 | Es hora de encender la lámpara
 ## dawn
 star | 늦은 시간이에요, 무리하지 마요 | Ya es tarde, no te exijas mucho
 star | 짧게 하고 푹 자요 | Algo corto y a descansar
-bubble | 아직 안 잤어? 살짝만 퐁! | ¿Sin sueño todavía? ¡Un poquito, pop!
+bubble | 아직 안 잤어? 살짝만 하자! | ¿Sin sueño todavía? ¡Solo un poquito!
 bubble | 하암~ 하나만 하고 자자 | Uaaah~ una cosita y a dormir
 firefly | 별이 가장 많은 시간이에요 | Es la hora con más estrellas
 firefly | 깊은 밤이에요, 천천히 함께해요 | Es noche profunda, vamos con calma
@@ -572,8 +572,8 @@ ink | 자정이 지났소, 짧게 하시오 | Pasó la medianoche, sea breve
 ## mon
 star | 새로운 한 주예요! | ¡Empieza una semana nueva!
 star | 월요일부터 와 주다니 멋져요 | ¡Aquí desde el lunes, genial!
-bubble | 월요병은 퐁 터뜨리자! | ¡Reventemos el lunes, pop!
-bubble | 한 주 시작, 둥실! | ¡Arranca la semana, pop!
+bubble | 월요병은 톡 터뜨리자! | ¡Reventemos el lunes!
+bubble | 한 주 시작, 둥실! | ¡Arranca la semana!
 firefly | 새 주의 첫 하늘이에요 | Es el primer cielo de la semana
 firefly | 월요일에도 별은 떠요 | Los lunes también hay estrellas
 ink | 새 한 주가 열렸소 | Se abre una nueva semana
@@ -582,7 +582,7 @@ ink | 시작이 반이라 하였소 | Empezar ya es la mitad
 ## fri
 star | 금요일이에요, 반가워요! | ¡Ya es viernes, qué gusto verte!
 star | 금요일이에요, 가볍게 마무리해요 | Es viernes, cerremos con algo ligero
-bubble | 불금이다, 퐁퐁! | ¡Es viernes, pop pop!
+bubble | 불금이다, 야호! | ¡Es viernes, yupi!
 bubble | 주말 전에 하나만 톡! | ¡Una más antes del finde!
 firefly | 한 주의 끝 별이 떴어요 | Salió la estrella del viernes
 firefly | 이번 주 하늘을 닫을 시간이에요 | Es hora de cerrar el cielo de la semana
@@ -597,19 +597,19 @@ ink | 새해 복 많이 받으시오 | Le deseo un feliz año nuevo
 
 ## yearend
 star | 올해도 며칠 안 남았어요 | Ya queda poquito de este año
-bubble | 올해 마지막 방울 퐁! | ¡La última burbuja del año, pop!
+bubble | 올해 마지막 방울이야! | ¡La última burbuja del año!
 firefly | 올해의 마지막 하늘이에요 | Es el último cielo del año
 ink | 한 해가 저물고 있소 | El año llega a su fin
 
 ## seol
 star | 한국은 오늘 설날이에요! | ¡Hoy en Corea es Seollal, el año nuevo lunar!
-bubble | 설날이다! 떡국 먹는 날, 퐁! | ¡Hoy es Seollal! ¡Día de sopa tteokguk, pop!
+bubble | 설날이다! 떡국 먹는 날! | ¡Hoy es Seollal! ¡Día de sopa tteokguk!
 firefly | 한국은 오늘 새해를 맞는 설날이에요 | Hoy en Corea es Seollal, con luna nueva
 ink | 오늘은 설날이오, 복 많이 받으시오 | Hoy es Seollal; le deseo mucha dicha
 
 ## chuseok
 star | 한국은 오늘 추석이에요! | ¡Hoy en Corea es Chuseok!
-bubble | 추석이다! 송편 빚는 날, 퐁! | ¡Hoy es Chuseok! ¡Día de songpyeon, pop!
+bubble | 추석이다! 송편 빚는 날! | ¡Hoy es Chuseok! ¡Día de songpyeon!
 firefly | 한국의 보름달이 가장 큰 날이에요 | Hoy la luna llena reina en Corea: es Chuseok
 ink | 오늘은 한가위요, 달이 둥글구려 | Hoy es Hangawi; qué redonda está la luna
 
