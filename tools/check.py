@@ -56,6 +56,10 @@ for name in SCREENS:
     if logic:
         check_js(logic[1], page)
 
+# 카페(엔진 없는 한 장짜리)도 문법 확인
+for i, code in enumerate(re.findall(r'<script>(.*?)</script>', read('Cafe.dc.html'), re.S)):
+    check_js(code, 'Cafe.dc.html 스크립트 %d' % (i + 1))
+
 # 부르는 스크립트가 모두 있고, 오프라인에서도 열리게 저장 목록에 있는지
 files = sorted(os.listdir(OUT))
 for page in [f for f in files if f.endswith('.dc.html')] + ['index.html']:

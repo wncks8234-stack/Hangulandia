@@ -3617,7 +3617,7 @@ function labFx(r,f){const hb=$('.hb.nl.c2');if(!hb||!hb.isConnected)return;const
  hb.addEventListener('pointerdown',end,true);
  const res=f.m||f.a>0?'pr':f.h1>f.h0?'rs':'no';
  /* 1) 게임 결과 아이콘이 기계 위에 떠요 */
- if(fls.length&&res==='rs')setF(f.h0);/* 차오르기 전에는 '가득!' 표시도 숨김 */const fu=!!frp&&f.a>0&&frp.classList.contains('ful'),fuB=()=>{if(!frp)return;frp.classList.remove('fxw');if(fu)frp.classList.add('ful')};if(frp&&f.a>0){setB(f.s0|0);frp.classList.add('fxw');frp.classList.remove('ful');
+ if(fls.length&&res==='rs')setF(f.h0);/* 차오르기 전에는 '가득!' 표시도 숨김 */const fu=!!frp&&f.a>0&&frp.classList.contains('ful'),fuB=()=>{if(!frp)return;frp.classList.remove('fxw');if(fu)frp.classList.add('ful')};if(frp&&f.a>0){setB(f.s0|0);frp.classList.add('fxw');frp.classList.remove('ful')}
  const gw=46,gap=12,G=(f.g||[]).slice(0,3),gx=c.l+c.w/2-(G.length*gw+(G.length-1)*gap)/2,gy=Math.max(8,c.t-gw-18);
  const gis=G.map(([g,o],i)=>{const e=document.createElement('span');e.className='lfxg '+(o?'ok':'no');e.style.cssText=`left:${gx+i*(gw+gap)}px;top:${gy}px;animation-delay:${i*.18}s`;e.innerHTML=`${g?`<img src="media/cf-lab-gi-${g}.webp" alt="">`:`<em>${i+1}</em>`}<b>${o?'✓':'✕'}</b>`;hb.appendChild(e);els.push(e);return e});
  T0(()=>snd('pop'),150);
