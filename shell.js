@@ -324,11 +324,11 @@ noZoom(document);
     o.querySelector('.y').onclick = function(){ close(); onYes && onYes(); };
     document.body.appendChild(o); }
   W.__hlAsk = hlAsk;
-  /* 12/26 사장님: 단어 비(모닥불 지키기). 단어 탐험에서 열면 앱 위에 게임 창이 뜸. 규칙 · 저장은 Quiz의 rainHost */
+  /* 12/26 사장님: 다이어리 배지 퀴즈 = 단어 비. 앱 위에 게임 창이 뜸. 단어 · 금테 · 당근은 Quiz의 rainQuiz */
   W.__hlRain = function(h){ if (document.getElementById('hl-rain')) return; W.RAINHOST = h;
     var o = document.createElement('div'); o.id = 'hl-rain'; o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:#1B2347;opacity:0;transition:opacity .22s';
     var g = document.createElement('iframe'); g.title = h.lang === 'es' ? 'Lluvia de palabras' : '단어 비'; g.src = 'rain/index.html'; g.style.cssText = 'display:block;width:100%;height:100%;border:0'; g.onload = function(){ o.style.opacity = '1'; try { g.contentWindow.focus(); } catch(e){} };
-    h.close = function(to){ if (h.__x) return; h.__x = 1; o.style.pointerEvents = 'none'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); W.RAINHOST = null; }, 240); if (h.onClose) h.onClose(to); };
+    h.close = function(){ if (h.__x) return; h.__x = 1; o.style.pointerEvents = 'none'; o.style.opacity = '0'; setTimeout(function(){ o.remove(); W.RAINHOST = null; }, 240); if (h.onClose) h.onClose(); };
     o.appendChild(g); document.body.appendChild(o); };
   function hlBack(){
     if (W.RAINHOST && document.getElementById('hl-rain')) { (W.RAINHOST.back || W.RAINHOST.close)(); return true; }
