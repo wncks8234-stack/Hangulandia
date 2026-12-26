@@ -1,0 +1,361 @@
+# 2026-12-26 율미: 학생 공간 AI 멘트 추가본. 형식: AI | 한국어 1줄 / 2줄 | 스페인어 1줄 / 2줄
+# s 주황 별빛 · b 비눗방울 · f 별자리 반딧불 · i 먹물 번짐
+
+## back3 3~6일 만에 옴
+s | 다시 만나서 반가워요! / 오늘은 가볍게 복습부터 해요 | ¡Qué bueno verte otra vez! / Hoy empezamos con un repaso ligero
+s | 배운 건 그대로 있어요 / 지난 강 한 쪽만 펴 봐요 | Lo que aprendiste sigue ahí / Abre una página de la clase anterior
+s | 와 줘서 고마워요 / 오늘은 조금만 해도 충분해요 | Gracias por volver / Hoy basta con un poquito
+s | 며칠 쉬면 더 잘 떠오르기도 해요 / 한 쪽만 다시 봐요 | A veces, tras una pausa se recuerda mejor / Repasemos una página
+b | 퐁! 돌아왔구나! / 복습 한 쪽만 톡 해 보자 | ¡Pop! ¡Volviste! / Una página de repaso y ya
+b | 보고 싶었어, 둥실~ / 오늘은 살살 몸 풀기! | ¡Te extrañé, flota~! / ¡Hoy solo calentamos!
+b | 방울 안 터뜨리고 기다렸지! / 지난 강 한 쪽만 퐁 | ¡Guardé tus burbujas! / Una página de la clase anterior, pop
+b | 어서 와, 자리 데워 놨어! / 오늘은 딱 조금만 놀자 | ¡Pasa, te guardé el sitio! / Hoy jugamos solo un ratito
+f | 기다렸어요, 반짝 / 지난 별부터 다시 켜 봐요 | Te esperaba, un destello / Volvamos a encender la estrella anterior
+f | 별은 그대로 있어요 / 한 쪽만 다시 비춰 봐요 | Tus estrellas siguen ahí / Ilumina de nuevo una página
+f | 구름이 잠깐 지나갔을 뿐이에요 / 천천히 이어 걸어요 | Solo pasó una nube / Sigamos caminando despacio
+f | 돌아온 발소리가 반가워요 / 작은 빛 하나면 돼요 | Qué lindo oír tus pasos / Basta con una lucecita
+i | 어서 오시오, 반갑소! / 익힌 글부터 한 쪽 읽어 보시오 | ¡Adelante, qué gusto! / Relea una página de lo aprendido
+i | 먹은 마르지 않았소 / 짧은 복습으로 붓을 적시오 | La tinta no se ha secado / Moje el pincel con un repaso breve
+i | 쉬어 가는 것도 길의 일부요 / 오늘은 가볍게 펴 보시오 | Descansar también es parte del camino / Hoy abra el material con calma
+i | 책은 그 자리에 있었소 / 한 쪽이면 족하오 | El libro siguió en su lugar / Con una página basta
+
+## back7 7~13일 만에 옴
+s | 오랜만이에요, 보고 싶었어요 / 오늘은 한 쪽으로 다시 시작해요 | ¡Cuánto tiempo, te extrañé! / Hoy retomamos con una página
+s | 다시 온 게 제일 어려운 일이에요 / 벌써 해냈어요, 한 쪽만 봐요 | Volver es lo más difícil, y ya lo hiciste / Veamos solo una página
+s | 처음부터 안 해도 돼요 / 배운 곳부터 이어져요 | No hace falta empezar de cero / Seguimos desde lo que ya sabes
+s | 바쁜 날들이었나 봐요 / 오늘은 편하게 5분만 해요 | Seguro fueron días ocupados / Hoy, tranquilamente, 5 minutos
+b | 퐁퐁! 이게 얼마 만이야! / 오늘은 딱 한 쪽만 놀자 | ¡Pop pop! ¡Cuánto tiempo! / Hoy jugamos una página y ya
+b | 우와, 진짜 왔다! / 살살 다시 둥실 떠 보자 | ¡Guau, de verdad volviste! / A flotar otra vez, poquito a poco
+b | 처음부터 안 해도 돼! / 하던 데서 퐁 이어 가자 | ¡No hay que empezar de cero! / Seguimos donde quedamos, pop
+b | 까먹었어도 괜찮아! / 한 쪽 보면 퐁 떠올라 | ¡Si se te olvidó algo, no pasa nada! / Una página y, pop, vuelve
+f | 오래 기다린 별이 반짝였어요 / 오늘은 하나만 켜요 | La estrella que esperaba acaba de brillar / Hoy encendamos solo una
+f | 길은 사라지지 않았어요 / 걷던 자리에서 다시 걸어요 | El camino no desapareció / Retomemos desde donde estabas
+f | 흐린 날이 지나면 별이 더 밝아요 / 한 쪽만 조용히 펴요 | Después de las nubes brillan más / Abre una página en calma
+f | 다시 와 줘서 고마워요 / 짧게 머물러도 좋아요 | Gracias por volver a este cielo / Puedes quedarte un ratito
+i | 오랜만이오, 잘 지내셨소? / 오늘은 한 쪽만 다시 읽으시오 | ¡Cuánto tiempo! ¿Cómo ha estado? / Hoy relea solo una página
+i | 다시 붓을 든 것이 장하오 / 첫 획은 가벼워도 되오 | Volver a tomar el pincel ya es un mérito / El primer trazo puede ser ligero
+i | 처음으로 돌아갈 것 없소 / 익힌 데서 이어 가면 되오 | No hace falta volver al principio / Siga desde lo ya aprendido
+i | 물은 돌아 흘러도 바다에 닿소 / 오늘 한 쪽이면 족하오 | Aunque dé rodeos, el agua llega al mar / Hoy basta una página
+
+## back14 14일 넘게 만에 옴
+s | 돌아와 줘서 정말 기뻐요! / 기억나는 것부터 천천히 봐요 | ¡Qué alegría que volviste! / Empecemos, despacio, por lo que recuerdas
+s | 기록은 하나도 안 사라졌어요 / 지난 강을 가볍게 넘겨 봐요 | No se perdió nada de tu avance / Dale una hojeada a la clase anterior
+s | 다시 시작하는 날이에요 / 오늘은 한 쪽이 전부예요 | Hoy es día de volver a empezar / Una página, nada más
+b | 퐁!!! 진짜 너야? / 새로 온 것처럼 신나게 한 쪽! | ¡¡Pop!! ¿De verdad eres tú? / ¡Una página con toda la emoción!
+b | 네 방울들, 하나도 안 터졌어! / 천천히 구경부터 하자 | ¡Tus burbujas siguen enteras! / Primero demos una vuelta tranquila
+b | 긴 여행 다녀왔구나? / 오늘은 한 쪽만 둥실 | ¿Fue un viaje largo? / Hoy una página, flotando
+f | 아주 먼 별도 결국 빛이 닿아요 / 다시 와 줘서 고마워요 | Hasta la luz de una estrella lejana llega / Gracias por volver
+f | 하늘을 그대로 두었어요 / 아는 별부터 찾아봐요 | Dejé tu cielo tal como estaba / Busca primero las estrellas que conoces
+f | 긴 밤이 지나고 다시 만났어요 / 오늘은 작은 빛 하나예요 | Nos encontramos tras una larga noche / Hoy, una sola lucecita
+i | 멀리 다녀오셨구려! / 아는 글자부터 찾아 읽으시오 | ¡Vuelve de lejos! / Empiece por las letras que reconozca
+i | 벗이 먼 데서 오니 기쁘지 않소 / 오늘은 한 쪽만 함께 봅시다 | Qué alegría cuando un amigo vuelve de lejos / Veamos juntos una página
+i | 쌓은 공은 사라지지 않소 / 천천히 다시 펴 보시오 | Lo ya logrado no se pierde / Vuelva a abrirlo con calma
+
+## goalpast 목표 날짜가 지남
+s | 여기까지 온 것만으로도 멋져요 / 새 목표 날짜를 골라 볼까요? | Llegar hasta aquí ya es genial / ¿Elegimos una nueva fecha?
+s | 목표는 언제든 다시 정해도 돼요 / 지금 속도에 맞춰 봐요 | La meta se puede cambiar cuando quieras / Ajustémosla a tu ritmo
+b | 목표 새로고침, 퐁! / 새 날짜 하나 콕 찍어 보자 | ¡Meta nueva, pop! / Elijamos otra fecha
+b | 날짜는 바꾸면 그만이야! / 새 방울 하나 띄우자 | ¡La fecha se cambia y listo! / Soltemos una burbuja nueva
+f | 별은 날짜를 재촉하지 않아요 / 새로 닿을 날을 골라요 | Las estrellas no miran el calendario / Elige un nuevo día de llegada
+f | 길이 조금 더 길었을 뿐이에요 / 다음 별까지 다시 정해요 | El camino era un poco más largo / Marquemos la siguiente estrella
+i | 때는 다시 정하면 되오 / 새 날짜를 골라 보시오 | El plazo puede volver a fijarse / Elija una nueva fecha
+i | 늦게 익은 열매가 달다 하였소 / 새 목표를 적어 보시오 | La fruta que madura despacio es más dulce / Anote una nueva meta
+
+## behind 이 속도면 목표보다 뒤
+s | 목표까지 조금만 더하면 돼요 / 플래너에서 양을 맞춰 봐요 | Para llegar a tu meta falta un poquito más / Ajusta la cantidad en el planificador
+s | 천천히 가도 끝까지 가면 돼요 / 날짜를 늦춰도 괜찮아요 | Despacio también se llega / Puedes mover la fecha
+b | 목표가 살짝 앞서 있네! / 한 쪽 더? 아니면 날짜를 퐁? | ¡La meta va un poquito adelante! / ¿Una página más o movemos la fecha?
+b | 계획도 말랑말랑해도 돼 / 네 속도에 톡 맞추자 | ¡Los planes también son flexibles! / Ajustémoslo a tu ritmo
+f | 목적지 별이 조금 멀어요 / 걸음이나 날짜를 바꿔 봐요 | La estrella de destino está un poco lejos / Cambia el paso o la fecha
+f | 하늘은 넓고 시간은 있어요 / 편한 빠르기로 맞춰요 | El cielo es amplio y hay tiempo / Busca un paso cómodo
+i | 계획을 고치는 것도 지혜요 / 분량이나 날짜를 살피시오 | Corregir el plan también es sabiduría / Revise la cantidad o la fecha
+i | 걸음에 길을 맞추시오 / 무리할 것 없소 | Ajuste el camino a su paso / No hace falta forzarse
+
+## endsoon 이용 기간 7일 이하
+s | 이용 기간이 {남은날} 남았어요 / 중요한 것부터 같이 봐요 | Te {quedan} de acceso / Veamos primero lo importante
+s | 남은 시간도 알차게 써요 / 오늘은 이것 하나 먼저예요 | Aprovechemos lo que queda / Hoy, esto primero
+b | 아직 {남은날} 남았어! / 제일 재밌는 것부터 퐁! | ¡Todavía {quedan}! / ¡Primero lo más divertido, pop!
+b | 마지막 스퍼트 둥실! / 하루 하나씩 톡톡 끝내자 | ¡Último empujón, flota~! / Uno por día y lo logramos
+f | 새벽까지 {남은날} 남았어요 / 켜고 싶은 별부터 골라요 | Aún {quedan} hasta el amanecer / Elige primero la estrella que más quieras
+f | 아직 시간이 남았어요 / 하나씩 켜면 돼요 | Aún queda tiempo / Encendámoslas una a una
+i | 기한이 {남은날} 남았소 / 중한 것부터 보시오 | Le {quedan} de acceso / Empiece por lo esencial
+i | 마무리에 정성을 들일 때요 / 하루 한 가지면 되오 | Es momento de cerrar con esmero / Basta una cosa al día
+
+## enough 이용 기간이 넉넉함
+s | 시간은 넉넉해요 / 지금 속도면 충분히 마쳐요 | Tienes tiempo de sobra / A este ritmo terminas bien
+s | 서두르지 않아도 돼요 / 이용 기간은 {남은날} 남았어요 | No hay prisa / Te {quedan} de acceso
+b | 시간 부자네, 퐁! / 천천히 놀아도 다 해 | ¡Cuánto tiempo tienes, pop! / Jugando con calma, llegas
+b | 아직 {남은날}이나 있어! / 느긋하게 둥실둥실 | ¡Todavía {quedan}! / Con calma, flotando
+f | 길은 넉넉하게 남았어요 / 지금 걸음이면 닿아요 | Queda camino de sobra / A este paso llegas
+f | 별을 켤 시간은 충분해요 / 천천히 고르게 가요 | Hay tiempo para todas las estrellas / Despacio y parejo
+i | 기한이 넉넉하오 / 이 걸음이면 넉넉히 닿소 | El plazo es amplio / A este paso llegará sin apuro
+i | 급할 것이 없소 / 하루 한 획씩 쌓으시오 | No hay urgencia / Sume un trazo cada día
+
+## half 오늘 할 일을 하나 이상 끝냄
+s | 벌써 하나 끝냈어요! / 흐름 좋을 때 하나 더 해요 | ¡Ya terminaste una! / Aprovechemos el impulso con otra
+s | 시작이 정말 좋아요 / 남은 것도 금방이에요 | ¡Qué buen comienzo! / Lo que falta es rápido
+b | 하나 퐁 터뜨렸다! / 다음 방울도 가자! | ¡Una burbuja menos, pop! / ¡A por la siguiente!
+b | 오, 손 풀렸는데? / 이 기세로 하나 더! | ¡Ya entraste en calor! / ¡Otra con ese impulso!
+f | 오늘의 첫 별이 켜졌어요 / 다음 별도 가까이 있어요 | Ya brilla la primera estrella de hoy / La siguiente está cerca
+f | 하나 켜니 길이 보여요 / 천천히 다음으로 가요 | Con una luz ya se ve el camino / Vamos despacio a la siguiente
+i | 하나를 마쳤구려 / 내친김에 다음도 보시오 | Ya terminó una / Siga con la próxima
+i | 첫 획이 바르오 / 이어서 한 획 더 그으시오 | El primer trazo salió bien / Añada otro
+
+## left1 오늘 할 일이 하나 남음
+s | 하나만 더 하면 오늘 끝이에요 / 마지막 하나, 같이 해요 | ¡Una más y terminas por hoy! / La última, juntos
+s | 거의 다 했어요! / 마지막 하나가 기다려요 | ¡Ya casi está todo! / Te espera la última
+b | 하나 남았다, 두근두근! / 마지막 방울 퐁 하자! | ¡Queda una, qué emoción! / ¡Reventemos la última!
+b | 다 왔어, 진짜로! / 하나만 톡 하면 끝 | ¡Ya casi, de verdad! / Una más y listo
+f | 마지막 별 하나가 남았어요 / 켜면 오늘 하늘이 완성돼요 | Queda una última estrella / Al encenderla, el cielo de hoy se completa
+f | 끝이 조용히 보여요 / 빛 하나만 더해요 | Ya se ve el final / Suma una luz más
+i | 한 가지 남았소 / 마저 하면 오늘 몫이 차오 | Falta una sola cosa / Con ella completa el día
+i | 마지막 한 획이오 / 정성껏 그으시오 | Es el último trazo / Hágalo con esmero
+
+## novid 영상이 아직 없는 강
+s | {강}강 영상은 준비 중이에요 / 교재를 먼저 보면 더 잘 들려요 | El video de la clase {강} está en camino / Si ves antes el material, lo entenderás mejor
+s | 영상보다 교재가 먼저 왔어요 / 아는 글자부터 찾아봐요 | El material llegó antes que el video / Busca primero lo que ya conoces
+s | 영상이 오기 전 예습 시간이에요 / 교재를 살짝 펴 봐요 | Es tiempo de adelantar un poco / Abre el material antes del video
+b | {강}강 영상은 오는 중, 둥실~ / 교재로 먼저 맛보기! | ¡El video de la clase {강} viene flotando! / ¡Probemos con el material!
+b | 영상 올 때까지 예습 놀이! / 교재 슥 펴 보자 | ¡Mientras llega el video, juguemos! / Abramos el material
+b | 미리 보면 영상이 두 배 재밌어! / 교재부터 퐁 | ¡Si lo ves antes, el video es más divertido! / Primero el material, pop
+f | {강}강 영상은 아직 오는 길이에요 / 교재로 먼저 불을 밝혀요 | El video de la clase {강} viene en camino / Enciende una luz con el material
+f | 새벽 전에도 별은 보여요 / 교재에서 먼저 찾아봐요 | Antes del alba también hay estrellas / Búscalas en el material
+f | 영상을 기다리는 고요한 시간이에요 / 한 쪽 펴 볼까요? | Un rato tranquilo mientras llega el video / ¿Abrimos una página?
+i | {강}강 영상은 아직 오는 중이오 / 교재로 먼저 익히시오 | El video de la clase {강} viene en camino / Empiece por el material
+i | 미리 읽으면 귀가 열리오 / 교재를 펴 보시오 | Leer antes abre el oído / Abra el material
+i | 밭을 먼저 갈아 두는 법이오 / 교재 한 쪽을 보시오 | Primero se prepara la tierra / Vea una página del material
+
+## dgoal 정한 하루 목표를 떠올려 줌
+s | 오늘 교재 목표는 {쪽}! / 정한 만큼만 하면 돼요 | Tu meta de material hoy: {pág} / Con eso basta
+s | 직접 정한 목표라 더 멋져요 / 오늘도 그만큼만 가요 | Es una meta que elegiste tú / Hoy, solo eso
+b | 오늘 교재 {쪽}, 콜? / 딱 거기까지만 퐁! | ¿Hoy {pág} de material? ¡Va! / ¡Solo hasta ahí, pop!
+b | 네가 정한 만큼이면 돼! / 더 하면 보너스 방울 | ¡Con lo que elegiste basta! / Si haces más, burbuja extra
+f | 오늘 켤 교재 별은 {쪽}이에요 / 정한 만큼이면 충분해요 | Hoy, {pág} de material por encender / Con eso es suficiente
+f | 스스로 정한 빛이 오래가요 / 오늘 몫만 켜요 | La luz que uno elige dura más / Enciende solo la de hoy
+i | 오늘 교재 몫은 {쪽}이오 / 정한 만큼이면 족하오 | Su parte de hoy: {pág} de material / Con eso basta
+i | 스스로 세운 뜻이 가장 굳세오 / 오늘 몫을 펴시오 | La meta propia es la más firme / Abra lo de hoy
+
+## bookpart 오늘 교재를 읽기 시작했지만 덜 읽음
+s | 오늘 교재를 벌써 폈네요! / {남쪽}만 더 하면 목표예요 | ¡Ya abriste el material hoy! / Te {falta} para tu meta
+s | 읽던 흐름이 아직 살아 있어요 / 이어서 {남쪽}만 봐요 | Sigues con buen ritmo / Sigue: solo {falta}
+b | 책장 넘기는 소리 좋다! / {남쪽}만 더 슥슥 | ¡Qué bien suena esa página! / Solo {falta}
+b | 교재 방울이 차오른다! / {남쪽} 더 채우면 퐁! | ¡La burbuja del material se va llenando! / Solo {falta} y ¡pop!
+f | 교재에 불빛이 켜져 있어요 / {남쪽}만 더 밝혀요 | Hay luz en tu material / Solo {falta} por iluminar
+f | 펼친 곳에서 이어 읽어요 / {남쪽} 남았어요 | Sigue desde la página abierta / Ya solo {falta}
+i | 책을 이미 펴셨구려 / {남쪽}만 더 읽으시오 | Ya abrió el material / Solo le {falta}
+i | 읽던 대목이 기다리오 / {남쪽}이면 되오 | Le espera donde se quedó / Solo {falta}
+
+## water 앱에서 물 줄 수 있음
+s | 식물에게 물을 줄 수 있어요! / 앱에서 식물을 키워 줘요 | ¡Ya puedes regar tu planta! / Hazla crecer en la app
+s | 식물이 물을 기다려요 / 앱에서 한 번만 눌러 줘요 | Tu planta espera agua / Riégala en la app
+b | 물뿌리개 준비 완료! / 앱에서 쏴아 퐁! | ¡Regadera lista! / ¡A regar en la app, pop!
+b | 식물이 꿀꺽하고 싶대! / 앱으로 물 주러 가자 | ¡Tu planta tiene sed! / Vamos a regarla en la app
+f | 이슬이 가득 모였어요 / 앱에서 식물에게 나눠 줘요 | Ya juntaste rocío / Compártelo con tu planta en la app
+f | 새잎이 돋을 준비를 해요 / 앱에서 물을 줘요 | Está por brotar una hoja / Riégala en la app
+i | 물 줄 때가 되었소 / 앱에서 식물을 돌보시오 | Llegó la hora de regar / Cuide su planta en la app
+i | 때맞춘 비가 싹을 키우오 / 앱을 열어 물을 주시오 | La lluvia a tiempo hace crecer / Abra la app y riegue
+
+## review 복습형
+s | 복습형다운 좋은 순서예요 / 지난 강 한 쪽부터 봐요 | Tu estilo es repasar primero / Empieza con una página de la clase anterior
+s | 아는 걸 다시 보면 자신감이 생겨요 / 지난 강을 펴 봐요 | Ver lo que ya sabes da confianza / Abre la clase anterior
+b | 복습 방울 먼저 퐁! / 지난 강 한 쪽 다시 보기 | ¡Primero la burbuja de repaso! / Una página de la clase anterior
+b | 어, 이거 아는 건데? / 그 기분 느끼러 가자! | ¿Y esto? ¡Si ya me lo sé! / ¡Vamos por esa sensación!
+f | 켜 둔 별을 다시 닦아요 / 지난 강 한 쪽이에요 | Pulamos una estrella ya encendida / Una página de la clase anterior
+f | 아는 별이 길을 알려 줘요 / 지난 강부터 봐요 | Las estrellas conocidas guían / Primero, la clase anterior
+i | 옛글을 다시 읽으면 뜻이 새롭소 / 지난 강을 펴시오 | Releer da un sentido nuevo / Abra la clase anterior
+i | 터가 단단해야 집이 서오 / 지난 강 한 쪽을 보시오 | La casa se sostiene en buenos cimientos / Repase una página anterior
+
+## reto 도전형
+s | 도전형답게 한 판 더 어때요? / 퀴즈로 실력을 확인해요 | ¿Una más, como te gusta? / Comprueba tu nivel con un quiz
+s | 어려운 걸 고르는 모습이 멋져요 / 오늘도 한 판 더 해요 | Me gusta que elijas el reto / Hoy, una partida más
+b | 도전 모드 켜졌다! / 퀴즈 한 판 더 퐁! | ¡Modo reto activado! / ¡Otra partida de quiz, pop!
+b | 최고 기록 깨 볼래? / 보너스 판으로 가자! | ¿Superamos tu récord? / ¡A la partida extra!
+f | 더 높은 별에 손을 뻗어요 / 퀴즈 한 판을 더해요 | Alcanza una estrella más alta / Suma una partida de quiz
+f | 조용한 도전이 가장 빛나요 / 오늘 한 판 더 해요 | El reto en calma es el que más brilla / Hoy, una partida más
+i | 뜻이 높으니 걸음도 힘차오 / 퀴즈 한 판을 더 두시오 | Con metas altas, el paso es firme / Juegue una partida más
+i | 한 고개 더 넘어 보시겠소? / 퀴즈로 겨뤄 보시오 | ¿Sube una cuesta más? / Mídase con un quiz
+
+## yest 어제도 공부함
+s | 어제도 오고 오늘도 왔어요! / 이런 날이 쌓여 실력이 돼요 | ¡Viniste ayer y también hoy! / Así se construye el nivel
+s | 어제 배운 게 아직 따끈해요 / 이어서 하면 더 쉬워요 | Lo de ayer sigue fresco / Seguir hoy es más fácil
+b | 이틀 연속 퐁퐁! / 우리 좀 잘 맞는데? | ¡Dos días seguidos, pop pop! / ¡Qué buen equipo!
+b | 어제 그 기세 그대로! / 오늘도 둥실 가자 | ¡Con el impulso de ayer! / Hoy también flotamos
+f | 어제의 별 옆에 하나 더 켜요 / 나란히 있으면 더 밝아요 | Otra estrella junto a la de ayer / Juntas brillan más
+f | 이어진 날들이 길이 돼요 / 오늘도 한 걸음 걸어요 | Los días seguidos hacen camino / Hoy, un paso más
+i | 어제에 이어 오늘도 오셨구려 / 그 마음이 곧 실력이오 | Vino ayer y vuelve hoy / Esa constancia ya es saber
+i | 날마다 한 획이면 글이 되오 / 오늘 획을 그으시오 | Un trazo al día se vuelve texto / Haga el de hoy
+
+## midway 레벨 절반쯤
+s | 벌써 {레벨} 절반을 왔어요! / 온 만큼만 더 가면 돼요 | ¡Ya vas por la mitad de {nivel}! / Falta lo mismo que ya hiciste
+s | 절반까지 온 건 정말 대단해요 / 남은 반도 같이 가요 | Llegar a la mitad es todo un logro / Vamos juntos por la otra mitad
+b | {레벨} 반쪽 완성, 퐁! / 나머지 반도 채우자 | ¡Media burbuja de {nivel}, pop! / ¡A llenar la otra mitad!
+b | 여기가 딱 가운데야! / 이제 내리막 둥실~ | ¡Justo en el medio! / Desde aquí, a flotar~
+f | 별자리의 반이 이어졌어요 / 모양이 보이기 시작해요 | Media constelación está unida / Ya se ve la forma
+f | 하늘의 가운데까지 왔어요 / 천천히 건너가요 | Llegaste al centro del cielo / Crucemos despacio
+i | 반을 이루었소 / 남은 반도 이 마음으로 가시오 | Completó la mitad / Siga la otra con el mismo ánimo
+i | 산 중턱에 이르렀소 / 경치 한번 보고 오르시오 | Llegó a media montaña / Mire el paisaje y continúe
+
+## tip 공부 요령
+s | 소리 내어 읽으면 더 오래 남아요 / 오늘 한 줄만 크게 읽어요 | Leer en voz alta ayuda a recordar / Hoy lee una línea en voz alta
+s | 자기 전 5분 복습이 참 좋아요 / 오늘 배운 것만 떠올려요 | Repasar 5 minutos antes de dormir ayuda mucho / Recuerda solo lo de hoy
+s | 틀린 건 표시해 두면 좋아요 / 내일 그것만 다시 봐요 | Marca lo que falles / Mañana revisa solo eso
+s | 아는 단어로 내 이야기를 만들어요 / 한 문장이면 돼요 | Usa las palabras para hablar de ti / Con una frase basta
+b | 입으로 해야 진짜 퐁! / 크게 한 번 읽어 봐 | ¡Decirlo en voz alta es la clave, pop! / Léelo una vez bien fuerte
+b | 거울 보고 따라 해 봐! / 입 모양이 보이면 쉬워 | ¡Repite frente al espejo! / Ver tu boca lo hace más fácil
+b | 단어에 별명 붙여 봐! / 웃기면 절대 안 까먹어 | ¡Ponle un apodo a cada palabra! / Si te da risa, no se olvida
+b | 친구한테 한 단어 알려 줘 봐! / 가르치면 쏙 들어와 | ¡Enséñale una palabra a alguien! / Enseñando se aprende
+f | 조용히 귀로만 들어 봐요 / 소리가 먼저 익숙해져요 | Escucha solo con el oído / Primero se acostumbra al sonido
+f | 잠들기 전에 한 단어만 떠올려요 / 꿈에서도 반짝여요 | Antes de dormir recuerda una palabra / Brillará hasta en tus sueños
+f | 천천히 쓰면 글자가 보여요 / 한 글자씩 써 봐요 | Al escribir despacio se ve la letra / Una letra a la vez
+f | 모르는 건 잠깐 두어도 돼요 / 내일 보면 더 환해요 | Lo que no entiendas puede esperar / Mañana se verá más claro
+i | 소리 내어 읽는 것이 으뜸이오 / 세 번만 읊어 보시오 | Leer en voz alta es lo mejor / Recítelo tres veces
+i | 손이 기억하는 글은 오래가오 / 한 줄 옮겨 적으시오 | Lo que la mano escribe perdura / Copie una línea
+i | 많이보다 자주가 낫소 / 짧게라도 날마다 보시오 | Mejor seguido que mucho / Vea un poco cada día
+i | 남에게 가르치면 두 번 배우오 / 한마디 일러 주어 보시오 | Quien enseña aprende dos veces / Enséñele algo a alguien
+
+## korea 한국은 지금 몇 시
+s | 한국은 지금 {한시}예요 / 배운 말로 인사해 볼까요? | En Corea {corea} / ¿Saludamos con lo aprendido?
+s | 한국은 지금 {한시}예요 / 율미의 하루도 흘러가요 | En Corea {corea} / También avanza el día de Yoolmi
+b | 한국은 지금 {한시}래! / 거기까지 둥실 날아가 볼까? | ¡En Corea {corea}! / ¿Volamos hasta allá?
+b | 지금 한국 시계는 {한시}! / 시간 말하기 연습 퐁! | ¡Ahora en Corea {corea}! / ¡Practica la hora, pop!
+f | 한국 하늘은 지금 {한시}예요 / 같은 하늘을 보고 있어요 | Bajo el cielo de Corea {corea} / Compartimos el mismo cielo
+f | 먼 곳의 시계가 {한시}예요 / 배운 말이 거기까지 닿아요 | Allá lejos {corea} / Tus palabras llegan hasta ahí
+i | 한국은 지금 {한시}요 / 그곳 사람에게 인사를 건네 보시오 | En Corea {corea} / Practique un saludo para allá
+i | 저 먼 한국은 {한시}요 / 시각을 한국말로 읊어 보시오 | Allá en Corea {corea} / Diga la hora en coreano
+
+## lunch 점심때 첫마디
+s | 점심은 맛있게 먹었어요? | ¿Qué tal estuvo tu almuerzo?
+s | 한낮의 짧은 공부, 좋아요 | Un ratito de estudio al mediodía, ¡bien!
+b | 점심 먹고 퐁! | ¡Después de comer, pop!
+b | 배부르니까 가볍게 가자! | ¡Con la panza llena, algo ligero!
+f | 해가 높이 뜬 시간이에요 | El sol está en lo alto
+f | 한낮에도 별은 거기 있어요 | De día también están las estrellas
+i | 해가 중천에 떴소 | El sol está en lo más alto
+i | 점심은 드셨소? | ¿Ya almorzó?
+
+## eve 저녁 첫마디
+s | 저녁까지 수고 많았어요 | ¡Cuánto hiciste hoy!
+s | 하루 끝에 와 줘서 고마워요 | Gracias por venir al final del día
+b | 저녁이다, 놀 시간! | ¡Cae la tarde, hora de jugar!
+b | 오늘 하루 어땠어? | ¿Qué tal tu día?
+f | 노을이 지고 있어요 | Está cayendo la tarde
+f | 첫 별이 뜰 시간이에요 | Es la hora de la primera estrella
+i | 해가 저물고 있소 | Está cayendo el sol
+i | 등불을 켤 때가 되었소 | Es hora de encender la lámpara
+
+## dawn 한밤 첫마디
+s | 늦은 시간이에요, 무리하지 마요 | Ya es tarde, no te exijas mucho
+s | 짧게 하고 푹 자요 | Algo corto y a descansar
+b | 아직 안 잤어? 살짝만 퐁! | ¿Sin sueño todavía? ¡Un poquito, pop!
+b | 하암~ 하나만 하고 자자 | Uaaah~ una cosita y a dormir
+f | 별이 가장 많은 시간이에요 | Es la hora con más estrellas
+f | 깊은 밤이에요, 조용히 해요 | Es noche profunda, en silencio
+i | 밤이 깊었소, 몸을 아끼시오 | Es noche cerrada, cuídese
+i | 자정이 지났소, 짧게 하시오 | Pasó la medianoche, sea breve
+
+## mon 월요일 첫마디
+s | 새로운 한 주예요! | ¡Empieza una semana nueva!
+s | 월요일부터 와 주다니 멋져요 | ¡Aquí desde el lunes, genial!
+b | 월요병은 퐁 터뜨리자! | ¡Reventemos el lunes, pop!
+b | 한 주 시작, 둥실! | ¡Arranca la semana, flota~!
+f | 새 주의 첫 하늘이에요 | Es el primer cielo de la semana
+f | 월요일에도 별은 떠요 | Los lunes también hay estrellas
+i | 새 이레가 열렸소 | Se abre una nueva semana
+i | 시작이 반이라 하였소 | Empezar ya es la mitad
+
+## fri 금요일 첫마디
+s | 한 주 동안 수고했어요! | ¡Buen trabajo esta semana!
+s | 금요일이에요, 가볍게 마무리해요 | Es viernes, cerremos con algo ligero
+b | 불금이다, 퐁퐁! | ¡Es viernes, pop pop!
+b | 주말 전에 하나만 톡! | ¡Una más antes del finde!
+f | 한 주의 끝 별이 떴어요 | Salió la estrella del viernes
+f | 이번 주 하늘을 닫을 시간이에요 | Es hora de cerrar el cielo de la semana
+i | 한 주가 저물었소 | La semana llega a su fin
+i | 이레의 매듭을 지을 때요 | Es hora de cerrar la semana
+
+## newyear 1월 1일
+s | 새해 복 많이 받아요! | ¡Feliz año nuevo!
+b | 새해다, 퐁퐁퐁! | ¡Año nuevo, pop pop pop!
+f | 새해의 첫 별이 떴어요 | Salió la primera estrella del año
+i | 새해 복 많이 받으시오 | Le deseo un feliz año nuevo
+
+## yearend 12월 30일 · 31일
+s | 올해도 정말 수고했어요 | ¡Qué buen trabajo este año!
+b | 올해 마지막 방울 퐁! | ¡La última burbuja del año, pop!
+f | 올해의 마지막 하늘이에요 | Es el último cielo del año
+i | 한 해가 저물고 있소 | El año llega a su fin
+
+## seol 설날
+s | 한국은 오늘 설날이에요! | ¡Hoy en Corea es Seollal, el año nuevo lunar!
+b | 설날이다! 떡국 먹는 날, 퐁! | ¡Hoy es Seollal! ¡Día de sopa tteokguk, pop!
+f | 한국은 오늘 새해를 맞는 설날이에요 | Hoy en Corea es Seollal, con luna nueva
+i | 오늘은 설날이오, 복 많이 받으시오 | Hoy es Seollal; le deseo mucha dicha
+
+## chuseok 추석
+s | 한국은 오늘 추석이에요! | ¡Hoy en Corea es Chuseok!
+b | 추석이다! 송편 빚는 날, 퐁! | ¡Hoy es Chuseok! ¡Día de songpyeon, pop!
+f | 한국의 보름달이 가장 큰 날이에요 | Hoy la luna llena reina en Corea: es Chuseok
+i | 오늘은 한가위요, 달이 둥글구려 | Hoy es Hangawi; qué redonda está la luna
+
+## hangul 10월 9일 한글날
+s | 오늘은 한글날이에요! | ¡Hoy es el Día del Hangul!
+b | 한글 생일 축하해, 퐁퐁! | ¡Feliz cumpleaños, hangul, pop pop!
+f | 오늘은 글자들이 빛나는 한글날이에요 | Hoy brillan las letras: es el Día del Hangul
+i | 오늘은 한글날이오, 뜻깊은 날이오 | Hoy es el Día del Hangul, un gran día
+
+## done 오늘 몫 끝(더하기)
+s | 약속한 만큼 다 했어요! / 이제 마음 편히 쉬어요 | ¡Cumpliste lo que te propusiste! / Ahora, a descansar
+s | 오늘의 나를 칭찬해 줘요 / 내일도 기다릴게요 | Felicítate por lo de hoy / Mañana te espero
+b | 목표 클리어, 퐁퐁퐁! / 오늘 진짜 멋졌어 | ¡Meta cumplida, pop pop pop! / ¡Hoy estuviste genial!
+b | 다 터뜨렸다! / 이제 뒹굴뒹굴 타임 | ¡No quedó ni una burbuja! / Ahora, a relajarse
+f | 정한 별을 모두 켰어요 / 이 하늘을 간직해요 | Encendiste todas las que elegiste / Guarda este cielo
+f | 오늘은 여기까지면 충분해요 / 고요히 쉬어요 | Hasta aquí basta por hoy / Descansa en silencio
+i | 뜻한 바를 이루었소 / 붓을 놓고 쉬시오 | Cumplió lo que se propuso / Deje el pincel y descanse
+i | 오늘의 글이 참 고르오 / 내일 또 청하겠소 | Qué parejo quedó lo de hoy / Mañana le espero
+
+## ahead 앞서 있음(더하기)
+s | 여유가 생겼어요 / 좋아하는 것부터 골라 해요 | Ganaste un poco de aire / Elige lo que más te guste
+b | 저금해 둔 방울이 많아! / 오늘은 노는 날로 할까? | ¡Tienes burbujas ahorradas! / ¿Hoy es día de juego?
+f | 앞서 켠 별이 길을 비춰요 / 오늘은 풍경을 즐겨요 | Tus estrellas ya iluminan el camino / Hoy disfruta el paisaje
+i | 곳간이 넉넉하구려 / 오늘은 익힌 글을 즐기시오 | Tiene el granero lleno / Hoy disfrute lo aprendido
+
+## near 졸업 가까움(더하기)
+s | 처음 온 날을 기억해요? / 이제 끝이 바로 앞이에요 | ¿Recuerdas tu primer día? / El final ya está aquí cerca
+b | 결승선이 손에 닿아! / 마지막 퐁퐁 가자! | ¡Ya casi tocas la meta! / ¡Los últimos pops!
+f | 마지막 몇 걸음이에요 / 뒤돌아보면 별이 가득해요 | Son los últimos pasos / Mira atrás: está lleno de estrellas
+i | 산마루가 눈앞이오 / 숨을 고르고 오르시오 | La cumbre está a la vista / Tome aire y suba
+
+## quiz 5분 퀴즈(더하기)
+s | 기다리는 시간에 딱 좋아요 / 퀴즈 하나 풀어 봐요 | Perfecto para un ratito de espera / Resuelve un quiz
+s | 어제보다 하나만 더 맞혀 봐요 / 5분이면 돼요 | Acierta una más que ayer / Con 5 minutos basta
+b | 버스 기다려? 퀴즈 퐁! / 한 판이면 시간 순삭 | ¿Esperando el bus? ¡Quiz, pop! / Una partida y el tiempo vuela
+b | 손가락 준비 운동! / 퀴즈 한 판만 톡톡 | ¡Calienta los dedos! / Una partida, toc toc
+f | 짧은 별똥별 같은 퀴즈예요 / 하나만 잡아 봐요 | Un quiz fugaz como una estrella / Atrapa solo uno
+f | 어제 별이 아직 보이나요? / 퀴즈로 찾아봐요 | ¿Aún ves la estrella de ayer? / Búscala con un quiz
+i | 짧은 겨루기도 공부요 / 퀴즈 한 판 두시오 | Un duelo breve también enseña / Juegue una partida
+i | 배운 것을 꺼내 보아야 내 것이오 / 퀴즈를 펴시오 | Lo aprendido es suyo cuando lo usa / Abra un quiz
+
+## card 오늘의 카드(더하기)
+s | 오늘 카드를 누구에게 보여 줄래요? / 소리 내어 읽고 나눠 봐요 | ¿A quién le mostrarías tu tarjeta de hoy? / Léela en voz alta y compártela
+b | 오늘 카드로 상황극 하자! / 주인공은 너야, 퐁! | ¡Actuemos la tarjeta de hoy! / ¡El papel principal es tuyo, pop!
+f | 카드의 문장을 마음에 담아요 / 하루에 하나면 돼요 | Guarda la frase de la tarjeta / Una al día basta
+i | 오늘의 글귀를 벽에 붙여 두시오 / 볼 때마다 익소 | Ponga la frase de hoy en la pared / Se aprende al verla
+
+## ask 질문하기(더하기)
+s | 작은 궁금증도 좋아요 / 율미에게 편하게 물어봐요 | Cualquier duda pequeña vale / Pregúntale a Yoolmi con confianza
+b | 물음표 방울 모으는 중! / 율미한테 하나 던져 봐 | ¡Estoy juntando burbujas de preguntas! / Mándale una a Yoolmi
+f | 질문은 길을 비추는 등불이에요 / 율미가 같이 봐 줘요 | Una pregunta es un farol en el camino / Yoolmi la mira contigo
+i | 묻는 이가 먼저 깨치오 / 율미에게 여쭈어 보시오 | Quien pregunta entiende antes / Consúltelo con Yoolmi
+
+## book 교재(다시 씀)
+s | 교재는 천천히 봐도 좋아요 / 모르는 곳엔 표시만 해 둬요 | El material se puede ver con calma / Marca lo que no entiendas
+s | 읽고 바로 풀면 더 쏙 들어와요 / 오늘은 교재부터 펴요 | Leer y resolver enseguida ayuda más / Hoy empezamos por el material
+b | 연필 챙겼어? / 교재에 슥슥 써 보자 | ¿Tienes el lápiz? / ¡A escribir en el material!
+b | 교재 속에 숨은 글자 찾기! / 펴면 놀이 시작, 퐁 | ¡A buscar letras escondidas! / Abre el material y empieza el juego, pop
+b | 손으로 쓰면 쏙 들어와! / 교재 펴고 슥슥 | ¡Lo que escribes a mano se queda! / Abre el material y a escribir
+b | 한 쪽 다 보면 방울 하나 퐁! / 교재 펴러 가자 | ¡Una página, una burbuja, pop! / Vamos a abrir el material
+f | 교재를 펴면 작은 불이 켜져요 / 한 줄씩 비춰 봐요 | Al abrir el material se enciende una luz / Ilumina línea por línea
+f | 글자 사이에도 별이 숨어 있어요 / 교재에서 찾아봐요 | Entre las letras también hay estrellas / Búscalas en el material
+i | 벼루에 먹을 갈 때요 / 교재를 펴시오 | Es hora de preparar la tinta / Abra el material
+i | 한 줄을 써도 바르게 쓰시오 / 교재가 기다리고 있소 | Aunque sea una línea, escríbala bien / El material le espera
+i | 글은 손으로 익히는 법이오 / 교재를 펴고 써 보시오 | Las letras se aprenden a mano / Abra el material y escriba
