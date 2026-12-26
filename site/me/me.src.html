@@ -2331,6 +2331,7 @@ body:has(.gs [data-gs=close]) .axlk-c{left:calc(50% - 130px)}}
 .htw{margin:6px 0 2px;font-size:13px;line-height:1.45;color:var(--mute);word-break:keep-all}
 .ax-how{word-break:keep-all}.dg small{word-break:keep-all}.ax-st3 .tn-mode button small,.ax-st3 .tn-opt button small{word-break:keep-all}
 @media (max-width:374px){.dg li{gap:9px}.dg img{width:36px;height:36px}.dg-s button{width:38px}.dg-s output{min-width:68px;font-size:14px}}
+.apg .tnm-c{background:#FFFDF8;padding-top:22px}.apg-i{width:92px;height:92px;object-fit:contain;margin:0 auto 10px;display:block}.apg .tnm-t{word-break:keep-all}.apg .tnm-s{font-size:14.5px;line-height:1.55;opacity:1;color:var(--sub);margin:8px 0 18px;word-break:keep-all}.apg .lk{display:inline-flex;align-items:center;min-height:44px}
 /* 고른 표시 = AI 빛 */
 @property --gla{syntax:'<angle>';inherits:false;initial-value:0deg}
 .ax-st3 .tn-mode,.ax-st3 .tn-opt{position:relative}
@@ -4078,6 +4079,17 @@ function mk(dev,i){
 }
 var appDev=(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';if(/Android/i.test(u))return 'and';/* 2026-12-24: 휴대폰 화면(좁고 터치)이면 QR 대신 바로 설치 */if(matchMedia('(max-width:760px) and (pointer:coarse)').matches)return 'and';return 'pc';})();
 var appTab=appDev==='pc'?'and':appDev;
+/* 2026-12-26 17:01 율미: 할 일의 '앱'을 누르면 설치 안내가 아니라 앱으로.
+   안드로이드 = 설치한 앱이 바로 열려요(없으면 앱의 설치 화면). 아이폰 · 컴퓨터는 웹에서 홈 화면 앱을 열 수 없어서 아이콘을 누르라고 알려 줘요.
+   앱을 한 번도 안 쓴 학생과 메뉴의 '앱 받기'는 설치 안내 그대로 */
+var APP_GO='https://wncks8234-stack.github.io/Hangulandia/app/';
+function appUsed(){try{var G=gardenState();return G?!!G.used:!!appToday();}catch(e){return false;}}
+function appTell(btn){var pc=appDev==='pc',w=document.createElement('div');w.className='tnm apg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.innerHTML='<div class="tnm-c">'+img('tosuni-wave','','apg-i').replace('loading="lazy"','')+'<b class="tnm-t">'+(pc?lc('앱은 휴대폰에서 열어요','La app se abre en tu teléfono'):lc('홈 화면에서 토순이 아이콘을 눌러요','Toca el icono de Tosuni en tu pantalla de inicio'))+'</b><p class="tnm-s">'+(pc?lc('휴대폰 홈 화면의 토순이 아이콘을 누르면 오늘 미션이 이어져요.','Toca el icono de Tosuni en tu teléfono y sigue con tu misión de hoy.'):lc('아이폰은 웹에서 앱을 바로 열 수 없어요. 오늘 미션은 앱에 그대로 있어요.','En iPhone la web no puede abrir la app. Tu misión de hoy te espera ahí.'))+'</p><div class="tnm-b"><a class="lk" href="#/app">'+lc('설치하는 법','Cómo instalarla')+'</a><button class="pill" data-tnmx="1">'+lc('알겠어요','Entendido')+'</button></div></div>';
+  document.body.appendChild(w);w.querySelector('.pill').focus();
+  var x=function(){w.remove();if(btn&&btn.isConnected)btn.focus();};w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#/app"]');if(!a||e.defaultPrevented||!isPaid()||!a.closest('.htd,.hgd,.ntb,.aim,.ax,.rai,.htodo,.hmis,.hmis2,.nxup')||!appUsed())return;
+  e.preventDefault();e.stopPropagation();if(appDev==='and'){var w=window.open(APP_GO,'_blank','noopener');return;}appTell(a);},true);
 function vApp(){
   if(!isPaid())return shell('app','<h1 class="hi hand">'+lc('앱 HANGULANDIA','App HANGULANDIA')+'</h1>'+emptyLock('dk-a',lc('강의에서 배운 단어를 앱에서 놀이로 연습해요','Practica jugando en la app las palabras de la clase'),lc('같은 구글 계정으로 열려요 · 레벨 회원 전용','Se abre con tu misma cuenta de Google · solo con un nivel')));
   var ko=lang==='ko',G=GUIDE[appTab][lang],fill=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
