@@ -721,9 +721,32 @@ window.hlKeyboard = function () {
         if (!box || box.style.display === 'none') return;
         var t = e.target;
         if (box.contains(t) || (cp && cp.contains(t)) || (st.el && t === st.el)) return;
-        var a = D.activeElement;
-        if (a && a.blur) a.blur();
-        hide();
+        var off = function () {
+          var a = D.activeElement;
+          if (a && a.blur) a.blur();
+          hide();
+        };
+        // 버튼을 누를 때는 손을 뗀 뒤에 닫음: 누르자마자 닫으면 '보내기'가 아래로 내려가 두 번 눌러야 했음 (2026-12-27)
+        if (t.closest && t.closest('button,a,[role="button"]')) {
+          var done = false;
+          var end = function (ev) {
+            if (done) return;
+            if (ev && ev.type === 'pointerup') {
+              setTimeout(end, 400);
+              return;
+            }
+            done = true;
+            ['click', 'pointerup', 'pointercancel'].forEach(function (k) {
+              D.removeEventListener(k, end, true);
+            });
+            off();
+          };
+          ['click', 'pointerup', 'pointercancel'].forEach(function (k) {
+            D.addEventListener(k, end, true);
+          });
+          return;
+        }
+        off();
       },
       true,
     );
