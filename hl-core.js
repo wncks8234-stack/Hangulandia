@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261226.1558-2e44c85', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261226.1611-6189017', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -88,7 +88,7 @@
   var errQ = [], errN = 0;
   function report(msg, page) {
     msg = String(msg || '').slice(0, 500);
-    if (!msg || errN >= 10) return;
+    if (!msg || errN >= 10 || /ResizeObserver loop/.test(msg)) return;
     errN++; errQ.push({ msg: msg, page: page || '' });
     flushErr();
   }
@@ -182,7 +182,7 @@
      No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
      at most once per 20 s, plus when the app is hidden or closed (battery). */
   var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
-  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|rt-|trip-rcv|onb-at-))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|rt-|trip-rcv|onb-at-|store))/;  /* per-device keys: never uploaded, never wiped by a server state */
   var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
@@ -262,7 +262,10 @@
       var ts = LS.getItem('hl-sync-ts') || '', sts = r.state_ts || '';
       var changed = false;
       if (!mine) { LS.removeItem('hl-sync-op');
-        if (r.state) { applyState(r.state); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); setCafe(typeof r.cafe_coins === 'number' ? r.cafe_coins : (cafeNow() || 0), 0); changed = true; }
+        var st0 = r.state;
+        /* 12/27: 홈페이지에서 AI · 목표만 고른 학생은 서버에 공부 기록이 없음 → 이 휴대폰에서 고른 것(언어 등)을 지우지 않고 합침 */
+        if (st0 && !Object.keys(st0).some(function (k) { return /^yoolmi-(onb$|story$|level$|nick$|v3-|qc-|book-|hw-)/.test(k); })) st0 = Object.assign(snapshot(), st0);
+        if (r.state) { applyState(st0); setBase(strip(r.state)); LS.setItem('hl-sync-ts', sts); setCoins(r.carrots || 0, 0); setCafe(typeof r.cafe_coins === 'number' ? r.cafe_coins : (cafeNow() || 0), 0); changed = true; }
         else { setBase({}); LS.removeItem('hl-sync-ts'); LS.setItem('hl-sync-coins', '0'); LS.setItem('hl-sync-cafe', '0'); }   /* first sign-in: this phone's record (and carrots) go up once */
         LS.setItem('hl-sync-uid', user.id);
       } else {
@@ -287,14 +290,16 @@
     if (!E.length) return false;
     for (var i = 0; i < E.length; i++) { var e = E[i] || {}; if (e.status === 'active' && (!e.ends_on || e.ends_on >= today)) return false; if (e.ends_on && e.ends_on > last) last = e.ends_on; }
     if (!last) return false;
+    if (LS.getItem('hl-exp-done') === last) return false;   /* 12/27: 같은 종료일로는 한 번만(그 뒤 새로 공부한 기록을 또 지우지 않게) */
     var d = new Date(last + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 3);
-    return today >= d.toISOString().slice(0, 10);
+    return today >= d.toISOString().slice(0, 10) ? last : false;
   }
   function afterPull(r, changed) {
-    if (expiredLong(r) && ((r.state && Object.keys(r.state).length) || r.carrots > 0 || r.cafe_coins > 0)) {
+    var xl = expiredLong(r);
+    if (xl && ((r.state && Object.keys(r.state).length) || r.carrots > 0 || r.cafe_coins > 0)) {
       return sb.rpc('expire_my_progress').then(function (res) {
         var x = (res && res.data) || {};
-        if (x.ok) { applyState({}); setBase({}); LS.removeItem('hl-sync-ts'); LS.removeItem('hl-sync-op'); setCoins(0, 0); setCafe(0, 0); LS.setItem('yoolmi-acct-expired', '1'); r = Object.assign({}, r, { state: {}, carrots: 0, cafe_coins: 0 }); changed = true; }
+        if (x.ok) { LS.setItem('hl-exp-done', xl); applyState({}); setBase({}); LS.removeItem('hl-sync-ts'); LS.removeItem('hl-sync-op'); setCoins(0, 0); setCafe(0, 0); LS.setItem('yoolmi-acct-expired', '1'); r = Object.assign({}, r, { state: {}, carrots: 0, cafe_coins: 0 }); changed = true; }
         return afterPull2(r, changed);
       }, function () { return afterPull2(r, changed); });
     }
@@ -406,8 +411,17 @@
     signOut: function () {
       var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
       if (!sb) { fin(); return Promise.resolve(); }
-      push(true);
-      return sb.auth.signOut().then(fin, fin);
+      /* 12/27: 저장이 끝난 것을 보고 나가요. 못 올린 기록이 있으면 알려 주고, 1분 안에 한 번 더 누르면 그대로 나감 */
+      var left = function () { return LS.getItem('hl-sync-uid') === user.id && (diff().n || coinsNow() !== coinsBase() || cafeDelta() || getOp()); };
+      var tm = new Promise(function (ok) { setTimeout(ok, 6000); }), out = function () { return sb.auth.signOut().then(fin, fin); };
+      if (!user || (AUTH.outAt && Date.now() - AUTH.outAt < 60000)) return out();
+      return Promise.race([Promise.resolve(push(true)).then(function () { return left() ? push(true) : null; }), tm]).catch(function () {}).then(function () {
+        if (!left()) return out();
+        AUTH.outAt = Date.now(); var es = LS.getItem('yoolmi-lang') === 'es', b = document.createElement('div');
+        b.setAttribute('role', 'status'); b.style.cssText = 'position:fixed;left:50%;bottom:max(96px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;background:#3d2b22;color:#fff6e0;font:17px/1.45 "Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;padding:12px 20px;border-radius:18px;width:max-content;max-width:86vw;text-align:center;word-break:keep-all';
+        b.textContent = es ? 'Hay progreso sin guardar. Sal cuando tengas internet, o toca otra vez para salir.' : '아직 저장 못 한 기록이 있어요. 인터넷을 켜고 나가거나, 한 번 더 누르면 그냥 나가요.';
+        document.body.appendChild(b); setTimeout(function () { b.remove(); }, 6000);
+      });
     },
     /* 우리 반 (cafe): only these server functions, only for a signed-in student */
     cafe: function (fn, args) {
@@ -490,11 +504,11 @@
       if (code) trail('sdk ok');
       sb = W.supabase.createClient(c.supabaseUrl, c.anonKey, { auth: { flowType: 'pkce', detectSessionInUrl: false, persistSession: true, storageKey: 'hl-auth' } });
       var go = function () {
-        var gs = setTimeout(function () { trail('getSession hang'); }, 8000);
+        var gs = setTimeout(function () { trail('getSession hang'); noSess = true; }, 8000);
         sb.auth.getSession().then(function (r) {
           clearTimeout(gs);
           var s = r.data && r.data.session;
-          if (!s) { if (code) { W.__hlAuthBusy = false; authFail('nosession'); } return; }
+          if (!s) { noSess = true; if (code) { W.__hlAuthBusy = false; authFail('nosession'); } return; }
           user = s.user;
           if (code) trail('session ok');
           if (code && LS.getItem('hl-auth-from-app') === '1' && !(W.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
@@ -504,16 +518,17 @@
           if (code) setTimeout(function () { if (W.__hlAuthBusy) trail('pull slow'); }, 8000);
           var end = function () { if (code) trail('pull done'); if (resumed) { W.__hlAuthBusy = false; flushTrail(); try { SS.setItem('hl-sp-tap', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); return; } W.__hlAuthBusy = false; flushTrail(); startSync(); };
           pull().then(end, function (e) { trail('pull fail ' + (e && e.message)); report('pull: ' + (e && e.message), 'core'); end(); setTimeout(function () { lastResync = 0; resync('pull-retry'); }, 8000); });
-        }, function (e) { clearTimeout(gs); W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); else setTimeout(function () { resync('boot-retry'); }, 5000); });
+        }, function (e) { clearTimeout(gs); noSess = true; W.__hlAuthBusy = false; if (code) authFail('getSession ' + (e && e.message)); else setTimeout(function () { resync('boot-retry'); }, 5000); });
       };
       /* owner 2026-12-15: installed app on a tablet - Google sends the sign-in back to a browser tab, not to the app window.
          The tab finishes the sign-in (same storage), so the app window picks it up when it comes back to the front. */
-      var adopting = false, adopt = function (why) {
-        if (user || adopting || W.__hlAuthBusy || !LS.getItem('hl-auth')) return;
+      var adopting = false, noSess = false, adopt = function (why) {
+        if (user || !noSess || adopting || W.__hlAuthBusy || !LS.getItem('hl-auth')) return;
         adopting = true;
         sb.auth.getSession().then(function (r) {
           var s = r.data && r.data.session; adopting = false;
-          if (!s) return;
+          if (!s || user) return;
+          try { var la = +(SS.getItem('hl-adopt') || 0); if (Date.now() - la < 30000) return; SS.setItem('hl-adopt', String(Date.now())); } catch (e) {}   /* 12/27: 30초에 한 번만 */
           trail('adopt ' + why);
           try { SS.setItem('hl-sp-tap', '1'); } catch (e) {}
           location.reload();
