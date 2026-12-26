@@ -4,15 +4,15 @@
 import os, re, shutil, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..')
 OUT = os.path.join(R, 'site', 'me', 'rain')
-# 앱(모닥불) → 그림 · 글꼴은 앱의 media/ 것을 그대로 쓰고, 새로 들어가는 것은 index.html과 words.js 둘. tools/build.py가 부름: build_rain.py --app <앱 폴더>
-APP = {'a/tent2.webp': 'camp-tent-sprout.webp', 'a/carrot.webp': 'qf-carrot.webp', 'a/night.webp': 'vw-camp-seed-night.webp', 'a/yoolmi-hand.woff': 'cf-yoolmi_hand.woff'}
+# 앱(다이어리 배지 퀴즈) → 그림 · 글꼴은 앱의 media/ 것을 그대로 쓰고, 새로 들어가는 것은 index.html과 words.js 둘. tools/build.py가 부름: build_rain.py --app <앱 폴더>
+APP = {'a/carrot.webp': 'qf-carrot.webp', 'a/night.webp': 'vw-camp-seed-night.webp', 'a/yoolmi-hand.woff': 'cf-yoolmi_hand.woff'}
 if len(sys.argv) > 2 and sys.argv[1] == '--app':
     out = os.path.join(sys.argv[2], 'rain'); os.makedirs(os.path.join(out, 'a'), exist_ok=True)
     h = open(os.path.join(H, 'index.html'), encoding='utf-8').read()
     h = h.replace('<script src="a/sounds.js"></script>', '')
     h = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', h)
     h = re.sub(r'(?<![\w/])(?:' + '|'.join(re.escape(k) for k in APP) + ')', lambda m: '../media/' + APP[m[0]], h)
-    h = re.sub(r'(?<![\w/])a/(?=camp-|campfire-|side-bag|tos-gardener)', '../media/', h)
+    h = re.sub(r'(?<![\w/])a/(?=camp-|campfire-|tos-gardener)', '../media/', h)
     for m in set(re.findall(r'\.\./media/([\w.-]+\.(?:webp|woff))', h)):
         if not os.path.exists(os.path.join(R, 'assets', 'media', m)): sys.exit('단어 비: media/' + m + ' 없음')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
