@@ -14,6 +14,12 @@
     cur = { e: e, s: s, t: Date.now(), a: e.animate([{ scale: '1' }, { scale: s }], { duration: 90, easing: 'ease-out', fill: 'forwards' }) }; } catch (x) {} }, true);
   ['pointerup', 'pointercancel', 'dragstart'].forEach(function (k) { W.addEventListener(k, up, true); });
 
+  /* 1-2) 2026-12-27 사장님 '터치가 잘 안 돼': 손가락이 작은 버튼(44px 미만) 바로 옆을 눌러도 그 버튼이 눌리게. 버튼 바깥 13px까지, 다른 것이 가리고 있으면 안 됨 */
+  var HIT = 'button,a[href],[role=button],[role=tab],[role=radio],[role=switch],input,textarea,select,label,summary,canvas,video';
+  D.addEventListener('click', function (ev) { try { var t = ev.target; if (!ev.isTrusted || !t || !t.closest || t.closest(HIT) || t.closest('[data-noassist]')) return; var x = ev.clientX, y = ev.clientY; if (!x && !y) return; var best = null, bd = 99;
+    for (var r = 6; r <= 13; r += 7) for (var k = 0; k < 8; k++) { var px = x + r * Math.cos(k * .785), py = y + r * Math.sin(k * .785), h = D.elementFromPoint(px, py), e = h && h.closest('button,a[href],[role=button],[role=tab],[role=radio],[role=switch]'); if (!e || e === best || e.disabled || e.contains(t)) continue; var b = e.getBoundingClientRect(); if (b.width >= 44 && b.height >= 44) continue; var dx = Math.max(b.left - x, 0, x - b.right), dy = Math.max(b.top - y, 0, y - b.bottom), d = Math.hypot(dx, dy); if (d <= 13 && d < bd) { bd = d; best = e; } }
+    if (best) { ev.stopPropagation(); ev.preventDefault(); best.click(); } } catch (x) {} }, true);
+
   /* 2) 아래 메뉴: 화면이 준비되는 0.3~0.5초 동안 누른 칸이 먼저 대답함 */
   D.addEventListener('click', function (ev) { try { if (RM() || !ev.target.closest) return; var a = ev.target.closest('nav a'); if (!a || a.getAttribute('aria-current') === 'page' || !a.getAttribute('href') || a.getAttribute('href') === '#') return; var nav = a.closest('nav'), old = nav.querySelector('a[aria-current="page"]'), ic = a.querySelector('svg,img');
     if (ic) ic.animate([{ translate: '0 0', scale: '1' }, { translate: '0 -5px', scale: '1.14', offset: .4 }, { translate: '0 0', scale: '1' }], { duration: 420, easing: 'cubic-bezier(.3,.9,.4,1)' });
