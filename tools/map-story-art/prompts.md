@@ -21,9 +21,9 @@ Image 1 is the cast of my app (cafe friends and the rabbit), image 2 is the worl
 ## 꽃잎 주민 (토순이와 같은 토끼 얼굴, 옷으로 구별)
 주민 공통: All are rabbits of the same family as the explorer rabbit in image 1, same face shape and outline, each with a clearly different fur tint and clothes. Two poses each, standing 3/4 to the left: first worried, then smiling and waving. Two rows of 4 drawings.
 
-9. **1~4화 주민**: florist (pink apron, holding one flower), postman (navy cap, leather letter bag), fisherman-boatman (straw hat, blue vest, one wooden oar), bridge keeper (grey work vest, small wooden mallet).
+9. **1~4화 주민**: florist (pink apron, holding one flower), postman (navy cap, leather letter bag), fisherman (straw hat, blue vest, small fishing rod), bridge keeper (grey work vest, small wooden mallet).
 10. **5~8화 주민**: wall builder (terracotta overalls, trowel), gardener (green dungarees, straw basket), lantern keeper (indigo robe, long lighting pole), baby rabbit (cream onesie, sitting).
-11. **문지기 할아버지와 어린 토순이**: one row of 5: an old gatekeeper rabbit with white eyebrows, short white beard and a simple indigo hanbok, (1) sitting on a stool turned away, (2) turning to look, (3) laughing and holding out an old key; a small child rabbit in a yellow hanbok, (4) looking up curiously, (5) running happily.
+11. **할아버지 둘과 어린 토순이**: two rows. Row one, an old boatman rabbit with grey fur, a wide reed hat and a faded blue vest: lying asleep with the hat over his face; awake, smiling, holding one wooden oar. Row two, 5 drawings: an old gatekeeper rabbit with white eyebrows, short white beard and a simple indigo hanbok, (1) sitting on a stool turned away, (2) turning to look, (3) laughing and holding out an old key; a small child rabbit in a yellow hanbok, (4) looking up curiously, (5) running happily.
 
 ## 물건 (글자는 앱이 올리므로 모두 비워 둠)
 12. **말 돌**: six blank stepping stones seen slightly from above, warm cream-beige like the path stones in image 2: two small round pebbles, two wide ovals, two long flat ones. The flat top of each is clean and empty, so a word can be written on it. Under them the same six stones in a cool, dim grey-violet version, identical shapes.
