@@ -37,6 +37,18 @@ def au_maps():
 AUW, AUS = au_maps()
 QB = bank_from_quiz()
 QB['juX'] = QB0['juX']
+def _voc_words():
+    """2026-12-26 사장님: 쿠키 = 단어 탐험 단어(쉬움 씨앗 · 보통 새싹 · 어려움 꽃잎). [단어, 뜻, 챕터, 주제 번호]. 한 글자 단어는 주스가 맡으니 뺌"""
+    q = open(os.path.join(H, '..', '..', 'src', 'screens', 'Quiz.dc.html')).read()
+    i = q.index('vocData() { return ') + len('vocData() { return ')
+    D, _ = json.JSONDecoder().raw_decode(q[i:])
+    for k, lv in (('ckA', 'LH'), ('ckB', 'SS'), ('ckC', 'GE')):
+        seen = set(); QB[k] = []
+        for gi, g in enumerate(D[lv]):
+            for w in g[5]:
+                if len(w[0]) > 1 and all('가' <= c <= '힣' for c in w[0]) and w[0] not in seen:
+                    seen.add(w[0]); QB[k].append([w[0], w[1], int(g[4]), gi])
+_voc_words()
 # owner 2026-12-14: 주스 문제 늘리기 (쉬움 = 기본 자모 + 쉬운 받침, 보통 = 쌍자음·복합 모음). 연구소 전용, 퀴즈 텃밭과 별개.
 def _ju_gen():
     import random as _r
