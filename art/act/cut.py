@@ -1,0 +1,84 @@
+"""탐험(맵 에피소드) 친구들의 이어지는 동작 그림 → assets/media/act-<이름>.webp + src/shared/act.js 의 자리표(ATLAS)
+   python3 art/act/cut.py <받은 그림 폴더>     원본: 맥북 Downloads/hl27-act (챗GPT에 우리 그림을 첨부해 받은 4칸 x 2줄, 파란/초록 바탕)
+   한 장마다: 바탕색 지우기 → 칸마다 몸만 떼기 → 머리(윗부분)를 첫 칸과 맞춰 좌우 떨림 없애기 → 발바닥은 줄의 바닥에 맞춤 → 머리 크기로 장끼리 크기 맞춤."""
+import sys, os, json, re
+import numpy as np, cv2
+from PIL import Image
+DIR = sys.argv[1] + '/'; OUT = 'assets/media/'
+# 이름: [(파일, 좌우 뒤집기, 쓸 칸들, 발을 바닥에 붙일지)], 첫 장의 크기가 기준. 걷기는 오른쪽으로 걷게 뒤집음
+SRC = {
+  'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0)],
+  'fox': [('act-fox-talk-2', 0, range(8), 1), ('act-fox-walk-1', 1, range(8), 1), ('act-fox-act-3', 0, range(8), 0)],
+  'el': [('act-elephant-wake-2', 0, [4, 5, 6, 7, 0, 1, 2, 3], 1), ('act-elephant-walk2-3', 1, range(8), 1)],
+  'bird': [('act-bird-1', 0, [4, 5, 6, 7], 1), ('act-bird-1', 0, [0, 1, 2, 3], 0)],
+  # 까치가 나는 장은 가위 때문에 머리 비교가 안 맞아서 크기를 적어 둠
+  'mag': [('act-magpie-1', 0, [4, 5, 6, 7], 1), ('act-magpie-1', 0, [0, 1, 2, 3], 0)],
+  'hen': [('act-hen-1', 0, [1, 2, 3, 0, 4, 5, 6, 7], 1), ('act-hen-walk', 1, range(8), 1)],
+  'ex': [('act-ex-0', 0, range(8), 1)],
+}
+def key(p):
+    """바탕색과의 거리로 투명도, 가장자리에 묻은 바탕색은 빼 줌"""
+    a = cv2.imread(p)[..., ::-1].astype('float32'); H, W = a.shape[:2]
+    m = np.concatenate([a[:12].reshape(-1, 3), a[-12:].reshape(-1, 3), a[:, :12].reshape(-1, 3), a[:, -12:].reshape(-1, 3), a[H//2-8:H//2+8].reshape(-1, 3)]); bg = np.median(m, 0)
+    # 바탕이 살짝 번지므로 넓게 흐린 바탕색을 만들어 비교
+    d0 = np.abs(a - bg).max(2); w = (d0 < 40).astype('float32'); k = (0, 0); b = np.dstack([cv2.GaussianBlur(a[..., i] * w, k, 40) for i in range(3)]) / (cv2.GaussianBlur(w, k, 40)[..., None] + 1e-4)
+    d = np.sqrt(((a - b) ** 2).sum(2)); al = np.clip((d - 16) / 74, 0, 1)
+    sure = (d < 26).astype('uint8'); n, lab, st, _ = cv2.connectedComponentsWithStats(sure, connectivity=4)  # 바깥과 이어진 바탕만 지움 + 다리 · 팔 사이의 큰 바탕
+    keep = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 24]); near = cv2.dilate(keep.astype('uint8'), np.ones((7, 7))) > 0; al = np.where(near, al, 1.0)
+    c = (a - b * (1 - al[..., None])) / np.maximum(al[..., None], .08); return np.dstack([np.clip(c, 0, 255), al * 255]).astype('uint8')
+def cells(p):
+    """몸 덩어리 8개를 줄 · 칸 순서로"""
+    q = key(p); m = (q[..., 3] > 90).astype('uint8'); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5))); n, lab, st, ce = cv2.connectedComponentsWithStats(m); H, W = m.shape
+    big = sorted([i for i in range(1, n) if st[i, 4] > 9000], key=lambda i: (ce[i][1] > H / 2, ce[i][0])); assert len(big) == 8, (p, len(big))
+    out = []
+    for i in big:
+        x, y, w, h = st[i, :4]; mk = cv2.dilate((lab == i).astype('uint8'), np.ones((5, 5))); r = q.copy(); r[..., 3] = r[..., 3] * mk
+        for j in range(1, n):  # 몸에서 떨어진 작은 조각(가위 끝 등)도 같이
+            if j not in big and st[j, 4] > 40 and x - 20 < ce[j][0] < x + w + 20 and y - 20 < ce[j][1] < y + h + 20: r[..., 3] = np.maximum(r[..., 3], q[..., 3] * (lab == j))
+        out.append((r, x, y, w, h))
+    base = [max(o[2] + o[4] for o in out[:4]), max(o[2] + o[4] for o in out[4:])]
+    return [(r, x, y, w, h, base[k // 4]) for k, (r, x, y, w, h) in enumerate(out)]
+def gray(im): a = im[..., 3:4] / 255.; return cv2.cvtColor((im[..., :3] * a + 128 * (1 - a)).astype('uint8'), cv2.COLOR_RGB2GRAY)
+P = 260
+def crop(c):  # 몸을 가운데 둔 넉넉한 네모. 기준점 = (몸 가운데 x, 줄의 바닥 y)
+    r, x, y, w, h, base = c; cx = x + w // 2; q = np.zeros((2*P + 60, 2*P, 4), 'uint8'); H, W = r.shape[:2]
+    X0, Y0 = cx - P, base - 2*P; sx0, sy0, sx1, sy1 = max(0, X0), max(0, Y0), min(W, X0 + 2*P), min(H, Y0 + 2*P + 60); q[sy0-Y0:sy1-Y0, sx0-X0:sx1-X0] = r[sy0:sy1, sx0:sx1]; return q
+def bbox(q): ys, xs = np.where(q[..., 3] > 60); return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+def head(q, f=.42): x0, y0, x1, y1 = bbox(q); return x0, y0, x1, int(y0 + (y1 - y0) * f)
+def match(ref, box, q, scales):
+    """ref의 머리를 q에서 찾음: (점수, 크기, dx, dy)"""
+    x0, y0, x1, y1 = box; T = gray(ref)[y0:y1, x0:x1]; best = (-1,)
+    for s in scales:
+        g = cv2.resize(gray(q), None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+        if g.shape[0] < T.shape[0] or g.shape[1] < T.shape[1]: continue
+        R = cv2.matchTemplate(g, T, cv2.TM_CCOEFF_NORMED); _, v, _, l = cv2.minMaxLoc(R)
+        if v > best[0]: best = (v, s, l[0] - x0, l[1] - y0)
+    return best
+atlas = {}
+for name, L in SRC.items():
+    fr = []; ref = None
+    for si, (f, flip, idx, foot) in enumerate(L):
+        p = DIR + f + '.png'
+        if not os.path.exists(p): print('없음', p); continue
+        C = cells(p); C = [crop(C[i]) for i in idx]
+        if flip: C = [c[:, ::-1].copy() for c in C]
+        if ref is None: ref = C[0]; rb = head(ref); sc = 1.0; first = C[0]; mb = rb
+        else:  # 이 장의 첫 칸으로 크기 맞추기(뒤집힌 장은 뒤집어 비교)
+            t = C[0][:, ::-1] if flip else C[0]; b = match(ref, rb, t, np.arange(.8, 1.26, .01)); sc = {'act-magpie-1': 1.06, 'act-toto-walk-1': 1.02}.get(f) or (b[1] if b[0] > .55 else (bbox(ref)[3] - bbox(ref)[1]) / (bbox(C[0])[3] - bbox(C[0])[1])); print(name, f, 'scale %.2f 점수 %.2f' % (sc, b[0]))
+            first = C[0]; mb = head(first)
+        for i, c in enumerate(C):
+            if flip or si == 0: v = match(first, mb, c, [1.0]); dx = v[2] if v[0] > .5 else 0
+            else: v = match(ref, rb, c, [sc]); dx = (v[2] + P) / sc - P if v[0] > .5 else 0  # 서 있는 기준 그림의 머리 자리에 맞춤
+            x0, y0, x1, y1 = bbox(c); dy = (2*P - y1) if foot else 0
+            M = np.float32([[sc, 0, P - (P + dx) * sc], [0, sc, 2*P - (2*P - dy) * sc]]); c = cv2.warpAffine(np.dstack([c[..., :3] * (c[..., 3:4] / 255.), c[..., 3]]).astype('float32'), M, (2*P, 2*P + 60), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+            al = np.clip(c[..., 3:4], 0, 255); c = np.dstack([np.clip(c[..., :3] / np.maximum(al / 255., .02), 0, 255), al]).astype('uint8'); fr.append(c); print('  %d 점수 %.2f dx %d' % (i, v[0], dx), end='')
+        print()
+    B = np.array([bbox(c) for c in fr]); s0 = bbox(fr[0]); x0, y0, x1, y1 = B[:, 0].min() - 3, B[:, 1].min() - 3, B[:, 2].max() + 3, B[:, 3].max() + 3; cw, ch = x1 - x0, y1 - y0; cols = 8; rows = (len(fr) + 7) // 8
+    A = np.zeros((rows * ch, cols * cw, 4), 'uint8')
+    for i, c in enumerate(fr): r, k = divmod(i, 8); A[r*ch:(r+1)*ch, k*cw:(k+1)*cw] = c[y0:y1, x0:x1]
+    Image.fromarray(A).save(OUT + f'act-{name}.webp', quality=86, method=6, alpha_quality=90)
+    w, h = s0[2] - s0[0], s0[3] - s0[1]; atlas[name] = [round(float(v), 4) for v in (cw / w, ch / w, (s0[0] - x0) / w, (y1 - s0[3]) / w, h / w)] + [int(rows)]; print(name, len(fr), (cw, ch), A.shape, os.path.getsize(OUT + f'act-{name}.webp') // 1024, 'KB')
+js = 'src/shared/act.js'
+if os.path.exists(js):
+    s = open(js).read(); s = re.sub(r'const ATLAS = \{.*?\};', 'const ATLAS = ' + json.dumps(atlas) + ';', s, count=1); open(js, 'w').write(s)
+print(json.dumps(atlas))

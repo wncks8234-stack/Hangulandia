@@ -27,7 +27,7 @@ OUT = os.path.join(ROOT, '.build', 'out')
 COMMON = ['motion', 'data-voice', 'voice', 'common', 'tour', 'onb']
 SCREENS = {
     'Main': ['vgrp', 'water', 'grow', 'recall', 'keyboard', 'data-words'],
-    'Mapa': ['film', 'trek', 'shelf', 'live', 'recall'],
+    'Mapa': ['film', 'act', 'trek', 'shelf', 'live', 'recall'],
     'Quiz': ['vgrp', 'farm', 'keyboard', 'data-words', 'data-questions'],
     'Carta': ['keyboard'],
     'Nivel': [],
