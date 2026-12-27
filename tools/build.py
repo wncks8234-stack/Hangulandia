@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 import cafe_bank
+import media_packs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -125,7 +126,7 @@ def cafe():
 
 
 def picture_groups(kinds):
-    """그림을 언제 받을지. 0 = 첫 실행에 기다리는 것(기본 + 씨앗), m = 맵 비법책 그림, s = 새싹 단어, g = 꽃잎 단어: 들어간 뒤 조용히(sw.js more).
+    """그림을 언제 받을지. 0 = 첫 실행에 기다리는 것(기본 + 씨앗), m = 씨앗 비법책, s = 새싹 단어 · 비법책, g = 꽃잎 단어 · 비법책: 로그인 뒤 시작 화면에서, 자기 레벨 것만(sw.js get).
     x = 부를 때만(노래 webm: mp4를 못 푸는 기기). 다른 화면에서도 쓰는 그림은 늘 0."""
     def ids(text):
         return [i for i in dict.fromkeys(re.findall('[0-9a-f]{32}', text)) if i in kinds]
@@ -142,7 +143,10 @@ def picture_groups(kinds):
             books, text = text[i:i + n], text[:i] + text[i + n:]
         keep.update(ids(text))
     group = {}
-    for g, names in (('m', ids(books)), ('s', ids(compact(words['SS']))), ('g', ids(compact(words['GE'])))):
+    book = json.loads(books)
+    book = book.get('BK', book)
+    part = lambda p: ids(compact([v for k, v in book.items() if (k[:2] if k[:2] in ('ss', 'ge') else '') == p]))
+    for g, names in (('m', part('') + [f for f in ids(books) if f not in part('ss') + part('ge')]), ('s', part('ss') + ids(compact(words['SS']))), ('g', part('ge') + ids(compact(words['GE'])))):
         for f in names:
             if f not in keep:
                 group.setdefault(f, g)
@@ -238,13 +242,16 @@ def main():
     # 그림 묶음 · 소리 · 서비스 워커
     pack_version, pack_size = pack_images()
     shutil.copytree(os.path.join(ASSETS, 'media'), os.path.join(OUT, 'media'))
+    media_version, media_size = media_packs.pack(os.path.join(ASSETS, 'media'), os.path.join(OUT, 'packs'), SRC, read(OUT, 'Mapa.dc.html'))
     saved = [''] + sorted(f for f in os.listdir(OUT)
                           if f.endswith(('.js', '.png', '.webmanifest', '.dc.html')) or f == 'index.html')
-    write('sw.js', read(SRC, 'shell', 'sw.js').replace('__PACK_VER__', pack_version).replace('__HL_VER__', version)
+    write('sw.js', read(SRC, 'shell', 'sw.js').replace('__PACK_VER__', pack_version).replace('__MEDIA_VER__', media_version).replace('__HL_VER__', version)
           .replace('__FILES__', json.dumps(saved)))
     write('version.json', json.dumps({'version': version, 'channel': a.channel}))
     write('.nojekyll', '')
     print('built %s %s -> .build/out (그림 묶음 %.1f MB, 첫 실행 %.1f MB)' % (a.channel, version, sum(pack_size.values()) / 1048576, pack_size['0'] / 1048576))
+    print('미리 받기: ' + ' · '.join('%s %.1f MB' % (n, (sum(media_size.get(x, 0) for x in m) + sum(pack_size.get(x, 0) for x in p)) / 1048576)
+                                 for n, m, p in (('공통 + 씨앗', 'c', '0m'), ('새싹', 's', 's'), ('꽃잎', 'g', 'g'))))
 
 
 if __name__ == '__main__':
