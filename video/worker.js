@@ -66,7 +66,7 @@ v.addEventListener('contextmenu',function(e){e.preventDefault();});
 v.addEventListener('loadedmetadata',function(){if(!ready){ready=true;ad.ready();}});
 function msg(){var m=document.getElementById('m');m.children[0].textContent=ko?'영상이 잠시 멈췄어요. 인터넷을 확인하고 다시 열어 주세요.':'El video se detuvo. Revisa tu internet y vuelve a abrirlo.';m.children[1].textContent=ko?'다시 열기':'Volver a abrir';m.style.display='grid';}
 document.querySelector('#m button').onclick=function(){try{parent.postMessage(JSON.stringify({context:'yoolmi-video',event:'reopen',seconds:v.currentTime}),'*');}catch(e){}document.getElementById('m').style.display='none';if(h){h.startLoad();}else{v.load();}};
-if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:900000});
+if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:400000});
 h.on(Hls.Events.ERROR,function(_,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&fix++<3)h.recoverMediaError();else msg();});
 h.loadSource(src);h.attachMedia(v);}else{v.src=src;v.addEventListener('error',msg);}
 })();</script></html>`;

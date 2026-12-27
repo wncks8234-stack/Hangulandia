@@ -24,3 +24,6 @@ for l in ('es', 'ko'):
 (d / 'meta.json').write_text(json.dumps({'duration': round(dur), 'subs': subs}))
 size = sum(f.stat().st_size for f in d.rglob('*') if f.is_file())
 print(f'{vid}  {dur/60:.1f}분  {size/1e6:.1f}MB  파일 {sum(1 for f in d.rglob("*") if f.is_file())}개')
+# 첫 화질은 480p: 아이폰은 목록 맨 위 화질로 시작해요
+m = d / 'master.m3u8'; L = m.read_text().split('\n'); i = next((k for k, x in enumerate(L) if x.startswith('q480/')), 0)
+if i: v = L[i-1:i+1]; del L[i-1:i+1]; k = next(k for k, x in enumerate(L) if x.startswith('#EXT-X-STREAM-INF')); L[k:k] = v; m.write_text('\n'.join(L))
