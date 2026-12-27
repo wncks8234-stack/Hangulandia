@@ -12,7 +12,7 @@
 
 ## 도는 법
 1. 앱(시험판): `python3 tools/build.py --channel test` 뒤 기기마다
-   `W=<폭> H=<높이> L=ko|es SHOTS=<폴더> node tools/qa/es-fit.js 'Main,Mapa,Quiz,Quiz#words,Nivel,Carta'`
+   `W=<폭> H=<높이> L=ko|es SHOTS=<폴더> node tools/qa/es-fit.js 'Main,Mapa,Quiz,Quiz#words,Nivel,Carta?c=to,Carta?c=so'` (채팅은 친구 주소가 있어야 열려요)
    카페는 가로 5종으로 `'Cafe'`.
 2. 홈페이지 · 학생 공간 · 관리자: 실제로 올라간 사이트 = 저장소 `site-deploy` 브랜치의 `out/`.
    `git fetch origin site-deploy && git worktree add /tmp/sd-cat origin/site-deploy`
