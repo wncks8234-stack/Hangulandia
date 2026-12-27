@@ -6,7 +6,8 @@ import os, sys, json, subprocess as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from multiprocessing import Pool
-from audit_measure import rd, f0tr, edges, SR
+from audit_measure import rd as rd0, f0tr, edges, SR
+rd = lambda f: rd0(f)[0]
 I, O = sys.argv[1:3]; os.makedirs(O, exist_ok=True)
 def lev(x):
     e = (x[:len(x) // 480 * 480].reshape(-1, 480) ** 2).mean(1); return 10 * np.log10(e[e > e.max() * 1e-3].mean() + 1e-12)
