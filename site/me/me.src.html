@@ -1106,7 +1106,7 @@ body:has(#ntapp:not([hidden])) .gs{visibility:hidden}
 .prbkb{display:inline-block;margin:14px 0 2px;background:none;border:0;padding:0;cursor:pointer;font:700 13px 'Noto Sans KR',sans-serif;color:var(--mute);min-height:36px}
 /* 2026-12-24 인쇄 창 단어: 레벨 · 기본 세트 · 더보기 */
 .prlv{margin-bottom:8px}.prlv .chip .prci{width:18px;height:18px;margin-right:4px}
-.prmo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.prmo .lk{background:none;border:0;padding:0;cursor:pointer;font:700 13px 'Noto Sans KR',sans-serif;color:var(--gold);min-height:36px}.prmo .sm{font-size:12px}
+.zprm{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.zprm .lk{background:none;border:0;padding:0;cursor:pointer;font:700 13px 'Noto Sans KR',sans-serif;color:var(--gold);min-height:36px}.zprm .sm{font-size:12px}
 .prmg{padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px;max-height:260px;overflow:auto}
 /* 2026-12-24 인쇄 종이 다듬기 */
 .wbp{padding:12mm 12mm 9mm}
@@ -2141,6 +2141,8 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 @media (max-width:760px){.hbr.hcard{padding:18px;min-height:360px}.zbh{gap:12px;min-height:72px}.zbb{width:68px;height:68px}.zbt b{font-size:clamp(19px,5.9vw,23px)}.zbt small{font-size:15px}.zbg{gap:10px;margin-top:14px;grid-auto-rows:minmax(142px,1fr)}.zbg[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}.zbg[data-n="3"] .zbc:first-child{grid-column:1/-1}.zbg[data-n="3"],.zbg[data-n="4"]{grid-auto-rows:minmax(128px,1fr)}.zbo{height:62px}.zbv{width:62px}.zbk{margin-top:11px}.zbn{font-size:17px}.zbi .p1,.zbi .p2{left:18px;right:18px;top:176px;font-size:17px}.zbi b{font-size:25px}.zbi .p2 b{font-size:22px}.zbi .p2 p{font-size:18px}@keyframes zbMv{from{transform:translate(calc(50cqw - 34px),44px) scale(1.5)}to{transform:none}}}
 @media (max-width:360px){.zby{font-size:13px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.zbm::before,.zbm .aif,.zba i{animation:none}}
+.zpv{max-width:760px;margin:0 auto;padding:34px 0 40px}.zpv h1{margin:0 0 26px;font-size:30px;line-height:1.3;text-align:center;letter-spacing:-.02em}.zpvg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.zpvo{display:flex;flex-direction:column;align-items:center;gap:18px;padding:38px 20px 32px;border:1px solid var(--line);border-radius:24px;background:#FFFDF8;color:var(--ink);font:inherit;text-align:center;cursor:pointer;box-shadow:none;transition:background .2s}.zpvo:hover:not(:disabled){background:#FBF5EA}.zpvo:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.zpvo img{width:104px;height:104px;object-fit:contain}.zpvo b{display:block;font-size:23px;line-height:1.3}.zpvo small{display:block;margin-top:5px;font-size:16px;line-height:1.45;color:var(--sub);word-break:keep-all;text-wrap:balance}.zpvo:disabled{cursor:default}.zpvo:disabled img{opacity:.4;filter:grayscale(.6)}
+@media (max-width:760px){.zpv{padding:14px 0 30px}.zpv h1{font-size:25px;margin-bottom:18px}.zpvg{grid-template-columns:1fr;gap:12px}.zpvo{flex-direction:row;gap:18px;padding:22px 20px;text-align:left}.zpvo img{width:76px;height:76px}.zpvo b{font-size:20px}.zpvo small{font-size:15px;text-wrap:pretty}}
 .htdone{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--gold)}
 .htlv{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mute)}.htli{width:18px;height:18px}
 /* 내 앱 정원: 앱 캠프의 레벨 풍경(art/me-garden) + 땅에 심긴 지금 식물 */
@@ -2882,7 +2884,7 @@ function contLesson(){
 function endOf(l){var m=mine().filter(function(p){return p.level===l;});return m.length?m[0].ends_at:null;}
 
 /* ---------- views ---------- */
-var NAV=[['home','home'],['lessons','study'],['ai','aiNav'],['help','help']]; /* 2026-12-24 율미 결정: AI 코치 → AI 학습 플래너. 결제 관리는 메뉴에서 빼고 왼쪽 계정 칸의 창으로 */ /* 2026-12-23 율미 결정: AI → AI 코치, 결제 → 결제 관리, 앱은 메뉴에서 빼고 AI 코치 · 강의실 앱 창 · 계정 칸에서 */
+var NAV=[['home','home'],['lessons','study'],['ai','aiNav'],['print','print'],['help','help']]; /* 2026-12-27 21:16 율미: 인쇄하기를 내 수업에서 빼서 질문하기 위에 따로 */ /* 2026-12-24 율미 결정: AI 코치 → AI 학습 플래너. 결제 관리는 메뉴에서 빼고 왼쪽 계정 칸의 창으로 */ /* 2026-12-23 율미 결정: AI → AI 코치, 결제 → 결제 관리, 앱은 메뉴에서 빼고 AI 코치 · 강의실 앱 창 · 계정 칸에서 */
 function lvRing(lv,mob){
   var c=lvCount(lv),w=c[1]?Math.round(c[0]/c[1]*100):0,end=endOf(lv),ls=lessonsOf(lv),m=mine();
   var sec=ls.reduce(function(a,x){return a+(x.seconds||0);},0),last=ls.reduce(function(a,x){return x.seen_at&&(!a||x.seen_at>a)?x.seen_at:a;},null);
@@ -3540,7 +3542,7 @@ function needOnboard(){return S&&S.ai&&!S.ai.picked&&isPaid();}
 function saveAI(id,cb){rpc('web_set_ai',{p_ai:id}).then(function(r){if(r&&r.ok===false){toast(t('aiShop',{n:aiOf(id).price}));return;}if(r&&r.ai){S.ai={ai:r.ai,owned:r.owned,picked:r.picked};}cb&&cb();}).catch(function(){toast(t('netErr'));});}
 function savePlan(p,cb){rpc('web_plan_set',{p:p}).then(function(r){if(r)S.plan=r;cb&&cb();}).catch(function(){toast(t('netErr'));});}
 
-var RAILI={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',home:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',lessons:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',ai:'<path d="M12 4l1.8 4.6L18.5 10l-4.7 1.6L12 16l-1.8-4.4L5.5 10l4.7-1.4z"/><path d="M18 16l.7 1.6 1.6.6-1.6.6L18 20.4l-.7-1.6-1.6-.6 1.6-.6z"/>',billing:'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 14.5h4"/>',help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 16.6v.1"/>'};
+var RAILI={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',home:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',lessons:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',ai:'<path d="M12 4l1.8 4.6L18.5 10l-4.7 1.6L12 16l-1.8-4.4L5.5 10l4.7-1.4z"/><path d="M18 16l.7 1.6 1.6.6-1.6.6L18 20.4l-.7-1.6-1.6-.6 1.6-.6z"/>',billing:'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 14.5h4"/>',print:'<path d="M7 8.500V4h10v4.500"/><rect x="3.5" y="8.500" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2"/><path d="M12 16.6v.1"/>'};
 var RAILH=0;
 function railPath(W,H,cy){var k=W/2;if(cy==null)return 'M'+k+' 0A'+k+' '+k+' 0 0 1 '+W+' '+k+'V'+(H-k)+'A'+k+' '+k+' 0 0 1 0 '+(H-k)+'V'+k+'A'+k+' '+k+' 0 0 1 '+k+' 0Z';
   /* 파인 곳이 끝에 가까우면(질문하기) 아래 둥근 모서리를 줄이고, 더 가까우면 끝의 둥근 선과 바로 이어요 */
@@ -3753,7 +3755,7 @@ function delGo(){var ko=lang==='ko';BM.busy=1;bmDraw();
     BM.busy=0;BM.done=r&&r.mode==='reset'?(ko?'공부 기록을 처음으로 돌렸어요. 계정과 회원권은 그대로예요. 잠시 뒤 다시 로그인 화면으로 가요.':'Tu progreso volvió a cero. Tu cuenta y tu acceso siguen igual. En un momento vuelves al inicio.'):(ko?'계정을 지웠어요. 그동안 함께해 줘서 고마워요.':'Borramos tu cuenta. Gracias por estudiar con nosotros.');bmDraw();
     setTimeout(function(){if(!DEMO)logout();},3000);
   }).catch(function(){BM.busy=0;BM.del=0;BM.err=0;BM.done=ko?'지금은 처리하지 못했어요. 잠시 뒤 다시 해 주거나 질문하기로 알려 주세요.':'No se pudo hacer ahora. Intenta más tarde o escríbenos en Preguntas.';bmDraw();});}
-function navLbl(k){return k==='study'?lc('내 수업','Mi clase'):t(k);} /* 2026-12-24 율미: 메뉴 이름은 모두 Mi clase */
+function navLbl(k){return k==='study'?lc('내 수업','Mi clase'):k==='print'?lc('인쇄하기','Imprimir'):t(k);} /* 2026-12-24 율미: 메뉴 이름은 모두 Mi clase */
 function shell(route,inner){
   var lv=curLevel(),end=endOf(lv),m=mine();
   var nav=NAV.map(function(n){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons');return '<a class="nv'+(on?' on':'')+'" href="#/'+n[0]+'"'+(on?' aria-current="page"':'')+'><span class="nvi" aria-hidden="true">'+railSvg(n[0])+'</span>'+navLbl(n[1])+'</a>';}).join('');
@@ -3892,14 +3894,16 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* 오늘 할 일 목록(홈 카드와 AI 멘트가 같은 값을 써요) */
 function homeIt(){var DG=dGoal(),wm=Math.floor(daySec(todayISO())/60),L=contLesson(),ST=stNow(),LT=!!(DG&&DG.light),PV=LT?(stPrev(L)||L):ST===0?stPrev(L):null,pn=pgToday().length-(PV?pgOf(PV.id):0),lv=curLevel(),c=lvCount(lv),end=endOf(lv),A=appToday(),G=gardenState(),td=todayISO();
   var r=L&&L.duration?Math.max(1,Math.round((L.duration-(L.seconds||0))/60)):(L&&L.minutes)||15,mm=L&&L.seconds>0?Math.floor(L.seconds/60):0;
-  var it=[];if(PV&&PV.id)it.push({k:'r',ok:pgOf(PV.id)>0,t:lc('복습 · '+PV.no+'강 교재 1쪽 다시 보기','Repaso: 1 pág. de la clase '+PV.no),h:'#/lesson/'+PV.id});
+  var it=[];if(PV&&PV.id&&PV.pdf)it.push({k:'r',ok:pgOf(PV.id)>0,t:lc('복습 · '+PV.no+'강 교재 1쪽 다시 보기','Repaso: 1 pág. de la clase '+PV.no),h:'#/lesson/'+PV.id});
   /* 2026-12-25 율미: 영상이 아직 없으면 '이어 보기'를 시키지 않고 교재부터 */
   if(L&&L.video&&DG&&DG.v)it.push({k:'v',ok:wm>=DG.v,t:lc(L.no+'강 강의 '+DG.v+'분','Clase '+L.no+': '+DG.v+' min')+(wm&&wm<DG.v?lc(' · 오늘 '+wm+'분',' · hoy '+wm+' min'):''),h:'#/lesson/'+L.id});
   else if(L&&L.video&&!DG)it.push({k:'v',ok:daySec(td)>0,t:L.done?lc(L.no+'강 다시 보기','Repasar la clase '+L.no):mm?lc(L.no+'강 '+mm+'분부터 이어 보기 · '+r+'분','Clase '+L.no+': seguir desde el min '+mm+' · '+r+' min'):lc(L.no+'강 보기 · '+r+'분','Ver la clase '+L.no+' · '+r+' min'),h:'#/lesson/'+L.id});
-  if(L&&DG&&DG.b)it.push({k:'b',ok:pn>=DG.b,t:lc(L.no+'강 교재 '+DG.b+'쪽','Material de la clase '+L.no+': '+dgTxt('b',DG.b))+(pn&&pn<DG.b?lc(' · 오늘 '+pn+'쪽',' · hoy '+pn):''),h:'#/lesson/'+L.id});
-  else if(L&&!DG)it.push({k:'b',ok:bkSeen(),t:lc(L.no+'강 교재 펼치기 · 10분','Abrir el material de la clase '+L.no+' · 10 min'),h:'#/lesson/'+L.id});
+  /* 21:16: 교재 파일이 아직 없는 강(새싹 · 꽃잎)은 할 일로 시키지 않음 */
+  if(L&&L.pdf&&DG&&DG.b)it.push({k:'b',ok:pn>=DG.b,t:lc(L.no+'강 교재 '+DG.b+'쪽','Material de la clase '+L.no+': '+dgTxt('b',DG.b))+(pn&&pn<DG.b?lc(' · 오늘 '+pn+'쪽',' · hoy '+pn):''),h:'#/lesson/'+L.id});
+  else if(L&&L.pdf&&!DG)it.push({k:'b',ok:bkSeen(),t:lc(L.no+'강 교재 펼치기 · 10분','Abrir el material de la clase '+L.no+' · 10 min'),h:'#/lesson/'+L.id});
   if(!DG||DG.a||(G&&G.need&&!LT))it.push({k:'a',ok:!!(A&&A.it&&A.it.length&&A.done),t:G&&G.need&&!LT?lc('앱에서 식물에 물 주기','Regar tu planta en la app'):DG?lc('앱 '+dgTxt('a',dgAppN()),'App: '+dgTxt('a',dgAppN())):lc('앱에서 오늘 미션 하기 · 10분','Hacer la misión de hoy en la app · 10 min'),h:'#/app'});
-  var vw=L&&!L.video&&DG&&DG.v?'<p class="htw">'+lc('강의 '+DG.v+'분은 '+L.no+'강 영상이 올라오면 시작해요','Tu clase ('+DG.v+' min) empieza cuando llegue el video')+'</p>':'';
+  if(!it.length)it.push({k:'a',ok:!!(A&&A.it&&A.it.length&&A.done),t:lc('앱에서 오늘 미션 하기','Hacer la misión de hoy en la app'),h:'#/app'});
+  var vw=L&&!L.done&&(!L.video||!L.pdf)?'<p class="htw">'+(!L.pdf&&!L.video?lc(L.no+'강 강의와 교재는 올라오면 여기에 나와요','La clase '+L.no+' y su material aparecerán aquí'):!L.pdf?lc(L.no+'강 교재는 올라오면 여기에 나와요','El material de la clase '+L.no+' aparecerá aquí'):lc(L.no+'강 강의는 올라오면 여기에 나와요','La clase '+L.no+' en video aparecerá aquí'))+'</p>':'';
   return {it:it,vw:vw,LT:LT,pn:pn,L:L,G:G,c:c,end:end,lv:lv};}
 /* 2026-12-26 율미: 단어 비(내 식물 지키기). 화면은 /_me/rain/, 식물은 난이도마다 정해져 있음(12/27 율미: 학생 식물 · 별명 안 씀), 순위는 rain_board · rain_start · rain_finish */
 var RN={b:null,ld:0};
@@ -3926,10 +3930,12 @@ var HBT={ai_star:[['왔네요!','지금까지 {N}강 중 {d}강을 마쳤어요'
   ['Nos vemos otra vez','Ya brillan {d} de {N} clases','Toca encender la primera de {N} clases','Sigues el camino de tu meta','Brillas antes de lo previsto','Repartí lo que falta en {r} días','Sigamos, estrella a estrella','Todas brillan. Ahora, a repasar con calma','Por eso, hoy basta con esto']],
  ai_ink:[['오셨소','{N}강 중 {d}강을 익히셨소','{N}강 중 첫 장을 펼칠 차례요','뜻한 대로 잘 가고 있소','뜻한 것보다 앞서 가고 있소','남은 {r}일에 맞춰 다시 나누었소','한 획씩 이어 가면 되오','다 익히셨소. 이제 다질 때요','그러니 오늘은 이만큼이오'],
   ['Le doy la bienvenida','Ha completado {d} de {N} clases','Toca abrir la primera de {N} clases','Avanza tal como se propuso','Va por delante de su meta','He repartido lo que falta en {r} días','Sigamos, trazo a trazo','Ya lo vio todo. Ahora, a afianzarlo','Por ello, hoy basta con esto']]},HBL=7600;
+var HBX={ai_star:{9:['오늘부터 하나씩 시작해요','Empezamos hoy, paso a paso'],10:['{N}강을 모두 마쳤어요!','¡Terminaste las {N} clases!']},ai_bubble:{9:['오늘부터 하나씩 띄워 보자!','¡Empezamos hoy, burbuja a burbuja!'],10:['우와, {N}강을 다 했어!','¡Guau, hiciste las {N} clases!']},ai_firefly:{9:['오늘부터 별 하나씩 켜요','Desde hoy, estrella a estrella'],10:['{N}강이 모두 빛나고 있어요','Ya brillan las {N} clases']},ai_ink:{9:['오늘부터 한 획씩 시작하시오','Empecemos hoy, trazo a trazo'],10:['{N}강을 모두 익히셨소','Ha completado las {N} clases']}};
+/* st 9 첫 사흘 · 10 진도 줄: 다 마침 */
 /* 지금까지와 목표: st 3 목표대로 · 4 앞섬 · 5 남은 날에 다시 나눔 · 6 하나씩 · 7 다 배움 */
 function hbGo(H){var lv=H.lv,ls=lessonsOf(lv),N=ls.length,d=H.c[0],D=mDay(),L=H.L,st=6,r=D?Math.max(1,D.T-D.n+1):0;
   var now=d+(L&&!L.done&&L.video&&L.duration?Math.min(.95,(L.seconds||0)/L.duration):0),ln=(MLEARN[lv]||MLEARN.SS)[mSt()],ex=D?Math.min(1,(D.n-1)/ln)*N:0;
-  if(N&&d>=N)st=7;else if(D&&now>=ex+.6)st=4;else if(D&&now>=ex-.6)st=3;else if(D&&L&&L.video&&!DGL)st=5;
+  if(N&&d>=N)st=7;else if(D&&!d&&D.n<=3)st=9;else if(D&&now>=ex+.6)st=4;else if(D&&now>=ex-.6)st=3;else if(D&&L&&L.video&&!DGL)st=5;
   return {N:N,d:d,D:D,st:st,r:r};}
 function hbBar(g,big){var s='';for(var i=0;i<g.N;i++)s+='<i class="'+(i<g.d?'on':i===g.d?'nw':'')+'" style="--j:'+i+'"></i>';
   return '<div class="zbd'+(big?' big':'')+'" role="img" aria-label="'+g.N+lc('강 중 ',' clases: ')+g.d+lc('강 마침',' hechas')+'"><span class="zbr">'+s+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4.500c5-3 7 2.500 13 0v9c-6 2.500-8-3-13 0"/></svg></span><span class="zby"><span>'+(big?'':esc(lvName(curLevel()))+' '+g.d+' / '+g.N+lc('강','')+(g.D?' · ':''))+(g.D?lc(g.D.T+'일 중 '+g.D.n+'일째',(big?'Día ':'día ')+g.D.n+' de '+g.D.T):big?g.d+' / '+g.N:'')+'</span>'+(g.D?'<span>'+lc('목표 '+fmtShort(g.D.end),'Meta: '+fmtShort(g.D.end))+'</span>':'')+'</span></div>';}
@@ -3939,15 +3945,18 @@ function hbWave(){var s='',P=[[34,4,0,3.4,3.4],[24,6,1.4,2.8,2.7],[15,8,2.6,2.2,
 function hbPic(x,H){var ob=x.k==='a'?(H.G&&H.G.need&&!H.LT?'bf-can':'bf-basket'):x.k==='r'?'bf-note':x.k==='b'?'bf-book':'';
   return ob?'<img class="zbo" src="'+IMG+ob+'.webp" alt="">':'<span class="zbo zbv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></span>';}
 function hbWords(s,t){return s.split(' ').map(function(w,i){return '<span class="zbx" style="--d:'+(t+i*.13).toFixed(2)+'s">'+esc(w)+'</span>';}).join(' ');}
-function homeMis2(){var a=myAI(),M=[];try{M=YLAIM.msgs();}catch(e){}var m=M[0]||{l1:'',l2:''},H=homeIt(),it=H.it,T=(HBT[a.id]||HBT.ai_star)[lang==='ko'?0:1],g=hbGo(H),tx=function(k){return T[k].replace('{N}',g.N).replace('{d}',g.d).replace('{r}',g.r);},end=H.end,c=H.c,td=todayISO(),n=it.filter(function(x){return x.ok;}).length,all=it.length>0&&n===it.length,mt=moTodo(it);
+function homeMis2(){var a=myAI(),M=[];try{M=YLAIM.msgs();}catch(e){}var m=M[0]||{l1:'',l2:''},H=homeIt(),it=H.it,T=(HBT[a.id]||HBT.ai_star)[lang==='ko'?0:1],g=hbGo(H),tx=function(k){return (T[k]||HBX[a.id][k][lang==='ko'?0:1]).replace('{N}',g.N).replace('{d}',g.d).replace('{r}',g.r);},end=H.end,c=H.c,td=todayISO(),n=it.filter(function(x){return x.ok;}).length,all=it.length>0&&n===it.length,mt=moTodo(it);
   var pre=!(typeof TSAVED!=='undefined'&&TSAVED.y<.35)?m.l1||'':'',how=tx(g.st),hd=all?m.l2||m.l1:tx(8);
   /* 하루 한 번: 아직 못 봤으면 wait(보이면 시작), 도는 중에 다시 그려지면 이어서 */
   var el=MO.hb?Date.now()-MO.hb:0,st=axReduce()||!dcToday()?'':MO.hb&&el<HBL?'live':moLs('yl-hb')!==td?'live wait':'';if(st==='live wait')MO.hb=0;
   var note=H.LT?lc('오늘은 이만큼이면 충분해요','Hoy con esto basta')+(end&&daysTo(end)<=1?'':moLs('yl-more')===td||(function(){try{return localStorage.getItem('yl-more')===td;}catch(e){return false;}})()?'. '+lc('내일부터 '+(DGL?'하루 ':'')+dgAll(DGL||dgRec())+'예요','Desde mañana, al día: '+dgAll(DGL||dgRec())):lc('. 내일부터 남은 날에 맞춰 이어 가요','. Mañana repartimos lo que falta')):H.vw?H.vw.replace(/<[^>]+>/g,''):'';
   return '<section class="hcard hmis2 hbr '+st+'" id="hbr" data-ai="'+a.id+'"'+(st==='live'?' style="--t:-'+el+'ms"':'')+'><div class="zba" aria-hidden="true"><i></i><i></i><i></i></div>'+(st?hbWave():'')+'<div class="zbh"><a class="zbb" href="#/ai" aria-label="'+lc('AI 학습 플래너','Planificador IA')+'"><span class="zbm">'+aiFace(a)+'</span></a><div class="zbt"><small>'+esc(how)+'</small><b>'+(st?hbWords(hd,5.6):esc(hd))+'</b></div></div>'+
-    (st?'<div class="zbi" aria-hidden="true"><p class="p1"><b>'+hbWords(hbHi(a.id),.4)+'</b>'+(pre?'<span>'+esc(pre)+'</span>':'')+'</p><div class="p2"><b>'+hbWords(tx(g.d?1:2),2.1)+'</b>'+hbBar(g,1)+'<p>'+hbWords(how,3.7)+'</p></div></div>':'')+
-    '<div class="zbg" data-n="'+Math.min(4,it.length)+'"'+(mt.lv?' style="'+mt.lv+'"':'')+'>'+it.map(function(x,i){return '<a class="zbc'+(x.ok?' ok':'')+(x.nw?' '+x.nw:'')+'" href="'+x.h+'" style="--i:'+i+'">'+hbPic(x,H)+'<span class="zbn">'+esc(x.t)+'</span>'+(x.ok?'<span class="zbk" role="img" aria-label="'+lc('다 했어요','Hecho')+'"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.200 4.200L19 7"/></svg></span>':'')+'</a>';}).join('')+'</div>'+
+    (st?'<div class="zbi" aria-hidden="true"><p class="p1"><b>'+hbWords(hbHi(a.id),.4)+'</b>'+(pre?'<span>'+esc(pre)+'</span>':'')+'</p><div class="p2"><b>'+hbWords(tx(!g.d?2:g.d>=g.N?10:1),2.1)+'</b>'+hbBar(g,1)+'<p>'+hbWords(how,3.7)+'</p></div></div>':'')+
+    '<div class="zbg" data-n="'+Math.min(4,it.length)+'"'+(mt.lv?' style="'+mt.lv+'"':'')+'>'+it.map(function(x,i){return '<a class="zbc'+(x.ok?' ok':'')+(x.nw?' '+x.nw:'')+'" href="'+x.h+'" data-zgo="'+x.k+'" style="--i:'+i+'">'+hbPic(x,H)+'<span class="zbn">'+esc(x.t)+'</span>'+(x.ok?'<span class="zbk" role="img" aria-label="'+lc('다 했어요','Hecho')+'"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.200 4.200L19 7"/></svg></span>':'')+'</a>';}).join('')+'</div>'+
     (note?'<p class="zbz">'+esc(note)+'</p>':'')+hbBar(g)+tgCard()+'</section>';}
+/* 21:10 율미: 누르면 바로 이동. 강의 · 교재 · 복습은 내 수업에 멈추지 않고 그 영상 · 교재를 바로 엶(내 수업의 같은 버튼을 대신 누름) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.zbc[data-zgo]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||a.dataset.zgo==='a')return;
+  var k=a.dataset.zgo,h=a.getAttribute('href'),n=0;(function f(){if(location.hash!==h&&n>3)return;var go=document.querySelector('.nt2go'),b=location.hash===h&&go?k==='v'?(go.matches('[data-dfull]:not([data-ntw])')?go:null):(go.matches('[data-dfull]')?go:null):null;if(b){var had=b.dataset.ntw;if(k!=='v')b.dataset.ntw='b';b.click();if(k!=='v'&&!had)delete b.dataset.ntw;return;}if(n++<20)setTimeout(f,60);})();});
 function hbRun(e){if(!e||!e.classList.contains('wait'))return;MO.hb=Date.now();moLs('yl-hb',todayISO());e.classList.remove('wait');clearTimeout(MO.hbT);MO.hbT=setTimeout(hbEnd,HBL);}
 function hbEnd(){clearTimeout(MO.hbT);MO.hb=1;var e=document.getElementById('hbr');if(e&&e.classList.contains('live')&&!e.classList.contains('wait')){e.classList.remove('live');e.classList.add('calm');}}
 function hbSee(){if(MO.hbo)MO.hbo.disconnect();var e=document.getElementById('hbr');if(!e||!e.classList.contains('wait'))return;
@@ -4082,8 +4091,8 @@ function vRoom(id){
     '<div class="desk'+(dkMob()?' mob'+(window.innerWidth>window.innerHeight?' land':'')+(DK.mv?' vmini':''):'')+'" id="desk">'+
     order.map(function(k){var tl=dkName(k);
       return '<section class="dwin'+(dkMob()&&(k==='v'||k===(DK.mt||'b'))?' mshow':'')+'" data-k="'+k+'" aria-label="'+esc(tl)+'"><div class="dtb"><span class="dots"><i></i><i></i><i></i></span><b>'+esc(tl)+'</b>'+(k==='v'?'<span class="dti" id="dtiV">'+dtiV(L.seconds||0,L.duration||0)+'</span><i class="dtp" id="dtpV" style="width:'+(L.duration?Math.min(100,Math.round((L.done?L.duration:(L.seconds||0))/L.duration*100)):0)+'%"></i>':k==='b'?'<span class="dti" id="dtiB">'+(BOOK[L.id]?lc(BOOK[L.id]+'쪽',BOOK[L.id]+' págs.'):'')+'</span>':'')+(k==='v'||k==='b'||k==='w'?'<button class="dfs" data-dfs="'+k+'" title="'+(ko?'이 창 크게':'Agrandar')+'" aria-label="'+(ko?'이 창 크게':'Agrandar')+'">'+DKI.fs+'</button>':'')+'<button data-dx="'+k+'">'+(ko?'닫기':'Cerrar')+'</button></div><div class="dbd">'+wins[k]+'</div></section>';}).join('')+
-    '<div class="mtabs" role="tablist">'+['b','w','a'].map(function(k){if(k==='w')return '<button data-pr="1">'+DKI.w+dkName(k)+'</button>';return '<button role="tab" data-mt="'+k+'"'+(k===(DK.mt||'b')?' class="on" aria-selected="true"':'')+'>'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
-      '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock"><div class="dkco">'+rmAI(L)+'</div><span class="sep sep0"></span>'+['v','b','w','a'].map(function(k){if(k==='w')return '<button data-pr="1"><span class="dki">'+img('dk-p','','')+'</span>'+dkName(k)+'</button>';return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
+    '<div class="mtabs" role="tablist">'+['b','a'].map(function(k){return '<button role="tab" data-mt="'+k+'"'+(k===(DK.mt||'b')?' class="on" aria-selected="true"':'')+'>'+DKI[k]+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
+      '<button class="mvb mvb1" data-mv></button><button class="mvb" data-mfs aria-label="'+(ko?'크게':'Ampliar')+'">'+DKI.fs+'<span>'+(ko?'크게':'Ampliar')+'</span></button></div>'+    '<div class="dock" id="dock"><div class="dkco">'+rmAI(L)+'</div><span class="sep sep0"></span>'+['v','b','a'].map(function(k){return '<button data-dw="'+k+'"><span class="dki">'+img('dk-'+k,'','')+'</span>'+(k==='q'?(ko?'질문':'Preguntar'):dkName(k))+'</button>';}).join('')+
       '</div></div>'+
     '<div class="rai-mob">'+rmAI(L)+'</div>'+'';
   setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);segFromLink(L);mountBook(L);},0);
@@ -4109,7 +4118,7 @@ function ntHow(L,k){var paid=isPaid(),mob=dkMob(),go=function(t){return '<button
     a=L.video?go(lc('강의 보기','Ver la clase')):'<small>'+lc('이 강의 영상은 곧 올라와요','El video de esta clase llega pronto')+'</small>';}
   else if(k==='b'){h=lc('영상을 보면서 같이 풀어요','Resuélvelo mientras ves el video');
     p=[lc('강의에 나온 내용이 순서대로 들어 있어요.','Sigue el mismo orden que la clase.'),paid?lc('교재 아래 ‘보기 · 받기 · 인쇄’를 누르면 파일로 받을 수 있어요.','Toca “Ver · Descargar · Imprimir” debajo del material para guardar el archivo.'):lc('레벨을 열기 전에는 앞부분을 맛볼 수 있어요.','Antes de abrir un nivel puedes ver una muestra.')];
-    a=go(lc('교재 펼치기','Abrir el material'));}
+    a=L.pdf?go(lc('교재 펼치기','Abrir el material')):'<small>'+lc('이 강 교재는 곧 올라와요','El material de esta clase llega pronto')+'</small>';}
   else if(k==='w'){h=lc('종이에 직접 써 보고 싶을 때','Para practicar a mano');
     p=[lc('교재는 필요한 쪽만 골라서 뽑아요.','Del material, imprime solo las páginas que quieras.'),lc('단어장은 따라 쓰기 노트 · 그림 카드 · 시험지로 뽑아요.','El vocabulario sale como cuaderno, tarjetas o prueba.')];
     a=go(lc('들어가서 인쇄하기','Entrar e imprimir'));}
@@ -4136,13 +4145,13 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
   var lv=esc(lvName(L.level)+' · '+t('lessonN',{n:L.no})+(n?' / '+n:''));
   var sub=!L.open?lc('아직 열리지 않은 강이에요','Esta clase aún no está abierta'):!vid?lc(pg?'오늘은 교재 '+pg+'부터 시작해요':'오늘은 교재부터 시작해요','Hoy empezamos por el material'+(pg?' ('+pg+')':'')):L.done?lc('다 들었어요 · 다시 볼 수 있어요','Ya la viste · puedes volver a verla'):q?lc(mn+'분부터 이어 보기 · '+q+'% 봤어요','Sigue desde el minuto '+mn+' · '+q+'% visto'):lc('처음부터 · '+lmin(L)+'분','Desde el inicio · '+lmin(L)+' min');
   var lab=!L.open?lc('레벨 열기','Desbloquear'):!vid?lc('교재부터 보기','Abrir el material'):L.done?lc('다시 보기','Volver a ver'):q?lc('이어 보기','Seguir viendo'):lc('처음부터 보기','Empezar');
-  var go=L.open?'<button class="nt2go'+(vid?'':' alt')+'" data-dfull'+(vid?'':' data-ntw="b"')+'><i aria-hidden="true"></i>'+lab+'</button>':'<a class="nt2go lock" href="#/billing">'+LOCKI+lab+'</a>';
+  var go=L.open&&!vid&&!L.pdf?'':L.open?'<button class="nt2go'+(vid?'':' alt')+'" data-dfull'+(vid?'':' data-ntw="b"')+'><i aria-hidden="true"></i>'+lab+'</button>':'<a class="nt2go lock" href="#/billing">'+LOCKI+lab+'</a>';
   var bar=vid&&q&&!L.done?'<span class="nt2bar"><i style="width:'+q+'%"></i></span>':'';
   var pic='<span class="nt2pic">'+img('hero-'+L.level+'-'+L.no,'','')+(L.open&&vid?'<span class="nt2pl" aria-hidden="true"></span>':'')+(!vid&&L.open?'<span class="nt2soon">'+lc('영상 준비 중','Video en camino')+'</span>':'')+'</span>';
-  pic=L.open?'<button class="nt2pb" data-dfull'+(vid?'':' data-ntw="b"')+' aria-label="'+esc(lab)+'">'+pic+'</button>':'<a class="nt2pb" href="#/billing">'+pic+'</a>';
+  pic=L.open&&!vid&&!L.pdf?'<span class="nt2pb">'+pic+'</span>':L.open?'<button class="nt2pb" data-dfull'+(vid?'':' data-ntw="b"')+' aria-label="'+esc(lab)+'">'+pic+'</button>':'<a class="nt2pb" href="#/billing">'+pic+'</a>';
   var tile=function(k,lab,sm,act,cls){return '<button class="ntt'+(cls||'')+'" '+act+'><span class="nti">'+img(k==='w'?'dk-p':'dk-'+k,'','')+'</span>'+esc(lab)+(sm?'<small>'+esc(sm)+'</small>':'')+'</button>';};
   var tiles=L.open?tile('v',dkName('v'),!vid?lc('곧 올라와요','Muy pronto'):L.done||!(L.seconds>0)?(lmin(L)?lc(lmin(L)+'분',lmin(L)+' min'):''):lc(rem+'분 남음','Quedan '+rem+' min'),'data-nti="v" aria-expanded="false"',' nt2v'+(vid?'':' off'))+
-      tile('b',dkName('b'),pg?String(pg):'','data-nti="b" aria-expanded="false"')+tile('w',dkName('w'),lc('교재 · 단어','Material · palabras'),'data-nti="w" aria-expanded="false"'):'';
+      tile('b',dkName('b'),!L.pdf?lc('곧 올라와요','Muy pronto'):pg?String(pg):'','data-nti="b" aria-expanded="false"',L.pdf?'':' off'):'';
   tiles+='<button class="ntt" data-appg="'+esc(L.id)+'" aria-expanded="false"><span class="nti">'+img('dk-a','','')+'</span>'+(ko?'앱':'App')+'<small>'+(isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'))+'</small></button>';
   var ai='';try{var r=rmAIMsg(L);if(L.open)ai='<a class="nt2say" href="#/ai">'+aiFace(myAI(),'ntaif')+'<span>'+esc(r.m)+'</span></a>';}catch(x){}
   return '<section class="ntab nt2s" aria-label="'+lc('오늘 수업','Clase de hoy')+'"><div class="nt2bg '+(/^(LH|SS|GE)$/.test(L.level)?L.level:'LH')+'" aria-hidden="true"></div><div class="nt2">'+
@@ -5391,7 +5400,7 @@ function chAns(k){
    appvid:['강의와 교재는 여기 학생 공간에서, 매일 연습은 앱에서 해요.','Las clases y el material están aquí; la práctica diaria, en la app.'],
    video:(m.length?['와이파이를 확인하고 새로고침해 봐요. 그래도 안 되면 크롬이나 사파리 최신 버전으로 열어 주세요.','Revisa tu wifi y recarga. Si sigue igual, abre en Chrome o Safari actualizados.']
      :['지금은 열린 레벨이 없어서 무료 1강만 볼 수 있어요.','Ahora solo puedes ver la clase 1 gratis, porque no tienes un nivel abierto.']),
-   pdf:['‘내 수업’에서 강의에 들어가면 ‘교재’ 창이 열려요. 인쇄는 ‘인쇄하기’를 눌러요.','En “Mi clase”, entra a la clase y se abre la ventana “Material”. Para imprimir, toca “Imprimir”.'],
+   pdf:['‘내 수업’에서 강의에 들어가면 ‘교재’ 창이 열려요. 인쇄는 왼쪽 메뉴 ‘인쇄하기’에서 해요.','En “Mi clase”, entra a la clase y se abre la ventana “Material”. Para imprimir, ve a “Imprimir” en el menú.'],
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],
    cert:['레벨 시험에 합격하면 학생 공간에 수료증이 생겨요.','Al aprobar el examen, tu certificado aparece en tu espacio.'],
    acct:['결제와 기록은 계정마다 따로예요. 로그아웃하고 결제한 계정으로 다시 들어와 주세요.','Los pagos y el progreso van por cuenta. Cierra sesión y entra con la cuenta con la que pagaste.'],
@@ -5513,6 +5522,14 @@ function chPick(k){
   if(!red)setTimeout(function(){if(CH.sel!==k)return;CH.typing=0;if(location.hash.indexOf('help')>=0){route();chSee();}},650);
 }
 function chSee(){setTimeout(function(){var q=document.querySelectorAll('.chz .bq');var a=q[q.length-1];if(!a)return;var r=a.getBoundingClientRect(),bar=document.querySelector('.rail'),off=bar&&bar.offsetWidth?bar.getBoundingClientRect().bottom+12:20;if(r.top>innerHeight*.5||r.top<off){var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:scrollY+r.top-off,behavior:red?'auto':'smooth'});}},40);}
+/* 인쇄하기 화면: 교재 / 단어장을 고르면 지금까지 쓰던 인쇄 창이 열림 */
+function vPrint(){var paid=isPaid(),P=(S.lessons||[]).filter(function(L){return L.open&&L.pdf;}),c=contLesson(),L=P.filter(function(x){return c&&x.id===c.id;})[0]||P[0],lv=curLevel(),own=!paid||P.some(function(x){return x.level===lv;});
+  var one=function(k,ic,tt,dd,off){return '<button class="zpvo" data-pv="'+k+'"'+(off?' disabled':'')+'>'+img(ic,'','')+'<span><b>'+tt+'</b><small>'+dd+'</small></span></button>';};
+  return shell('print','<section class="zpv"><h1>'+lc('무엇을 인쇄할까요?','¿Qué quieres imprimir?')+'</h1><div class="zpvg">'+
+    one('bk','dk-b',lc('교재','Material'),L&&own?lc('원하는 강과 쪽만 골라요','Elige las clases y páginas'):lc(lvName(lv)+' 교재는 만들고 있어요','El material de '+lvName(lv)+' está en camino'),!L||!own)+
+    one('wd','dk-w',lc('단어장','Vocabulario'),paid?lc('따라 쓰기 노트 · 그림 카드 · 시험지','Cuaderno, tarjetas o prueba'):lc('레벨을 시작하면 만들 수 있어요','Disponible con un nivel'))+'</div></section>');}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pv]');if(!b||b.disabled)return;var k=b.dataset.pv;
+  if(k==='bk'){var P=(S.lessons||[]).filter(function(L){return L.open&&L.pdf;}),c=contLesson(),L=P.filter(function(x){return c&&x.id===c.id;})[0]||P[0];if(!L)return;PR.sel={};PR.sel[L.id]=1;PR.lv=L.level;BD.id=L.id;}prOpen(k);});
 function vHelp(){
   /* 2026-12-25 율미 결정(시안 3): 율미와 대화하는 느낌. 누르기만 해요(직접 쓰는 칸 없음). 답은 미리 써 둔 것만, 목록에 없으면 WhatsApp */
   var ko=lang==='ko',tp=CH.tp,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
@@ -5752,7 +5769,7 @@ function prWordBlock(){var ko=lang==='ko',lvs=prLvs();if(!isPaid())return '<p cl
   var c=PR.wlv,G=WB.d[c]||[],n=prWords().length;
   var h=(lvs.length>1?'<div class="wbgs prlv">'+lvs.map(function(l){return '<button class="chip'+(l===c?' on':'')+'" data-prv="'+l+'">'+lvIcon(l,'prci')+esc(lvName(l))+'</button>';}).join('')+'</div>':'');
   h+='<div class="wbgs">'+(WBSET[c]||[]).map(function(x,i){var on=prSetOn(c,i),k=x[2].reduce(function(a,gi){return a+((G[gi]||[])[5]||[]).length;},0);return '<button class="chip'+(on?' on':'')+'" data-prs="'+i+'" aria-pressed="'+on+'">'+esc(ko?x[0]:x[1])+' <small>'+k+'</small></button>';}).join('')+'</div>';
-  h+='<p class="prmo"><button class="lk" data-prm="1" aria-expanded="'+!!PR.more+'">'+(PR.more?lc('세부 주제 닫기','Ocultar temas'):lc('더보기 · 세부 주제로 고르기','Más · elegir por tema'))+' '+(PR.more?'‹':'›')+'</button>'+(n?'<span class="sm">'+lc(n+'단어',n+' palabras')+' · <button class="lk" data-prz="1">'+lc('모두 빼기','Quitar todo')+'</button></span>':'')+'</p>';
+  h+='<p class="zprm"><button class="lk" data-prm="1" aria-expanded="'+!!PR.more+'">'+(PR.more?lc('세부 주제 닫기','Ocultar temas'):lc('더보기 · 세부 주제로 고르기','Más · elegir por tema'))+' '+(PR.more?'‹':'›')+'</button>'+(n?'<span class="sm">'+lc(n+'단어',n+' palabras')+' · <button class="lk" data-prz="1">'+lc('모두 빼기','Quitar todo')+'</button></span>':'')+'</p>';
   if(PR.more)h+='<div class="wbgs prmg">'+G.map(function(g,gi){var on=!!PR.ws[c+':'+gi];return '<button class="chip'+(on?' on':'')+'" data-prg="'+gi+'" aria-pressed="'+on+'">'+esc(ko?g[2]:g[3])+' <small>'+g[5].length+'</small></button>';}).join('')+'</div>';
   return h;}
 function prCount(){var bk=0;prLs().forEach(function(L){if(L.pdf&&!PR.bo[L.id]){var n=prBkN(L);bk+=n?prRange(PR.bk[L.id],n).length:0;}});
@@ -5873,6 +5890,7 @@ function rmAIMsg(L){var ko=lang==='ko',q=pct(L),lv=L.level,ls=lessonsOf(lv),nx=l
   if(!L.open)return {m:lc(lvName(lv)+'을 시작하면 진도를 같이 챙겨 줄게요.','Cuando empieces '+lvName(lv)+', te acompaño con tu avance.'),a:'<a class="lk" href="#/billing">'+t('buy')+' →</a>'};
   if(lvDone(lv)&&EXK[lv]&&!luCert(lv)){m=lc('강의를 모두 들었어요! 이제 '+exName(EXK[lv].kind)+'만 남았어요.','¡Terminaste todas las clases! Solo falta el examen.');a='<a class="lk" href="'+(lv==='SS'?'#/up':'#/exam/'+EXK[lv].kind)+'">'+lc('보러 가기','Ir')+' →</a>';}
   else if(!L.done&&L.video){m=q?lc(L.no+'강을 '+q+'%까지 봤어요. 이어서 볼까요?','Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):lc('오늘은 '+L.no+'강부터 시작해요.','Hoy empezamos con la clase '+L.no+'.');}
+  else if(!L.done&&!L.pdf){m=lc(L.no+'강 강의와 교재는 곧 올라와요.','La clase '+L.no+' y su material llegan pronto.');}
   else if(!L.done){m=lc(L.no+'강 영상은 곧 올라와요. 먼저 교재를 풀어 볼까요?','El video de la clase '+L.no+' llega pronto. ¿Empezamos con el material?');}
   else if(nx){m=lc(L.no+'강을 다 봤어요! 다음은 '+nx.no+'강이에요.','¡Terminaste la clase '+L.no+'! Sigue la clase '+nx.no+'.');a='<a class="lk" href="#/lesson/'+nx.id+'">'+lc(nx.no+'강 보기',' Ver clase '+nx.no)+' →</a>';}
   else m=lc(L.no+'강을 다 봤어요!','¡Terminaste la clase '+L.no+'!');
@@ -6093,7 +6111,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   try{var nx0=sessionStorage.getItem('yl-next');if(nx0){sessionStorage.removeItem('yl-next');if(location.hash!==nx0&&!/^#\/(ready|billing)/.test(location.hash)){location.hash=nx0;return;}}}catch(e){}
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
   if(parts[0]==='lesson'&&/^p\d+$/.test(parts[2]||'')){if(SEGH!==h){SEGH=h;SEGQ={id:parts[1],no:+parts[2].slice(1)};}}else SEGH='';
-  var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,pick:vPick,help:vHelp,test:vTest,ai:vAI,more:vMore,admin:vAdmin,up:vUp,book:vUp,words:function(){setTimeout(function(){prOpen('wd');},0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
+  var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,pick:vPick,help:vHelp,test:vTest,ai:vAI,print:vPrint,more:vMore,admin:vAdmin,up:vUp,book:vUp,words:function(){setTimeout(function(){prOpen('wd');},0);return vRoom(BD.id);},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   try{var lvn=S&&mine().length?curLevel():'',tn=parts[0]!=='ai'?lvn:'';document.documentElement.setAttribute('data-tint',tn);document.documentElement.setAttribute('data-lvl',lvn);}catch(x){}
   /* 2026-12-25 율미: 처음 AI 고르기는 결제한 학생이 AI 학습 플래너에 처음 들어올 때만 (다른 화면은 막지 않아요) */
   var ov=onbView(parts[0]);
