@@ -427,9 +427,6 @@
       S.hush(); await S.heal(1.4, 3000); S.act('deer', 'joy'); await S.say('deer', '이번엔 내가 앞장설게!', '¡Esta vez voy yo primero!'); await climb(S, 'deer', 'tos');
     },
   };
-  /* 새싹 탐험은 사장님 확인 전 + 녹음 전이라 시험 앱에만. 확인되면 이 두 줄을 지움 */
-  let prod = false; try { prod = (W.HL || W.parent.HL).channel === 'prod'; } catch (e) {}
-  if (prod) Object.keys(BK).forEach((k) => { if (/^s/.test(BK[k])) delete BK[k]; });
-  const EP = Object.assign({}, SEED, prod ? {} : SPROUT);
+  const EP = Object.assign({}, SEED, SPROUT); /* 새싹 탐험도 학생용 앱에(2026-12-27 16:39 사장님 "시험판에만 있는 거 앱에 다 적용") */
   W.HLTrek = { open, BK, IDS: Object.keys(EP), has: (id) => !!EP[id] };
 })();

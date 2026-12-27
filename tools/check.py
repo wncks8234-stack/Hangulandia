@@ -98,7 +98,7 @@ for f, s in text.items():
         check_js(s, f)
 if channel == 'prod':
     need('hl-reset-ep' not in index and 'reset=1' not in index, 'prod: 시험용 초기화 코드가 남음')
-    need('demo.html' not in files and 'rain' not in files, 'prod: 시험용 파일이 남음')
+    need('demo.html' not in files, 'prod: 시험용 파일이 남음')
 with open(os.path.join(ROOT, 'src', 'config.json'), encoding='utf-8') as f:
     config = json.load(f)[channel]
 need(not config.get('authEnabled') or (config.get('supabaseUrl') and config.get('anonKey')), 'config.json: 로그인 주소나 키가 없음')

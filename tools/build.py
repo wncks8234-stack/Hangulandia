@@ -232,8 +232,8 @@ def main():
     # 앱 밖에서 여는 쪽
     for f in ['delete-account.html'] + (['demo.html'] if a.channel == 'test' else []):
         write(f, read(SRC, 'pages', f).replace('__HL_CFG__', json.dumps(config)))
-    if a.channel == 'test':  # 단어 비: 사장님 확인 전이라 시험 앱에만
-        subprocess.check_call([sys.executable, os.path.join(SRC, 'rain', 'build_rain.py'), '--app', OUT])
+    # 단어 비: 묶음 퀴즈
+    subprocess.check_call([sys.executable, os.path.join(SRC, 'rain', 'build_rain.py'), '--app', OUT])
 
     # 그림 묶음 · 소리 · 서비스 워커
     pack_version, pack_size = pack_images()
