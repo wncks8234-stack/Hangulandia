@@ -6,14 +6,15 @@
 const VID = /^[a-z0-9][a-z0-9-]{3,60}$/, TKT = /^[0-9a-f]{48}$/, FILE = /^(?:[a-z0-9_-]+\/)?[a-z0-9_.-]+$/i;
 const TYPES = { m3u8: 'application/vnd.apple.mpegurl', ts: 'video/mp2t', vtt: 'text/vtt; charset=utf-8', js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg' };
 const PARENTS = 'https://coreanayoolmi.com https://www.coreanayoolmi.com https://coreanayoolmi.pages.dev https://wncks8234-stack.github.io';
+const SB_URL = 'https://ycjnjjcmnxwsgclllzch.supabase.co', SB_KEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'; // 누구나 봐도 되는 공개 키
 const seen = new Map(); // 표 → { exp, ok } (이 기계 안에서만 잠깐 기억)
 
 async function ticketOk(env, t, vid) {
   if (!TKT.test(t) || !VID.test(vid)) return false;
   const k = t + '/' + vid, now = Date.now(), c = seen.get(k);
   if (c && c.until > now) return c.ok;
-  const r = await fetch(env.SB_URL + '/rest/v1/rpc/web_video_check', {
-    method: 'POST', headers: { apikey: env.SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_ticket: t, p_video: vid }) });
+  const r = await fetch((env.SB_URL || SB_URL) + '/rest/v1/rpc/web_video_check', {
+    method: 'POST', headers: { apikey: env.SB_KEY || SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_ticket: t, p_video: vid }) });
   if (!r.ok) throw new Error('check ' + r.status);
   const left = +(await r.json()) || 0; // 남은 초. 0이면 안 열림
   if (seen.size > 5000) seen.clear();
