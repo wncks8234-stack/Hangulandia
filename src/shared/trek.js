@@ -75,7 +75,7 @@
     return `<svg viewBox="0 0 80 120"><path d="M40 62V116" stroke="#5B3A24" stroke-width="9" stroke-linecap="round"/><path d="M40 62V115" stroke="${g}" stroke-width="4" stroke-linecap="round"/><path d="M40 100Q22 100 14 84Q34 82 40 100ZM40 96Q58 96 66 80Q46 78 40 96Z" fill="${g}" ${L}/>` + (open ? [0, 72, 144, 216, 288].map((a) => `<path d="M40 40C24 32 26 10 40 10C54 10 56 32 40 40Z" fill="${p}" ${L} transform="rotate(${a} 40 40)"/>`).join('') + `<circle cx="40" cy="40" r="8" fill="#FFD866" ${L}/>` : `<path d="M40 66C20 62 22 36 40 22C58 36 60 62 40 66Z" fill="${p}" ${L}/><path d="M40 66C34 54 34 40 40 24M40 66C46 54 46 40 40 24" fill="none" ${L}/><path d="M26 58Q40 74 54 58Q48 70 40 70Q32 70 26 58Z" fill="${g}" ${L}/>`) + '</svg>'; };
   const reeds = (dry) => '<div style="position:relative;height:0;padding-bottom:118%;filter:' + (dry ? 'sepia(1) saturate(1.9) hue-rotate(-10deg) brightness(1.02)' : 'saturate(1.35) brightness(1.12)') + '">' + [[-8, 52, 2], [22, 56, 3], [56, 52, 2], [4, 54, 0], [42, 58, 0]].map((q) => `<img src="${ART.grass}" alt="" style="position:absolute;left:${q[0]}%;bottom:${q[2] * 6}%;width:${q[1]}%;height:${74 + (q[0] % 5) * 4}%;object-fit:fill">`).join('') + '</div>';
 
-  function open(id, o) {
+  function open(id, o) { { const a = document.getElementById('hl-aip'); if (a) a.remove(); /* 미션 완료 카드가 이야기 첫 말을 가리지 않게 */ }
     if (D.getElementById('hl-trek')) return;
     const ko = o.ko, T = (a, b) => (ko ? a : b), back = W.__hlBack;
     const ch = +id[0], no = +id[2], sky = [0, 2, 3, 1, 4][ch];
