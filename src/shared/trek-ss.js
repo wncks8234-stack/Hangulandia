@@ -5,7 +5,7 @@
   const H = window.HLTrek; if (!H) return;
   const { K, climb, enter } = H;
   /* 한 문장 만들기: 말풍선 빈칸에 카드를 올리면 소리가 나고 닫힘. wrong = 틀린 카드마다의 반응 */
-  const make = async (S, parts, cards, say, wrong, ms, y) => { const w = S.line(parts, y || 43, 20); await S.task({ slots: w.slots, pieces: cards.map((c) => K(c)), bad: (p) => { const f = wrong && (wrong[p.key] || wrong._); if (f) { f(); return true; } return false; } }); S.vo(say); await S.wait(ms || 1900); await w.off(); };
+  const make = async (S, parts, cards, say, wrong, ms, y) => { const w = S.line(parts, y || 43, 20); let no = 0; await S.task({ slots: w.slots, pieces: cards.map((c) => K(c)), bad: (p) => { const f = wrong && (wrong[p.key] || wrong._); if (f) { no = 1; f(); return true; } return false; } }); if (no) S.hush(); /* 틀렸을 때 한 말이 남지 않게 */ S.vo(say); await S.wait(ms || 1900); await w.off(); };
   const huh = (S, k, a, b, back) => () => { S.show(k, a, b); if (S.A[k] && S.A[k].__a && S.A[k].__a.has('oh')) { S.act(k, 'oh'); setTimeout(() => S.act(k, back || 'stand'), 1100); } };
   /* 화의 끝: 나팔을 불면 다음 친구의 목소리 */
   const horn = async (S, ko, rom, a, b) => { S.hush(); S.sfx('bell'); await S.act('tos', 'blow'); await S.wait(300); await S.say('', '위에서 누가 대답해요.', 'Alguien responde desde arriba.', [ko, rom]); S.act('tos', 'stand'); await S.say('tos', a, b); };

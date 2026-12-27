@@ -118,3 +118,10 @@ js = 'src/shared/act.js'
 if os.path.exists(js):
     s = open(js).read(); old = json.loads(re.search(r'const ATLAS = (\{.*?\});', s).group(1)); old.update(atlas); atlas = old; s = re.sub(r'const ATLAS = \{.*?\};', 'const ATLAS = ' + json.dumps(atlas) + ';', s, count=1); open(js, 'w').write(s)
 print(json.dumps(atlas))
+# 자른 뒤 남은 바탕색 점(마루 귀 끝의 분홍, 문지기 열쇠 구멍의 파랑)을 지움
+if not ONLY or {'maru', 'gate'} & set(ONLY):
+    for nm in ('maru', 'gate'):
+        p = OUT + f'act-{nm}.webp'; a = np.array(Image.open(p).convert('RGBA')); r, g, b = [a[..., i].astype(int) for i in range(3)]
+        if nm == 'maru': m = (r > 200) & (g < 130) & (b > 130)
+        else: cw = a.shape[1] // 8; z = np.zeros(r.shape, bool); z[245:330, 6*cw:6*cw+74] = 1; m = z & (b > r + 15) & (g > r + 15)
+        a[m, 3] = 0; Image.fromarray(a).save(p, quality=86, method=6, alpha_quality=90)
