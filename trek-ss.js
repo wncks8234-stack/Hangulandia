@@ -5,7 +5,7 @@
   const H = window.HLTrek; if (!H) return;
   const { K, climb, enter } = H;
   /* 한 문장 만들기: 말풍선 빈칸에 카드를 올리면 소리가 나고 닫힘. wrong = 틀린 카드마다의 반응 */
-  const make = async (S, parts, cards, say, wrong, ms, y) => { const w = S.line(parts, y || 43, 20); await S.task({ slots: w.slots, pieces: cards.map((c) => K(c)), bad: (p) => { const f = wrong && (wrong[p.key] || wrong._); if (f) { f(); return true; } return false; } }); S.vo(say); await S.wait(ms || 1900); await w.off(); };
+  const make = async (S, parts, cards, say, wrong, ms, y) => { const w = S.line(parts, y || 43, 20); let no = 0; await S.task({ slots: w.slots, pieces: cards.map((c) => K(c)), bad: (p) => { const f = wrong && (wrong[p.key] || wrong._); if (f) { no = 1; f(); return true; } return false; } }); if (no) S.hush(); /* 틀렸을 때 한 말이 남지 않게 */ S.vo(say); await S.wait(ms || 1900); await w.off(); };
   const huh = (S, k, a, b, back) => () => { S.show(k, a, b); if (S.A[k] && S.A[k].__a && S.A[k].__a.has('oh')) { S.act(k, 'oh'); setTimeout(() => S.act(k, back || 'stand'), 1100); } };
   /* 화의 끝: 나팔을 불면 다음 친구의 목소리 */
   const horn = async (S, ko, rom, a, b) => { S.hush(); S.sfx('bell'); await S.act('tos', 'blow'); await S.wait(300); await S.say('', '위에서 누가 대답해요.', 'Alguien responde desde arriba.', [ko, rom]); S.act('tos', 'stand'); await S.say('tos', a, b); };
@@ -58,9 +58,9 @@
       S.night(.55); S.put('tw', { img: M('tower-0'), x: 62, y: 27, w: 224, z: 5 }); await enter(S, 18, 15);
       const c = S.card(`<div><b style="font-size:calc(var(--u)*20)">10월</b><div style="display:grid;grid-template-columns:repeat(7,calc(var(--u)*21));font-size:calc(var(--u)*13);line-height:calc(var(--u)*20);margin-top:4px">${Array.from({ length: 14 }, (_, i) => `<span${i === 8 ? ' style="border:2.500px solid #E0762E;border-radius:50%;font-weight:700;line-height:calc(var(--u)*17)"' : ''}>${i + 1}</span>`).join('')}</div></div>`, 29);
       await S.say('tos', '문에 달력이 있어.<br>한 날에만 동그라미가 있네.', 'Hay un calendario en la puerta.<br>Solo un día tiene círculo.');
-      S.show('', '문에 쓰여 있어요.', 'En la puerta dice:', ['오늘 며칠이에요?', 'oneul myeochirieyo']); S.vo('오늘 며칠이에요?'); c.el.style.top = '30%';
+      S.show('', '문에 쓰여 있어요.', 'En la puerta dice:', ['오늘 며칠이에요?', 'oneul myeochirieyo']); S.vo('오늘 며칠이에요?'); c.el.style.top = '33.5%';
       const sneeze = () => { S.show('', '에취! 문이 재채기를 했어요.', '¡Achís! La puerta estornudó.'); S.A.tw.animate([{ rotate: '0deg' }, { rotate: '-3deg' }, { rotate: '4deg' }, { rotate: '0deg' }], { duration: 460 }); };
-      await make(S, [{ need: '시월', w: 66 }, ' ', { need: '구 일', w: 70 }, '이에요.'], ['시월', '십월', '구 일', '아홉 일'], '시월 구 일이에요', { _: sneeze }, 0, 46);
+      await make(S, [{ need: '시월', w: 66 }, ' ', { need: '구 일', w: 70 }, '이에요.'], ['시월', '십월', '구 일', '아홉 일'], '시월 구 일이에요', { _: sneeze }, 0, 49);
       c.off(); S.put('tw', { img: M('tower-1') }); S.sfx('chirp'); S.act('tos', 'joy'); await S.heal(.42); S.act('tos', 'stand');
       await S.say('tos', '10월 9일은 한글날이야.<br>그래서 이 문이 좋아하나 봐.', 'El 9 de octubre es el Día del Hangul.<br>Por eso le gusta a esta puerta.');
       S.put('owl', { act: 'owl', x: 62, y: 27, w: 60, z: 6, op: 0 }); await S.wait(60); S.put('owl', { op: 1 }); await S.say('owl', '누가 왔네? 들어와!', '¿Quién vino? ¡Pasa!'); S.hush(); S.gone('owl'); await S.up('tos', 34, { x: 62, ms: 1700, fade: 1 });
@@ -202,9 +202,9 @@
     },
     async 's8-2'(S) {
       S.put('bd', { img: M('boulder'), x: 32, y: 35, w: 168, z: 6 }); S.put('bear', { act: 'bear', x: 78, y: 33, w: 104, z: 8, sh: 1 }); S.put('deer', { act: 'deer', x: 84, y: 16, w: 84, z: 12, sh: 1 }); await enter(S, 20, 16);
-      await S.say('tos', '이 돌이 샘을 막고 있어.', 'Esta roca tapa el manantial.'); S.show('bear', '나한테 맡겨 줘.', 'Déjenmelo a mí.'); await make(S, ['곰은 돌을 ', { need: '밀 수', w: 70 }, ' 있어요.'], ['밀 수', '먹을 수', '입을 수'], '곰은 돌을 밀 수 있어요', { '먹을 수': huh(S, 'bear', '돌은 딱딱해서 못 먹어!', '¡Las piedras no se comen!'), _: huh(S, 'bear', '돌을 입으라고?', '¿Que me ponga una piedra?') }, 2400);
+      await S.say('tos', '이 돌이 샘을 막고 있어.', 'Esta roca tapa el manantial.'); S.show('bear', '나한테 맡겨 줘.', 'Déjenmelo a mí.'); await make(S, ['곰은 돌을 ', { need: '밀 수', w: 70 }, ' 있어요.'], ['밀 수', '먹을 수', '입을 수'], '곰은 돌을 밀 수 있어요', { '먹을 수': huh(S, 'bear', '돌은 딱딱해서 못 먹어!', '¡Las piedras no se comen!'), _: huh(S, 'bear', '돌을 입으라고?', '¿Que me ponga una piedra?') }, 2400, 30);
       S.hush(); await S.walk('bear', 62, { y: 35 }); S.act('bear', 'push'); S.sfx('clack'); S.put('bd', { x: 30, t: .8 }); await S.wait(1000); await S.say('bear', '으으, 조금만 더!', '¡Uf, un poco más!'); await S.say('deer', '나도!', '¡Yo también!', ['저도 하고 싶어요.', 'jeodo hago sipeoyo']);
-      S.hush(); await S.walk('deer', 70, { y: 18 }); await S.walk('tos', 38); S.act('tos', 'joy'); S.show('tos', '다 같이!', '¡Todos juntos!'); await make(S, ['저도 ', { need: '하고 싶어요', w: 128 }, '.'], ['하고 싶어요', '했어요'], '저도 하고 싶어요', { _: huh(S, 'deer', '아직 안 했어!', '¡Todavía no lo hicimos!') });
+      S.hush(); await S.walk('deer', 70, { y: 18 }); await S.walk('tos', 38); S.act('tos', 'joy'); S.show('tos', '다 같이!', '¡Todos juntos!'); await make(S, ['저도 ', { need: '하고 싶어요', w: 128 }, '.'], ['하고 싶어요', '했어요'], '저도 하고 싶어요', { _: huh(S, 'deer', '아직 안 했어!', '¡Todavía no lo hicimos!') }, 0, 30);
       S.act('bear', 'push'); S.sfx('clack'); const bd = S.A.bd; bd.style.transition = 'left 1.7s cubic-bezier(.5,0,.8,.6),rotate 1.7s cubic-bezier(.5,0,.8,.6),opacity .4s ease 1.4s'; bd.style.rotate = '-320deg'; S.put('bd', { x: -40 }); await S.wait(1500); S.put('sp', { img: M('spring'), x: 30, y: 36, w: 172, z: 5 }); S.sfx('chirp'); S.act('bear', 'joy'); S.act('deer', 'joy'); S.act('tos', 'jump'); await S.heal(.72, 2600); await S.say('deer', '물이다! 우리가 해냈어!', '¡Agua! ¡Lo logramos!'); S.hush(); await S.wait(800);
     },
     async 's8-3'(S) {
