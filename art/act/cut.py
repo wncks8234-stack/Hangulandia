@@ -12,6 +12,20 @@ SRC = {
   'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0), ('act-toto-climb', 0, range(8), 1), ('act-toto-horn', 0, range(8), 1), ('act-toto-turnb', 0, range(8), 1)],
   # 새싹 1화 사슴 (12/27 15:43 사장님: "1화 만들어 보고 그 그림체를 기준으로"). 원본은 art/act/src
   'deer': [('act-deer-talk', 0, range(8), 1), ('act-deer-walk', 1, range(8), 1), ('act-deer-climb', 0, range(8), 1), ('act-deer-turnb', 0, range(8), 1)],
+  # 새싹 · 꽃잎 나머지 친구 (12/27 16:19). 그 화를 만들 때 이름을 적어 자르고 act.js 의 P에 자세를 적음. 미리 앱에 넣지 않음(한 명에 0.3~0.6MB)
+  'sq': [('act-squirrel-talk', 0, range(8), 1), ('act-squirrel-walk', 1, range(8), 1), ('act-squirrel-climb', 0, range(8), 1), ('act-squirrel-turnb', 0, range(8), 1)],
+  'owl': [('act-owl-talk', 0, range(8), 1), ('act-owl-walk', 1, range(8), 1), ('act-owl-climb', 0, range(8), 1), ('act-owl-turnb', 0, range(8), 1)],
+  'blue': [('act-bluebird-talk', 0, range(8), 0), ('act-bluebird-fly', 0, range(8), 0)],
+  'bear': [('act-bear-talk', 0, range(8), 1), ('act-bear-walk', 1, range(8), 1), ('act-bear-climb', 0, range(8), 1), ('act-bear-turnb', 0, range(8), 1)],
+  'neo': [('act-neoguri-talk', 0, range(8), 1), ('act-neoguri-walk', 1, range(8), 1)],
+  'goat': [('act-goat-talk', 0, range(8), 1), ('act-goat-walk', 1, range(8), 1), ('act-goat-climb', 0, range(8), 1), ('act-goat-turnb', 0, range(8), 1)],
+  'maru': [('act-maru-talk', 0, range(8), 1), ('act-maru-walk', 1, range(8), 1), ('act-maru-act', 0, range(8), 0)],
+  'flo': [('act-florist-talk', 0, range(8), 1)],
+  'ferry': [('act-ferry-talk', 0, range(8), 1)],
+  'kid': [('act-kid-talk', 0, range(8), 0), ('act-kid-walk', 1, range(8), 1)],
+  'gate': [('act-gate-talk', 0, range(8), 1), ('act-gate-walk', 1, range(8), 1)],
+  'lamp': [('act-lamp-talk', 0, range(8), 1)],
+  'baby': [('act-baby-talk', 0, range(8), 1)],
   'fox': [('act-fox-talk-2', 0, range(8), 1), ('act-fox-walk-1', 1, range(8), 1), ('act-fox-act-3', 0, range(8), 0), ('act-fox-turn', 0, range(1, 7), 1)],
   # 코끼리: 서 있기 4 · 돌아서기 6 · 걷기 8 · 자다가 앉기 8 · 일어서기 8 (12/27 12:52 사장님: "코끼리 움직임 어색함" → 사이 동작을 채움)
   'el': [('act-elephant-wake-2', 0, [4, 5, 6, 7], 1), ('act-el-turn', 0, range(1, 7), 1), ('act-elephant-walk2-3', 1, range(8), 1), ('act-el-up1', 0, range(8), 1), ('act-el-up2', 0, range(8), 1)],
