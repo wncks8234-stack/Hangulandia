@@ -3,9 +3,9 @@
    HLRecall.say(ai, ko, r)   : AI 창에 넣을 [제목, 아래 줄]
    HLRecall.open(opt)        : 문제 화면. opt = { ko, onGo(할 일로 가기), onEnd() }
    HLRecall.pause(id, opt)   : 새 비법책을 펼치기 전에 부름. 멈춤을 띄웠으면 true (opt = { ko, cls, go(그대로 펼치기), again(책) })
-   HLRecall.meet(c, n)       : 그 챕터의 다시 만나기 { need, p(만난 횟수), left, can, wait(며칠 뒤), lock(강의가 남음) }. left가 0이면 물을 줄 수 있음
-                               다 배운 다음 날 한 번, 이틀 뒤 한 번. 5문제 중 4개. 세 번 이어서 못 넘기면 헷갈린 것만 보고 통과
-                               강의를 사지 않은 레벨은 그날 바로 한 번, 이용 기간이 열흘 남으면 한 번, 전부터 배우던 챕터는 없음
+   HLRecall.meet(c, n)       : 그 챕터의 다시 만나기 { need, left, can, wait(며칠 뒤), lock(강의가 남음) }. left가 0이면 물을 줄 수 있음
+                               챕터마다 한 번(12/27 12:54 율미), 다 배운 다음 날. 5문제 중 4개. 세 번 이어서 못 넘기면 헷갈린 것만 보고 통과
+                               강의를 사지 않은 레벨과 이용 기간이 열흘 안 남은 학생은 그날 바로, 전부터 배우던 챕터는 없음
    배운 날: yoolmi-lrn {책: 날}, 떠올리기: yoolmi-rcl {d, n, ok}, 틀린 문제: yoolmi-rcq {문제: 날}, 멈춤: yoolmi-pau {d, no, q}
    다시 만나기: yoolmi-mt { LH1: {p, d(통과한 날), t(해 본 날), f(이어서 못 넘긴 횟수), q(만난 문제), m(헷갈린 문제)}, old: [전부터 배우던 챕터] }
    문제는 비법책에서 나온 고르기 문제만(data-recall.js, 필요할 때 받음). 한 번 놓친 문제는 끝에 한 번 더 나온다. */
@@ -65,11 +65,11 @@
   function meet(c, n) {
     const b = (BK[c] || [])[n - 1] || [], M = get('yoolmi-mt', {}) || {}, r = M[c + n] || {}, day = today(), L = learned(), E = ends();
     const own = !Object.keys(E).length || !!E[c], end = E[c] ? Math.round((Date.parse(E[c] + 'T00:00:00Z')) / 86400000) - day : 99;
-    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || LS.getItem('yoolmi-grad-' + c) === '1' || (M.old || []).indexOf(c + n) >= 0 ? 0 : own && end > 10 ? 2 : 1;
-    const p = r.p || 0, left = Math.max(0, need - p), lock = !b.every((k) => LS.getItem('yoolmi-book-' + k) === '1');
-    let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own ? 1 : 0);
-    if (p) at = Math.max(at, r.d + 2); if (r.t && r.t >= at) at = r.t + 1;
-    return { c: c, n: n, need: need, p: p, left: left, lock: lock, wait: Math.max(0, at - day), can: left > 0 && !lock && at <= day, easy: (r.f || 0) >= 3 && (r.m || []).length > 0 };
+    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || LS.getItem('yoolmi-grad-' + c) === '1' || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
+    const left = need && !r.p ? 1 : 0, lock = !b.every((k) => LS.getItem('yoolmi-book-' + k) === '1');
+    let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own && end > 10 ? 1 : 0);
+    if (r.t && r.t >= at) at = r.t + 1;
+    return { c: c, n: n, need: need, left: left, lock: lock, wait: Math.max(0, at - day), can: left > 0 && !lock && at <= day, easy: (r.f || 0) >= 3 && (r.m || []).length > 0 };
   }
   /* 오늘 홈에서 권할 것 하나: 다시 만나기가 있으면 그것, 없으면 어제 것 떠올리기 */
   function ready(c) {
@@ -83,7 +83,7 @@
     const q = pick(books, slow ? 5 : 3);
     return q.length ? { n: q.length, q: q, last: last < day - 1 } : null;
   }
-  /* 헷갈렸던 것 셋까지 + 세 책에서 골고루. 두 번째에는 처음과 다른 문제 */
+  /* 헷갈렸던 것 셋까지 + 세 책에서 골고루. 못 넘긴 다음 날에는 다른 문제 */
   function meetQ(m) {
     const Q = W.HL_RECALL, b = BK[m.c][m.n - 1], r = (get('yoolmi-mt', {}) || {})[m.c + m.n] || {}, miss = get('yoolmi-rcq', {});
     if (m.easy) { const e = Q.filter((q) => r.m.indexOf(q.i) >= 0).slice(0, NEED); if (e.length) return e; }
@@ -206,14 +206,13 @@
       r.t = day; r.q = (r.q || []).concat(m.q.map((q) => q.i)).slice(-20); r.m = d.miss.map((q) => q.i);
       if (ok) { r.p = (r.p || 0) + 1; r.d = day; r.f = 0; } else r.f = (r.f || 0) + 1;
       M[key] = r; put('yoolmi-mt', M); put('yoolmi-rcl', { d: day, n: d.n, ok: d.ok }); /* 이날은 떠올리기를 따로 하지 않음 */
-      const x = meet(m.c, m.ch), water = !x.left && LS.getItem('yoolmi-hw-' + m.c + '-w' + m.ch) === '1';
+      const water = ok && LS.getItem('yoolmi-hw-' + m.c + '-w' + m.ch) === '1';
       if (ok) S.drop();
       if (!ok) page(S, 'point', ko ? '거의 다 왔어' : 'Casi lo tienes', ko ? '헷갈린 것만 다시 보고 내일 만나.' : 'Repasa lo que dudaste y nos vemos mañana.', ko ? '비법책 다시 보기' : 'Volver al libro', bye(S, () => { end(); o.onBook(d.miss[0].b); }), ko ? '내일 볼게요' : 'Mejor mañana', bye(S, end));
-      else if (x.left) page(S, 'joy', ko ? '기억하고 있네!' : '¡Lo recuerdas!', ko ? '이틀 뒤에 한 번만 더 만나.' : 'En dos días nos vemos una vez más.', ko ? '좋아요' : 'Listo', bye(S, end));
       else page(S, 'joy', ko ? '이제 정말 네 것이 됐어!' : '¡Ahora sí es tuyo!', water ? (ko ? '이제 나한테 물을 줄 수 있어.' : 'Ya puedes regar.') : (ko ? '남은 미션을 채우면 물을 줄 수 있어.' : 'Completa la misión y podrás regar.'), water ? (ko ? '물 주러 가기' : 'Regar') : (ko ? '좋아요' : 'Listo'), bye(S, () => { end(); if (water) o.onWater(); }));
     });
-    if (m.easy) page(S, 'talk', ko ? '이번에는 헷갈린 것만 볼까?' : '¿Vemos solo lo que dudaste?', ko ? m.q.length + '문제야. 천천히 해도 돼.' : 'Sin prisa: ' + m.q.length + (m.q.length > 1 ? ' preguntas.' : ' pregunta.'), ko ? '좋아요' : 'Vale', go);
-    else go();
+    if (m.easy) page(S, 'talk', ko ? '이번에는 헷갈린 것만 볼까?' : '¿Vemos solo lo que dudaste?', ko ? m.q.length + '문제야. 천천히 해도 돼.' : 'Sin prisa: ' + m.q.length + (m.q.length > 1 ? ' preguntas.' : ' pregunta.'), ko ? '좋아' : 'Vale', go);
+    else page(S, 'talk', ko ? '배운 거, 아직 기억나?' : '¿Te acuerdas de lo que viste?', ko ? '5문제만 같이 떠올려 보자. 틀려도 괜찮아!' : 'Solo 5 preguntas. ¡No pasa nada si fallas!', ko ? '좋아' : 'Vale', go, ko ? '나중에 할래' : 'Más tarde', bye(S, end));
   }
 
   /* 하루 한 번 멈춤: 오늘 몫을 배우고 새 비법책을 또 펼칠 때. 배운 첫날 · 늦은 학생 · 세 번 넘긴 학생(3일)은 묻지 않음 */
