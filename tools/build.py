@@ -77,9 +77,17 @@ def data_script(global_name, source):
 
 
 def recall_script():
-    """떠올리기 · 멈춤(recall.js)이 필요할 때만 받는 문제: 비법책에서 나온 고르기 문제(그림 문제 제외)."""
-    items = [{'i': q['i'], 'b': q['bk'][0], 'a': q['ask'], 'p': q.get('p', ''), 'o': q['o'], 'x': q['x']}
-             for q in data('quiz/questions') if q['f'] == 'pick' and not q.get('pic')]
+    """떠올리기 · 멈춤(recall.js)이 필요할 때만 받는 문제: 비법책에서 나온 고르기 · 빈칸 · 대답 · 소리 문제(그림 문제 제외)."""
+    items = []
+    for q in data('quiz/questions'):
+        if q['f'] not in ('pick', 'fill', 'talk', 'sound') or q.get('pic') or not q.get('bk'):
+            continue
+        item = {'i': q['i'], 'b': q['bk'][0], 'a': q['ask'], 'p': q.get('p') or q.get('t') or q.get('ln') or q.get('w') or '', 'o': q['o'], 'x': q['x']}
+        if q.get('h') and q['f'] == 'fill':
+            item['h'] = q['h']
+        if q.get('sc'):  # 대답 문제의 상황 [한국어, 스페인어]
+            item['h'] = q['sc']
+        items.append(item)
     return 'window.HL_RECALL=JSON.parse(%s);\n' % json.dumps(compact(items), ensure_ascii=False)
 
 
