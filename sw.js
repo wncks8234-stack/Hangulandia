@@ -1,5 +1,5 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='848e9b6c50';const MV='cd70616a19';const MC='hl-media';const APP='20261227.1121-3931f98';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='848e9b6c50';const MV='cd70616a19';const MC='hl-media';const APP='20261227.1125-57a755f';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const B=new URL(self.registration.scope).pathname;const SHELL=["", "Cafe.dc.html", "Carta.dc.html", "Main.dc.html", "Mapa.dc.html", "Nivel.dc.html", "Quiz.dc.html", "act.js", "common.js", "data-questions.js", "data-recall.js", "data-voice.js", "data-words.js", "farm.js", "film.js", "grow.js", "hl-core.js", "icon-192.png", "icon-512.png", "index.html", "install.js", "keyboard.js", "lab.js", "lap.js", "live.js", "manifest.webmanifest", "motion.js", "onb.js", "recall.js", "replant.js", "shelf.js", "shell.js", "support.js", "tour.js", "trek-es.js", "trek-ge.js", "trek-ss.js", "trek.js", "vgrp.js", "voice.js", "water.js"].map(x=>B+x);
 /* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' (everyone) 's' (sprout) 'g' (petal) = fetched on the start screen after sign-in, only the student's own level ('get'), 'x' = only when asked for.
    A file is saved picture by picture and then marked done, so a download that was cut off goes on where it stopped. */
@@ -54,7 +54,7 @@ async function jobs(lv){const c=await caches.open(CACHE),mc=await caches.open(MC
  await pic('0',-1);await pic(own?'m'+own:'m',1.5);
  for(const p of ms)if(p.g==='c'||p.g===own){total+=p.n;const u=mkey(p.f);if(!have.has(u))L.push({o:p.o,n:p.n,run:async on=>{const g=await grab(u,{priority:'low'},on);if(g.b.byteLength!==p.n)throw new Error('size');await mc.put(u,new Response(g.b,{headers:{'content-type':'application/octet-stream','content-length':String(p.n)}}));}});}
  L.sort((a,b)=>a.o-b.o);return{L,total,left:L.reduce((a,k)=>a+k.n,0)};}
-async function tidy(){if(!MIX)return;const mc=await caches.open(MC),ok=new Set(MIX.map(p=>mkey(p.f)));ok.add(B+'packs/__mx_'+MV);for(const q of await mc.keys())if(!ok.has(new URL(q.url).pathname))await mc.delete(q);}
+async function tidy(){if(!MIX)return;const mc=await caches.open(MC),ok=new Set(MIX.map(p=>mkey(p.f)));ok.add(B+'packs/__mx_'+MV);for(const q of await mc.keys()){const u=new URL(q.url).pathname;if(u.startsWith(B+'packs/')&&!ok.has(u))await mc.delete(q);}/* 시험 앱과 학생용 앱이 같은 주소 밑에 있어 서로의 것을 지우지 않게 */}
 /* a few files per call: the page keeps asking, so it does not matter when the worker is stopped in between. n = 0 only counts */
 async function get(lv,n){const j=await jobs(lv);let got=0,last=0;const on=k=>{got+=k;const t=Date.now();if(t-last>200){last=t;tell({hl:'gp',lv,done:Math.round(j.total-j.left+got),total:j.total});}};
  const now=j.L.slice(0,n);let bad=null;await pool(now,3,async k=>{try{await k.run(on);j.left-=k.n;got-=k.n;}catch(x){bad=x;}});if(bad)throw bad;if(n&&!j.left)await tidy().catch(()=>{});return{left:j.left,total:j.total};}
