@@ -65,7 +65,7 @@
   function meet(c, n) {
     const b = (BK[c] || [])[n - 1] || [], M = get('yoolmi-mt', {}) || {}, r = M[c + n] || {}, day = today(), L = learned(), E = ends();
     const own = !Object.keys(E).length || !!E[c], end = E[c] ? Math.round((Date.parse(E[c] + 'T00:00:00Z')) / 86400000) - day : 99;
-    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || LS.getItem('yoolmi-grad-' + c) === '1' || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
+    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || W.__fin(c) || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
     const left = need && !r.p ? 1 : 0, lock = !b.every((k) => LS.getItem('yoolmi-book-' + k) === '1');
     let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own && end > 10 ? 1 : 0);
     if (r.t && r.t >= at) at = r.t + 1;
