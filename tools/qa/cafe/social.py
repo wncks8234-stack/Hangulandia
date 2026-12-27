@@ -45,7 +45,7 @@ with sync_playwright() as p:
     def shot(n):pg.screenshot(path=os.path.join(OUT,f'{tag}-{n}.png'))
     def click(sel):return pg.evaluate("(s)=>{const e=document.querySelector(s);if(!e)return false;e.click();return true}",sel)
     shot('0room')
-    print('clsb',click('.clsb'));pg.wait_for_timeout(1500);shot('1street')
+    print('clsb',click('.clsb'));pg.wait_for_timeout(1500);click('.cst.on .tab[data-t=street]');pg.wait_for_timeout(1500);shot('1street')
     info=pg.evaluate("()=>{const p=document.querySelector('.cst.on');if(!p)return null;const r=p.getBoundingClientRect();const over=[...p.querySelectorAll('*')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>innerWidth+1||b.left<-1)}).map(e=>e.className).slice(0,5);const cut=[...p.querySelectorAll('.oc-nmx,.oc-tx b')].filter(e=>e.scrollWidth>e.clientWidth+1).length;return {cards:p.querySelectorAll('.oc-t').length,over,cut,more:!!p.querySelector('.oc-more'),scrollH:p.scrollHeight,h:r.height}}")
     print('street',info)
     if CASE=='full':
@@ -55,7 +55,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>{const p=document.querySelector('.cst.on');p&&p.scrollTo(0,0)}")
         print('sort',click('.oc-so span[data-s=days]'));pg.wait_for_timeout(1200);shot('3sortdays')
         h=pg.evaluate("()=>{const b=[...document.querySelectorAll('.cst.on .oc-h')].find(x=>!x.classList.contains('on'));if(!b)return 'none';b.click();return b.innerText}");pg.wait_for_timeout(900);print('heart',h,pg.evaluate("()=>{const t=document.querySelector('.toast,.tst,[class*=toast]');return t&&t.innerText}"));shot('4heart')
-        print('tab week',click('.cst.on .tab[data-t=week]'));pg.wait_for_timeout(1500);shot('5week')
+        print('tab street',click('.cst.on .tab[data-t=street]'));pg.wait_for_timeout(1500);print('ranking',click('.cst.on .oc-rkd summary'));pg.wait_for_timeout(1500);shot('5week')
         print('week text',pg.evaluate("()=>{const p=document.querySelector('.cst.on');return p&&p.innerText.replace(/\\s+/g,' ').slice(0,500)}"))
         print('tab street',click('.cst.on .tab[data-t=street]'));pg.wait_for_timeout(1500)
         print('visit',pg.evaluate("()=>{const e=document.querySelector('.cst.on .oc-t[data-v]');if(!e)return false;e.click();return true}"));pg.wait_for_timeout(3500);shot('6visit')
@@ -63,7 +63,7 @@ with sync_playwright() as p:
         print('help',click('.vbar .vb-h'));pg.wait_for_timeout(2500);shot('7help')
         print('helping text',pg.evaluate("()=>document.body.innerText.replace(/\\s+/g,' ').slice(0,300)"))
     elif CASE in ('few','empty'):
-        print('tab week',click('.cst.on .tab[data-t=week]'));pg.wait_for_timeout(1500);shot('5week')
+        print('tab street',click('.cst.on .tab[data-t=street]'));pg.wait_for_timeout(1500);print('ranking',click('.cst.on .oc-rkd summary'));pg.wait_for_timeout(1500);shot('5week')
         print('week text',pg.evaluate("()=>{const p=document.querySelector('.cst.on');return p&&p.innerText.replace(/\\s+/g,' ').slice(0,400)}"))
     else:
         print('text',pg.evaluate("()=>{const p=document.querySelector('.cst.on');return p&&p.innerText.replace(/\\s+/g,' ').slice(0,300)}"))
