@@ -29,13 +29,14 @@
   const DROP = {
     leaf: ['#8CC152', '#C9DB5E', "M2 12C4 3 15 1 22 4 20 13 11 18 4 14Z"], seed: ['#F4D27A', '#FFF3CF', "M2 11C6 4 14 3 21 6 17 13 9 15 3 13Z"], petal: ['#F9B9CC', '#FFD9E3', "M3 11C3 3 12 1 21 5 22 13 12 18 6 15Z"]
   };
+  /* 구름 · 잎은 infinite 대신 9999: 앱(head.html)이 화면 밖의 끝없는 움직임을 쉬게 해서, 한 번 나간 구름과 잎이 돌아오지 못함 */
   const CSS = `.lv{position:absolute;left:50%;bottom:0;transform:translateX(-50%);overflow:hidden;pointer-events:none}
 .lv *{position:absolute;display:block}.lv .f{transform:translate(-50%,-97%);aspect-ratio:2/3;overflow:hidden}.lv .f img{left:0;top:0;height:100%;width:800%;max-width:none;animation:lvF .88s steps(8) infinite}
 .lv .s{width:0;height:0}.lv .s img{left:0;top:0;width:var(--lvz);margin:calc(var(--lvz)*-.5) 0 0 calc(var(--lvz)*-.5);opacity:0;animation:lvS var(--lvd) linear infinite}
-.lv .cs{inset:0}.lv .c{left:0;animation:lvC var(--lvd) linear infinite}.lv.in .cs{animation:lvIn 4.5s cubic-bezier(.2,.7,.25,1) both}
+.lv .cs{inset:0}.lv .c{left:0;animation:lvC var(--lvd) linear 9999}.lv.in .cs{animation:lvIn 4.5s cubic-bezier(.2,.7,.25,1) both}
 .lv .m{left:-60%;width:220%;opacity:.26;filter:blur(6px);animation:lvM var(--lvd) ease-in-out infinite alternate}
 .lv .w{inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}.lv .w i{left:0;right:0;top:calc(var(--lvh)*-1);bottom:0;background-size:var(--lvw2) var(--lvh);animation:lvW var(--lvd) linear infinite}
-.lv .l{top:0;height:100%;width:0;animation:lvL var(--lvd) linear infinite}.lv .l i{animation:lvX var(--lve) ease-in-out infinite alternate}.lv .l svg{width:calc(var(--lvu)*var(--lvk));height:auto;animation:lvR var(--lvg) ease-in-out infinite alternate}
+.lv .l{top:0;height:100%;width:0;animation:lvL var(--lvd) linear 9999}.lv .l i{animation:lvX var(--lve) ease-in-out infinite alternate}.lv .l svg{width:calc(var(--lvu)*var(--lvk));height:auto;animation:lvR var(--lvg) ease-in-out infinite alternate}
 @keyframes lvF{to{transform:translateX(-100%)}}
 @keyframes lvS{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0deg)}14%{opacity:.62}55%{opacity:.42;transform:translate(calc(var(--lvh)*.1),calc(var(--lvh)*-.56)) scale(.78) rotate(var(--lvr))}100%{opacity:0;transform:translate(calc(var(--lvh)*.34),calc(var(--lvh)*-1)) scale(1.25) rotate(var(--lvq))}}
 @keyframes lvC{from{transform:translateX(calc(var(--lvw)*-.45))}to{transform:translateX(calc(var(--lvw)*1.05))}}
