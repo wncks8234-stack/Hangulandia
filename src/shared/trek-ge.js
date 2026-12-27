@@ -104,8 +104,8 @@
       S.act('ferry', 'box'); await S.say('ferry', '배고프지? 도시락 먹자.', '¿Tienen hambre? Traje almuerzo.'); S.show('maru', "'저는 먹어요'? 뭘 먹어?", '¿«Yo como»? ¿Qué comes?');
       await lay(S, ['저는', { need: '밥을' }, '먹어요.'], ['밥을', '밥이', '밥에'], '저는 밥을 먹어요', { 밥에: huh(S, 'maru', '밥은 가는 곳이 아니야!', '¡El arroz no es un lugar!'), _: huh(S, 'maru', '밥이 너를 먹어?', '¿El arroz te come a ti?') }); S.act('tos', 'eat'); S.act('maru', 'joy');
       S.show('ferry', '누가 웃는 거니?', '¿Quién se ríe?'); await S.wait(700); await lay(S, [{ need: '마루가' }, '웃어요.'], ['마루가', '마루를', '마루에'], '마루가 웃어요', { _: huh(S, 'maru', '내가 웃는 건데?', '¡El que se ríe soy yo!', 'joy') });
-      S.act('tos', 'stand'); S.act('ferry', 'stand'); S.show('maru', '할머니는 뭐 해?', '¿Y la abuela?'); await lay(S, ['할머니가', '노래를', { need: '불러요', end: '.' }], ['불러요', '예뻐요', '먹어요'], '할머니가 노래를 불러요', { 먹어요: huh(S, 'maru', '노래는 무슨 맛이야?', '¿A qué sabe una canción?'), _: huh(S, 'ferry', '노래를 어떻게 한다고?', '¿Qué hago con la canción?') });
-      S.act('ferry', 'joy'); S.sfx('chirp'); S.act('maru', 'jump'); await S.heal(.72); await S.say('ferry', '빈 돌이 하나도 없구나.', 'Ya no falta ninguna piedra.'); S.hush(); await S.wait(700);
+      S.act('tos', 'stand'); S.act('ferry', 'stand'); S.show('maru', '할머니는 뭐 해?', '¿Y la abuela?'); S.act('ferry', 'joy'); S.notes(80, 36, 60); await lay(S, ['할머니가', '노래를', { need: '불러요', end: '.' }], ['불러요', '예뻐요', '먹어요'], '할머니가 노래를 불러요', { 먹어요: huh(S, 'maru', '노래는 무슨 맛이야?', '¿A qué sabe una canción?'), _: huh(S, 'ferry', '노래를 어떻게 한다고?', '¿Qué hago con la canción?') });
+      S.act('ferry', 'joy'); S.sfx('chirp'); S.act('maru', 'jump'); await S.heal(.72); S.notes(); await S.say('ferry', '빈 돌이 하나도 없구나.', 'Ya no falta ninguna piedra.'); S.hush(); await S.wait(700);
     },
     async 'g4-3'(S) {
       S.put('ferry', { act: 'ferry', x: 80, y: 17, w: 112, z: 10, sh: 1 }); await come(S);
@@ -189,7 +189,7 @@
     async 'g8-2'(S) {
       S.night(.42); S.put('lamp', { act: 'lamp', x: 82, y: 18, w: 90, z: 10, sh: 1, pose: 'lift' }); await come(S); await S.say('lamp', '보이는 것을 말하면<br>등이 하나씩 켜져.', 'Di lo que se ve y se encenderá un farol.'); S.show('lamp', '저기 뭐가 보여?', '¿Qué se ve por allá?');
       await lay(S, ['연못이', { need: '보여요', end: '.' }], ['보여요', '봐요', '들려요'], '연못이 보여요', { 들려요: huh(S, 'maru', '연못은 눈으로 보는 거야!', '¡El estanque se ve con los ojos!'), _: huh(S, 'maru', '연못이 뭘 봐?', '¿Qué mira el estanque?') }); S.night(.2); S.put('l0', { img: M('lantern'), x: 12, y: 47, w: 58, z: 7 }); S.sfx('bell'); S.show('lamp', '새들이 노래해. 귀를 기울여 봐.', 'Los pájaros cantan. Escucha.'); [300, 800, 1300].forEach((t) => setTimeout(() => S.sfx('chirp'), t));
-      await lay(S, ['노래가', { need: '들려요', end: '.' }], ['들려요', '들어요', '보여요'], '노래가 들려요', { 보여요: huh(S, 'maru', '노래는 귀로 듣는 거야!', '¡Las canciones se oyen!'), _: huh(S, 'maru', '노래가 뭘 들어?', '¿Qué escucha la canción?') }); S.put('l1', { img: M('lantern'), x: 88, y: 49, w: 58, z: 7 }); S.sfx('bell'); S.night(0); await S.heal(.72); S.hush(); await S.wait(500);
+      await lay(S, ['노래가', { need: '들려요', end: '.' }], ['들려요', '들어요', '보여요'], '노래가 들려요', { 보여요: huh(S, 'maru', '노래는 귀로 듣는 거야!', '¡Las canciones se oyen!'), _: huh(S, 'maru', '노래가 뭘 들어?', '¿Qué escucha la canción?') }); S.notes(); S.put('l1', { img: M('lantern'), x: 88, y: 49, w: 58, z: 7 }); S.sfx('bell'); S.night(0); await S.heal(.72); S.hush(); await S.wait(500);
       ['lamp', 'l0', 'l1'].forEach((k) => S.gone(k)); await S.scene('media/jr-p-r2.webp'); await S.wait(900); await S.scene('media/jr-s-r3.webp'); await S.say('tos', '봐, 다시 다 피었어.', 'Mira, todo volvió a florecer.'); S.act('maru', 'joy'); await S.say('maru', '응. 내가 본 것 중에 제일 예뻐.', 'Sí. Es lo más bonito que he visto.'); S.hush(); await S.wait(700);
     },
     async 'g8-3'(S) {
