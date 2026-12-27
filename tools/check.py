@@ -57,6 +57,18 @@ for name in SCREENS:
         check_js(logic[1], page)
 
 # 카페(엔진 없는 한 장짜리)도 문법 확인
+# 없는 이름을 쓰는 곳 (2026-12-27: 변수 하나가 빠져 연구소 쿠키 · 케이크가 2단계에서 닫히던 것). eslint가 있는 곳에서만 봄
+import shutil
+if shutil.which('eslint'):
+    shared = [os.path.join(ROOT, 'src', 'shared', f) for f in os.listdir(os.path.join(ROOT, 'src', 'shared')) if f.endswith('.js')]
+    r = subprocess.run(['eslint', '-f', 'json', '-c', os.path.join(ROOT, 'tools', 'qa', 'eslint.config.js')] + shared, capture_output=True, text=True, cwd=ROOT)
+    try:
+        for f in json.loads(r.stdout or '[]'):
+            for m in f['messages']:
+                if m.get('ruleId') == 'no-undef':
+                    need(False, '%s:%d %s' % (os.path.basename(f['filePath']), m['line'], m['message']))
+    except ValueError:
+        pass
 # 캠프 코드가 L.이름()으로 부르는 것이 화면에 있는지 (2026-12-27: 이름이 바뀌어 텐트가 안 열리던 것)
 quiz = read('Quiz.dc.html')
 have = set(re.findall(r'^\s*(?:async )?([A-Za-z_]\w*)\s*\([^()\n]*\)\s*\{', quiz + '\n' + read('common.js') if os.path.exists(os.path.join(OUT, 'common.js')) else quiz, re.M))
