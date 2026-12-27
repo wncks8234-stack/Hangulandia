@@ -41,7 +41,7 @@
   var sun = function (f, to, o, fill, end) {
     var z = o.zoom || 1, w = W.innerWidth / z, h = W.innerHeight / z, q = Math.min(2, W.devicePixelRatio || 1) * z, cv = D.createElement('canvas'), c = cv.getContext('2d');
     cv.setAttribute('aria-hidden', 'true'); cv.width = Math.round(w * q); cv.height = Math.round(h * q); cv.style.cssText = 'position:fixed;left:0;top:0;width:' + w + 'px;height:' + h + 'px;pointer-events:none;z-index:9999'; D.body.appendChild(cv);
-    var T = 1750, A = 620, t0 = performance.now(), last = t0, over = 0, hit = 0, dust = [], acc = 0, G = glow('255,214,92'), H = glow('255,250,222');
+    var T = o.t || 1750, A = 620, t0 = performance.now(), last = t0, over = 0, hit = 0, dust = [], acc = 0, G = glow('255,214,92'), H = glow('255,250,222');
     var L = Math.hypot(to.x - f.x, to.y - f.y), dir = to.x >= f.x ? 1 : -1, c1 = { x: f.x + dir * Math.min(150, L * .42), y: f.y - 46 }, c2 = { x: to.x + dir * Math.min(70, L * .2), y: mix(f.y, to.y, .55) };
     var at = function (e) { var a = 1 - e, x = a * a * a * f.x + 3 * a * a * e * c1.x + 3 * a * e * e * c2.x + e * e * e * to.x, y = a * a * a * f.y + 3 * a * a * e * c1.y + 3 * a * e * e * c2.y + e * e * e * to.y; return { x: x + Math.sin(e * 11) * 7 * a * Math.min(1, e * 5), y: y }; };
     var ball = function (x, y, r, k) { var s = r * 5.6 * k; c.drawImage(G, x - s / 2, y - s / 2, s, s); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = o.on; c.fill(); c.lineWidth = 1.5; c.strokeStyle = o.line; c.stroke(); c.beginPath(); c.arc(x - r * .28, y - r * .32, r * .34, 0, 7); c.fillStyle = '#FFFBE6'; c.fill(); };
