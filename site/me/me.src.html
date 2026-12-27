@@ -407,8 +407,15 @@ h2.st{font-size:15px;margin:28px 0 8px}
 @keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fdin{from{opacity:0}to{opacity:1}}
 @keyframes upin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.pgnav .wrap{animation:pgin .32s cubic-bezier(.2,.7,.2,1) both}
-.pgnav .wrap>*:nth-child(2){animation:pgin .36s .04s cubic-bezier(.2,.7,.2,1) both}.pgnav .wrap>*:nth-child(3){animation:pgin .4s .08s cubic-bezier(.2,.7,.2,1) both}
+/* 2026-12-27 사장님 '좀 더 부드럽게': 화면이 바뀔 때 옛 화면이 겹쳐서 사라짐(pgSwap). 전에는 툭 사라져 빈 화면이 보이고, 0.6초 뒤 움직임이 한 번 더 나오기도 했음 */
+.pgvt::view-transition{background:var(--bg,#FBF9F5)}::view-transition{pointer-events:none}
+.pgvt::view-transition-old(root){animation:pgout .12s ease-out both}.pgvt::view-transition-new(root){animation:fdin .24s .07s ease-out both}
+@keyframes pgout{to{opacity:0}}
+/* 메뉴는 겹쳐 비치지 않게 그대로 두고, 노란 동그라미만 미끄러짐 */
+.pgvt .rail{view-transition-name:yl-rail}.pgvt .sb{view-transition-name:yl-sb}
+.pgvt::view-transition-old(yl-rail),.pgvt::view-transition-old(yl-sb){display:none}.pgvt::view-transition-new(yl-rail),.pgvt::view-transition-new(yl-sb){animation:none}
+.dkin{animation:fdin .32s ease-out both}
+@media (prefers-reduced-motion:reduce){.dkin{animation:none}}
 .pdfv{animation:fdin .22s ease-out both}.pdfv .pvpages{animation:upin .34s .05s cubic-bezier(.2,.7,.2,1) both}
 .nv,.tabs a,.lang button,.chip,.opt,.pill,.aic,.aic2,.bkc,.lcs a,.ls a,.lk,.bkrow,.pl{transition:transform .18s ease,background-color .22s ease,color .22s ease,border-color .22s ease,opacity .22s ease}
 .chip:active,.opt:active,.pill:active,.aic:active,.aic2:active,.bkc:active,.lcs a:active,.pl:active,.bkrow:active{transform:scale(.97)}
@@ -2528,8 +2535,6 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 @keyframes moUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:760px){
   .mo-r .main,.mo-l .main{overflow-x:clip}
-  .pgnav.mo-r .wrap{animation:moR .38s cubic-bezier(.2,.7,.2,1) both}.pgnav.mo-l .wrap{animation:moL .38s cubic-bezier(.2,.7,.2,1) both}
-  .pgnav.mo-r .wrap>*,.pgnav.mo-l .wrap>*{animation:none!important}
 }
 *{-webkit-tap-highlight-color:transparent}
 /* 온보딩 다음 장: 내용이 차례로 */
@@ -4105,13 +4110,16 @@ function fsOn(){return document.body.classList.contains('fsm');}
 function fsLbl(on){var ko=lang==='ko';return on?DKI.fsx+'<span>'+(ko?'수업 나가기':'Salir de la clase')+'</span>':'<i class="fsp" aria-hidden="true"></i><span>'+(ko?'수업 들어가기':'Entrar a la clase')+'<small>'+(ko?'전체 화면':'Pantalla completa')+'</small></span><i class="fsa" aria-hidden="true">→</i>';}
 function fsUpd(){var on=fsOn();[].forEach.call(document.querySelectorAll('.fsb[data-dfull],.mvb[data-dfull]'),function(b){if(b.classList.contains('fsb2'))b.innerHTML=fsLbl(on);else{var ko=lang==='ko';b.innerHTML=(on?DKI.fsx:DKI.fs)+'<span>'+(on?(ko?'전체 화면 끄기':'Salir'):(ko?'전체 화면':'Pantalla completa'))+'</span>';}b.setAttribute('aria-pressed',on);});}
 function fsNative(el,on){try{if(on){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}}else if(document.fullscreenElement===el&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(x){}}
-function fsSet(on){document.body.classList.toggle('fsm',on);if(on)setTimeout(function(){raiSay('fs',{},{cool:900000});},700);fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
-  setTimeout(function(){if(!document.getElementById('desk'))return;if(!dkMob())dkLayout(DK.lay,true);dkMobApply();},120);}
+function fsSet(on){fsSet.t=Date.now();document.body.classList.toggle('fsm',on);if(on)setTimeout(function(){raiSay('fs',{},{cool:900000});},700);fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
+  /* 2026-12-27: 들어갈 때 창이 작게 겹쳐 나와 늘어나던 것 → 처음부터 제자리에 두고 전체가 떠오름. 전체 화면으로 화면 크기가 바뀌면 조용히 다시 맞춤 */
+  var dk=document.getElementById('desk'),fit=function(){if(document.getElementById('desk')&&!dkMob())dkLayout(DK.lay,!on);};
+  if(on&&dk){dkSync();fit();dk.classList.remove('dkin');void dk.offsetWidth;dk.classList.add('dkin');setTimeout(function(){dk.classList.remove('dkin');},420);}
+  setTimeout(function(){if(!document.getElementById('desk'))return;fit();dkMobApply();},120);if(on)[320,650].forEach(function(ms){setTimeout(function(){if(fsOn())fit();},ms);});}
 function wfsSet(w,on){if(!w)return;var ko=lang==='ko';w.classList.toggle('wfs',on);if(on)dkFront(w);
   var b=w.querySelector('[data-dfs]');if(b){b.innerHTML=on?DKI.fsx:DKI.fs;var lb=on?(ko?'작게':'Reducir'):(ko?'이 창 크게':'Agrandar');b.title=lb;b.setAttribute('aria-label',lb);}
   if(on)fsNative(w,true);else{delete w.dataset.nat;fsNative(w,false);}
   setTimeout(function(){var z=w.querySelector('[data-bz="0"]');if(z)z.click();},150);}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var k=b.dataset.ntw;if(k&&fsOn())return;fsSet(!fsOn());if(k&&k!=='v')setTimeout(function(){try{dkOpen(k);dkLayout('side',true);}catch(x){}},220);});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var k=b.dataset.ntw;if(k&&fsOn())return;if(k&&!fsOn()&&!dkMob()){DK.open[k]=1;if(k!=='v')DK.lay='side';}fsSet(!fsOn());if(k&&k!=='v')setTimeout(function(){try{dkOpen(k);dkLayout('side',false);}catch(x){}},220);});
 (function(){var y0=null;document.addEventListener('touchstart',function(e){if(!document.body.classList.contains('fsm')||!dkMob())return;var t0=e.touches[0];y0=t0.clientY<90?t0.clientY:null;},{passive:true});
   document.addEventListener('touchend',function(e){if(y0==null)return;var t1=e.changedTouches[0];if(t1.clientY-y0>90)fsSet(false);y0=null;},{passive:true});})(); /* 휴대폰 몰입 모드: 위에서 아래로 쓸면 나가기 */
 document.addEventListener('fullscreenchange',function(){var fe=document.fullscreenElement;
@@ -6011,7 +6019,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.adclose){AD.close=AD.sel+el.dataset.adclose;route();return;}
   if(el.dataset.adset){var lv0=el.dataset.adset,en=el.dataset.adend;if(el.dataset.adpick){var di=document.querySelector('[data-addate="'+lv0+'"]');en=di&&di.value;if(!en){toast('날짜를 골라 주세요');return;}}adSet(AD.sel,lv0,en);return;}
   if(el.dataset.rt){rmSet(el.dataset.rt);return;}
-  if(el.dataset.bv){if(el.dataset.sel)BD.id=el.dataset.sel;BD.v=el.dataset.bv;var d0=document.documentElement;d0.classList.add('pgnav');route();setTimeout(function(){d0.classList.remove('pgnav');},600);return;}
+  if(el.dataset.bv){if(el.dataset.sel)BD.id=el.dataset.sel;BD.v=el.dataset.bv;pgSwap(route,0);return;}
   if(el.dataset.dev){appTab=el.dataset.dev;route();return;}
   if(el.dataset.copy){var cpv=el.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(cpv):Promise.reject()).then(function(){moOk(el,lang==='ko'?'복사했어요':'Copiado');}).catch(function(){prompt('',cpv);});return;}
   if(el.dataset.tour){var tv=el.dataset.tour;if(tv==='next'){TR.step++;route();}else if(tv==='skip'||tv==='end'){tourDone();TR.step=0;if(tv==='skip')route();}else if(tv==='again'){try{localStorage.removeItem('yl-tour');}catch(x){}TR.step=1;route();}return true;}
@@ -6085,7 +6093,16 @@ document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]')
   document.addEventListener('touchmove',function(e){if(sx===null)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)+6){sx=null;return;}if(!op&&dx>36){sx=null;navOpen(true);}else if(op&&dx<-36){sx=null;navOpen(false);}},{passive:true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('mnav'))navOpen(false);});
 })();
-window.addEventListener('hashchange',function(e){var d=document.documentElement,i0=navIdx((e.oldURL||'').split('#')[1]),i1=navIdx(location.hash);if(i0>-1&&i1>-1&&i0!==i1)moCls(i1>i0?'mo-r':'mo-l');d.classList.add('pgnav');route();clearTimeout(route._t);route._t=setTimeout(function(){d.classList.remove('pgnav');},600);});
+window.addEventListener('hashchange',function(e){var d=document.documentElement,i0=navIdx((e.oldURL||'').split('#')[1]),i1=navIdx(location.hash);var dir=i0>-1&&i1>-1&&i0!==i1?(i1>i0?1:-1):0;pgSwap(function(){if(dir)moCls(dir>0?'mo-r':'mo-l');route();},dir);});
+/* 옛 화면과 새 화면을 겹쳐 바꾸고, 새 화면의 칸이 차례로 살짝 들어옴. 움직임은 끝나면 흔적이 남지 않음(칸이 원래 가진 움직임을 건드리지 않음) */
+function pgSwap(fn,dir){var d=document.documentElement;
+  if(axReduce()||document.hidden){fn();return;}
+  if(document.startViewTransition&&S&&!document.fullscreenElement&&!document.body.classList.contains('fsm')&&Date.now()-(fsSet.t||0)>900){/* 전체 화면이 풀리는 중에는 겹쳐 바꾸기가 걸려서 바로 바꿈 */try{d.classList.add('pgvt');var n=pgSwap.n=(pgSwap.n||0)+1,vt=document.startViewTransition(function(){fn();pgIn(dir,1);});setTimeout(function(){try{vt.skipTransition();}catch(x){}},700);/* 안전장치: 겹쳐 바꾸기가 걸리면 0.7초 뒤 새 화면을 바로 보여 줌(브라우저 기본은 4초) */vt.ready.catch(function(){});vt.finished.then(function(){if(pgSwap.n===n)d.classList.remove('pgvt');},function(){});return;}catch(e){d.classList.remove('pgvt');}}
+  fn();pgIn(dir,0);}
+function pgIn(dir,vt){if(axReduce())return;var w=document.querySelector('.main>.wrap')||document.querySelector('.wrap');if(!w||!w.animate)return;
+  var bg=w.querySelector('.nt2bg'),x=dir&&window.innerWidth<=760?dir*22:0,L=bg?[w.querySelector('.nt2')]:[].slice.call(w.children).filter(function(c){return c.offsetHeight;}).slice(0,6);
+  L.forEach(function(c,i){if(!c)return;var a={transform:x?'translateX('+x+'px)':'translateY(10px)'},b={transform:'none'};if(!vt){a.opacity=0;b.opacity=1;}c.animate([a,b],{duration:360+i*30,delay:i*30,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+  if(bg&&!vt)bg.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'});}
 
 function load(){
   $root.innerHTML=(store()||DEMO?'<div class="skl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>':'')+'<div class="loading boot">…</div>';
