@@ -18,17 +18,14 @@
 #hl-trek.on{opacity:1}
 #hl-trek .st{position:absolute;top:0;bottom:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:hidden}
 #hl-trek .bg,#hl-trek .ng,#hl-trek .fd{position:absolute;inset:0}
-#hl-trek .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#hl-trek .bg>div{position:absolute;inset:0}#hl-trek .bg>div>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 #hl-trek .ng{background:radial-gradient(circle at 24% 72%,rgba(24,24,62,.12) 0,rgba(24,24,62,.86) 46%);opacity:0;transition:opacity 1.6s ease;pointer-events:none;z-index:1}
 #hl-trek .fd{background:#2C2233;opacity:0;transition:opacity .55s ease;pointer-events:none;z-index:60}
 #hl-trek .ac{position:absolute;transform:translateX(-50%);transition:left .9s ease,bottom .9s ease,opacity .5s ease,filter 1.2s ease,scale .5s ease;pointer-events:none}
-#hl-trek .ac>img,#hl-trek .ac>svg{display:block;width:100%;height:auto}
+#hl-trek .ac>img,#hl-trek .ac>svg{display:block;width:100%;height:auto}#hl-trek .ac>img.ov{position:absolute;left:0;bottom:0;transition:opacity .4s ease}
 #hl-trek .ac.sh:after{content:'';position:absolute;left:12%;right:12%;bottom:-3%;height:9%;border-radius:50%;background:rgba(96,56,28,.2);z-index:-1}
-#hl-trek .ac.fl>img{transform:scaleX(-1)}
 #hl-trek .ac.hop>img{animation:tkHop .5s ease-in-out infinite}
-#hl-trek .ac.br>img{animation:tkBr 3.4s ease-in-out infinite;transform-origin:50% 100%}
-#hl-trek .ac.fl.br>img{animation-name:tkBrF}
-@keyframes tkHop{50%{transform:translateY(-5%)}}@keyframes tkBr{50%{transform:scaleY(1.015)}}@keyframes tkBrF{0%,100%{transform:scaleX(-1)}50%{transform:scale(-1,1.015)}}
+@keyframes tkHop{50%{transform:translateY(-5%)}}
 #hl-trek .tp{position:absolute;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:center;gap:7px;z-index:50;pointer-events:none}
 #hl-trek .tp i{width:9px;height:9px;border-radius:50%;border:2px solid #FFFBF3;box-sizing:border-box}#hl-trek .tp i.on{background:#FFFBF3}#hl-trek .tp i.now{background:#FFC44D;border-color:#FFFBF3;width:13px;height:13px}
 #hl-trek .cx{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:#FFFBF3;padding:0;display:flex;align-items:center;justify-content:center;z-index:52;cursor:pointer}
@@ -82,7 +79,7 @@
     let over = false, U = 1, H = 1, R = 0;
     const box = D.createElement('div');
     box.id = 'hl-trek'; box.className = 'gdi-ov'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('한글란디아 탐험', 'Aventura en Hangulandia'));
-    box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg"><img class="b" src="media/jr-s-b${sky}.webp" alt=""><img class="r" src="media/jr-s-r${sky}.webp" alt=""></div><div class="ng"></div>
+    box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg"><div class="b"><img src="media/jr-s-b${sky}.webp" alt=""></div><div class="r"><img src="media/jr-s-r${sky}.webp" alt=""></div></div><div class="ng"></div>
       <div class="tp">${[1, 2, 3].map((k) => `<i class="${k < no ? 'on' : k === no ? 'now' : ''}"></i>`).join('')}</div>
       <div class="sb no" aria-live="polite"><div class="tx"></div><span class="go" hidden></span><svg class="tl" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0Q9 5 8 17Q20 10 25 0" fill="#FFFBF3" stroke="#6E4B33" stroke-width="2" stroke-linejoin="round"/><path d="M0 -2H26V.6H0Z" fill="#FFFBF3"/></svg></div>
       <div class="ty"></div><div class="fd"></div><div class="tt"><small></small><b></b></div>
@@ -98,14 +95,22 @@
       wait: (ms) => new Promise((r) => setTimeout(() => { if (!over) r(); }, calm() ? Math.min(ms, 250) : ms)),
       /* 그림 놓기: x 가운데 %, y 바닥에서 %, w 폭(390 기준) */
       put(k, p) { let e = A[k]; if (!e) { e = A[k] = D.createElement('div'); e.className = 'ac'; st.insertBefore(e, bub); } const q = e.__p = Object.assign(e.__p || {}, p);
-        if (p.img) { let m = e.querySelector('img'); if (!m) { m = D.createElement('img'); m.alt = ''; e.insertBefore(m, e.firstChild); } m.src = p.img; } if (p.html) e.innerHTML = p.html;
+        if (p.act && !e.__a) e.__a = W.HLAct.make(e, p.act); if (p.img) { let m = e.querySelector('img:not(.ov)'); if (!m) { m = D.createElement('img'); m.alt = ''; e.insertBefore(m, e.firstChild); m.src = p.img; } else if (m.getAttribute('src') !== p.img) { const o2 = m.cloneNode(); o2.className = 'ov'; e.appendChild(o2); m.src = p.img; const f = () => { o2.style.opacity = 0; setTimeout(() => o2.remove(), 450); }; if (m.decode) m.decode().then(f, f); else f(); } } if (p.html) e.innerHTML = p.html;
         e.style.left = q.x + '%'; e.style.bottom = q.y + '%'; e.style.width = `calc(var(--u)*${q.w})`; e.style.zIndex = q.z || 5; e.style.opacity = q.op == null ? 1 : q.op; e.style.filter = q.dry ? 'saturate(.42) brightness(1.03)' : q.fi || '';
-        ['sh', 'fl', 'br', 'hop'].forEach((c) => e.classList.toggle(c, !!q[c])); if (p.t != null) e.style.transitionDuration = p.t + 's'; return e; },
-      gone(k) { const e = A[k]; if (!e) return; delete A[k]; e.style.opacity = 0; setTimeout(() => e.remove(), 600); },
+        ['sh', 'hop'].forEach((c) => e.classList.toggle(c, !!q[c])); if (p.t != null) e.style.transitionDuration = p.t + 's'; return e; },
+      /* 친구의 동작: S.act('tos', 'jump'). 끝나면 다음으로 */
+      act(k, n) { const e = A[k]; return e && e.__a && !over ? e.__a.play(n) : Promise.resolve(); },
+      talk(k, t, kw) { const e = A[k]; if (e && e.__a) { const n = String(t).replace(/<[^>]*>/g, '').length; e.__a.talk(Math.min(2600, 420 + n * 62) + (kw ? 500 : 0)); } },
+      /* 걸어서(새는 날아서) x까지. 빠르기가 같고 발이 땅에 붙어 있음. o = { y 바닥에서 %, v 빠르기, keep 도착해도 자세 그대로 } */
+      walk(k, x, o) { const e = A[k]; o = o || {}; if (!e || !e.__a) return Promise.resolve(); const q = e.__p, a = e.__a, x0 = q.x, y0 = q.y, y1 = o.y == null ? y0 : o.y, w = st.offsetWidth, d = Math.hypot((x - x0) / 100 * w, (y1 - y0) / 100 * H) / U, fl = a.flies(), v = (o.v || (fl ? 230 : 150)), ms = Math.max(calm() ? 1 : 260, d / v * 1000), ramp = Math.min(.3, 260 / ms); a.flip(fl ? x > x0 : x < x0); e.style.transition = 'opacity .5s ease,filter 1.2s ease';
+        return new Promise((r) => { const t0 = performance.now(); let last = -1; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), z = 1 / (1 - ramp); /* 처음과 끝만 살짝 천천히 */ const m = t < ramp ? z * t * t / (2 * ramp) : t > 1 - ramp ? 1 - z * (1 - t) * (1 - t) / (2 * ramp) : z * (t - ramp / 2);
+            q.x = x0 + (x - x0) * m; q.y = y0 + (y1 - y0) * m; const bob = fl ? Math.sin((n - t0) / 190) * .5 * Math.min(1, (1 - t) * 6) : 0; e.style.left = q.x + '%'; e.style.bottom = q.y + bob + '%'; const g = fl ? (n - t0) / 85 : d * m / (q.w * .98) * 8; if (Math.floor(g) !== last) { last = Math.floor(g); a.step(g); }
+            if (t < 1) requestAnimationFrame(f); else { q.x = x; q.y = y1; if (!o.keep) { a.flip(false); a.play('stand'); } r(); } }; requestAnimationFrame(f); }); },
+      gone(k) { const e = A[k]; if (!e) return; delete A[k]; if (e.__a) setTimeout(() => e.__a.off(), 700); e.style.opacity = 0; setTimeout(() => e.remove(), 600); },
       hush() { bub.classList.remove('on'); },
       /* 말풍선. who = 말하는 그림 이름. kw = 크게 보여 줄 한국어 [글, 발음] */
       show(who, a, b, kw) { const e = who && A[who]; bub.classList.toggle('no', !e); if (e) { const r = bub.offsetWidth, l = st.offsetWidth * e.__p.x / 100 - (st.offsetWidth - r) / 2; bub.style.setProperty('--tx', Math.max(34, Math.min(r - 34, l)) + 'px'); }
-        tx.innerHTML = `<div>${T(a, b.replace(/<br>/g, ' '))}</div>` + (kw ? `<button type="button" class="kw" data-nosfx>${has(kw[0]) ? SPK.replace('<svg', '<svg width="26" height="22"') : ''}${kw[0]}<small>${kw[1] || ''}</small></button>` : ''); const k = tx.querySelector('.kw'); if (k) k.onclick = (ev) => { ev.stopPropagation(); vo(kw[0]); }; go.hidden = true; bub.classList.add('on'); },
+        tx.innerHTML = `<div>${T(a, b.replace(/<br>/g, ' '))}</div>` + (kw ? `<button type="button" class="kw" data-nosfx>${has(kw[0]) ? SPK.replace('<svg', '<svg width="26" height="22"') : ''}${kw[0]}<small>${kw[1] || ''}</small></button>` : ''); const k = tx.querySelector('.kw'); if (k) k.onclick = (ev) => { ev.stopPropagation(); vo(kw[0]); }; go.hidden = true; bub.classList.add('on'); if (who) S.talk(who, T(a, b), kw); },
       say(who, a, b, kw) { return new Promise((r) => { const next = () => { bub.classList.remove('on'); setTimeout(() => { if (over) return; S.show(who, a, b, kw); if (kw) vo(kw[0]); go.hidden = false; const t0 = Date.now(); const tap = (e) => { if (over || Date.now() - t0 < 350 || (e.target.closest && e.target.closest('.cx,.kw'))) return; st.removeEventListener('click', tap); go.hidden = true; r(); }; st.addEventListener('click', tap); }, bub.classList.contains('on') ? 0 : 160); }; next(); }); },
       night(v) { $('.ng').style.opacity = v; },
       /* 발밑부터 색이 돌아옴 */
@@ -126,8 +131,8 @@
         const mark = () => { open.forEach((s) => s.el.classList.toggle('nx', !!sel && !s.full)); };
         const choose = (p) => { sel = p; P.forEach((x) => x.el.classList.toggle('sel', x === p)); mark(); };
         const hear = (p) => { const s = p.snd || p.t; if (s) vo(s); };
-        const drop = (p, s) => { if (p.key === s.need) { p.used = s.full = true; choose(null); p.el.classList.add('us'); p.el.style.translate = ''; s.el.classList.remove('op', 'nx'); s.el.classList.add('ok'); if (!s.keep) s.el.innerHTML = `<span class="in">${s.show || p.t}</span>`; sfx('pop'); P.forEach((x) => x.el.classList.remove('hi')); if (q.good) q.good(p, s); if (!need().length) { setTimeout(() => { if (over) return; ty.innerHTML = ''; done(); }, 650); } else if (s.after) vo(s.after); return; }
-          p.el.style.translate = ''; p.el.classList.remove('nn'); void p.el.offsetWidth; p.el.classList.add('nn'); sfx('paper'); choose(null); const n = miss.n = (miss.n || 0) + 1; let own = false; if (q.bad) own = q.bad(p, s); if (!own && q.say) setTimeout(() => vo(q.say), 350); if (n >= 2) { const t = need()[0]; const c = P.find((x) => !x.used && x.key === (s.full ? t && t.need : s.need)) || (t && P.find((x) => !x.used && x.key === t.need)); if (c) c.el.classList.add('hi'); } };
+        const drop = (p, s) => { if (p.key === s.need) { p.used = s.full = true; choose(null); p.el.classList.add('us'); p.el.style.translate = ''; s.el.classList.remove('op', 'nx'); s.el.classList.add('ok'); if (!s.keep) s.el.innerHTML = `<span class="in">${s.show || p.t}</span>`; sfx('pop'); P.forEach((x) => x.el.classList.remove('hi')); if (q.good) q.good(p, s); if (!need().length) { setTimeout(() => { if (over) return; ty.innerHTML = ''; done(); }, 760); if (A.tos) S.act('tos', 'jump'); } else if (s.after) vo(s.after); return; }
+          p.el.style.translate = ''; p.el.classList.remove('nn'); void p.el.offsetWidth; p.el.classList.add('nn'); sfx('paper'); choose(null); if (A.tos) { S.act('tos', 'think'); clearTimeout(S.__th); S.__th = setTimeout(() => { if (A.tos && A.tos.__a.pose() === 'think') S.act('tos', 'stand'); }, 1500); } const n = miss.n = (miss.n || 0) + 1; let own = false; if (q.bad) own = q.bad(p, s); if (!own && q.say) setTimeout(() => vo(q.say), 350); if (n >= 2) { const t = need()[0]; const c = P.find((x) => !x.used && x.key === (s.full ? t && t.need : s.need)) || (t && P.find((x) => !x.used && x.key === t.need)); if (c) c.el.classList.add('hi'); } };
         const hit = (x, y) => { let b = null, bd = 1e9; open.forEach((s) => { if (s.full) return; const r = s.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if (d < bd) { bd = d; b = s; } }); return bd < 46 * U ? b : null; };
         const ord = q.fixed ? q.pieces : q.pieces.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
         P = ord.map((p0) => { const p = Object.assign({}, p0), k = p.k || 'l', e = D.createElement('button'); e.type = 'button'; e.className = 'pc ' + k + (/<br>/.test(p0.rom || '') ? ' two' : ''); e.setAttribute('data-nosfx', ''); e.setAttribute('data-noassist', ''); p.key = p.key || p.t; p.el = e; e.__k = p.key; e.setAttribute('aria-label', k === 's' ? T('소리 ', 'Sonido ') + p.rom : p.t);
@@ -148,10 +153,10 @@
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     D.addEventListener('keydown', key, true); W.addEventListener('resize', size); W.__hlBack = () => { close(); return true; };
     $('.cx').onclick = (e) => { e.stopPropagation(); close(); };
-    D.body.appendChild(box); size(); heal0([0, 0, .42, .72][no]);
+    D.body.appendChild(box); if (W.HLLive) { W.HLLive.add($('.bg .b'), 's-b' + sky); W.HLLive.add($('.bg .r'), 's-r' + sky); } size(); heal0([0, 0, .42, .72][no]);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
     (async () => {
-      await S.wait(500);
+      await Promise.all([S.wait(500), Promise.race([Promise.all(['tos'].concat((String(SEED[id]).match(/act: '\w+'/g) || []).map((x) => x.slice(6, -1))).map(W.HLAct.load)), S.wait(4000)])]); /* 나오는 친구 그림을 먼저 받아 두고 시작 */
       await SEED[id](S);
       S.hush(); if (o.onDone) o.onDone(id);
       const nx = o.next && o.next();
@@ -165,92 +170,93 @@
   /* ---- 씨앗 「집으로 가는 길」 ---- */
   const L = (t, key) => ({ t, k: 'l', key }), Y = (t, key) => ({ t, k: 'w', key }), V = (snd, rom, key) => ({ t: snd, snd, rom, k: 's', key: key || snd });
   /* 토순이가 왼쪽에서 걸어 들어옴 */
-  const enter = async (S, x) => { S.put('tos', { img: M('tos-turn-2'), x: -22, y: 18, w: 118, z: 12, sh: 1, hop: 1, t: 1.5 }); await S.wait(60); S.put('tos', { x: x || 19 }); await S.wait(1500); S.put('tos', { hop: 0, br: 1, t: .9 }); };
-  const follow = async (S) => { S.hush(); Object.keys(S.A).forEach((k) => { if (S.A[k].__p.go) S.put(k, { x: 128, hop: 1, t: 2.2 }); }); S.put('tos', { x: 128, hop: 1, t: 2.4 }); await S.wait(1900); };
+  const enter = async (S, x) => { S.put('tos', { act: 'tos', x: -22, y: 18, w: 118, z: 12, sh: 1 }); await S.walk('tos', x || 19); };
+  /* 다 같이 오른쪽으로 걸어 나감. 친구가 먼저, 토순이가 바로 뒤 */
+  const follow = async (S) => { S.hush(); const L = Object.keys(S.A).filter((k) => S.A[k].__p.go); await S.wait(120); L.forEach((k, i) => { const e = S.A[k]; setTimeout(() => S.walk(k, 135, { keep: 1, y: e.__a && e.__a.flies() ? e.__p.y + 16 : null }), i * 180); }); await S.wait(L.length ? 320 : 0); await S.walk('tos', 128, { keep: 1 }); };
 
   const SEED = {
     async '1-1'(S) {
       S.put('home', { img: ART.home, x: 50, y: 50.5, w: 24, z: 2 });
       await S.title(S.T('한글란디아 탐험', 'Aventura en Hangulandia'), S.T('집으로 가는 길', 'El camino a casa'));
-      S.put('ex', { img: M('tos-explore'), x: 50, y: -1, w: 290, z: 12, br: 1 });
+      S.put('ex', { act: 'ex', x: 50, y: -1, w: 236, z: 12 }); await S.wait(350); S.act('ex', 'up');
       await S.say('ex', '이번엔, 네 차례야.', 'Ahora te toca a ti.');
-      await S.say('ex', '저 멀리 우리 집이 보여.<br>같이 가 줄래?', 'Allá lejos está nuestra casa.<br>¿Me acompañas?');
+      S.act('ex', 'invite'); await S.say('ex', '저 멀리 우리 집이 보여.<br>같이 가 줄래?', 'Allá lejos está nuestra casa.<br>¿Me acompañas?');
       S.hush(); S.gone('ex'); await S.wait(500); await enter(S);
       S.put('map', { img: M('ms-21-1'), x: 59, y: 27, w: 290, z: 10, op: 0 }); await S.wait(60); S.put('map', { op: 1 });
       await S.say('tos', '지도에서 글자가 떨어졌어.<br>글자가 돌아오면 길도 보일 거야.', 'Las letras se cayeron del mapa.<br>Si vuelven, veremos el camino.');
       const H = [[.195, .45], [.785, .32], [.485, .73]], Q = [['니은', 'nieun', 'ㄴ'], ['미음', 'mieum', 'ㅁ'], ['기역', 'giyeok', 'ㄱ']];
       const bag = ['ㄴ', 'ㅁ', 'ㄱ', 'ㅅ'];
       for (let i = 0; i < 3; i++) { const q = Q[i]; S.show('tos', '이 이름의 글자를 올려 줘.', 'Pon la letra que se llama así.', [q[0], q[1]]); await S.task({ slots: [S.slot({ at: 'map', rx: H[i][0], ry: H[i][1], w: 56, h: 52, fs: 36, need: q[2] })], pieces: bag.filter((c) => Q.slice(0, i).every((x) => x[2] !== c)).map((c) => L(c)), say: q[0] }); }
-      S.hush(); S.put('map', { img: M('ms-21-2') }); await S.heal(.42);
+      S.hush(); S.put('map', { img: M('ms-21-2') }); S.act('tos', 'joy'); await S.heal(.42); S.act('tos', 'point');
       await S.say('tos', '봐, 길이 나타났어!', '¡Mira, apareció el camino!');
-      S.gone('map'); await follow(S);
+      S.gone('map'); S.act('tos', 'stand'); await S.wait(300); await follow(S);
     },
     async '1-2'(S) {
-      S.put('sign', { img: M('jr-m-seed-a'), x: 43, y: 33, w: 150, z: 6 }); S.put('fox', { img: M('cf-fox_5'), x: 79, y: 27, w: 122, z: 9, sh: 1, br: 1, dry: 1, go: 1 }); S.put('bowl', { img: M('ms-21-4'), x: 56, y: 21, w: 82, z: 11, op: 0 });
+      S.put('sign', { img: M('jr-m-seed-a'), x: 43, y: 33, w: 150, z: 6 }); S.put('fox', { act: 'fox', x: 79, y: 27, w: 118, z: 9, sh: 1, dry: 1, go: 1 }); S.act('fox', 'sad'); S.put('bowl', { img: M('ms-21-4'), x: 56, y: 21, w: 82, z: 11, op: 0 });
       await enter(S, 17);
       await S.say('tos', '여우가 기운이 없네.<br>표지판의 이름을 읽어 주자.', 'El zorro está sin fuerzas.<br>Leamos el nombre del cartel.');
       S.show('tos', '이 글자는 어떤 소리일까?', '¿Cómo suena esta palabra?');
       await S.task({ slots: [S.slot({ at: 'sign', rx: .5, ry: .195, w: 126, h: 54, fs: 36, need: '여우', t: '여우', keep: 1 })], pieces: [V('여우', 'yeou'), V('오이', 'oi')], say: '여우' });
-      S.put('fox', { img: M('cf-fox_2'), dry: 0 }); S.put('bowl', { op: 1 });
+      S.put('fox', { dry: 0 }); await S.act('fox', 'oh'); S.put('bowl', { op: 1 }); await S.wait(650); S.act('fox', 'stand');
       await S.say('fox', '내 이름을 읽어 줬구나!', '¡Leíste mi nombre!');
       S.show('fox', '여기 있는 건 뭐야?', '¿Y esto qué es?');
       await S.task({ slots: [S.slot({ at: 'bowl', rx: .5, ry: 1.28, chip: 1, w: 92, h: 46, fs: 30, need: '우유', t: '우유', keep: 1 })], pieces: [V('우유', 'uyu'), V('아이', 'ai')], say: '우유' });
-      S.put('bowl', { x: 68 }); S.put('fox', { img: M('cf-fox_4') }); await S.wait(900); S.gone('bowl');
-      S.put('fox', { img: M('ms-08-1') });
+      S.hush(); S.put('bowl', { x: 71, y: 31, w: 60, op: 0, t: .6 }); await S.wait(420); S.gone('bowl'); S.act('fox', 'drink'); await S.wait(2300); await S.act('fox', 'jump'); await S.wait(250);
+      S.act('fox', 'note');
       await S.say('fox', '이 수첩 받아.<br>읽은 글자는 써 봐야 네 것이 돼.', 'Toma esta libreta.<br>Lo que lees, al escribirlo, es tuyo.');
-      S.hush(); await S.heal(.72); await S.say('fox', '왼쪽 길이야. 따라와!', 'Es por la izquierda. ¡Sígueme!'); S.put('fox', { img: M('cf-fox_1') }); await follow(S);
+      S.hush(); S.act('fox', 'stand'); S.act('tos', 'joy'); await S.heal(.72); S.act('tos', 'stand'); await S.say('fox', '왼쪽 길이야. 따라와!', 'Es por la izquierda. ¡Sígueme!'); await follow(S);
     },
     async '1-3'(S) {
-      S.put('br', { img: M('ms-13-1'), x: 55, y: 34, w: 300, z: 5 }); S.put('tree', { img: ART.tree, x: 84, y: 41, w: 120, z: 4, dry: 1 }); S.put('fox', { img: M('cf-fox_0'), x: 76, y: 21, w: 108, z: 12, sh: 1, br: 1, go: 1 });
+      S.put('br', { img: M('ms-13-1'), x: 55, y: 34, w: 300, z: 5 }); S.put('tree', { img: ART.tree, x: 84, y: 41, w: 120, z: 4, dry: 1 }); S.put('fox', { act: 'fox', x: 76, y: 21, w: 108, z: 12, sh: 1, go: 1 });
       await enter(S, 18);
-      await S.say('fox', '다리가 타 버렸어.<br>나무가 살아야 다리를 놓을 수 있어.', 'El puente se quemó.<br>Con un árbol vivo podemos repararlo.');
+      S.act('fox', 'sad'); await S.wait(500); S.act('fox', 'stand'); await S.say('fox', '다리가 타 버렸어.<br>나무가 살아야 다리를 놓을 수 있어.', 'El puente se quemó.<br>Con un árbol vivo podemos repararlo.');
       S.show('fox', '글자 조각으로 만들어 줘.', 'Fórmala con las piezas.', ['나무', 'namu']);
       let b = S.blocks([{ w: '나', j: ['ㄴ', 'ㅏ'] }, { w: '무', j: ['ㅁ', 'ㅜ'], v: 'd' }], 45); await S.task({ slots: b.slots, pieces: ['ㄴ', 'ㅏ', 'ㅁ', 'ㅜ', 'ㅗ'].map((c) => L(c)), say: '나무' }); b.done(); S.vo('나무'); S.put('tree', { dry: 0 }); await S.wait(1400); b.off();
       S.show('fox', '이제 다리야.', 'Ahora, el puente.', ['다리', 'dari']);
       b = S.blocks([{ w: '다', j: ['ㄷ', 'ㅏ'] }, { w: '리', j: ['ㄹ', 'ㅣ'] }], 45); await S.task({ slots: b.slots, pieces: ['ㄷ', 'ㅏ', 'ㄹ', 'ㅣ', 'ㅂ'].map((c) => L(c)), say: '다리' }); b.done(); S.vo('다리'); await S.wait(1300); b.off();
-      S.put('br', { img: M('ms-13-2') }); S.sfx('clack'); S.hush(); await S.heal(1.4, 2800); S.put('fox', { img: M('cf-fox_4') });
-      await S.say('fox', '됐다! 이제 건너자.', '¡Listo! Ya podemos cruzar.'); S.put('fox', { img: M('cf-fox_1') }); await follow(S);
+      S.put('br', { img: M('ms-13-2') }); S.sfx('clack'); S.hush(); S.act('fox', 'jump'); S.act('tos', 'joy'); await S.heal(1.4, 2800); S.act('tos', 'stand');
+      await S.say('fox', '됐다! 이제 건너자.', '¡Listo! Ya podemos cruzar.'); await follow(S);
     },
     async '2-1'(S) {
-      S.put('el', { img: M('ms-04-1'), x: 62, y: 27, w: 250, z: 8, sh: 1, br: 1, go: 1 });
+      S.put('el', { act: 'el', x: 64, y: 27, w: 176, z: 8, sh: 1, go: 1 }); S.act('el', 'sleep');
       await enter(S, 15);
       await S.say('tos', '코끼리가 길을 막고 있네.', 'Un elefante tapa el camino.');
       S.show('tos', '뭐라고 쓰여 있지?<br>비슷한 두 소리를 잘 들어 봐.', '¿Qué dice ahí?<br>Escucha bien, suenan parecido.');
-      let s = S.slot({ at: 'el', rx: .5, ry: -.2, w: 104, chip: 1, h: 54, fs: 36, need: '자요', t: '자요', keep: 1 }); await S.task({ slots: [s], pieces: [V('자요', 'jayo'), V('짜요', 'jjayo')], say: '자요' }); s.el.remove();
+      let s = S.slot({ at: 'el', rx: .5, ry: .2, w: 104, chip: 1, h: 54, fs: 36, need: '자요', t: '자요', keep: 1 }); await S.task({ slots: [s], pieces: [V('자요', 'jayo'), V('짜요', 'jjayo')], say: '자요' }); s.el.remove();
       await S.say('tos', '아, 자는 거구나.<br>이름을 부르면 일어날까?', 'Ah, está durmiendo.<br>¿Y si lo llamamos por su nombre?');
       S.show('tos', '이름은 어떤 소리일까?', '¿Cómo suena su nombre?');
-      s = S.slot({ at: 'el', rx: .5, ry: -.2, w: 136, chip: 1, h: 54, fs: 36, need: '코끼리', t: '코끼리', keep: 1 }); await S.task({ slots: [s], pieces: [V('코끼리', 'kokkiri'), V('토끼', 'tokki')], say: '코끼리' }); s.el.remove();
-      S.put('el', { img: M('ms-04-2'), w: 190, x: 68 }); await S.wait(900); S.put('el', { img: M('ms-04-4') });
+      s = S.slot({ at: 'el', rx: .5, ry: .2, w: 136, chip: 1, h: 54, fs: 36, need: '코끼리', t: '코끼리', keep: 1 }); await S.task({ slots: [s], pieces: [V('코끼리', 'kokkiri'), V('토끼', 'tokki')], say: '코끼리' }); s.el.remove();
+      S.hush(); await S.act('el', 'wake'); await S.wait(200);
       await S.say('el', '잘 잤다! 어디까지 가?', '¡Qué bien dormí! ¿A dónde van?');
-      S.hush(); await S.heal(.42); S.put('el', { img: M('ms-04-5'), w: 220 }); await S.say('el', '내 등에 타. 멀리까지 보여.', 'Suban a mi espalda.<br>Desde aquí se ve lejos.');
-      S.put('el', { img: M('ms-04-3'), w: 190 }); await follow(S);
+      S.hush(); S.act('el', 'joy'); await S.heal(.42); S.act('el', 'stand'); await S.say('el', '내 등에 타. 멀리까지 보여.', 'Suban a mi espalda.<br>Desde aquí se ve lejos.');
+      await S.act('tos', 'jump'); await follow(S);
     },
     async '2-2'(S) {
             S.put('g1', { html: S.reeds(1), x: 8, y: 26, w: 176, z: 4 }); S.put('g2', { html: S.reeds(1), x: 50, y: 29, w: 190, z: 3 }); S.put('g3', { html: S.reeds(1), x: 93, y: 26, w: 176, z: 4 });
-      S.put('bird', { img: M('ms-23-2'), x: 78, y: 37, w: 100, z: 9, br: 1 }); S.put('ap', { img: ART.apple, x: 47, y: 42, w: 66, z: 8, dry: 1 });
+      S.put('bird', { act: 'bird', x: 78, y: 37, w: 96, z: 9 }); S.put('ap', { img: ART.apple, x: 47, y: 42, w: 66, z: 8, dry: 1 });
       await enter(S, 16);
       await S.say('tos', '풀이 너무 높아서 앞이 안 보여.', 'La hierba es muy alta.<br>No se ve nada.');
       S.show('tos', '저기 앉은 친구는 누구지?', '¿Quién está ahí sentado?');
-      let s = S.slot({ at: 'bird', rx: .5, ry: 1.24, chip: 1, w: 66, h: 52, fs: 36, need: '새', t: '새', keep: 1 }); await S.task({ slots: [s], pieces: [V('새', 'sae'), V('소', 'so')], say: '새' }); S.put('bird', { img: M('ms-23-4') });
+      let s = S.slot({ at: 'bird', rx: .5, ry: 1.24, chip: 1, w: 66, h: 52, fs: 36, need: '새', t: '새', keep: 1 }); await S.task({ slots: [s], pieces: [V('새', 'sae'), V('소', 'so')], say: '새' });
       await S.say('bird', 'ㅗ와 ㅏ를 붙이면 ㅘ가 돼.<br>그럼 이건 뭘까?', 'ㅗ y ㅏ juntas forman ㅘ.<br>Entonces, ¿qué dice aquí?');
       S.show('bird', 'ㅘ를 잘 보고 골라 봐.', 'Fíjate en ㅘ y elige.');
       s = S.slot({ at: 'ap', rx: .5, ry: 1.36, chip: 1, w: 94, h: 52, fs: 34, need: '사과', t: '사과', keep: 1 }); await S.task({ slots: [s], pieces: [V('사과', 'sagwa'), V('사자', 'saja')], say: '사과' }); S.put('ap', { dry: 0 });
       await S.say('bird', '위에서 보면 길이 보여.<br>내가 알려 줄게.', 'Desde arriba se ve el camino.<br>Yo los guío.');
-      S.hush(); S.put('bird', { img: M('ms-23-5'), x: 62, y: 62, w: 110, t: 1.6 }); S.gone('ap'); S.put('g1', { html: S.reeds(0), x: -14, y: 24, t: 1.8 }); S.put('g3', { html: S.reeds(0), x: 114, y: 24, t: 1.8 }); S.put('g2', { html: S.reeds(0), x: 52, y: 6, op: 0, t: 1.8 });
-      await S.heal(.72); S.put('bird', { x: 130, t: 2 }); await follow(S);
+      S.hush(); S.A.bird.querySelectorAll('.sl').forEach((e) => e.remove()); S.walk('bird', 60, { y: 62, v: 170, keep: 1 }); S.gone('ap'); S.put('g1', { html: S.reeds(0), x: -14, y: 24, t: 1.8 }); S.put('g3', { html: S.reeds(0), x: 114, y: 24, t: 1.8 }); S.put('g2', { html: S.reeds(0), x: 52, y: 6, op: 0, t: 1.8 });
+      await S.heal(.72); S.put('bird', { go: 1 }); await follow(S);
     },
     async '2-3'(S) {
-      S.put('gate', { img: M('ms-13-3'), x: 55, y: 32, w: 300, z: 5, dry: 1 }); S.put('mag', { img: M('ms-02-1'), x: 80, y: 21, w: 96, z: 10, sh: 1, br: 1, dry: 1 });
+      S.put('gate', { img: M('ms-13-3'), x: 55, y: 32, w: 300, z: 5, dry: 1 }); S.put('mag', { act: 'mag', x: 80, y: 21, w: 90, z: 10, dry: 1 });
       await enter(S, 17);
       await S.say('tos', '덩굴이 길을 막았어.<br>저 친구를 불러 보자.', 'Las enredaderas cierran el paso.<br>Llamemos a ese amigo.');
       S.show('tos', '이름을 만들어 줘.', 'Forma su nombre.', ['까치', 'kkachi']);
-      let b = S.blocks([{ w: '까', j: ['ㄲ', 'ㅏ'] }, { w: '치', j: ['ㅊ', 'ㅣ'] }], 45, 48); await S.task({ slots: b.slots, pieces: ['ㄲ', 'ㅏ', 'ㅊ', 'ㅣ', 'ㄱ'].map((c) => L(c)), say: '까치' }); b.done(); S.vo('까치'); S.put('mag', { img: M('ms-02-3'), dry: 0 }); await S.wait(1300); b.off();
+      let b = S.blocks([{ w: '까', j: ['ㄲ', 'ㅏ'] }, { w: '치', j: ['ㅊ', 'ㅣ'] }], 45, 48); await S.task({ slots: b.slots, pieces: ['ㄲ', 'ㅏ', 'ㅊ', 'ㅣ', 'ㄱ'].map((c) => L(c)), say: '까치' }); b.done(); S.vo('까치'); S.put('mag', { dry: 0 }); await S.wait(1300); b.off();
       await S.say('mag', '나 불렀어?<br>뭐가 필요해?', '¿Me llamaron?<br>¿Qué necesitan?');
       S.show('tos', '덩굴을 자를 것이 필요해.', 'Algo para cortar las ramas.', ['가위', 'gawi']);
       b = S.blocks([{ w: '가', j: ['ㄱ', 'ㅏ'] }, { w: '위', j: ['ㅇ', 'ㅟ'], v: 'x' }], 45, 48); await S.task({ slots: b.slots, pieces: ['ㄱ', 'ㅏ', 'ㅇ', 'ㅟ', 'ㅢ'].map((c) => L(c)), say: '가위' }); b.done(); S.vo('가위'); await S.wait(1300); b.off();
       await S.say('mag', '가위? 그거라면 내 둥지에 있어!', '¿Tijeras? ¡Tengo unas en mi nido!');
-      S.hush(); S.put('mag', { img: M('ms-02-5'), x: 56, y: 48, w: 130, t: 1.1 }); await S.wait(1100); S.sfx('clack'); await S.wait(250); S.sfx('clack'); S.put('gate', { img: M('ms-13-4'), dry: 0 }); await S.heal(1.4, 2800);
-      S.put('mag', { img: M('ms-02-4'), x: 80, y: 21, w: 96 }); await S.say('mag', '자, 길이 열렸어.', 'Listo, el paso está abierto.'); await follow(S);
+      S.hush(); await S.walk('mag', 60, { y: 47, keep: 1 }); await S.walk('mag', 56, { y: 48, v: 26, keep: 1 }); S.sfx('clack'); await S.wait(250); S.sfx('clack'); S.put('gate', { img: M('ms-13-4'), dry: 0 }); S.act('tos', 'joy'); await S.heal(1.4, 2800); S.act('tos', 'stand'); await S.walk('mag', 80, { y: 21 }); S.act('mag', 'joy'); await S.wait(500); S.act('mag', 'stand');
+      await S.say('mag', '자, 길이 열렸어.', 'Listo, el paso está abierto.'); S.put('mag', { go: 1 }); await follow(S);
     },
     async '3-1'(S) {
       S.night(1); S.put('w1', { html: '<i></i>', x: 40, y: 58, w: 96, z: 6 }); S.put('bowl', { img: M('ms-21-5'), x: 72, y: 22, w: 112, z: 9 });
@@ -263,21 +269,21 @@
       S.show('tos', '배도 고프다. 그릇에는?', 'Y qué hambre. ¿Qué va en el tazón?', ['밥', 'bap']);
       b = S.blocks([{ w: '밥', j: ['=ㅂ', '=ㅏ', 'ㅂ'], v: 'rf' }], 44); await S.task({ slots: b.slots, pieces: ['ㅂ', 'ㅇ', 'ㄴ'].map((c) => L(c)), say: '밥' }); b.done(); S.vo('밥'); S.put('bowl', { img: M('ms-21-6') }); await S.wait(1200); b.off();
       await S.say('tos', '아래에 한 글자가 더 있었네.', 'Había una letra más abajo.');
-      S.hush(); S.put('fox', { img: M('cf-fox_3'), x: 48, y: 25, w: 104, z: 8, sh: 1, op: 0 }); await S.wait(60); S.put('fox', { op: 1 }); await S.heal(.42);
-      await S.say('fox', '다 같이 먹고 좀 쉬자.', 'Comamos juntos y descansemos.');
+      S.hush(); S.act('tos', 'eat'); S.put('fox', { act: 'fox', x: 128, y: 27, w: 104, z: 8, sh: 1 }); await S.wait(300); await S.walk('fox', 50); await S.heal(.42);
+      await S.say('fox', '다 같이 먹고 좀 쉬자.', 'Comamos juntos y descansemos.'); S.hush(); S.act('fox', 'drink'); await S.wait(1700);
     },
     async '3-2'(S) {
-      S.night(.62); S.put('moon', { img: ART.moon, x: 40, y: 58, w: 64, z: 2 }); S.put('hen', { img: M('ms-05-1'), x: 72, y: 32, w: 122, z: 8, sh: 1, br: 1, dry: 1 }); S.put('soil', { html: '<svg viewBox="0 0 160 60"><path d="M6 54Q14 22 48 26Q70 6 98 22Q140 18 154 54Z" fill="#B98A5E" stroke="#5B3A24" stroke-width="3.500" stroke-linejoin="round"/><path d="M40 40h12M78 32h14M112 42h10" stroke="#8F6440" stroke-width="4" stroke-linecap="round"/></svg>', x: 44, y: 24, w: 120, z: 9 });
+      S.night(.62); S.put('moon', { img: ART.moon, x: 40, y: 58, w: 64, z: 2 }); S.put('hen', { act: 'hen', x: 72, y: 32, w: 112, z: 8, sh: 1, dry: 1 }); S.act('hen', 'sleep'); S.put('soil', { html: '<svg viewBox="0 0 160 60"><path d="M6 54Q14 22 48 26Q70 6 98 22Q140 18 154 54Z" fill="#B98A5E" stroke="#5B3A24" stroke-width="3.500" stroke-linejoin="round"/><path d="M40 40h12M78 32h14M112 42h10" stroke="#8F6440" stroke-width="4" stroke-linecap="round"/></svg>', x: 44, y: 24, w: 120, z: 9 });
       await enter(S, 15);
       await S.say('tos', '아무리 기다려도 아침이 안 와.', 'Esperamos y esperamos,<br>pero no amanece.');
       S.show('tos', '받침이 두 개야.<br>어떤 소리가 날까?', 'Hay dos letras abajo.<br>¿Cómo sonará?');
-      let s = S.slot({ at: 'hen', rx: .5, ry: -.2, chip: 1, w: 74, h: 58, fs: 40, need: '닭', t: '닭', keep: 1 }); await S.task({ slots: [s], pieces: [V('닭', 'dak'), V('달', 'dal')], say: '닭' }); S.put('hen', { img: M('ms-05-4'), dry: 0 });
+      let s = S.slot({ at: 'hen', rx: .5, ry: -.2, chip: 1, w: 74, h: 58, fs: 40, need: '닭', t: '닭', keep: 1 }); await S.task({ slots: [s], pieces: [V('닭', 'dak'), V('달', 'dal')], say: '닭' }); S.put('hen', { dry: 0 }); S.act('hen', 'stand');
       await S.say('hen', '받침이 둘이어도 소리는 하나야.', 'Aunque haya dos letras,<br>solo suena una.');
       s.el.remove(); S.show('hen', '그럼 이것도 읽어 볼래?', '¿Y esta? ¿La lees?');
       s = S.slot({ at: 'soil', rx: .5, ry: -.55, chip: 1, w: 74, h: 58, fs: 40, need: '흙', t: '흙', keep: 1 }); await S.task({ slots: [s], pieces: [V('흙', 'heuk'), V('흘', 'heul')], say: '흙' }); s.el.remove();
-      S.hush(); S.put('hen', { img: M('ms-05-3') }); S.sfx('chirp'); await S.wait(700); S.gone('moon'); S.night(0); await S.heal(.72, 3000);
+      S.hush(); S.act('hen', 'crow'); await S.wait(640); S.sfx('chirp'); await S.wait(900); S.gone('moon'); S.night(0); await S.heal(.72, 3000);
       S.put('spr', { img: B('e74fce9671580ec2e7672c0f389c5007'), x: 44, y: 24.5, w: 96, z: 10, op: 0 }); S.gone('soil'); await S.wait(60); S.put('spr', { op: 1 });
-      S.put('hen', { img: M('ms-05-4') }); await S.say('hen', '아침이다! 흙에서 싹도 났네.', '¡Ya es de día!<br>Y salió un brote.'); S.put('hen', { go: 1 }); await follow(S);
+      S.act('hen', 'stand'); await S.say('hen', '아침이다! 흙에서 싹도 났네.', '¡Ya es de día!<br>Y salió un brote.'); S.put('hen', { go: 1 }); await follow(S);
     },
     async '3-3'(S) {
       const W3 = [['꽃', 'kkot', 34, 24], ['꽃이', 'kkochi', 60, 29], ['꽃을', 'kkocheul', 86, 24]];
@@ -288,7 +294,7 @@
       S.show('tos', '같은 소리의 꽃에 올려 줘.', 'Pon cada sonido en su flor.');
       const sl = W3.map((w, i) => S.slot({ at: 'f' + i, rx: .5, ry: 1.22, chip: 1, w: 74, h: 48, fs: 32, need: w[0], t: w[0], keep: 1 }));
       await S.task({ slots: sl, pieces: W3.map((w) => V(w[0], w[1])), good: (p) => { const i = W3.findIndex((w) => w[0] === p.key); const e = S.A['f' + i]; const svg = e.querySelector('svg'); if (svg) svg.outerHTML = S.flower(1, 0); } });
-      S.hush(); await S.heal(1.4, 2800); await S.say('tos', '마을까지 꽃길이야!', '¡Flores hasta el pueblo!'); await follow(S);
+      S.hush(); S.act('tos', 'joy'); await S.heal(1.4, 2800); S.act('tos', 'point'); await S.say('tos', '마을까지 꽃길이야!', '¡Flores hasta el pueblo!'); await follow(S);
     },
     async '4-1'(S) {
       S.put('tub', { img: M('ms-13-5'), x: 46, y: 41, w: 150, z: 6 }); S.put('pit', { img: ART.fire, x: 84, y: 45, w: 72, z: 6 }); S.put('gr', { img: ART.grass, x: 62, y: 28, w: 104, z: 7, dry: 1 });
@@ -297,7 +303,7 @@
       S.show('tos', '첫 글자를 찾아 줘.', 'Busca la primera letra.');
       const X = [['tub', 'ㅁ', 'ㅜㄹ', '물', .5, .56], ['pit', 'ㅂ', 'ㅜㄹ', '불', .5, 1.52], ['gr', 'ㅍ', 'ㅜㄹ', '풀', .5, 1.42]], bs = X.map((x) => { const q = D.createElement('div'); q.className = 'bl'; q.style.cssText = `left:50%;top:${x[5] * 100}%;z-index:21`; q.innerHTML = `<div class="bx" style="width:calc(var(--u)*78);height:calc(var(--u)*82);border-radius:calc(var(--u)*15)"><span class="wh" style="font-size:calc(var(--u)*50)">${x[3]}</span><span class="fx jm" style="left:50%;top:55%;font-size:calc(var(--u)*27)">ㅜ</span><span class="fx jm" style="left:50%;top:82%;font-size:calc(var(--u)*27)">ㄹ</span></div>`; S.A[x[0]].appendChild(q); return S.slot({ host: q.firstChild, rx: .5, ry: .22, w: 46, h: 28, fs: 25, need: x[1] }); }); bs.forEach((s) => s.el.classList.add('jm'));
       let played = 0;
-      await S.task({ slots: bs, pieces: ['ㅁ', 'ㅂ', 'ㅍ'].map((c) => L(c)), good: (p, s) => { const i = bs.indexOf(s); s.el.parentNode.classList.add('dn'); S.vo(X[i][3]); if (i === 2) S.put('gr', { dry: 0 }); }, bad: (p, s) => { if (p.key === 'ㅂ' && s.need === 'ㅍ' && !played) { played = 1; S.vo('불'); S.put('gr', { img: ART.fire }); S.show('tos', '앗, 화단에 불이야! 물, 물!', '¡Ay, fuego en las plantas! ¡Agua!'); setTimeout(() => { S.put('gr', { img: ART.grass }); S.show('tos', '휴. 다시 골라 줘.', 'Uf. Elige otra vez.'); }, 2300); return true; } return false; } });
+      await S.task({ slots: bs, pieces: ['ㅁ', 'ㅂ', 'ㅍ'].map((c) => L(c)), good: (p, s) => { const i = bs.indexOf(s); s.el.parentNode.classList.add('dn'); S.vo(X[i][3]); if (i === 2) S.put('gr', { dry: 0 }); }, bad: (p, s) => { if (p.key === 'ㅂ' && s.need === 'ㅍ' && !played) { played = 1; S.vo('불'); S.put('gr', { img: ART.fire }); S.act('tos', 'oh'); S.show('tos', '앗, 화단에 불이야! 물, 물!', '¡Ay, fuego en las plantas! ¡Agua!'); setTimeout(() => { S.put('gr', { img: ART.grass }); S.act('tos', 'stand'); S.show('tos', '휴. 다시 골라 줘.', 'Uf. Elige otra vez.'); }, 2300); return true; } return false; } });
       await S.wait(700); S.hush(); await S.heal(.42); await S.say('tos', '첫 글자만 다르네.', 'En español también pasa:<br>gato, pato.'); await S.say('tos', '이제 화단에 물을 줄 수 있겠다.', 'Ahora sí podemos regar las plantas.'); await follow(S);
     },
     async '4-2'(S) {
@@ -313,23 +319,23 @@
       await S.task({ slots: [sa, sc], pieces: [Y('고'), Y('닭'), Y('포')], good: (p) => { if (p.key === '고') { S.vo('고기'); S.put('mos', { x: 130, y: 76 }); } else S.vo('닭'); } });
       S.show('tos', '이제 골라 봐. 뭐 먹을래?', '¡Listo! ¿Qué quieres comer?');
       const i = await S.choose([{ t: '고기 구이', img: ART.meat, cls: 'p' }, { t: '닭 수프', img: M('ms-21-5'), cls: 'p' }]); S.vo(i ? '닭' : '고기');
-      S.put('dish', { img: i ? M('ms-21-4') : ART.meat, x: 40, y: 18, w: 96, z: 13, op: 0 }); await S.wait(60); S.put('dish', { op: 1 }); S.hush(); await S.heal(.72);
-      await S.say('tos', '맛있겠다. 잘 먹겠습니다!', '¡Qué rico! ¡Buen provecho!'); S.gone('dish'); await follow(S);
+      S.put('dish', { img: i ? M('ms-21-4') : ART.meat, x: 40, y: 18, w: 96, z: 13, op: 0 }); await S.wait(60); S.put('dish', { op: 1 }); S.hush(); S.act('tos', 'joy'); await S.heal(.72); S.act('tos', 'stand');
+      await S.say('tos', '맛있겠다. 잘 먹겠습니다!', '¡Qué rico! ¡Buen provecho!'); S.gone('dish'); S.hush(); if (i) { S.act('tos', 'eat'); await S.wait(1500); } await S.act('tos', 'jump'); await S.wait(250); await follow(S);
     },
     async '4-3'(S) {
       S.put('sg', { img: M('ms-13-6'), x: 50, y: 39.5, w: 320, z: 4 });
-      S.put('fox', { img: M('cf-fox_2'), x: 34, y: 27, w: 78, z: 10, sh: 1, br: 1 }); S.put('el', { img: M('ms-04-3'), x: 54, y: 29, w: 104, z: 7, sh: 1, br: 1 }); S.put('bird', { img: M('ms-23-1'), x: 73, y: 27, w: 62, z: 9, sh: 1, br: 1 }); S.put('mag', { img: M('ms-02-1'), x: 90, y: 28, w: 66, z: 8, sh: 1, br: 1 });
+      S.put('fox', { act: 'fox', x: 35, y: 27, w: 80, z: 10, sh: 1 }); S.put('el', { act: 'el', x: 55, y: 29, w: 98, z: 7, sh: 1 }); S.put('bird', { act: 'bird', x: 74, y: 27, w: 62, z: 9, sh: 1 }); S.put('mag', { act: 'mag', x: 91, y: 28, w: 62, z: 8, sh: 1 });
       await enter(S, 13);
       await S.say('tos', '우리 마을이야.<br>다들 와 있었네!', 'Es nuestro pueblo.<br>¡Ya están todos aquí!');
       S.show('fox', '우리가 뭐라고 하는지 읽어 줘.', 'Lee lo que te decimos.');
-      let s = S.slot({ at: 'fox', rx: .9, ry: -.3, chip: 1, w: 150, h: 48, fs: 27, need: '안녕하세요', t: '안녕하세요', keep: 1 }); await S.task({ slots: [s], pieces: [V('안녕하세요', 'annyeong<br>haseyo'), V('감사합니다', 'gamsa<br>hamnida')], say: '안녕하세요' }); s.el.remove(); S.put('fox', { img: M('cf-fox_4') });
+      let s = S.slot({ at: 'fox', rx: .9, ry: -.3, chip: 1, w: 150, h: 48, fs: 27, need: '안녕하세요', t: '안녕하세요', keep: 1 }); await S.task({ slots: [s], pieces: [V('안녕하세요', 'annyeong<br>haseyo'), V('감사합니다', 'gamsa<br>hamnida')], say: '안녕하세요' }); s.el.remove(); S.act('fox', 'jump');
       S.show('el', '나도 할 말이 있어.', 'Yo también quiero decir algo.');
-      s = S.slot({ at: 'el', rx: .5, ry: -.22, chip: 1, w: 150, h: 48, fs: 27, need: '감사합니다', t: '감사합니다', keep: 1 }); await S.task({ slots: [s], pieces: [V('감사합니다', 'gamsa<br>hamnida'), V('안녕하세요', 'annyeong<br>haseyo')], say: '감사합니다' }); s.el.remove(); S.put('el', { img: M('ms-04-4') });
+      s = S.slot({ at: 'el', rx: .5, ry: -.22, chip: 1, w: 150, h: 48, fs: 27, need: '감사합니다', t: '감사합니다', keep: 1 }); await S.task({ slots: [s], pieces: [V('감사합니다', 'gamsa<br>hamnida'), V('안녕하세요', 'annyeong<br>haseyo')], say: '감사합니다' }); s.el.remove(); S.act('el', 'joy');
       await S.say('bird', '글자를 하나씩 모아 왔어.<br>마을 이름을 완성해 줘.', 'Cada uno trajo una sílaba.<br>Completa el nombre del pueblo.');
       S.show('bird', '한글이 사는 나라, 한글나라!', '¡El país del hangul!', ['한글나라', 'hangeul nara']);
       const N = ['한', '글', '나', '라'], sl = N.map((c, i) => S.slot({ at: 'sg', rx: .26 + i * .16, ry: .61, w: 46, h: 50, fs: 38, need: c })); await S.task({ slots: sl, pieces: N.map((c) => Y(c)), good: (p) => S.vo(p.key) });
-      S.hush(); S.put('hen', { img: M('ms-05-5'), x: 118, y: 15, w: 112, z: 13, sh: 1, hop: 1, t: 1.4 }); await S.wait(60); S.put('hen', { x: 60 }); await S.wait(1400); S.put('hen', { hop: 0, br: 1 });
-      ['fox', 'mag', 'bird'].forEach((k) => S.put(k, { img: M(k === 'fox' ? 'cf-fox_4' : k === 'mag' ? 'ms-02-4' : 'ms-23-4') })); S.sfx('bell'); await S.heal(1.4, 3200);
+      S.hush(); S.put('hen', { act: 'hen', x: 120, y: 15, w: 100, z: 13, sh: 1 }); await S.walk('hen', 60);
+      S.act('mag', 'joy'); S.act('el', 'joy'); S.act('tos', 'jump').then(() => S.act('tos', 'wave')); setTimeout(() => S.act('fox', 'jump').then(() => S.act('fox', 'joy')), 260); S.sfx('bell'); await S.heal(1.4, 3200); S.act('tos', 'stand');
       await S.say('tos', '안녕하세요. 다녀왔습니다!', '¡Hola a todos! ¡Ya volvimos!'); S.put('home', { img: ART.home, x: 50, y: 50.5, w: 24, z: 2, op: 0 });
       await S.say('hen', '네가 읽어 줘서<br>우리 모두 깨어났어.', 'Despertamos todos<br>porque tú leíste.');
     },
