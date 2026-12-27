@@ -4,10 +4,14 @@
 import sys, os, json, re
 import numpy as np, cv2
 from PIL import Image
+ONLY = sys.argv[2].split(',') if len(sys.argv) > 2 else []  # 이름을 적으면 그 친구만 다시 자름
+SPLIT = {'tos': 3}  # 이 줄부터는 둘째 그림(act-tos-2.webp)으로 나눔: 새싹부터 쓰는 동작
 DIR = sys.argv[1] + '/'; OUT = 'assets/media/'
 # 이름: [(파일, 좌우 뒤집기, 쓸 칸들, 발을 바닥에 붙일지)], 첫 장의 크기가 기준. 걷기는 오른쪽으로 걷게 뒤집음
 SRC = {
-  'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0)],
+  'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0), ('act-toto-climb', 0, range(8), 1), ('act-toto-horn', 0, range(8), 1), ('act-toto-turnb', 0, range(8), 1)],
+  # 새싹 1화 사슴 (12/27 15:43 사장님: "1화 만들어 보고 그 그림체를 기준으로"). 원본은 art/act/src
+  'deer': [('act-deer-talk', 0, range(8), 1), ('act-deer-walk', 1, range(8), 1), ('act-deer-climb', 0, range(8), 1), ('act-deer-turnb', 0, range(8), 1)],
   'fox': [('act-fox-talk-2', 0, range(8), 1), ('act-fox-walk-1', 1, range(8), 1), ('act-fox-act-3', 0, range(8), 0), ('act-fox-turn', 0, range(1, 7), 1)],
   # 코끼리: 서 있기 4 · 돌아서기 6 · 걷기 8 · 자다가 앉기 8 · 일어서기 8 (12/27 12:52 사장님: "코끼리 움직임 어색함" → 사이 동작을 채움)
   'el': [('act-elephant-wake-2', 0, [4, 5, 6, 7], 1), ('act-el-turn', 0, range(1, 7), 1), ('act-elephant-walk2-3', 1, range(8), 1), ('act-el-up1', 0, range(8), 1), ('act-el-up2', 0, range(8), 1)],
@@ -58,15 +62,17 @@ def match(ref, box, q, scales):
     return best
 atlas = {}
 for name, L in SRC.items():
+    if ONLY and name not in ONLY: continue
     fr = []; ref = None; up2 = None
     for si, (f, flip, idx, foot) in enumerate(L):
         p = DIR + f + '.png'
         if not os.path.exists(p): print('없음', p); continue
-        C0 = cells(p); mode = 'grid' if '-up' in f else 'feet' if '-turn' in f else ''; C = [crop(C0[i], (i % 4 * 384 + 192) if mode == 'grid' else None) for i in idx]
+        C0 = cells(p); mode = 'grid' if '-up' in f else 'feet' if '-turn' in f else 'back' if '-climb' in f else ''; C = [crop(C0[i], (i % 4 * 384 + 192) if mode == 'grid' else None) for i in idx]
         if flip: C = [c[:, ::-1].copy() for c in C]
         if ref is None: ref = C[0]; rb = head(ref); sc = 1.0; first = C[0]; mb = rb
         else:  # 이 장의 첫 칸으로 크기 맞추기(뒤집힌 장은 뒤집어 비교)
             t = C[0][:, ::-1] if flip else C[0]; b = match(ref, rb, t, np.arange(.8, 1.26, .01)); sc = {'act-magpie-1': 1.06, 'act-toto-walk-1': 1.02}.get(f) or (b[1] if b[0] > .55 else (bbox(ref)[3] - bbox(ref)[1]) / (bbox(C[0])[3] - bbox(C[0])[1])); print(name, f, 'scale %.2f 점수 %.2f' % (sc, b[0]))
+            if mode == 'back': sc = (bbox(ref)[3] - bbox(ref)[1]) / (bbox(C[0])[3] - bbox(C[0])[1])  # 뒷모습은 얼굴이 없어 키로 맞춤
             first = C[0]; mb = head(first)
         if mode == 'grid':  # 칸마다 자리가 맞춰진 연속 동작: 한 장을 통째로 옮김. 일어선 마지막 칸 = 서 있는 그림, 앉은 마지막 칸 = 일어서기 첫 칸
             if f.endswith('up2') or not up2: t = crop(cells(DIR + 'act-el-up2.png')[7], 3 * 384 + 192); b = match(ref, rb, t, np.arange(.85, 1.2, .01)); up2 = (b[1], (b[2] + P) / b[1] - P)
@@ -75,7 +81,7 @@ for name, L in SRC.items():
         for i, c in enumerate(C):
             if mode == 'grid': v = (1,); dx = gdx
             elif mode == 'feet': v = (1,); dx = feet(c) - feet(ref) / sc
-            elif flip or si == 0: v = match(first, mb, c, [1.0]); dx = v[2] if v[0] > .5 else 0
+            elif flip or si == 0 or mode == 'back': v = match(first, mb, c, [1.0]); dx = v[2] if v[0] > .5 else 0
             else: v = match(ref, rb, c, [sc]); dx = (v[2] + P) / sc - P if v[0] > .5 else 0  # 서 있는 기준 그림의 머리 자리에 맞춤
             x0, y0, x1, y1 = bbox(c); dy = (2*P - y1) if foot else 0
             M = np.float32([[sc, 0, P - (P + dx) * sc], [0, sc, 2*P - (2*P - dy) * sc]]); c = cv2.warpAffine(np.dstack([c[..., :3] * (c[..., 3:4] / 255.), c[..., 3]]).astype('float32'), M, (2*P, 2*P + 60), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
@@ -88,9 +94,10 @@ for name, L in SRC.items():
     B = np.array([bbox(c) for c in fr]); s0 = bbox(fr[0]); x0, y0, x1, y1 = B[:, 0].min() - 3, B[:, 1].min() - 3, B[:, 2].max() + 3, B[:, 3].max() + 3; cw, ch = x1 - x0, y1 - y0; cols = 8; rows = (len(fr) + 7) // 8
     A = np.zeros((rows * ch, cols * cw, 4), 'uint8')
     for i, c in enumerate(fr): r, k = divmod(i, 8); A[r*ch:(r+1)*ch, k*cw:(k+1)*cw] = c[y0:y1, x0:x1]
-    Image.fromarray(A).save(OUT + f'act-{name}.webp', quality=86, method=6, alpha_quality=90)
-    w, h = s0[2] - s0[0], s0[3] - s0[1]; atlas[name] = [round(float(v), 4) for v in (cw / w, ch / w, (s0[0] - x0) / w, (y1 - s0[3]) / w, h / w)] + [int(rows)]; print(name, len(fr), (cw, ch), A.shape, os.path.getsize(OUT + f'act-{name}.webp') // 1024, 'KB')
+    sp = SPLIT.get(name, rows); Image.fromarray(A[:sp * ch]).save(OUT + f'act-{name}.webp', quality=86, method=6, alpha_quality=90)
+    if sp < rows: Image.fromarray(A[sp * ch:]).save(OUT + f'act-{name}-2.webp', quality=86, method=6, alpha_quality=90)
+    w, h = s0[2] - s0[0], s0[3] - s0[1]; atlas[name] = [round(float(v), 4) for v in (cw / w, ch / w, (s0[0] - x0) / w, (y1 - s0[3]) / w, h / w)] + [int(sp)] + ([int(rows - sp)] if sp < rows else []); print(name, len(fr), (cw, ch), A.shape, os.path.getsize(OUT + f'act-{name}.webp') // 1024, 'KB')
 js = 'src/shared/act.js'
 if os.path.exists(js):
-    s = open(js).read(); s = re.sub(r'const ATLAS = \{.*?\};', 'const ATLAS = ' + json.dumps(atlas) + ';', s, count=1); open(js, 'w').write(s)
+    s = open(js).read(); old = json.loads(re.search(r'const ATLAS = (\{.*?\});', s).group(1)); old.update(atlas); atlas = old; s = re.sub(r'const ATLAS = \{.*?\};', 'const ATLAS = ' + json.dumps(atlas) + ';', s, count=1); open(js, 'w').write(s)
 print(json.dumps(atlas))
