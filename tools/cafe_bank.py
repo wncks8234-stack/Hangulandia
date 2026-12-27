@@ -4,6 +4,7 @@
     ckE · ckH        쿠키(음절):      [뜻, 음절, 가짜 음절]
     ckA · ckB · ckC  쿠키(단어 탐험): [단어, 뜻, 챕터, 묶음 번호]  (씨앗 · 새싹 · 꽃잎)
     caE · caH        케이크(문장):    [뜻, 조각, 가짜 조각, 해설, 챕터]
+    at               juE~caH 줄마다 어느 챕터에서 배우는지: 0~3 씨앗, 4~11 새싹, 12~19 꽃잎 (카페가 손님 말을 진도에 맞춤)
 """
 import sys
 
@@ -52,6 +53,17 @@ def clear_syllables(parts, fakes):
     return out
 
 
+def reading_chapter(text):
+    """글자만 보고 읽을 수 있게 되는 챕터: 기본 0, 쌍자음 · 복합모음 1, 받침 2."""
+    top = 0
+    for c in text:
+        part = split_syllable(c)
+        if part:
+            first, vowel, last = part
+            top = max(top, 2 if last else 1 if first in (1, 4, 8, 10, 13) or VOWELS[vowel] not in 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ' else 0)
+    return top
+
+
 def build(data):
     bank = {}
     for q in data('quiz/questions'):
@@ -90,6 +102,15 @@ def build(data):
     for pool in ('ckE', 'ckH'):
         for row in bank[pool]:
             row[2] = clear_syllables(row[1], row[2])
+
+    first, start = {}, {'LH': 0, 'SS': 4, 'GE': 12}
+    for level in start:
+        for group in data('quiz/words')[level]:
+            for word, *_ in group[5]:
+                first.setdefault(word, start[level] + int(group[4]) - 1)
+    bank['at'] = {p: [reading_chapter(r[0]) for r in bank[p]] for p in ('juE', 'juH')}
+    bank['at'].update({p: [first.get(''.join(r[1]), reading_chapter(''.join(r[1]))) for r in bank[p]] for p in ('ckE', 'ckH')})
+    bank['at'].update({p: [start[level] + r[4] - 1 for r in bank[p]] for p, level in (('caE', 'SS'), ('caH', 'GE'))})
 
     missing = {r[3] for p in ('caE', 'caH') for r in bank[p] if r[3]} - set(data('cafe/explanations-es'))
     if missing:

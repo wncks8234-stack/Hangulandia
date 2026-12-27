@@ -14,4 +14,5 @@ python3 tools/qa/cafe/big2.py 2>&1 | grep -E "^done 1 errors \[\]" >/dev/null &&
 python3 tools/qa/cafe/plant_run.py "$R" /tmp/cafe-qa/pl 2>&1 | grep -E "^saved \{" >/dev/null && echo "화분 ok" || { echo "화분 실패"; exit 1; }
 python3 tools/qa/cafe/parts.py 2>&1 | grep -E "^errors \[\]" >/dev/null && echo "꾸미기·뽑기 ok" || { echo "꾸미기·뽑기 실패"; exit 1; }
 for e in 0 1 2; do python3 tools/qa/cafe/boxshot.py $e /tmp/cafe-qa/stage$e.png '{}' 2>&1 | grep -q "errors \[\]" || { echo "단계$e 화면 오류"; exit 1; }; done
+python3 tools/qa/cafe/level.py | tail -1 | grep -q "진도 ok" && echo "진도에 맞는 손님 ok" || { echo "진도에 맞는 손님 실패"; exit 1; }
 echo "카페 전체 검사 통과 (스크린샷 /tmp/cafe-qa, 블록아웃 상자 표시)"
