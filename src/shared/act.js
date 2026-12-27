@@ -5,20 +5,20 @@
 (() => {
   'use strict';
   const D = document, W = window;
-  const ATLAS = {"tos": [1.1673, 1.8735, 0.0776, 0.0122, 1.8163, 3], "fox": [1.1953, 1.4688, 0.1016, 0.0117, 1.332, 3], "el": [1.2528, 1.3132, 0.1283, 0.0113, 1.2566, 2], "bird": [1.3594, 1.3274, 0.1851, 0.0107, 1.2989, 1], "mag": [1.6185, 1.4498, 0.245, 0.012, 1.261, 1], "hen": [1.2355, 1.4348, 0.2029, 0.0109, 1.3841, 2], "ex": [1.1559, 1.6046, 0.1445, 0.0114, 1.5817, 1]};
-  /* 자세: 칸 번호. t = 말할 때 입 모양, b = 깜빡일 때, seq = [칸, ms] 차례로(끝나면 then 자세로), loop = 되풀이 */
+  const ATLAS = {"tos": [1.1673, 1.8735, 0.0776, 0.0122, 1.8163, 3], "fox": [1.1953, 1.4688, 0.1016, 0.0117, 1.332, 4], "el": [1.2981, 1.3509, 0.0642, 0.0113, 1.2566, 5], "bird": [1.3594, 1.3274, 0.1851, 0.0107, 1.2989, 1], "mag": [1.6185, 1.4498, 0.245, 0.012, 1.261, 1], "hen": [1.2572, 1.4348, 0.2246, 0.0109, 1.3841, 3], "ex": [1.1559, 1.6046, 0.1445, 0.0114, 1.5817, 1]};
+  /* 자세: 칸 번호. t = 말할 때 입 모양, b = 깜빡일 때, seq = [칸, ms] 차례로(끝나면 then 자세로), hard = 칸 사이가 촘촘해 겹치지 않고 바로, loop = 되풀이, zz = 자는 숨, turn = 왼쪽 → 오른쪽으로 돌아서기 */
   const TALK = { t: [2, 3, 2, 0], b: 1 };
   const P = {
     tos: { stand: { f: 0, ...TALK }, point: { seq: [[20, 110], [4, 0]] }, half: { f: 20 }, think: { f: 5 }, oh: { f: 6 }, joy: { f: 7 }, map: { f: 21 }, eat: { f: 22 }, wave: { loop: [[23, 300], [20, 260]] }, jump: { seq: [[16, 170], [17, 120], [18, 230], [19, 150]], up: 1, then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
-    fox: { stand: { f: 0, ...TALK }, sad: { f: 4 }, oh: { f: 5 }, point: { f: 6 }, joy: { f: 7 }, bowl: { f: 20 }, drink: { loop: [[21, 1500], [20, 1300]] }, note: { f: 23, t: [22, 23] }, jump: { seq: [[16, 170], [17, 120], [18, 230], [19, 150]], up: 1, then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
-    el: { stand: { f: 0, t: [2, 0], b: 1 }, joy: { f: 3 }, sleep: { loop: [[4, 1500], [5, 1300]], slow: 1 }, wake: { seq: [[6, 900], [7, 1100]], then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
+    fox: { turn: [24, 25, 26, 27, 28, 29], stand: { f: 0, ...TALK }, sad: { f: 4 }, oh: { f: 5 }, point: { f: 6 }, joy: { f: 7 }, bowl: { f: 20 }, drink: { loop: [[21, 1500], [20, 1300]] }, note: { f: 23, t: [22, 23] }, jump: { seq: [[16, 170], [17, 120], [18, 230], [19, 150]], up: 1, then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
+    el: { stand: { f: 0, t: [2, 0], b: 1 }, joy: { f: 3 }, sleep: { f: 18, zz: 1 }, wake: { seq: [[18, 300], [19, 420], [20, 170], [21, 620], [22, 150], [23, 150], [24, 190], [25, 1050], [26, 170], [27, 190], [28, 150], [29, 150], [30, 130], [31, 130], [32, 140], [33, 160]], hard: 1, then: 'stand' }, turn: [4, 5, 6, 7, 8, 9], walk: [10, 11, 12, 13, 14, 15, 16, 17] },
     bird: { stand: { f: 0, t: [1, 2, 1, 0], b: 3 }, fly: [4, 5, 6, 7] },
     mag: { stand: { f: 0, t: [1, 0], b: 2 }, joy: { f: 3 }, fly: [4, 5, 6, 7] },
-    hen: { stand: { f: 0, t: [1, 0] }, joy: { f: 2 }, sleep: { f: 3 }, crow: { seq: [[4, 420], [5, 220], [6, 1000], [7, 380]], then: 'joy' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
+    hen: { turn: [16, 17, 18, 19, 20, 21], stand: { f: 0, t: [1, 0] }, joy: { f: 2 }, sleep: { f: 3 }, crow: { seq: [[4, 420], [5, 220], [6, 1000], [7, 380]], then: 'joy' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
     ex: { stand: { f: 0, ...TALK }, up: { seq: [[4, 130], [5, 420], [6, 260], [5, 380], [6, 700], [4, 130]], then: 'stand' }, invite: { seq: [[4, 130], [7, 0]] } }
   };
-  const CSS = `.hla{position:relative;width:100%}.hla .bd{position:absolute;inset:0}.hla .v{position:absolute;background-repeat:no-repeat}.hla .v.o{transition:opacity .13s linear}.hla .v.o.lag{transition-duration:.9s}
-.hla .br{position:absolute;inset:0;transform-origin:50% 100%;animation:hlaB 3.2s ease-in-out infinite}.hla.mv .br{animation:none}@keyframes hlaB{50%{transform:scaleY(1.014)}}
+  const CSS = `.hla{position:relative;width:100%}.hla .bd{position:absolute;inset:0}.hla .v{position:absolute;background-repeat:no-repeat}.hla .v.o{transition:opacity .13s linear}
+.hla .br{position:absolute;inset:0;transform-origin:50% 100%;animation:hlaB 3.2s ease-in-out infinite}.hla.mv .br{animation:none}.hla.zz .br{animation:hlaZ 3.8s ease-in-out infinite}@keyframes hlaZ{0%,100%{transform:none}45%{transform:scale(1.006,1.035)}}@keyframes hlaB{50%{transform:scaleY(1.014)}}
 @media (prefers-reduced-motion:reduce){.hla .br{animation:none}}`;
   const calm = () => { try { return W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const pre = {}; const load = (n) => pre[n] || (pre[n] = new Promise((r) => { const m = new Image(); m.onload = m.onerror = () => { const f = () => r(m); if (m.decode) m.decode().then(f, f); else f(); }; m.src = `media/act-${n}.webp`; }));
@@ -30,22 +30,24 @@
     const [A, B] = e.querySelectorAll('.v'), bd = e.querySelector('.bd'); let cur = -1, T = 0, bT = 0, tT = 0, fx = false, curX = false, pose = '', dead = false, talkEnd = 0;
     B.classList.add('o'); B.style.opacity = 0;
     const at = (el, i, x) => { el.style.transform = x ? 'scaleX(-1)' : ''; el.style.backgroundPosition = `${(i % 8) / 7 * 100}% ${rows > 1 ? Math.floor(i / 8) / (rows - 1) * 100 : 0}%`; };
-    const show = (i, soft, slow) => { if (i === cur && fx === curX) return; if (soft && cur >= 0 && !calm()) { B.classList.remove('o'); at(B, cur, curX); B.style.opacity = 1; void B.offsetWidth; B.classList.add('o'); B.classList.toggle('lag', !!slow); B.style.opacity = 0; } else B.style.opacity = 0; at(A, i, fx); cur = i; curX = fx; };
+    const show = (i, soft) => { if (i === cur && fx === curX) return; if (soft && cur >= 0 && !calm()) { B.classList.remove('o'); at(B, cur, curX); B.style.opacity = 1; void B.offsetWidth; B.classList.add('o'); B.style.opacity = 0; } else B.style.opacity = 0; at(A, i, fx); cur = i; curX = fx; };
     const off = () => { clearTimeout(T); clearTimeout(tT); talkEnd = 0; };
     const alive = () => !dead && (box.isConnected || !(dead = true));
     const rest = () => { const p = N[pose]; return p && p.f != null ? p.f : cur; };
     const blink = () => { clearTimeout(bT); bT = setTimeout(() => { if (!alive()) return; const p = N[pose]; if (p && p.b != null && cur === p.f && !talkEnd) { show(p.b); setTimeout(() => { if (cur === p.b) show(rest()); }, 130); } blink(); }, 2200 + Math.random() * 2800); };
     const R = {
       has: (k) => !!N[k], pose: () => pose, flip: (f) => { fx = !!f; },
-      play(k) { const p = N[k]; if (!p) return Promise.resolve(); if (k === pose && p.f != null) return Promise.resolve(); off(); pose = k; e.classList.remove('mv');
+      play(k) { const p = N[k]; if (!p) return Promise.resolve(); if (k === pose && p.f != null) return Promise.resolve(); off(); pose = k; e.classList.remove('mv'); e.classList.toggle('zz', !!p.zz);
         if (p.f != null) { show(p.f, true); return Promise.resolve(); }
-        const L = p.seq || p.loop; return new Promise((done) => { let i = 0; const step = () => { if (!alive()) return; if (i >= L.length) { if (p.loop) i = 0; else { if (p.then) { pose = p.then; const q = N[p.then]; show(q.f, !p.up); } return done(); } } const [f, ms] = L[i++]; show(f, !p.up || i === 1, p.slow);
+        const L = p.seq || p.loop; return new Promise((done) => { let i = 0; const step = () => { if (!alive()) return; if (i >= L.length) { if (p.loop) i = 0; else { if (p.then) { pose = p.then; const q = N[p.then]; show(q.f, !(p.up || p.hard)); } return done(); } } const [f, ms] = L[i++]; show(f, !(p.up || p.hard) || i === 1);
             if (p.up && i === 2 && !calm()) bd.animate([{ translate: '0 0' }, { translate: '0 -11%', offset: .5, easing: 'cubic-bezier(.4,0,.8,.5)' }, { translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.2,.6,.6,1)' });
             if (!ms && !p.loop) return done(); T = setTimeout(step, calm() ? Math.min(ms, 300) : ms); }; step(); if (p.loop) done(); }); },
       /* 말하기: 지금 자세에 입 모양이 있으면 입이 움직임 */
       talk(ms) { const p = N[pose]; if (!p || !p.t) return; clearTimeout(tT); talkEnd = Date.now() + ms; let i = 0; const m = () => { if (!alive() || !talkEnd) return; if (Date.now() > talkEnd) { talkEnd = 0; show(rest()); return; } show(p.t[i++ % p.t.length]); tT = setTimeout(m, 105 + Math.random() * 70); }; m(); },
       /* 걷기 · 날기: 움직인 거리만큼 다음 칸으로(발이 미끄러지지 않게) */
-      step(t) { const L = N.walk || N.fly; if (pose !== 'go') { off(); pose = 'go'; e.classList.add('mv'); show(L[Math.floor(t) % L.length], true); } else show(L[Math.floor(t) % L.length]); },
+      step(t) { const L = N.walk || N.fly; if (pose !== 'go') { const tn = pose === 'turn'; off(); pose = 'go'; e.classList.add('mv'); show(L[Math.floor(t) % L.length], !tn); } else show(L[Math.floor(t) % L.length]); },
+      /* 왼쪽을 보고 서 있다가 오른쪽으로 걷기 전에 몸을 돌림 */
+      turn() { const L = N.turn; if (!L || calm() || pose === 'go') return Promise.resolve(); off(); pose = 'turn'; e.classList.remove('zz'); return new Promise((r) => { let i = 0; const m = () => { if (!alive()) return; if (i >= L.length) return r(); show(L[i++]); T = setTimeout(m, 72); }; m(); }); },
       flies: () => !N.walk, off() { dead = true; off(); clearTimeout(bT); }
     };
     R.play(N.stand ? 'stand' : Object.keys(N)[0]); blink(); return R;

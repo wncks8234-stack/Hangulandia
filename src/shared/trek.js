@@ -103,9 +103,10 @@
       talk(k, t, kw) { const e = A[k]; if (e && e.__a) { const n = String(t).replace(/<[^>]*>/g, '').length; e.__a.talk(Math.min(2600, 420 + n * 62) + (kw ? 500 : 0)); } },
       /* 걸어서(새는 날아서) x까지. 빠르기가 같고 발이 땅에 붙어 있음. o = { y 바닥에서 %, v 빠르기, keep 도착해도 자세 그대로 } */
       walk(k, x, o) { const e = A[k]; o = o || {}; if (!e || !e.__a) return Promise.resolve(); const q = e.__p, a = e.__a, x0 = q.x, y0 = q.y, y1 = o.y == null ? y0 : o.y, w = st.offsetWidth, d = Math.hypot((x - x0) / 100 * w, (y1 - y0) / 100 * H) / U, fl = a.flies(), v = (o.v || (fl ? 230 : 150)), ms = Math.max(calm() ? 1 : 260, d / v * 1000), ramp = Math.min(.3, 260 / ms); a.flip(fl ? x > x0 : x < x0); e.style.transition = 'opacity .5s ease,filter 1.2s ease';
-        return new Promise((r) => { const t0 = performance.now(); let last = -1; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), z = 1 / (1 - ramp); /* 처음과 끝만 살짝 천천히 */ const m = t < ramp ? z * t * t / (2 * ramp) : t > 1 - ramp ? 1 - z * (1 - t) * (1 - t) / (2 * ramp) : z * (t - ramp / 2);
+        const go = !fl && x > x0 ? a.turn() : Promise.resolve();
+        return go.then(() => new Promise((r) => { const t0 = performance.now(); let last = -1; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), z = 1 / (1 - ramp); /* 처음과 끝만 살짝 천천히 */ const m = t < ramp ? z * t * t / (2 * ramp) : t > 1 - ramp ? 1 - z * (1 - t) * (1 - t) / (2 * ramp) : z * (t - ramp / 2);
             q.x = x0 + (x - x0) * m; q.y = y0 + (y1 - y0) * m; const bob = fl ? Math.sin((n - t0) / 190) * .5 * Math.min(1, (1 - t) * 6) : 0; e.style.left = q.x + '%'; e.style.bottom = q.y + bob + '%'; const g = fl ? (n - t0) / 85 : d * m / (q.w * .98) * 8; if (Math.floor(g) !== last) { last = Math.floor(g); a.step(g); }
-            if (t < 1) requestAnimationFrame(f); else { q.x = x; q.y = y1; if (!o.keep) { a.flip(false); a.play('stand'); } r(); } }; requestAnimationFrame(f); }); },
+            if (t < 1) requestAnimationFrame(f); else { q.x = x; q.y = y1; if (!o.keep) { a.flip(false); a.play('stand'); } r(); } }; requestAnimationFrame(f); })); },
       gone(k) { const e = A[k]; if (!e) return; delete A[k]; if (e.__a) setTimeout(() => e.__a.off(), 700); e.style.opacity = 0; setTimeout(() => e.remove(), 600); },
       hush() { bub.classList.remove('on'); },
       /* 말풍선. who = 말하는 그림 이름. kw = 크게 보여 줄 한국어 [글, 발음] */
