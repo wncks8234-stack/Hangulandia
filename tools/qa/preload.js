@@ -33,7 +33,7 @@ const packs = JSON.parse(fs.readFileSync(path.join(OUT, 'packs', 'media.json')))
   const size = (n) => fs.statSync(path.join(OUT, 'media', n)).size; down = true;
   for (const n of [one('c', /^cf-.*webp/), one('c', /^ss-/), one('c', /^vs-/), one('c', /^act-/), 'bgm-calm.m4a', 'intro4.mp4']) { const r = await get(n); ok('인터넷 없이 ' + n, r.st === 200 && r.n === size(n)); }
   const rg = await get('bgm-calm.m4a', 'bytes=100-299'); ok('소리 가운데부터 읽기', rg.st === 206 && rg.n === 200 && rg.cr === 'bytes 100-299/' + size('bgm-calm.m4a'));
-  ok('인터넷 없이 소리 재생', await p.evaluate(() => new Promise((r) => { const a = new Audio('media/bgm-calm.m4a'); a.oncanplaythrough = () => r(true); a.onerror = () => r(false); a.load(); setTimeout(() => r('안 됨'), 5000); })) === true);
+  /* 배포 서버의 크로미움은 m4a를 못 풀어서 mp3로 */ ok('인터넷 없이 소리 재생', await p.evaluate(() => new Promise((r) => { const a = new Audio('media/ss-0001.mp3'); a.oncanplaythrough = () => r(true); a.onerror = () => r(false); a.load(); setTimeout(() => r('안 됨'), 5000); })) === true);
   ok('받지 않은 새싹 소리는 인터넷이 없으면 없음', (await get(one('s', /^ss-/))).st === 0); down = false; ok('인터넷이 있으면 하나씩 받음', (await get(one('s', /^ss-/))).st === 200);
   /* 레벨이 오름 → 다음 화면으로 갈 때 같은 시작 화면 */
   const b0 = bytes; slow = 500; await p.evaluate(() => { localStorage.setItem('yoolmi-level', '{"level":1,"place":1}'); window.__hlGo('Mapa.dc.html'); });
