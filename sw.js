@@ -1,5 +1,5 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='7207b94465';const APP='20261227.0719-cbad1e0';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='7207b94465';const APP='20261227.0723-a9b6be8';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const B=new URL(self.registration.scope).pathname;const SHELL=["", "Cafe.dc.html", "Carta.dc.html", "Main.dc.html", "Mapa.dc.html", "Nivel.dc.html", "Quiz.dc.html", "act.js", "common.js", "data-questions.js", "data-recall.js", "data-voice.js", "data-words.js", "farm.js", "film.js", "grow.js", "hl-core.js", "icon-192.png", "icon-512.png", "index.html", "install.js", "keyboard.js", "lab.js", "lap.js", "live.js", "manifest.webmanifest", "motion.js", "onb.js", "recall.js", "replant.js", "shelf.js", "shell.js", "support.js", "tour.js", "trek.js", "vgrp.js", "voice.js", "water.js"].map(x=>B+x);
 /* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' 's' 'g' = fetched quietly afterwards, 'x' = only when asked for.
    A file is saved picture by picture and then marked done, so a download that was cut off goes on where it stopped. */
