@@ -233,6 +233,9 @@
       var LV = { LH: 0, SS: 1, GE: 2 }, best = -1, today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && (!e.ends_on || e.ends_on >= today) && LV[e['class']] != null) best = Math.max(best, LV[e['class']]); });
       if (best >= 0) LS.setItem('yoolmi-enr-cls', ['LH', 'SS', 'GE'][best]);
+      /* 2026-12-27: 레벨마다 이용이 끝나는 날(이 휴대폰에만). 홈의 챕터 날짜 나누기가 씀 */
+      var EN = {}; (r.enrollments || []).forEach(function (e) { if (e && e.status === 'active' && e.ends_on && LV[e['class']] != null && (!EN[e['class']] || e.ends_on > EN[e['class']])) EN[e['class']] = e.ends_on; });
+      LS.setItem('hl-ends', JSON.stringify(EN));
       /* 사장님 2026-12-24 규칙: 앱은 누구나 씨앗 1-1부터, 산 레벨까지만. 레벨을 올리지는 않고, 산 레벨보다 높으면 낮춤(공부 기록은 그대로 — 다시 사면 이어서) */
       if (typeof r.app_level === 'number') {
         if (r.app_level >= 0) {

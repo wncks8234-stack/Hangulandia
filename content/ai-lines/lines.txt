@@ -378,13 +378,13 @@ ink | 때는 다시 정하면 되오 / 새 날짜를 골라 보시오 | El plazo
 ink | 늦게 익은 열매가 달다 하였소 / 새 목표를 적어 보시오 | La fruta que madura despacio es más dulce / Anote una nueva meta
 
 ## behind
-star | 목표 날짜까지 조금 빠듯해요 / 하루 양을 다시 맞춰 봐요 | Vas un poco justo para tu fecha / Ajusta la cantidad diaria
-star | 천천히 가도 끝까지 가면 돼요 / 날짜를 늦춰도 괜찮아요 | Despacio también se llega / Puedes mover la fecha
-bubble | 목표가 살짝 앞서 있네! / 한 쪽 더? 아니면 날짜를 바꿀까? | ¡La meta va un poquito adelante! / ¿Una página más o movemos la fecha?
+star | 남은 날에 맞춰 다시 나눠 볼까요? / 하루에 할 양을 살펴봐요 | ¿Repartimos lo que falta en tus días? / Mira cuánto haces al día
+star | 천천히 가도 끝까지 가면 돼요 / 하루에 할 양을 편하게 맞춰요 | Despacio también se llega / Ajusta lo de cada día a tu gusto
+bubble | 남은 방울을 다시 나눠 볼까? / 하루에 몇 개씩 할지 보자 | ¿Repartimos las burbujas que faltan? / Veamos cuántas al día
 bubble | 계획도 말랑말랑해도 돼 / 네 속도에 톡 맞추자 | ¡Los planes también son flexibles! / Ajustémoslo a tu ritmo
-firefly | 목표까지 길이 조금 남았어요 / 하루 양이나 날짜를 바꿔 봐요 | Aún queda camino hasta tu meta / Cambia la cantidad diaria o la fecha
+firefly | 남은 길을 다시 나눠 봐요 / 하루에 할 양을 살펴봐요 | Repartamos el camino que queda / Mira cuánto haces al día
 firefly | 내 속도에 맞추면 돼요 / 하루 양을 편하게 맞춰요 | Puedes ir a tu propio ritmo / Ajusta la cantidad diaria a tu gusto
-ink | 계획을 고치는 것도 지혜요 / 분량이나 날짜를 살피시오 | Corregir el plan también es sabiduría / Revise la cantidad o la fecha
+ink | 계획을 고치는 것도 지혜요 / 하루 분량을 살피시오 | Corregir el plan también es sabiduría / Revise la cantidad diaria
 ink | 걸음에 길을 맞추시오 / 무리할 것 없소 | Ajuste el camino a su paso / No hace falta forzarse
 
 ## endsoon
@@ -472,7 +472,7 @@ ink | 물 줄 때가 되었소 / 앱에서 식물을 돌보시오 | Llegó la ho
 ink | 때맞춘 비가 싹을 키우오 / 앱을 열어 물을 주시오 | La lluvia a tiempo hace crecer / Abra la app y riegue
 
 ## review
-star | 복습형답게 시작해요 / 지난 강 한 쪽부터 봐요 | Como te gusta: primero, repasar / Empieza con una página de la clase anterior
+star | 아는 것부터 천천히 시작해요 / 지난 강 한 쪽부터 봐요 | Empecemos despacio, por lo conocido / Mira una página de la clase anterior
 star | 아는 걸 다시 보면 자신감이 생겨요 / 지난 강을 펴 봐요 | Ver lo que ya sabes da confianza / Abre la clase anterior
 bubble | 복습 방울 먼저 톡! / 지난 강 한 쪽 다시 보기 | ¡Primero la burbuja de repaso! / Una página de la clase anterior
 bubble | 어, 이거 아는 건데? / 그 기분 느끼러 가자! | ¿Y esto? ¡Si ya me lo sé! / ¡Vamos por esa sensación!
