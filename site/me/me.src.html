@@ -3905,11 +3905,9 @@ function homeIt(){var DG=dGoal(),wm=Math.floor(daySec(todayISO())/60),L=contLess
 var RN={b:null,ld:0};
 var RAIN_ON=true;/* 2026-12-27 18:53 율미: 왼쪽 메뉴 아래에 항상 있어야 함(이용 중인 학생) */
 /* 2026-12-26 21:07 율미: 홈 아래가 아니라 왼쪽 메뉴의 계정 위에 작은 '챌린지 게임' 그림으로 */
-function sideLine(){var b=RN.b;if(b&&b.state==='ok'){if(b.me&&b.players>=4)return lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana');if(b.best)return lc('내 최고 '+b.best+'점','Mi récord: '+b.best);}return lc('단어를 쳐서 막아요','Escribe y detenlas');}
 function sideRain(){if(!RAIN_ON||!mine().length)return '';
-  if(!RN.ld){RN.ld=1;rainBoard().then(function(){var e=document.getElementById('hrnl');if(e)e.textContent=sideLine();}).catch(function(){});}
   return '<a class="srn" id="hrn" href="#/rain"><span class="srw" aria-hidden="true" lang="ko"><i>꽃</i><i>별</i><i>물</i></span>'+
-    '<span class="srt"><small>'+lc('챌린지 게임','Juego reto')+'</small><b class="hand">'+lc('단어 비','Lluvia de palabras')+'</b><span id="hrnl">'+esc(sideLine())+'</span></span></a>';}
+    '<span class="srt"><small>'+lc('챌린지 게임','Juego reto')+'</small><b class="hand">'+lc('단어 비','Lluvia de palabras')+'</b></span></a>';}
 function rainBoard(){return rpc('rain_board').then(function(b){RN.b=b;return b;});}
 function rainOpen(){if(!RAIN_ON||document.getElementById('rain')||!mine().length)return;
   window.RAINHOST={lang:lang,board:rainBoard,start:function(){return rpc('rain_start');},finish:function(run,lv,p,w,c){return rpc('rain_finish',{p_run:run,p_lv:lv,p_points:p,p_words:w,p_combo:c});},close:function(){location.hash='#/home';}};
