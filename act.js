@@ -11,7 +11,7 @@
   const P = {
     tos: { stand: { f: 0, ...TALK }, point: { seq: [[20, 110], [4, 0]] }, half: { f: 20 }, think: { f: 5 }, oh: { f: 6 }, joy: { f: 7 }, map: { f: 21 }, eat: { f: 22 }, wave: { loop: [[23, 300], [20, 260]] }, jump: { seq: [[16, 170], [17, 120], [18, 230], [19, 150]], up: 1, then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
     fox: { turn: [24, 25, 26, 27, 28, 29], stand: { f: 0, ...TALK }, sad: { f: 4 }, oh: { f: 5 }, point: { f: 6 }, joy: { f: 7 }, bowl: { f: 20 }, drink: { loop: [[21, 1500], [20, 1300]] }, note: { f: 23, t: [22, 23] }, jump: { seq: [[16, 170], [17, 120], [18, 230], [19, 150]], up: 1, then: 'stand' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
-    el: { stand: { f: 0, t: [2, 0], b: 1 }, joy: { f: 3 }, sleep: { f: 18, zz: 1 }, wake: { seq: [[18, 300], [19, 420], [20, 170], [21, 620], [22, 150], [23, 150], [24, 190], [25, 1050], [26, 170], [27, 190], [28, 150], [29, 150], [30, 130], [31, 130], [32, 140], [33, 160]], hard: 1, then: 'stand' }, turn: [4, 5, 6, 7, 8, 9], walk: [10, 11, 12, 13, 14, 15, 16, 17] },
+    el: { stand: { f: 0, t: [2, 0], b: 1 }, joy: { f: 3 }, sleep: { f: 18, zz: 1 }, wake: { seq: [[18, 260], [19, 320], [20, 200], [21, 420], [22, 180], [23, 180], [24, 200], [25, 950], [26, 180], [27, 180], [28, 150], [29, 150], [30, 130], [31, 130], [32, 140], [33, 160]], hard: 1, then: 'stand' }, turn: [4, 5, 6, 7, 8, 9], walk: [10, 11, 12, 13, 14, 15, 16, 17] },
     bird: { stand: { f: 0, t: [1, 2, 1, 0], b: 3 }, fly: [4, 5, 6, 7] },
     mag: { stand: { f: 0, t: [1, 0], b: 2 }, joy: { f: 3 }, fly: [4, 5, 6, 7] },
     hen: { turn: [16, 17, 18, 19, 20, 21], stand: { f: 0, t: [1, 0] }, joy: { f: 2 }, sleep: { f: 3 }, crow: { seq: [[4, 420], [5, 220], [6, 1000], [7, 380]], then: 'joy' }, walk: [8, 9, 10, 11, 12, 13, 14, 15] },
@@ -22,8 +22,8 @@
 @media (prefers-reduced-motion:reduce){.hla .br{animation:none}}`;
   const calm = () => { try { return W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const pre = {}; const load = (n) => pre[n] || (pre[n] = new Promise((r) => { const m = new Image(); m.onload = m.onerror = () => { const f = () => r(m); if (m.decode) m.decode().then(f, f); else f(); }; m.src = `media/act-${n}.webp`; }));
-  function make(box, name) {
-    if (!D.getElementById('hla-css')) { const s = D.createElement('style'); s.id = 'hla-css'; s.textContent = CSS; D.head.appendChild(s); }
+  function make(box, name, first) { /* first = 처음 자세(서 있는 모습이 먼저 비치지 않게) */
+    { const r = box.getRootNode(), h = r === D || !r.host ? D : r; if (!h.getElementById('hla-css')) { const s = D.createElement('style'); s.id = 'hla-css'; s.textContent = CSS; (h.head || h).appendChild(s); } }
     const [cw, ch, px, pb, h, rows] = ATLAS[name], N = P[name], e = D.createElement('div'); load(name);
     const v = () => `<div class="v" style="left:${-px * 100}%;width:${cw * 100}%;transform-origin:${(px + .5) / cw * 100}% 50%;bottom:${-pb / h * 100}%;height:${ch / h * 100}%;background-image:url(media/act-${name}.webp);background-size:800% ${rows * 100}%"></div>`;
     e.className = 'hla'; e.style.paddingBottom = h * 100 + '%'; e.innerHTML = `<div class="br"><div class="bd">${v()}${v()}</div></div>`; box.insertBefore(e, box.firstChild);
@@ -37,7 +37,7 @@
     const blink = () => { clearTimeout(bT); bT = setTimeout(() => { if (!alive()) return; const p = N[pose]; if (p && p.b != null && cur === p.f && !talkEnd) { show(p.b); setTimeout(() => { if (cur === p.b) show(rest()); }, 130); } blink(); }, 2200 + Math.random() * 2800); };
     const R = {
       has: (k) => !!N[k], pose: () => pose, flip: (f) => { fx = !!f; },
-      play(k) { const p = N[k]; if (!p) return Promise.resolve(); if (k === pose && p.f != null) return Promise.resolve(); off(); pose = k; e.classList.remove('mv'); e.classList.toggle('zz', !!p.zz);
+      play(k) { const p = N[k]; if (!p) return Promise.resolve(); if (k === pose && p.f != null) return Promise.resolve(); off(); pose = k; e.classList.remove('mv'); if (!p.zz && e.classList.contains('zz') && !calm()) { const b = e.firstChild, t = getComputedStyle(b).transform; e.classList.remove('zz'); b.animate([{ transform: t }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); } else e.classList.toggle('zz', !!p.zz);
         if (p.f != null) { show(p.f, true); return Promise.resolve(); }
         const L = p.seq || p.loop; return new Promise((done) => { let i = 0; const step = () => { if (!alive()) return; if (i >= L.length) { if (p.loop) i = 0; else { if (p.then) { pose = p.then; const q = N[p.then]; show(q.f, !(p.up || p.hard)); } return done(); } } const [f, ms] = L[i++]; show(f, !(p.up || p.hard) || i === 1);
             if (p.up && i === 2 && !calm()) bd.animate([{ translate: '0 0' }, { translate: '0 -11%', offset: .5, easing: 'cubic-bezier(.4,0,.8,.5)' }, { translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.2,.6,.6,1)' });
@@ -50,7 +50,7 @@
       turn() { const L = N.turn; if (!L || calm() || pose === 'go') return Promise.resolve(); off(); pose = 'turn'; e.classList.remove('zz'); return new Promise((r) => { let i = 0; const m = () => { if (!alive()) return; if (i >= L.length) return r(); show(L[i++]); T = setTimeout(m, 72); }; m(); }); },
       flies: () => !N.walk, off() { dead = true; off(); clearTimeout(bT); }
     };
-    R.play(N.stand ? 'stand' : Object.keys(N)[0]); blink(); return R;
+    R.play(first || 'stand'); blink(); return R;
   }
   W.HLAct = { make: make, load: load, has: (n) => !!ATLAS[n] };
 })();

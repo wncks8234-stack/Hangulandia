@@ -50,7 +50,7 @@
   const fit = (b) => { const p = b.parentNode, w = p && p.clientWidth, h = p && p.clientHeight; if (!w) return; const X = Math.max(w, h * 2 / 3); b.style.width = X + 'px'; b.style.height = X * 1.5 + 'px'; b.style.setProperty('--lvw', X + 'px'); b.style.setProperty('--lvu', X / 100 + 'px'); };
   function add(box, k) {
     const R = T[k]; if (!R || box.querySelector('.lv')) return;
-    if (!D.getElementById('lv-css')) { const s = D.createElement('style'); s.id = 'lv-css'; s.textContent = CSS; D.head.appendChild(s); }
+    { const r = box.getRootNode(), g = r.host ? r : D; if (!g.getElementById('lv-css')) { const s = D.createElement('style'); s.id = 'lv-css'; s.textContent = CSS; (g.head || g).appendChild(s); } }
     const b = D.createElement('div'); b.className = 'lv'; b.setAttribute('aria-hidden', 'true'); let h = '';
     if (R.w) { const r = R.w[1] === 'river', u = `url(media/lv-w-${R.w[0]}.webp)`; h += `<div class="w" style="-webkit-mask-image:${u};mask-image:${u};--lvw2:calc(var(--lvu)*${r ? 58 : 9});--lvh:calc(var(--lvu)*${r ? 53.5 : 22.5});--lvd:${r ? 11 : 1.9}s;opacity:${r ? .7 : .9}"><i style='background-image:${r ? RIV : FALL}'></i></div>`; }
     if (R.c) h += '<div class="cs">' + R.c.map((c) => `<img class="c" src="media/lv-${c[0]}.webp" alt="" style="top:${c[2]}%;width:${c[3]}%;--lvd:${c[4]}s;animation-delay:${(-(c[1] / 100 + .45) / 1.5 * c[4]).toFixed(1)}s">`).join('') + '</div>';
