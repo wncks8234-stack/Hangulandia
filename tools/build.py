@@ -26,8 +26,8 @@ OUT = os.path.join(ROOT, '.build', 'out')
 # 화면마다 읽는 스크립트(순서대로). support.js(화면 엔진)는 언제나 마지막
 COMMON = ['motion', 'data-voice', 'voice', 'common', 'tour', 'onb']
 SCREENS = {
-    'Main': ['vgrp', 'water', 'grow', 'keyboard', 'data-words'],
-    'Mapa': ['film', 'trek', 'shelf', 'live'],
+    'Main': ['vgrp', 'water', 'grow', 'recall', 'keyboard', 'data-words'],
+    'Mapa': ['film', 'trek', 'shelf', 'live', 'recall'],
     'Quiz': ['vgrp', 'farm', 'keyboard', 'data-words', 'data-questions'],
     'Carta': ['keyboard'],
     'Nivel': [],
@@ -74,6 +74,13 @@ def data_script(global_name, source):
     value = {k: data(v) for k, v in source.items()} if isinstance(source, dict) else data(source)
     # 큰 자료는 JSON.parse가 객체로 적는 것보다 빨리 읽힌다
     return 'window.%s=JSON.parse(%s);\n' % (global_name, json.dumps(compact(value), ensure_ascii=False))
+
+
+def recall_script():
+    """떠올리기 · 멈춤(recall.js)이 필요할 때만 받는 문제: 비법책에서 나온 고르기 문제(그림 문제 제외)."""
+    items = [{'i': q['i'], 'b': q['bk'][0], 'a': q['ask'], 'p': q.get('p', ''), 'o': q['o'], 'x': q['x']}
+             for q in data('quiz/questions') if q['f'] == 'pick' and not q.get('pic')]
+    return 'window.HL_RECALL=JSON.parse(%s);\n' % json.dumps(compact(items), ensure_ascii=False)
 
 
 def screen(name, version, head):
@@ -198,6 +205,7 @@ def main():
         shutil.copy(os.path.join(SRC, 'shared', f), OUT)
     for f, (global_name, source) in DATA_FILES.items():
         write(f + '.js', data_script(global_name, source))
+    write('data-recall.js', recall_script())
     for f in os.listdir(os.path.join(SRC, 'static')):
         shutil.copy(os.path.join(SRC, 'static', f), OUT)
 
