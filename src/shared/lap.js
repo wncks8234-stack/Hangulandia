@@ -5,7 +5,7 @@
    yoolmi-lap  { n: {LH: 2}, on: 지금 다시 키우는 레벨, to: 끝까지 갈 레벨(0~2), lv: 심기 전 yoolmi-level,
                  old: {키: 값}, part: 묶음 기록에서 빼 둔 조각, g: [이번에 복습 퀴즈를 통과한 단어 묶음], q: 퀴즈를 비울 레벨 }
    yoolmi-lapq { 문제: 1 }  전에 맞힌 문제. 이번에 또 맞혀도 당근은 없음
-   그대로 두는 것: 카페, 당근, 산 것, AI, 단어, 틀린 문제(약한 것부터 내는 데 씀), 받은 선물 표시(yoolmi-wgift · v3q · wr-bonus) */
+   그대로 두는 것: 카페, 당근, 산 것, AI, 단어, 틀린 문제(약한 것부터 내는 데 씀), 받은 표시(yoolmi-wgift · v3q · wr-bonus · yoolmi-mt의 c) */
 (function () {
   'use strict';
   const W = window, LS = W.localStorage, LV = ['LH', 'SS', 'GE'], KEY = 'yoolmi-lap';
@@ -30,14 +30,14 @@
   function take(c) {
     const o = { old: {}, part: {} };
     keys(c).forEach((k) => { o.old[k] = LS.getItem(k); LS.removeItem(k); });
-    PARTS.forEach((p) => { const v = get(p[0], null); if (!v) return; const a = {}; Object.keys(v).forEach((k) => { if (p[1](c, k)) { a[k] = v[k]; delete v[k]; } });
+    PARTS.forEach((p) => { const v = get(p[0], null); if (!v) return; const a = {}; Object.keys(v).forEach((k) => { if (p[1](c, k)) { a[k] = v[k]; if (v[k].c) v[k] = { c: 1 }; else delete v[k]; } }); /* c = 다시 만나기 당근을 받은 표시. 남겨 두어 또 받지 않게 */
       if (p[0] === 'yoolmi-mt' && Array.isArray(v.old)) { a.old = v.old.filter((x) => x.indexOf(c) === 0); v.old = v.old.filter((x) => x.indexOf(c) !== 0); }
       o.part[p[0]] = a; put(p[0], v); });
     return o;
   }
   function restore(L) {
     Object.keys(L.old || {}).forEach((k) => LS.setItem(k, L.old[k]));
-    PARTS.forEach((p) => { const a = (L.part || {})[p[0]]; if (!a) return; const v = get(p[0], {}) || {}; Object.keys(a).forEach((k) => { v[k] = k === 'old' ? (v.old || []).concat(a.old) : a[k]; }); put(p[0], v); });
+    PARTS.forEach((p) => { const a = (L.part || {})[p[0]]; if (!a) return; const v = get(p[0], {}) || {}; Object.keys(a).forEach((k) => { v[k] = k === 'old' ? (v.old || []).concat(a.old) : v[k] && v[k].c ? Object.assign({}, a[k], { c: 1 }) : a[k]; }); put(p[0], v); });
   }
   /* 전에 맞힌 문제 · 쓴 글자를 지금 기록에 다시 합침(되돌아가거나 끝까지 키웠을 때) */
   function join(L) {
@@ -97,7 +97,7 @@
     return true;
   }
   /* 이번 진도의 조각은 버림 */
-  function drop(c) { PARTS.forEach((p) => { const v = get(p[0], null); if (!v) return; Object.keys(v).forEach((k) => { if (p[1](c, k)) delete v[k]; }); put(p[0], v); }); }
+  function drop(c) { PARTS.forEach((p) => { const v = get(p[0], null); if (!v) return; Object.keys(v).forEach((k) => { if (!p[1](c, k)) return; if (v[k].c) v[k] = { c: 1 }; else delete v[k]; }); put(p[0], v); }); }
 
   /* 퀴즈: 이 레벨에서 맞힌 표시를 비움(문제 목록은 퀴즈 화면에만 있어 처음 열 때). 틀린 횟수는 남아 헷갈렸던 것이 먼저 나온다 */
   function quiz(bank) {

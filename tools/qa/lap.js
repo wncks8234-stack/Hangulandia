@@ -34,6 +34,7 @@ a.S('yoolmi-hw-LH-w1', '1'); a.S('yoolmi-book-cons', '1'); a.S('yoolmi-wr-jaeum'
 a.L.start('LH'); grow(a, 'LH'); eq('두 번째도 다 키우면 끝', [a.w.__fin('LH'), a.L.can(), a.L.mid(), a.L.name('LH', true)], [true, true, false, '두 번째 씨앗']); eq('쓴 글자와 맞힌 문제가 다시 모임', [a.J('yoolmi-wr-jaeum').length, Object.keys(a.J('yoolmi-tr2').d).length, a.g('yoolmi-lapq')], [7, 5, null]); eq('받은 수확 표시도', a.g('yoolmi-qh-LH-w3'), '1');
 a.L.start('LH'); eq('세 번째', a.L.name('LH', true), '세 번째 씨앗'); a.L.quiz(BANK); eq('세 번째에도 당근은 없음', [a.L.got('LH4'), a.L.wrote('jaeum', 7)], [true, true]);
 
+a = student(0, 0); a.S('yoolmi-mt', { old: [], LH1: { p: 1, c: 1 }, LH2: { p: 1 } }); a.L.start('LH'); eq('다시 만나기 당근을 받은 표시는 남음', a.J('yoolmi-mt'), { old: [], LH1: { c: 1 } }); a.S('yoolmi-mt', { old: [], LH1: { c: 1, p: 1 }, LH2: { p: 1, c: 1 } }); a.L.back(); { const M = a.J('yoolmi-mt'); eq('되돌아가도 남음', [M.LH1, M.LH2], [{ p: 1, c: 1 }, { p: 1, c: 1 }]); }
 a = student(1, 1); a.L.start('SS'); eq('새싹만: 씨앗은 그대로', [a.g('yoolmi-hw-LH-w1'), a.g('yoolmi-hw-SS-w1'), a.w.__fin('LH'), a.w.__fin('SS'), a.J('yoolmi-level').level], ['1', null, true, false, 1]);
 a = student(1, 1); a.L.start('LH'); eq('여행 · 연구소는 안 잠김', a.L.top(), 1); eq('씨앗부터: 새싹은 씨앗을 마칠 때까지 그대로', [a.J('yoolmi-level').level, a.w.__fin('LH'), a.w.__fin('SS'), a.g('yoolmi-hw-SS-w1')], [0, false, true, '1']);
 a.S('yoolmi-level', { level: 1, place: 1 }); a.load(); a.L = a.w.HLLap; eq('다른 휴대폰 때문에 레벨이 올라가도 맞춤', a.J('yoolmi-level').level, 0);
