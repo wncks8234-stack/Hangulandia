@@ -11,7 +11,7 @@
   const has = (t) => { try { return !!W.hlVo.f(t); } catch (e) { return false; } };
   const M = (n) => 'media/' + n + '.webp', B = (id) => '_blob/' + id;
   const ART = { tree: B('54c75937338fe4bf72d6187274787421'), apple: B('d5bb8b53e6cd7f10b0caaeb22fb7a836'), fire: B('610146dce43fcabd8ee13461d876f9e3'), grass: B('25806e5dc7c4a5b286ae258c1a3858bb'), meat: B('41151db26fd1c863c924c0aa3ad8d2a9'), mos: B('513f9bb8cbdda37a3e89956dd2db9dd7'), moon: B('d1feafc792a4d765135360d6f840e851'), home: B('93679de151034745c8321ed40a92858b'), scis: B('58e4612ed377ca8a2883abbbd29e490e') };
-  const BK = { cons: '1-1', vow: '1-2', make: '1-3', dcons: '2-1', cvow: '2-2', make2: '2-3', bat: '3-1', gyeop: '3-2', brule: '3-3', sim4: '4-1', sign4: '4-2', word4: '4-3' };
+  const BK = { cons: '1-1', vow: '1-2', make: '1-3', dcons: '2-1', cvow: '2-2', make2: '2-3', bat: '3-1', gyeop: '3-2', brule: '3-3', sim4: '4-1', sign4: '4-2', word4: '4-3', ss1a: 's1-1', ss1b: 's1-2', ss1c: 's1-3' }; /* s = 새싹 */
   const F = "'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif";
 
   const CSS = `#hl-trek{position:fixed;inset:0;z-index:400;background:#E9D3AE;overflow:hidden;opacity:0;transition:opacity .5s ease;font-family:${F};color:#3F3129;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -34,7 +34,7 @@
 #hl-trek .sb svg.tl{position:absolute;top:calc(100% - 2px);left:var(--tx);width:calc(var(--u)*26);height:calc(var(--u)*18);margin-left:calc(var(--u)*-13);overflow:visible}
 #hl-trek .sb.no svg.tl{display:none}
 #hl-trek .sb .kw{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:calc(var(--u)*30);font-weight:700;line-height:1.15}
-#hl-trek .sb .kw small{font-size:calc(var(--u)*17);font-weight:400;color:#7A5B3E}
+#hl-trek .sb .kw.lg{flex-direction:column;gap:3px;font-size:calc(var(--u)*27);white-space:nowrap}#hl-trek .sb .kw small{font-size:calc(var(--u)*17);font-weight:400;color:#7A5B3E}
 #hl-trek .sb button{pointer-events:auto;border:0;background:none;font:inherit;color:inherit;padding:4px 10px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 #hl-trek .sb .go{position:absolute;right:calc(var(--u)*14);bottom:calc(var(--u)*8);width:0;height:0;border:calc(var(--u)*6) solid transparent;border-top:calc(var(--u)*9) solid #C98B4E;border-bottom:0;animation:tkGo 1.3s ease-in-out infinite}@keyframes tkGo{50%{transform:translateY(3px)}}
 #hl-trek .sl{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);font-weight:700;line-height:1;cursor:pointer;z-index:22;white-space:nowrap}
@@ -62,6 +62,9 @@
 #hl-trek .ch button{min-height:52px;padding:0 calc(var(--u)*24);border:0;border-radius:18px;background:#3F3129;color:#FFFBF3;font:700 calc(var(--u)*20)/1.2 ${F};cursor:pointer}
 #hl-trek .ch button.t{background:#FFFBF3;color:#3F3129}
 #hl-trek .ch button.p{background:#FFFBF3;color:#3F3129;border:2px solid #6E4B33;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px 10px;width:calc(var(--u)*150)}#hl-trek .ch button.p img{height:calc(var(--u)*62);width:auto}
+#hl-trek .ln{position:absolute;left:50%;transform:translate(-50%,6px);display:flex;align-items:center;justify-content:center;background:#FFFBF3;border:2px solid #6E4B33;border-radius:calc(var(--u)*20);padding:calc(var(--u)*11) calc(var(--u)*17);font-size:calc(var(--u)*27);font-weight:700;line-height:1.2;white-space:pre;opacity:0;transition:opacity .28s ease,transform .28s ease;z-index:23}#hl-trek .ln.on{opacity:1;transform:translate(-50%,0)}#hl-trek .ln .in{display:inline-block;color:#C4631B;animation:tkIn .35s cubic-bezier(.3,1.5,.5,1) both}#hl-trek .ln .q{position:relative;display:inline-block;margin:0 calc(var(--u)*3);height:calc(var(--u)*46)}#hl-trek .ln svg.tl{position:absolute;top:calc(100% - 2px);left:var(--tx);width:calc(var(--u)*26);height:calc(var(--u)*18);overflow:visible}
+#hl-trek .rg{position:absolute;left:50%;top:50%;width:calc(var(--u)*286);height:calc(var(--u)*286);transform:translate(-50%,-50%) scale(.9);border:0;background:none;padding:0;cursor:pointer;opacity:0;transition:opacity .4s ease,transform .4s ease;z-index:24;-webkit-tap-highlight-color:transparent}#hl-trek .rg.on{opacity:1;transform:translate(-50%,-50%)}#hl-trek .rg svg{width:100%;height:100%;display:block}#hl-trek .rg path{transition:fill .25s ease}#hl-trek .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*50)/1 ${F};color:#3F3129;-webkit-text-stroke:calc(var(--u)*7) #FFFBF3;paint-order:stroke fill;pointer-events:none}#hl-trek .rg b.p{animation:tkIn .3s cubic-bezier(.3,1.5,.5,1) both}
+#hl-trek .ch.g{flex-wrap:wrap;gap:calc(var(--u)*10);padding:0 calc(var(--u)*18);bottom:2.4%}#hl-trek .ch.g button{flex:0 0 calc(50% - var(--u)*5);background:#FFFBF3;color:#3F3129;border:2px solid #6E4B33;padding:calc(var(--u)*6) 4px;min-height:52px}#hl-trek .ch.g button small{display:block;font-size:calc(var(--u)*14);font-weight:400;color:#7A5B3E;margin-top:2px}#hl-trek .ch.g button.mo{flex-basis:auto;border:0;background:none;min-height:44px;padding:0 20px;font-size:calc(var(--u)*17);text-decoration:underline;text-underline-offset:4px}
 #hl-trek .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#FFFBF3;z-index:62;opacity:0;transition:opacity .6s ease;pointer-events:none;padding:0 28px}#hl-trek .tt.on{opacity:1}
 #hl-trek .tt small{font-size:calc(var(--u)*20);line-height:1.3}#hl-trek .tt b{font-size:calc(var(--u)*36);line-height:1.25;margin-top:8px;font-weight:700;word-break:keep-all}
 @media (prefers-reduced-motion:reduce){#hl-trek *{animation:none!important;transition-duration:.01s!important}}`;
@@ -75,14 +78,14 @@
   function open(id, o) { { const a = document.getElementById('hl-aip'); if (a) a.remove(); /* 미션 완료 카드가 이야기 첫 말을 가리지 않게 */ }
     if (D.getElementById('hl-trek')) return;
     const ko = o.ko, T = (a, b) => (ko ? a : b), back = W.__hlBack;
-    const ch = +id[0], no = +id[2], sky = [0, 2, 3, 1, 4][ch];
+    const lv = /^s/.test(id) ? 'p' : 's', nn = id.replace(/^\D/, ''), ch = +nn[0], no = +nn[2], sky = lv === 'p' ? [0, 1, 1, 1, 2, 2, 2, 3, 3][ch] : [0, 2, 3, 1, 4][ch]; /* 배경 그림: s 씨앗 들판 · p 새싹 계단 */
     let over = false, U = 1, H = 1, R = 0;
     /* 이야기는 맵 화면과 떼어 놓은 상자(shadow) 안에서 돎: 친구가 한 칸 움직일 때마다 맵 전체의 모양을 다시 계산해 버벅이던 것(맵 CSS의 :has 때문) */
     const host = D.createElement('div'), box = D.createElement('div'), root = host.attachShadow({ mode: 'open' });
     host.id = 'hl-trek'; host.className = 'gdi-ov'; host.style.cssText = 'position:fixed;inset:0;z-index:400'; host.setAttribute('data-noassist', ''); host.setAttribute('data-nosfx', '');
     root.appendChild(box); box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.closest('[data-nosfx]')) sfx('tap'); });
     box.id = 'hl-trek'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('한글란디아 탐험', 'Aventura en Hangulandia'));
-    box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg"><div class="b"><img src="media/jr-s-b${sky}.webp" alt=""></div><div class="r"><img src="media/jr-s-r${sky}.webp" alt=""></div></div><div class="ng"></div>
+    box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg"><div class="b"><img src="media/jr-${lv}-b${sky}.webp" alt=""></div><div class="r"><img src="media/jr-${lv}-r${sky}.webp" alt=""></div></div><div class="ng"></div>
       <div class="tp">${[1, 2, 3].map((k) => `<i class="${k < no ? 'on' : k === no ? 'now' : ''}"></i>`).join('')}</div>
       <div class="sb no" aria-live="polite"><div class="tx"></div><span class="go" hidden></span><svg class="tl" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0Q9 5 8 17Q20 10 25 0" fill="#FFFBF3" stroke="#6E4B33" stroke-width="2" stroke-linejoin="round"/><path d="M0 -2H26V.6H0Z" fill="#FFFBF3"/></svg></div>
       <div class="ty"></div><div class="fd"></div><div class="tt"><small></small><b></b></div>
@@ -110,11 +113,22 @@
         return go.then(() => new Promise((r) => { const t0 = performance.now(); let last = -1; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), z = 1 / (1 - ramp); /* 처음과 끝만 살짝 천천히 */ const m = t < ramp ? z * t * t / (2 * ramp) : t > 1 - ramp ? 1 - z * (1 - t) * (1 - t) / (2 * ramp) : z * (t - ramp / 2);
             q.x = x0 + (x - x0) * m; q.y = y0 + (y1 - y0) * m; const bob = fl ? Math.sin((n - t0) / 190) * .5 * Math.min(1, (1 - t) * 6) : 0; e.style.left = q.x + '%'; e.style.bottom = q.y + bob + '%'; const g = fl ? (n - t0) / 85 : d * m / (q.w * .98) * 8; if (Math.floor(g) !== last) { last = Math.floor(g); a.step(g); }
             if (t < 1) requestAnimationFrame(f); else { q.x = x; q.y = y1; if (!o.keep) { a.flip(false); a.play('stand'); } r(); } }; requestAnimationFrame(f); })); },
+      /* 새싹: 뒤로 돌아 계단을 올라감(뒷모습). 멀어질수록 작아지고, 계단 폭은 배경 그림의 원근을 따름 */
+      up(k, to, o) { const e = A[k]; o = o || {}; if (!e || !e.__a) return Promise.resolve(); const q = e.__p, a = e.__a, x0 = q.x, y0 = q.y, V = 79, s1 = (V - (to || 58)) / (V - y0), x1 = o.x == null ? 50 : o.x, ms = calm() ? 1 : (o.ms || 3600); a.flip(false); e.style.transition = 'opacity .7s ease'; e.style.transformOrigin = '50% 100%';
+        return a.back().then(() => new Promise((r) => { const t0 = performance.now(); let last = -1; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), m = t < .12 ? t * t / .24 : t - .06, z = Math.pow(s1, m / .94), g = (n - t0) / 118; e.style.scale = z; e.style.bottom = V - (V - y0) * z + Math.abs(Math.sin(g * Math.PI / 4)) * .5 * z + '%'; e.style.left = x1 + (x0 - x1) * z * Math.max(0, 1 - t * 1.6) + '%'; if (Math.floor(g) !== last) { last = Math.floor(g); a.climb(g); } if (o.fade && t > .8) e.style.opacity = 0; if (t < 1) requestAnimationFrame(f); else r(); }; requestAnimationFrame(f); })); },
+      /* 겁먹고 뒷걸음질: 보던 쪽을 본 채 x까지 */
+      shy(k, x, ms) { const e = A[k], a = e && e.__a; if (!a || calm()) { if (e) S.put(k, { x }); return Promise.resolve(); } const q = e.__p, x0 = q.x; a.flip(true); e.style.transition = 'opacity .5s ease'; return new Promise((r) => { const t0 = performance.now(); let last = 99; const f = (n) => { if (over || A[k] !== e) return; const t = Math.min(1, (n - t0) / ms), m = t * (2 - t); q.x = x0 + (x - x0) * m; e.style.left = q.x + '%'; const g = Math.floor((1 - m) * 9); if (g !== last) { last = g; a.step(g); } if (t < 1) requestAnimationFrame(f); else { q.x = x; a.flip(false); a.play('shy'); r(); } }; requestAnimationFrame(f); }); },
+      /* 내 말풍선: 낱말 카드를 빈칸에 올려 말을 완성함. parts = 글 또는 { need, w }. y = 위에서 %, tx = 꼬리 자리 % */
+      line(parts, y, tx) { const w = D.createElement('div'); w.className = 'ln'; w.style.top = (y || 46) + '%'; w.style.setProperty('--tx', (tx || 22) + '%'); const slots = []; parts.forEach((p) => { const e = D.createElement('span'); if (typeof p === 'string') e.textContent = p; else { e.className = 'q'; e.style.width = `calc(var(--u)*${p.w})`; const s = S.slot({ host: e, rx: .5, ry: .5, w: p.w, h: 46, fs: 27, need: p.need }); s.fit = (t) => { e.style.width = 'auto'; e.style.height = 'auto'; e.className = 'dn'; e.innerHTML = `<span class="in">${t}</span>`; }; slots.push(s); } w.appendChild(e); }); w.insertAdjacentHTML('beforeend', '<svg class="tl" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0Q5 10 3 17Q15 10 25 0" fill="#FFFBF3" stroke="#6E4B33" stroke-width="2" stroke-linejoin="round"/><path d="M0 -2H26V.6H0Z" fill="#FFFBF3"/></svg>'); st.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); w.slots = slots; w.off = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 350); return S.wait(260); }; return w; },
+      /* 나이테 세기: 큰 단면을 누를 때마다 안쪽부터 한 줄씩 칠해지고 수를 말함 */
+      rings(W2) { return new Promise((done) => { const N = W2.length, w = D.createElement('button'); w.type = 'button'; w.className = 'rg'; w.setAttribute('data-nosfx', ''); w.setAttribute('aria-label', T('나이테 세기', 'Contar los anillos')); const wob = (r, k) => { let d = ''; for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, q = r * (1 + .022 * Math.sin(a * 3 + k) + .014 * Math.sin(a * 5 + k * 1.7)); d += (i ? 'L' : 'M') + (100 + Math.cos(a) * q).toFixed(1) + ' ' + (100 + Math.sin(a) * q * .96).toFixed(1); } return d + 'Z'; };
+          w.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="' + wob(96, 1) + '" fill="#A8713F" stroke="#5B3A24" stroke-width="3" stroke-linejoin="round"/>' + Array.from({ length: N }, (_, i) => N - 1 - i).map((i) => `<path class="k${i}" d="${wob(8 + (i + 1) * 80 / N, 1 + i * .12)}" fill="#F7DDB0" stroke="#C08A4E" stroke-width="2.200" stroke-linejoin="round"/>`).join('') + '</svg><b></b>'; st.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); const b = w.querySelector('b'); let n = 0, t0 = 0; w.off = () => {};
+          w.onclick = (ev) => { ev.stopPropagation(); if (n >= N || Date.now() - t0 < 260) return; t0 = Date.now(); const e = w.querySelector('.k' + n); for (let i = 0; i <= n; i++) w.querySelector('.k' + i).style.fill = i === n ? '#FFC44D' : '#FBD58A'; e.style.stroke = '#A8713F'; b.textContent = W2[n]; b.classList.remove('p'); void b.offsetWidth; b.classList.add('p'); sfx('pop'); vo(W2[n]); n++; if (n >= N) setTimeout(() => { if (over) return; w.classList.remove('on'); setTimeout(() => w.remove(), 450); done(); }, 1250); }; }); },
       gone(k) { const e = A[k]; if (!e) return; delete A[k]; if (e.__a) setTimeout(() => e.__a.off(), 700); e.style.opacity = 0; setTimeout(() => e.remove(), 600); },
       hush() { bub.classList.remove('on'); },
       /* 말풍선. who = 말하는 그림 이름. kw = 크게 보여 줄 한국어 [글, 발음] */
       show(who, a, b, kw) { const e = who && A[who]; bub.classList.toggle('no', !e); if (e) { const r = bub.offsetWidth, l = st.offsetWidth * e.__p.x / 100 - (st.offsetWidth - r) / 2; bub.style.setProperty('--tx', Math.max(34, Math.min(r - 34, l)) + 'px'); }
-        tx.innerHTML = `<div>${T(a, b.replace(/<br>/g, ' '))}</div>` + (kw ? `<button type="button" class="kw" data-nosfx>${has(kw[0]) ? SPK.replace('<svg', '<svg width="26" height="22"') : ''}${kw[0]}<small>${kw[1] || ''}</small></button>` : ''); const k = tx.querySelector('.kw'); if (k) k.onclick = (ev) => { ev.stopPropagation(); vo(kw[0]); }; go.hidden = true; bub.classList.add('on'); if (who) S.talk(who, T(a, b), kw); },
+        tx.innerHTML = `<div>${T(a, b.replace(/<br>/g, ' '))}</div>` + (kw ? `<button type="button" class="kw${kw[0].length > 7 ? ' lg' : ''}" data-nosfx>${has(kw[0]) ? SPK.replace('<svg', '<svg width="26" height="22"') : ''}${kw[0]}<small>${kw[1] || ''}</small></button>` : ''); const k = tx.querySelector('.kw'); if (k) k.onclick = (ev) => { ev.stopPropagation(); vo(kw[0]); }; go.hidden = true; bub.classList.add('on'); if (who) S.talk(who, T(a, b), kw); },
       say(who, a, b, kw) { return new Promise((r) => { const next = () => { bub.classList.remove('on'); setTimeout(() => { if (over) return; S.show(who, a, b, kw); if (kw) vo(kw[0]); go.hidden = false; const t0 = Date.now(); const tap = (e) => { if (over || Date.now() - t0 < 350 || (e.target.closest && e.target.closest('.cx,.kw'))) return; st.removeEventListener('click', tap); go.hidden = true; r(); }; st.addEventListener('click', tap); }, bub.classList.contains('on') ? 0 : 160); }; next(); }); },
       night(v) { $('.ng').style.opacity = v; },
       /* 발밑부터 색이 돌아옴 */
@@ -135,7 +149,7 @@
         const mark = () => { open.forEach((s) => s.el.classList.toggle('nx', !!sel && !s.full)); };
         const choose = (p) => { sel = p; P.forEach((x) => x.el.classList.toggle('sel', x === p)); mark(); };
         const hear = (p) => { const s = p.snd || p.t; if (s) vo(s); };
-        const drop = (p, s) => { if (p.key === s.need) { p.used = s.full = true; choose(null); p.el.classList.add('us'); p.el.style.translate = ''; s.el.classList.remove('op', 'nx'); s.el.classList.add('ok'); if (!s.keep) s.el.innerHTML = `<span class="in">${s.show || p.t}</span>`; sfx('pop'); P.forEach((x) => x.el.classList.remove('hi')); if (q.good) q.good(p, s); if (!need().length) { setTimeout(() => { if (over) return; ty.innerHTML = ''; done(); }, 760); if (A.tos) S.act('tos', 'jump'); } else if (s.after) vo(s.after); return; }
+        const drop = (p, s) => { if (p.key === s.need) { p.used = s.full = true; choose(null); p.el.classList.add('us'); p.el.style.translate = ''; s.el.classList.remove('op', 'nx'); s.el.classList.add('ok'); if (!s.keep) s.el.innerHTML = `<span class="in">${s.show || p.t}</span>`; if (s.fit) s.fit(s.show || p.t); sfx('pop'); P.forEach((x) => x.el.classList.remove('hi')); if (q.good) q.good(p, s); if (!need().length) { setTimeout(() => { if (over) return; ty.innerHTML = ''; done(); }, 760); if (A.tos) S.act('tos', 'jump'); } else if (s.after) vo(s.after); return; }
           p.el.style.translate = ''; p.el.classList.remove('nn'); void p.el.offsetWidth; p.el.classList.add('nn'); sfx('paper'); choose(null); if (A.tos) { S.act('tos', 'think'); clearTimeout(S.__th); S.__th = setTimeout(() => { if (A.tos && A.tos.__a.pose() === 'think') S.act('tos', 'stand'); }, 1500); } const n = miss.n = (miss.n || 0) + 1; let own = false; if (q.bad) own = q.bad(p, s); if (!own && q.say) setTimeout(() => vo(q.say), 350); if (n >= 2) { const t = need()[0]; const c = P.find((x) => !x.used && x.key === (s.full ? t && t.need : s.need)) || (t && P.find((x) => !x.used && x.key === t.need)); if (c) c.el.classList.add('hi'); } };
         const hit = (x, y) => { let b = null, bd = 1e9; open.forEach((s) => { if (s.full) return; const r = s.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if (d < bd) { bd = d; b = s; } }); return bd < 46 * U ? b : null; };
         const ord = q.fixed ? q.pieces : q.pieces.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
@@ -150,26 +164,26 @@
           return p; });
         open.forEach((s) => { s.el.onclick = () => { if (!s.full && sel) drop(sel, s); }; });
         if (q.say) setTimeout(() => { if (!over) vo(q.say); }, 500); }); },
-      choose(list) { return new Promise((r) => { const c = D.createElement('div'); c.className = 'ch'; list.forEach((x, i) => { const b = D.createElement('button'); b.type = 'button'; b.className = x.cls || ''; b.innerHTML = (x.img ? `<img src="${x.img}" alt="">` : '') + x.t; b.onclick = (e) => { e.stopPropagation(); c.remove(); r(i); }; c.appendChild(b); }); st.appendChild(c); }); },
+      choose(list, g) { return new Promise((r) => { const c = D.createElement('div'); c.className = 'ch' + (g ? ' g' : ''); list.forEach((x, i) => { const b = D.createElement('button'); b.type = 'button'; b.className = x.cls || ''; b.innerHTML = (x.img ? `<img src="${x.img}" alt="">` : '') + x.t; b.onclick = (e) => { e.stopPropagation(); c.remove(); r(i); }; c.appendChild(b); }); st.appendChild(c); }); },
       vo, sfx, A,
     };
     const close = () => { if (over) return; over = true; try { W.hlVo.stop(); } catch (e) {} W.__hlBack = back; W.removeEventListener('resize', size); D.removeEventListener('keydown', key, true); if (W.HLLive) W.HLLive.cover(false); box.classList.remove('on'); host.style.pointerEvents = 'none'; setTimeout(() => host.remove(), 520); if (o.onClose) o.onClose(); };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     D.addEventListener('keydown', key, true); W.addEventListener('resize', size); W.__hlBack = () => { close(); return true; };
     $('.cx').onclick = (e) => { e.stopPropagation(); close(); };
-    D.body.appendChild(host); if (W.HLLive) { W.HLLive.add($('.bg .b'), 's-b' + sky); W.HLLive.add($('.bg .r'), 's-r' + sky); } size(); heal0([0, 0, .42, .72][no]);
+    D.body.appendChild(host); if (W.HLLive) { W.HLLive.add($('.bg .b'), lv + '-b' + sky); W.HLLive.add($('.bg .r'), lv + '-r' + sky); } size(); heal0([0, 0, .42, .72][no]);
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on'))); setTimeout(() => { if (!over && W.HLLive) W.HLLive.cover(true); }, 700);
     (async () => {
       /* 시작 전에: 나오는 친구 그림과 되살아난 배경을 받아서 풀고, 아주 작게 한 번 그려 둠(첫걸음과 색이 돌아올 때 멈칫하지 않게). 이야기가 화면을 덮으면 뒤의 맵은 쉼 */
-      const who = [...new Set(['tos'].concat((String(SEED[id]).match(/act: '\w+'/g) || []).map((x) => x.slice(6, -1))))], late = (p, ms) => Promise.race([p, S.wait(ms)]);
+      const who = [...new Set(['tos'].concat((String(EP[id]).match(/act: '\w+'/g) || []).map((x) => x.slice(6, -1))).concat(lv === 's' ? [] : ['tos-2']))], late = (p, ms) => Promise.race([p, S.wait(ms)]);
       await Promise.all([S.wait(560), late(Promise.all(who.map(W.HLAct.load).concat([...box.querySelectorAll('.bg img')].map((m) => (m.decode ? m.decode().catch(() => {}) : 0)))), 4000)]);
-      const warm = D.createElement('div'); warm.setAttribute('aria-hidden', 'true'); warm.style.cssText = 'position:absolute;left:0;bottom:0;z-index:1;opacity:.01;pointer-events:none'; warm.innerHTML = who.map((n) => `act-${n}`).concat('jr-s-r' + sky).map((n) => `<i style="position:absolute;width:3px;height:3px;background:url(media/${n}.webp) 0 0/auto"></i>`).join(''); st.appendChild(warm); setTimeout(() => warm.remove(), 2500);
+      const warm = D.createElement('div'); warm.setAttribute('aria-hidden', 'true'); warm.style.cssText = 'position:absolute;left:0;bottom:0;z-index:1;opacity:.01;pointer-events:none'; warm.innerHTML = who.map((n) => `act-${n}`).concat('jr-' + lv + '-r' + sky).map((n) => `<i style="position:absolute;width:3px;height:3px;background:url(media/${n}.webp) 0 0/auto"></i>`).join(''); st.appendChild(warm); setTimeout(() => warm.remove(), 2500);
       await S.wait(260);
-      await SEED[id](S);
+      await EP[id](S);
       S.hush(); if (o.onDone) o.onDone(id);
       const nx = o.next && o.next();
       const g = o.gift && W.HLShelf && o.gift(id); // 처음 마쳤을 때만 비법책을 받음
-      if (g) { const r = await W.HLShelf.gift({ ko, c: g.c, names: g.names, bg: 's-r' + sky, next: !!nx }); close(); if (r === 'next') setTimeout(() => open(nx, o), 560); else if (r === 'open') setTimeout(() => o.book(id), 560); return; }
+      if (g) { const r = await W.HLShelf.gift({ ko, c: g.c, names: g.names, bg: lv + '-r' + sky, next: !!nx }); close(); if (r === 'next') setTimeout(() => open(nx, o), 560); else if (r === 'open') setTimeout(() => o.book(id), 560); return; }
       const i = await S.choose((nx ? [{ t: T('다음 이야기', 'Siguiente') }] : []).concat([{ t: T('맵으로', 'Al mapa'), cls: nx ? 't' : '' }]));
       close(); if (nx && i === 0) setTimeout(() => open(nx, o), 560);
     })();
@@ -178,7 +192,7 @@
   /* ---- 씨앗 「집으로 가는 길」 ---- */
   const L = (t, key) => ({ t, k: 'l', key }), Y = (t, key) => ({ t, k: 'w', key }), V = (snd, rom, key) => ({ t: snd, snd, rom, k: 's', key: key || snd });
   /* 토순이가 왼쪽에서 걸어 들어옴 */
-  const enter = async (S, x) => { S.put('tos', { act: 'tos', x: -22, y: 18, w: 118, z: 12, sh: 1 }); await S.walk('tos', x || 19); };
+  const enter = async (S, x, y) => { S.put('tos', { act: 'tos', x: -22, y: y || 18, w: 118, z: 12, sh: 1 }); await S.walk('tos', x || 19); };
   /* 다 같이 오른쪽으로 걸어 나감. 친구가 먼저, 토순이가 바로 뒤 */
   const follow = async (S) => { S.hush(); const L = Object.keys(S.A).filter((k) => S.A[k].__p.go); await S.wait(120); L.forEach((k, i) => { const e = S.A[k]; setTimeout(() => S.walk(k, 135, { keep: 1, y: e.__a && e.__a.flies() ? e.__p.y + 16 : null }), i * 180); }); await S.wait(L.length ? 320 : 0); await S.walk('tos', 128, { keep: 1 }); };
 
@@ -348,5 +362,71 @@
       await S.say('hen', '네가 읽어 줘서<br>우리 모두 깨어났어.', 'Despertamos todos<br>porque tú leíste.');
     },
   };
-  W.HLTrek = { open, BK, IDS: Object.keys(SEED) };
+
+  /* ---- 새싹 「산꼭대기 샘」 ---- 시나리오: Docs "새싹 · 꽃잎 에피소드 시나리오" (12/27 15:43 사장님: 1화부터) */
+  const K = (t, key) => ({ t, k: 'w', key: key || t });
+  const climb = async (S, first, second) => { S.hush(); S.up(first, 60, { x: first === 'deer' ? 53 : 47, fade: 1 }); await S.wait(650); await S.up(second, 56, { x: second === 'deer' ? 53 : 47, fade: 1 }); };
+  const NUM = ['하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+  const LAND = [['멕시코', 'México'], ['콜롬비아', 'Colombia'], ['페루', 'Perú'], ['아르헨티나', 'Argentina'], ['스페인', 'España'], ['칠레', 'Chile'], ['에콰도르', 'Ecuador'], ['베네수엘라', 'Venezuela'], ['과테말라', 'Guatemala'], ['볼리비아', 'Bolivia'], ['코스타리카', 'Costa Rica'], ['우루과이', 'Uruguay'], ['파라과이', 'Paraguay'], ['온두라스', 'Honduras'], ['엘살바도르', 'El Salvador'], ['니카라과', 'Nicaragua'], ['파나마', 'Panamá'], ['쿠바', 'Cuba'], ['푸에르토리코', 'Puerto Rico'], ['미국', 'EE. UU.']];
+  const JOB = [['학생이에요', 'estudiante'], ['회사원이에요', 'empleado/a'], ['선생님이에요', 'profesor/a'], ['간호사예요', 'enfermero/a']];
+  const SPROUT = {
+    async 's1-1'(S) {
+      await S.title(S.T('한글란디아 탐험', 'Aventura en Hangulandia'), S.T('산꼭대기 샘', 'El manantial de la cima'));
+      await enter(S, 24);
+      await S.say('tos', '꼭대기 샘이 막혔대.<br>올라가 보자.', 'Dicen que el manantial de la cima está tapado. ¡Subamos!');
+      S.hush(); await S.wait(300); S.act('tos', 'hear');
+      await S.say('', '산 위에서 목소리가 들려요.', 'Se oye una voz desde la montaña.', ['누구세요?', 'nuguseyo']);
+      await S.say('tos', '방금 들었어? 누가 있나 봐.', '¿Oíste? Hay alguien.');
+      S.hush(); S.act('tos', 'stand'); S.put('deer', { act: 'deer', x: 122, y: 17, w: 112, z: 11, sh: 1 }); await S.walk('deer', 70);
+      S.act('deer', 'oh'); await S.wait(650); await S.shy('deer', 80, 900);
+      await S.say('deer', '저, 저기…', 'Eh… ¿quién es?', ['누구세요?', 'nuguseyo']);
+      S.show('tos', '이름을 말해 주면 안 무서울 거야.', 'Si le digo mi nombre, no tendrá miedo.');
+      const w = S.line(['저는 토순이', { need: '예요', w: 66 }, '.'], 43, 20);
+      await S.task({ slots: w.slots, pieces: [K('예요'), K('이에요')], bad: () => { S.act('deer', 'oh'); setTimeout(() => S.act('deer', 'shy'), 1100); S.show('tos', '‘이’로 끝나니까…', '"토순이" termina en vocal…'); return true; } });
+      S.vo('저는 토순이예요'); await S.wait(1900); await w.off(); S.hush(); S.act('deer', 'stand'); await S.wait(250); await S.walk('deer', 72);
+      await S.say('deer', '토순이? 난 사슴이야.<br>아까는 무서워서 그랬어.', '¿Tosuni? Yo soy el ciervo.<br>Antes tenía miedo.');
+      await S.say('tos', '산 위에서도 “누구세요?” 했는데,<br>너였어?', 'Allá arriba también preguntaron eso. ¿Eras tú?');
+      await S.say('deer', '아니. 난 여기 있었는데?', 'No. Yo estaba aquí.');
+      await S.act('deer', 'give'); await S.say('deer', '이거, 메아리 나팔이야.<br>난 겁나서 못 불었어.', 'Es el cuerno del eco.<br>A mí me daba miedo tocarlo.');
+      S.hush(); S.put('horn', { img: M('ep-s1-horn'), x: 58, y: 24, w: 44, z: 13, op: 0 }); await S.wait(60); S.act('deer', 'stand'); S.put('horn', { op: 1, t: .6 }); await S.wait(120); S.put('horn', { x: 34, y: 25 }); await S.wait(620); S.gone('horn'); S.act('tos', 'hold');
+      await S.say('deer', '네가 불어 줘.', 'Tócalo tú.');
+      S.hush(); S.act('deer', 'joy'); await S.heal(.42); await S.say('tos', '고마워! 같이 올라가자.', '¡Gracias! Subamos juntos.'); await climb(S, 'tos', 'deer');
+    },
+    async 's1-2'(S) {
+      S.put('st', { img: M('ep-s1-stump-0'), x: 11, y: 26, w: 108, z: 6 }); S.put('log', { img: M('ep-s1-log'), x: 53, y: 30, w: 292, z: 7 });
+      S.put('deer', { act: 'deer', x: 82, y: 15, w: 112, z: 11, sh: 1 }); await enter(S, 23);
+      await S.say('tos', '나무가 계단을 막았네.', 'Un árbol tapa la escalera.');
+      await S.say('deer', '오래 산 나무야.<br>몇 살일까?', 'Vivió mucho tiempo.<br>¿Cuántos años tendrá?');
+      S.act('tos', 'count'); S.show('tos', '나이테를 하나씩 눌러서 세 보자.', 'Toca los anillos y cuéntalos.');
+      await S.rings(NUM); S.act('tos', 'stand');
+      S.show('deer', '그럼 몇 살이야?', 'Entonces, ¿cuántos años tiene?');
+      const w = S.line(['이 나무는 ', { need: '열 살', w: 84 }, '이에요.'], 43, 20);
+      await S.task({ slots: w.slots, pieces: [K('열 살'), K('십 살')], bad: () => { S.act('deer', 'oh'); setTimeout(() => S.act('deer', 'stand'), 1100); S.show('deer', '하나, 둘, 셋… 열이었잖아.', 'Contamos: hana, dul, set… yeol.'); return true; } });
+      S.vo('이 나무는 열 살이에요'); await S.wait(1500); await w.off();
+      await S.say('tos', '열 살이구나. 옆으로 옮겨 주자.', 'Diez años. Vamos a moverlo a un lado.');
+      S.hush(); S.put('tos', { z: 12 }); await S.walk('tos', 36); S.act('tos', 'push'); await S.wait(420); S.sfx('clack'); const lg = S.A.log; lg.style.transition = 'left 1.5s ease-in-out,bottom 1.5s ease-in-out,rotate 1.5s ease-in-out,scale 1.5s ease-in-out'; S.act('deer', 'oh'); S.walk('deer', 69); S.put('log', { x: 85, y: 21, z: 4 }); lg.style.rotate = '58deg'; lg.style.scale = '.8'; await S.wait(1650); S.act('tos', 'stand');
+      S.put('st', { img: M('ep-s1-stump-1') }); S.act('deer', 'joy'); await S.heal(.72);
+      await S.say('deer', '봐, 새순이 났어!', '¡Mira, un brote nuevo!');
+      await S.say('tos', '쓰러진 나무는 난간이 됐네.', 'Y el árbol caído ahora es un barandal.'); await climb(S, 'tos', 'deer');
+    },
+    async 's1-3'(S) {
+      S.put('deer', { act: 'deer', x: 74, y: 26, w: 108, z: 11, sh: 1 }); await enter(S, 24, 28);
+      await S.say('deer', '그런데… 저기 누가 또 있어.', 'Oye… ahí hay alguien más.');
+      S.act('deer', 'you'); await S.say('deer', '너 말이야. 화면 밖에 있는 너!', 'Sí, tú. ¡Quien está fuera de la pantalla!');
+      S.act('tos', 'you'); S.show('deer', '넌 어느 나라 사람이야?', '¿De qué país eres?');
+      let pg = 0, c = null; while (!c) { const g = LAND.slice(pg * 4, pg * 4 + 4), i = await S.choose(g.map((x) => ({ t: x[0] + '<small>' + x[1] + '</small>' })).concat([{ t: S.T('다른 나라', 'Otro país'), cls: 'mo' }]), 1); if (i < 4) c = g[i]; else pg = (pg + 1) % 5; }
+      const a = '저는 ' + c[0] + ' 사람이에요'; let w = S.line([a + '.'], 39, 24); S.vo(a); await S.wait(2700); await w.off(); S.act('deer', 'stand');
+      S.show('deer', '우아, 멀리서 왔네.<br>무슨 일을 해?', '¡Vienes de lejos!<br>¿A qué te dedicas?');
+      const j = JOB[await S.choose(JOB.map((x) => ({ t: x[0].replace(/이?에요$|예요$/, '') + '<small>' + x[1] + '</small>' })), 1)], b = '저는 ' + j[0];
+      w = S.line([b + '.'], 39, 24); S.vo(b); await S.wait(2400); await w.off(); S.act('tos', 'stand');
+      S.act('deer', 'joy'); await S.say('deer', '이제 셋 다 아는 사이네!', '¡Ahora ya nos conocemos los tres!');
+      S.act('deer', 'stand'); await S.say('deer', '나팔 불어 볼래?', '¿Tocamos el cuerno?');
+      S.hush(); S.sfx('bell'); await S.act('tos', 'blow'); await S.wait(300);
+      await S.say('', '위에서 누가 대답해요.', 'Alguien responde desde arriba.', ['가방은 어디에 있어요?', 'gabangeun eodie isseoyo']);
+      S.act('tos', 'stand'); await S.say('tos', '누가 가방을 잃어버렸나 봐.', 'Parece que alguien perdió su bolso.');
+      S.hush(); await S.heal(1.4, 3000); S.act('deer', 'joy'); await S.say('deer', '이번엔 내가 앞장설게!', '¡Esta vez voy yo primero!'); await climb(S, 'deer', 'tos');
+    },
+  };
+  const EP = Object.assign({}, SEED, SPROUT); /* 새싹 탐험도 학생용 앱에(2026-12-27 16:39 사장님 "시험판에만 있는 거 앱에 다 적용") */
+  W.HLTrek = { open, BK, IDS: Object.keys(EP), has: (id) => !!EP[id] };
 })();

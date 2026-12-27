@@ -65,7 +65,7 @@
   function meet(c, n) {
     const b = (BK[c] || [])[n - 1] || [], M = get('yoolmi-mt', {}) || {}, r = M[c + n] || {}, day = today(), L = learned(), E = ends();
     const own = !Object.keys(E).length || !!E[c], end = E[c] ? Math.round((Date.parse(E[c] + 'T00:00:00Z')) / 86400000) - day : 99;
-    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || LS.getItem('yoolmi-grad-' + c) === '1' || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
+    const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || W.__fin(c) || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
     const left = need && !r.p ? 1 : 0, lock = !b.every((k) => LS.getItem('yoolmi-book-' + k) === '1');
     let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own && end > 10 ? 1 : 0);
     if (r.t && r.t >= at) at = r.t + 1;
@@ -125,7 +125,7 @@
     + '#hl-rcl .bub:after{content:"";position:absolute;left:50%;bottom:-9px;width:15px;height:15px;margin-left:-8px;background:#FFFBF3;border:solid #8A766B;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}'
     + '#hl-rcl .ask{font-size:17px;font-weight:700;line-height:1.4;color:#75665A;word-break:keep-all}#hl-rcl .ask.why{color:#8A4F1D}'
     + '#hl-rcl .p{font-size:46px;font-weight:700;line-height:1.25;margin-top:6px;word-break:keep-all}#hl-rcl .p.m{font-size:30px}#hl-rcl .p.s{font-size:22px}'
-    + '#hl-rcl .h{margin-top:4px;font-size:15.5px;font-weight:700;line-height:1.35;color:#75665A}#hl-rcl h2{margin:0;font-size:24px;line-height:1.35;word-break:keep-all}#hl-rcl .sub{margin-top:6px;font-size:16.5px;font-weight:700;line-height:1.45;color:#75665A;word-break:keep-all}'
+    + '#hl-rcl .h{margin-top:4px;font-size:15.5px;font-weight:700;line-height:1.35;color:#75665A}#hl-rcl h2{margin:0;font-size:24px;line-height:1.35;word-break:keep-all}#hl-rcl .sub{white-space:pre-line;margin-top:6px;font-size:16.5px;font-weight:700;line-height:1.45;color:#75665A;word-break:keep-all}'
     + '#hl-rcl .act{flex:none;min-height:186px;display:flex;flex-direction:column;justify-content:flex-end}#hl-rcl .me{flex:0 1 236px;min-height:92px;display:flex;align-items:flex-end;justify-content:center;padding:14px 0 12px;overflow:hidden}#hl-rcl .me span{display:block;height:100%;max-height:236px;aspect-ratio:1;transform-origin:50% 90%}#hl-rcl .me img{display:block;width:100%;height:100%;object-fit:contain}#hl-rcl .me.pl img{transform:scale(1.22);transform-origin:50% 66%}'
     + '#hl-rcl .me{position:relative}#hl-rcl .dr{position:absolute;left:50%;top:0;width:52px!important;height:auto!important;margin-left:-26px;transform:none!important;animation:rcDr 1.25s cubic-bezier(.5,0,.8,.6) both}@keyframes rcDr{0%{opacity:0;translate:0 -60px;scale:.6}30%{opacity:1;translate:0 -46px;scale:1}80%{opacity:1;translate:0 96px;scale:1}100%{opacity:0;translate:0 120px;scale:1.5 .4}}#hl-rcl .me.hop span{animation:rcHop .6s cubic-bezier(.3,.9,.4,1)}@keyframes rcHop{0%,100%{transform:none}25%{transform:scale(1.05,.93)}55%{transform:translateY(-16px) scale(.98,1.03)}80%{transform:scale(1.03,.97)}}#hl-rcl .me.tilt span{animation:rcTi .7s ease}@keyframes rcTi{0%,100%{transform:none}40%{transform:rotate(-6deg)}}'
     + '#hl-rcl .ops{display:grid;gap:9px;flex:none;width:100%;max-width:420px;margin:0 auto}#hl-rcl .ops.two{grid-template-columns:1fr 1fr}'
@@ -207,9 +207,12 @@
       if (ok) { r.p = (r.p || 0) + 1; r.d = day; r.f = 0; } else r.f = (r.f || 0) + 1;
       M[key] = r; put('yoolmi-mt', M); put('yoolmi-rcl', { d: day, n: d.n, ok: d.ok }); /* 이날은 떠올리기를 따로 하지 않음 */
       const water = ok && LS.getItem('yoolmi-hw-' + m.c + '-w' + m.ch) === '1';
+      /* 다시 만나기를 처음 통과하면 당근 3개, 챕터마다 한 번(2026-12-27 당근 점검) */ const car = ok && !r.c ? 3 : 0;
+      if (car) { r.c = 1; put('yoolmi-mt', M); try { LS.setItem('yoolmi-coins', String((parseInt(LS.getItem('yoolmi-coins') || '0', 10) || 0) + car)); } catch (e) {} }
+      const plus = car ? (ko ? '당근 ' + car + '개를 받았어!\n' : '¡+' + car + ' zanahorias!\n') : '';
       if (ok) S.drop();
       if (!ok) page(S, 'point', ko ? '거의 다 왔어' : 'Casi lo tienes', ko ? '헷갈린 것만 다시 보고 내일 만나.' : 'Repasa lo que dudaste y nos vemos mañana.', ko ? '비법책 다시 보기' : 'Volver al libro', bye(S, () => { end(); o.onBook(d.miss[0].b); }), ko ? '내일 볼게요' : 'Mejor mañana', bye(S, end));
-      else page(S, 'joy', ko ? '이제 정말 네 것이 됐어!' : '¡Ahora sí es tuyo!', water ? (ko ? '이제 나한테 물을 줄 수 있어.' : 'Ya puedes regar.') : (ko ? '남은 미션을 채우면 물을 줄 수 있어.' : 'Completa la misión y podrás regar.'), water ? (ko ? '물 주러 가기' : 'Regar') : (ko ? '좋아요' : 'Listo'), bye(S, () => { end(); if (water) o.onWater(); }));
+      else page(S, 'joy', ko ? '이제 정말 네 것이 됐어!' : '¡Ahora sí es tuyo!', plus + (water ? (ko ? '이제 나한테 물을 줄 수 있어.' : 'Ya puedes regar.') : (ko ? '남은 미션을 채우면 물을 줄 수 있어.' : 'Completa la misión y podrás regar.')), water ? (ko ? '물 주러 가기' : 'Regar') : (ko ? '좋아요' : 'Listo'), bye(S, () => { end(); if (water) o.onWater(); }));
     });
     if (m.easy) page(S, 'talk', ko ? '이번에는 헷갈린 것만 볼까?' : '¿Vemos solo lo que dudaste?', ko ? m.q.length + '문제야. 천천히 해도 돼.' : 'Sin prisa: ' + m.q.length + (m.q.length > 1 ? ' preguntas.' : ' pregunta.'), ko ? '좋아' : 'Vale', go);
     else page(S, 'talk', ko ? '배운 거, 아직 기억나?' : '¿Te acuerdas de lo que viste?', ko ? '5문제만 같이 떠올려 보자. 틀려도 괜찮아!' : 'Solo 5 preguntas. ¡No pasa nada si fallas!', ko ? '좋아' : 'Vale', go, ko ? '나중에 할래' : 'Más tarde', bye(S, end));
