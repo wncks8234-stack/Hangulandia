@@ -653,7 +653,7 @@ body:has(.aibg.dark) .mtop *,body:has(.aibg.dark) .tabs a{color:#F3EEDC}
 @media (prefers-reduced-motion:reduce){.aibg span{animation:none!important}}
 /* 설정 펼치기 · 배경을 내용 칸에 */
 @keyframes tnin2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-body:has(.aibg) .main{position:relative;overflow:hidden}
+body:has(.aibg) .main{position:relative;overflow:hidden}@media (max-width:760px){body:has(.aibg) .main{min-height:100svh;box-sizing:border-box}}/* 내용이 짧은 질문 화면에서 배경이 중간에 끊기던 것 */
 body:has(.aibg) .wrap{position:relative;z-index:1}
 .aibg{position:absolute!important;inset:0!important;z-index:0!important}
 body:has(.aib-ai_star) .main{background:radial-gradient(60% 40% at 85% 6%,#FFE2C2 0%,transparent 70%),radial-gradient(50% 30% at 8% 96%,#FFEBD6 0%,transparent 70%),#FFF8F1}
