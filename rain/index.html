@@ -208,7 +208,8 @@ body.pl{background:#A9DBFA}.pl #scene{background:#8FD0FA}.pl #cam>.bg{display:no
 let HOST=null;try{HOST=window.parent!==window&&window.parent.RAINHOST||null}catch{}
 const $=i=>document.getElementById(i),app=$('app'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 const PLANT=window.RAIN_MODE==='plant',get=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const POOL=WORDS;
+/* 2026-12-27 23:19 율미: 너무 긴 단어는 내보내지 않음. 치는 한국어 5글자까지, 웹은 읽는 스페인어도 20자까지(뺀 단어는 앱 단어 탐험 · 단어장에 그대로 있음) */
+const POOL=WORDS.filter(w=>w[0].length<=5&&(!PLANT||w[1].length<=20));
 /* 앱(다이어리 배지 퀴즈): 그 묶음의 단어만. 소리가 같은 단어가 여럿이면 뜻이 가까운 쪽 */
 const LEARN=(HOST?.words||[]).map(([k,e])=>{const c=POOL.filter(w=>w[0]===String(k).replace(/\s/g,''));return c.find(w=>String(e).toLowerCase().includes(w[1].toLowerCase()))||c[0]}).filter(Boolean);
 const T={ko:{t:'단어 비',go:'단어 비 시작',today:'오늘',left:n=>`오늘 ${n}개 더`,full:'오늘 당근을 받았어요',rank:'이번 주 순위',best:'내 최고',nb:'새 기록!',cnt:n=>`${n}개`,out:'불이 꺼졌어요',pos:n=>`${n}등`,me:'나',mine:'내 자리',to:(n,p)=>PLANT?`${n}점만 더 얻으면 ${p}등`:'',first:'이번 주 1등이에요!',reset:t=>`${t}에 새로 시작`,ex:'다른 사람 이름과 점수는 예시예요',limit:'한계속도!',combo:n=>`${n}개 연속!`,up:n=>`${n}등으로 올랐어요!`,beat:'내 기록을 넘었어요!',missd:n=>`놓친 단어 ${n}개는 다이어리에 있어요`,sk:['우리 가족','첫 단어','과일','동물','학용품','자연','얼굴','숲속','음악','간식','나무','우리 집'],lang:'Español',hint:'한국어로 쳐 보세요',again:'다시 볼 단어',re:'한 번 더',home:'캠프로',quit:'그만하기',del:'지우기',shift:'쌍자음'},
