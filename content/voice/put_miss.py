@@ -3,13 +3,13 @@
 python3 content/voice/put_miss.py check           목록과 짝이 맞는지, 몇 개 남았는지만 봄
 python3 content/voice/put_miss.py <mp3 폴더>       폴더의 s####.mp3(먼저 proc_new.py로 다듬은 것) → assets/media/ss-####.mp3, 짝은 src/data/quiz/voice-sentences.json에 더함
 
-miss-list.tsv(먼저 녹음) · miss-map.json {앱에 적힌 글: 번호}      miss-list-2.tsv · miss-map-2.json = 채팅에서 동사를 물을 때 나오는 활용형(나중에)
+miss-list.tsv(먼저 녹음) · miss-map.json {앱에 적힌 글: 번호}      -2 · -3 = 채팅에서 동사를 물을 때 나오는 활용형
 miss-map.json의 글이 모두 들어오면 다음 빌드부터 폰의 기계 음성을 아예 쓰지 않음 (build.py voice-pending)."""
 import json, os, shutil, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..')
 Q = os.path.join(R, 'src', 'data', 'quiz', 'voice-sentences.json')
 T, M = {}, {}
-for x in ('', '-2'):
+for x in ('', '-2', '-3'):
     p = os.path.join(H, f'miss-list{x}.tsv')
     if not os.path.exists(p): continue
     for l in open(p, encoding='utf-8'):

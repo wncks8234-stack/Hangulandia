@@ -171,7 +171,7 @@
   const fresh=(A,k)=>{const n=Math.min(40,A.length/2|0),R=new Set(SEEN.slice(-40)),F=A.filter(x=>!R.has(x[k]));if(F.length)return one(F);const L=A.slice().sort((a,b)=>SEEN.lastIndexOf(a[k])-SEEN.lastIndexOf(b[k]));return one(L.slice(0,Math.max(1,L.length-n)))};
   const seen=a=>{a.forEach(s=>{SEEN=SEEN.filter(z=>z!==s);SEEN.push(s)});SEEN=SEEN.slice(-80);try{localStorage.setItem('hl-lab-seen',JSON.stringify(SEEN))}catch(e){}};
   function maker(o){
-    const QB=window.__QB||{},rows=k=>QB[k]||[],E=[...new Set(rows('juE').map(x=>x[0]))],H=[...new Set(rows('juH').map(x=>x[0]))],ALL=[...new Set(o.d>=2?[...E,...H]:E)].filter(s=>has(s)&&!(cut(s)[1]==='ㅢ'&&cut(s)[0]!=='ㅇ')&&!(/[ㅈㅉㅊ]/.test(cut(s)[0])&&/[ㅑㅕㅛㅠㅒㅖ]/.test(cut(s)[1]))/* 쟈=자, 져=저: 소리가 같아서 못 가림 */&&!'궝꿕뢔뫠뫅놰쏸쒈쵀좨뫄롸뮈훼뉙'.includes(s)),bare=s=>!cut(s)[2],hard=o.d>=2;
+    const QB=window.__QB||{},rows=k=>QB[k]||[],E=[...new Set(rows('juE').map(x=>x[0]))],H=[...new Set(rows('juH').filter(x=>x[4]!=='rare').map(x=>x[0]))],ALL=[...new Set(o.d>=2?[...E,...H]:E)].filter(s=>has(s)&&!(cut(s)[1]==='ㅢ'&&cut(s)[0]!=='ㅇ')&&!(/[ㅈㅉㅊ]/.test(cut(s)[0])&&/[ㅑㅕㅛㅠㅒㅖ]/.test(cut(s)[1]))/* 쟈=자, 져=저: 소리가 같아서 못 가림 */),bare=s=>!cut(s)[2],hard=o.d>=2;
     const PV=ALL.filter(bare),by={};PV.forEach(s=>{const c=cut(s)[0];(by[c]=by[c]||[]).push(s)});
     const dec=(j,n,ts=[])=>{/* 가짜 자모: 자음과 모음 섞어서. ts = 받침: 소리가 같은 자음은 보기로 안 냄 (책의 ㄱ과 ㅋ) */const C='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ',W=hard?'ㅏㅓㅗㅜㅡㅣㅐㅘㅝㅟ':'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ',out=[];for(let i=0;i<60&&out.length<n;i++){const t=one([...(out.length%2?W:C)]);if(!j.includes(t)&&!out.includes(t)&&!j.some(x=>V.includes(x)&&V.includes(t)&&VC(x)===VC(t))&&!(C.includes(t)&&ts.some(x=>TC(x)===TC(t))))out.push(t)}return out};
     const blocks=w=>[...w].map(c=>{const a=cut(c);return a[2]?a:a.slice(0,2)});

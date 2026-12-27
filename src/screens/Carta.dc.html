@@ -127,37 +127,58 @@ ctDecomp(w) {
   else if (hasB) parts.push({ k: 'tip', ko: '받침 소리는 7개뿐이에요: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.', es: 'El batchim solo tiene 7 sonidos: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.' });
   return parts;
 }
+/* 활용할 수 있는 말인지: 바다 · 사이다 같은 이름이나 '먹는다 · 갔다'처럼 이미 바뀐 말은 아님. 띄어 쓴 말(구름이 끼다)은 끝말만 */
+ctVerb(v) {
+  const p = String(v || '').trim().split(/\s+/), w = p[p.length - 1]; if (!/^[가-힣]{1,6}다$/.test(w) || !/^[가-힣]+$/.test(p.join(''))) return '';
+  if (/마다$/.test(w) || ['바다', '사이다', '캐나다', '판다', '소다', '수다', '람다', '우간다', '르완다'].indexOf(w) >= 0) return '';
+  const s = w.slice(0, -1), jo = this.hgDec(s.slice(-1))[2];
+  if (jo === 4 && !/[신안]$/.test(s) || jo === 20 && !/있$/.test(s) || jo === 21) return '';
+  return w;
+}
 ctConj(v) {
   const stem = v.slice(0, -1); const last = stem.slice(-1); const pre = stem.slice(0, -1); const [ch, ju, jo] = this.hgDec(last);
-  const B_IRR = ['춥', '덥', '쉽', '어렵', '가깝', '무겁', '가볍', '맵', '귀엽', '고맙', '반갑', '즐겁', '아름답', '눕', '돕', '곱', '더럽', '시끄럽', '차갑', '뜨겁', '부럽', '무섭', '싱겁', '외롭', '새롭', '두렵', '아깝', '밉', '괴롭', '놀랍', '부드럽', '어둡', '그립', '굽', '줍', '깁', '사랑스럽', '자연스럽', '부끄럽', '간지럽', '가렵'];
-  const isB = jo === 17 && B_IRR.some((x) => stem === x || stem.endsWith(x) && x.length >= 2);
-  const isD = jo === 7 && ['듣', '걷', '묻', '싣', '깨닫', '일컫'].some((x) => stem.endsWith(x));
-  const isS = jo === 19 && ['낫', '짓', '붓', '긋', '잇', '젓'].some((x) => stem === x || stem.endsWith(x) && stem.length <= 2);
-  const isH = jo === 27 && !['좋', '놓', '넣', '낳', '쌓', '닿'].some((x) => stem.endsWith(x));
-  const isReu = last === '르' && pre.length >= 1 && !['따르', '치르', '들르'].some((x) => stem.endsWith(x));
+  const ends = (L) => L.some((x) => stem.endsWith(x));
+  /* ㅂ 받침은 거의 다 불규칙(무덥다 → 무더워요). 규칙인 말만 적음 */
+  const isB = jo === 17 && !ends(['입', '잡', '씹', '뽑', '접', '좁', '집', '업', '꼽', '수줍', '뵙']);
+  const isD = jo === 7 && ends(['듣', '걷', '묻', '싣', '긷', '깨닫', '일컫']) && !ends(['파묻']);
+  const isS = jo === 19 && ends(['낫', '짓', '붓', '긋', '잇', '젓']);
+  const isH = jo === 27 && !ends(['좋', '놓', '넣', '낳', '쌓', '닿', '찧', '땋', '빻']);
+  const isReu = last === '르' && pre.length >= 1 && !ends(['따르', '치르', '들르', '다다르', '우러르', '푸르']);
   const bright = (j) => j === 0 || j === 2 || j === 8;
   const prevJu = pre ? this.hgDec(pre.slice(-1))[1] : -1;
   const addJo = (syl, j) => { const d = this.hgDec(syl); return this.hgCmp(d[0], d[1], j); };
   let A;
   if (last === '하') A = pre + '해';
   else if (isReu) { const p = pre.slice(-1); const pd = this.hgDec(p); A = pre.slice(0, -1) + addJo(p, 8) + (bright(pd[1]) ? '라' : '러'); }
-  else if (isB) A = pre + addJo(last, 0) + (['돕', '곱'].indexOf(stem.slice(-1)) >= 0 && stem.length === 1 ? '와' : '워');
+  else if (isB) A = pre + addJo(last, 0) + (stem === '돕' || stem === '곱' ? '와' : '워');
   else if (isD) A = pre + addJo(last, 8) + '어';
   else if (isS) A = pre + addJo(last, 0) + (bright(ju) ? '아' : '어');
-  else if (isH) { const nj = ju === 2 ? 3 : (ju === 6 ? 7 : 1); A = pre + this.hgCmp(ch, nj, 0); }
+  else if (isH) { const nj = ju === 2 ? 3 : (ju === 6 ? 7 : (ju === 4 && !ends(['떻', '렇']) || ends(['퍼렇', '누렇', '시퍼렇', '싯누렇']) ? 5 : 1)); A = pre + this.hgCmp(ch, nj, 0); }
   else if (jo) A = stem + (bright(ju) ? '아' : '어');
   else {
     const M = { 0: 0, 4: 4, 8: 9, 13: 14, 20: 6, 1: 1, 5: 5, 6: 6, 11: 10 };
-    if (ju === 18) { const nj = pre ? (bright(prevJu) ? 0 : 4) : 4; A = pre + this.hgCmp(ch, nj, 0); }
+    if (stem === '푸르') A = '푸르러';
+    else if (stem === '푸') A = '퍼';
+    else if (ju === 18) { const nj = pre && !ends(['쓰', '크', '끄', '뜨', '트']) ? (bright(prevJu) ? 0 : 4) : 4; A = pre + this.hgCmp(ch, nj, 0); }
     else if (ju === 20 && ch === 11) A = pre + '여';
     else if (M[ju] !== undefined) A = pre + this.hgCmp(ch, M[ju], 0);
     else A = stem + (bright(ju) ? '아' : '어');
   }
   let present = A + '요';
   let past = A.slice(0, -1) + addJo(A.slice(-1), 20) + '어요';
-  if (stem === '이') { present = '이에요'; past = '이었어요'; }
+  /* 이다(긍정적이다) · 아니다 · 높임말(주무시다) · 뵙다는 모양이 따로 있음 */
+  const VI = '높이 줄이 보이 붙이 끓이 모이 움직이 쌓이 먹이 죽이 속이 놓이 섞이 볶이 꺾이 벌이 기울이 들이 받아들이 덮이 녹이 망설이 반짝이 끄덕이 깜빡이 속삭이 숙이 트이 파이 꼬이 조이 쓰이 붐비 절이 졸이 닦이 깎이 나뉘 선보이 돋보이 엿보이 길들이 곁들이 바꿔들이 기죽이 늘이 핥이 훑이 에이 데이 베이 매이 누이 뉘이 고이 괴이 삭이 썩이 들썩이 뒤척이 헐떡이 중얼이 서성이 글썽이 울먹이 출렁이 펄럭이'.split(' ');
+  const isI = last === '이' && VI.indexOf(stem) < 0; const pj = isI && pre ? this.hgDec(pre.slice(-1))[2] : 1; const HS = { '주무시': '주무세요', '계시': '계세요', '잡수시': '잡수세요', '드시': '드세요', '편찮으시': '편찮으세요' }[stem];
+  if (isI) { present = pj ? stem + '에요' : pre + '예요'; past = pj ? stem + '었어요' : pre + '였어요'; }
+  if (stem === '피' || stem === '비') { present = stem + '어요'; past = stem + '었어요'; }
+  if (stem === '아니') { present = '아니에요'; past = '아니었어요'; }
+  if (HS) present = HS;
+  if (/^[잘못]생기$/.test(stem)) { present = pre + '겼어요'; past = pre + '겼었어요'; }
+  if (stem === '뵙') { present = '봬요'; past = '뵀어요'; }
   let fut;
-  if (last === '하') fut = pre + '할 거예요';
+  if (/^[잘못]생기$/.test(stem)) fut = pre + '겼을 거예요';
+  else if (stem === '뵙') fut = '뵐 거예요';
+  else if (last === '하') fut = pre + '할 거예요';
   else if (jo === 8) fut = stem + ' 거예요';
   else if (isB) fut = pre + addJo(last, 0) + '울 거예요';
   else if (isD) fut = pre + addJo(last, 8) + '을 거예요';
@@ -165,11 +186,20 @@ ctConj(v) {
   else if (isH) fut = pre + addJo(last, 8) + ' 거예요';
   else if (jo) fut = stem + '을 거예요';
   else fut = pre + addJo(last, 8) + ' 거예요';
-  const NEG = { '있': '없어요', '알': '몰라요' };
-  const neg = NEG[stem] ? NEG[stem] : (last === '하' && stem.length >= 3) ? stem + '지 않아요' : '안 ' + present;
+  const NEG = { '있': '없어요', '알': '몰라요', '모르': '알아요', '맛있': '맛없어요', '재미있': '재미없어요', '이': '아니에요', '잘하': '못해요', '잘생기': '못생겼어요', '못생기': '잘생겼어요', '없': '', '맛없': '', '재미없': '', '아니': '' };
+  const ADJ = '좋 싫 많 적 크 작 길 짧 높 낮 넓 좁 깊 얕 굵 얇 가늘 밝 맑 붉 젊 옳 희 시 짜 달 떫 늦 바쁘 예쁘 아프 나쁘 기쁘 슬프 고프 배고프 빠르 느리 흐리 푸르 게으르 다르 같 똑같 비싸 싸 멀 힘들 괜찮 귀찮 편찮 점잖 재미있 재미없 맛있 맛없 멋있 멋없 있 없 이 아니 어리 낯설 서툴 알맞 잘생기 못생기 모자라 수줍'.split(' '); const ADJH = '따뜻 시원 피곤 깨끗 조용 행복 건강 유명 친절 중요 착 심심 편 불편 필요 화창 쌀쌀 우울 지루 답답 섭섭 궁금 불쌍 한가 다정 활발 차분 성실 부지런 용감 똑똑 훌륭 냉정 예민 소심 급 약 강 튼튼 날씬 뚱뚱 화려 비슷 진 신선 습 건조 익숙 친 간단 복잡 특별 분명 소중 충분 적당 심 죄송 미안 가능 불가능 위험 안전 이상 완벽 정확 확실 솔직 순수 엄격 유창 다양 당연 뿌듯 든든 상쾌 촉촉 매콤 달콤 고소 담백 신기 부족 허전 억울 포근 선선 서늘 깜깜 캄캄 단순 평범 독특 흔'.split(' ');
+  const isAdj = isH || isI || (isB && !ends(['돕', '눕', '굽', '줍', '깁', '여쭙'])) || ADJ.indexOf(stem) >= 0 || (last === '하' && ADJH.indexOf(pre) >= 0);
+  const neg = NEG[stem] !== undefined ? NEG[stem] : isI ? (pre.slice(-1) === '적' ? stem + '지 않아요' : pre + (pj ? '이' : '가') + ' 아니에요') : (stem.length >= 3 && (last === '하' || isAdj)) ? stem + '지 않아요' : '안 ' + present;
   const SPH = { '먹': '드세요', '자': '주무세요', '있': '계세요', '말하': '말씀하세요', '마시': '드세요' };
+  /* 높임말은 사람에게 쓰는 말만: 맛 · 색 · 날씨 · 물건 이야기에는 안 보임 */
+  const PPL = '좋 싫 많 크 작 바쁘 예쁘 아프 나쁘 기쁘 슬프 고프 배고프 빠르 힘들 괜찮 편찮 점잖 재미있 멋있 있 젊 늦 귀찮 이 아니 외롭 부럽 무섭 그립 반갑 고맙 즐겁 귀엽 아름답 부끄럽 부드럽 춥 덥'.split(' '), PPH = '피곤 행복 건강 유명 친절 착 심심 편 불편 필요 우울 지루 답답 섭섭 궁금 한가 다정 활발 차분 성실 부지런 용감 똑똑 훌륭 냉정 예민 소심 급 약 강 튼튼 날씬 친 익숙 솔직 죄송 미안'.split(' ');
+  const noHon = isAdj ? !isI && PPL.indexOf(stem) < 0 && !(last === '하' && PPH.indexOf(pre) >= 0) : '얼 불 그치 막히 걸리 팔리 끓 익 식 열리 닫히 끝나 마르 피 붙 흐르 뜨 비 오래되 되 생기 젖 쌓이 튀 찌 죽 늘 줄 날 나 잘되 잘못되 떨어지 자라 줄어들 깨지'.split(' ').indexOf(stem) >= 0;
   let hon;
-  if (SPH[stem]) hon = SPH[stem];
+  if (noHon) hon = '';
+  else if (isI && !pj) hon = pre + '세요';
+  else if (HS) hon = HS;
+  else if (stem === '뵙' || stem === '죽' || stem === '모르') hon = stem === '모르' ? '모르세요' : '';
+  else if (SPH[stem]) hon = SPH[stem];
   else if (jo === 8) hon = pre + addJo(last, 0) + '세요';
   else if (isB) hon = pre + addJo(last, 0) + '우세요';
   else if (isD) hon = pre + addJo(last, 8) + '으세요';
@@ -177,17 +207,15 @@ ctConj(v) {
   else if (isH) hon = pre + addJo(last, 0) + '세요';
   else if (jo) hon = stem + '으세요';
   else hon = stem + '세요';
-  const ADJ = ['좋', '싫', '많', '적', '크', '작', '길', '짧', '높', '낮', '넓', '좁', '바쁘', '예쁘', '아프', '나쁘', '기쁘', '슬프', '고프', '빠르', '느리', '같', '다르', '비싸', '싸', '멀', '괜찮', '재미있', '재미없', '맛있', '맛없', '따뜻하', '시원하', '피곤하', '깨끗하', '조용하', '행복하', '건강하', '유명하', '친절하', '중요하', '어리', '젊', '착하', '있', '없', '이', '아니', '귀찮', '똑같', '심심하', '편하', '불편하', '필요하', '어떻', '그렇', '이렇', '저렇'];
-  const isAdj = isH || (isB && !['돕', '눕', '굽', '줍', '깁'].some((x) => stem.endsWith(x))) || /스럽$/.test(stem) || ADJ.some((x) => stem === x || (x.length >= 2 && stem.endsWith(x)));
   const prog = stem + '고 있어요';
   const irr = isB ? ['ㅂ 불규칙', 'irregular de ㅂ'] : isD ? ['ㄷ 불규칙', 'irregular de ㄷ'] : isS ? ['ㅅ 불규칙', 'irregular de ㅅ'] : isH ? ['ㅎ 불규칙', 'irregular de ㅎ'] : isReu ? ['르 불규칙', 'irregular de 르'] : (ju === 18 && !jo) ? ['ㅡ 탈락', 'cae la ㅡ'] : (jo === 8) ? ['ㄹ 받침', 'raíz en ㄹ'] : null;
   const row = (a, b, kr, es) => ({ a: a, b: b, kr: kr, rom: this.ctRom(kr), es: es, ko: '' });
   const parts = [{ k: 't', ko: '「' + v + '」를 바꿔 볼게요. 어간은 「' + stem + '」' + (jo ? '이에요.' : '예요.'), es: 'Vamos a conjugar «' + v + '». La raíz es «' + stem + '».' }];
-  parts.push({ k: 'rows', ko: '시제별로', es: 'Por tiempos', rows: [row('현재', 'presente', present, 'Presente cortés (-아/어요)'), row('과거', 'pasado', past, 'Pasado (-았/었어요)'), row('미래', 'futuro', fut, 'Futuro (-(으)ㄹ 거예요)')].concat(isAdj ? [] : [row('진행', 'progresivo', prog, 'Ahora mismo (-고 있어요)')]).concat([row('부정', 'negativo', neg, neg.indexOf('않') >= 0 ? 'Negativo (-지 않아요)' : 'Negativo (안 + verbo)'), row('높임', 'honorífico', hon, 'Honorífico (-(으)세요)')]) });
-  if (isAdj && !NEG[stem]) parts.push({ k: 'tip', ko: '형용사는 「-고 있어요」를 쓰지 않아요.', es: 'Los adjetivos no usan «-고 있어요».' });
+  parts.push({ k: 'rows', ko: '시제별로', es: 'Por tiempos', rows: [row('현재', 'presente', present, 'Presente cortés (-아/어요)'), row('과거', 'pasado', past, 'Pasado (-았/었어요)'), row('미래', 'futuro', fut, 'Futuro (-(으)ㄹ 거예요)')].concat(isAdj || stem === '계시' ? [] : [row('진행', 'progresivo', prog, 'Ahora mismo (-고 있어요)')]).concat(neg ? [row('부정', 'negativo', neg, neg.indexOf('않') >= 0 ? 'Negativo (-지 않아요)' : neg.indexOf('안 ') === 0 ? 'Negativo (안 + verbo)' : 'Negativo (otra palabra)')] : [], hon ? [row('높임', 'honorífico', hon, 'Honorífico (-(으)세요)')] : []) });
+  if (isAdj && !isI && stem !== '있' && stem !== '없' && stem !== '아니') parts.push({ k: 'tip', ko: '형용사는 「-고 있어요」를 쓰지 않아요.', es: 'Los adjetivos no usan «-고 있어요».' });
   if (irr) parts.push({ k: 'tip', ko: '이 동사는 「' + irr[0] + '」이에요. 모양이 조금 바뀌니까 주의해요.', es: 'Este verbo es «' + irr[1] + '»: la forma cambia un poco.' });
-  else parts.push({ k: 'tip', ko: '어간 마지막 모음이 ㅏ·ㅗ이면 -아요, 나머지는 -어요예요. 하다는 해요!', es: 'Si la última vocal de la raíz es ㅏ u ㅗ → -아요; si no → -어요. 하다 → 해요.' });
-  parts.push({ k: 't', ko: '동사나 형용사가 아니면 결과가 이상할 수 있어요. 다른 동사도 써 보세요!', es: 'Si no es un verbo o adjetivo, el resultado puede salir raro. ¡Prueba con otro verbo!' });
+  else if (!isI && !HS && stem !== '아니' && stem !== '뵙' && stem !== '푸르' && stem !== '푸') parts.push({ k: 'tip', ko: '어간 마지막 모음이 ㅏ·ㅗ이면 -아요, 나머지는 -어요예요. 하다는 해요!', es: 'Si la última vocal de la raíz es ㅏ u ㅗ → -아요; si no → -어요. 하다 → 해요.' });
+  parts.push({ k: 't', ko: '다른 동사나 형용사도 써 보세요!', es: '¡Prueba con otro verbo o adjetivo!' });
   return parts;
 }
 fontApply() { try { document.documentElement.lang = this.getLang() === 'ko' ? 'ko' : 'es'; } catch (x) {} try { const ls = window.localStorage; const e = JSON.parse(ls.getItem('yoolmi-equip') || '{}') || {}; if (e.font) { delete e.font; ls.setItem('yoolmi-equip', JSON.stringify(e)); } const o = JSON.parse(ls.getItem('yoolmi-owned') || '[]') || []; const o2 = o.filter((x) => String(x).indexOf('font_') !== 0); if (o2.length !== o.length) ls.setItem('yoolmi-owned', JSON.stringify(o2)); } catch (x) {} try { const el = document.getElementById('ym-font'); if (el) el.remove(); } catch (x) {} }
@@ -307,15 +335,15 @@ ctSend() {
   const D = this.chatData()[b];
   { const g0 = this.ctNorm(v).replace(/[!.~?? ]+/g, ''); if (/^(안녕|안녕하세요|안녕하세여|하이|hola|hi|hello|buenas|buenosdias|buenastardes)$/.test(g0)) { this.ctSay(b, [{ k: 't', ko: '안녕하세요! 반가워요. 무엇이 궁금해요?', es: '¡Hola! Qué gusto. ¿Qué quieres saber?' }], D.start); return; } }
   if (b !== 'to' && b !== 'ym') { try {  const th = this.ctMatch('to', v); const HELP = ['open', 'dark', 'update', 'sound', 'sound2', 'fix_carrot', 'save', 'account', 'offline', 'bug']; if (th && (HELP.indexOf(th) >= 0 || /안 ?열|느려|멈|버퍼|로딩|소리|로그인|안 ?돼|오류|에러|no abre|lento|carga|error|sonido/.test(this.ctNorm(v)))) { this.ctSay(b, [{ k: 't', ko: '앱 문제는 토순이 도우미가 잘 알아요!', es: '¡Tosuni, la ayudante, sabe de problemas de la app!' }, { k: 'link', to: 'bot:to:' + th, ko: '토순이에게 물어보기', es: 'Preguntar a Tosuni' }], D.start); return; } } catch (e) {} }
-  if (b === 'da') { const w = v.replace(/\s+/g, ''); if (/^[가-힣]{1,6}다$/.test(w) && w !== '바다' && !/(다고|라고|자고|냐고)하다$/.test(w)) { this.ctSay(b, this.ctConj(w), ['present', 'past', 'future', '__all']); return; } }
-  if (b === 'so' && this.soMode() === 'SS') { const w0 = v.replace(/\s+/g, ''); const w = /^[가-힣]{1,6}다$/.test(w0) ? w0 : ((v.match(/[가-힣]{1,6}다(?![가-힣])/) || [''])[0]); if (w && w !== '바다') { this.ctSay(b, this.soConj(w), D.start); return; } }
+  if (b === 'da') { const w = this.ctVerb(v); if (w && !/(다고|라고|자고|냐고) ?하다$/.test(v.trim())) { this.ctSay(b, this.ctConj(w), ['present', 'past', 'future', '__all']); return; } }
+  if (b === 'so' && this.soMode() === 'SS') { const w = this.ctVerb(v) || this.ctVerb((v.match(/[가-힣]{1,6}다(?![가-힣])/) || [''])[0]); if (w) { this.ctSay(b, this.soConj(w), D.start); return; } }
   if (b !== 'ym') { const dq = this.ctDictQ(v, false); if (dq) { this.ctSay(b, dq, D.start.concat(['__all'])); return; } }
   const hit = this.ctMatch(b, v);
   if (hit) { this.ctAnswer(b, hit); return; }
   if (b !== 'ym') { const dq2 = this.ctDictQ(v, true); if (dq2) { this.ctSay(b, dq2, D.start.concat(['__all'])); return; } }
   if (b === 'so' && this.soMode() === 'SS') { this.ctSay(b, [{ k: 't', ko: '새싹 모드에서는 동사를 「-다」 모양으로 써 주세요.', es: 'En modo Brote, escribe el verbo terminado en «-다».' }, { k: 'ex', kr: '가다 · 먹다 · 공부하다', rom: this.ctRom('가다 먹다 공부하다'), es: 'ir · comer · estudiar' }], D.start); return; }
   if (b === 'so') { const h = v.replace(/\s+/g, ''); if (/^[가-힣ㄱ-ㅣ]{1,9}$/.test(h)) { this.ctSay(b, this.ctDecomp(h), ['batchim', 'link', 'comp', '__all']); return; } }
-  if (b === 'da' && /[가-힣]/.test(v)) { const w = v.match(/[가-힣]{1,6}다(?![가-힣])/); if (w && w[0] !== '바다') { this.ctSay(b, this.ctConj(w[0]), ['present', 'past', 'future', '__all']); return; } }
+  if (b === 'da' && /[가-힣]/.test(v)) { const w = v.match(/[가-힣]{1,6}다(?![가-힣])/); if (w && this.ctVerb(w[0])) { this.ctSay(b, this.ctConj(w[0]), ['present', 'past', 'future', '__all']); return; } }
   const nm = { ym: ['율미', 'Yoolmi'], da: ['다니엘', 'Daniel'], so: ['소피아', 'Sofía'], to: ['토순이', 'Tosuni'] };
   if (/^(안녕|하이|hola|buenas|hi|hello)/i.test(v.trim())) { this.ctSay(b, D.greet, D.start); return; }
   for (const ob of ['da', 'so', 'to']) { if (ob === b || !this.chOk(ob)) continue; const h2 = this.ctMatch(ob, v); if (h2) { this.ctSay(b, [{ k: 't', ko: '그건 ' + nm[ob][0] + '에게 물어보면 더 잘 알려 줄 거예요.', es: nm[ob][1] + ' te lo puede explicar mejor.' }, { k: 'link', to: 'bot:' + ob + ':' + h2, ko: nm[ob][0] + this.waGwa(nm[ob][0]) + ' 대화하기', es: 'Hablar con ' + nm[ob][1] }], D.fallnext.concat(['__all'])); return; } }
