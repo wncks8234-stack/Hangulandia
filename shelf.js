@@ -1,6 +1,6 @@
 /* 맵의 책장과 무전 (2026-12-27 사장님 확정). 쓰는 곳: Mapa
-   HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], tools: [{ k, t, img | html, nw, go }], busy, book, sig })
-     책장: 맨 위 칸 = 미션으로 받은 도구(무전 기록 · 나팔 · 수첩, 받기 전에는 안 보임), 아래 칸 = 비법책(영상을 보면 열림)
+   HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, faces, go }, busy, book, sig })
+     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
    HLShelf.ring({ ko, name, onAnswer }) 무전이 토순이 머리 위 약간 오른쪽에서 울림. 안 받으면 책장으로 들어감 → fly() */
 (() => {
   'use strict';
@@ -8,45 +8,39 @@
   const sfx = (k) => { try { W.parent.__hlSfx(k); } catch (e) {} };
   const calm = () => { try { return W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const F = "'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif";
-  const COL = { LH: '#F0B93A', SS: '#7CBF8C', GE: '#EE9DB4' };
-  /* 고대 비밀 서고 (12/27 08:35 사장님: "고대 어떤 그런 느낌? 비법 느낌?"). 새긴 글자는 지금 안 쓰는 옛 한글 ㅿ ㆁ ㆆ ㆍ */
-  const W1 = '#9A6A3E', W2 = '#7A4F2D', LN = '#43291A', PM = '#F3E0B5';
-  const plank = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='420' viewBox='0 0 132 420'%3E%3Cpath fill='%23523626' d='M0 0h132v420H0z'/%3E%3Cpath d='M0 0v420M66 0v420' stroke='%23412A1D' stroke-width='3'/%3E%3Cpath d='M18 40q8 60 0 130M46 210q-7 70 2 150M88 20q7 80-1 170M112 230q8 60 0 140' fill='none' stroke='%23483021' stroke-width='2.500' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='196' rx='5' ry='11' fill='none' stroke='%23412A1D' stroke-width='2.500'/%3E%3Cellipse cx='100' cy='300' rx='5' ry='12' fill='none' stroke='%23412A1D' stroke-width='2.500'/%3E%3C/svg%3E\")";
-  const CROWN = `<svg class="cr" viewBox="0 0 390 132" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 -6H396V126H372Q352 62 195 62Q38 62 18 126H-6Z" fill="${W2}" stroke="${LN}" stroke-width="4" stroke-linejoin="round"/><path d="M30 126Q56 76 195 76Q334 76 360 126" fill="none" stroke="${W1}" stroke-width="8" stroke-linecap="round"/><path d="M30 126Q56 76 195 76Q334 76 360 126" fill="none" stroke="${LN}" stroke-width="2" stroke-dasharray="2 11" stroke-linecap="round"/></svg>`;
-  const OLD = (n) => `<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#4E3220" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round">${['<path d="M15 6L25 24H5Z"/>', '<circle cx="15" cy="19" r="7"/><path d="M15 4v8"/>', '<circle cx="15" cy="15" r="2" fill="#4E3220"/>', '<circle cx="15" cy="20" r="6.500"/><path d="M7 5h16M9 10h12"/>'][n]}</g></svg>`;
-  const LEAF = `<svg class="lf" viewBox="0 0 90 120" aria-hidden="true"><path d="M4 0Q12 34 34 52T62 112" fill="none" stroke="#5E7A3A" stroke-width="4" stroke-linecap="round"/>${[[10, 20, 40], [26, 42, -40], [36, 56, 62], [47, 74, -24], [55, 92, 70], [62, 110, 20]].map((q) => `<path d="M0 0C8-13 24-14 34-3 24 9 9 10 0 0Z" transform="translate(${q[0]} ${q[1]}) rotate(${q[2]})" fill="#93AE58" stroke="${LN}" stroke-width="2.600" stroke-linejoin="round"/>`).join('')}</svg>`;
-  const CSS = `#hl-shelf{position:fixed;inset:0;z-index:110;background:#523626 ${plank} 50% 0/132px 420px;color:#FBEFD4;font-family:${F};display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.3,1)}
+  /* 한옥 서가 (12/27 09:10 사장님: 우리 그림체 + 한국적인 느낌). 그림 자르기: art/shelf/cut.py */
+  const COL = { LH: '#B9770E', SS: '#5E8F3E', GE: '#D9688A' };
+  const LN = '#6B4427', PM = '#FFF3D9';
+  const CSS = `#hl-shelf{position:fixed;inset:0;z-index:110;background:#F6E2C0;color:#3F3129;font-family:${F};opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.3,1)}
 #hl-shelf.on{opacity:1;transform:none}
-#hl-shelf .hd{flex:none;position:relative;height:calc(132px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);z-index:3;pointer-events:none}
-#hl-shelf .cr{position:absolute;left:0;top:env(safe-area-inset-top,0px);width:100%;height:132px}#hl-shelf .hd:before{content:'';position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:${W2}}
-#hl-shelf h2{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);margin:0;min-width:136px;box-sizing:border-box;padding:0 24px;height:44px;line-height:41px;text-align:center;font-size:25px;font-weight:700;color:#4A2F1C;background:${PM};border:2.5px solid ${LN};border-radius:5px;white-space:nowrap}
-#hl-shelf h2:before,#hl-shelf h2:after{content:'';position:absolute;top:-6px;bottom:-6px;width:11px;background:${W1};border:2.5px solid ${LN};border-radius:7px;box-sizing:border-box}#hl-shelf h2:before{left:-7px}#hl-shelf h2:after{right:-7px}
-#hl-shelf .og{position:absolute;top:calc(21px + env(safe-area-inset-top,0px));display:flex;gap:4px}#hl-shelf .og svg{width:25px;height:25px}#hl-shelf .og.l{left:62px}#hl-shelf .og.r{right:26px}
-#hl-shelf .lt{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));width:50px;height:auto}#hl-shelf .lt.r{right:8px;transform:scaleX(-1)}
-#hl-shelf .lf{position:absolute;left:-4px;top:calc(56px + env(safe-area-inset-top,0px));width:66px;height:88px}
-#hl-shelf .x{position:absolute;left:10px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:#FFFBF3;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}
-#hl-shelf .tb{position:relative;z-index:4;flex:none;display:flex;justify-content:center;gap:8px;margin:-36px 0 4px}
-#hl-shelf .tb button{min-width:66px;min-height:44px;border:0;background:none;padding:0 8px;font:inherit;font-size:19px;color:#D9BE93;cursor:pointer}
-#hl-shelf .tb button[aria-selected=true]{color:#FFF3D6;font-weight:700}#hl-shelf .tb button span{display:inline-block;padding-bottom:3px;border-bottom:4px solid transparent}#hl-shelf .tb button[aria-selected=true] span{border-color:var(--c)}
-#hl-shelf .bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 calc(30px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
-#hl-shelf .rw{position:relative;max-width:430px;margin:0 auto 12px;padding:14px 22px 0;display:flex;justify-content:space-around;align-items:flex-start;box-sizing:border-box}
-#hl-shelf .rw:before{content:'';position:absolute;left:12px;right:12px;top:0;height:118px;background:#37231A;border:3px solid ${LN};border-bottom:0;border-radius:16px 16px 0 0;box-sizing:border-box}
-#hl-shelf .rw:after{content:'';position:absolute;left:6px;right:6px;top:115px;height:52px;box-sizing:border-box;background:linear-gradient(#B98450 0 9px,${LN} 9px 11.5px,${W1} 11.5px);border:3px solid ${LN};border-radius:7px}
-#hl-shelf .it{position:relative;z-index:1;width:33.3%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
-#hl-shelf .pk{position:relative;height:106px;display:flex;align-items:flex-end;justify-content:center;transition:translate .2s ease}#hl-shelf .it:active .pk{translate:0 -4px}
-#hl-shelf .pk img{display:block;height:98px;width:auto}#hl-shelf .tl .pk img,#hl-shelf .tl .pk svg{height:84px;width:auto;display:block}
-#hl-shelf .it.lk .pk img{filter:grayscale(.72) sepia(.3) brightness(.6)}#hl-shelf .it.lk .pk b{position:absolute;left:0;right:0;top:37%;text-align:center;font-size:31px;line-height:1;color:#F2D48C}
-#hl-shelf .nm{margin-top:7px;min-width:54%;max-width:96%;min-height:28px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:2px 9px;background:${PM};border:2px solid ${LN};border-radius:4px;color:#4A2F1C;font-size:15px;line-height:1.1;text-align:center;word-break:keep-all;text-wrap:balance}
-#hl-shelf .it.lk .nm{background:#C9B189;color:#5F452F}
-#hl-shelf .dt{position:absolute;right:-6px;top:0;width:17px;height:17px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFF3D6;box-sizing:border-box}#hl-shelf .tl .dt{right:7px;top:12px}
-#hl-shelf .ck{position:absolute;right:-7px;bottom:6px;width:25px;height:25px;border-radius:50%;background:#6DB57E;border:2px solid #FFF3D6;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#hl-shelf .sf{position:relative;width:100%;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+#hl-shelf .hd{flex:none;position:relative;z-index:3;height:calc(var(--w)*(.481 - var(--cut)) + env(safe-area-inset-top,0px));background:linear-gradient(#F6E2C0 0 70%,transparent 70%)}
+#hl-shelf .hd img{position:absolute;left:0;bottom:0;width:100%;display:block}
+#hl-shelf h2{position:absolute;left:50%;bottom:calc(var(--w)*.036);height:calc(var(--w)*.08);width:36%;margin:0 0 0 -18%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*var(--tf));font-weight:700;line-height:1;color:#5A3A22;white-space:nowrap}
+#hl-shelf .x{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:#FFFBF3;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#hl-shelf .tb{position:relative;z-index:2;flex:none;height:calc(var(--w)*.089);background:url(media/sh-bar.webp) 0 0/100% 100%;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--w)*.03)}
+#hl-shelf .tb button{position:relative;min-width:calc(var(--w)*.2);border:0;background:none;padding:0 6px;font:inherit;font-size:calc(var(--w)*.05);color:#8A5A2E;cursor:pointer;-webkit-tap-highlight-color:transparent}#hl-shelf .tb button:before{content:'';position:absolute;inset:-6px 0}
+#hl-shelf .tb button[aria-selected=true]{color:#3F2A1B;font-weight:700}#hl-shelf .tb button span{display:inline-block;line-height:1.12;padding:0 3px 1px;border-bottom:3.5px solid transparent}#hl-shelf .tb button[aria-selected=true] span{border-color:var(--c)}
+#hl-shelf .bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#9C5F42;-webkit-overflow-scrolling:touch;scrollbar-width:none}#hl-shelf .bd::-webkit-scrollbar{display:none}
+#hl-shelf .rw{position:relative;height:calc(var(--w)*.386);padding:0 calc(var(--w)*.1);display:flex;justify-content:center;box-sizing:border-box}
+#hl-shelf .rw:before{content:'';position:absolute;inset:0;background:url(media/sh-row.webp) 0 0/100% 100%}
+#hl-shelf .it{position:relative;z-index:1;width:33.33%;height:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hl-shelf .pk{position:absolute;left:50%;bottom:24.5%;transform:translateX(-50%);transition:translate .2s ease}#hl-shelf .it:active .pk{translate:0 -4px}
+#hl-shelf .pk img,#hl-shelf .pk svg{display:block;height:calc(var(--w)*.248);width:auto}
+#hl-shelf .rd{position:relative;z-index:1;width:100%;height:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#hl-shelf .rd .rs{position:absolute;left:50%;bottom:24%;width:calc(var(--w)*.69);transform:translateX(-50%)}#hl-shelf .rd .rs>img{display:block;width:100%}
+#hl-shelf .rd em{position:absolute;top:55.8%;width:18.4%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font:700 calc(var(--w)*.06)/1 ${F};color:#C9A97C}#hl-shelf .rd em img{width:100%;margin-bottom:-14%}#hl-shelf .rd em.q{align-items:center}#hl-shelf .rd em:nth-of-type(1){left:12.1%}#hl-shelf .rd em:nth-of-type(2){left:87.9%}
+#hl-shelf .rd .nm{font-size:calc(var(--w)*.043)}#hl-shelf .rd .dt{right:38%;top:14%}
+#hl-shelf .nm{position:absolute;left:1.5%;right:1.5%;bottom:2.4%;height:20.5%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.0375);line-height:1.05;letter-spacing:-.01em;font-weight:700;color:#4A2F1C;text-align:center;word-break:keep-all;text-wrap:balance}
+#hl-shelf .it.lk .nm{font-weight:400;color:#7B5330}
+#hl-shelf .dt{position:absolute;right:-5px;top:-3px;width:17px;height:17px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFF3D6;box-sizing:border-box}
+#hl-shelf .ck{position:absolute;right:-8px;bottom:-1px;width:25px;height:25px;border-radius:50%;background:#6DB57E;border:2px solid #FFF3D6;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 #hl-shelf .tp{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;max-width:84%;box-sizing:border-box;background:#FFFBF3;color:#3F3129;border:2px solid ${LN};border-radius:16px;padding:11px 18px;font-size:17px;line-height:1.35;text-align:center;word-break:keep-all;opacity:0;transition:opacity .2s ease;pointer-events:none}#hl-shelf .tp.on{opacity:1}
-@media (max-width:350px){#hl-shelf .lt{width:38px;top:calc(60px + env(safe-area-inset-top,0px))}#hl-shelf .lt.r{right:2px}#hl-shelf .tb{gap:0;margin-right:22px}#hl-ring span{left:34%;font-size:14px}#hl-shelf .og.l{display:none}#hl-shelf .og.r{display:none}#hl-shelf .nm{font-size:13.5px;padding:2px 5px}#hl-shelf .rw{padding:14px 14px 0}}
+@media (max-width:350px){#hl-ring span{left:34%;font-size:14px}}
 .mp-shf{position:absolute;right:12px;bottom:88px;z-index:31;width:78px;border:0;background:none;padding:0;color:#3F3129;font-family:${F};cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:opacity .35s;-webkit-tap-highlight-color:transparent}
 .mp-shf .fn{position:relative;width:78px;height:62px}.mp-shf .fn img{position:absolute;height:54px;width:auto;left:19px;top:5px;transform-origin:50% 100%}.mp-shf .fn img:nth-child(1){transform:rotate(-16deg) translateX(-9px)}.mp-shf .fn img:nth-child(3){transform:rotate(14deg) translateX(9px)}
 .mp-shf b{font-size:14px;line-height:1;background:#FFFBF3;border:1.4px solid #8A766B;border-radius:99px;padding:4px 10px}
 .mp-shf>i{position:absolute;right:0;top:-2px;width:17px;height:17px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFFBF3;box-sizing:border-box;display:none}.mp-shf.nw>i{display:block}
-.mp-chat,.mp-note,.mp-horn{display:none!important}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
+.mp-chat{display:none!important}.mp-note,.mp-horn{right:12px!important;bottom:180px!important;width:78px;transform:none!important;gap:2px!important}.mp-note>span:first-child,.mp-horn>span:first-child{height:62px!important}.mp-note>span:last-child,.mp-horn>span:last-child{font:700 14px/1 ${F}!important;text-shadow:none!important;color:#3F3129!important;white-space:nowrap;background:#FFFBF3;border:1.4px solid #8A766B;border-radius:99px;padding:4px 10px}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
 #hl-ring{position:fixed;z-index:60;border:0;background:none;padding:0;width:150px;height:112px;margin:-56px 0 0 -75px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #hl-ring img{position:absolute;left:50%;top:50%;height:88px;width:auto;margin:-44px 0 0 -34px;animation:hrShake 1.5s ease-in-out infinite}
 #hl-ring svg{position:absolute;inset:0;width:100%;height:100%}#hl-ring path{animation:hrWave 1.5s ease-in-out infinite}#hl-ring path.b{animation-delay:.18s}
@@ -62,7 +56,8 @@
     if (cur) return;
     const o = make(), box = D.createElement('div'), back = W.__hlBack; let q = o, at = o.at, tipT = 0, sig = o.sig;
     box.id = 'hl-shelf'; box.className = 'gdi-ov'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', o.ko ? '비법책' : 'Libros secretos');
-    box.innerHTML = `<div class="hd">${CROWN}${LEAF}<img class="lt r" src="media/ms-17-4.webp" alt=""><span class="og l">${OLD(0)}${OLD(2)}</span><span class="og r">${OLD(1)}${OLD(3)}</span><h2>${o.ko ? '비법책' : 'Libros secretos'}</h2><button type="button" class="x" aria-label="${o.ko ? '닫기' : 'Cerrar'}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#3F3129" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="tb" role="tablist"></div><div class="bd"></div><div class="tp" role="status"></div>`;
+    box.innerHTML = `<div class="sf"><div class="hd"><img src="media/sh-top.webp" alt=""><h2>${o.ko ? '비법책' : 'Libros secretos'}</h2><button type="button" class="x" aria-label="${o.ko ? '닫기' : 'Cerrar'}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#3F3129" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="tb" role="tablist"></div><div class="bd"></div></div><div class="tp" role="status"></div>`;
+    const fit = () => { const w = box.firstChild.offsetWidth, h = box.offsetHeight; if (w) { box.style.setProperty('--w', w + 'px'); box.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); box.style.setProperty('--tf', o.ko ? .068 : .046); } };
     const $ = (s) => box.querySelector(s), bd = $('.bd'), tb = $('.tb'), tp = $('.tp');
     const tip = (t) => { tp.textContent = t; tp.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tp.classList.remove('on'), 2300); };
     const item = (cls, inner, name, go, label) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'it ' + cls; b.innerHTML = `<span class="pk">${inner}</span><span class="nm"></span>`; b.lastChild.textContent = name; b.setAttribute('aria-label', label || name); b.onclick = go; return b; };
@@ -70,18 +65,19 @@
     const draw = (keep) => {
       const y = bd.scrollTop; tb.innerHTML = ''; bd.innerHTML = '';
       q.tabs.forEach((t, i) => { const b = D.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === at); b.style.setProperty('--c', COL[t.c]); b.innerHTML = '<span></span>'; b.firstChild.textContent = t.name; b.onclick = () => { if (at !== i) { at = i; draw(); } }; tb.appendChild(b); });
-      if (q.tools.length) bd.appendChild(row(q.tools.map((t) => item('tl', (t.img ? `<img src="${t.img}" alt="">` : t.html) + (t.nw ? '<i class="dt"></i>' : ''), t.t, () => t.go(close)))));
-      const t = q.tabs[at], cov = `<img src="media/bk-cover-${t.c}.webp?v=2" alt="">`;
-      t.rows.forEach((r) => bd.appendChild(row(r.map((b) => item(b.on ? '' : 'lk', cov + (!b.on ? '<b>?</b>' : b.nw ? '<i class="dt"></i>' : b.read ? '<i class="ck"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' : ''), b.t, () => { if (b.on) q.book(b.id, t.c); else tip(b.tip); }, b.t + (b.on ? '' : ' · ' + b.tip))))));
+      if (q.radio) { const b = D.createElement('button'), r = q.radio; b.type = 'button'; b.className = 'rd'; b.setAttribute('aria-label', r.t); b.innerHTML = `<span class="rs"><img src="media/sh-radio.webp" alt="">${r.faces.map((f) => f ? `<em><img src="${f}" alt=""></em>` : '<em class="q">?</em>').join('')}${r.nw ? '<i class="dt"></i>' : ''}</span><span class="nm"></span>`; b.lastChild.textContent = r.t; b.onclick = r.go; bd.appendChild(row([b])); }
+      const t = q.tabs[at], pic = (k) => `<img src="media/sh-b-${k}.webp" alt="">`;
+      t.rows.forEach((r) => bd.appendChild(row(r.map((b) => item(b.on ? '' : 'lk', pic(b.on ? t.c : 'lock') + (!b.on ? '' : b.nw ? '<i class="dt"></i>' : b.read ? '<i class="ck"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' : ''), b.t, () => { if (b.on) q.book(b.id, t.c); else tip(b.tip); }, b.t + (b.on ? '' : ' · ' + b.tip))))));
+      bd.querySelectorAll('.nm').forEach((e) => { let z = parseFloat(getComputedStyle(e).fontSize); for (let i = 0; i < 5 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); i++) e.style.fontSize = (z *= .92) + 'px'; });
       bd.scrollTop = keep ? y : 0;
-      if (!keep && t.go > 1) { const r = bd.children[q.tools.length ? t.go : t.go - 1]; if (r) bd.scrollTop = Math.max(0, r.offsetTop - bd.offsetTop - 60); }
+      if (!keep && t.go > 1) { const r = bd.children[q.radio ? t.go : t.go - 1]; if (r) bd.scrollTop = Math.max(0, r.offsetTop - bd.offsetTop - 30); }
     };
     const iv = setInterval(() => { if (q.busy()) return; const n = make(); if (n.sig !== sig) { sig = n.sig; q = n; draw(true); } else q = n; }, 400);
-    const close = () => { if (cur !== box) return; cur = null; clearInterval(iv); clearTimeout(tipT); W.__hlBack = back; D.removeEventListener('keydown', key); box.classList.remove('on'); box.style.pointerEvents = 'none'; setTimeout(() => box.remove(), calm() ? 0 : 320); if (o.onClose) o.onClose(); };
+    const close = () => { if (cur !== box) return; cur = null; clearInterval(iv); clearTimeout(tipT); W.__hlBack = back; D.removeEventListener('keydown', key); W.removeEventListener('resize', fit); box.classList.remove('on'); box.style.pointerEvents = 'none'; setTimeout(() => box.remove(), calm() ? 0 : 320); if (o.onClose) o.onClose(); };
     const key = (e) => { if (e.key === 'Escape' && !q.busy()) close(); };
     D.addEventListener('keydown', key);
     W.__hlBack = () => { if (q.busy()) return back ? back() : false; close(); return true; };
-    $('.x').onclick = close; cur = box; D.body.appendChild(box); draw();
+    $('.x').onclick = close; cur = box; D.body.appendChild(box); fit(); W.addEventListener('resize', fit); draw();
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
   }
 
