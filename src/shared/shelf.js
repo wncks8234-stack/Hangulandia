@@ -1,6 +1,7 @@
 /* 맵의 책장과 무전 (2026-12-27 사장님 확정). 쓰는 곳: Mapa
    HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, faces, go }, busy, book, sig })
-     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
+     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(씨앗은 탐험을 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
+   HLShelf.gift({ ko, c, names, bg, next }) 이야기를 마치면 비법책을 받는 화면
    HLShelf.ring({ ko, name, onAnswer }) 무전이 토순이 머리 위 약간 오른쪽에서 울림. 안 받으면 책장으로 들어감 → fly() */
 (() => {
   'use strict';
@@ -38,16 +39,27 @@
 @media (max-width:350px){#hl-ring span{left:34%;font-size:14px}}
 .mp-shf{position:absolute;right:12px;bottom:88px;z-index:31;width:78px;border:0;background:none;padding:0;color:#3F3129;font-family:${F};cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:opacity .35s;-webkit-tap-highlight-color:transparent}
 .mp-shf .fn{position:relative;width:78px;height:62px}.mp-shf .fn img{position:absolute;height:54px;width:auto;left:19px;top:5px;transform-origin:50% 100%}.mp-shf .fn img:nth-child(1){transform:rotate(-16deg) translateX(-9px)}.mp-shf .fn img:nth-child(3){transform:rotate(14deg) translateX(9px)}
-.mp-shf b{font-size:14px;line-height:1;background:#FFFBF3;border:1.4px solid #8A766B;border-radius:99px;padding:4px 10px}
+.mp-shf b{font-size:15px;line-height:1.1;color:#2B1D14}
 .mp-shf>i{position:absolute;right:0;top:-2px;width:17px;height:17px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFFBF3;box-sizing:border-box;display:none}.mp-shf.nw>i{display:block}
-.mp-chat{display:none!important}.mp-note,.mp-horn{right:12px!important;bottom:180px!important;width:78px;transform:none!important;gap:2px!important}.mp-note>span:first-child,.mp-horn>span:first-child{height:62px!important}.mp-note>span:last-child,.mp-horn>span:last-child{font:700 14px/1 ${F}!important;text-shadow:none!important;color:#3F3129!important;white-space:nowrap;background:#FFFBF3;border:1.4px solid #8A766B;border-radius:99px;padding:4px 10px}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
+.mp-chat{display:none!important}.mp-note,.mp-horn{right:12px!important;bottom:180px!important;width:78px;transform:none!important;gap:2px!important}.mp-note>span:first-child,.mp-horn>span:first-child{height:62px!important}.mp-note>span:last-child,.mp-horn>span:last-child{font:700 15px/1.1 ${F}!important;text-shadow:none!important;color:#2B1D14!important;white-space:nowrap}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
+#hl-gift{position:fixed;inset:0;z-index:420;overflow:hidden;color:#3F3129;font-family:${F};opacity:0;transition:opacity .4s ease;text-align:center}#hl-gift.on{opacity:1}
+#hl-gift>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}#hl-gift:before{content:'';position:absolute;inset:0;z-index:1;background:rgba(255,248,231,.8)}
+#hl-gift .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:calc(20px + env(safe-area-inset-top,0px)) 26px calc(20px + env(safe-area-inset-bottom,0px))}
+#hl-gift h2{margin:0;font-size:31px;line-height:1.2;font-weight:700;word-break:keep-all}#hl-gift p{margin:0;font-size:18px;line-height:1.45;word-break:keep-all;text-wrap:balance}
+#hl-gift .bs{position:relative;display:flex;justify-content:center;height:min(258px,38vh);margin:26px 0 10px}#hl-gift .bk{position:relative;height:100%;aspect-ratio:260/354;animation:hgIn .75s cubic-bezier(.3,1.25,.5,1) .25s both}#hl-gift .bs.m .bk{height:72%;margin:0 -9px;align-self:center}
+#hl-gift .bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#hl-gift .bk .lk{animation:hgKey .7s ease 1.15s,hgOff .4s ease 1.9s forwards}#hl-gift .bk .op{opacity:0;animation:hgOn .4s ease 1.8s forwards}
+#hl-gift .nm{font-size:22px;font-weight:700;color:#9A5F10;margin-bottom:16px}#hl-gift .nm.GE{color:#B4466A}#hl-gift .nm.SS{color:#4C7A2F}
+#hl-gift .tx{opacity:0;animation:hgTx .5s ease 2.1s forwards}#hl-gift .bt{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+#hl-gift button{border:0;font:700 19px/1.2 ${F};cursor:pointer;min-height:54px;padding:0 30px;border-radius:18px;background:#3F3129;color:#FFFBF3}#hl-gift button.t{min-height:46px;background:none;color:#3F3129;font-size:18px}
+#hl-gift.go .in>*:not(.bs){opacity:0!important;transition:opacity .2s;animation:none}#hl-gift.go .bs{transition:translate .7s cubic-bezier(.45,0,.4,1),scale .7s cubic-bezier(.45,0,.4,1),opacity .25s ease .5s;translate:calc(50vw - 51px) calc(50vh - 132px);scale:.2;opacity:0}#hl-gift.go:before,#hl-gift.go>img{opacity:0;transition:opacity .6s ease}
+@keyframes hgIn{from{opacity:0;transform:translateY(-46px)}}@keyframes hgKey{0%,100%{rotate:0deg}20%,60%{rotate:-3deg}40%,80%{rotate:3deg}}@keyframes hgOff{to{opacity:0}}@keyframes hgOn{to{opacity:1}}@keyframes hgTx{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #hl-ring{position:fixed;z-index:60;border:0;background:none;padding:0;width:150px;height:112px;margin:-56px 0 0 -75px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #hl-ring img{position:absolute;left:50%;top:50%;height:88px;width:auto;margin:-44px 0 0 -34px;animation:hrShake 1.5s ease-in-out infinite}
 #hl-ring svg{position:absolute;inset:0;width:100%;height:100%}#hl-ring path{animation:hrWave 1.5s ease-in-out infinite}#hl-ring path.b{animation-delay:.18s}
 #hl-ring span{position:absolute;left:62%;top:calc(100% - 13px);white-space:nowrap;background:#FFFBF3;border:1.4px solid #8A766B;border-radius:99px;padding:5px 13px;font:700 15px/1.1 ${F};color:#3F3129}
 @keyframes hrShake{0%,46%,100%{rotate:6deg}8%,24%{rotate:-5deg}16%,32%{rotate:15deg}40%{rotate:2deg}}@keyframes hrWave{0%,100%{opacity:.25}35%{opacity:1}}
 @keyframes hrEar{0%,100%{translate:0 0;scale:1}30%{translate:0 -7px;scale:.99 1.03}60%{translate:0 0;scale:1.01 .985}}.hr-ear{animation:hrEar .55s ease-out 2}
-@media (prefers-reduced-motion:reduce){#hl-shelf,.mp-shf,#hl-ring *,.hr-ear{animation:none!important;transition:none!important}}`;
+@media (prefers-reduced-motion:reduce){#hl-shelf,.mp-shf,#hl-ring *,#hl-gift .bk,.hr-ear{animation:none!important;transition:none!important}}`;
   const css = () => { if (D.getElementById('hl-shelf-css')) return; const s = D.createElement('style'); s.id = 'hl-shelf-css'; s.textContent = CSS; D.head.appendChild(s); };
   css();
 
@@ -106,5 +118,21 @@
   }
   /* 무전을 마친 뒤: 머리 위에서 책장으로 들어가는 모습만 */
   function fly() { const p = spot(); if (!p) return; const e = make('', false); put(e, p); setTimeout(() => away(e), 350); }
-  W.HLShelf = { open: open, ring: ring, fly: fly, isOpen: () => !!cur, ringing: () => !!ringing };
+  /* ---- 비법책 받기 (12/27 10:54 사장님) ---- 자물쇠 책이 내려와 풀리면 그 레벨 책이 됨. 돌려주는 값: 'open' 펼쳐 보기 · 'next' 다음 이야기 · 'map' 맵으로(책이 비법책 버튼으로 들어감) */
+  function gift(o) {
+    return new Promise((done) => {
+      const T = (a, b) => (o.ko ? a : b), n = o.names.length, list = o.names.slice(0, 3), g = D.createElement('div'), back = W.__hlBack; let end = false;
+      g.id = 'hl-gift'; g.className = 'gdi-ov'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', T('비법책을 받았어요', 'Recibiste un libro secreto'));
+      g.innerHTML = `<img src="media/jr-${o.bg}.webp" alt=""><div class="in"><h2>${n > 1 ? T(`비법책 ${n}권을 받았어요!`, `¡Recibiste ${n} libros secretos!`) : T('비법책을 받았어요!', '¡Recibiste un libro secreto!')}</h2><div class="bs${n > 1 ? ' m' : ''}" aria-hidden="true">${list.map(() => `<span class="bk"><img class="op" src="media/sh-b-${o.c}.webp" alt=""><img class="lk" src="media/sh-b-lock.webp" alt=""></span>`).join('')}</div>
+        <div class="tx"><div class="nm ${o.c}"></div><p>${T('배운 것이 이 안에 다 있어요.<br>맵의 ‘비법책’에서 언제든 꺼내 보세요.', 'Aquí está todo lo que aprendiste.<br>Búscalo cuando quieras en «Secretos», en el mapa.')}</p></div>
+        <div class="tx bt"><button type="button" data-r="open">${T('펼쳐 보기', 'Abrir el libro')}</button><button type="button" class="t" data-r="${o.next ? 'next' : 'map'}">${o.next ? T('다음 이야기', 'Siguiente aventura') : T('맵으로', 'Al mapa')}</button></div></div>`;
+      g.querySelector('.nm').textContent = list.join(' · ') + (n > 3 ? ' …' : '');
+      const fin = (r) => { if (end) return; end = true; W.__hlBack = back; D.removeEventListener('keydown', key, true); g.style.pointerEvents = 'none'; const fly = r === 'map' && !calm(); if (fly) { g.classList.add('go'); sfx('paper'); } else g.classList.remove('on'); setTimeout(() => g.remove(), fly ? 800 : 450); done(r); };
+      const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); fin('map'); } };
+      g.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('button'); if (b) fin(b.getAttribute('data-r')); });
+      W.__hlBack = () => { fin('map'); return true; }; D.addEventListener('keydown', key, true); D.body.appendChild(g);
+      requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('on'))); sfx('paper'); setTimeout(() => { if (!end) sfx('tada'); }, 1800);
+    });
+  }
+  W.HLShelf = { open: open, gift: gift, ring: ring, fly: fly, isOpen: () => !!cur, ringing: () => !!ringing };
 })();
