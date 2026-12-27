@@ -477,8 +477,6 @@
     },
   };
   const EP = Object.assign({}, SEED, SPROUT); /* 새싹 1화도 학생용 앱에(2026-12-27 16:39 사장님 "시험판에만 있는 거 앱에 다 적용") */
-  /* 새싹 2~8화 · 꽃잎은 그 뒤에 만들어 사장님 확인 전 + 녹음 전: 시험 앱에만. 확인되면 add의 prod 줄을 지움 */
-  let prod = false; try { prod = (W.HL || W.parent.HL).channel === 'prod'; } catch (e) {}
   W.HLTrek = { open, BK, IDS: Object.keys(EP), has: (id) => !!EP[id], K, climb, enter, follow,
-    /* 다른 파일의 이야기 더하기(trek-ss.js · trek-ge.js) */ add(eps, bk, mean) { if (prod) return; addMean(mean || {}); Object.assign(EP, eps); Object.assign(BK, bk); W.HLTrek.IDS = Object.keys(EP); } };
+    /* 다른 파일의 이야기 더하기(trek-ss.js · trek-ge.js) */ add(eps, bk, mean) { addMean(mean || {}); Object.assign(EP, eps); Object.assign(BK, bk); W.HLTrek.IDS = Object.keys(EP); } };
 })();
