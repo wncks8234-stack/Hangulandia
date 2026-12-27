@@ -51,6 +51,9 @@ python3 tools/check.py
 npm i --no-save playwright@1.56.0 && npx playwright install chromium
 node tools/qa/smoke.js                 # every screen opens without errors
 sh tools/qa/cafe-all.sh                # cafe: layout, a full day of business, guests, decorating
+node tools/qa/preload.js               # level downloads: counts, offline, level up (also runs on every push)
+node tools/qa/preload-user.js          # REQUIRED in every app check and before every release (owner 2026-12-27): a student of each level
+                                       # walks through every screen and nothing may be fetched late; slow / cut-off / restarted / full phones (~14 min)
 HL_FORCE_AUTH=1 python3 tools/build.py && node tools/qa/sync-e2e.js
 ```
 

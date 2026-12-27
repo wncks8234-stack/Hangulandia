@@ -38,3 +38,7 @@ insert into public.agent_reports(agent,status,lines,notes,ask) values
 ## 언제
 - 하루 두 번(한국 시각) 회의해요: 07:03 · 19:03 토순이 점검 → 07:17 · 19:17 고양이 점검 → 07:49 · 19:49 율미가 회의 대본을 만들어 아침 8시 · 저녁 8시쯤 사장님께 알려요.
 - 사장님이 채팅에서 이름을 부르면 그 담당이 바로 점검해요. "소집"이라고 하면 셋이 회의실에 모여서 각자 관점으로 사장님과 회의해요(meeting.md).
+
+## 앱 점검 때 꼭 (2026-12-27 20:43 사장님)
+레벨별 미리 받기가 잘 되는지, 학생 입장에서 잘 되는지를 앱을 점검할 때마다 봐요.
+`python3 tools/build.py --channel prod && node tools/qa/preload.js && node tools/qa/preload-user.js` (약 14분, `SHOT=<폴더>`로 화면도 꼭 눈으로 보기)

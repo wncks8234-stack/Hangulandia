@@ -57,11 +57,14 @@ def voice_levels(src, page):
     for c in reversed(LV):
         for w in re.findall(r'"([가-힣][가-힣 ]*)"', dump(words[c])):
             w = w.replace(' ', '')
-            stem[w[:-1] if len(w) > 2 and w.endswith('다') else w] = c
+            x = w[:-1] if len(w) > 2 and w.endswith('다') else w
+            stem[x] = 'LH' if c == 'LH' or stem.get(x, c) != c else c
 
     def level(t):
         k = key(t)
         if not k:
+            return 'LH'
+        if k in flat['LH'] or k in flat['SS'] and k in flat['GE']:  # 새싹과 꽃잎이 같이 쓰는 말은 모두에게
             return 'LH'
         for c in LV:
             if k in flat[c]:
@@ -81,6 +84,7 @@ def voice_levels(src, page):
 
 
 def groups(src, page, names):
+    """새싹 산(jr-p)과 캠프 집(camp)은 어느 레벨에서나 보여서 c. 나눴다가 다른 레벨 화면에서 늦게 뜬 것(2026-12-27 점검)"""
     voice = voice_levels(src, page)
     read = lambda f: open(os.path.join(src, 'shared', f), encoding='utf-8').read()
     ss, ge, base = read('trek-ss.js'), read('trek-ge.js'), read('trek.js')
@@ -90,11 +94,7 @@ def groups(src, page, names):
         body = name.rsplit('.', 1)[0]
         g = {'SS': 's', 'GE': 'g'}.get(voice.get(body), 'c')
         head, _, rest = body.partition('-')
-        if head == 'tk' and rest.startswith('g-') or head == 'jr' and rest.startswith('g-'):
-            g = 'g'
-        elif head == 'jr' and rest.startswith('p-') or name.startswith('camp-treehouse'):
-            g = 's'
-        elif name.startswith('camp-petalhouse'):
+        if head == 'tk' and rest.startswith('g-') or head == 'jr' and rest.startswith('g-') and rest != 'g-basket':  # 바구니는 모든 레벨의 맵에
             g = 'g'
         elif head in ('act', 'ep'):
             s = re.sub(r'-\d+$', '', rest)

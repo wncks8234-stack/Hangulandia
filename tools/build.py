@@ -149,7 +149,12 @@ def picture_groups(kinds):
     for g, names in (('m', part('') + [f for f in ids(books) if f not in part('ss') + part('ge')]), ('s', part('ss') + ids(compact(words['SS']))), ('g', part('ge') + ids(compact(words['GE'])))):
         for f in names:
             if f not in keep:
-                group.setdefault(f, g)
+                group[f] = 'm' if group.get(f, g) != g else g  # 새싹과 꽃잎이 같이 쓰는 그림은 모두에게(꽃잎부터 시작한 학생은 새싹 묶음을 안 받음)
+    for c in ('SS', 'GE'):  # 단어 화면은 모든 레벨의 묶음을 보여 줌: 묶음 표지(첫 낱말 그림)는 모두에게
+        for b in words[c]:
+            f = b[5][0][4]
+            if group.get(f):
+                group[f] = 'm'
     group.update({f: 'x' for f, kind in kinds.items() if kind == 'video/webm'})
     return group
 

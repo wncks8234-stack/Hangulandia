@@ -3,7 +3,8 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', '..', '.build', 'out'), PORT = 8796;
-const { BASE } = require('./load/tg.js');
+// 처음 안내와 AI 고르기는 마친 학생 (화면을 가리지 않게)
+const BASE = Object.assign(eval('(' + /const BASE = ({.*});/.exec(fs.readFileSync(path.join(__dirname, 'smoke.js'), 'utf8'))[1] + ')'), {"yoolmi-ai-pick": "1", "yoolmi-ai-from": "app", "hl-met": "1", "yoolmi-tune": "{\"st\":1}", "yoolmi-book-story": "1", "yoolmi-onb-map": "done", "yoolmi-onb-flow": "done", "yoolmi-app-onb": "done", "yoolmi-onb-seen": "{\"lv1\":1,\"lv2\":1}"});
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.mp4': 'video/mp4', '.m4a': 'audio/mp4' };
 let down = false, slow = 0, bytes = 0, drop = 0; const hits = {};
 const srv = http.createServer((q, r) => {
