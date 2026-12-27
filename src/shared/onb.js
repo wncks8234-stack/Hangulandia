@@ -33,6 +33,7 @@
     + '#hl-onb .who img{max-height:172px;max-width:148px;display:block;scale:-1 1}/* 12/24 사장님: 토순이가 오른쪽 말풍선을 마주 보게 */'
     + '#hl-onb .who img.pop{animation:hoP .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes hoP{0%{transform:scale(.7) translateY(12px);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}'
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
+    + '#hl-onb .who.me img{max-width:none;max-height:none;width:100%;height:100%;scale:none}#hl-onb .bub.me:before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:#FFFBF3;border:2px solid #8A766B;border-right:0;border-bottom:0;transform:rotate(45deg)}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
     + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line;text-wrap:pretty}'
@@ -112,7 +113,7 @@
     var i = -1, busy = false, clean = null, lastC = '', R = null;
     /* 2026-12-26 사장님 "AI가 2개 나오는 게 어색해": 말하던 AI가 홈의 자기 자리로 날아가 앉고(s.sit), 그 뒤로는 그 자리에서 말함 → 화면에 AI는 늘 하나 */
     var seat = null, seatEl = function () { return D.querySelector('[data-tsn] .tsn-ai'); };
-    function sitOn() { if (ov.querySelector('.sitcss')) return; var c = D.createElement('style'); c.className = 'sitcss'; c.textContent = '[data-tsn] .tsn-ai{visibility:hidden!important}'; ov.appendChild(c); }
+    function sitOn() { if (ov.querySelector('.sitcss')) return; var c = D.createElement('style'); c.className = 'sitcss'; c.textContent = '[data-tsn] .tsn-ai,[data-tsn] .gm-ail{visibility:hidden!important}'; ov.appendChild(c); }
     function sit(fly) {
       var t = rectOf(ov, seatEl()), ic = who.querySelector('.ai2>*') || who.firstElementChild; if (!t || !t.width || !ic) return false;
       if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width }; }
@@ -121,8 +122,23 @@
       if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) who.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (dx * .35 + 26) + 'px,' + (dy * .55) + 'px) scale(' + ((1 + k) / 2) + ')', offset: .55 }, { transform: to }], { duration: 900, easing: 'cubic-bezier(.45,0,.25,1)' });
       return t;
     }
+    /* 2026-12-27 21:44 율미: 맵에서 토순이가 둘로 보이던 것. s.me = 화면 속 토순이. 안내 토순이가 그 자리로 폴짝 들어가고, 그 뒤로는 화면 속 토순이가 말함 */
+    function meEl(s) { try { return s.me ? s.me() : null; } catch (e) { return null; } }
+    function meIn(s, done) {
+      var im = who.querySelector('img'), el = meEl(s), a = rectOf(ov, im), b = rectOf(ov, el);
+      if (!a || !b || !im.animate || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) { done(); return; }
+      hole.style.opacity = '0'; fx.innerHTML = '';
+      var k = b.height / a.height, dx = b.cx - a.cx, dy = b.bottom - a.bottom, mk = function (n) { var e = D.createElement('img'); e.alt = ''; e.src = n; e.style.cssText = 'position:absolute;left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.width + 'px;height:' + b.height + 'px;opacity:0'; fx.appendChild(e); return e; };
+      var c = im.cloneNode(true); c.className = ''; c.style.cssText = 'position:absolute;left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;transform-origin:50% 100%'; fx.appendChild(c); who.style.transition = 'none'; who.style.opacity = '0';
+      var L = [mk('media/tos-turn-1.webp'), mk('media/tos-turn-2.webp'), mk(el.currentSrc || el.src)], show1 = function (n) { L.forEach(function (e, j) { e.style.opacity = j === n ? '1' : '0'; }); };
+      var up = Math.min(-70, dy - 70);
+      c.animate([{ transform: 'none' }, { transform: 'translate(' + dx * .5 + 'px,' + up + 'px) scale(' + (1 + k) / 2 + ')', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: 900, delay: 160, easing: 'ease-in-out', fill: 'both' });
+      setTimeout(function () { show1(0); c.style.visibility = 'hidden'; }, 1070); setTimeout(function () { show1(1); }, 1230); setTimeout(function () { show1(2); if (s.land) try { s.land(); } catch (e) {} }, 1390);
+      setTimeout(done, 1750);
+    }
     function place() {
-      var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
+      var s = ST[i], mr = s.me && rectOf(ov, meEl(s)); if (!mr && who.className === 'who me') { who.className = 'who'; who.removeAttribute('style'); who.style.opacity = '1'; bub.style.maxWidth = ''; bub.style.right = ''; }
+      var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
       if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 105; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
       else { hole.className = 'hole no'; hole.style.left = (vw / 2) + 'px'; hole.style.top = (vh / 2) + 'px'; hole.style.width = '0px'; hole.style.height = '0px'; hole.firstChild.style.display = 'none'; }
       var bh = bub.offsetHeight, top0 = 90, bot = vh - 20, h = Math.max(172, bh + 20), top;
@@ -130,6 +146,7 @@
       else if (R.bottom + 16 + h <= bot) top = R.bottom + 16;
       else if (R.top - 16 - h >= top0) top = R.top - 16 - h;
       else top = (vh - R.bottom > R.top) ? Math.min(R.bottom + 16, bot - h) : Math.max(top0, R.top - 16 - h);
+      if (mr) { who.className = 'who me'; who.style.cssText = 'transition:none;opacity:1;left:' + mr.left + 'px;top:' + mr.top + 'px;width:' + mr.width + 'px;height:' + mr.height + 'px'; var bw = Math.min(300, vw - 24); bub.style.right = 'auto'; bub.style.width = bw + 'px'; bub.style.left = Math.max(12, Math.min(vw - bw - 12, mr.cx - bw / 2)) + 'px'; bub.style.top = Math.min(vh - bh - 12, Math.round(mr.top + mr.height * .5)) + 'px'; return; }
       var st = s.sit && sit(false);
       if (st) { bub.style.left = Math.round(st.right + 24) + 'px'; bub.style.top = Math.max(56, Math.round(st.cy - 34)) + 'px'; return; }
       top = Math.max(top0, Math.min(top, bot - h));
@@ -142,6 +159,7 @@
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
       bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
       if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
+      else if (s.me && meEl(s)) { var mm = meEl(s); who.innerHTML = '<img alt="">'; mm = mm.currentSrc || mm.src; who.firstChild.src = mm; bub.className = 'bub me'; }
       else { var im = who.querySelector('img'); if (!im) { who.innerHTML = '<img alt="">'; im = who.querySelector('img'); } im.classList.remove('pop'); im.src = src(s.c, s.p); /* 12/24 사장님: 토순이 크기를 일정하게 — 쪼그려 앉거나 앉은 그림은 머리가 커 보여서 줄임 */ im.style.maxHeight = Math.round(172 * (SHRINK[s.c + '-' + s.p] || 1)) + 'px'; void im.offsetWidth; im.classList.add('pop'); }
       if (s.enter) { try { runIn(who, fx, s.enter); } catch (e) {} }
       lastC = s.c;
@@ -154,18 +172,22 @@
     function go(k) {
       if (k >= ST.length) { fin(false); return; }
       if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
-      var s = ST[k], stay = s.sit && lastC === 'ai';
-      busy = true; bub.style.opacity = '0'; if (!stay) who.style.opacity = '0'; if (s.sit) sitOn();
+      var s = ST[k], stay = s.sit && lastC === 'ai', hop = s.me && i >= 0 && !ST[i].me && lastC && lastC !== 'ai' && meEl(s);
+      busy = true; bub.style.opacity = '0'; if (!stay && !hop) who.style.opacity = '0'; if (s.sit) sitOn();
       var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
+      if (hop) { meIn(s, run); return; }
       if (s.pre) { try { var r = s.pre(); if (r && r.then) { r.then(run, run); return; } } catch (e) {} }
       run();
     }
     function fin(skipped, el) {
       COOL = Date.now() + 3500; if (KEY) try { ls().removeItem(KEY); } catch (e) {}
-      var sc = ov.querySelector('.sitcss'); if (sc) sc.remove();
       if (clean) { try { clean(); } catch (e) {} clean = null; }
-      W.removeEventListener('resize', place); ov.style.opacity = '0';
-      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
+      W.removeEventListener('resize', place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); busy = true;
+      /* 2026-12-27: 말을 마친 AI는 홈의 자기 자리로 날아가 앉음 */
+      var land = home && !skipped && !el && lastC === 'ai' && !ST[i].sit && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (land) { if (sk) sk.style.display = 'none'; bub.style.opacity = '0'; hole.style.opacity = '0'; land = !!sit(true); }
+      setTimeout(function () { var sc = ov.querySelector('.sitcss'); if (sc) sc.remove(); ov.style.opacity = '0';
+      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280); }, land ? 900 : 0);
     }
     var sk = ov.querySelector('.sk'); if (sk) sk.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fin(true); });
     var lock = Date.now() + 600;
@@ -182,6 +204,7 @@
     });
     W.addEventListener('resize', place);
     var k0 = 0; if (KEY) try { k0 = Math.min(ST.length - 1, Math.max(0, parseInt(ls().getItem(KEY) || '0', 10) || 0)); } catch (e) {}
+    var home = ST.some(function (s) { return s.c === 'ai'; }) && !!rectOf(ov, seatEl()); if (home) sitOn(); /* 화면에 AI는 늘 하나 */
     go(k0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
