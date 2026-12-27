@@ -35,7 +35,7 @@
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
-    + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line}'
+    + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line;text-wrap:pretty}'
     + '#hl-onb .bub .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:6px}'
     + '#hl-onb .bub .h{font-size:13px;color:#A08B7C;font-weight:700;margin-left:auto;text-align:right}'
     + '#hl-onb .pg{display:flex;align-items:center;gap:5px;flex:none}'
@@ -138,7 +138,7 @@
     function show() {
       var s = ST[i];
       bub.querySelector('.n').textContent = (NAME[s.c] || NAME.ai)[KO ? 0 : 1];
-      var av = s.c === 'ai' && s.a ? s.a[aiSk()] : null; bub.querySelector('.x').textContent = av ? av[KO ? 0 : 1] : KO ? s.k : (s.e || s.k);
+      var av = s.c === 'ai' && s.a ? s.a[aiSk()] : null; bub.querySelector('.x').textContent = KO ? (av ? av[0] : s.k) : String(av ? av[1] : (s.e || s.k)).replace(/([^.!?…»:~])\n/g, '$1 '); /* 스페인어는 문장이 끝날 때만 줄을 바꿈 */
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
       bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
       if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
@@ -306,7 +306,7 @@
     }, delay || 0);
   }
   /* 아직 열리지 않은 탭: 한 줄 안내만 하고 들어가지 않음 */
-  function toast(t) { var o = D.getElementById('hl-onb-t'); if (o) o.remove(); o = D.createElement('div'); o.id = 'hl-onb-t'; o.setAttribute('role', 'status'); o.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);z-index:2147483003;max-width:86vw;background:#FFFBF3;border:2px solid #8A766B;border-radius:999px;padding:10px 18px;font:700 15px "Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;white-space:nowrap;opacity:0;transition:opacity .25s'; o.textContent = t; D.body.appendChild(o); requestAnimationFrame(function () { o.style.opacity = '1'; }); setTimeout(function () { o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} }, 300); }, 2300); }
+  function toast(t) { var o = D.getElementById('hl-onb-t'); if (o) o.remove(); o = D.createElement('div'); o.id = 'hl-onb-t'; o.setAttribute('role', 'status'); o.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);z-index:2147483003;max-width:86vw;background:#FFFBF3;border:2px solid #8A766B;border-radius:22px;padding:10px 18px;font:700 15px/1.3 "Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;box-sizing:border-box;width:max-content;text-align:center;word-break:keep-all;text-wrap:balance;opacity:0;transition:opacity .25s'; o.textContent = t; D.body.appendChild(o); requestAnimationFrame(function () { o.style.opacity = '1'; }); setTimeout(function () { o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} }, 300); }, 2300); }
   function cafeOpen() { try { var l = W.localStorage; var R = JSON.parse(l.getItem('yoolmi-cafe-rec') || 'null'); if (R && Object.keys(R).some(function (id) { return R[id] && R[id].m && !/[345]$/.test(id); })) return true; var C = JSON.parse(l.getItem('yoolmi-cafe') || 'null'); return !!(C && (C.day || 0) > 0); } catch (e) { return true; } }
   function gate(href) {
     var st = get(), KO = ko(), early = ['seed', 'home', 'story', 'book'].indexOf(st) >= 0;

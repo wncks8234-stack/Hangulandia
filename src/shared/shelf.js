@@ -72,7 +72,7 @@
     const fit = () => { const w = box.firstChild.offsetWidth, h = box.offsetHeight; if (w) { box.style.setProperty('--w', w + 'px'); box.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); box.style.setProperty('--tf', o.ko ? .068 : .046); } };
     const $ = (s) => box.querySelector(s), bd = $('.bd'), tb = $('.tb'), tp = $('.tp');
     const tip = (t) => { tp.textContent = t; tp.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tp.classList.remove('on'), 2300); };
-    const item = (cls, inner, name, go, label) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'it ' + cls; b.innerHTML = `<span class="pk">${inner}</span><span class="nm"></span>`; b.lastChild.textContent = name; b.setAttribute('aria-label', label || name); b.onclick = go; return b; };
+    const item = (cls, inner, name, go, label) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'it ' + cls; b.innerHTML = `<span class="pk">${inner}</span><span class="nm"></span>`; b.lastChild.textContent = name.replace(/^(조사 \S+|Partículas \S+?):? .*$/, '$1'); b.setAttribute('aria-label', label || name); b.onclick = go; return b; };
     const row = (list) => { const r = D.createElement('div'); r.className = 'rw'; list.forEach((x) => r.appendChild(x)); return r; };
     const draw = (keep) => {
       const y = bd.scrollTop; tb.innerHTML = ''; bd.innerHTML = '';
