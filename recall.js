@@ -94,23 +94,24 @@
   }
 
   const SAY = {
-    ai_star: [['{w} 배운 것, 아직 있나요?', '{n}문제로 가볍게 깨워 봐요.'], ['¿Recuerdas lo {w}?', 'Despiértalo con {n} preguntas.']],
-    ai_bubble: [['퐁! {w} 배운 거 기억나?', '{n}문제만 톡톡 깨워 보자!'], ['¡Pop! ¿Te acuerdas de lo {w}?', '¡{n} preguntas y listo!']],
-    ai_firefly: [['{w}의 빛이 아직 있나요?', '{n}문제로 다시 밝혀요.'], ['¿Aún brilla lo {w}?', 'Enciéndelo con {n} preguntas.']],
-    ai_ink: [['{w} 익힌 것이 남아 있소?', '{n}문제로 되새겨 보시오.'], ['¿Recuerda lo {w}?', 'Repáselo con {n} preguntas.']],
+    ai_star: [['{w} 배운 것, 아직 기억나요?', '{n}문제로 가볍게 떠올려 봐요.'], ['¿Recuerdas lo {w}?', 'Lo repasamos con {n} preguntas.']],
+    ai_bubble: [['퐁! {w} 배운 거 기억나?', '{n}문제만 톡톡 떠올려 보자!'], ['¡Pop! ¿Recuerdas lo {w}?', '¡{n} preguntas y listo!']],
+    ai_firefly: [['{w} 배운 것, 아직 빛나나요?', '{n}문제로 조용히 밝혀 봐요.'], ['¿Aún brilla lo {w}?', 'Enciéndelo con {n} preguntas.']],
+    ai_ink: [['{w} 익힌 것을 기억하시오?', '{n}문제로 되새겨 보시오.'], ['¿Recuerda lo {w}?', 'Repáselo con {n} preguntas.']],
   };
   const SAYM = {
-    ai_star: [['다시 만날 시간이에요!', '{n}문제로 {c}챕터를 다시 만나요.'], ['¡Hora del reencuentro!', 'Capítulo {c}, {n} preguntas.']],
-    ai_bubble: [['퐁! 다시 만날 시간이야!', '{n}문제로 {c}챕터를 다시 만나자!'], ['¡Pop! ¡Hora del reencuentro!', '¡Capítulo {c}, {n} preguntas!']],
-    ai_firefly: [['배운 것들이 다시 반짝여요', '{n}문제로 {c}챕터를 다시 만나요.'], ['Lo aprendido vuelve a brillar', 'Capítulo {c}, {n} preguntas.']],
-    ai_ink: [['다시 만날 때가 되었소', '{n}문제로 {c}챕터를 다시 만나 보시오.'], ['Es hora del reencuentro', 'Capítulo {c}, {n} preguntas.']],
+    ai_star: [['{c}챕터를 다시 만나는 날이에요!', '{n}문제로 얼마나 기억나는지 봐요.'], ['¡Hoy vuelve el capítulo {c}!', 'Veamos qué recuerdas: {n} preguntas.']],
+    ai_bubble: [['퐁! {c}챕터를 다시 만나는 날!', '{n}문제만 톡톡 풀어 보자!'], ['¡Pop! ¡Vuelve el capítulo {c}!', '¡{n} preguntas y listo!']],
+    ai_firefly: [['{c}챕터가 다시 반짝여요', '{n}문제로 천천히 떠올려 봐요.'], ['El capítulo {c} vuelve a brillar', 'Recuérdalo con calma: {n} preguntas.']],
+    ai_ink: [['{c}챕터를 다시 만날 때가 되었소', '{n}문제로 되새겨 보시오.'], ['Hoy vuelve el capítulo {c}', 'Repáselo con {n} preguntas.']],
   };
+  const one = (s, n) => (n === 1 ? s.replace('1 preguntas', '1 pregunta') : s);
   function say(ai, ko, r) {
-    if (r.meet) return (SAYM[ai] || SAYM.ai_star)[ko ? 0 : 1].map((s) => s.replace('{n}', r.n).replace('{c}', r.ch));
+    if (r.meet) return (SAYM[ai] || SAYM.ai_star)[ko ? 0 : 1].map((s) => one(s.replace('{n}', r.n).replace('{c}', r.ch), r.n));
     const w = ko ? (r.last ? '지난번' : '어제') : (r.last ? 'de la última vez' : 'de ayer');
-    return (SAY[ai] || SAY.ai_star)[ko ? 0 : 1].map((s) => s.replace('{w}', w).replace('{n}', r.n));
+    return (SAY[ai] || SAY.ai_star)[ko ? 0 : 1].map((s) => one(s.replace('{w}', w).replace('{n}', r.n), r.n));
   }
-  const label = (ko, r) => (r.meet ? (ko ? '다시 만나기 ' + r.n + '문제' : 'Reencuentro: ' + r.n + ' preguntas') : ko ? (r.last ? '지난번 것' : '어제 것') + ' 떠올리기 ' + r.n + '문제' : 'Recordar: ' + r.n + ' preguntas');
+  const label = (ko, r) => (r.meet ? (ko ? '다시 만나기 ' + r.n + '문제' : one('Reencuentro: ' + r.n + ' preguntas', r.n)) : ko ? (r.last ? '지난번 것' : '어제 것') + ' 떠올리기 ' + r.n + '문제' : one('Recordar: ' + r.n + ' preguntas', r.n));
 
   /* ---------- 화면 ----------
      홈에서는 지금 내 정원과 내 식물이, 맵에서는 탐험 토순이가 묻는다. 둘 다 반말. */
@@ -171,7 +172,7 @@
         if (ok) { lit[q.i] = 1; dots(q.i); S.face('joy'); S.move('hop'); say1.textContent = ko ? '맞아!' : '¡Eso es!'; setTimeout(next, 1100); return; }
         if (line.filter((z) => z === q).length < 2) line.push(q); else { lit[q.i] = 1; dots(q.i); }
         S.face('talk'); S.move('tilt'); say1.textContent = q.x[L]; say1.classList.add('why');
-        const f = S.act.querySelector('.foot'); f.innerHTML = '<button type="button" class="go">' + (ko ? '알겠어' : 'Entendido') + '</button>'; f.firstChild.onclick = next;
+        const f = S.act.querySelector('.foot'); f.innerHTML = '<button type="button" class="go">' + (ko ? '알겠어요' : 'Entendido') + '</button>'; f.firstChild.onclick = next;
       }; });
     }
     ask();
@@ -191,8 +192,8 @@
     run(S, ko, r.q, (d) => {
       const all = !d.miss.length;
       put('yoolmi-rcl', { d: today(), n: d.n, ok: d.ok });
-      page(S, 'joy', all ? (ko ? '그대로 남아 있네!' : '¡Sigue todo ahí!') : (ko ? '흐릿했던 것까지 깨웠어' : 'Despertaste hasta lo borroso'),
-        all ? (ko ? '이제 새것을 얹어도 되겠어.' : 'Ya puedes sumar algo nuevo.') : (ko ? '떠올려 볼수록 오래 남아.' : 'Cuanto más lo recuerdas, más dura.'),
+      page(S, 'joy', all ? (ko ? '하나도 안 잊었네!' : '¡No olvidaste nada!') : (ko ? '헷갈린 것까지 다 떠올렸어!' : '¡Recordaste hasta lo que dudabas!'),
+        all ? (ko ? '이제 새로운 걸 배워도 되겠어.' : 'Ya puedes aprender algo nuevo.') : (ko ? '떠올려 볼수록 오래 남아.' : 'Cuanto más lo recuerdas, más dura.'),
         o.onGo ? (ko ? '오늘 것 배우러 가기' : 'Aprender lo de hoy') : (ko ? '좋아요' : 'Listo'), bye(S, () => { end(); if (o.onGo) o.onGo(); }), o.onGo ? (ko ? '조금 있다 할래요' : 'Más tarde') : '', bye(S, end));
     });
     return true;
@@ -211,11 +212,11 @@
       if (car) { r.c = 1; put('yoolmi-mt', M); try { LS.setItem('yoolmi-coins', String((parseInt(LS.getItem('yoolmi-coins') || '0', 10) || 0) + car)); } catch (e) {} }
       const plus = car ? (ko ? '당근 ' + car + '개를 받았어!\n' : '¡+' + car + ' zanahorias!\n') : '';
       if (ok) S.drop();
-      if (!ok) page(S, 'point', ko ? '거의 다 왔어' : 'Casi lo tienes', ko ? '헷갈린 것만 다시 보고 내일 만나.' : 'Repasa lo que dudaste y nos vemos mañana.', ko ? '비법책 다시 보기' : 'Volver al libro', bye(S, () => { end(); o.onBook(d.miss[0].b); }), ko ? '내일 볼게요' : 'Mejor mañana', bye(S, end));
+      if (!ok) page(S, 'point', ko ? '거의 다 왔어' : 'Casi lo tienes', ko ? '헷갈린 것만 다시 보고\n내일 한 번 더 해 보자.' : 'Repasa lo que dudaste y mañana lo intentamos otra vez.', ko ? '비법책 다시 보기' : 'Volver al libro', bye(S, () => { end(); o.onBook(d.miss[0].b); }), ko ? '내일 볼게요' : 'Mejor mañana', bye(S, end));
       else page(S, 'joy', ko ? '이제 정말 네 것이 됐어!' : '¡Ahora sí es tuyo!', plus + (water ? (ko ? '이제 나한테 물을 줄 수 있어.' : 'Ya puedes regar.') : (ko ? '남은 미션을 채우면 물을 줄 수 있어.' : 'Completa la misión y podrás regar.')), water ? (ko ? '물 주러 가기' : 'Regar') : (ko ? '좋아요' : 'Listo'), bye(S, () => { end(); if (water) o.onWater(); }));
     });
-    if (m.easy) page(S, 'talk', ko ? '이번에는 헷갈린 것만 볼까?' : '¿Vemos solo lo que dudaste?', ko ? m.q.length + '문제야. 천천히 해도 돼.' : 'Sin prisa: ' + m.q.length + (m.q.length > 1 ? ' preguntas.' : ' pregunta.'), ko ? '좋아' : 'Vale', go);
-    else page(S, 'talk', ko ? '배운 거, 아직 기억나?' : '¿Te acuerdas de lo que viste?', ko ? '5문제만 같이 떠올려 보자. 틀려도 괜찮아!' : 'Solo 5 preguntas. ¡No pasa nada si fallas!', ko ? '좋아' : 'Vale', go, ko ? '나중에 할래' : 'Más tarde', bye(S, end));
+    if (m.easy) page(S, 'talk', ko ? '이번에는 헷갈린 것만 볼까?' : '¿Vemos solo lo que dudaste?', ko ? m.q.length + '문제야. 천천히 해도 돼.' : 'Sin prisa: ' + m.q.length + (m.q.length > 1 ? ' preguntas.' : ' pregunta.'), ko ? '좋아요' : 'Vale', go);
+    else page(S, 'talk', ko ? '배운 거, 아직 기억나?' : '¿Te acuerdas de lo que viste?', ko ? '5문제만 같이 떠올려 보자. 틀려도 괜찮아!' : 'Solo 5 preguntas. ¡No pasa nada si fallas!', ko ? '좋아요' : 'Vale', go, ko ? '나중에 할래요' : 'Más tarde', bye(S, end));
   }
 
   /* 하루 한 번 멈춤: 오늘 몫을 배우고 새 비법책을 또 펼칠 때. 배운 첫날 · 늦은 학생 · 세 번 넘긴 학생(3일)은 묻지 않음 */
@@ -231,7 +232,7 @@
     page(S, 'talk', ko ? '오늘 배운 것부터 볼까?' : '¿Vemos primero lo de hoy?', ko ? list.length + '문제만 풀고 가자!' : 'Son solo ' + list.length + (list.length > 1 ? ' preguntas' : ' pregunta'),
       ko ? '좋아요' : 'Vale', () => { save(0); run(S, ko, list, (d) => {
         if (!d.miss.length) page(S, 'joy', ko ? '오늘 것, 다 기억하네!' : '¡Recuerdas todo lo de hoy!', ko ? '여기서 쉬면 내일 더 잘 떠올라.' : 'Si descansas ahora, mañana lo recordarás mejor.', ko ? '오늘은 여기까지' : 'Hasta aquí por hoy', bye(S, o.stop), ko ? '더 볼래요' : 'Quiero ver más', bye(S, o.go));
-        else page(S, 'point', ko ? '한 번만 더 보면 딱이야' : 'Un repaso y lo tienes', ko ? '다음 것은 그 위에 얹으면 돼.' : 'Lo siguiente se apoya en esto.', ko ? '한 번 더 보기' : 'Verlo otra vez', bye(S, () => o.again(d.miss[0].b)), ko ? '그래도 더 볼래요' : 'Aun así, quiero seguir', bye(S, o.go));
+        else page(S, 'point', ko ? '한 번만 더 보면 되겠어' : 'Un repaso y lo tienes', ko ? '새 책은 그다음에 봐도 늦지 않아.' : 'El libro nuevo puede esperar un poquito.', ko ? '한 번 더 보기' : 'Verlo otra vez', bye(S, () => o.again(d.miss[0].b)), ko ? '그래도 더 볼래요' : 'Aun así, quiero seguir', bye(S, o.go));
       }); }, ko ? '그냥 더 배울래요' : 'Prefiero seguir', () => { save((P.no || 0) + 1); S.close(o.go); });
     return true;
   }
