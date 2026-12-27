@@ -1,7 +1,7 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='7207b94465';const APP='20261227.1051-0a550a0';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='848e9b6c50';const MV='cd70616a19';const MC='hl-media';const APP='20261227.1121-db85230';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const B=new URL(self.registration.scope).pathname;const SHELL=["", "Cafe.dc.html", "Carta.dc.html", "Main.dc.html", "Mapa.dc.html", "Nivel.dc.html", "Quiz.dc.html", "act.js", "common.js", "data-questions.js", "data-recall.js", "data-voice.js", "data-words.js", "farm.js", "film.js", "grow.js", "hl-core.js", "icon-192.png", "icon-512.png", "index.html", "install.js", "keyboard.js", "lab.js", "lap.js", "live.js", "manifest.webmanifest", "motion.js", "onb.js", "recall.js", "replant.js", "shelf.js", "shell.js", "support.js", "tour.js", "trek-es.js", "trek-ge.js", "trek-ss.js", "trek.js", "vgrp.js", "voice.js", "water.js"].map(x=>B+x);
-/* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' 's' 'g' = fetched quietly afterwards, 'x' = only when asked for.
+/* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' (everyone) 's' (sprout) 'g' (petal) = fetched on the start screen after sign-in, only the student's own level ('get'), 'x' = only when asked for.
    A file is saved picture by picture and then marked done, so a download that was cut off goes on where it stopped. */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const blob=id=>B+'_blob/'+id;
@@ -40,16 +40,30 @@ async function unpack(){const c=await caches.open(CACHE),p=await caches.open(PAG
  const page=async u=>{if(!(await p.match(u)))for(let k=0;;k++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),90000);try{const r=await fetch(new Request(u,{cache:'no-store'}),{signal:ac.signal});if(!r.ok)throw new Error('http '+r.status);await p.put(u,r);break;}catch(x){if(k>=2)throw x;await wait(1500+k*2500);}finally{clearTimeout(t);}}on(W);};
  await Promise.all([pool(base,3,k=>piece(c,k,on)),pool(SHELL,2,page)]);
  if(!ok)await c.put(blob('__packs_ok__'),new Response('1'));}
-/* the rest, one file per call: the page keeps asking while the app is open, so it does not matter when the worker is stopped in between */
-async function more(lv){const c=await caches.open(CACHE);if(await c.match(blob('__more_ok__')))return 0;const idx=await index(c),ord=lv>=2?'0gsm':lv===1?'0smg':'0msg';
- const left=[];for(const g of ord)for(const k of idx.packs)if(k.g===g&&!(await c.match(blob('__p_'+k.file))))left.push(k);
- if(left.length)await piece(c,left[0]);if(left.length>1)return left.length-1;await c.put(blob('__more_ok__'),new Response('1'));return 0;}
+/* 2026-12-27 media/ (sounds, cafe, adventures, music, film) in big packs too (tools/media_packs.py). A pack is kept whole under its content name in MC and files are cut out of it when asked, so thousands of small sounds do not need thousands of saves; an update fetches only the packs that changed. */
+let MIX=null,MAP=null;const mkey=f=>B+'packs/'+f;
+async function mix(net){if(MIX)return MIX;const c=await caches.open(MC),k=B+'packs/__mx_'+MV;let r=await c.match(k);if(!r){if(!net)return null;const g=await grab(B+'packs/media.json?v='+MV);r=new Response(g.b);await c.put(k,r.clone());}
+ const x=await r.json(),m=new Map();for(const p of x.packs){let o=0;for(let i=0;i<p.i.length;i+=2){m.set(p.i[i],[p.f,o,p.i[i+1]]);o+=p.i[i+1];}}MAP=m;return MIX=x.packs;}
+const MT={webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'video/mp4',woff:'font/woff',woff2:'font/woff2'};
+async function cut(name,rg){try{if(!await mix(false))return null;const e=MAP.get(name);if(!e)return null;const r=await(await caches.open(MC)).match(mkey(e[0]));if(!r)return null;const type=MT[name.split('.').pop()],b=(await r.blob()).slice(e[1],e[1]+e[2],type),h={'content-type':type,'accept-ranges':'bytes'};
+ const m=rg&&/bytes=(\d*)-(\d*)/.exec(rg);if(!m||!(m[1]||m[2]))return new Response(b,{headers:Object.assign(h,{'content-length':String(e[2])})});
+ let a=m[1]?+m[1]:Math.max(0,e[2]-m[2]),z=m[1]&&m[2]?Math.min(+m[2],e[2]-1):e[2]-1;if(a>z)return new Response('',{status:416,headers:{'content-range':'bytes */'+e[2]}});return new Response(b.slice(a,z+1,type),{status:206,headers:Object.assign(h,{'content-length':String(z-a+1),'content-range':'bytes '+a+'-'+z+'/'+e[2]})});}catch(x){return null;}}
+/* everything a level needs (0 seed, 1 sprout, 2 petal): pictures + media packs, in the order students go. A lower level's own packs are not included: they still come one by one when used */
+async function jobs(lv){const c=await caches.open(CACHE),mc=await caches.open(MC),own=['','s','g'][lv]||'',idx=await index(c),ms=await mix(true),have=new Set((await mc.keys()).map(q=>new URL(q.url).pathname)),L=[];let total=0;
+ const pic=async(gs,o)=>{for(const k of idx.packs)if(k.g&&gs.includes(k.g)){total+=k.n;if(!(await c.match(blob('__p_'+k.file))))L.push({o,n:k.n,run:on=>piece(c,k,on)});}};
+ await pic('0',-1);await pic(own?'m'+own:'m',1.5);
+ for(const p of ms)if(p.g==='c'||p.g===own){total+=p.n;const u=mkey(p.f);if(!have.has(u))L.push({o:p.o,n:p.n,run:async on=>{const g=await grab(u,{priority:'low'},on);if(g.b.byteLength!==p.n)throw new Error('size');await mc.put(u,new Response(g.b,{headers:{'content-type':'application/octet-stream','content-length':String(p.n)}}));}});}
+ L.sort((a,b)=>a.o-b.o);return{L,total,left:L.reduce((a,k)=>a+k.n,0)};}
+async function tidy(){if(!MIX)return;const mc=await caches.open(MC),ok=new Set(MIX.map(p=>mkey(p.f)));ok.add(B+'packs/__mx_'+MV);for(const q of await mc.keys()){const u=new URL(q.url).pathname;if(u.startsWith(B+'packs/')&&!ok.has(u))await mc.delete(q);}/* 시험 앱과 학생용 앱이 같은 주소 밑에 있어 서로의 것을 지우지 않게 */}
+/* a few files per call: the page keeps asking, so it does not matter when the worker is stopped in between. n = 0 only counts */
+async function get(lv,n){const j=await jobs(lv);let got=0,last=0;const on=k=>{got+=k;const t=Date.now();if(t-last>200){last=t;tell({hl:'gp',lv,done:Math.round(j.total-j.left+got),total:j.total});}};
+ const now=j.L.slice(0,n);let bad=null;await pool(now,3,async k=>{try{await k.run(on);j.left-=k.n;got-=k.n;}catch(x){bad=x;}});if(bad)throw bad;if(n&&!j.left)await tidy().catch(()=>{});return{left:j.left,total:j.total};}
 let BUSY=null;
-self.addEventListener('message',e=>{const d=e.data||{};if(d.hl==='claim'){e.waitUntil(self.clients.claim());return;}if(d.hl!=='more')return;
- e.waitUntil((async()=>{let left;try{BUSY=BUSY||more(d.lv|0).finally(()=>{BUSY=null;});left=await BUSY;}catch(x){left=-1;if(x&&x.name==='QuotaExceededError')left=0;else if(x&&x.gone)self.registration.update().catch(()=>{});}
-  if(e.source)e.source.postMessage({hl:'more',left});})());});
+self.addEventListener('message',e=>{const d=e.data||{};if(d.hl==='claim'){e.waitUntil(self.clients.claim());return;}if(d.hl!=='get')return;const lv=d.lv|0;
+ e.waitUntil((async()=>{let a;try{const q=d.n?BUSY||(BUSY=get(lv,d.n).finally(()=>{BUSY=null;})):get(lv,0);a=await q;}catch(x){a={left:-1,full:!!x&&x.name==='QuotaExceededError'};if(x&&x.gone)self.registration.update().catch(()=>{});}
+  if(e.source)e.source.postMessage(Object.assign({hl:'get',lv,n:d.n|0},a));})());});
 self.addEventListener('install',e=>{e.waitUntil((async()=>{await unpack();self.skipWaiting();})());});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES)await caches.delete(k);await self.clients.claim();})());});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES&&k!==MC)await caches.delete(k);await self.clients.claim();})());});
 /* a picture that is not saved yet (still to come, storage cleared): read just that one from its pack file and save it */
 const FB=new Map();
 async function blobFallback(path){const id=path.slice(blob('').length);if(!id||id.indexOf('__')===0)return null;let j=FB.get(id);if(!j){j=one(id).finally(()=>FB.delete(id));FB.set(id,j);}const r=await j;return r&&r.clone();}
@@ -59,7 +73,7 @@ async function one(id){const c=await caches.open(CACHE);let fresh=false;for(let 
   const res=new Response(b,{headers:{'content-type':e.t,'content-length':String(e.n),'cache-control':'public, max-age=31536000'}});try{await c.put(blob(id),res.clone());}catch(x){}return res;}catch(x){if(k<2)await wait(800);}}return null;}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin)return;
  if(u.pathname.startsWith(B+'_blob/')){e.respondWith((async()=>{const c=await caches.open(CACHE);const r=await c.match(u.pathname);if(r){const rg=e.request.headers.get('range');if(rg&&/^video\//.test(r.headers.get('content-type')||'')){const b=await r.arrayBuffer();const m=/bytes=(\d+)-(\d*)/.exec(rg);const s=+m[1],en=m[2]?+m[2]:b.byteLength-1;return new Response(b.slice(s,en+1),{status:206,headers:{'content-type':r.headers.get('content-type'),'content-range':`bytes ${s}-${en}/${b.byteLength}`,'accept-ranges':'bytes','content-length':String(en-s+1)}});}return r;}const f=await blobFallback(u.pathname);return f||new Response('',{status:404});})());return;}
- if(/\/media\/[^/]+\.(webp|png|jpg|svg|mp3)$/.test(u.pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);const k=u.pathname+u.search;const hit=await c.match(k);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(k,r.clone());return r;})());return;}
+ const md=/\/media\/([^/]+\.(webp|png|jpg|svg|mp3|m4a|mp4|woff2?))$/.exec(u.pathname);if(md){e.respondWith((async()=>{const pk=await cut(md[1],e.request.headers.get('range'));if(pk)return pk;if(/^(m4a|mp4|woff2?)$/.test(md[2]))return fetch(e.request);const c=await caches.open(CACHE);const k=u.pathname+u.search;const hit=await c.match(k);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(k,r.clone());return r;})());return;}
  if(e.request.mode==='navigate'||/\.(dc\.html|js|webmanifest|png)$/.test(u.pathname)){e.respondWith((async()=>{const p=await caches.open(PAGES);const key=u.pathname;const hit=await p.match(key);
   if(hit)return hit;
   const net=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&!r.redirected){p.put(u.pathname,r.clone());}return r;}).catch(()=>null);
