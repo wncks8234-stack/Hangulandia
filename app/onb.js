@@ -35,7 +35,7 @@
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
-    + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line}'
+    + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line;text-wrap:pretty}'
     + '#hl-onb .bub .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:6px}'
     + '#hl-onb .bub .h{font-size:13px;color:#A08B7C;font-weight:700;margin-left:auto;text-align:right}'
     + '#hl-onb .pg{display:flex;align-items:center;gap:5px;flex:none}'
@@ -58,7 +58,7 @@
     try {
       var src0 = D.querySelector('[data-tsn] .tsn-ai');
       if (src0 && parseFloat(getComputedStyle(src0).width) > 20) { /* 12/26: 홈 AI가 접혀 있어도(투명) 고른 AI 모습 그대로 */
-        var cp = function (a, b) { var cs = getComputedStyle(a), t = ''; for (var q = 0; q < cs.length; q++) { var n = cs[q]; if (/^(transition|will-change|cursor|pointer-events|position|left|top|right|bottom|inset|margin|z-index)/.test(n)) continue; t += n + ':' + cs.getPropertyValue(n) + ';'; } b.setAttribute('style', t); for (var c = 0; c < a.children.length; c++) cp(a.children[c], b.children[c]); };
+        var cp = function (a, b) { var cs = getComputedStyle(a), t = ''; for (var q = 0; q < cs.length; q++) { var n = cs[q]; if (/^(transition|will-change|cursor|pointer-events|position|left|top|right|bottom|inset|margin|z-index|visibility)/.test(n)) continue; t += n + ':' + cs.getPropertyValue(n) + ';'; } b.setAttribute('style', t); for (var c = 0; c < a.children.length; c++) cp(a.children[c], b.children[c]); };
         var cl = src0.cloneNode(true); cp(src0, cl); cl.removeAttribute('id'); cl.setAttribute('aria-hidden', 'true'); cl.style.position = 'relative'; cl.style.transform = 'scale(1.55)'; cl.style.margin = '0'; cl.style.opacity = '1'; cl.style.inset = 'auto'; cl.style.flex = 'none'; cl.removeAttribute('onclick');
         var w = D.createElement('div'); w.className = 'ai2'; w.appendChild(cl); return w;
       }
@@ -89,7 +89,7 @@
     }, 500);
     return function () { clearTimeout(go); fin(); };
   }
-  function esc(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  
   function rectOf(ov, el) {
     if (!el) return null; var gm = el.closest && el.closest('.gm'), wat = gm && el.matches('.cz-w'); if (gm && el.matches('.plant-sway')) el = el.closest('.pl-btn') || el; /* 그림 둘레 빈 곳은 뺌 */ var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
     if (wat) { /* 게임 홈: 물뿌리개 그림과 이름까지 한 칸으로 */ var a = [r.left, r.top, r.right, r.bottom]; [].forEach.call(el.querySelectorAll(':scope>img'), function (e) { var b = e.getBoundingClientRect(); a = [Math.min(a[0], b.left), Math.min(a[1], b.top), Math.max(a[2], b.right), Math.max(a[3], b.bottom + b.height * .72)]; }); r = { left: a[0], top: a[1], right: a[2], bottom: a[3], width: a[2] - a[0], height: a[3] - a[1] }; }
@@ -104,12 +104,23 @@
     var old = D.getElementById('hl-onb'); if (old) old.remove();
     var ov = D.createElement('div'); ov.id = 'hl-onb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     var pg = '';
-    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글 나라 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
+    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글란디아 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
     ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="f">' + pg + '<div class="h"></div></div></div>';
     D.body.appendChild(ov);
     var hole = ov.querySelector('.hole'), who = ov.querySelector('.who'), bub = ov.querySelector('.bub'), fx = ov.querySelector('.fx');
     ['touchmove', 'wheel'].forEach(function (ev) { ov.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
     var i = -1, busy = false, clean = null, lastC = '', R = null;
+    /* 2026-12-26 사장님 "AI가 2개 나오는 게 어색해": 말하던 AI가 홈의 자기 자리로 날아가 앉고(s.sit), 그 뒤로는 그 자리에서 말함 → 화면에 AI는 늘 하나 */
+    var seat = null, seatEl = function () { return D.querySelector('[data-tsn] .tsn-ai'); };
+    function sitOn() { if (ov.querySelector('.sitcss')) return; var c = D.createElement('style'); c.className = 'sitcss'; c.textContent = '[data-tsn] .tsn-ai{visibility:hidden!important}'; ov.appendChild(c); }
+    function sit(fly) {
+      var t = rectOf(ov, seatEl()), ic = who.querySelector('.ai2>*') || who.firstElementChild; if (!t || !t.width || !ic) return false;
+      if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width }; }
+      var k = t.width / seat.w, dx = t.cx - seat.x - seat.cx * k, dy = t.cy - seat.y - seat.cy * k, to = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
+      who.style.transform = to;
+      if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) who.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (dx * .35 + 26) + 'px,' + (dy * .55) + 'px) scale(' + ((1 + k) / 2) + ')', offset: .55 }, { transform: to }], { duration: 900, easing: 'cubic-bezier(.45,0,.25,1)' });
+      return t;
+    }
     function place() {
       var s = ST[i]; var vw = ov.offsetWidth, vh = ov.offsetHeight; R = rectOf(ov, s.t ? s.t() : null); var pad = 6;
       if (R) { hole.className = 'hole'; hole.style.left = (R.left - pad) + 'px'; hole.style.top = (R.top - pad) + 'px'; hole.style.width = (R.width + pad * 2) + 'px'; hole.style.height = (R.height + pad * 2) + 'px'; var sq = Math.abs(R.width - R.height) < 16 && R.width < 105; hole.style.borderRadius = sq ? '50%' : '22px'; hole.firstChild.style.display = ''; }
@@ -119,13 +130,15 @@
       else if (R.bottom + 16 + h <= bot) top = R.bottom + 16;
       else if (R.top - 16 - h >= top0) top = R.top - 16 - h;
       else top = (vh - R.bottom > R.top) ? Math.min(R.bottom + 16, bot - h) : Math.max(top0, R.top - 16 - h);
+      var st = s.sit && sit(false);
+      if (st) { bub.style.left = Math.round(st.right + 24) + 'px'; bub.style.top = Math.max(56, Math.round(st.cy - 34)) + 'px'; return; }
       top = Math.max(top0, Math.min(top, bot - h));
       who.style.top = top + 'px'; bub.style.top = (top + Math.max(0, 172 - bh - 16)) + 'px';
     }
     function show() {
       var s = ST[i];
       bub.querySelector('.n').textContent = (NAME[s.c] || NAME.ai)[KO ? 0 : 1];
-      bub.querySelector('.x').textContent = KO ? s.k : (s.e || s.k);
+      var av = s.c === 'ai' && s.a ? s.a[aiSk()] : null; bub.querySelector('.x').textContent = KO ? (av ? av[0] : s.k) : String(av ? av[1] : (s.e || s.k)).replace(/([^.!?…»:~])\n/g, '$1 '); /* 스페인어는 문장이 끝날 때만 줄을 바꿈 */
       bub.querySelector('.h').textContent = s.tap ? (KO ? '빛나는 곳을 눌러 봐요' : 'Toca lo que brilla') : (KO ? '화면을 누르면 다음' : 'Toca para seguir');
       bub.className = 'bub' + (s.c === 'ai' ? ' ai-' + aiSk() : '');
       if (s.c === 'ai') { if (lastC !== 'ai') { who.innerHTML = ''; who.appendChild(aiIcon()); } }
@@ -141,14 +154,15 @@
     function go(k) {
       if (k >= ST.length) { fin(false); return; }
       if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
-      busy = true; bub.style.opacity = '0'; who.style.opacity = '0';
-      var s = ST[k];
-      var run = function () { setTimeout(function () { i = k; show(); bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, s.wait || 0); };
+      var s = ST[k], stay = s.sit && lastC === 'ai';
+      busy = true; bub.style.opacity = '0'; if (!stay) who.style.opacity = '0'; if (s.sit) sitOn();
+      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
       if (s.pre) { try { var r = s.pre(); if (r && r.then) { r.then(run, run); return; } } catch (e) {} }
       run();
     }
     function fin(skipped, el) {
       COOL = Date.now() + 3500; if (KEY) try { ls().removeItem(KEY); } catch (e) {}
+      var sc = ov.querySelector('.sitcss'); if (sc) sc.remove();
       if (clean) { try { clean(); } catch (e) {} clean = null; }
       W.removeEventListener('resize', place); ov.style.opacity = '0';
       setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280);
@@ -171,7 +185,7 @@
     go(k0); ov.style.opacity = '1'; try { if (!old && ov.animate && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } catch (e) {} /* 2026-12-26: 어두운 바탕이 한 번에 덮이던 것 */
     return { end: function () { fin(true); } };
   }
-  /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (tools/plant-art/cut.py)
+  /* 심기 장면 3개 (사장님 2026-12-24: 점 · 동그라미 대신 진짜 그림으로). 그림 = media/pl-*.webp (art/plant/cut.py)
      씨앗 = 별이 모여 흙에 쏙 → 씨앗이 잠에서 깸 · 새싹 = 비구름이 비를 뿌려 쏙쏙 자람 · 꽃잎 = 꽃바람에 꽃 낙하산을 탄 씨앗 */
   function plantStage(plant, tint, names, run, done) {
     var KO = ko(), T = [], over = false, run0 = run;
@@ -215,18 +229,18 @@
     var n = names.i.length; names.i.forEach(function (x) { var im = new Image(); im.onload = im.onerror = function () { if (--n <= 0) start(); }; im.src = 'media/pl-' + x + '.webp'; }); setTimeout(start, 2500);
   }
   function lightSeed(plant, done) {
-    var t2 = ['별이 잿빛 들판에 내려와 씨앗이 되었어요.\n함께 키워서 한글 나라를 되살려요!', 'La estrella bajó al campo de ceniza y se hizo semilla. ¡Cuídala y revive Hangulandia!'];
+    var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
       var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
       k.at(150, function () { k.put('soil', 'rise'); });
-      k.at(500, function () { k.say('한글을 아끼고 바르게 쓰는 마음들이 하나둘 모였어요.', 'Se juntaron los corazones que cuidan el hangul.'); });
+      k.at(500, function () { k.say('고운 말들이 하나둘 모였어요.', 'Las palabras bonitas se fueron juntando.'); });
       for (var q = 0; q < 12; q++) (function (q) { var a = q / 12 * 6.283 + .3, w = 16 + (q % 4) * 6, R = Math.max(k.vw, 320) * (.52 + (q % 3) * .08), x0 = Math.cos(a) * R, y0 = Math.sin(a) * R * .8, e = k.img('star', w, cx - w / 2, ty - w / 2, 'opacity:0;');
         k.go(e, [{ opacity: 0, transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0) scale(.4)' }, { opacity: 1, transform: 'translate(' + (x0 * .82 - y0 * .16) + 'px,' + (y0 * .82 + x0 * .1) + 'px) rotate(80deg) scale(1)', offset: .25 }, { opacity: 1, transform: 'translate(' + (x0 * .38 - y0 * .22) + 'px,' + (y0 * .38 + x0 * .2) + 'px) rotate(220deg) scale(1)', offset: .68 }, { opacity: 0, transform: 'translate(0,0) rotate(360deg) scale(.5)' }], 2300, { delay: 700 + q * 95 }); })(q);
       var g = D.createElement('i'); g.style.cssText = 'position:absolute;left:' + (cx - B * 1.3) + 'px;top:' + (ty - B * 1.3) + 'px;width:' + B * 2.6 + 'px;height:' + B * 2.6 + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,160,.75),rgba(255,226,140,0) 66%);opacity:0;z-index:3'; D.getElementById('hl-seed').appendChild(g);
       var st = k.img('star', B, cx - B / 2, ty - B / 2, 'opacity:0;z-index:4;');
       var dy = k.gy - ty - S * .04;
       k.at(2700, function () { k.sfx('swish'); k.go(st, [{ opacity: 0, transform: 'scale(.1) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(8deg)', offset: .6 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], 700, { easing: 'ease-out' }); k.go(g, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }], 800); });
-      k.at(3050, function () { k.say('그 마음들이 하나로 뭉쳐 작은 별이 되었어요.', 'Se unieron en uno solo y nació una pequeña estrella.'); });
+      k.at(3050, function () { k.say('모인 말이 작은 별이 되었어요.', 'Juntas se hicieron una pequeña estrella.'); });
       k.at(5200, function () { var f = [], m = 10; for (var i = 0; i <= m; i++) { var u = i / m, e = u * u * .55 + u * .45; f.push({ opacity: 1, transform: 'translate(' + Math.sin(u * 6.283) * S * .11 * (1 - u * .6) + 'px,' + dy * e + 'px) rotate(' + Math.sin(u * 6.283) * 14 + 'deg) scale(' + (1 - u * .42) + ')' }); } k.go(st, f, 1900, { easing: 'linear' }); k.go(g, f.map(function (x) { return { opacity: .9, transform: x.transform }; }), 1900, { easing: 'linear' }); });
       k.at(7080, function () { k.sfx('land'); st.remove(); k.go(g, [{ opacity: 1, transform: 'translate(0,' + dy + 'px) scale(.6)' }, { opacity: 0, transform: 'translate(0,' + dy + 'px) scale(1.7)' }], 800); k.put('seed1', 'pop');
         for (var i = 0; i < 8; i++) { var a = Math.PI + (i + .5) / 8 * Math.PI, e = k.img('star', 18, cx - 9, k.gy - 18, 'z-index:4;'); k.go(e, [{ opacity: 1, transform: 'scale(.4)' }, { opacity: 1, transform: 'translate(' + Math.cos(a) * S * .34 + 'px,' + Math.sin(a) * S * .3 + 'px) scale(1) rotate(120deg)', offset: .6 }, { opacity: 0, transform: 'translate(' + Math.cos(a) * S * .42 + 'px,' + Math.sin(a) * S * .16 + 'px) scale(.5) rotate(200deg)' }], 900, { easing: 'ease-out' }); } });
@@ -292,7 +306,7 @@
     }, delay || 0);
   }
   /* 아직 열리지 않은 탭: 한 줄 안내만 하고 들어가지 않음 */
-  function toast(t) { var o = D.getElementById('hl-onb-t'); if (o) o.remove(); o = D.createElement('div'); o.id = 'hl-onb-t'; o.setAttribute('role', 'status'); o.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);z-index:2147483003;max-width:86vw;background:#FFFBF3;border:2px solid #8A766B;border-radius:999px;padding:10px 18px;font:700 15px "Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;white-space:nowrap;opacity:0;transition:opacity .25s'; o.textContent = t; D.body.appendChild(o); requestAnimationFrame(function () { o.style.opacity = '1'; }); setTimeout(function () { o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} }, 300); }, 2300); }
+  function toast(t) { var o = D.getElementById('hl-onb-t'); if (o) o.remove(); o = D.createElement('div'); o.id = 'hl-onb-t'; o.setAttribute('role', 'status'); o.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);z-index:2147483003;max-width:86vw;background:#FFFBF3;border:2px solid #8A766B;border-radius:22px;padding:10px 18px;font:700 15px/1.3 "Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;box-sizing:border-box;width:max-content;text-align:center;word-break:keep-all;text-wrap:balance;opacity:0;transition:opacity .25s'; o.textContent = t; D.body.appendChild(o); requestAnimationFrame(function () { o.style.opacity = '1'; }); setTimeout(function () { o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} }, 300); }, 2300); }
   function cafeOpen() { try { var l = W.localStorage; var R = JSON.parse(l.getItem('yoolmi-cafe-rec') || 'null'); if (R && Object.keys(R).some(function (id) { return R[id] && R[id].m && !/[345]$/.test(id); })) return true; var C = JSON.parse(l.getItem('yoolmi-cafe') || 'null'); return !!(C && (C.day || 0) > 0); } catch (e) { return true; } }
   function gate(href) {
     var st = get(), KO = ko(), early = ['seed', 'home', 'story', 'book'].indexOf(st) >= 0;
@@ -306,12 +320,12 @@
   var NB = 0, NBT = 0;
   D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '토순이 안내를 먼저 따라가 봐요' : 'Primero sigue a Tosuni'); } catch (x) {} }, true);
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
-  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
+  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { if (D.getElementById('hl-grow') || D.getElementById('hl-trek')) return true; /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
-  function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story', vil: 'vil|lab', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
+  function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story|ch|pc|write', vil: 'vil|lab', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
   /* 자라면서 열리는 것: 새 온보딩을 마친 사람에게만, 하나씩 한 번 */
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
-  function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; mark(it.id); coach(typeof it.steps === 'function' ? it.steps() : it.steps, { noSkip: true }); return true; } return false; }
+  function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; mark(it.id); coach(typeof it.steps === 'function' ? it.steps() : it.steps, { noSkip: !it.skip, onEnd: it.end }); return true; } return false; }
   W.HLOnb = { pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko };
 })();
