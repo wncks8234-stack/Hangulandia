@@ -3380,7 +3380,7 @@ function dgLight(){return isPaid()&&awayDays()>=3&&comeRate()>=.5;}
 /* 2026-12-27 율미: 앱과 같은 계획. 강의는 천천히 사흘 · 골고루 이틀 · 먼저 하루에 한 조각(15분). 앱이 아직 앞 챕터를 연습 중이면 다음 강은 기다림. 날이 모자라면 더 자주, 더 많이 */
 function lecPlan(){var L=contLesson(),lv=curLevel(),R=dgRemain(lv),td=isoN(todayISO()),g=plan().goal,d=g?dgDays(g):40,rn=null;
   try{rn=JSON.parse((appSt()||{})['yoolmi-rnd-'+lv]||'null');}catch(e){}
-  var days=Math.max(1,Math.round(d*comeRate())),n=Math.max(1,Math.ceil(R.v/15)),st=Math.max(1,Math.min([3,2,1][mSt()],Math.floor(days/n))),v=Math.min(60,15*Math.ceil(n/days));
+  var days=Math.max(1,Math.round(d*comeRate())),n=Math.max(1,Math.ceil(R.v/15)),st=Math.max(1,Math.min([3,2,1][mSt()],Math.floor(days/n))),v=15;/* 하루 최대 강의 한 조각(앱 dayFit과 같음, 12/27 사장님) */
   var last=(S.days||[]).reduce(function(a,x){var k=x.s>0?isoN(x.d):0;return k<td&&k>a?k:a;},0),today=daySec(todayISO())>0;
   var wait=!!(L&&rn&&rn.n&&L.level===lv&&L.no>rn.n&&!(L.seconds>0)&&td-rn.s<=14);
   return {v:v,st:st,due:R.v>0&&(today||(!last||td-last>=st)&&!wait)};}
