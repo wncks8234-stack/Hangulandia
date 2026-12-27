@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..','..','..'
 const h=fs.readFileSync(path.join(R,'.build/out/Cafe.dc.html'),'utf8');
 const cut=(a,b)=>{const i=h.indexOf(a);return h.slice(i,h.indexOf(b,i))};
 global.window={__QB:JSON.parse(cut('window.__QB=',';\n').slice(12))};
-const Q3=new Function('window',cut('const Q3=','function makeQ(m)')+';return Q3')(window);
+const Q3=new Function('window',cut('const Q3=','function makeQ(')+';return Q3')(window);
 const bad=[],cnt={},ex={};
 for(const p of ['juE','juH','ckE','ckH','caE','caH'])for(const x of window.__QB[p])for(const s of ['pick','err','order'])for(let n=0;n<12;n++){
  const k=p.slice(0,2),o=Q3.make(k,x,s),id=p+'/'+s+'/'+x[0];
