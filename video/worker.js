@@ -25,6 +25,17 @@ const no = (s, m) => new Response(m, { status: s, headers: { 'content-type': 'te
 async function file(env, ctx, req, key, pub) {
   const ext = key.split('.').pop().toLowerCase();
   if (!TYPES[ext]) return no(404, 'not found');
+  /* 2026-12-27: 화질마다 파일 하나(v.ts). 재생기가 필요한 10초만 잘라 달라고 해요(Range) */
+  if (ext === 'ts') {
+    const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || ''), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : 0;
+    if (m && m[2] && b < a) return no(416, 'range');
+    let o; try { o = await env.BUCKET.get(key, m ? { range: b ? { offset: a, length: b - a + 1 } : { offset: a } } : {}); } catch (e) { return no(416, 'range'); }
+    if (!o) return no(404, 'not found');
+    const end = m ? Math.min(b || o.size - 1, o.size - 1) : o.size - 1;
+    const h = { 'content-type': TYPES.ts, 'accept-ranges': 'bytes', 'content-length': String(end - a + 1), 'cache-control': 'private, max-age=14400', 'x-content-type-options': 'nosniff' };
+    if (m) h['content-range'] = `bytes ${a}-${end}/${o.size}`;
+    return new Response(req.method === 'HEAD' ? null : o.body, { status: m ? 206 : 200, headers: h });
+  }
   const ck = new Request('https://cache.local/' + key), cache = caches.default;
   let hit = await cache.match(ck);
   if (!hit) {

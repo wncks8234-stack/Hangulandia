@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""강의 원본 → 화질별 조각. python3 encode.py <원본.mp4> <강의 id, 예: lh-1> [--es 자막.vtt] [--ko 자막.vtt]
+"""강의 원본 → 화질별 조각. python3 encode.py <원본.mp4> <강의 id, 예: lh-1>  (여러 편이면 먼저 하나로 이어 붙이기) [--es 자막.vtt] [--ko 자막.vtt]
 out/<영상 이름>/ 폴더가 생겨요. 이 폴더를 그대로 R2에 올려요. 이름 뒤 글자는 매번 달라요."""
 import argparse, json, pathlib, secrets, shutil, subprocess as sp
-Q = [(360, 24, '500k', '64k'), (480, 23, '900k', '96k'), (720, 22, '1800k', '128k')]
+Q = [(360, 24, '500k', '64k'), (480, 23, '900k', '96k'), (720, 22, '1800k', '128k'), (1080, 22, '3200k', '128k')]
 a = argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('lesson'); a.add_argument('--es'); a.add_argument('--ko'); a.add_argument('--out', default='out'); a = a.parse_args()
 pr = json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height:format=duration', '-of', 'json', a.src]))
 vs = next(s for s in pr['streams'] if s['codec_type'] == 'video'); dur = float(pr['format']['duration'])
@@ -13,9 +13,9 @@ n = len(qs); fc = f'[0:v]fps=30,split={n}' + ''.join(f'[s{i}]' for i in range(n)
 c = ['ffmpeg', '-v', 'error', '-y', '-i', a.src, '-filter_complex', fc]
 for i, (h, crf, mr, ab) in enumerate(qs):
     c += ['-map', f'[v{i}]', '-map', '0:a:0', f'-crf:v:{i}', str(crf), f'-maxrate:v:{i}', mr, f'-bufsize:v:{i}', str(int(mr[:-1]) * 2) + 'k', f'-b:a:{i}', ab]
-c += ['-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-g', '60', '-keyint_min', '60', '-sc_threshold', '0', '-c:a', 'aac', '-ac', '2', '-ar', '48000',
-      '-f', 'hls', '-hls_time', '10', '-hls_playlist_type', 'vod', '-hls_flags', 'independent_segments', '-master_pl_name', 'master.m3u8',
-      '-var_stream_map', ' '.join(f'v:{i},a:{i},name:q{q[0]}' for i, q in enumerate(qs)), '-hls_segment_filename', str(d / '%v/s%04d.ts'), str(d / '%v/i.m3u8')]
+c += ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-g', '60', '-keyint_min', '60', '-sc_threshold', '0', '-c:a', 'aac', '-ac', '2', '-ar', '48000',
+      '-f', 'hls', '-hls_time', '10', '-hls_playlist_type', 'vod', '-hls_flags', 'independent_segments+single_file', '-master_pl_name', 'master.m3u8',
+      '-var_stream_map', ' '.join(f'v:{i},a:{i},name:q{q[0]}' for i, q in enumerate(qs)), '-hls_segment_filename', str(d / '%v/v.ts'), str(d / '%v/i.m3u8')]
 sp.check_call(c)
 sp.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', str(min(3, dur / 4)), '-i', a.src, '-frames:v', '1', '-vf', 'scale=-2:480', '-q:v', '4', str(d / 'poster.jpg')])
 subs = []
