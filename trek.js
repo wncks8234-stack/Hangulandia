@@ -1,5 +1,5 @@
 /* 한글란디아 탐험 (맵에서 열림, 2026-12-27 사장님 확정). 조각 하나를 보면 이야기 하나가 열린다.
-   HLTrek.open(id, { ko, next, onDone, onClose })   id = '1-1' … '4-3' (씨앗)   HLTrek.BK = 비법책 → 이야기 번호
+   HLTrek.open(id, { ko, next, onDone, gift, book, onClose })   id = '1-1' … '4-3' (씨앗)   HLTrek.BK = 비법책 → 이야기 번호
    시나리오: Docs "맵 이야기 시나리오". 이 파일은 무대(그림 · 말풍선 · 손동작)와 씨앗 이야기 12개.
    규칙: 점수 · X · "틀렸어요" 없음. 두 번 안 맞으면 맞는 조각이 흔들려 알려 준다. 한국어 소리는 녹음(hlVo)만, 없으면 발음 표기만. */
 (() => {
@@ -155,6 +155,8 @@
       await SEED[id](S);
       S.hush(); if (o.onDone) o.onDone(id);
       const nx = o.next && o.next();
+      const g = o.gift && W.HLShelf && o.gift(id); // 처음 마쳤을 때만 비법책을 받음
+      if (g) { const r = await W.HLShelf.gift({ ko, c: g.c, names: g.names, bg: 's-r' + sky, next: !!nx }); close(); if (r === 'next') setTimeout(() => open(nx, o), 560); else if (r === 'open') setTimeout(() => o.book(id), 560); return; }
       const i = await S.choose((nx ? [{ t: T('다음 이야기', 'Siguiente') }] : []).concat([{ t: T('맵으로', 'Al mapa'), cls: nx ? 't' : '' }]));
       close(); if (nx && i === 0) setTimeout(() => open(nx, o), 560);
     })();
