@@ -14,14 +14,14 @@ with sync_playwright() as p:
     MS=os.environ.get('MENU','ju1,ck1,ca2').split(',')
     pg.goto(f'http://127.0.0.1:{PORT}/Cafe.dc.html?dbg');pg.wait_for_timeout(400)
     own={f'{k}:{t}':0 for k in ['room','table','chair','plant','lamp','rug','wall','door','win','kw','tp','cp','cloth'] for t in ['wood','berry']}
-    pg.evaluate("([l,own])=>{localStorage.clear();localStorage.setItem('yoolmi-lang',l);localStorage.setItem('yoolmi-level',JSON.stringify({level:2}));localStorage.setItem('yoolmi-cafe-ori','v');localStorage.setItem('yoolmi-cafe-onb',JSON.stringify({st:'done'}));localStorage.setItem('hl-cafe-tour1','1');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:20},ck1:{l:10,m:1,s:20},ca1:{l:10,m:1,s:20},ca2:{l:10,m:1,s:20}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:900,exp:1,tables:[1,1,1],sel:MSEL,day:5,own}))}".replace("MSEL",json.dumps(MS)),[LANG,own])
+    pg.evaluate("([l,own])=>{localStorage.clear();localStorage.setItem('yoolmi-lang',l);localStorage.setItem('yoolmi-level',JSON.stringify({level:"+os.environ.get('LV','2')+"}));localStorage.setItem('yoolmi-cafe-ori','v');localStorage.setItem('yoolmi-cafe-onb',JSON.stringify({st:'done'}));localStorage.setItem('hl-cafe-tour1','1');localStorage.setItem('yoolmi-cafe-rec',JSON.stringify({ju1:{l:10,m:1,s:20},ck1:{l:10,m:1,s:20},ca1:{l:10,m:1,s:20},ca2:{l:10,m:1,s:20}}));localStorage.setItem('yoolmi-cafe',JSON.stringify({coins:900,exp:1,tables:[1,1,1],sel:MSEL,day:5,own}))}".replace("MSEL",json.dumps(MS)),[LANG,own])
     pg.reload();pg.wait_for_timeout(6500)
     pg.evaluate("()=>document.querySelector('.dock [data-a=shop]').click()");pg.wait_for_timeout(500)
     pg.evaluate("()=>document.querySelector('.sheet.on .tab[data-t=도감]').click()");pg.wait_for_timeout(900);pg.screenshot(path=f'{OUT}/{tag}-dogam.png');print('도감',pg.evaluate(CUT),pg.evaluate("()=>document.querySelector('.dgw').innerText.replace(/\\s+/g,' ').slice(0,260)"))
     pg.evaluate("()=>document.querySelector('.dgr[data-r=bunsik] .dgt').click()");pg.wait_for_timeout(700);pg.screenshot(path=f'{OUT}/{tag}-dogam3.png');pg.evaluate("()=>document.querySelector('.dgi.no').click()");pg.wait_for_timeout(500);pg.screenshot(path=f'{OUT}/{tag}-dogam2.png');pg.evaluate("()=>document.querySelector('.gov .gp').click()")
     pg.evaluate("()=>document.querySelector('.sheet.on .x').click()");pg.wait_for_timeout(400)
     combos=[(m,s) for m in ['ju1','ck1','ca2'] for s in ['pick','err','order']]
-    pg.evaluate("()=>{window.__spForce=['ym'];window.__q3s=['pick','err','order','pick','err','order']}")
+    pg.evaluate("()=>{window.__spForce=['"+os.environ.get('SP','ym')+"'];window.__q3s=['pick','err','order','pick','err','order']}")
     pg.evaluate("()=>document.querySelector('.dock [data-a=menu]').click()");pg.wait_for_timeout(700)
     pg.evaluate("()=>{const b=[...document.querySelectorAll('.sheet.on button')].find(b=>/가게 문 열기|Abrir/.test(b.innerText));b.click()}")
     n=0;done=0;wrongQ=[]
