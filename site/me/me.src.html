@@ -2155,7 +2155,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .hgn{display:flex;align-items:baseline;gap:8px}.hgn b{font-size:19px;min-width:0;overflow-wrap:anywhere}.hgn small{font-size:13.5px;font-weight:600;color:#5F7D4E;white-space:nowrap}.hgn .hgok{margin-left:auto}.hgr{margin-top:6px}
 
 #rain{position:fixed;inset:0;z-index:99990;background:#8FD0FA}#rain iframe{width:100%;height:100%;border:0;display:block}.rainon,.rainon body{overflow:hidden}
-/* 2026-12-27 21:02 율미: '내 앱 정원'과 디자인이 겹침(들판 · 새싹) → 이름 그대로 비가 주인공: 하늘색 · 구름 · 한글 빗방울 */
+/* 2026-12-27 21:02 율미: '내 앱 정원'과 디자인이 겹침(들판 · 새싹) → 이름 그대로 비가 주인공: 하늘색 · 한글 빗방울(21:05 구름 뺌) */
 .srn{position:relative;display:block;flex:none;height:158px;margin:auto 0 14px;overflow:hidden;border-radius:18px;color:#21405A;text-decoration:none;background:linear-gradient(180deg,#B9DBF3,#DCEEFA 62%,#EEF7FD);transition:filter .2s}.srn:hover{filter:brightness(1.03)}
 .srn+.ft{margin-top:0!important}
 .srt{position:absolute;left:16px;top:16px;bottom:14px;z-index:2;display:flex;flex-direction:column}.srt small{font-size:13px;font-weight:700;color:#3A5F7D}.srt b{font-size:25px;line-height:1.2;font-weight:400;max-width:118px}.srt span{margin-top:auto;font-size:14px;font-weight:700;color:#21405A}
@@ -2163,8 +2163,7 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 .srw i{position:absolute;top:0;width:44px;height:54px;display:grid;place-items:center;padding-top:13px;box-sizing:border-box;font:400 21px/1 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 54'%3E%3Cpath d='M22 2C27 13 40 22 40 35a18 17 0 0 1-36 0C4 22 17 13 22 2z' fill='%23418FC9'/%3E%3Cpath d='M10 36c0 5 3 8 7 9' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat;animation:srf 6s linear infinite}
 .srw i:nth-child(1){left:52%;animation-delay:-1s}.srw i:nth-child(2){left:76%;animation-delay:-3s}.srw i:nth-child(3){left:60%;animation-delay:-5s}
 @keyframes srf{0%{transform:translateY(-12px) scale(.6);opacity:0}12%{opacity:1;transform:translateY(8px)}80%{opacity:1}92%,100%{transform:translateY(132px);opacity:0}}
-.src{position:absolute;right:-12px;top:-20px;width:136px;height:60px;z-index:1;transform:scaleY(-1)}.src path{fill:#fff}
-@media (max-height:720px){.srn{height:112px;margin-bottom:10px}.srt{top:12px;bottom:11px}.srt b{font-size:19px;line-height:1.12;max-width:104px}.src{top:-28px;width:118px}.srw i{width:36px;height:44px;font-size:17px;padding-top:11px}@keyframes srf{0%{transform:translateY(-12px) scale(.6);opacity:0}12%{opacity:1;transform:translateY(4px)}78%{opacity:1}92%,100%{transform:translateY(88px);opacity:0}}}
+@media (max-height:720px){.srn{height:112px;margin-bottom:10px}.srt{top:12px;bottom:11px}.srt b{font-size:19px;line-height:1.12;max-width:104px}.srw i{width:36px;height:44px;font-size:17px;padding-top:11px}@keyframes srf{0%{transform:translateY(-12px) scale(.6);opacity:0}12%{opacity:1;transform:translateY(4px)}78%{opacity:1}92%,100%{transform:translateY(88px);opacity:0}}}
 @media (prefers-reduced-motion:reduce){.srw i{animation:none;transform:translateY(74px)}.srw i:nth-child(2){transform:translateY(44px)}.srw i:nth-child(3){display:none}}
 .srn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hgr{display:flex;justify-content:space-between;align-items:center;gap:10px}.hgr>span:first-child{font-size:14px;color:var(--sub);line-height:1.45;word-break:keep-all;text-wrap:pretty}
@@ -3909,7 +3908,7 @@ var RAIN_ON=true;/* 2026-12-27 18:53 율미: 왼쪽 메뉴 아래에 항상 있�
 function sideLine(){var b=RN.b;if(b&&b.state==='ok'){if(b.me&&b.players>=4)return lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana');if(b.best)return lc('내 최고 '+b.best+'점','Mi récord: '+b.best);}return lc('단어를 쳐서 막아요','Escribe y detenlas');}
 function sideRain(){if(!RAIN_ON||!mine().length)return '';
   if(!RN.ld){RN.ld=1;rainBoard().then(function(){var e=document.getElementById('hrnl');if(e)e.textContent=sideLine();}).catch(function(){});}
-  return '<a class="srn" id="hrn" href="#/rain"><span class="srw" aria-hidden="true" lang="ko"><i>꽃</i><i>별</i><i>물</i></span><svg class="src" viewBox="0 0 142 62" aria-hidden="true"><path d="M20 50a17 17 0 0 1 2-34 25 25 0 0 1 45-9 21 21 0 0 1 34 4 20 20 0 0 1 24 39z"/></svg>'+
+  return '<a class="srn" id="hrn" href="#/rain"><span class="srw" aria-hidden="true" lang="ko"><i>꽃</i><i>별</i><i>물</i></span>'+
     '<span class="srt"><small>'+lc('챌린지 게임','Juego reto')+'</small><b class="hand">'+lc('단어 비','Lluvia de palabras')+'</b><span id="hrnl">'+esc(sideLine())+'</span></span></a>';}
 function rainBoard(){return rpc('rain_board').then(function(b){RN.b=b;return b;});}
 function rainOpen(){if(!RAIN_ON||document.getElementById('rain')||!mine().length)return;
