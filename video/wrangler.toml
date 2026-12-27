@@ -1,0 +1,9 @@
+name = "yoolmi-video"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+[vars]
+SB_URL = "https://ycjnjjcmnxwsgclllzch.supabase.co"
+SB_KEY = "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM"
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "yoolmi-lessons"

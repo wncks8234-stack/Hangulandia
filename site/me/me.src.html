@@ -5006,7 +5006,7 @@ function adpPreview(at){var box=document.getElementById('adpv');if(!box)return;v
   if(ADP.pl&&box.querySelector('iframe')){play();return;}
   rpc('web_play_v2',{p_lesson:ADP.id,p_device:devId()}).then(function(r){if(!r||!r.ok){box.innerHTML='<p class="sm">영상을 열 수 없어요 ('+esc(r&&r.why||'')+')</p>';return;}
     box.innerHTML='<div class="player"></div>';var f=document.createElement('iframe');f.src=r.url;f.allow='autoplay;encrypted-media;fullscreen';box.firstChild.appendChild(f);
-    var go=function(){ADP.pl=new window.playerjs.Player(f);ADP.pl.on('ready',play);};if(window.playerjs)go();else{var sc=document.createElement('script');sc.src='https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js';sc.onload=go;document.head.appendChild(sc);}});}
+    var go=function(){ADP.pl=new window.playerjs.Player(f);ADP.pl.on('ready',play);};if(window.playerjs)go();else{var sc=document.createElement('script');sc.src=pjsSrc(r.url);sc.onload=go;document.head.appendChild(sc);}});}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-adpl],[data-adpa],[data-adpb],[data-adps],[data-adpd],[data-adpp],[data-adpq]');if(!t)return;
   if(t.dataset.adpl){ADP.id=t.dataset.adpl;ADP.rows=null;ADP.msg='';ADP.pl=null;route();return;}
   if(t.dataset.adpp!==undefined){adpPreview(null);return;}
@@ -5018,32 +5018,37 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   else if(t.dataset.adps!==undefined){adpSave();return;}
   ADP.rows=R;ADP.msg='';route();});
 
+/* 재생 코드 주소: 우리 영상 문지기(video/worker.js)면 거기 것, Bunny면 Bunny 것 */
+function pjsSrc(u){try{var x=new URL(u);if(!/(^|\.)mediadelivery\.net$/.test(x.hostname))return x.origin+'/_lib/player.min.js';}catch(e){}return 'https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js';}
+function plUrl(u){return /mediadelivery\.net/.test(u)?u:u+(u.indexOf('?')<0?'?':'&')+'l='+lang;}
 function mountPlayer(L){
   var box=document.getElementById('player');if(!box)return;
   rpc('web_play_v2',{p_lesson:L.id,p_device:devId()}).then(function(r){
     if(r&&r.why==='setup'){logErr('play setup '+L.id);box.innerHTML='<div class="msg">'+(lang==='ko'?'지금 영상을 열 수 없어요. 율미에게 자동으로 알렸어요. 잠시 뒤 다시 와 주세요.':'Ahora no podemos abrir el video. Ya avisamos a Yoolmi. Vuelve en un rato.')+' <button class="lk" data-act="plretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></div>';return;}
     if(!r||!r.ok){box.innerHTML=cover(L,true)+'<div class="msg">'+(r&&r.why==='locked'?'':img('tosuni-music','','pm'))+esc(r&&r.why==='locked'?t('lockedMsg',{l:lvName(L.level)}):t('playSoon'))+'</div>';return;}
     var f=document.createElement('iframe');
-    f.src=r.url;f.allow='accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen';f.allowFullscreen=true;f.title=title(L);
+    f.src=plUrl(r.url);f.allow='accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen';f.allowFullscreen=true;f.title=title(L);
     box.innerHTML='';box.appendChild(f);
     hookProgress(f,L);
   }).catch(function(){box.innerHTML='<div class="msg msgerr">'+t('netErr')+' <button class="lk" data-act="plretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></div>';});
 }
+/* 영상 표가 끝나거나 오래 끊겼을 때: 새 표를 받아 보던 곳부터 다시 */
+window.addEventListener('message',function(e){var f=document.querySelector('#player iframe'),d;if(!f||e.source!==f.contentWindow)return;try{d=JSON.parse(e.data);}catch(x){return;}if(!d||d.context!=='yoolmi-video'||d.event!=='reopen'||!curPlay)return;var L=S.lessons.filter(function(x){return x.id===curPlay.id;})[0];if(L){if(d.seconds>0)L.seconds=Math.floor(d.seconds);curPl=null;mountPlayer(L);}});
 function hookProgress(f,L){
   curPlay={id:L.id};
   function go(){
     if(!window.playerjs)return;
     var pl=new window.playerjs.Player(f),dur=L.duration||0;
-    pl.on('ready',function(){curPl=pl;
+    pl.on('ready',function(){if(!f.isConnected)return;curPl=pl;
       if(SEG&&SEG.id===L.id){try{pl.setCurrentTime(SEG.at);pl.play();}catch(e){}}else if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
       pl.getDuration&&pl.getDuration(function(d){dur=d;});
-      pl.on('timeupdate',function(d){var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
+      pl.on('timeupdate',function(d){if(!f.isConnected)return;var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
       pl.on('play',function(){raiVid('play',L);});
-      pl.on('pause',function(){raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);});});
+      pl.on('pause',function(){if(!f.isConnected)return;raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);});});
       pl.on('ended',function(){raiVid('ended',L);push(L,dur,dur);try{showNext(L);}catch(x){}});
     });
   }
-  if(window.playerjs)go();else{var s=document.createElement('script');s.src='https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js';s.onload=go;document.head.appendChild(s);}
+  if(window.playerjs)go();else{var s=document.createElement('script');s.src=pjsSrc(f.src);s.onload=go;document.head.appendChild(s);}
 }
 function push(L,s,d){
   if(s===lastSaved)return;saveT=Date.now();lastSaved=s;
