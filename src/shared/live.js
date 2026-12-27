@@ -62,5 +62,8 @@
     if (W.ResizeObserver) new ResizeObserver(() => fit(b)).observe(box); else W.addEventListener('resize', () => fit(b));
   }
   function enter(st) { st.querySelectorAll('.lv').forEach((b) => { if (b.querySelector('.cs') && b.parentNode.style.visibility !== 'hidden') { b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); setTimeout(() => b.classList.remove('in'), 4700); } }); }
-  W.HLLive = { add: add, enter: enter };
+  /* 2026-12-27: 탐험이 화면을 덮는 동안 뒤의 맵 움직임을 쉬게 함(느린 폰에서 끊기던 것). cover(true) · cover(false)
+     배경 전체를 캔버스로 바꿔 보니 화면 처리 장치가 없는 시험에서는 더 느렸음(4배 느리게: 54 → 36장/초) → 지금 방식 유지 */
+  function cover(on) { if (!D.getElementById('lv-cov')) { const s = D.createElement('style'); s.id = 'lv-cov'; s.textContent = '.lv-cov #jr-stg,.lv-cov #jr-stg *,.lv-cov #jr-ui *{animation-play-state:paused!important}.lv-cov #jr-stg .lv{display:none}'; D.head.appendChild(s); } D.documentElement.classList.toggle('lv-cov', !!on); }
+  W.HLLive = { add: add, enter: enter, cover: cover };
 })();

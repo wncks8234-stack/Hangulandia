@@ -150,12 +150,12 @@
       choose(list) { return new Promise((r) => { const c = D.createElement('div'); c.className = 'ch'; list.forEach((x, i) => { const b = D.createElement('button'); b.type = 'button'; b.className = x.cls || ''; b.innerHTML = (x.img ? `<img src="${x.img}" alt="">` : '') + x.t; b.onclick = (e) => { e.stopPropagation(); c.remove(); r(i); }; c.appendChild(b); }); st.appendChild(c); }); },
       vo, sfx, A,
     };
-    const close = () => { if (over) return; over = true; try { W.hlVo.stop(); } catch (e) {} W.__hlBack = back; W.removeEventListener('resize', size); D.removeEventListener('keydown', key, true); box.classList.remove('on'); box.style.pointerEvents = 'none'; setTimeout(() => box.remove(), 520); if (o.onClose) o.onClose(); };
+    const close = () => { if (over) return; over = true; try { W.hlVo.stop(); } catch (e) {} W.__hlBack = back; W.removeEventListener('resize', size); D.removeEventListener('keydown', key, true); if (W.HLLive) W.HLLive.cover(false); box.classList.remove('on'); box.style.pointerEvents = 'none'; setTimeout(() => box.remove(), 520); if (o.onClose) o.onClose(); };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     D.addEventListener('keydown', key, true); W.addEventListener('resize', size); W.__hlBack = () => { close(); return true; };
     $('.cx').onclick = (e) => { e.stopPropagation(); close(); };
     D.body.appendChild(box); if (W.HLLive) { W.HLLive.add($('.bg .b'), 's-b' + sky); W.HLLive.add($('.bg .r'), 's-r' + sky); } size(); heal0([0, 0, .42, .72][no]);
-    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on'))); setTimeout(() => { if (!over && W.HLLive) W.HLLive.cover(true); }, 700);
     (async () => {
       await Promise.all([S.wait(500), Promise.race([Promise.all(['tos'].concat((String(SEED[id]).match(/act: '\w+'/g) || []).map((x) => x.slice(6, -1))).map(W.HLAct.load)), S.wait(4000)])]); /* 나오는 친구 그림을 먼저 받아 두고 시작 */
       await SEED[id](S);
