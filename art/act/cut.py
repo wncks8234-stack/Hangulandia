@@ -9,7 +9,7 @@ SPLIT = {'tos': 3}  # 이 줄부터는 둘째 그림(act-tos-2.webp)으로 나�
 DIR = sys.argv[1] + '/'; OUT = 'assets/media/'
 # 이름: [(파일, 좌우 뒤집기, 쓸 칸들, 발을 바닥에 붙일지)], 첫 장의 크기가 기준. 걷기는 오른쪽으로 걷게 뒤집음
 SRC = {
-  'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0), ('act-toto-climb', 0, range(8), 1), ('act-toto-horn', 0, range(8), 1), ('act-toto-turnb', 0, range(8), 1)],
+  'tos': [('act-toto-talk-2', 0, range(8), 1), ('act-toto-walk-1', 0, range(8), 1), ('act-toto-act-3', 0, range(8), 0), ('act-toto-climb', 0, range(8), 1), ('act-toto-horn', 0, range(8), 1), ('act-toto-turnb', 0, range(8), 1), ('act-toto-winter', 0, range(8), 1)],
   # 새싹 1화 사슴 (12/27 15:43 사장님: "1화 만들어 보고 그 그림체를 기준으로"). 원본은 art/act/src
   'deer': [('act-deer-talk', 0, range(8), 1), ('act-deer-walk', 1, range(8), 1), ('act-deer-climb', 0, range(8), 1), ('act-deer-turnb', 0, range(8), 1)],
   # 새싹 · 꽃잎 나머지 친구 (12/27 16:19). 그 화를 만들 때 이름을 적어 자르고 act.js 의 P에 자세를 적음. 미리 앱에 넣지 않음(한 명에 0.3~0.6MB)
@@ -101,6 +101,9 @@ for name, L in SRC.items():
             M = np.float32([[sc, 0, P - (P + dx) * sc], [0, sc, 2*P - (2*P - dy) * sc]]); c = cv2.warpAffine(np.dstack([c[..., :3] * (c[..., 3:4] / 255.), c[..., 3]]).astype('float32'), M, (2*P, 2*P + 60), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
             al = np.clip(c[..., 3:4], 0, 255); c = np.dstack([np.clip(c[..., :3] / np.maximum(al / 255., .02), 0, 255), al]).astype('uint8'); fr.append(c)
 
+    if name == 'bear' and len(fr) > 24:  # 서 있는 네 칸의 발을 붕대 감은 발로(곰이 일어서는 것은 5-3에서 붕대를 감은 다음뿐)
+        x0, y0, x1, y1 = bbox(fr[24]); cut = int(y1 - (y1 - y0) * .125)
+        for i in range(4): fr[i] = fr[i].copy(); fr[i][cut:] = fr[24][cut:]
     WK = {'fox': (8, 29), 'el': (10, 9), 'hen': (8, 21)}.get(name)  # (걷기 첫 칸, 다 돌아선 칸): 머리 자리를 맞춰 첫걸음에 튀지 않게
     if WK and len(fr) > max(WK):
         t = fr[WK[1]]; v = match(t, head(t), fr[WK[0]], [1.0]); print(name, '걷기 옮김', v)
