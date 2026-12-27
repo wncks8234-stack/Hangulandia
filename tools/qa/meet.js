@@ -5,9 +5,9 @@ const eq = (t, a, b) => { const ok = JSON.stringify(a) === JSON.stringify(b); if
 function app(init) {
   const m = new Map(Object.entries(init || {}));
   const LS = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i], get length() { return m.size; } };
-  const w = { localStorage: LS, __hlD: () => new Date(day * 864e5 + 36e5) }; w.window = w;
+  const w = { localStorage: LS, __apMax: () => 2, __hlD: () => new Date(day * 864e5 + 36e5) }; w.window = w;
   const c = vm.createContext({ window: w, document: { addEventListener() {}, dispatchEvent() {} }, Date, Math, JSON, Object, Array, String, setTimeout });
-  vm.runInContext(fs.readFileSync(R + '/.build/out/data-recall.js', 'utf8'), c); const load = () => vm.runInContext(fs.readFileSync(R + '/src/shared/recall.js', 'utf8'), c); load();
+  vm.runInContext(fs.readFileSync(R + '/src/shared/lap.js', 'utf8'), c); vm.runInContext(fs.readFileSync(R + '/.build/out/data-recall.js', 'utf8'), c); const load = () => vm.runInContext(fs.readFileSync(R + '/src/shared/recall.js', 'utf8'), c); load();
   const J = (k) => JSON.parse(LS.getItem(k) || 'null'), H = () => w.HLRecall;
   const read = (...b) => { b.forEach((k) => LS.setItem('yoolmi-book-' + k, '1')); H().ready(); };
   const mt = (k, p) => { const M = J('yoolmi-mt') || {}; M[k] = Object.assign(M[k] || {}, p); LS.setItem('yoolmi-mt', JSON.stringify(M)); };

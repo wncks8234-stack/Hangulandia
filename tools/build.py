@@ -24,13 +24,13 @@ ASSETS = os.path.join(ROOT, 'assets')
 OUT = os.path.join(ROOT, '.build', 'out')
 
 # 화면마다 읽는 스크립트(순서대로). support.js(화면 엔진)는 언제나 마지막
-COMMON = ['motion', 'data-voice', 'voice', 'common', 'tour', 'onb']
+COMMON = ['lap', 'motion', 'data-voice', 'voice', 'common', 'tour', 'onb']
 SCREENS = {
-    'Main': ['vgrp', 'water', 'grow', 'recall', 'keyboard', 'data-words'],
+    'Main': ['vgrp', 'water', 'grow', 'recall', 'replant', 'keyboard', 'data-words'],
     'Mapa': ['film', 'act', 'trek', 'shelf', 'live', 'recall'],
     'Quiz': ['vgrp', 'farm', 'keyboard', 'data-words', 'data-questions'],
     'Carta': ['keyboard'],
-    'Nivel': [],
+    'Nivel': ['replant'],
 }
 # 여러 화면이 함께 읽는 자료: 파일 이름 → (전역 이름, 자료)
 DATA_FILES = {

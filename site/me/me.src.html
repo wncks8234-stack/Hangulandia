@@ -3772,7 +3772,8 @@ function DEMO_APPST(){var l=(location.search.match(/[?&]lv=(LH|SS|GE)/)||[])[1]|
 function gardenState(){var st=appSt();if(!st)return null;var cls=plantCls(st),NW=cls==='LH'?4:8,g=function(k){return st[k]==null?null:String(st[k]);};
   /* 앱 첫 안내를 마치면 식물이 이미 심겨 있어요(숙제 기록이 없어도) */
   var used=Object.keys(st).some(function(k){return k==='yoolmi-level'||k==='yoolmi-onb'||k==='yoolmi-app-onb'||k.indexOf('yoolmi-hw-'+cls)===0||k.indexOf('yoolmi-qwater-'+cls)===0||k==='yoolmi-plant-nick-'+cls;});
-  var q=0,wc=0,need=0;if(g('yoolmi-grad-'+cls)==='1'){q=NW;wc=NW;}else{while(q<NW&&g('yoolmi-hw-'+cls+'-w'+(q+1))==='1')q++;for(var i=1;i<=q;i++){if(g('yoolmi-qwater-'+cls+'-w'+i)==='1')wc++;else if(!need)need=i;}}
+  var lap='';try{lap=(JSON.parse(g('yoolmi-lap')||'{}')||{}).on||'';}catch(e){}/* 앱에서 다시 심은 레벨은 새로 키우는 모습 그대로 */
+  var q=0,wc=0,need=0;if(g('yoolmi-grad-'+cls)==='1'&&lap!==cls){q=NW;wc=NW;}else{while(q<NW&&g('yoolmi-hw-'+cls+'-w'+(q+1))==='1')q++;for(var i=1;i<=q;i++){if(g('yoolmi-qwater-'+cls+'-w'+i)==='1')wc++;else if(!need)need=i;}}
   var P=PLANTS[cls]||PLANTS.LH,mx=P.length-1,idx=Math.max(0,Math.min(mx,Math.ceil(wc*mx/NW)));
   return {cls:cls,NW:NW,q:q,wc:wc,need:need,idx:idx,mx:mx,P:P,used:used,nick:g('yoolmi-plant-nick-'+cls)||''};}
 function kRo(w){var c=w.charCodeAt(w.length-1)-0xAC00;if(c<0||c>11171)return w+'로';var j=c%28;return w+(j===0||j===8?'로':'으로');}
