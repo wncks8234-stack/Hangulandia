@@ -3812,7 +3812,7 @@ function homeMis(){var a=myAI(),g=(typeof tuneGlow==='function'&&typeof TUNE!=='
 /* 2026-12-24 율미: 홈 = AI(오늘 할 일 3개) + 내 앱 정원(앱 식물 그대로) */
 var APPST={ld:0,d:null},PLANTS={"LH":[["4601b3d5c39847ee7f4d222e1ae32db0","씨앗","Semilla"],["e74fce9671580ec2e7672c0f389c5007","떡잎","Hojitas"],["b06409505855c0ef34b86234bf6ef38e","꽃봉오리","Capullo"],["06933c1db9cf720a63d734db125d4e59","활짝 핀 꽃","¡En flor!"],["491e34eb8ee8eae460d2f26a3e1f6d1c","꽃 두 송이","Dos flores"]],"SS":[["b52ed005ec9f8546d70e1be2cefb0d67","새싹","Brote"],["1c385b2be5fd1246650917128fca734d","잎이 난 새싹","Brote con hojas"],["157e5a6a8c487bdeb475e50908948ac4","큰 새싹","Brote grande"],["a98f6b5ef50ed881504d57470c709aed","어린 묘목","Plantón"],["e6e94a8cd3fbc549dd82c14e76f924f2","어린 나무","Arbolito"],["c2b44ce245df4a17efa33c779def534f","작은 나무","Arbolito joven"],["9ab41f128107b0f6ee6f60d3c230539c","튼튼한 나무","Árbol fuerte"],["a3333a75c964389f8180341e1d834314","꽃 핀 나무","Árbol en flor"],["995a3c6baf0345def06ae6315c2b8095","사과나무","Manzano"]],"GE":[["4601b3d5c39847ee7f4d222e1ae32db0","꽃씨","Semilla de flor"],["0e49fc4ffcd86c9a5884a79a1314d830","떡잎","Hojitas"],["4c126397fea9f344c580d26c2c5f33f7","꽃봉오리","Capullo"],["1a356ef209b40204dd636fdcc90066fd","자라는 봉오리","Capullo creciendo"],["906b8a201215e51a5da18bfd86cf1ce7","벌어지는 봉오리","Capullo abriéndose"],["83216dd6195b2d90d9263670b28a99a7","활짝 핀 꽃","Flor abierta"],["930bff3b12afd066e507980be8575ed5","꽃 두 송이","Dos flores"],["f3e385e0bfd92069f28e800445b54bf3","꽃덤불","Arbusto en flor"],["1534a6bd7afcaa75f6cc703612f27f53","꽃 정원","Jardín de flores"]]},GARDEN_LAND={LH:['잿빛 들판','Campo gris'],SS:['마른 숲','Bosque seco'],GE:['안개 낀 한글나라','Hangul entre la niebla']};
 /* 2026-12-27: 앱에서 물을 주고 돌아오면 바로 맞도록, 1분이 지났거나 화면에 돌아오면 다시 불러와요(그동안은 보던 모습 그대로) */
-function appSt(){if(APPST.ld&&Date.now()-(APPST.t||0)>6e4)APPST.ld=0;if(!APPST.ld){APPST.ld=1;APPST.t=Date.now();(DEMO?Promise.resolve({state:DEMO_APPST()}):rpc('get_my_state')).then(function(r){var lt0=dgLight();APPST.d=(r&&r.state)||{};if(lt0!==dgLight()&&/^#\/(home|ai)?$/.test(location.hash||'#/')){route();return;}var e=document.getElementById('hgd');if(e){e.outerHTML=homeGarden();moSee();}var rn=document.getElementById('hrn');if(rn)rn.outerHTML=sideRain();}).catch(function(){APPST.d=APPST.d||{};});}return APPST.d;}
+function appSt(){if(APPST.ld&&Date.now()-(APPST.t||0)>6e4)APPST.ld=0;if(!APPST.ld){APPST.ld=1;APPST.t=Date.now();(DEMO?Promise.resolve({state:DEMO_APPST()}):rpc('get_my_state')).then(function(r){var lt0=dgLight();APPST.d=(r&&r.state)||{};if(lt0!==dgLight()&&/^#\/(home|ai)?$/.test(location.hash||'#/')){route();return;}var e=document.getElementById('hgd');if(e){e.outerHTML=homeGarden();moSee();}}).catch(function(){APPST.d=APPST.d||{};});}return APPST.d;}
 document.addEventListener('visibilitychange',function(){if(document.hidden||!S||!APPST.ld||Date.now()-(APPST.t||0)<8e3)return;APPST.ld=0;appSt();});
 /* 식물은 결제한 레벨이 아니라 앱에서 지금 키우는 레벨(yoolmi-level). 없으면 앱과 같이 씨앗부터 */
 function plantCls(st){try{var v=JSON.parse(st['yoolmi-level']||'null');if(v&&v.level>=0&&v.level<=2)return ['LH','SS','GE'][v.level];}catch(e){}return 'LH';}
@@ -3862,24 +3862,20 @@ function homeTodo(){var H=homeIt(),it=H.it,end=H.end,vw=H.LT?'<p class="htw">'+l
   return '<div class="htd"'+(mt.lv?' style="'+mt.lv+'"':'')+'><div class="htdh"><b>'+lc('오늘 할 일','Para hoy')+'</b><span>'+(mt.from!=null?'<span class="moroll" role="img" aria-label="'+nt+'"><u>'+mt.from+' / '+it.length+'<br>'+nt+'</u></span>':nt)+'</span></div><ol>'+it.map(function(x){return '<li class="'+(x.ok?'ok ':'')+(x.nw||'')+(x===nx1?' nxi':'')+'"><a href="'+x.h+'"><span class="htc" aria-hidden="true">'+(x.ok?'<svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg>':'')+'</span><span class="htt">'+esc(x.t)+'</span><span class="hta" aria-hidden="true">›</span></a></li>';}).join('')+'</ol>'+vw+
     (n===it.length&&it.length?'<p class="htdone">'+lc('오늘 할 일을 다 했어요. 내일 또 만나요','¡Terminaste lo de hoy! Nos vemos mañana')+'</p>':'')+
     '<p class="htlv">'+lvIcon(lv,'htli')+esc(lvName(lv))+' · '+c[0]+' / '+c[1]+lc('강','')+(end?' · '+lc('이용 기간 '+daysTo(end)+'일 남음','Acceso: '+daysTo(end)+(daysTo(end)===1?' día':' días')):'')+'</p></div>';}
-/* 2026-12-26 율미: 단어 비(내 식물 지키기). 화면은 /_me/rain/, 식물 · 이름은 내 앱 정원 그대로, 순위는 rain_board · rain_start · rain_finish */
+/* 2026-12-26 율미: 단어 비(내 식물 지키기). 화면은 /_me/rain/, 식물은 난이도마다 정해져 있음(12/27 율미: 학생 식물 · 별명 안 씀), 순위는 rain_board · rain_start · rain_finish */
 var RN={b:null,ld:0};
-function rainPlant(){var G=gardenState();if(!G)return null;return {c:G.cls,i:G.idx,nick:G.nick||''};}
-function rainName(){var G=gardenState();return G?(G.nick||(lang==='ko'?G.P[G.idx][1]:G.P[G.idx][2])):'';}
-function rainJosa(w){var c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?'을':'를');}
-function rainLine(){var b=RN.b;if(!b||b.state!=='ok')return '';var a=[];if(b.me&&b.players>=4)a.push(lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana'));if(b.best)a.push(lc('내 최고 '+b.best+'점','Mi récord: '+b.best));return a.join(' · ');}
 var RAIN_ON=true;/* 2026-12-27 18:53 율미: 왼쪽 메뉴 아래에 항상 있어야 함(이용 중인 학생) */
 /* 2026-12-26 21:07 율미: 홈 아래가 아니라 왼쪽 메뉴의 계정 위에 작은 '챌린지 게임' 그림으로 */
-function sideLine(){var b=RN.b;if(b&&b.state==='ok'){if(b.me&&b.players>=4)return lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana');if(b.best)return lc('내 최고 '+b.best+'점','Mi récord: '+b.best);}return lc('내 식물을 지켜요','Protege tu planta');}
-function sideRain(){if(!RAIN_ON||!mine().length)return '';var P=rainPlant();
+function sideLine(){var b=RN.b;if(b&&b.state==='ok'){if(b.me&&b.players>=4)return lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana');if(b.best)return lc('내 최고 '+b.best+'점','Mi récord: '+b.best);}return lc('새싹을 지켜요','Protege el brote');}
+function sideRain(){if(!RAIN_ON||!mine().length)return '';
   if(!RN.ld){RN.ld=1;rainBoard().then(function(){var e=document.getElementById('hrnl');if(e)e.textContent=sideLine();}).catch(function(){});}
   var A='/_me/rain/a/';
   return '<a class="srn" id="hrn" href="#/rain"><span class="srw" aria-hidden="true" lang="ko"><i>꽃</i><i>물</i><i>별</i><i>봄</i></span>'+
     '<span class="srt"><small>'+lc('챌린지 게임','Juego reto')+'</small><b class="hand">'+lc('단어 비','Lluvia de palabras')+'</b><span id="hrnl">'+esc(sideLine())+'</span></span>'+
-    '<img class="srg" src="'+A+'tos-gardener.webp" alt="">'+(P?'<img class="srp" src="'+A+'p-'+P.c+'-'+P.i+'.webp" alt="">':'')+'</a>';}
+    '<img class="srg" src="'+A+'tos-gardener.webp" alt="">'+'<img class="srp" src="'+A+'p-SS-1.webp" alt=""></a>';}
 function rainBoard(){return rpc('rain_board').then(function(b){RN.b=b;return b;});}
-function rainOpen(){if(!RAIN_ON||document.getElementById('rain')||!mine().length)return;var P=rainPlant();if(!P){clearTimeout(RN.t);RN.t=setTimeout(function(){if(/^#\/rain/.test(location.hash))rainOpen();},200);return;}
-  window.RAINHOST={lang:lang,plant:P,board:rainBoard,start:function(){return rpc('rain_start');},finish:function(run,lv,p,w,c){return rpc('rain_finish',{p_run:run,p_lv:lv,p_points:p,p_words:w,p_combo:c});},close:function(){location.hash='#/home';}};
+function rainOpen(){if(!RAIN_ON||document.getElementById('rain')||!mine().length)return;
+  window.RAINHOST={lang:lang,board:rainBoard,start:function(){return rpc('rain_start');},finish:function(run,lv,p,w,c){return rpc('rain_finish',{p_run:run,p_lv:lv,p_points:p,p_words:w,p_combo:c});},close:function(){location.hash='#/home';}};
   var d=document.createElement('div');d.id='rain';d.innerHTML='<iframe src="/_me/rain/index.html" title="'+lc('단어 비','Lluvia de palabras')+'" allow="autoplay; vibrate"></iframe>';document.body.appendChild(d);document.documentElement.classList.add('rainon');
   var f=d.firstChild;f.onload=function(){try{f.contentWindow.focus();}catch(e){}};}
 function rainClose(){var d=document.getElementById('rain');if(!d)return;d.remove();document.documentElement.classList.remove('rainon');}
