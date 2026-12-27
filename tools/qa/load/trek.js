@@ -4,7 +4,7 @@ const L=require('/tmp/lib.js');const fs=require('fs');const w=+(process.env.W||3
 const{b,p}=await L.start({w,h,s:1,wait:4500,ls});await p.evaluate(()=>__hlGo('Mapa.dc.html'));await p.waitForTimeout(4500);const f=await p.cur();const c=await p.context().newCDPSession(p);
 const T=(t,x,y)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 for(const id of (process.env.IDS||'1-1').split(',')){await f.evaluate(([id,ko])=>{window.__done=0;HLTrek.open(id,{ko,onDone:()=>{window.__done=1}})},[id,LG!=='es']);let n=0,last='',bad=0,t0=Date.now();
-while(Date.now()-t0<150000){await p.waitForTimeout(260);const q=await f.evaluate(()=>{const X=document.getElementById('hl-trek');if(!X)return{end:1};const C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};const g=X.querySelector('.go'),tx=X.querySelector('.tx').innerText;
+while(Date.now()-t0<150000){await p.waitForTimeout(260);const q=await f.evaluate(()=>{const X0=document.getElementById('hl-trek'),X=X0&&X0.shadowRoot;if(!X)return{end:1};const C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};const g=X.querySelector('.go'),tx=X.querySelector('.tx').innerText;
 const ch=[...X.querySelectorAll('.ch button')];if(ch.length)return{ch:C(ch[ch.length-1]),tx:ch.map(e=>e.innerText).join('/'),done:window.__done};
 const pc=[...X.querySelectorAll('.pc:not(.us)')],sl=[...X.querySelectorAll('.sl.op')];if(pc.length&&sl.length){const a=pc.find(e=>sl.some(s=>s.__s.need===e.__k));const s=a&&sl.find(s=>s.__s.need===a.__k),wr=pc.find(e=>e.__k!==(s&&s.__s.need));
  const off=[...pc,...sl].filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1||r.top<0||r.bottom>innerHeight+1}).map(e=>e.innerText||e.__k);
