@@ -3868,7 +3868,7 @@ function rainPlant(){var G=gardenState();if(!G)return null;return {c:G.cls,i:G.i
 function rainName(){var G=gardenState();return G?(G.nick||(lang==='ko'?G.P[G.idx][1]:G.P[G.idx][2])):'';}
 function rainJosa(w){var c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?'을':'를');}
 function rainLine(){var b=RN.b;if(!b||b.state!=='ok')return '';var a=[];if(b.me&&b.players>=4)a.push(lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana'));if(b.best)a.push(lc('내 최고 '+b.best+'점','Mi récord: '+b.best));return a.join(' · ');}
-var RAIN_ON=DEMO;/* 단어 비: 사장님 확인 전이라 미리보기(?demo=1)에서만. 학생에게 열 때 true로 */
+var RAIN_ON=true;/* 2026-12-27 18:53 율미: 왼쪽 메뉴 아래에 항상 있어야 함(이용 중인 학생) */
 /* 2026-12-26 21:07 율미: 홈 아래가 아니라 왼쪽 메뉴의 계정 위에 작은 '챌린지 게임' 그림으로 */
 function sideLine(){var b=RN.b;if(b&&b.state==='ok'){if(b.me&&b.players>=4)return lc('이번 주 '+b.me.rank+'등',b.me.rank+'.º esta semana');if(b.best)return lc('내 최고 '+b.best+'점','Mi récord: '+b.best);}return lc('내 식물을 지켜요','Protege tu planta');}
 function sideRain(){if(!RAIN_ON||!mine().length)return '';var P=rainPlant();
