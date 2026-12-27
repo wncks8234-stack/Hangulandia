@@ -14,7 +14,7 @@ function student(lv, max) {
   S('yoolmi-level', { level: lv, place: lv }); S('yoolmi-coins', '77'); S('yoolmi-cafe', { coins: 5 }); S('yoolmi-owned', ['x']);
   const LS = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i], get length() { return m.size; } };
   const w = { localStorage: LS, __apMax: () => max }; w.window = w;
-  const load = () => vm.runInContext(fs.readFileSync(R + '/src/shared/lap.js', 'utf8'), vm.createContext({ window: w, JSON, Object, Array, Math, RegExp }));
+  w.__hlD = () => new Date(0); const load = () => vm.runInContext(fs.readFileSync(R + '/src/shared/lap.js', 'utf8'), vm.createContext({ window: w, JSON, Object, Array, Math, RegExp, Date }));
   load(); return { w, L: w.HLLap, LS, load, g: (k) => LS.getItem(k), J: (k) => JSON.parse(LS.getItem(k) || 'null'), S: (k, v) => LS.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)), all: () => Object.fromEntries(m) };
 }
 /* 심은 뒤 다시 끝까지 */

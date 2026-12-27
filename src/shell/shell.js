@@ -745,7 +745,7 @@ noZoom(document);
 
 /* owner 2026-12-23: 오늘 미션 칸이 실제로 다 찬 순간, 지금 화면 위에 AI 완료 카드 → [홈에서 햇빛 받기] 누르면 홈에서 바로 햇빛 애니 → 다음 미션 카드. (예전: 진도가 조금만 올라도 2~3초 말풍선) */
 (function aiPing(){ var W = window, LS = W.localStorage;
-  var KEY = /^yoolmi-(qc-|qr-day|wm-|book-|wr-|v3-|v4|hw-|tg-|sent|cafe-rec)/;
+  var KEY = /^(?:hl-vq|yoolmi-(qc-|qr-day|wm-|book-|wr-|v3-|v4|hw-|tg-|sent|cafe-rec))/;
   var J = function(k){ try { return JSON.parse(LS.getItem(k) || 'null'); } catch(e){ return null; } };
   var dk = function(){ return new Date().toDateString(); };
   var mainW = function(){ var fs = document.querySelectorAll('iframe'); for (var i = 0; i < fs.length; i++) { try { var w0 = fs[i].contentWindow; if (/Main\.dc\.html/.test(w0.location.pathname)) return w0; } catch(e){} } return null; };
