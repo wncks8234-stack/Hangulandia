@@ -8,17 +8,17 @@
   const TOP = { LH: '_blob/491e34eb8ee8eae460d2f26a3e1f6d1c', SS: '_blob/995a3c6baf0345def06ae6315c2b8095', GE: '_blob/1534a6bd7afcaa75f6cc703612f27f53' }; /* 다 자란 모습 */
   const NM = { LH: ['씨앗', 'Semilla'], SS: ['새싹', 'Brote'], GE: ['꽃잎', 'Pétalo'] }, CH = { LH: 4, SS: 8, GE: 8 };
   const AI = { /* 첫 장: 내 AI의 말투로 */
-    star: [['{p} 끝까지 키웠어요!', '한 번 더 심으면\n헷갈렸던 것부터 다시 만나요.'], ['¡{p} del todo!', 'Si la plantas otra vez, empezamos por lo que más te costó.']],
-    bubble: [['퐁! {p} 끝까지 키웠어!', '한 번 더 심으면\n헷갈렸던 것부터 다시 만나!'], ['¡Pop! ¡{p} del todo!', '¡Si la plantas otra vez, empezamos por lo que más te costó!']],
-    firefly: [['{p} 끝까지 키웠네요', '한 번 더 심으면\n흐릿한 것부터 다시 밝혀요.'], ['{p} del todo', 'Si la plantas otra vez, encendemos primero lo más borroso.']],
-    ink: [['{p} 끝까지 키웠구려', '한 번 더 심으면\n헷갈렸던 것부터 다시 만나오.'], ['{p} del todo', 'Si la planta otra vez, empezamos por lo que más le costó.']],
+    star: [['{p} 끝까지 키웠어요!', '한 번 더 심으면\n헷갈렸던 문제부터 다시 만나요.'], ['¡{p} del todo!', 'Si la plantas otra vez, empezamos por lo que más te costó.']],
+    bubble: [['퐁! {p} 끝까지 키웠어!', '한 번 더 심으면\n헷갈렸던 문제부터 다시 만나!'], ['¡Pop! ¡{p} del todo!', '¡Si la plantas otra vez, empezamos por lo que más te costó!']],
+    firefly: [['{p} 끝까지 키웠네요', '한 번 더 심으면\n흐릿해진 말부터 다시 밝혀요.'], ['{p} del todo', 'Si la plantas otra vez, encendemos primero lo más borroso.']],
+    ink: [['{p} 끝까지 키웠구려', '한 번 더 심으면\n헷갈렸던 문제부터 다시 만나게 되오.'], ['{p} del todo', 'Si la planta otra vez, empezamos por lo que más le costó.']],
   };
   const GREW = { LH: ['씨앗을', 'Tu semilla creció'], SS: ['새싹을', 'Tu brote creció'], GE: ['정원을', 'Tu jardín creció'] };
   const SAY = { /* AI의 오늘의 미션 창에서 권하는 말 */
-    star: [['한 번 더 심어 볼까요?', '헷갈렸던 것부터 다시 만나요.'], ['¿Plantamos otra vez?', 'Primero, lo que más te costó.']],
-    bubble: [['퐁! 한 번 더 심어 볼까?', '헷갈렸던 것부터 다시 만나자!'], ['¡Pop! ¿Plantamos otra vez?', '¡Primero, lo que más te costó!']],
-    firefly: [['한 번 더 심어 볼까요?', '흐릿한 것부터 다시 밝혀요.'], ['¿Plantamos otra vez?', 'Encendemos primero lo más borroso.']],
-    ink: [['한 번 더 심어 보시겠소?', '헷갈렸던 것부터 다시 만나오.'], ['¿Plantamos otra vez?', 'Primero, lo que más le costó.']],
+    star: [['한 번 더 심어 볼까요?', '헷갈렸던 문제부터 다시 만나요.'], ['¿Plantamos otra vez?', 'Primero, lo que más te costó.']],
+    bubble: [['퐁! 한 번 더 심어 볼까?', '헷갈렸던 문제부터 다시 만나자!'], ['¡Pop! ¿Plantamos otra vez?', '¡Primero, lo que más te costó!']],
+    firefly: [['한 번 더 심어 볼까요?', '흐릿해진 말부터 다시 밝혀요.'], ['¿Plantamos otra vez?', 'Encendemos primero lo más borroso.']],
+    ink: [['한 번 더 심어 보시겠소?', '헷갈렸던 문제부터 다시 만나게 되오.'], ['¿Plantamos otra vez?', 'Primero, lo que más le costó.']],
   };
   const CSS = '#hl-lap{position:fixed;inset:0;z-index:2147482500;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);background:#FDF3DF 50% 100%/cover no-repeat;color:#3F3129;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .3s ease;overflow-y:auto}#hl-lap.on{opacity:1}'
     + '#hl-lap button{font-family:inherit;color:inherit;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}#hl-lap .x{flex:none;width:44px;height:44px;margin-left:-10px;border:0;background:none;display:flex;align-items:center;justify-content:center}'
