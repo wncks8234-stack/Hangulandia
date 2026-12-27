@@ -34,6 +34,30 @@
     try { el.animate([{ transform: T(x0, y0, .2), opacity: 0 }, { transform: T(x0, y0 + 4, 1), opacity: 1, offset: .38 }, { transform: T(x1, y1, .9), opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.5,0,.8,.5)' }).onfinish = land; } catch (e) { land(); }
   };
 
+  /* ---------- 햇빛 알갱이 (2026-12-27) ----------
+     AI에서 나온 햇빛 하나가 바람을 타고 물뿌리개 위 자리로 내려옴. 뒤로 가루가 흩날리고, 닿으면 반짝.
+     캔버스 한 장에 그리고 끝나면 지움. from · to는 화면 좌표를 zoom으로 나눈 값. */
+  var spr = {}, glow = function (rgb) { if (spr[rgb]) return spr[rgb]; var a = D.createElement('canvas'); a.width = a.height = 64; var g = a.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(' + rgb + ',.95)'); r.addColorStop(.28, 'rgba(' + rgb + ',.5)'); r.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return spr[rgb] = a; };
+  var sun = function (f, to, o, fill, end) {
+    var z = o.zoom || 1, w = W.innerWidth / z, h = W.innerHeight / z, q = Math.min(2, W.devicePixelRatio || 1) * z, cv = D.createElement('canvas'), c = cv.getContext('2d');
+    cv.setAttribute('aria-hidden', 'true'); cv.width = Math.round(w * q); cv.height = Math.round(h * q); cv.style.cssText = 'position:fixed;left:0;top:0;width:' + w + 'px;height:' + h + 'px;pointer-events:none;z-index:9999'; D.body.appendChild(cv);
+    var T = 1750, A = 620, t0 = performance.now(), last = t0, over = 0, hit = 0, dust = [], acc = 0, G = glow('255,214,92'), H = glow('255,250,222');
+    var L = Math.hypot(to.x - f.x, to.y - f.y), dir = to.x >= f.x ? 1 : -1, c1 = { x: f.x + dir * Math.min(150, L * .42), y: f.y - 46 }, c2 = { x: to.x + dir * Math.min(70, L * .2), y: mix(f.y, to.y, .55) };
+    var at = function (e) { var a = 1 - e, x = a * a * a * f.x + 3 * a * a * e * c1.x + 3 * a * e * e * c2.x + e * e * e * to.x, y = a * a * a * f.y + 3 * a * a * e * c1.y + 3 * a * e * e * c2.y + e * e * e * to.y; return { x: x + Math.sin(e * 11) * 7 * a * Math.min(1, e * 5), y: y }; };
+    var ball = function (x, y, r, k) { var s = r * 5.6 * k; c.drawImage(G, x - s / 2, y - s / 2, s, s); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = o.on; c.fill(); c.lineWidth = 1.5; c.strokeStyle = o.line; c.stroke(); c.beginPath(); c.arc(x - r * .28, y - r * .32, r * .34, 0, 7); c.fillStyle = '#FFFBE6'; c.fill(); };
+    var land = function () { if (hit) return; hit = performance.now(); try { fill(1); } catch (e) {} end(); }, stop = function () { if (over) return; over = 1; cv.remove(); if (!hit) land(); };
+    setTimeout(stop, T + A + 900);
+    var step = function (now) {
+      if (over) return; var dt = Math.min(50, now - last); last = now; var p = cl((now - t0) / T), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, m = at(e);
+      c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h);
+      if (p < 1) { acc += dt; while (acc > 17) { acc -= 17; dust.push({ x: m.x + (Math.random() - .5) * 9, y: m.y + (Math.random() - .5) * 9, vx: (Math.random() - .35) * .018 * dir, vy: .006 + Math.random() * .02, r: 1.2 + Math.random() * 2.1, a: 0, l: 620 + Math.random() * 620, s: Math.random() * 6 }); } }
+      dust = dust.filter(function (d) { d.a += dt; if (d.a > d.l) return false; var k = d.a / d.l, x = d.x + d.vx * d.a + Math.sin(d.a / 190 + d.s) * 4 * k, y = d.y + d.vy * d.a, tw = .65 + .35 * Math.sin(d.a / 70 + d.s), s = d.r * 8; c.globalAlpha = (1 - k) * tw; c.drawImage(G, x - s / 2, y - s / 2, s, s); c.beginPath(); c.arc(x, y, d.r * (1 - k * .5), 0, 7); c.fillStyle = d.s > 3 ? '#FFCF45' : '#FFF0AE'; c.fill(); return true; }); c.globalAlpha = 1;
+      if (p < 1) { var born = eo(cl(p * 6)); if (p > .86) fill((p - .86) / .14 * .6); ball(m.x, m.y, mix(10, 6, e) * born, 1 + .12 * Math.sin(now / 90)); }
+      else { land(); var k = cl((now - hit) / A), out = eo(k); c.globalAlpha = (1 - k) * .95; var s = mix(26, 74, out); c.drawImage(H, to.x - s / 2, to.y - s / 2, s, s); c.strokeStyle = o.line; c.lineCap = 'round'; c.lineWidth = 2; for (var i = 0; i < 8; i++) { var an = i * Math.PI / 4 + .2, r1 = mix(9, 17, out), r2 = r1 + 5.5 * Math.sin(Math.PI * cl(k * 1.15)); c.beginPath(); c.moveTo(to.x + Math.cos(an) * r1, to.y + Math.sin(an) * r1); c.lineTo(to.x + Math.cos(an) * r2, to.y + Math.sin(an) * r2); c.stroke(); } c.globalAlpha = 1; if (k >= 1 && !dust.length) { stop(); return; } }
+      requestAnimationFrame(step);
+    }; requestAnimationFrame(step);
+  };
+
   /* ---------- 한 바퀴 화면 ---------- */
   var IM = {}, pic = function (src) { if (!src) return null; if (IM[src]) return IM[src].c; var o = IM[src] = { c: null }, i = new Image(); i.onload = function () { try { /* 그림 둘레의 빈 곳을 잘라 크기를 맞춤 */ var k = 260 / Math.max(i.width, i.height), w = Math.round(i.width * k), h = Math.round(i.height * k), a = D.createElement('canvas'); a.width = w; a.height = h; var g = a.getContext('2d'); g.drawImage(i, 0, 0, w, h); var d = g.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = 0, y1 = 0; for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } var b = D.createElement('canvas'); b.width = Math.max(1, x1 - x0 + 1); b.height = Math.max(1, y1 - y0 + 1); b.getContext('2d').drawImage(a, -x0, -y0); o.c = b; } catch (e) { o.c = i; } }; i.src = src; return null; };
 
@@ -91,5 +115,5 @@
   };
   /* 홈이 한가할 때 그림을 미리 다듬어 두면 처음 열 때 멈칫하지 않음 */
   var preT = 0, pre = function (L) { if (preT) return; preT = 1; var i = 0, idle = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 3000 }); } : function (f) { setTimeout(f, 200); }, nx = function () { if (i >= L.length) return; pic(L[i++]); setTimeout(function () { idle(nx); }, 250); }; setTimeout(function () { idle(nx); }, 4000); };
-  W.HLWater = { scene: scene, hold: hold, pour: pour, pre: pre };
+  W.HLWater = { sun: sun, scene: scene, hold: hold, pour: pour, pre: pre };
 })();
