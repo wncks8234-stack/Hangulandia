@@ -5313,7 +5313,7 @@ function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)ret
   var go='<div class="ptgo"'+(R&&R.o&&R.o.length?' hidden':'')+'>'+(nx?'<button class="pill" data-ptgo="next">'+lc('다음 조각 보기','Siguiente parte')+'</button>':'')+'<button class="lk" data-ptgo="again">'+lc('이 조각 다시 보기','Ver otra vez')+'</button><button class="lk" data-ptgo="x">'+(fsOn()?lc('조각 고르기','Elegir parte'):lc('닫기','Cerrar'))+'</button>'+(bkn&&isPaid()?'<p class="ptapp">'+lc('앱에서는 맵 그림책 \''+bkn+'\'으로 이어서 연습해요.','En la app sigue con el libro «'+bkn+'» del mapa.')+'</p>':'')+'</div>';
   var h='<div class="ptend" role="dialog" aria-label="'+esc(lc('조각 끝','Parte terminada'))+'">';
   /* 아직 90%가 안 됐으면 몇 분 더 보면 되는지. 다시 보기를 눌러도 본 시간은 그대로 쌓임 */var lk=ptSeen(L.id).indexOf(SEG.no)<0?Math.max(1,Math.ceil(((SEG.e-SEG.s)*PTOK-SEG.w)/60)):0;
-  if(lk){h+='<p class="ptq">'+lc(lk+'분만 더 보면 앱에서 탐험이 열려요','Mira '+lk+' min más y se abre la aventura en la app')+'</p>';R=null;go=go.replace(' hidden','');}
+  if(lk){h+='<p class="ptq">'+lc(lk+'분만 더 보면 앱에서 에피소드가 열려요','Mira '+lk+' min más y se abre el episodio en la app')+'</p>';R=null;go=go.replace(' hidden','');}
   if(R&&R.o&&R.o.length)h+='<p class="ptq0">'+lc('떠올려 봐요 · 점수는 없어요','Recuerda · sin puntos')+'</p><p class="ptq">'+esc(ko?R.ko:(R.es||R.ko))+'</p><div class="pto">'+R.o.map(function(o,i){return '<button data-ptr="'+i+'">'+esc(o)+'</button>';}).join('')+'</div><p class="ptf" aria-live="polite"></p>';
   else if(!lk)h+='<p class="ptq">'+lc('조각 하나 끝!','¡Parte terminada!')+'</p>';
   var d=document.createElement('div');d.innerHTML=h+go+'</div>';box.appendChild(d.firstChild);}
