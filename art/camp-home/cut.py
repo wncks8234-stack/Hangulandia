@@ -1,9 +1,9 @@
-"""캠프의 큰 집 그림(12/28) → assets/media/camp-*.webp  (끈 불 · -lit 켠 불 · -day 낮)
+"""캠프의 큰 집 그림(12/28) → before/camp-*.webp → (thin.py) → assets/media  (끈 불 · -lit 켠 불 · -day 낮)
    python3 art/camp-home/cut.py      원본: art/camp-home/src (챗GPT, 흰 바탕)"""
 import numpy as np, cv2, os
 from PIL import Image
 from scipy import ndimage as nd
-H=os.path.dirname(os.path.abspath(__file__)); M=H+'/../../assets/media/'
+H=os.path.dirname(os.path.abspath(__file__)); M=H+'/before/'   # 앱에는 thin.py 가 선을 맞춰 넣음
 load=lambda n: np.array(Image.open(f'{H}/src/{n}.webp').convert('RGB'))
 def cut(a,hs):
     """바깥 흰 바탕 + hs(갇힌 흰 칸의 좌표)를 지우고, 가장자리에 묻은 흰색을 뺌"""
