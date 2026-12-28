@@ -21,7 +21,7 @@
 
   /* 이 레벨의 진도가 든 키 */
   function keys(c) {
-    const re = new RegExp('^yoolmi-(?:(?:hw|hwd|qwater|qc|qh|pv|wfill|wm)-' + c + '-w\\d.*|(?:rnd|step|goal-day|td-okday|td-snap)-' + c + (c === 'LH' ? '|wr-(?!bonus-).+' : '') + '|(?:book|bkpos)-(?:' + BK[c].join('|') + '))$'), out = [];
+    const re = new RegExp('^yoolmi-(?:(?:hw|hwd|qwater|qc|qh|pv|wfill|wm)-' + c + '-w\\d.*|(?:rnd|step|goal-day|td-okday|td-snap)-' + c + (c === 'LH' ? '|wr-(?!bonus-).+|wrn-.+' : '') + '|(?:book|bkpos)-(?:' + BK[c].join('|') + '))$'), out = [];
     for (let i = 0; i < LS.length; i++) { const k = LS.key(i) || ''; if (re.test(k)) out.push(k); }
     return out;
   }
@@ -111,7 +111,7 @@
   /* 보관해 둔 것까지 본 값(연구소 잠금처럼 다시 잠기면 안 되는 곳) */
   const was = (k) => { const o = lap().old || {}; return o[k] != null ? o[k] : LS.getItem(k); };
   /* 단어: 모은 단어는 그대로라, 이번에는 묶음 복습 퀴즈를 통과한 것을 셈 */
-  function word(c, g) { const v = get('hl-vq', {}) || {}, z = W.__hlD(); v[c + g] = Math.round(Date.UTC(z.getUTCFullYear(), z.getUTCMonth(), z.getUTCDate()) / 864e5); put('hl-vq', v); /* 복습 퀴즈를 통과한 날(이 휴대폰에만): 복습 날에 오래된 묶음부터 */ const L = lap(); if (L.on !== c || (L.g || []).indexOf(+g) >= 0) return; L.g = (L.g || []).concat(+g); put(KEY, L); }
+  function word(c, g) { const v = get('hl-vq', {}) || {}, z = W.__hlD(); v[c + g] = Math.round(Date.UTC(z.getUTCFullYear(), z.getUTCMonth(), z.getUTCDate()) / 864e5); put('hl-vq', v); W.HLMis && W.HLMis.add('rain'); /* 단어 비 한 판 */ /* 복습 퀴즈를 통과한 날(이 휴대폰에만): 복습 날에 오래된 묶음부터 */ const L = lap(); if (L.on !== c || (L.g || []).indexOf(+g) >= 0) return; L.g = (L.g || []).concat(+g); put(KEY, L); }
   const words = (c) => (on() === c ? lap().g || [] : null);
 
   const KO = ['', '', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], ES = ['', '', 'segund', 'tercer', 'cuart', 'quint', 'sext', 'séptim', 'octav', 'noven', 'décim'];

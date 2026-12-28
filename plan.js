@@ -4,7 +4,7 @@
    필요한 양은 챕터 도중에 늘지 않는다(단계 숫자는 커지기만 함). 새 챕터는 다시 처음부터 정한다. 단계는 하루에 한 번, 그날 처음 열 때만 바뀐다.
    저장: yoolmi-step-레벨 {챕터: 단계(3~5만)}
    HLPlan.calc(o)      : { step, left, L, late, come, spare, D }
-   HLPlan.need(c, n)   : 물 주기에 필요한 양 { s, quiz(원래 양), words(원래, 레벨), play(원래), letters }
+   HLPlan.need(c, n)   : 물 주기에 필요한 양 { s, quiz(원래 양), words(원래), trek · rain · lab · biz · trip(횟수), rep · cap(글자 쓰기) }. 원래 양은 mission.js
    HLPlan.max(...)     : 하루에 권하는 가장 많은 양
    HLPlan.say(ai, ko, mode, day) : [제목, 아래 줄] */
 (function () {
@@ -22,14 +22,14 @@
     return { step: o.lec > come ? 5 : D < 4.3 ? 4 : D < 5.6 ? 3 : spare >= Math.max(4, rest) ? 1 : 2, left: left, L: Math.max(1, o.c1 - 1 + left), late: D < B - .5 || o.c1 > B, come: come, spare: spare, D: D };
   }
 
-  const need = (c, n, ov) => { const s = ov == null ? step(c, n) : ov, i = s - 3; return { s: s,
+  const need = (c, n, ov) => { const s = ov == null ? step(c, n) : ov, i = s - 3, T = window.HLMis.t(c, n), cut = (x, a) => (s < 3 ? x : Math.min(x, a[i])); return { s: s,
+    trek: cut(T.trek, [0, 0, 0]), rain: cut(T.rain, [2, 1, 0]), trip: cut(T.trip, [0, 0, 0]), lab: cut(T.lab, [1, 0, 0]), biz: cut(T.biz, [1, 1, 0]), /* 카페는 바빠도 한 번은 */
     quiz: (h) => (s < 3 ? h : Math.round(h * [.6, .35, .17][i])),
     words: (v) => (s < 3 ? v : [c === 'LH' ? 1 : 2, 1, 0][i]),
-    play: (x) => (s < 3 ? x : s === 3 ? 1 : 0),
-    letters: s === 5 ? 3 : 5 }; };
+    /* 글자 쓰기: rep = 글자마다 몇 번, cap = 묶음마다 몇 자까지 */ rep: s < 3 ? window.HLMis.R : 1, cap: s < 4 ? 99 : s === 4 ? 5 : 3 }; };
 
   /* 하루 최대. n = 가짓수(강의까지) */
-  const max = (c, s, lec) => (lec ? { n: s >= 3 ? 3 : 2, book: s === 5 ? 2 : 1, write: s >= 3 ? 5 : 2, vocab: 1, quiz: 2, sent: 1, biz: 1 } : { n: 3, write: 10, vocab: 2, quiz: c === 'GE' ? 4 : 3, sent: 1, biz: 1 });
+  const max = (c, s, lec) => (lec ? { n: 3, book: s === 5 ? 2 : 1, trek: 1, write: s >= 3 ? 5 : 4, vocab: 1, rain: 1, quiz: 2, sent: 1, biz: 1, trip: 1 } : { n: 3, trek: 2, write: 12, vocab: 2, rain: 2, quiz: c === 'GE' ? 4 : 3, sent: 1, biz: 1, trip: 1 });
 
   /* 말: 왜 오늘 이만큼인지. 늦었다 · 밀렸다는 말은 쓰지 않음. 별빛 해요 · 비눗방울 반말 · 반딧불 조용한 해요 · 먹물 하오체 */
   const SAY = {
