@@ -2,7 +2,8 @@
    강의 조각 하나 = 에피소드 하나. 18:36 사장님: 강의 전에는 회색 강의 조각만 + 안 눌리는 에피소드 버튼 →
    90%를 보면 그제서야 주인공이 나오고 '하기' → 에피소드를 마치면 고쳐진 모습. 21:23 사장님: 색은 조금씩 차지 않고 90%가 되면 한 번에.
    다 보고 처음 돌아왔을 때 회색 조각이 딱 색으로 바뀌는 모습을 한 번 보여 줌. 색이 된 조각은 위에 작게 남고(누르면 다시 보기),
-   큰 버튼은 늘 같은 자리에 하나만: 에피소드 하기 → 마치면 한글 쓰기.
+   큰 버튼은 늘 같은 자리에 하나만: 큰 버튼은 늘 같은 자리에 하나만: 에피소드 하기 → 마치면 다음 강의(다 마쳤으면 없음).
+   21:50 사장님: 한글 쓰기 = 수첩. 수첩은 1-2에서 여우가 건네주므로 여기에 버튼을 두지 않음.
    HLHero.draw(빈 상자, 자료). 자료는 Mapa.dc.html의 hsVals가 만듦. v: 0 강의 전 · 1 에피소드 열림 · 2 에피소드 마침, nw: 방금 바뀐 값 */
 (() => {
   'use strict';
@@ -67,7 +68,7 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     if (!D.getElementById('hs-css')) { const s = D.createElement('style'); s.id = 'hs-css'; s.textContent = CSS; D.head.appendChild(s); }
     el.__d = d; el.className = 'hs';
     const G = geo(el); if (!(G.b - G.a > 60)) return;
-    const sig = JSON.stringify([d.i, d.tip, d.it.map((x) => [x.v, x.nw, x.t]), d.lec, d.wr && d.wr.t, Object.values(G).map(Math.round)]); if (el.__s === sig) return; el.__s = sig;
+    const sig = JSON.stringify([d.i, d.tip, d.it.map((x) => [x.v, x.nw, x.t]), d.lec, d.nx && d.nx.t, Object.values(G).map(Math.round)]); if (el.__s === sig) return; el.__s = sig;
     const T = d.it[d.i], h = H[T.id], A = G.b - G.a, fh0 = Math.min(A * (A < 300 ? .45 : .55), 236), ar = arOf(h, T.v), fw = Math.min(fh0 * ar, G.w * (ar < .95 ? .4 : .5)), fh = fw / ar, fy = G.b - fh - (fh0 - fh) * .3;
     const bh = A < 300 ? 42 : 50, th = d.tip ? 50 : 62, ph = Math.max(60, Math.min(A - th - bh - 22, 210)), y0 = G.a + Math.max(0, (A - ph - th - bh - 22) * .45);
     const by = fy - 12 - bh, sp = Math.max(40, Math.min(by - 8 - G.a, 96)), sy = G.a + Math.max(0, (by - 8 - G.a - sp) * .6);
@@ -80,7 +81,7 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
       s += `<${tag} class="hb hs-lc${d.tip ? ' pu' : ''}" aria-label="${esc(L.a)}" style="${box(G.cx, y, w, ph + th + 6)}"><span style="display:block;width:${ph * 1.1}px;margin:0 auto;padding-left:${ph * .03}px;box-sizing:border-box">${piece(0, 1, 0, !L.href)}</span>${d.tip ? `<span class="bb" role="status">${esc(d.tip)}</span>` : `<span class="tx"><span class="lb">${esc(L.t)}</span><span class="sm">${esc(L.st)}</span></span>`}</${end}><button type="button" class="hb go of" data-hero="1" aria-disabled="true" aria-label="${esc(T.a)}" style="left:50%;transform:translateX(-50%);top:${y + ph + th + 18}px;height:${bh}px!important">${esc(T.t)}</button>`; }
     else { const nw = T.nw === 1, at = `style="left:50%;transform:translateX(-50%);top:${by}px;height:${bh}px!important;line-height:${bh}px"`, w = sp * 1.1;
       s += `<${tag} class="hb hs-lc ${nw ? 'hd' : ''}" aria-label="${esc(L.a + ' · ' + L.g)}" style="${box(G.cx + sp * .05, sy, w, sp)}">${piece(1, 2, 0, !L.href)}</${end}>`;
-      if (T.v === 2 && d.wr) s += `<a class="hb go wr" data-wr="1" href="${esc(d.wr.href)}" ${at}>${esc(d.wr.t)}</a>`; else s += `<button type="button" class="hb go ${nw ? 'in' : ''}" data-hero="1" ${at}>${esc(T.t)}${esc(d.go)}</button>`;
+      if (T.v === 2) { if (d.nx) s += `<button type="button" class="hb go nx" ${at}>${esc(d.nx.t)}</button>`; } else s += `<button type="button" class="hb go ${nw ? 'in' : ''}" data-hero="1" ${at}>${esc(T.t)}${esc(d.go)}</button>`;
       if (nw) s += `<div class="gh" style="${box(G.cx + ph * .015, y0, ph * 1.1, ph)};--dx:${sp * .035 + (ph - sp) * .55}px;--dy:${sy - y0}px;--k:${sp / ph}">${piece(2, 1, 0, !L.href)}<i></i></div>`; }
     el.innerHTML = s;
     el.querySelectorAll('.sd').forEach((b) => { const i = +b.dataset.i; if (d.it[i].v) fig(b, H[d.it[i].id], d.it[i].v, b.offsetWidth); else b.querySelector('.fg').innerHTML = piece(0, 0, 1); b.onclick = () => el.__d.sel(i); });
@@ -88,7 +89,7 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     if (T.nw) { const a1 = T.nw === 1, sfx = (n) => { try { W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} }; if (ac && a1) ac.play('stand'); setTimeout(() => { if (mn.isConnected) sfx('pop'); }, a1 ? 700 : 350); if (ac) setTimeout(() => { if (mn.isConnected) ac.play(a1 ? 'jump' : 'joy'); }, a1 ? 2450 : 500); }
     el.querySelectorAll('[data-hero]').forEach((b) => { b.onclick = () => el.__d.hero(); });
     const lc = el.querySelector('.hs-lc'); if (lc) lc.onclick = () => el.__d.lecGo();
-    const wr = el.querySelector('.wr'); if (wr) wr.onclick = () => el.__d.wr.go();
+    const nx = el.querySelector('.nx'); if (nx) nx.onclick = () => el.__d.sel(el.__d.nx.i);
   }
   W.addEventListener('resize', () => { const e = D.querySelector('.hs'); if (e && e.__d) requestAnimationFrame(() => draw(e, e.__d)); });
   W.HLHero = { draw, has: (id) => !!H[id] };
