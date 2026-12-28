@@ -4539,10 +4539,10 @@ var FAQ={ko:[
   ['Quiero borrarla','Mantén presionado el ícono y toca “Eliminar” (iPhone) o “Desinstalar” (Android).']]};
 
 /* 단계별 화면 그림 (실제 화면을 단순하게 그린 것, 노란 동그라미 = 누를 곳) */
-var MK={ko:{addr:'앱 주소',ahs:'홈 화면에 추가',inst:'설치',cancel:'취소',newtab:'새 탭',bm:'북마크',hist:'방문 기록',set:'설정',share:'공유',copy:'복사',rl:'읽기 목록에 추가',add:'추가',webapp:'웹 앱으로 열기',instq:'앱을 설치할까요?',browser:'크롬',safari:'사파리'},
+var INSTLAB={ko:{addr:'앱 주소',ahs:'홈 화면에 추가',inst:'설치',cancel:'취소',newtab:'새 탭',bm:'북마크',hist:'방문 기록',set:'설정',share:'공유',copy:'복사',rl:'읽기 목록에 추가',add:'추가',webapp:'웹 앱으로 열기',instq:'앱을 설치할까요?',browser:'크롬',safari:'사파리'},
  es:{addr:'Dirección',ahs:'Agregar a inicio',inst:'Instalar',cancel:'Cancelar',newtab:'Nueva pestaña',bm:'Favoritos',hist:'Historial',set:'Configuración',share:'Compartir',copy:'Copiar',rl:'Lista de lectura',add:'Agregar',webapp:'Abrir como app web',instq:'¿Instalar la app?',browser:'Chrome',safari:'Safari'}};
 function mk(dev,i){
-  var L=MK[lang],o=[],W=150,H=300,AD='coreanayoolmi.com/app',Y='#F4D36B',INK='#3F3129',G='#B9ADA2',LN='#E6DCCD';
+  var L=INSTLAB[lang],o=[],W=150,H=300,AD='coreanayoolmi.com/app',Y='#F4D36B',INK='#3F3129',G='#B9ADA2',LN='#E6DCCD';
   function r(x,y,w,h,f,rx,st){o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+f+'"'+(st?' stroke="'+st+'"':'')+'/>');}
   function tx(x,y,t,sz,c,w,a){o.push('<text x="'+x+'" y="'+y+'" font-size="'+(sz||8)+'" fill="'+(c||INK)+'"'+(w?' font-weight="700"':'')+(a?' text-anchor="'+a+'"':'')+'>'+esc(t)+'</text>');}
   function hl(x,y,rad){o.push('<circle cx="'+x+'" cy="'+y+'" r="'+(rad||11)+'" fill="none" stroke="'+Y+'" stroke-width="4"/>');}
