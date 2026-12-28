@@ -59,6 +59,7 @@ function page(vid, t, meta) {
 #m button{font:inherit;color:inherit;background:none;border:0;padding:10px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #c{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:4px;padding:34px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(30,22,18,.78));font:500 14px/1 system-ui,sans-serif;transition:opacity .25s;touch-action:manipulation}
 .pt #c{display:flex}.pt.hide #c{opacity:0;pointer-events:none}.pt.hide{cursor:none}
+@media (max-width:160px){#c{display:none!important}video::-webkit-media-controls{display:none!important}}
 #c button{flex:none;min-width:40px;height:40px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center}#c svg{width:22px;height:22px;fill:currentColor}
 #c span{flex:none;font-variant-numeric:tabular-nums;padding:0 6px 0 2px}#c input{flex:1;min-width:40px;height:28px;margin:0 6px;accent-color:#F4D36B;cursor:pointer}
 @media(max-width:420px){#c{padding:26px 4px 3px;font-size:13px}#c button{min-width:36px}}</style>
