@@ -1,9 +1,9 @@
 # 12/28 사장님 "케이크 보관함이 붕 떠 보여요": 둥근 받침이 작업대 폭보다 넓어 왼쪽 발이 허공에 있었음.
-# 발을 지우고(받침이 바로 닿게) 작업대 안에 들어오는 크기로 줄임. 한 번만 돌림. 그다음 anchors.py
+# 발을 지우고(받침이 바로 닿게) 조금 줄임(.92, 너무 줄이면 혼자 작아 보임: 사장님 16:58). 자리는 벽 쪽으로 붙임(world.json fix.cake). 한 번만 돌림. 그다음 anchors.py
 import os,sys,numpy as np
 from PIL import Image
 M=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/assets/media/cf-k2-cakec'
-K=float(sys.argv[1]) if len(sys.argv)>1 else .74
+K=float(sys.argv[1]) if len(sys.argv)>1 else .92
 for i in(1,2,3):
   for s in('','b','c'):
     f=f'{M}{i}{s}.webp';a=Image.open(f).convert('RGBA');p=np.asarray(a).copy();m=p[...,3]>100;h,w=m.shape
