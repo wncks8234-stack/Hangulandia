@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#000!important}html:not(.dm):not(.ugd) body{background-image:linear-gradient(#EFE2CF,#EFE2CF)!important}html:not(.dm) body:has(.g3fld){background-image:linear-gradient(#2F3168,#3B4080 38%,#A9754F 54%,#A9754F)!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="lap.js"></script><script src="data-voice.js"></script><script src="voice.js"></script><script src="common.js"></script><script src="onb.js"></script><script src="lab.js"></script>
+<html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:only light!important}html,body{forced-color-adjust:none;background-color:#000!important}html:not(.dm):not(.ugd) body{background-image:linear-gradient(#EFE2CF,#EFE2CF)!important}html:not(.dm) body:has(.g3fld){background-image:linear-gradient(#2F3168,#3B4080 38%,#A9754F 54%,#A9754F)!important}button,input,select,textarea{color-scheme:only light}*{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;tap-highlight-color:transparent}*:focus,*:focus-visible{outline:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="darkreader-lock"><meta name="color-scheme" content="only light"><script src="lap.js"></script><script src="mission.js"></script><script src="data-voice.js"></script><script src="voice.js"></script><script src="common.js"></script><script src="onb.js"></script><script src="lab.js"></script>
 <title>토순이 카페 · Café de Tosuni</title>
 <style>@font-face{font-family:'Yoolmi Hand';src:url(media/cf-yoolmi_hand.woff) format('woff');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2000,8 +2000,7 @@ function cafeLobby(){const ko=(()=>{try{return (LS.getItem('yoolmi-lang')||'es')
  const name=C.cafeName||(nick?(ko?nick+'의 카페':'Café de '+nick):(ko?'토순이 카페':'Café de Tosuni'));const lv=1+(C.exp|0);
  const tid=todayMenuId(),tok=!!(REC[tid]&&REC[tid].mast);
  const SK=[['ju','주스','Jugos'],['ck','쿠키','Galletas'],['ca','케이크','Pasteles']].map(x=>{let n=0;[1,2,3,4,5].forEach(d=>{const r=REC[x[0]+d];if(r&&r.mast)n+=r.stock|0});return '<span'+(n?'':' class="z"')+'>'+(ko?x[1]:x[2])+'</span><b'+(n?'':' class="z"')+'>'+n+'</b>'}).join('');
- let line='';try{const L=LS.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&LS.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const BZ=L==='LH'?1:(L==='SS'?2:3);const c=parseInt(LS.getItem('yoolmi-wm-'+L+'-w'+n+'-biz')||'0',10)||0;const r=BZ-c;
-  line=r>0?(ko?'영업 미션 <b>'+r+'번</b>':'Misión <b>'+r+'</b>'):(ko?'미션 완료':'¡Misión cumplida!')}catch(e){}
+ let line='';try{/* 카페는 레벨과 상관없이 이어지는 가게: 며칠째인지, 이번 챕터 미션이 남았으면 그것도 */const q=HLMis.cur(),t=HLMis.t(q[0],q[1]).biz,r=t-HLMis.biz(q[0],q[1],t),d=C.day|0;line=(d?(ko?'영업 <b>'+d+'일째</b>':'Día <b>'+d+'</b>'):'')+(t&&r>0?(d?' · ':'')+(ko?'미션 <b>'+r+'번</b>':'Misión <b>'+r+'</b>'):'')}catch(e){}
  const nv=[['Mapa.dc.html',SV[0],ko?'맵':'Mapa'],['Quiz.dc.html#words',SV[1],ko?'단어':'Palabras'],['Main.dc.html',SV[2],ko?'홈':'Inicio'],['Quiz.dc.html',SV[3],ko?'마을':'Pueblo'],['Cafe.dc.html?tab=1',SV[4],ko?'카페':'Café',1]];
  const el=document.createElement('div');el.id='clb';
  /* owner 2026-12-17 시안 5: 마을 탭과 같은 틀(제목+지폐, 큰 그림 카드+이름 띠) + 카페 단계 길. 정보는 그림 위 말풍선 2개(오늘의 메뉴, 영업 미션)만, 재고는 카페 안에서 */
@@ -2048,7 +2047,7 @@ window.__exT=(function(){let ko=false;try{ko=localStorage.getItem('yoolmi-lang')
 ['caE','caH'].forEach(p=>(window.__QB[p]||[]).forEach(x=>{if(x[3])x[3]=window.__exT(x[3])}));
 </script>
 <script>
-function wmAdd(sfx){try{const ls=localStorage,L=ls.getItem('yoolmi-cls')||'LH',NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
+function wmAdd(k){HLMis.add(k)}
 const DN=['','쉬움','보통','어려움','히든','히든'];
 const MN={ju:['','당근 주스','당근 사과 주스','당근 딸기 스무디','당근 레몬 에이드','당근 블루베리 스무디'],ck:['','당근 쿠키','당근 초코 쿠키','당근 마카롱','당근 버터 쿠키','당근 쌀과자'],ca:['','당근 컵케이크','당근 조각 케이크','당근 2단 케이크','당근 롤케이크','당근 티라미수']};
 const ADD={ju:[[],['당근'],['당근','사과'],['당근','딸기','얼음'],['당근','레몬'],['당근','블루베리']],ck:[[],['당근'],['당근','초코'],['당근','크림','딸기'],['당근','버터'],['당근','쌀']],ca:[[],['당근'],['당근','크림'],['당근','크림','과일'],['당근','크림','롤'],['당근','커피','크림']]};
@@ -3355,7 +3354,7 @@ const price=g=>g.yo?Math.round(30*(1+bonus()/100)):basePrice(g)+tmExtra(g)+(g.re
 fit();if(TABMODE){cafeLobby()}else if(!LABMODE){/* 가로가 된 다음에 시작(셸이 화면을 돌려 주는 순간을 기다림) */const go=()=>{if(go.d||innerWidth<=innerHeight)return;go.d=1;removeEventListener('resize',go);fit();Cafe(document.getElementById('cafe'))};addEventListener('resize',go);go()}
 </script>
 <script>(function(){
-function wmAdd(sfx){try{const ls=localStorage;let lv=0;try{const v=JSON.parse(ls.getItem('yoolmi-level')||'null');if(v&&v.level>=0&&v.level<=2)lv=v.level}catch(e){}const L=['LH','SS','GE'][lv],NW=L==='LH'?4:8;let n=1;while(n<NW&&ls.getItem('yoolmi-hw-'+L+'-w'+n)==='1')n++;const k='yoolmi-wm-'+L+'-w'+n+'-'+sfx;ls.setItem(k,String((parseInt(ls.getItem(k)||'0',10)||0)+1))}catch(e){}}
+function wmAdd(k){HLMis.add(k)}
 
 
 
@@ -3396,8 +3395,8 @@ function needs(r){const id=r.k+r.d,rk=RANK(),b=BUN(),ko=LKO(),T=(a,c)=>ko?a:c,ou
  const rec=x=>{if(!R[x].mast)out.push(T(MN[x.slice(0,2)][+x[2]]+' 레시피',`Receta: ${MNE[x]}`))};
  const bun=n=>{if(b<n)out.push(T(`묶음 ${b} / ${n}`,`Grupos ${b} / ${n}`))};
  const cls=(n,a,c)=>{if(rk<n)out.push(T(a,c))};
- if(id==='ju1'){if(rk<1&&QCW(1)<HV)out.push(T(`챕터 1 수확 ${QCW(1)} / ${HV}`,`Cosecha del capítulo 1: ${QCW(1)} / ${HV}`))}
- else if(id==='ju2'){rec('ju1');if(rk<1&&QCW(2)<HV)out.push(T(`챕터 2 수확 ${QCW(2)} / ${HV}`,`Cosecha del capítulo 2: ${QCW(2)} / ${HV}`))}
+ if(id==='ju1'){if(rk<1&&QCW(1)<HV&&HLLap.was('yoolmi-hw-LH-w1')!=='1'/* 바쁜 학생은 덜 풀고도 챕터를 마침 */)out.push(T(`챕터 1 수확 ${QCW(1)} / ${HV}`,`Cosecha del capítulo 1: ${QCW(1)} / ${HV}`))}
+ else if(id==='ju2'){rec('ju1');if(rk<1&&QCW(2)<HV&&HLLap.was('yoolmi-hw-LH-w2')!=='1')out.push(T(`챕터 2 수확 ${QCW(2)} / ${HV}`,`Cosecha del capítulo 2: ${QCW(2)} / ${HV}`))}
  else if(id==='ck1')bun(5);
  else if(id==='ck2'){rec('ck1');bun(10)}
  else if(id==='ck3'){cls(2,'꽃잎반부터','Desde Pétalo');rec('ck2')}
