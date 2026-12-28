@@ -2791,11 +2791,11 @@ body.crdg{cursor:col-resize;user-select:none}body.crdg iframe{pointer-events:non
 @media (max-width:760px),(max-height:520px){.mkt{min-height:46px;padding:0 6px}.mkt button{padding:0 6px;font-size:14.5px}.mkn{position:fixed;left:12px!important;right:12px;top:calc(56px + env(safe-area-inset-top))!important;width:auto}.mkn textarea{height:104px}}
 /* 2026-12-28 13:45 율미: 진짜 나만의 교재 느낌 */
 .mkl u{border-radius:3px 7px 4px 8px/6px 4px 7px 3px;margin:-.3% 0 0 -.4%;padding:0 .4% 0 .4%}.mkp{position:absolute;inset:0;width:100%!important;height:100%!important}.mkp path{fill:none;stroke:#2F62B5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mkl,.cv{container-type:inline-size}.mknm{position:absolute;font:400 9cqw/1.1 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#2F62B5;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis;rotate:-3deg;transform-origin:0 50%;padding:0 1cqw .6cqw;border-bottom:.7cqw solid #2F62B5;border-radius:0 0 40% 10%/0 0 1cqw 1cqw}
-.cv{display:block;position:relative;aspect-ratio:640/905}.cv .mknm{left:12.5%;top:37%}.cv img{height:100%!important;width:100%!important}.crsf button:hover img{translate:none}.cv{transition:translate .25s ease}.crsf button:hover .cv{translate:0 -5px}
+.mkl,.bcv{container-type:inline-size}.mknm{position:absolute;font:400 9cqw/1.1 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#2F62B5;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis;rotate:-3deg;transform-origin:0 50%;padding:0 1cqw .6cqw;border-bottom:.7cqw solid #2F62B5;border-radius:0 0 40% 10%/0 0 1cqw 1cqw}
+.bcv{display:block;position:relative;aspect-ratio:640/905}.bcv .mknm{left:12.5%;top:37%}.bcv img{height:100%!important;width:100%!important}.crsf button:hover img{translate:none}.bcv{transition:translate .25s ease}.crsf button:hover .bcv{translate:0 -5px}
 .crsf small.my{color:#2F62B5;margin-top:5px}
 .mkn textarea,.mkls .hw span{font:400 21px/1.45 'Yoolmi Hand','Noto Sans KR',sans-serif}.mkt .ic svg{display:block;width:27px;height:27px;margin:auto;opacity:.75}.mkt .ic.on{border-radius:12px;background:#FBE7A6}.mkt .ic.on svg{opacity:1}
-@media (min-width:1000px) and (min-height:521px){.crshelf .cv{height:max(270px,calc(50dvh - 82px))}}
+@media (min-width:1000px) and (min-height:521px){.crshelf .bcv{height:max(270px,calc(50dvh - 82px))}}
 @media (max-width:760px),(max-height:520px){.mkt button:not(.r){padding:0 7px;min-width:40px}}
 @media (max-width:360px){.mkt{padding:0 2px}.mkt button:not(.r){padding:0 5px;min-width:37px}.mkt .r{font-size:13.5px}}
 /* 2026-12-28 13:46 율미: 교재가 영상에 붙지 않게 띄우고 진한 테두리. 전체 화면 · 교재 크게일 때는 꽉 차게 */
@@ -2805,7 +2805,35 @@ body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{margin:10
  body.fsm.crv:not(.crbf):not(.crbo):not(.crnb) .dwin[data-k="v"]>.dbd{padding-left:24px}body.fsm.crv:not(.crbf):not(.crbo):not(.crnb) .crsb{padding:0 4px}body.fsm.crv:not(.crbf):not(.crbo) .dbd>.player{border-radius:14px!important;overflow:hidden;background:none}body.fsm.crv:not(.crbf):not(.crbo) .player iframe{clip-path:inset(3px round 13px)}
  body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk>.crdv{left:var(--crw,61.8%)}}
 body.fsm.crv .bkpane{container:bk/inline-size}@container bk (max-width:430px){.rdt input{display:none}.rdt{gap:12px;padding:0 12px}}@container bk (max-width:300px){.rdt b{display:none}.rdt{justify-content:space-between}.mkt{padding:0 2px;flex-wrap:wrap}.mkt button:not(.r){padding:0 4px;min-width:36px}}
-.mkt .ic.on{background:#FBE7A6!important;border-radius:12px!important}.cv .mknm{top:38.5%}
+.mkt .ic.on{background:#FBE7A6!important;border-radius:12px!important}.bcv .mknm{top:38.5%}
+/* 2026-12-28 14:00 율미: 테두리는 연하게, 강의도 교재와 똑같은 틀 · 제목 줄 · 배우는 내용 */
+.vt,.crsb small{display:none}
+body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{border:1.5px solid #DCCDB9!important;border-radius:16px!important}
+@media (min-width:761px) and (min-height:521px){
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="v"]{border:1.5px solid #DCCDB9!important;border-radius:16px!important;background:#FFFDF6!important;overflow:hidden!important;margin:4px 20px 0!important}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .vt{display:flex}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .dwin[data-k="v"]>.dbd{padding:0;gap:0;justify-content:flex-start}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .dbd>.player{border-radius:0!important;background:#FDFDFD}body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .player iframe{clip-path:none}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crsb{padding:6px 16px 10px}
+}
+@media (min-width:761px) and (min-height:521px) and (orientation:landscape){
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crv-t{visibility:hidden}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="v"]{margin:4px 0 24px 24px!important}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .dbd>.player{max-height:calc(100dvh - 64px - 28px - 46px - 56px)}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crsb{flex:1;min-height:56px;padding:0;container:cs/size;display:block}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crsb.nm{display:flex;flex-wrap:nowrap;overflow:auto;padding:0;gap:0;align-items:center;scrollbar-width:none}
+ body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crsb:not(.nm){display:flex;padding:10px 16px}
+ .crsb.nm button{white-space:nowrap;padding:0 16px!important}
+}
+.crw2{display:contents}
+@container cs (min-height:128px) and (min-width:560px){.crsb .crw2{display:flex;align-self:flex-start;width:100%;box-sizing:border-box;padding:15px 6px 6px}.crsb.nm .crw2 button{flex:1 1 0!important;min-width:0;white-space:normal;justify-content:flex-start;font-size:17px;border-left:1px solid #EADFCE}.crsb.nm .crw2 button:first-child{border:0}.crsb.nm small{display:block;margin-top:5px;font-size:14.5px;font-weight:400;line-height:1.5;color:var(--sub)}}
+@container cs (min-height:240px) and (max-width:559px){.crsb .crw2{display:flex;flex-direction:column;align-self:flex-start;width:100%;padding:14px 4px;gap:4px}.crsb.nm .crw2 button{white-space:normal;padding:8px 16px!important;font-size:17px}.crsb.nm small{display:block;margin-top:3px;font-size:14.5px;font-weight:400;line-height:1.5;color:var(--sub)}}
+.crsb.nm .crw2 span{word-break:keep-all}.crsb.nm small{word-break:keep-all;text-wrap:pretty}
+@container cs (min-height:128px){.crsb.nm .crw2 button span{font:400 21px/1.3 'Yoolmi Hand','Noto Sans KR',sans-serif}.crsb.nm small{margin-top:6px!important;font-size:14.5px!important;line-height:1.42!important}}
+@container cs (min-height:200px) and (min-width:900px){.crsb .crw2{padding-top:28px!important}.crsb.nm .crw2 button span{font-size:25px}.crsb.nm small{font-size:17px!important}}
+@media (min-width:761px) and (min-height:521px){body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .crv-t{visibility:hidden}}
+@media (min-width:761px) and (min-height:521px) and (orientation:portrait){body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{margin:16px 20px 20px!important}}
+.crsb.nm .on span{text-decoration:underline;text-decoration-color:#E0A93A;text-decoration-thickness:3px;text-underline-offset:6px}
 </style>
 </head>
 <body>
@@ -4233,7 +4261,7 @@ function vRoom(id){
   var ko=lang==='ko',q=pct(L),ai=myAI();
   var lock=L.open?'':'<div class="msg">'+esc(t('lockedMsg',{l:lvName(L.level)}))+'<br><br><a class="pill" href="#/billing">'+t('buy')+'</a></div>';
   var wins={
-    v:'<div class="player" id="player">'+cover(L,true)+lock+'</div><div class="crsb" id="crsb"></div>'+ptBar(L),
+    v:'<div class="rdt vt"><b></b><button data-crw="v">'+lc('전체 화면','Ampliar')+'</button></div><div class="player" id="player">'+cover(L,true)+lock+'</div><div class="crsb" id="crsb"></div>'+ptBar(L),
     b:'<div class="bkpane" id="bkpane"></div>', /* 2026-12-28 율미: 여기서는 보기만. 받기 · 인쇄는 '인쇄하기' 메뉴에서 */
     a:'<div class="dka">'+img('tosuni-wave','','')+'<b>'+(ko?'한글 나라':'Hangulandia')+'</b><p>'+(ko?'같은 구글 계정으로 앱에서 이어서 연습해요.':'Sigue practicando en la app con la misma cuenta de Google.')+'</p>'+'<a class="pill" href="#/app">'+(ko?'앱 받기 · 열기':'Descargar · abrir')+'</a>'+'</div>',
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>'};
@@ -5344,8 +5372,9 @@ function crPart(){var f=document.querySelector('#player iframe'),o='*';if(!f)ret
 function crNow(){var L=byId(BD.id);if(!L||!SEG||SEG.id!==L.id)return null;return crParts(L).filter(function(p){return p.no===SEG.no;})[0]||null;}
 function crTop(){var L=byId(BD.id);if(!L)return;var T=document.getElementById('crtt'),x=document.getElementById('crx'),s=document.getElementById('crsb'),p=crNow(),nb=document.body.classList.contains('crnb');
   if(T)T.textContent=document.body.classList.contains('crbo')?lc('교재','Material'):p?p.n:title(L);if(x){x.hidden=false;x.innerHTML='<span class="d">'+(document.body.classList.contains('crbo')?lc('강의 같이 보기','Ver con la clase'):nb||document.body.classList.contains('crbf')?lc('나란히 보기','Ver lado a lado'):'')+'</span><span class="m">'+(document.body.classList.contains('crbo')?lc('강의 보기','Clase'):CR.big?lc('영상 크게','Ver video'):lc('교재 크게','Ver material'))+'</span>';}
+  var vb=document.querySelector('.vt b');if(vb)vb.textContent=lc(L.no+'강 · ','Clase '+L.no+' · ')+(p?p.n:title(L));
   if(!s)return;/* 12/28 12:48 율미: 칸으로 나뉜 막대는 전체를 볼 때만. 조각을 볼 때는 하나의 영상이라 소주제 이름만(휴대폰은 없음) */var q=p?p.sub:crParts(L).map(function(y){return {t:y.s,e:y.e,n:y.n};});
-  s.className='crsb'+(p?' nm':q.length>3?' lots':'');s.innerHTML=q.map(function(y){return '<button data-crs="'+y.t+'" data-e="'+y.e+'" style="flex-grow:'+Math.max(1,Math.sqrt((y.e-y.t)/60)).toFixed(2)+'"><i><u></u></i><span>'+esc(y.n)+'</span></button>';}).join('')+'<button class="crvf" data-crw="v">'+lc('강의 전체 화면','Ampliar la clase')+'</button>';crTick(SEG&&SEG.id===L.id?SEG.at:CR.at||0);}
+  s.className='crsb'+(p?' nm':q.length>3?' lots':'');s.innerHTML='<div class="crw2">'+q.map(function(y){return '<button data-crs="'+y.t+'" data-e="'+y.e+'" style="flex-grow:'+Math.max(1,Math.sqrt((y.e-y.t)/60)).toFixed(2)+'"><i><u></u></i><span>'+esc(y.n)+'</span>'+(p&&y.d?'<small>'+esc(y.d)+'</small>':'')+'</button>';}).join('')+'</div>';crTick(SEG&&SEG.id===L.id?SEG.at:CR.at||0);}
 /* 전체 보기는 처음부터. 보던 곳은 조각과 따로 기억(이 기기) */
 function crFull(L){var t=0;try{t=+localStorage.getItem('yl-full-'+L.id)||0;}catch(e){}return t>20&&(!L.duration||t<L.duration-30)?t-3:0;}
 var crFt=0;function crFullTick(L,t){if(SEG||CR.v!=='play'||Date.now()-crFt<5000)return;crFt=Date.now();try{localStorage.setItem('yl-full-'+L.id,Math.floor(t));}catch(e){}}
@@ -5491,7 +5520,7 @@ function rdMine(id){var p=0,n=0,d;try{p=(JSON.parse(localStorage.getItem(rdKey(i
 /* 서재 */
 function crShelfHtml(lv,cls){var A=lessonsOf(lv),any=A.some(function(x){return x.pdf;});if(!any)return '<p class="rdm">'+esc(lc(lvName(lv)+' 교재는 만들고 있어요','El material de '+lvName(lv)+' está en camino'))+'</p>';
   /* 2026-12-28 율미: 속지 말고 표지, 2 × 2로 크게, 받침 막대 없이 */
-  var nm=mkName(),h='<div class="crsf">'+A.map(function(x){return '<button data-crb="'+esc(x.id)+'"'+(x.open&&x.pdf?'':' class="off"')+'><span class="cv"><img src="'+IMG+'book-'+esc(lv)+'-cvl.webp" alt="" width="640" height="905">'+(x.open&&x.pdf&&nm?'<em class="mknm">'+esc(nm)+'</em>':'')+'</span><span><b>'+lc('교재 ','Material ')+x.no+'</b><small>'+esc(title(x))+'</small>'+(x.open&&x.pdf?rdMine(x.id):'')+'</span></button>';}).join('')+'</div>';
+  var nm=mkName(),h='<div class="crsf">'+A.map(function(x){return '<button data-crb="'+esc(x.id)+'"'+(x.open&&x.pdf?'':' class="off"')+'><span class="bcv"><img src="'+IMG+'book-'+esc(lv)+'-cvl.webp" alt="" width="640" height="905">'+(x.open&&x.pdf&&nm?'<em class="mknm">'+esc(nm)+'</em>':'')+'</span><span><b>'+lc('교재 ','Material ')+x.no+'</b><small>'+esc(title(x))+'</small>'+(x.open&&x.pdf?rdMine(x.id):'')+'</span></button>';}).join('')+'</div>';
   return '<div class="'+cls+'">'+h+'</div>';}
 function rdShelf(){var el=document.getElementById('bkpane'),L=byId(BD.id);if(!el||!L)return;bookTok++;mkClose();MK.on=false;MK.tool='';RDR.shelf=true;RDR.id='';RDR.st=null;el.innerHTML='<div class="crsh"><h3>'+lc('어떤 교재를 펼까요?','¿Qué material abrimos?')+'</h3>'+crShelfHtml(L.level,'')+'</div>';crTop();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crb],[data-rdx],[data-rdf],[data-crt]');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
