@@ -1,4 +1,4 @@
-/* 한글란디아 탐험 (맵에서 열림, 2026-12-27 사장님 확정). 조각 하나를 보면 이야기 하나가 열린다.
+/* 한글란디아 에피소드 (맵에서 열림, 2026-12-27 사장님 확정). 조각 하나를 보면 이야기 하나가 열린다.
    HLTrek.open(id, { ko, next, onDone, gift, book, onClose })   id = '1-1' … '4-3' (씨앗)   HLTrek.BK = 비법책 → 이야기 번호
    시나리오: Docs "맵 이야기 시나리오". 이 파일은 무대(그림 · 말풍선 · 손동작)와 씨앗 이야기 12개.
    규칙: 점수 · X · "틀렸어요" 없음. 두 번 안 맞으면 맞는 조각이 흔들려 알려 준다. 한국어 소리는 녹음(hlVo)만, 없으면 발음 표기만. */
@@ -101,7 +101,7 @@
     const host = D.createElement('div'), box = D.createElement('div'), root = host.attachShadow({ mode: 'open' });
     host.id = 'hl-trek'; host.className = 'gdi-ov'; host.style.cssText = 'position:fixed;inset:0;z-index:400'; host.setAttribute('data-noassist', ''); host.setAttribute('data-nosfx', '');
     root.appendChild(box); box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.closest('[data-nosfx]')) sfx('tap'); });
-    box.id = 'hl-trek'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('한글란디아 탐험', 'Aventura en Hangulandia'));
+    box.id = 'hl-trek'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('한글란디아 에피소드', 'Episodio en Hangulandia'));
     box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg${fx}"><div class="b"><img src="media/${top ? 'jr-p-top' : pre + 'b' + sky}.webp"${top ? ' style="filter:saturate(.45) sepia(.28) brightness(.94)"' : ''} alt=""></div><div class="r"><img src="media/${top ? 'jr-p-top' : pre + 'r' + sky}.webp" alt=""></div></div><div class="ng"></div>
       <div class="tp">${[1, 2, 3].map((k) => `<i class="${k < no ? 'on' : k === no ? 'now' : ''}"></i>`).join('')}</div>
       <div class="sb no" aria-live="polite"><div class="tx"></div><span class="go" hidden></span><svg class="tl" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0Q9 5 8 17Q20 10 25 0" fill="#FFFBF3" stroke="#6E4B33" stroke-width="2" stroke-linejoin="round"/><path d="M0 -2H26V.6H0Z" fill="#FFFBF3"/></svg></div>
@@ -248,7 +248,7 @@
   const SEED = {
     async '1-1'(S) {
       S.put('home', { img: ART.home, x: 50, y: 50.5, w: 24, z: 2 });
-      await S.title(S.T('한글란디아 탐험', 'Aventura en Hangulandia'), S.T('집으로 가는 길', 'El camino a casa'));
+      await S.title(S.T('한글란디아 에피소드', 'Episodio en Hangulandia'), S.T('집으로 가는 길', 'El camino a casa'));
       S.put('ex', { act: 'ex', x: 50, y: -1, w: 236, z: 12 }); await S.wait(350); S.act('ex', 'up');
       await S.say('ex', '이번엔, 네 차례야.', 'Ahora te toca a ti.');
       S.act('ex', 'invite'); await S.say('ex', '저 멀리 우리 집이 보여.<br>같이 가 줄래?', 'Allá lejos está nuestra casa.<br>¿Me acompañas?');
@@ -420,7 +420,7 @@
   const JOB = [['학생이에요', 'estudiante'], ['회사원이에요', 'empleado/a'], ['선생님이에요', 'profesor/a'], ['간호사예요', 'enfermero/a']];
   const SPROUT = {
     async 's1-1'(S) {
-      await S.title(S.T('한글란디아 탐험', 'Aventura en Hangulandia'), S.T('산꼭대기 샘', 'El manantial de la cima'));
+      await S.title(S.T('한글란디아 에피소드', 'Episodio en Hangulandia'), S.T('산꼭대기 샘', 'El manantial de la cima'));
       await enter(S, 24);
       await S.say('tos', '꼭대기 샘이 막혔대.<br>올라가 보자.', 'Dicen que el manantial de la cima está tapado. ¡Subamos!');
       S.hush(); await S.wait(300); S.act('tos', 'hear');
@@ -477,6 +477,6 @@
     },
   };
   const EP = Object.assign({}, SEED, SPROUT); /* 새싹 1화도 학생용 앱에(2026-12-27 16:39 사장님 "시험판에만 있는 거 앱에 다 적용") */
-  W.HLTrek = { open, BK, IDS: Object.keys(EP), has: (id) => !!EP[id], K, climb, enter, follow,
+  W.HLTrek = { open, flower, BK, IDS: Object.keys(EP), has: (id) => !!EP[id], K, climb, enter, follow,
     /* 다른 파일의 이야기 더하기(trek-ss.js · trek-ge.js) */ add(eps, bk, mean) { addMean(mean || {}); Object.assign(EP, eps); Object.assign(BK, bk); W.HLTrek.IDS = Object.keys(EP); } };
 })();

@@ -1,6 +1,6 @@
 /* 맵의 책장과 무전 (2026-12-27 사장님 확정). 쓰는 곳: Mapa
    HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, faces, go }, busy, book, sig })
-     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(씨앗은 탐험을 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
+     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(씨앗은 에피소드를 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
    HLShelf.gift({ ko, c, names, bg, next }) 이야기를 마치면 비법책을 받는 화면
    HLShelf.ring({ ko, name, onAnswer }) 무전이 토순이 머리 위 약간 오른쪽에서 울림. 안 받으면 책장으로 들어감 → fly() */
 (() => {
@@ -129,7 +129,7 @@
       const cut = () => { const h = W.innerHeight, w = Math.min(W.innerWidth, 480); g.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); }; cut();
       g.innerHTML = `<div class="wl"><i></i></div><div class="in"><div class="hd"><img src="media/sh-top.webp" alt=""><b>${T('비법책', 'Libros secretos')}</b></div><div class="up"><h2>${n > 1 ? T(`비법책 ${n}권을 받았어요!`, `¡Recibiste ${n} libros secretos!`) : T('비법책을 받았어요!', '¡Recibiste un libro secreto!')}</h2><div class="bs${n > 1 ? ' m' : ''}" aria-hidden="true">${list.map(() => `<span class="bk"><img class="op" src="media/sh-b-${o.c}.webp" alt=""><img class="lk" src="media/sh-b-lock.webp" alt=""></span>`).join('')}</div></div>
         <div class="nm"><span></span></div><div class="dn"><div class="tx"><p>${T('배운 것이 이 안에 다 있어요.<br>맵의 ‘비법책’에서 언제든 꺼내 보세요.', 'Aquí está todo lo que aprendiste.<br>Búscalo cuando quieras en «Secretos», en el mapa.')}</p></div>
-        <div class="tx bt"><button type="button" data-r="open">${T('펼쳐 보기', 'Abrir el libro')}</button><button type="button" class="t" data-r="${o.next ? 'next' : 'map'}">${o.next ? T('다음 이야기', 'Siguiente aventura') : T('맵으로', 'Al mapa')}</button></div></div></div>`;
+        <div class="tx bt"><button type="button" data-r="open">${T('펼쳐 보기', 'Abrir el libro')}</button><button type="button" class="t" data-r="${o.next ? 'next' : 'map'}">${o.next ? T('다음 이야기', 'Siguiente episodio') : T('맵으로', 'Al mapa')}</button></div></div></div>`;
       g.querySelector('.nm span').textContent = list.join(' · ') + (n > 3 ? ' …' : '');
       const fin = (r) => { if (end) return; end = true; W.__hlBack = back; D.removeEventListener('keydown', key, true); g.style.pointerEvents = 'none'; const fly = r === 'map' && !calm(); if (fly) { const b = g.querySelector('.bs').getBoundingClientRect(); g.style.setProperty('--fx', (W.innerWidth - 51 - b.left - b.width / 2) + 'px'); g.style.setProperty('--fy', (W.innerHeight - 132 - b.top - b.height / 2) + 'px'); g.classList.add('go'); sfx('paper'); } else g.classList.remove('on'); setTimeout(() => g.remove(), fly ? 800 : 450); done(r); };
       const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); fin('map'); } };
