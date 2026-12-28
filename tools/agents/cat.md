@@ -14,9 +14,9 @@
 1. 앱(시험판): `python3 tools/build.py --channel test` 뒤 기기마다
    `W=<폭> H=<높이> L=ko|es SHOTS=<폴더> node tools/qa/es-fit.js 'Main,Mapa,Quiz,Quiz#words,Nivel,Carta?c=to,Carta?c=so'` (채팅은 친구 주소가 있어야 열려요)
    카페는 가로 5종으로 `'Cafe'`.
-2. 홈페이지 · 학생 공간 · 관리자: 실제로 올라간 사이트 = 저장소 `site-deploy` 브랜치의 `out/`.
-   `git fetch origin site-deploy && git worktree add /tmp/sd-cat origin/site-deploy`
-   `SITE=/tmp/sd-cat/out SHOTS=<폴더> node tools/agents/design-web.js tier1,tier2,web`
+2. 홈페이지 · 학생 공간 · 관리자: 실제로 올라간 사이트 = 저장소 `site-live` 브랜치.
+   `git fetch origin site-live && git worktree add /tmp/sd-cat origin/site-live`
+   `SITE=/tmp/sd-cat SHOTS=<폴더> node tools/agents/design-web.js tier1,tier2,web`
 3. 결과(json)만 믿지 말고 스크린샷을 꼭 눈으로 봐요(가려진 글자끼리 겹침 같은 가짜 경고가 있어요). 문제 화면은 빨간 동그라미를 그려 프로젝트 문서에 붙여요.
 4. 어제 스크린샷과 비교해서 의도하지 않게 바뀐 곳을 찾아요(다른 작업 창이 망가뜨린 것).
 

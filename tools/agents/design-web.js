@@ -1,5 +1,5 @@
 // 디자인 고양이: 홈페이지 + 학생 공간 + 관리자 화면을 지원 기기 전부 × 한국어·스페인어로 찍고 검사해요.
-// 쓰는 법: SITE=<사이트 폴더(site-deploy의 out)> SHOTS=<스크린샷 폴더> node tools/agents/design-web.js [tier1,tier2,web]
+// 쓰는 법: SITE=<사이트 폴더(site-live)> SHOTS=<스크린샷 폴더> node tools/agents/design-web.js [tier1,tier2,web]
 // 결과: SHOTS/web.json (화면마다 문제 목록) + 스크린샷. 문제 종류:
 //  OVERFLOW 가로로 밀림 · IMG 그림 깨짐 · ERR 화면 오류 · CUT/SPILL/OUTBOX 글자 넘침 · SHADOW 버튼 그림자(사장님 금지) · SMALL 누르기 작은 버튼(<44px, 1단계 폰만)
 const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
