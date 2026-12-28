@@ -418,7 +418,7 @@
       if (!sb) { fin(); return Promise.resolve(); }
       /* 12/27: 저장이 끝난 것을 보고 나가요. 못 올린 기록이 있으면 알려 주고, 1분 안에 한 번 더 누르면 그대로 나감 */
       var left = function () { return LS.getItem('hl-sync-uid') === user.id && (diff().n || coinsNow() !== coinsBase() || cafeDelta() || getOp()); };
-      var tm = new Promise(function (ok) { setTimeout(ok, 6000); }), out = function () { return sb.auth.signOut().then(fin, fin); };
+      var tm = new Promise(function (ok) { setTimeout(ok, 6000); }), out = function () { return sb.auth.signOut({ scope: 'local' }).then(fin, fin); };   /* 12/29: 이 기기만. 전에는 한 곳에서 나가면 다른 기기까지 풀렸음 */
       if (!user || (AUTH.outAt && Date.now() - AUTH.outAt < 60000)) return out();
       return Promise.race([Promise.resolve(push(true)).then(function () { return left() ? push(true) : null; }), tm]).catch(function () {}).then(function () {
         if (!left()) return out();
