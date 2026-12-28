@@ -54,7 +54,7 @@ async function file(env, ctx, req, key, pub) {
 function page(vid, t, meta) {
   const subs = (meta.subs || []).map(l => `<track kind="subtitles" srclang="${l}" label="${l === 'ko' ? '한국어' : 'Español'}" src="/v/${t}/${vid}/${l}.vtt">`).join('');
   return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Coreana Yoolmi</title>
-<style>html,body{margin:0;height:100%;background:#000}video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+<style>html,body{margin:0;height:100%;background:#FBF9F5}:fullscreen,:fullscreen body{background:#000}video{width:100%;height:100%;display:block;background:none;object-fit:contain}video:fullscreen{background:#000}
 #m{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:#2E2A27;color:#FBF7EF;font:500 16px/1.5 system-ui,sans-serif}
 #m button{font:inherit;color:inherit;background:none;border:0;padding:10px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #c{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:4px;padding:34px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(30,22,18,.78));font:500 14px/1 system-ui,sans-serif;transition:opacity .25s;touch-action:manipulation}
