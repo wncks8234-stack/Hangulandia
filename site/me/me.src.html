@@ -4549,7 +4549,7 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
     '<p class="sm pgnote">'+lc('줄을 누르면 영수증 · 구매 취소가 나와요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver el recibo o cancelar la compra. El recibo también está en el correo de Paddle.')+'</p>';}
 function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){return p.level===l;})[0];},ORD=['LH','SS','GE'],la=lvLeft('ALL');
   var top=Math.max.apply(null,m.map(function(p){return ORD.indexOf(p.level);}).concat([0]));
-  return '<p class="sm pgnote">'+lc('남은 날은 새 레벨에 더해져요. 지금 레벨은 원래 끝나는 날까지 볼 수 있어요.','Los días que te quedan se suman al nuevo nivel. Tu nivel actual sigue abierto hasta su fecha.')+'</p><div class="pb-rows pglv">'+
+  return '<p class="sm pgnote">'+lc('레벨마다 결제한 날부터 따로 시작해요. 지금 레벨은 원래 끝나는 날까지 볼 수 있어요.','Cada nivel empieza el día que lo pagas. Tu nivel actual sigue abierto hasta su fecha.')+'</p><div class="pb-rows pglv">'+
   /* 먼저 끝난 아래 레벨은 다시 살 수 있게 (2026-12-28 레벨마다 따로 끝남) */ORD.filter(function(l,i){return i>=top||(S.purchases||[]).some(function(p){return p.level===l&&(!p.active||daysTo(p.ends_at)<=7);});}).map(function(l){var o=own(l),ed=!o&&(S.purchases||[]).some(function(p){return p.level===l;}),ok=canBuy(l)||!!o,k=ok?null:pbLock(l),dd=PDAY[l],lf=lvLeft(l);
     var side=ok?payOpen(l)?'<button class="pgbuy" data-buy="'+l+'">'+lc('결제하기','Pagar')+'</button>':'':'<span class="pb-lk">'+PBI.lock+'</span>';
     var sm=o?lc('이용 중이에요','Lo tienes activo'):ed&&ok&&!lf?lc('끝났어요','Terminó'):k?esc(k.t)+(k.a?' · '+k.a:''):lf?lc('남은 날과 더해 '+(lf+dd)+'일','En total '+(lf+dd)+' días'):t('what'+l);
@@ -4570,9 +4570,8 @@ var BP={sel:null},LVW={LH:['한글을 읽고 써요','Lee y escribe'],SS:['한�
 function kstDay(d){return new Date(new Date(d).getTime()+32400000).toISOString().slice(0,10);}
 function tdone(){return !S.admin&&!!(S.test&&S.test.at&&kstDay(S.test.at)===kstDay(Date.now()));}
 function lvRec(){var le=lastEnded();if(S.test&&S.test.best==='SS'&&canBuy('SS')&&!(le&&le.level==='GE'))return 'SS';if(le&&canBuy(le.level))return le.level;return S.test?'LH':null;}
-/* 2026-12-28 사장님: 기간은 레벨마다 따로. 새로 사는 레벨에 더해지는 날 = 그 레벨을 이용 중이면 그 남은 날, 아니면 아래 레벨의 남은 날, 패키지는 가장 늦은 날 (서버 pay_base_v2와 같은 셈) */
-function lvLeft(l){var O=['LH','SS','GE'],i=O.indexOf(l),a=mine().map(function(p){return {l:p.level,k:p.pack,d:daysTo(p.ends_at)};}).filter(function(x){return x.d<3650;}),mx=function(f){var b=a.filter(f).map(function(x){return x.d;});return b.length?Math.max.apply(null,b):0;};
-  return l==='ALL'?mx(function(){return 1;}):mx(function(x){return x.l===l||x.k;})||mx(function(x){return O.indexOf(x.l)<i;});}
+/* 2026-12-28 13:58 사장님: 레벨마다 산 날부터 씨앗 50일 · 새싹 100일 · 꽃잎 100일, 다음 레벨에 남은 날을 더하지 않음. 이용 중인 같은 레벨을 다시 살 때만 그 남은 날에 이어짐 (서버 pay_base_v2와 같은 셈) */
+function lvLeft(l){var a=mine().filter(function(p){return p.pack||p.level===l;}).map(function(p){return daysTo(p.ends_at);}).filter(function(d){return d<3650;});return a.length?Math.max.apply(null,a):0;}
 /* 2026-12-26 15:35 사장님 '가독성' → 토론 뒤: 글자 16px 이상, 한 레벨에 한 줄 설명, 화면마다 할 일 하나, 가격과 버튼이 첫 화면에 */
 function amtNum(s){var m=String(s).match(/\d[\d.,\u00a0\u202f' ]*\d|\d/);if(!m)return null;var d=/[.,]\d\d$/.test(m[0])?2:0;return {v:+m[0].replace(/\D/g,'')/(d?100:1),d:d,k:m[0],c:d?m[0].slice(-3,-2):''};}
 function amtLike(s,v){var a=amtNum(s),x=v.toFixed(a.d).split('.'),g=(a.k.match(/\d([.,\u00a0\u202f' ])\d{3}/)||[])[1]||(a.c===','?'.':',');return String(s).replace(a.k,x[0].replace(/\B(?=(\d{3})+$)/g,g)+(a.d?a.c+x[1]:''));}
@@ -5003,7 +5002,7 @@ function vAdPay(){
     return '<tr><th>'+c[0]+' <small>세금 '+Math.round(c[1]*100)+'%</small></th><td>−'+a[0]+'</td><td>−'+a[1]+'</td><td><b>'+a[2]+'</b></td><td>−'+b[0]+'</td><td>−'+b[1]+'</td><td><b>'+b[2]+'</b></td></tr>';}).join('');
   var money='<div class="pyt"><table><thead><tr><th></th><th colspan="3">씨앗 US$9.99</th><th colspan="3">새싹 · 꽃잎 US$32.99</th></tr><tr><th></th><th>세금</th><th>수수료</th><th>받는 돈</th><th>세금</th><th>수수료</th><th>받는 돈</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<p class="sm">달러 기준(멕시코는 199 · 649페소로 받아서 거의 같아요) · 가격에 세금이 들어 있어요(미국 등은 세금을 따로 붙여요) · 수수료는 건마다 5% + 0.5달러 · 세금은 Paddle이 학생 나라(한국 국세청, 멕시코 SAT 등)에 대신 내요</p>';
-  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 50일 · 새싹 · 꽃잎 100일 · 세 레벨 패키지 250일)</li><li>이어서 사면 남은 날에 더하기 (끝나는 날은 레벨마다 따로)</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
+  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 50일 · 새싹 · 꽃잎 100일 · 세 레벨 패키지 250일)</li><li>레벨마다 산 날부터 따로 세기 (같은 레벨을 다시 사면 이어서)</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
     '<div><h3>사장님이 하는 것</h3><ul><li>환불 요청이 오면 Paddle에서 환불 누르기</li><li>정산 받은 돈의 한국 세금 신고 (종합소득세)</li><li>결제가 안 된다는 학생 연락 답하기 (WhatsApp)</li></ul></div></div>';
   var P=AD.pay,list;
   if(P===null)list='<p class="sm">불러오는 중…</p>';
