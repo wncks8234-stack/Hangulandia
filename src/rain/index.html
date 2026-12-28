@@ -369,7 +369,7 @@ function end(){if(!PLANT){gave=HOST?.win(missed.length)||0;goal=gave>0;state='wi
   if(HOST)save();view()}
 function count(){const e=$('tot');if(!e||reduce)return;const t0=performance.now(),T=pts,f=n=>{if(!e.isConnected)return;const k=Math.min(1,(n-t0)/900);e.textContent=Math.round(T*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* 서버: 시작할 때 번호를 받고, 끝나면 그 번호로 한 번 저장. 순위는 저장한 뒤 다시 읽음 */
-function takeBoard(b){if(!b||b.state!=='ok')return;RIVAL=(b.top||[]).filter(x=>!x.me).map(x=>[x.nick==='토순이 친구'&&lang==='es'?'Amigo de Tosuni':x.nick,x.n,x.lv||0]);best=Math.max(best,b.best||0);if(b.me&&b.me.n>=week.n){week.n=b.me.n;week.l=b.me.lv||0}resetAt=b.reset;}
+function takeBoard(b){if(!b||b.state!=='ok')return;RIVAL=(b.top||[]).filter(x=>!x.me).map(x=>[x.nick==='토순이 카페'&&lang==='es'?'Café de Tosuni':x.nick,x.n,x.lv||0]);best=Math.max(best,b.best||0);if(b.me&&b.me.n>=week.n){week.n=b.me.n;week.l=b.me.lv||0}resetAt=b.reset;}
 async function save(){const id=run;run=null;$('ft').dataset.s='';let ok=false;try{const g=await id;if(g){const q=await HOST.finish(g,lv,pts,hits,maxC);ok=!!(q&&q.ok);takeBoard(await HOST.board())}}catch{}if(state==='win'||state==='lose'){board5();$('ex').textContent=ok||!pts?'':L.nosave}else if(state==='home')view()}
 /* 2026-12-27 22:34 율미 "1위를 하고 싶을 정도로": 순위 화면은 시상대와 왕관, 끝난 화면은 1등 + 내 바로 위 · 아래 + 왕관까지 남은 점수 */
 const CROWN='<svg class="cw" viewBox="0 0 48 36" aria-hidden="true"><path d="M5 30L2.500 9.500l11 8L24 3l10.500 14.500 11-8L43 30z" fill="#FFD24A"/><path d="M5 30h38v3.500H5z" fill="#F0B429"/><circle cx="24" cy="21" r="3.200" fill="#fff" fill-opacity=".85"/></svg>',num=n=>n.toLocaleString(lang==='es'?'es-MX':'ko-KR');
