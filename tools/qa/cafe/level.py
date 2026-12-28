@@ -93,12 +93,14 @@ with sync_playwright() as p:
         ok(name + ' 배운 말만', got <= learned, sorted(got)); ok(name + ' 다음 챕터만', new == {nxt}, sorted(new)); pg.close()
     pg = page(b, student(1, 8)); ok('다 배운 학생은 다음 말이 없음', pg.evaluate('KN.next()') == -1); pg.close()
     if '--fast' not in sys.argv:
-        for name, lang, answer in (('ko', 'ko', lambda i, nw: not nw and i != 1), ('es', 'es', lambda i, nw: not nw and i != 1)):
+        for name, lang, answer in (('ko', 'ko', None), ('es', 'es', None)):
+            missed = []  # 배운 말의 첫 문제를 틀림(차례로 정하면 그 손님이 안 배운 말일 때 검사가 흔들렸음, 12/28)
+            answer = lambda i, nw, m=missed: not nw and (len(m) > 0 or m.append(i) is not None)
             pg = page(b, student(1, 3, lang)); end, log = shift(pg, name, answer)
             new = [x for x in log if x[0]]
             ok(name + ' 안 배운 말 손님이 옴', len(new) >= 1, f'{len(new)}/{len(log)}'); ok(name + ' 언제 배우는지', all(('배울 말이에요' if lang == 'ko' else 'Lo aprenderás') in x[2] for x in new))
             ok(name + ' 안 배운 말은 재료를 안 버림', not any('재료 1개' in x[2] or 'Perdiste 1' in x[2] for x in new)); print(end)
-            ok(name + ' 다시 올 손님이 저장됨', pg.evaluate("(JSON.parse(localStorage.getItem('yoolmi-cafe')).rtq||[]).length") >= 1)
+            ok(name + ' 다시 올 손님이 저장됨', pg.evaluate("(JSON.parse(localStorage.getItem('yoolmi-cafe')).rtq||[]).length") >= (1 if missed else 0))
             print(pg.evaluate("localStorage.getItem('yoolmi-cq')")); ok(name + ' 오류 없음', not pg.errs, pg.errs[:2]); pg.close()
         weak = {'yoolmi-cq': json.dumps({f'caE:x{i}': [0, 5] for i in range(3)})}
         for lang in ('ko', 'es'):
