@@ -103,10 +103,10 @@
     ai_ink: [['{w} 익힌 것을 기억하시오?', '{n}문제로 되새겨 보시오.'], ['¿Recuerda lo {w}?', 'Repáselo con {n} preguntas.']],
   };
   const SAYM = {
-    ai_star: [['{c}챕터를 다시 만나는 날이에요!', '{n}문제로 얼마나 기억나는지 봐요.'], ['¡Hoy vuelve el capítulo {c}!', 'Veamos qué recuerdas: {n} preguntas.']],
-    ai_bubble: [['퐁! {c}챕터를 다시 만나는 날!', '{n}문제만 톡톡 풀어 보자!'], ['¡Pop! ¡Vuelve el capítulo {c}!', '¡{n} preguntas y listo!']],
-    ai_firefly: [['{c}챕터가 다시 반짝여요', '{n}문제로 천천히 떠올려 봐요.'], ['El capítulo {c} vuelve a brillar', 'Recuérdalo con calma: {n} preguntas.']],
-    ai_ink: [['{c}챕터를 다시 만날 때가 되었소', '{n}문제로 되새겨 보시오.'], ['Hoy vuelve el capítulo {c}', 'Repáselo con {n} preguntas.']],
+    ai_star: [['챕터 {c}, 다시 만나는 날이에요!', '{n}문제로 얼마나 기억나는지 봐요.'], ['¡Hoy vuelve el capítulo {c}!', 'Veamos qué recuerdas: {n} preguntas.']],
+    ai_bubble: [['퐁! 챕터 {c}, 다시 만나는 날!', '{n}문제만 톡톡 풀어 보자!'], ['¡Pop! ¡Vuelve el capítulo {c}!', '¡{n} preguntas y listo!']],
+    ai_firefly: [['챕터 {c}, 다시 반짝여요', '{n}문제로 천천히 떠올려 봐요.'], ['El capítulo {c} vuelve a brillar', 'Recuérdalo con calma: {n} preguntas.']],
+    ai_ink: [['챕터 {c}, 다시 만날 때가 되었소', '{n}문제로 되새겨 보시오.'], ['Hoy vuelve el capítulo {c}', 'Repáselo con {n} preguntas.']],
   };
   const one = (s, n) => (n === 1 ? s.replace('1 preguntas', '1 pregunta') : s);
   function say(ai, ko, r) {
