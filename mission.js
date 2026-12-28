@@ -3,11 +3,11 @@
    HLMis.t(c, n)          : { trek 탐험, rain 단어 비, lab 연구소, biz 카페, trip 여행 }  한 번 열린 것은 그 뒤 챕터 · 레벨에서 빠지지 않음
    HLMis.add(종류)        : 지금 레벨 · 챕터의 횟수 +1 (yoolmi-wm-레벨-w챕터-종류)
    HLMis.biz(c, n, 필요)  : 카페 영업 횟수. 더 한 영업은 다음 챕터 · 다음 레벨로 넘어감(그래도 챕터마다 한 번은 새로 엶)
-   글자 쓰기: 글자마다 3번, 같은 글자는 하루에 한 번만 셈. yoolmi-wr-묶음 [쓴 글자], yoolmi-wrn-묶음 {글자: [몇 번, 마지막 날]}
-   HLMis.wn(묶음, i) 몇 번 · today(묶음, i) 오늘 썼는지 · wrote(묶음, i) 한 번 더 씀(yoolmi-wr에 넣기 전에 부름) · R 반복 수 */
+   글자 쓰기: 글자마다 3번(1챕터 자음 · 모음은 2번, 12/28 12:23 사장님), 같은 글자는 하루에 한 번만 셈. yoolmi-wr-묶음 [쓴 글자], yoolmi-wrn-묶음 {글자: [몇 번, 마지막 날]}
+   HLMis.wn(묶음, i) 몇 번 · today(묶음, i) 오늘 썼는지 · wrote(묶음, i) 한 번 더 씀(yoolmi-wr에 넣기 전에 부름) · R(묶음) 반복 수 */
 (function () {
   'use strict';
-  const W = window, LS = W.localStorage, LV = ['LH', 'SS', 'GE'], R = 3;
+  const W = window, LS = W.localStorage, LV = ['LH', 'SS', 'GE'], R = (s) => (s === 'jaeum' || s === 'moeum' ? 2 : 3);
   const get = (k, d) => { try { const v = JSON.parse(LS.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const day = () => { const z = W.__hlD(); return Math.round(Date.UTC(z.getUTCFullYear(), z.getUTCMonth(), z.getUTCDate()) / 864e5); };
   const NW = (c) => (c === 'LH' ? 4 : 8), I = (k) => parseInt(LS.getItem(k) || '0', 10) || 0;
