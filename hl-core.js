@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261228.1323-0e3375b', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261228.1528-191468d', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -222,6 +222,8 @@
     var keep = {};
     for (var i = 0; i < LS.length; i++) { var k = LS.key(i) || ''; if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k])) keep[k] = 1; }
     Object.keys(keep).forEach(function (k) { LS.removeItem(k); });
+    /* 12/29 사장님: 기록을 지웠는데 챕터 1이 읽은 것으로 되살아남 → 처음부터 하거나 다른 계정이면 이 폰에 남은 '본 강의 조각' 목록도 지움(맵에서 다시 받음) */
+    if (!keepProt || !Object.keys(state || {}).some(function (k) { return k.indexOf('yoolmi-') === 0; })) LS.removeItem('yoolmi-lparts');
     Object.keys(state || {}).forEach(function (k) { if (k.indexOf('yoolmi-') === 0 && !DEVICE.test(k) && !(keepProt && PROT[k]) && typeof state[k] === 'string') LS.setItem(k, state[k]); });
     try { renameWords(LS); } catch (e) {}  /* a server copy saved by an older app still has the old words */
     LS.setItem('yoolmi-data-v', String(LATEST));
