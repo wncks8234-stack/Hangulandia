@@ -56,8 +56,13 @@ function page(vid, t, meta) {
   return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Coreana Yoolmi</title>
 <style>html,body{margin:0;height:100%;background:#000}video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
 #m{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:#2E2A27;color:#FBF7EF;font:500 16px/1.5 system-ui,sans-serif}
-#m button{font:inherit;color:inherit;background:none;border:0;padding:10px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}</style>
-<video id="v" controls playsinline preload="metadata" controlslist="nodownload" poster="/v/${t}/${vid}/poster.jpg">${subs}</video><div id="m" role="alert"><span></span><button type="button"></button></div>
+#m button{font:inherit;color:inherit;background:none;border:0;padding:10px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#c{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;gap:4px;padding:34px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(30,22,18,.78));font:500 14px/1 system-ui,sans-serif;transition:opacity .25s;touch-action:manipulation}
+.pt #c{display:flex}.pt.hide #c{opacity:0;pointer-events:none}.pt.hide{cursor:none}
+#c button{flex:none;min-width:40px;height:40px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center}#c svg{width:22px;height:22px;fill:currentColor}
+#c span{flex:none;font-variant-numeric:tabular-nums;padding:0 6px 0 2px}#c input{flex:1;min-width:40px;height:28px;margin:0 6px;accent-color:#F4D36B;cursor:pointer}
+@media(max-width:420px){#c{padding:26px 4px 3px;font-size:13px}#c button{min-width:36px}}</style>
+<video id="v" controls playsinline preload="metadata" controlslist="nodownload" poster="/v/${t}/${vid}/poster.jpg">${subs}</video><div id="c"><button id="cp" type="button"></button><span id="ct"></span><input id="cr" type="range" min="0" max="1000" value="0" step="1"><button id="cs" type="button">1×</button><button id="cm" type="button"></button><button id="cf" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM18 15h2v5h-5v-2h3zM6 15v3h3v2H4v-5z"/></svg></button></div><div id="m" role="alert"><span></span><button type="button"></button></div>
 <script src="/_lib/player.min.js"></script><script src="/_lib/hls.min.js"></script><script>
 (function(){var v=document.getElementById('v'),src='/v/${t}/${vid}/master.m3u8',h=null,ready=false,fix=0;
 var ko=/[?&]l=ko/.test(location.search)||(!/[?&]l=/.test(location.search)&&/^ko/.test(navigator.language||''));document.documentElement.lang=ko?'ko':'es';
@@ -69,6 +74,21 @@ document.querySelector('#m button').onclick=function(){try{parent.postMessage(JS
 if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:400000});
 h.on(Hls.Events.ERROR,function(_,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&fix++<3)h.recoverMediaError();else msg();});
 h.loadSource(src);h.attachMedia(v);}else{v.src=src;v.addEventListener('error',msg);}
+/* 2026-12-28 율미: 조각을 볼 때는 그 조각만 하나의 영상처럼(시간 · 막대가 0부터 조각 길이까지). 부모 화면이 {method:'part',s,e}로 알려 줌. e가 0이면 원래 재생기 */
+var P=null,D=document.documentElement,$=function(i){return document.getElementById(i);},drag=false,hd=0,I={p:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.500z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',v:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 8.500a4.500 4.500 0 0 1 0 7v-2a2.500 2.500 0 0 0 0-3z"/></svg>',m:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 9.400 16.400 8 18.500 10.100 20.600 8 22 9.400 19.900 11.500 22 13.600 20.600 15 18.500 12.900 16.400 15 15 13.600 17.100 11.500z"/></svg>'};
+function f(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);}
+function show(){D.classList.remove('hide');clearTimeout(hd);hd=setTimeout(function(){if(P&&!v.paused&&!drag)D.classList.add('hide');},2800);}
+function draw(){if(!P)return;var L=P.e-P.s,t=Math.min(L,Math.max(0,v.currentTime-P.s));$('ct').textContent=f(t)+' / '+f(L);if(!drag)$('cr').value=Math.round(t/L*1000);$('cp').innerHTML=v.paused?I.p:I.s;$('cp').setAttribute('aria-label',v.paused?(ko?'재생':'Reproducir'):(ko?'멈춤':'Pausa'));$('cm').innerHTML=v.muted?I.m:I.v;$('cs').textContent=v.playbackRate+'×';}
+function tog(){if(v.paused){if(P&&v.currentTime>=P.e-.6)v.currentTime=P.s;v.play();}else v.pause();}
+window.addEventListener('message',function(e){if(e.source!==parent)return;var d;try{d=JSON.parse(e.data);}catch(x){return;}if(!d||d.context!=='yoolmi-video'||d.method!=='part')return;
+P=d.e>d.s?{s:+d.s,e:+d.e}:null;D.classList.toggle('pt',!!P);D.classList.remove('hide');v.controls=!P;draw();show();});
+v.addEventListener('timeupdate',function(){if(P&&v.currentTime>=P.e-.1&&!v.paused)v.pause();draw();});['play','pause','volumechange','ratechange','seeked'].forEach(function(n){v.addEventListener(n,function(){draw();show();});});
+v.addEventListener('click',function(e){if(!P)return;if(D.classList.contains('hide')&&matchMedia('(pointer:coarse)').matches){show();return;}tog();show();});document.addEventListener('mousemove',show);
+$('cp').onclick=tog;$('cm').onclick=function(){v.muted=!v.muted;};$('cs').onclick=function(){var a=[1,1.25,1.5,.75];v.playbackRate=a[(a.indexOf(v.playbackRate)+1)%4];};
+$('cr').setAttribute('aria-label',ko?'재생 위치':'Posición');$('cs').setAttribute('aria-label',ko?'빠르기':'Velocidad');$('cm').setAttribute('aria-label',ko?'소리':'Sonido');$('cf').setAttribute('aria-label',ko?'전체 화면':'Pantalla completa');
+$('cr').oninput=function(){drag=true;show();if(P)$('ct').textContent=f(this.value/1000*(P.e-P.s))+' / '+f(P.e-P.s);};$('cr').onchange=function(){drag=false;if(P)v.currentTime=P.s+Math.min(this.value/1000*(P.e-P.s),P.e-P.s-1);};
+$('cf').onclick=function(){if(document.fullscreenElement){document.exitFullscreen();return;}var q=D.requestFullscreen||D.webkitRequestFullscreen;if(q)q.call(D);else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();};
+document.addEventListener('keydown',function(e){if(!P||e.target.id==='cr')return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tog();}else if(e.key==='ArrowRight')v.currentTime=Math.min(P.e-1,v.currentTime+5);else if(e.key==='ArrowLeft')v.currentTime=Math.max(P.s,v.currentTime-5);});
 })();</script></html>`;
 }
 
