@@ -2246,7 +2246,336 @@
     "f": "",
     "_doc": "owner 2026-12-21: 배경 뽑기에만 나오는 낱개 배경"
    }
-  ]
+  ],
+  "calm": {
+   "_doc": "12/28 사장님: 무늬 반복이 눈 아픔 → 벽은 단색(c)+크고 연한 그림 3개(wm-테마1~3, op 진하기), 바닥은 fl(잔잔한 그림), fw(무늬 한 장 크기 px). z=그림 크기",
+   "berry": {
+    "c": "#FCE6E4",
+    "op": 0.5,
+    "fl": "fl-check-pinkc",
+    "fw": 210
+   },
+   "bunsik": {
+    "c": "#FBEAD0",
+    "op": 0.5,
+    "fl": "fl-terrazzoc",
+    "fw": 170
+   },
+   "candy": {
+    "c": "#EEF5EA",
+    "op": 0.55,
+    "fl": "fl-candyc",
+    "fw": 200
+   },
+   "castle": {
+    "c": "#F1E6F4",
+    "op": 0.55,
+    "fl": "fl-castle",
+    "fw": 170
+   },
+   "cloud": {
+    "c": "#DCEDF7",
+    "op": 0.6,
+    "fl": "fl-cloudc",
+    "fw": 200
+   },
+   "space": {
+    "c": "#DCE0FB",
+    "op": 0.55,
+    "fl": "fl-spacec",
+    "fw": 200
+   },
+   "hanok": {
+    "c": "#FDF4E8",
+    "op": 0.5,
+    "fl": "fl-maru",
+    "fw": 150
+   },
+   "winter": {
+    "c": "#E9F1F6",
+    "op": 0.5,
+    "fl": "fl-wood-darkc",
+    "fw": 160
+   },
+   "beach": {
+    "c": "#EFF7FA",
+    "op": 0.5,
+    "fl": "fl-sand-deckc",
+    "fw": 160
+   },
+   "gingham": {
+    "c": "#FDF0CF",
+    "op": 0.5,
+    "fl": "fl-check-creamc",
+    "fw": 210
+   },
+   "mint": {
+    "c": "#F2F5E8",
+    "op": 0.5,
+    "fl": "fl-check-mintc",
+    "fw": 210
+   },
+   "sea": {
+    "c": "#CBEFF2",
+    "op": 0.5,
+    "fl": "fl-seac",
+    "fw": 190
+   },
+   "forest": {
+    "c": "#EDF4DF",
+    "op": 0.5,
+    "fl": "fl-forestc",
+    "fw": 160
+   },
+   "library": {
+    "c": "#F6E5CB",
+    "op": 0.6,
+    "fl": "fl-libraryc",
+    "fw": 170
+   },
+   "blossom": {
+    "c": "#FDEBEA",
+    "op": 0.5,
+    "fl": "fl-blossomc",
+    "fw": 170
+   },
+   "circus": {
+    "c": "#FDF1E2",
+    "op": 0.5,
+    "fl": "fl-circusc",
+    "fw": 200
+   },
+   "mexico": {
+    "c": "#FDF3E4",
+    "op": 0.5,
+    "fl": "fl-mexicoc",
+    "fw": 180
+   },
+   "arcade": {
+    "c": "#F2EAFA",
+    "op": 0.5,
+    "fl": "fl-arcadec",
+    "fw": 200
+   },
+   "z": {
+    "wm-arcade1": [
+     292,
+     221
+    ],
+    "wm-arcade2": [
+     228,
+     188
+    ],
+    "wm-arcade3": [
+     227,
+     218
+    ],
+    "wm-beach1": [
+     289,
+     236
+    ],
+    "wm-beach2": [
+     252,
+     205
+    ],
+    "wm-beach3": [
+     317,
+     218
+    ],
+    "wm-berry1": [
+     218,
+     258
+    ],
+    "wm-berry2": [
+     259,
+     231
+    ],
+    "wm-berry3": [
+     227,
+     220
+    ],
+    "wm-blossom1": [
+     320,
+     230
+    ],
+    "wm-blossom2": [
+     230,
+     206
+    ],
+    "wm-blossom3": [
+     249,
+     183
+    ],
+    "wm-bunsik1": [
+     220,
+     238
+    ],
+    "wm-bunsik2": [
+     237,
+     210
+    ],
+    "wm-bunsik3": [
+     289,
+     219
+    ],
+    "wm-candy1": [
+     205,
+     236
+    ],
+    "wm-candy2": [
+     305,
+     159
+    ],
+    "wm-candy3": [
+     232,
+     194
+    ],
+    "wm-castle1": [
+     259,
+     231
+    ],
+    "wm-castle2": [
+     303,
+     198
+    ],
+    "wm-castle3": [
+     251,
+     173
+    ],
+    "wm-circus1": [
+     294,
+     243
+    ],
+    "wm-circus2": [
+     254,
+     245
+    ],
+    "wm-circus3": [
+     243,
+     216
+    ],
+    "wm-cloud1": [
+     294,
+     186
+    ],
+    "wm-cloud2": [
+     321,
+     174
+    ],
+    "wm-cloud3": [
+     215,
+     216
+    ],
+    "wm-forest1": [
+     241,
+     224
+    ],
+    "wm-forest2": [
+     273,
+     225
+    ],
+    "wm-forest3": [
+     255,
+     223
+    ],
+    "wm-gingham1": [
+     253,
+     245
+    ],
+    "wm-gingham2": [
+     239,
+     231
+    ],
+    "wm-gingham3": [
+     298,
+     209
+    ],
+    "wm-hanok1": [
+     299,
+     223
+    ],
+    "wm-hanok2": [
+     274,
+     225
+    ],
+    "wm-hanok3": [
+     304,
+     203
+    ],
+    "wm-library1": [
+     313,
+     190
+    ],
+    "wm-library2": [
+     217,
+     233
+    ],
+    "wm-library3": [
+     315,
+     234
+    ],
+    "wm-mexico1": [
+     253,
+     230
+    ],
+    "wm-mexico2": [
+     234,
+     226
+    ],
+    "wm-mexico3": [
+     267,
+     235
+    ],
+    "wm-mint1": [
+     242,
+     209
+    ],
+    "wm-mint2": [
+     252,
+     184
+    ],
+    "wm-mint3": [
+     241,
+     217
+    ],
+    "wm-sea1": [
+     261,
+     199
+    ],
+    "wm-sea2": [
+     263,
+     202
+    ],
+    "wm-sea3": [
+     252,
+     212
+    ],
+    "wm-space1": [
+     262,
+     164
+    ],
+    "wm-space2": [
+     198,
+     189
+    ],
+    "wm-space3": [
+     244,
+     157
+    ],
+    "wm-winter1": [
+     202,
+     213
+    ],
+    "wm-winter2": [
+     206,
+     220
+    ],
+    "wm-winter3": [
+     264,
+     229
+    ]
+   }
+  }
  },
  "assets": {
   "cp-arcadecups": [
