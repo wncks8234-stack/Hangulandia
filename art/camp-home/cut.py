@@ -34,7 +34,7 @@ def lit(o,darks,tol=34,minA=60,col=(255,222,128),tent=False):
 P={'camp-treehouse-3':('tree3',1,[(300,1000),(420,1150)],[(101,101,101)]),
    'camp-tent-3':('tent3',1,[(150,1010)],[(100,68,51)]),
    'camp-petalhouse-3':('petal3',1,[],[(104,90,92)]),
-   'camp-petalhouse-4':('petal4',1,[],[(88,86,88)])}
+   'camp-petalhouse-4':('petal4',1,[(694,524)],[(88,86,88)])}
 if __name__=='__main__':
     for n,(s,z,hs,dk) in P.items():
         o=cut(load(s),hs); ys,xs=np.where(o[...,3]>8); bx=(slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1))
