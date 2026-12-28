@@ -2724,19 +2724,42 @@ body.fsm.crv .bkpane{background:#FFFDF6!important}
  body.fsm.crv .desk .dwin[data-k="b"]{grid-column:1!important;grid-row:2!important;border-left:0!important;border-top:1px solid #EFE6D8!important}
  body.fsm.crv .dwin[data-k="v"]>.dbd{gap:10px;padding-bottom:6px}body.fsm.crv .dbd>.player{max-height:none}
  body.fsm.crv .crsb{padding:0 14px;gap:7px}.crsb button{font-size:12.5px;padding:2px 0;min-height:38px}.crsb i{height:5px;margin-bottom:6px}body.fsm.crv .crsb.nm{display:none}.crsb.lots button:not(.on) span{display:none}.crsb.lots .on{white-space:nowrap}
+}
+@media (max-width:760px) and (min-height:521px){body.fsm.crv.crnb .desk .dwin[data-k="b"]{display:flex!important}}
+@media (max-width:760px) and (orientation:portrait){
  body.fsm.crv.crbig .desk{grid-template-rows:minmax(0,1fr)!important}body.fsm.crv.crbig .desk .dwin[data-k="b"]{grid-row:1!important;border-top:0!important}
  body.fsm.crv.crbig .desk .dwin[data-k="v"]{position:fixed!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:min(56vw,230px)!important;z-index:70!important;border:2px solid var(--ink)!important;border-radius:12px!important;overflow:hidden}body.fsm.crv.crbig .dwin[data-k="v"]>.dbd{padding:0}body.fsm.crv.crbig .crsb{display:none}
 }
-@media (max-width:760px) and (min-height:521px){body.fsm.crv.crnb .desk .dwin[data-k="b"]{display:flex!important}}
 @media (max-height:520px) and (orientation:landscape){
- body.fsm.crv .crtop{position:fixed;left:0;top:0;z-index:60;display:block;height:auto;padding:6px 10px}.crtop .crv-t,.crtop .crx,.crtop .crb span{display:none}
- body.fsm.crv{background:linear-gradient(#FEFEFE 0 83.2%,#FDF2D6 83.2%)!important}
- body.fsm.crv .desk,body.fsm.crv .desk.mob.land{grid-template-columns:minmax(0,1fr)!important;height:100dvh!important}body.fsm.crv .desk .dwin[data-k="b"],body.fsm.crv .crsb{display:none!important}
- body.fsm.crv .dbd>.player{width:min(100%,calc(100dvh*16/9))!important;max-height:100dvh;align-self:center}body.fsm.crv .dwin[data-k="v"]>.dbd{padding:0;gap:0}
+ body.fsm.crv:not(.crbo) .crtop{position:fixed;left:0;top:0;z-index:60;display:block;height:auto;padding:6px 10px}body.fsm.crv:not(.crbo) .crtop .crv-t,body.fsm.crv:not(.crbo) .crtop .crx,body.fsm.crv:not(.crbo) .crtop .crb span{display:none}
+ body.fsm.crv:not(.crbo){background:linear-gradient(#FEFEFE 0 83.2%,#FDF2D6 83.2%)!important}
+ body.fsm.crv:not(.crbo) .desk,body.fsm.crv:not(.crbo) .desk.mob.land{grid-template-columns:minmax(0,1fr)!important;height:100dvh!important}body.fsm.crv:not(.crbo) .desk .dwin[data-k="b"],body.fsm.crv:not(.crbo) .crsb{display:none!important}
+ body.fsm.crv:not(.crbo) .dbd>.player{width:min(100%,calc(100dvh*16/9))!important;max-height:100dvh;align-self:center}body.fsm.crv:not(.crbo) .dwin[data-k="v"]>.dbd{padding:0;gap:0}
 }
 @media (prefers-reduced-motion:reduce){.crpz .mu{transition:none}}
 @media (min-width:761px) and (min-height:521px) and (orientation:portrait){body.fsm.crv:not(.crnb) .desk{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}body.fsm.crv .desk .dwin[data-k="b"]{grid-column:1!important;grid-row:2!important;border-left:0!important;border-top:1px solid #EFE6D8!important}}
 @media (max-width:360px){body.fsm.crv .bkpane .bmd{display:none}}
+/* ---------- 2026-12-28 율미: 수업 화면의 교재 = 보기만. 서재에서 골라 펴고, 손가락 · 밀기로 확대 ---------- */
+body.fsm.crv .dwin[data-k="b"]>.dbd{background:#FFFDF6!important}body.fsm.crv .bkpane{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0;padding:0!important;margin:0!important;height:auto!important;flex:1;min-height:0;overflow:hidden!important;position:relative!important;inset:auto!important}
+.rdt{display:flex;align-items:center;gap:14px;flex:none;min-height:46px;padding:0 16px;font-size:15px;color:var(--sub)}.rdt b{flex:1;min-width:0;font:400 20px 'Yoolmi Hand','Noto Sans KR',sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdt button{flex:none;min-height:44px;padding:0 2px;color:var(--sub);font-size:15px}
+.rdt input{flex:none;width:110px;height:24px;appearance:none;-webkit-appearance:none;background:linear-gradient(#E6DACA,#E6DACA) center/100% 3px no-repeat;cursor:pointer}.rdt input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#E0A93A}.rdt input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#E0A93A}
+.rda{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab;outline:none;scrollbar-width:thin}.rda.gr{cursor:grabbing;user-select:none}
+.rdi{margin:0 auto;padding:2px 0 40px}.rdg{position:relative;margin:0 0 12px;background:#fff;overflow:hidden}.rdg canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.rdp{position:absolute;right:12px;top:54px;padding:5px 11px;border-radius:99px;background:rgba(63,49,41,.78);color:#FFFBF3;font-size:13px;pointer-events:none;opacity:0;transition:opacity .3s}.rdp.on{opacity:1}
+.rdf{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:40px;padding:0 16px;border-radius:99px;background:#FBE7A6;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+.rdm{margin:auto;padding:24px;text-align:center;font-size:15px;line-height:1.6;color:var(--sub)}
+.crsf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-items:start}.crsf button{display:block;min-width:0;color:inherit;text-align:center}.crsf img{display:block;width:100%;height:auto;aspect-ratio:640/905;border-radius:4px 10px 10px 4px;border:1px solid #EFE2CC;background:#FFF8E8;transition:translate .25s ease}.crsf button:hover img{translate:0 -5px}.crsf .off img{filter:grayscale(1);opacity:.45}
+.crsf b{display:block;margin-top:10px;font:400 25px/1.2 'Yoolmi Hand','Noto Sans KR',sans-serif}.crsf small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--sub);text-wrap:balance}
+.crsh{flex:1;overflow:auto;padding:8px 26px 30px}.crsh h3{margin:10px 0 16px;font:400 24px 'Yoolmi Hand','Noto Sans KR',sans-serif;color:var(--ink)}
+.crbt{display:flex;gap:26px;margin-right:auto;padding-left:34px}.crbt button{min-height:44px;font:400 25px 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#8A7C70;border-bottom:4px solid transparent}.crbt .on{color:var(--ink);border-color:#E0A93A}
+.crshelf{width:min(100%,620px);margin:auto;padding:6px 0 30px}@media (min-width:1000px) and (min-height:521px){.crshelf{width:min(100%,1120px)}.crshelf .crsf{gap:30px 48px}.crshelf .crsf button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:26px;text-align:left}.crshelf .crsf img{width:auto;height:max(270px,calc(50dvh - 82px))}.crshelf .crsf b{margin:0;font-size:36px}.crshelf .crsf small{font-size:17px;margin-top:6px}}
+body.fsm.crv.crbo .desk{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}body.fsm.crv.crbo .desk .dwin[data-k="v"]{display:none!important}body.fsm.crv.crbo .desk .dwin[data-k="b"]{display:flex!important;grid-column:1!important;grid-row:1!important;border:0!important}
+@media (max-width:760px),(max-height:520px){.crbt{gap:16px;padding-left:8px}.crbt button{font-size:20px;border-bottom-width:3px;min-height:40px}.rdt{min-height:42px;padding:0 14px}.rdt input{display:none}.rdt b{font-size:18px}.crsf{gap:20px 16px}.crsf b{font-size:22px;margin-top:8px}.crsh{padding:6px 18px 26px}.rdp{top:48px}
+ .crshelf{margin:10px 0 0}}
+@media (max-height:520px) and (orientation:landscape){.crshelf .crsf{grid-template-columns:repeat(4,minmax(0,1fr))}.crshelf{width:100%}body.fsm.crv.crbo .desk.mob.land{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:480px){.crlv:not(.many) p{display:block!important;text-align:right}.crlv:not(.many) b{font-size:19px;line-height:1.15}.crlv:not(.many) small{font-size:12px;line-height:1.2}}
+@media (min-width:761px) and (max-width:1080px){.crh:has(.many){flex-wrap:wrap;gap:0}.crlv.many{width:100%;justify-content:flex-end}}
+@media (max-width:360px){.crlv:not(.many) img{width:22px;height:22px}.crh .crb{font-size:0;gap:0}.crh .crb svg{width:22px;height:22px}.crbt{padding-left:0}}
 </style>
 </head>
 <body>
@@ -4167,7 +4190,7 @@ function vRoom(id){
   var lock=L.open?'':'<div class="msg">'+esc(t('lockedMsg',{l:lvName(L.level)}))+'<br><br><a class="pill" href="#/billing">'+t('buy')+'</a></div>';
   var wins={
     v:'<div class="player" id="player">'+cover(L,true)+lock+'</div><div class="crsb" id="crsb"></div>'+ptBar(L),
-    b:'<div class="bkpane" id="bkpane"><p class="bkmsg">…</p></div>'+(L.open&&L.pdf?(isPaid()?'<button class="lk bkbig" data-pdf="'+esc(L.pdf)+'">'+t('viewDl')+'</button>':'<p class="bkfree">'+LOCKI+lc('맛보기에서는 화면으로만 볼 수 있어요 · 받기 · 인쇄는 레벨 회원','En la prueba solo se ve en pantalla · descargar e imprimir, con un nivel')+'</p>'):''),
+    b:'<div class="bkpane" id="bkpane"></div>', /* 2026-12-28 율미: 여기서는 보기만. 받기 · 인쇄는 '인쇄하기' 메뉴에서 */
     a:'<div class="dka">'+img('tosuni-wave','','')+'<b>'+(ko?'한글 나라':'Hangulandia')+'</b><p>'+(ko?'같은 구글 계정으로 앱에서 이어서 연습해요.':'Sigue practicando en la app con la misma cuenta de Google.')+'</p>'+'<a class="pill" href="#/app">'+(ko?'앱 받기 · 열기':'Descargar · abrir')+'</a>'+'</div>',
     ai:'<div class="dkai"><div class="m">'+aiFace(ai,'gi')+'<p>'+esc(L.done?(ko?t('lessonN',{n:L.no})+'은 다 봤어요. 다음 강으로 가 볼까요?':'Ya viste la clase '+L.no+'. ¿Pasamos a la siguiente?'):(q?(ko?t('lessonN',{n:L.no})+'은 '+q+'%까지 봤어요. 이어서 볼까요?':'Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):(ko?'오늘은 '+t('lessonN',{n:L.no})+'부터 시작해요.':'Hoy empezamos con la clase '+L.no+'.')))+'</p></div><a class="lk" href="#/ai">'+(ko?'AI 관리 열기':'Abrir IA')+' →</a></div>'};
   var order=['v','b','a','ai'],h='<h1 class="sr">'+t('study')+'</h1>'+ntabPage(L,q)+
@@ -4185,7 +4208,7 @@ function vRoom(id){
     '<div class="rai-mob">'+rmAI(L)+'</div>'+'';
   /* 12/28: 조각 고르기 화면 + 재생 화면의 위 줄 */
   h+='<section class="crpk" id="crpk" aria-label="'+lc('조각 고르기','Elegir parte')+'">'+crPick(L)+'</section>';h=h.replace('<div class="desk','<div class="crtop"><button class="crb" data-crback>'+CRB+'<span>'+lc('조각 고르기',dkMob()?'Partes':'Elegir parte')+'</span></button><b class="crv-t" id="crtt"></b><button class="crb crx" id="crx"></button></div><div class="desk');
-  setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;if(fsOn())crMode(SEG&&SEG.id===L.id?'play':'pick');dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);segFromLink(L);mountBook(L);},0);
+  setTimeout(function(){var dk0=document.getElementById('desk');if(!dk0||dk0.dataset.mnt)return;if(fsOn())crMode(SEG&&SEG.id===L.id?'play':'pick');dk0.dataset.mnt='1';var tb=document.querySelector('.dtabs'),a=tb&&tb.querySelector('a.on');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;dkInit();fsUpd();if(L.open)mountPlayer(L);segFromLink(L);RDR.id='';RDR.st=null;if(fsOn()&&CR.v==='play')rdOpen(L.id);},0);
   return shell('lessons',h);
 }
 
@@ -4323,7 +4346,7 @@ function fsOn(){return document.body.classList.contains('fsm');}
 function fsLbl(on){var ko=lang==='ko';return on?DKI.fsx+'<span>'+(ko?'수업 나가기':'Salir de la clase')+'</span>':'<i class="fsp" aria-hidden="true"></i><span>'+(ko?'수업 들어가기':'Entrar a la clase')+'<small>'+(ko?'전체 화면':'Pantalla completa')+'</small></span><i class="fsa" aria-hidden="true">→</i>';}
 function fsUpd(){var on=fsOn();[].forEach.call(document.querySelectorAll('.fsb[data-dfull],.mvb[data-dfull]'),function(b){if(b.classList.contains('fsb2'))b.innerHTML=fsLbl(on);else{var ko=lang==='ko';b.innerHTML=(on?DKI.fsx:DKI.fs)+'<span>'+(on?(ko?'전체 화면 끄기':'Salir'):(ko?'전체 화면':'Pantalla completa'))+'</span>';}b.setAttribute('aria-pressed',on);});}
 function fsNative(el,on){try{if(on){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}}else if(document.fullscreenElement===el&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(x){}}
-function fsSet(on){fsSet.t=Date.now();document.body.classList.toggle('fsm',on);if(on)crMode(SEG&&SEG.id===BD.id?'play':'pick');else{SEG=null;try{curPl&&curPl.pause();}catch(e){}document.body.classList.remove('crp','crv','crbig');CR.big=false;var Lx=byId(BD.id);if(Lx)ptRedraw(Lx);}if(on)setTimeout(function(){raiSay('fs',{},{cool:900000});},700);fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
+function fsSet(on){fsSet.t=Date.now();document.body.classList.toggle('fsm',on);if(on)crMode(SEG&&SEG.id===BD.id?'play':'pick');else{SEG=null;try{curPl&&curPl.pause();}catch(e){}document.body.classList.remove('crp','crv','crbig','crbo');CR.tab='v';CR.big=false;var Lx=byId(BD.id);if(Lx)ptRedraw(Lx);}if(on)setTimeout(function(){raiSay('fs',{},{cool:900000});},700);fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
   /* 2026-12-27: 들어갈 때 창이 작게 겹쳐 나와 늘어나던 것 → 처음부터 제자리에 두고 전체가 떠오름. 전체 화면으로 화면 크기가 바뀌면 조용히 다시 맞춤 */
   var dk=document.getElementById('desk'),fit=function(){if(document.getElementById('desk')&&!dkMob())dkLayout(DK.lay,!on);};
   if(on&&dk){dkSync();fit();dk.classList.remove('dkin');void dk.offsetWidth;dk.classList.add('dkin');setTimeout(function(){dk.classList.remove('dkin');},420);}
@@ -4332,7 +4355,7 @@ function wfsSet(w,on){if(!w)return;var ko=lang==='ko';w.classList.toggle('wfs',o
   var b=w.querySelector('[data-dfs]');if(b){b.innerHTML=on?DKI.fsx:DKI.fs;var lb=on?(ko?'작게':'Reducir'):(ko?'이 창 크게':'Agrandar');b.title=lb;b.setAttribute('aria-label',lb);}
   if(on)fsNative(w,true);else{delete w.dataset.nat;fsNative(w,false);}
   setTimeout(function(){var z=w.querySelector('[data-bz="0"]');if(z)z.click();},150);}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var bk=b.closest('#ntapp')&&/^[bw]$/.test(b.closest('#ntapp').dataset.k);if(b.dataset.ntw&&fsOn())return;SEG=null;fsSet(!fsOn());if(bk&&fsOn()){crMode('play');CR.big=dkMob();document.body.classList.toggle('crbig',CR.big);crTop();crBookFit();}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dfull]');if(!b)return;var bk=b.closest('#ntapp')&&/^[bw]$/.test(b.closest('#ntapp').dataset.k);if(b.dataset.ntw&&fsOn())return;SEG=null;fsSet(!fsOn());if(bk&&fsOn()){CR.tab='b';crMode('pick');}});
 (function(){var y0=null;document.addEventListener('touchstart',function(e){if(!document.body.classList.contains('fsm')||!dkMob())return;var t0=e.touches[0];y0=t0.clientY<90?t0.clientY:null;},{passive:true});
   document.addEventListener('touchend',function(e){if(y0==null)return;var t1=e.changedTouches[0];if(t1.clientY-y0>90)fsSet(false);y0=null;},{passive:true});})(); /* 휴대폰 몰입 모드: 위에서 아래로 쓸면 나가기 */
 document.addEventListener('fullscreenchange',function(){var fe=document.fullscreenElement;
@@ -5140,7 +5163,7 @@ function ptBar(L){
     return '<button class="ptc'+(dn?' dn':'')+(on?' on':'')+'" data-pt="'+esc(L.id)+'" data-ptn="'+p.no+'" aria-pressed="'+(on?'true':'false')+'"><b>'+(dn?'✓':p.no)+'</b><span>'+esc(lang==='ko'?p.ko:(p.es||p.ko))+'</span><small>'+lc(ptMin(p)+'분',ptMin(p)+' min')+'</small></button>';}).join('')+'</div>';}
 function ptRedraw(L){var b=document.getElementById('ptbar');if(b)b.outerHTML=ptBar(L);var o=document.querySelector('#ptbar .ptc.on');if(o){var r=o.parentNode;r.scrollLeft=Math.max(0,o.offsetLeft-(r.clientWidth-o.offsetWidth)/2);}}
 function segStart(L,no,at){if(at===undefined)ptwPut(L.id,no,0);var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
-  SEG={id:L.id,no:no,s:p.s,e:p.e,at:at===undefined?p.s:at,w:at===undefined?0:Math.max(+ptwAll(L.id)[no]||0,0),prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);if(fsOn())crMode('play');crPart();
+  SEG={id:L.id,no:no,s:p.s,e:p.e,at:at===undefined?p.s:at,w:at===undefined?0:Math.max(+ptwAll(L.id)[no]||0,0),prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);if(fsOn()){document.body.classList.remove('crbo');crMode('play');CR.t=SEG.at;RDR.follow=true;RDR.last=0;rdOpen(L.id,rdPageAt(L,SEG.at+1));rdBack();}crPart();
   if(curPl&&curPlay&&curPlay.id===L.id){try{curPl.setCurrentTime(SEG.at);curPl.play();}catch(e){}}}
 var PW={id:'',w:{},prev:-1};
 function ptFree(L,t){/* 조각을 고르지 않고 그냥 이어 봐도, 한 조각을 60% 넘게 보면 본 조각으로 */var P=ptOf(L.id);if(!P||!(P.parts||[]).length)return;if(PW.id!==L.id){PW={id:L.id,w:ptwAll(L.id),prev:-1};}
@@ -5167,17 +5190,17 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   if(g2==='next'){var P=ptOf(L2.id),A=(P&&P.parts)||[],nx=A[A.indexOf(SEG.p)+1];if(nx)segStart(L2,nx.no);}else if(g2==='again')segStart(L2,SEG.no);else{SEG=null;ptRedraw(L2);if(fsOn())crMode('pick');}});
 
 /* ---------- 2026-12-28 율미: 수업 화면 = 퍼즐에서 조각 고르기 → 그 조각만 재생 ----------
-   강마다 소주제: [시작 초, 한국어 이름, 스페인어 이름, 한국어 설명, 스페인어 설명]. 실제 슬라이드 제목이 바뀌는 시각. 새 강의를 올리면 여기에 더해요.
+   강마다 소주제: [시작 초, 한국어 이름, 스페인어 이름, 한국어 설명, 스페인어 설명, 교재에서 찾을 제목(띄어쓰기 · 악센트 없이 소문자, |로 여러 개)]. 실제 슬라이드 제목이 바뀌는 시각. 새 강의를 올리면 여기에 더해요.
    조각 이름 · 시각은 서버(web_lesson_parts)가 기준, 여기 것은 화면에 보이는 짧은 이름과 학습 목표예요 */
 var CRT={'LH-1':[
  {ko:'한글 이야기',es:'Historia del hangul',g:[['한글이 왜 만들어졌는지 말할 수 있어요','Podrás contar por qué se creó el hangul'],['자음 모양을 보면 입 모양을 떠올릴 수 있어요','Verás una consonante y recordarás la forma de la boca']],
-  s:[[0,'이미 아는 한국어','Coreano que ya conoces','안녕하세요, 김치, 라면처럼 벌써 아는 말로 시작해요','Empezamos con palabras que ya conoces, como kimchi o ramyeon'],[55,'한글을 만든 이유','Por qué se creó','세종대왕이 1446년에 한글을 알린 이야기예요','La historia del rey Sejong y el año 1446'],[239,'입 모양과 자음','La boca y las consonantes','혀와 입술 모양이 어떻게 ㄱ ㄴ ㅁ ㅅ ㅇ이 됐는지 봐요','Cómo la lengua y los labios dieron forma a ㄱ ㄴ ㅁ ㅅ ㅇ']]},
+  s:[[0,'이미 아는 한국어','Coreano que ya conoces','안녕하세요, 김치, 라면처럼 벌써 아는 말로 시작해요','Empezamos con palabras que ya conoces, como kimchi o ramyeon','juntamosconsonante|sonsonidosbasicos'],[55,'한글을 만든 이유','Por qué se creó','세종대왕이 1446년에 한글을 알린 이야기예요','La historia del rey Sejong y el año 1446','porquesecre'],[239,'입 모양과 자음','La boca y las consonantes','혀와 입술 모양이 어떻게 ㄱ ㄴ ㅁ ㅅ ㅇ이 됐는지 봐요','Cómo la lengua y los labios dieron forma a ㄱ ㄴ ㅁ ㅅ ㅇ','consonantesnacen|laformadelagarganta']]},
  {ko:'자음',es:'Consonantes',g:[['자음 14개의 이름과 소리를 알 수 있어요','Conocerás el nombre y el sonido de las 14 consonantes'],['가와 카처럼 비슷한 소리를 구별할 수 있어요','Distinguirás sonidos parecidos, como 가 y 카']],
-  s:[[407,'자음 이름','Los nombres','니은, 이응처럼 이름을 짓는 규칙을 배워요','La regla para nombrarlas, como nieun o ieung'],[466,'기본 자음 14개','Las 14 básicas','쓰는 순서와 소리를 하나씩, 그림 단어와 함께 익혀요','Una por una: orden de trazos, sonido y palabras con dibujos'],[1005,'거센소리','Sonidos con aire','가와 카, 다와 타를 들으며 바람의 차이를 느껴요','Escuchas 가 y 카, 다 y 타, y notas el aire'],[1050,'그림으로 외우기','Recordar con dibujos','ㅁ은 창문처럼, 닮은 물건으로 기억해요','ㅁ parece una ventana: las recuerdas con objetos'],[1120,'연습 문제','Práctica','단어에서 자음을 찾고, 거센소리를 골라요','Buscas consonantes en palabras y eliges las que llevan aire']]},
+  s:[[407,'자음 이름','Los nombres','니은, 이응처럼 이름을 짓는 규칙을 배워요','La regla para nombrarlas, como nieun o ieung','nombredelasconsonantes|elnombredelascons'],[466,'기본 자음 14개','Las 14 básicas','쓰는 순서와 소리를 하나씩, 그림 단어와 함께 익혀요','Una por una: orden de trazos, sonido y palabras con dibujos','las14consonantesbasicas'],[1005,'거센소리','Sonidos con aire','가와 카, 다와 타를 들으며 바람의 차이를 느껴요','Escuchas 가 y 카, 다 y 타, y notas el aire','sonidosuave'],[1050,'그림으로 외우기','Recordar con dibujos','ㅁ은 창문처럼, 닮은 물건으로 기억해요','ㅁ parece una ventana: las recuerdas con objetos','vidadiaria'],[1120,'연습 문제','Práctica','단어에서 자음을 찾고, 거센소리를 골라요','Buscas consonantes en palabras y eliges las que llevan aire','ejerciciosdepractica']]},
  {ko:'모음',es:'Vocales',g:[['모음 10개를 소리 내어 읽을 수 있어요','Leerás en voz alta las 10 vocales'],['모음이 어떻게 만들어졌는지 말할 수 있어요','Podrás contar cómo se formaron las vocales']],
-  s:[[1267,'모음의 원리','Cómo se formaron','하늘, 땅, 사람 모양이 모여 모음이 됐어요','El cielo, la tierra y la persona forman las vocales'],[1355,'모음 10개','Las 10 vocales','입 모양을 보면서 하나씩 따라 읽어요','Las lees una por una mirando la forma de la boca']]},
+  s:[[1267,'모음의 원리','Cómo se formaron','하늘, 땅, 사람 모양이 모여 모음이 됐어요','El cielo, la tierra y la persona forman las vocales','principiosdecreacion|cielo'],[1355,'모음 10개','Las 10 vocales','입 모양을 보면서 하나씩 따라 읽어요','Las lees una por una mirando la forma de la boca','10vocalesbasicas']]},
  {ko:'글자 만들기',es:'Formar sílabas',g:[['자음과 모음을 합쳐 글자를 만들 수 있어요','Unirás consonantes y vocales para formar sílabas'],['받침 없는 글자를 읽을 수 있어요','Leerás sílabas sin consonante final']],
-  s:[[1462,'모음의 자리','El lugar de la vocal','모음이 자음 옆에 오는지 아래에 오는지 알아요','Si la vocal va al lado o debajo de la consonante'],[1524,'글자의 짜임','Estructura','ㄱ + ㅏ = 가처럼 합쳐서, 가부터 히까지 읽어요','Unes ㄱ + ㅏ = 가 y lees de 가 a 히'],[1981,'연습 문제','Práctica','과일 이름 세 개를 직접 완성해요','Completas los nombres de tres frutas']]}]};
+  s:[[1462,'모음의 자리','El lugar de la vocal','모음이 자음 옆에 오는지 아래에 오는지 알아요','Si la vocal va al lado o debajo de la consonante','verticalesyhorizontales'],[1524,'글자의 짜임','Estructura','ㄱ + ㅏ = 가처럼 합쳐서, 가부터 히까지 읽어요','Unes ㄱ + ㅏ = 가 y lees de 가 a 히','estructuradelasletras'],[1981,'연습 문제','Práctica','과일 이름 세 개를 직접 완성해요','Completas los nombres de tres frutas','ejerciciosdepractica']]}]};
 var CR={v:'pick',sel:0,seen:null,big:false};
 var CRB='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.200 3L13 4.800" fill="none" stroke="#5D8A4E" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',CRL='<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600"><rect x="4" y="9" width="12" height="8" rx="2.400"/><path d="M6.800 9V6.600a3.200 3.200 0 0 1 6.400 0V9"/></svg>';
 function crParts(L){var P=ptOf(L.id),A=P&&P.ready&&L.open?(P.parts||[]):[],T=CRT[L.id];
@@ -5222,7 +5245,9 @@ function crPick(L){
   if(PT.d===null)ptLoad(function(){crDraw();});
   var A=crParts(L),mob=dkMob(),seen=L.done?A.map(function(p){return p.no;}):ptSeen(L.id),old=CR.seen&&CR.seen.id===L.id?CR.seen.a:seen,allS=A.length&&A.every(function(p){return seen.indexOf(p.no)>=0;}),nx=-1;
   A.forEach(function(p,i){if(nx<0&&seen.indexOf(p.no)<0)nx=i;});var si=-1;A.forEach(function(p,i){if(p.no===CR.sel&&CR.sid===L.id)si=i;});if(!mob||si<0)si=nx;if(mob&&si<0)si=0;
-  var h='<div class="crh"><button class="crb" data-cro>'+CRB+lc('내 수업','Mis clases')+'</button>'+crLevels(L)+'</div>'+crLessons(L)+crPuzzle(L,A,old,si,mob);
+  var h='<div class="crh"><button class="crb" data-cro>'+CRB+lc('내 수업','Mis clases')+'</button><div class="crbt" role="group">'+[['v',lc('강의','Clases')],['b',lc('교재','Material')]].map(function(x){var on=(CR.tab||'v')===x[0];return '<button data-crt="'+x[0]+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'">'+x[1]+'</button>';}).join('')+'</div>'+crLevels(L)+'</div>';
+  if(CR.tab==='b')return h+crShelfHtml(L.level,'crshelf');
+  h+=crLessons(L)+crPuzzle(L,A,old,si,mob);
   CR.seen={id:L.id,a:seen.slice()};
   if(!L.open){var pu=(S.purchases||[]).filter(function(p){return p.level===L.level;})[0],pk=mine().some(function(p){return p.pack;});
     h+='<div class="crn">'+(pu&&!pu.active?lc('이 레벨은 이용 기간이 끝났어요. 다시 열면 보던 곳부터 이어져요.','El acceso a este nivel terminó. Si lo abres otra vez, sigues donde ibas.'):pk&&!pu?lc('앞 레벨 시험에 합격하면 열려요.','Se abre al aprobar el examen del nivel anterior.'):esc(t('lockedMsg',{l:lvName(L.level)})))+(pk&&!pu?'':'<br><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a>')+'</div>';return h;}
@@ -5234,31 +5259,103 @@ function crPick(L){
   if(String(old)!==String(seen))setTimeout(function(){[].forEach.call(document.querySelectorAll('.crpz .pc[data-cp]'),function(g){if(seen.indexOf(+g.dataset.cp)>=0)g.classList.add('dn');});},axReduce()?0:350);
   return h;}
 function crDraw(){var b=document.getElementById('crpk'),L=byId(BD.id);if(b&&L){b.innerHTML=crPick(L);}}
-function crMode(v){CR.v=v;var c=document.body.classList;c.toggle('crp',v==='pick');c.toggle('crv',v==='play');c.toggle('crmo',dkMob());if(v==='pick'){c.remove('crbig');CR.big=false;try{curPl&&curPl.pause();}catch(e){}crDraw();}else crTop();}
+function crMode(v){CR.v=v;var c=document.body.classList;c.toggle('crp',v==='pick');c.toggle('crv',v==='play');c.toggle('crmo',dkMob());if(v==='pick'){c.remove('crbig','crbo');CR.big=false;try{curPl&&curPl.pause();}catch(e){}crDraw();}else crTop();}
 /* 재생기에 알리기: 조각을 볼 때는 그 조각 길이만, 전체를 볼 때는 원래대로 */
 function crPart(){var f=document.querySelector('#player iframe'),o='*';if(!f)return;try{o=new URL(f.src).origin;}catch(e){}var p=SEG&&curPlay&&SEG.id===curPlay.id?SEG:null;try{f.contentWindow.postMessage(JSON.stringify({context:'yoolmi-video',method:'part',s:p?p.s:0,e:p?p.e:0}),o);}catch(e){}}
 function crNow(){var L=byId(BD.id);if(!L||!SEG||SEG.id!==L.id)return null;return crParts(L).filter(function(p){return p.no===SEG.no;})[0]||null;}
 function crTop(){var L=byId(BD.id);if(!L)return;var T=document.getElementById('crtt'),x=document.getElementById('crx'),s=document.getElementById('crsb'),p=crNow(),nb=document.body.classList.contains('crnb');
-  if(T)T.textContent=p?p.n:title(L);if(x){x.hidden=!L.pdf;x.innerHTML='<span class="d">'+(nb?lc('교재 펴기','Abrir material'):lc('교재 접기','Ocultar material'))+'</span><span class="m">'+(CR.big?lc('영상 크게','Ver video'):lc('교재 크게','Ver material'))+'</span>';}
+  if(T)T.textContent=document.body.classList.contains('crbo')?lc('교재','Material'):p?p.n:title(L);if(x){x.hidden=false;x.innerHTML='<span class="d">'+(document.body.classList.contains('crbo')?lc('강의 같이 보기','Ver con la clase'):nb?lc('교재 보기','Ver material'):lc('영상만 보기','Solo el video'))+'</span><span class="m">'+(document.body.classList.contains('crbo')?lc('강의 보기','Clase'):CR.big?lc('영상 크게','Ver video'):lc('교재 크게','Ver material'))+'</span>';}
   if(!s)return;/* 12/28 12:48 율미: 칸으로 나뉜 막대는 전체를 볼 때만. 조각을 볼 때는 하나의 영상이라 소주제 이름만(휴대폰은 없음) */var q=p?p.sub:crParts(L).map(function(y){return {t:y.s,e:y.e,n:y.n};});
   s.className='crsb'+(p?' nm':q.length>3?' lots':'');s.innerHTML=q.map(function(y){return '<button data-crs="'+y.t+'" data-e="'+y.e+'" style="flex-grow:'+Math.max(1,Math.sqrt((y.e-y.t)/60)).toFixed(2)+'"><i><u></u></i><span>'+esc(y.n)+'</span></button>';}).join('');crTick(SEG&&SEG.id===L.id?SEG.at:CR.at||0);}
 /* 전체 보기는 처음부터. 보던 곳은 조각과 따로 기억(이 기기) */
 function crFull(L){var t=0;try{t=+localStorage.getItem('yl-full-'+L.id)||0;}catch(e){}return t>20&&(!L.duration||t<L.duration-30)?t-3:0;}
 var crFt=0;function crFullTick(L,t){if(SEG||CR.v!=='play'||Date.now()-crFt<5000)return;crFt=Date.now();try{localStorage.setItem('yl-full-'+L.id,Math.floor(t));}catch(e){}}
-function crTick(t){var b=document.querySelectorAll('#crsb button');[].forEach.call(b,function(x){var a=+x.dataset.crs,e=+x.dataset.e,on=t>=a-.5&&t<e-.5,d=t>=e-.5;if(x.classList.contains('on')!==on)x.classList.toggle('on',on);if(x.classList.contains('dn')!==d)x.classList.toggle('dn',d);x.querySelector('u').style.width=on?Math.max(0,Math.min(100,(t-a)/(e-a)*100)).toFixed(1)+'%':'0';});}
-function crBookFit(){setTimeout(function(){var z=document.querySelector('#bkpane [data-bz="0"]');if(z)z.click();},260);}
+function crTick(t){CR.t=t;rdFollow(t);var b=document.querySelectorAll('#crsb button');[].forEach.call(b,function(x){var a=+x.dataset.crs,e=+x.dataset.e,on=t>=a-.5&&t<e-.5,d=t>=e-.5;if(x.classList.contains('on')!==on)x.classList.toggle('on',on);if(x.classList.contains('dn')!==d)x.classList.toggle('dn',d);x.querySelector('u').style.width=on?Math.max(0,Math.min(100,(t-a)/(e-a)*100)).toFixed(1)+'%':'0';});}
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.crpz [data-cp]')){e.preventDefault();e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
   if(b.dataset.cro!==undefined){fsSet(false);return;}
-  if(b.dataset.crback!==undefined){SEG=null;crMode('pick');window.scrollTo(0,0);return;}
-  if(b.id==='crx'){if(dkMob()){CR.big=!CR.big;c.toggle('crbig',CR.big);}else{c.toggle('crnb');try{localStorage.setItem('yl-crnb',c.contains('crnb')?'1':'');}catch(x){}}crTop();crBookFit();return;}
-  if(b.dataset.crs!==undefined){try{curPl.setCurrentTime(+b.dataset.crs);curPl.play();}catch(x){}return;}
-  if(b.dataset.crall!==undefined){SEG=null;crPart();CR.at=crFull(L);crMode('play');window.scrollTo(0,0);crBookFit();try{curPl.setCurrentTime(CR.at);curPl.play();}catch(x){}return;}
-  if(b.dataset.crbook!==undefined){SEG=null;crMode('play');CR.big=dkMob();c.toggle('crbig',CR.big);crTop();crBookFit();return;}
+  if(b.dataset.crback!==undefined){if(!c.contains('crbo'))CR.tab='v';SEG=null;crMode('pick');window.scrollTo(0,0);return;}
+  if(b.id==='crx'){if(c.contains('crbo')){/* 교재만 보다가 강의도 같이: 아직 안 본 첫 조각 */c.remove('crbo');var ps=crParts(L),se=ptSeen(L.id),np=ps.filter(function(q){return se.indexOf(q.no)<0;})[0]||ps[0],kp=RDR.id;if(np){segStart(L,np.no);if(kp&&kp!==L.id){RDR.follow=false;rdOpen(kp);}else if(kp){RDR.follow=false;rdBack();}}else crMode('pick');return;}if(dkMob()){CR.big=!CR.big;c.toggle('crbig',CR.big);}else{c.toggle('crnb');try{localStorage.setItem('yl-crnb',c.contains('crnb')?'1':'');}catch(x){}}crTop();return;}
+  if(b.dataset.crs!==undefined){RDR.follow=true;rdBack();try{curPl.setCurrentTime(+b.dataset.crs);curPl.play();}catch(x){}return;}
+  if(b.dataset.crall!==undefined){SEG=null;crPart();CR.at=crFull(L);crMode('play');if(RDR.id!==L.id)rdOpen(L.id);window.scrollTo(0,0);try{curPl.setCurrentTime(CR.at);curPl.play();}catch(x){}return;}
+  if(b.dataset.crbook!==undefined){SEG=null;c.add('crbo');crMode('play');rdOpen(L.id);return;}
   var no=+(b.dataset.crgo||b.dataset.cp);
   if(b.dataset.cp&&dkMob()&&(CR.sel!==no||CR.sid!==L.id||b.closest('.crpz'))){CR.sel=no;CR.sid=L.id;var y=window.scrollY;crDraw();window.scrollTo(0,y);return;}
-  segStart(L,no);window.scrollTo(0,0);crBookFit();});
-(function(){var m=null;window.addEventListener('resize',function(){if(!fsOn())return;var n=dkMob();document.body.classList.toggle('crmo',n);clearTimeout(m);m=setTimeout(function(){if(CR.v==='pick')crDraw();else{crTop();crBookFit();}},180);});})();
+  segStart(L,no);window.scrollTo(0,0);});
+(function(){var m=null;window.addEventListener('resize',function(){if(!fsOn())return;var n=dkMob();document.body.classList.toggle('crmo',n);clearTimeout(m);m=setTimeout(function(){if(CR.v==='pick')crDraw();else{crTop();}},180);});})();
+
+/* ---------- 2026-12-28 율미: 수업 화면의 교재 ----------
+   서재(교재 1 ~ 4)에서 골라 폄. 버튼 없이 두 손가락으로 벌리기 · 두 번 누르기 · (컴퓨터) 밀기 막대 · Ctrl+휠로 확대.
+   쪽 둘레의 빈 곳을 잘라 글자를 크게, 보이는 쪽만 그림. 강의를 틀면 교재가 그 쪽으로 감(반대로는 안 움직임). 손으로 넘기면 따라가기를 멈춤 */
+var RDR={id:'',st:null,follow:true,docs:{},shelf:false};
+function rdKey(id){return 'yl-rd-'+id;}
+function rdLoad(L){var smp=!isPaid()&&L.level==='LH',k=L.id+(smp?'s':'');if(!RDR.docs[k])RDR.docs[k]=Promise.all([bookBuf(L,smp,document.getElementById('bkpane')),pdfjs()]).then(function(a){return a[1].getDocument({data:new Uint8Array(a[0])}).promise;}).catch(function(e){delete RDR.docs[k];throw e;});return RDR.docs[k];}
+function rdOpen(id,page){var el=document.getElementById('bkpane'),L=byId(id);if(!el||!L)return;RDR.shelf=false;
+  if(RDR.id===id&&RDR.st){if(page)RDR.st.go(page,true);crTop();return;}
+  var tok=++bookTok;RDR.id=id;RDR.st=null;RDR.pg=null;
+  var head='<div class="rdt"><b>'+esc(lc('교재 ','Material ')+L.no+' · '+title(L))+'</b><input type="range" min="0" max="100" value="0" aria-label="'+lc('확대','Zoom')+'"><button data-rdx>'+lc('접기','Cerrar')+'</button></div>';
+  if(!L.open||!L.pdf){el.innerHTML=head+'<p class="rdm">'+(L.open?t('pdfSoon'):t('locked'))+'</p>';crTop();return;}
+  if(DEMO&&!(!isPaid()&&L.level==='LH')){el.innerHTML=head+'<p class="rdm">'+lc('미리보기에서는 교재가 열리지 않아요','En la vista previa el material no se abre')+'</p>';crTop();return;}
+  el.innerHTML='<p class="rdm pdfw">'+lc('교재 여는 중…','Abriendo el material…')+'</p>';crTop();
+  rdLoad(L).then(function(doc){if(tok!==bookTok)return;el.innerHTML=head+'<div class="rda" tabindex="0" aria-label="'+esc(lc('교재','Material'))+'"><div class="rdi"></div></div><div class="rdp" aria-live="polite"></div>';
+    var sv={};try{sv=JSON.parse(localStorage.getItem(rdKey(id))||'{}')||{};}catch(e){}
+    RDR.st=rdView(el,doc,id,sv);rdPages(L,doc);RDR.st.go(page||sv.p||1,false);if(!isPaid()&&L.level==='LH')el.querySelector('.rdi').insertAdjacentHTML('beforeend','<div class="bksmp">'+lvIcon('LH','')+'<div><b>'+lc('맛보기는 6쪽까지예요','La muestra llega hasta la página 6')+'</b><small>'+lc('씨앗을 결제하면 교재 전체가 열려요','Con Semilla se abre el material completo')+'</small></div><a class="pill" href="#/billing">'+lc('씨앗 보기','Ver Semilla')+'</a></div>');})
+   .catch(function(e){if(tok!==bookTok)return;logErr('book '+id+': '+(e&&e.message||e));RDR.id='';el.innerHTML=head+'<p class="rdm msgerr">'+t('netErr')+' <button class="lk" data-crb="'+esc(id)+'">'+t('retry')+'</button></p>';});}
+function rdView(el,doc,id,sv){
+  var area=el.querySelector('.rda'),box=el.querySelector('.rdi'),pill=el.querySelector('.rdp'),sld=el.querySelector('input'),N=doc.numPages,z=Math.max(1,Math.min(3.5,sv.z||1)),P=[],AR=1.414,tm=0,pt=0,cur=1,auto=0,W=0;
+  for(var i=1;i<=N;i++){var d=document.createElement('div');d.className='rdg';d.dataset.p=i;d.style.aspectRatio='1/'+AR;box.appendChild(d);P.push({n:i,el:d,w:0,busy:0,c:null});}
+  function fitW(){return Math.max(180,Math.min(area.clientWidth,820));}
+  function lay(){W=fitW()*z;box.style.width=Math.round(W)+'px';if(sld)sld.value=Math.round(Math.log(z)/Math.log(3.5)*100);}
+  /* 빈 둘레: 작은 그림으로 글자가 있는 곳을 찾아 옆 · 위아래를 잘라요 */
+  function crop(p,pg){if(p.c)return Promise.resolve(p.c);var v=pg.getViewport({scale:1}),s=170/v.width,vp=pg.getViewport({scale:s}),c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);var x=c.getContext('2d',{willReadFrequently:true});
+    return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){var a=x.getImageData(0,0,c.width,c.height).data,l=c.width,r=0,t0=c.height,b=0,cw=c.width;for(var yy=0;yy<c.height;yy++)for(var xx=0;xx<cw;xx++){var k=(yy*cw+xx)*4;if(a[k]*.3+a[k+1]*.59+a[k+2]*.11<165){if(xx<l)l=xx;if(xx>r)r=xx;if(yy<t0)t0=yy;if(yy>b)b=yy;}}
+      var m=Math.max(0,Math.min(.1,Math.min(l/cw,1-r/cw)-.05)),mt=Math.max(0,Math.min(.07,t0/c.height-.018)),mb=Math.max(0,Math.min(.05,1-b/c.height-.012));if(r<=l)m=mt=mb=0;p.c={m:m,t:mt,b:mb,vw:v.width,vh:v.height};c.width=0;var top=area.scrollTop,at=p.el.offsetTop,oh=p.el.offsetHeight;p.el.style.aspectRatio=(v.width*(1-2*m))+'/'+(v.height*(1-mt-mb));var dh=p.el.offsetHeight-oh;if(at+oh<=top)area.scrollTop=top+dh;return p.c;});}
+  function draw(p){var want=Math.round(W);if(p.busy||p.w===want)return;p.busy=1;doc.getPage(p.n).then(function(pg){return crop(p,pg).then(function(k){var dpr=Math.min(window.devicePixelRatio||1,2),s=want/(k.vw*(1-2*k.m))*dpr,mx=Math.sqrt(14e6/(k.vw*k.vh));if(s>mx)s=mx;
+      var c=document.createElement('canvas');c.width=Math.floor(k.vw*(1-2*k.m)*s);c.height=Math.floor(k.vh*(1-k.t-k.b)*s);c.setAttribute('aria-label',lc(p.n+'쪽','Página '+p.n));
+      return pg.render({canvasContext:c.getContext('2d'),viewport:pg.getViewport({scale:s,offsetX:-k.vw*k.m*s,offsetY:-k.vh*k.t*s})}).promise.then(function(){var o=p.el.querySelector('canvas');if(o){o.width=0;o.remove();}p.el.appendChild(c);p.w=want;p.busy=0;if(Math.round(W)!==want)later();});});}).catch(function(){p.busy=0;});}
+  function vis(){if(!area.isConnected)return;var a=area.scrollTop,h=area.clientHeight,best=1;P.forEach(function(p){var t0=p.el.offsetTop-box.offsetTop,b=t0+p.el.offsetHeight;if(b>a-h*.8&&t0<a+h*1.8)draw(p);else if((b<a-h*5||t0>a+h*6)&&p.w){var o=p.el.querySelector('canvas');if(o){o.width=0;o.remove();}p.w=0;}if(t0<=a+h*.4)best=p.n;});
+    if(best!==cur){cur=best;}pill.textContent=cur+' / '+N;}
+  function later(){clearTimeout(tm);tm=setTimeout(vis,120);}
+  function keep(){clearTimeout(pt);pt=setTimeout(function(){pill.classList.remove('on');try{localStorage.setItem(rdKey(id),JSON.stringify({p:cur,z:+z.toFixed(2)}));}catch(e){}},900);}
+  function zoom(nz,cx,cy){nz=Math.max(1,Math.min(3.5,nz));if(Math.abs(nz-z)<.002)return;var r=area.getBoundingClientRect();if(cx===undefined){cx=r.left+r.width/2;cy=r.top+r.height/2;}var br=box.getBoundingClientRect(),fx=(cx-br.left)/br.width,fy=(cy-br.top)/br.height;z=nz;lay();var nr=box.getBoundingClientRect();area.scrollLeft+=nr.left+fx*nr.width-cx;area.scrollTop+=nr.top+fy*nr.height-cy;later();keep();}
+  function glide(to){var s=performance.now(),a=z,c=arguments[1],e=arguments[2];if(axReduce()){zoom(to,c,e);return;}(function f(n){var k=Math.min(1,(n-s)/260);k=1-Math.pow(1-k,3);zoom(a+(to-a)*k,c,e);if(k<1&&area.isConnected)requestAnimationFrame(f);})(s);}
+  function hand(){if(Date.now()<auto)return;if(RDR.follow&&RDR.id===BD.id&&crNow()){RDR.follow=false;rdBack();}}
+  area.addEventListener('scroll',function(){pill.classList.add('on');later();keep();},{passive:true});area.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(z*Math.exp(-Math.max(-28,Math.min(28,e.deltaY))*.008),e.clientX,e.clientY);}else hand();},{passive:false});
+  /* 두 손가락 벌리기 */
+  var g=null,lt=0,lx=0,ly=0,mv=0;function ds(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+  area.addEventListener('touchstart',function(e){if(e.touches.length===2){e.preventDefault();g={d:ds(e.touches),z:z,x:(e.touches[0].clientX+e.touches[1].clientX)/2,y:(e.touches[0].clientY+e.touches[1].clientY)/2};mv=9;}else mv=0;},{passive:false});
+  area.addEventListener('touchmove',function(e){if(g&&e.touches.length===2){e.preventDefault();var x=(e.touches[0].clientX+e.touches[1].clientX)/2,y=(e.touches[0].clientY+e.touches[1].clientY)/2;area.scrollLeft-=x-g.x;area.scrollTop-=y-g.y;g.x=x;g.y=y;zoom(g.z*ds(e.touches)/g.d,x,y);}else{if(++mv===4)hand();}},{passive:false});
+  area.addEventListener('touchend',function(e){if(g){if(e.touches.length<2)g=null;return;}if(mv>3||!e.changedTouches[0])return;var c=e.changedTouches[0],n=Date.now();if(n-lt<320&&Math.hypot(c.clientX-lx,c.clientY-ly)<30){e.preventDefault();lt=0;glide(z>1.2?1:1.9,c.clientX,c.clientY);}else{lt=n;lx=c.clientX;ly=c.clientY;}},{passive:false});
+  ['gesturestart','gesturechange'].forEach(function(n){area.addEventListener(n,function(e){e.preventDefault();});});
+  /* 컴퓨터: 잡고 끌기 · 두 번 누르기 */
+  var dr=null;area.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button||e.target.closest('a,button'))return;var r=area.getBoundingClientRect();if(e.clientX>r.left+area.clientWidth)return;dr={x:e.clientX,y:e.clientY,l:area.scrollLeft,t:area.scrollTop};area.setPointerCapture(e.pointerId);area.classList.add('gr');});
+  area.addEventListener('pointermove',function(e){if(!dr)return;area.scrollLeft=dr.l-(e.clientX-dr.x);area.scrollTop=dr.t-(e.clientY-dr.y);if(Math.abs(e.clientY-dr.y)>8)hand();});['pointerup','pointercancel'].forEach(function(n){area.addEventListener(n,function(){dr=null;area.classList.remove('gr');});});
+  area.addEventListener('dblclick',function(e){if(matchMedia('(pointer:coarse)').matches)return;glide(z>1.2?1:1.7,e.clientX,e.clientY);});
+  area.addEventListener('keydown',function(e){if(e.key==='+'||e.key==='=')glide(z*1.25);else if(e.key==='-')glide(z/1.25);else if(/^(Arrow|Page|Home|End| )/.test(e.key))hand();});
+  if(sld)sld.addEventListener('input',function(){zoom(Math.pow(3.5,this.value/100));});
+  var fw=0,ro=window.ResizeObserver?new ResizeObserver(function(){if(!area.isConnected){ro.disconnect();return;}var w=area.clientWidth;if(!w||w===fw)return;fw=w;var p=cur;lay();go(p,false);later();}):null;if(ro)ro.observe(area);
+  function go(p,sm){p=Math.max(1,Math.min(N,p));var e=P[p-1].el;auto=Date.now()+(sm?1300:300);var y=e.offsetTop-box.offsetTop;
+    /* 앞쪽 쪽들의 높이가 아직 정해지지 않아서, 그 쪽을 먼저 재고 감 */doc.getPage(p).then(function(pg){return crop(P[p-1],pg);}).then(function(){y=e.offsetTop-box.offsetTop;if(sm&&!axReduce()&&Math.abs(area.scrollTop-y)<area.clientHeight*3)area.scrollTo({top:y,behavior:'smooth'});else area.scrollTop=y;later();}).catch(function(){});cur=p;}
+  lay();later();return {go:go,page:function(){return cur;}};}
+/* 소주제마다 교재 몇 쪽인지: 교재 안의 제목 글자를 차례로 찾음(없으면 앞 소주제와 같은 쪽) */
+function rdPages(L,doc){var T=CRT[L.id];if(!T)return;var txt=[],q=Promise.resolve();for(var i=1;i<=doc.numPages;i++)(function(n){q=q.then(function(){return doc.getPage(n).then(function(p){return p.getTextContent();}).then(function(c){txt[n]=c.items.map(function(x){return x.str;}).join('').normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');});});})(i);
+  q.then(function(){var at=1,M={};T.forEach(function(p){p.s.forEach(function(s){if(s[5]){var ks=s[5].split('|');for(var k=at;k<txt.length;k++)if(ks.some(function(w){return txt[k].indexOf(w)>=0;})){at=k;break;}}M[s[0]]=at;});});RDR.pg={id:L.id,m:M};rdFollow(CR.t||(SEG&&SEG.at)||0,false);}).catch(function(){});}
+function rdPageAt(L,t){if(!RDR.pg||RDR.pg.id!==L.id)return 0;var b=0,p=0;for(var k in RDR.pg.m)if(+k<=t+1&&+k>=b){b=+k;p=RDR.pg.m[k];}return p;}
+function rdFollow(t,sm){var L=byId(BD.id);if(!L||!RDR.follow||RDR.id!==L.id||!RDR.st||!SEG)return;var p=rdPageAt(L,t);if(p&&p!==RDR.last){RDR.last=p;RDR.st.go(p,sm!==false);}}
+function rdBack(){var el=document.getElementById('bkpane'),o=el&&el.querySelector('.rdf');if(o)o.remove();if(!el||RDR.follow||RDR.shelf||!SEG)return;el.insertAdjacentHTML('beforeend','<button class="rdf" data-rdf>'+lc('강의에 맞는 쪽으로','Ir a la página de la clase')+'</button>');}
+/* 서재 */
+function crShelfHtml(lv,cls){var A=lessonsOf(lv),any=A.some(function(x){return x.pdf;});if(!any)return '<p class="rdm">'+esc(lc(lvName(lv)+' 교재는 만들고 있어요','El material de '+lvName(lv)+' está en camino'))+'</p>';
+  /* 2026-12-28 율미: 속지 말고 표지, 2 × 2로 크게, 받침 막대 없이 */
+  var h='<div class="crsf">'+A.map(function(x){return '<button data-crb="'+esc(x.id)+'"'+(x.open&&x.pdf?'':' class="off"')+'><img src="'+IMG+'book-'+esc(lv)+'-cvl.webp" alt="" width="640" height="905"><span><b>'+lc('교재 ','Material ')+x.no+'</b><small>'+esc(title(x))+'</small></span></button>';}).join('')+'</div>';
+  return '<div class="'+cls+'">'+h+'</div>';}
+function rdShelf(){var el=document.getElementById('bkpane'),L=byId(BD.id);if(!el||!L)return;bookTok++;RDR.shelf=true;RDR.id='';RDR.st=null;el.innerHTML='<div class="crsh"><h3>'+lc('어떤 교재를 펼까요?','¿Qué material abrimos?')+'</h3>'+crShelfHtml(L.level,'')+'</div>';crTop();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crb],[data-rdx],[data-rdf],[data-crt]');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
+  if(b.dataset.rdx!==undefined){if(c.contains('crbo')){c.remove('crbo');CR.tab='b';crMode('pick');return;}rdShelf();return;}
+  if(b.dataset.rdf!==undefined){RDR.follow=true;RDR.last=0;rdBack();rdFollow(CR.t||SEG.at);return;}
+  if(b.dataset.crt!==undefined){CR.tab=b.dataset.crt;crDraw();return;}
+  var x=byId(b.dataset.crb);if(!x)return;if(!x.open){location.hash='#/billing';return;}
+  if(CR.v==='pick'){SEG=null;crPart();c.add('crbo');crMode('play');window.scrollTo(0,0);}
+  RDR.follow=x.id===BD.id;RDR.last=0;rdOpen(x.id,x.id===BD.id&&SEG?rdPageAt(x,CR.t||SEG.at):0);});
 
 /* 관리자 '강의 조각': 율미가 조각 시작·끝 · 연결할 책 · 떠올리기 문제를 넣는 곳. 저장 = 그 강의 조각 통째로 바꿈(admin_lesson_parts_set) */
 var ADP={id:'LH-1',rows:null,msg:'',busy:false,pl:null};
