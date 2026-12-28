@@ -3072,7 +3072,7 @@ window.addEventListener('error',function(e){if(e&&e.message)logErr('js: '+e.mess
 window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&String(r.message)==='nologin')return;logErr('promise: '+(r&&r.message||r));});
 function logout(){
   nbFlush();var a=store();clear();
-  if(a&&!DEMO)fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(function(){});
+  if(a&&!DEMO)fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(function(){});
   location.href=SA?'/me':lang==='ko'?'/ko':'/';
 }
 
