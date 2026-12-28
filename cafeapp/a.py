@@ -1,7 +1,7 @@
 from shoot import *
 only=sys.argv[1:]
 OWN={"rug:blossom":0,"table:blossom":0,"chair:blossom":0,"door:blossom":0,"win:blossom":0,"room:blossom":0,"cloth:blossom":0}
-def land(p,b,coins,days=3):return mk(p,b,812,375,1.6,dict(LS,**{'yoolmi-cafe':json.dumps({"coins":coins,"exp":1,"tables":[1,1,1],"sel":["ju1"],"days":days,"own":OWN})}),'Cafe.dc.html?dbg#dbg')
+def land(p,b,coins,days=3):return mk(p,b,812,375,2.1,dict(LS,**{'yoolmi-cafe':json.dumps({"coins":coins,"exp":1,"tables":[1,1,1],"sel":["ju1"],"days":days,"own":OWN})}),'Cafe.dc.html?dbg#dbg')
 def main():
   with sync_playwright() as p:
       b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-lcd-text'])

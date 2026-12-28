@@ -3,7 +3,7 @@ import cv2,json,sys,subprocess,math,numpy as np,cairocffi as C
 D='/home/claude/film/';W,H=1080,1920
 J={k:json.load(open(D+f'fr/{k}.json')) for k in 'plg'};M={k:{m:n for n,m in J[k]['marks']} for k in J};p,l,g=M['p'],M['l'],M['g'];PN=J['p']['n']
 SEG=[('p',6,PN,1,0),('l',l['loading']+16,l['room']-2,.52,8),('l',l['room']+14,l['menu'],1.1,9),('l',l['menu'],l['open'],1.1,0),('l',l['open']+4,l['bubble']-34,3.0,0),('l',l['bubble']-34,l['ok'],1.05,0),
-('l',l['ok'],l['ok']+205,1.4,0),('g',g['room']+2,g['deco'],1,9),('g',g['deco'],g['decorated'],1.1,0),('g',g['decorated'],g['street'],1.05,0),('g',g['street'],g['visit'],1.1,0),('g',g['visit'],g['friend'],1.7,0),('g',g['friend'],J['g']['n']-20,1,0)]
+('l',l['ok'],l['ok']+205,1.4,0),('g',g['room']+2,g['deco'],1,9),('g',g['deco'],g['decorated'],1.1,0),('g',g['decorated'],g['street'],.68,0),('g',g['street'],g['visit'],1.1,0),('g',g['visit'],g['friend'],1.7,0),('g',g['friend'],J['g']['n']-20,1,0)]
 SEQ=[]
 for k,a,b,s,x in SEG:
     for i in range(int((b-a)/s)):SEQ.append((k,min(J[k]['n']-1,int(a+i*s)),i,x))
@@ -49,10 +49,10 @@ PAR=[(640,1950),(620,1988),(585,2038),(538,2085),(499,2126),(476,2160)]
 FING=[(843,1334,98,115),(843,1449,111,123),(843,1572,104,118),(843,1690,84,94)]
 class X:
     def __init__(s,t):
-        s.t=t;s.s=lerp(1,.70,ez(min(1,t*1.35)));s.a=-math.pi/2*ez(t);s.cx=lerp(540,503,ez(t));s.cy=lerp(1058,1010,ez(t));s.k=1;s.ox=s.oy=0
+        s.t=t;s.s=lerp(1,.70,ez(min(1,t*1.35)));s.a=-math.pi/2*ez(t);s.cx=lerp(540,503,ez(t));s.cy=lerp(1058,1010,ez(t));s.k=1;s.tx=s.ty=0
     def pt(s,x,y):
-        x-=540;y-=1312;c,n=math.cos(s.a),math.sin(s.a);X_,Y_=s.cx+s.s*(c*x-n*y),s.cy+s.s*(n*x+c*y);return s.ox+s.k*(X_-s.ox),s.oy+s.k*(Y_-s.oy)
-    def go(s,c):c.translate(s.ox*(1-s.k),s.oy*(1-s.k));c.scale(s.k,s.k);c.translate(s.cx,s.cy);c.rotate(s.a);c.scale(s.s,s.s);c.translate(-540,-1312)
+        x-=540;y-=1312;c,n=math.cos(s.a),math.sin(s.a);X_,Y_=s.cx+s.s*(c*x-n*y),s.cy+s.s*(n*x+c*y);return s.tx+s.k*X_,s.ty+s.k*Y_
+    def go(s,c):c.translate(s.tx,s.ty);c.scale(s.k,s.k);c.translate(s.cx,s.cy);c.rotate(s.a);c.scale(s.s,s.s);c.translate(-540,-1312)
 def armc(z):
     # 손목부터 팔: 손은 휴대폰과 함께 눕고, 팔꿈치 쪽은 화면 아래에 남아서 손목이 휨
     e=ez(z.t);L=z.pt(*THL[0]);R=z.pt(*PAR[-1]);dx,dy=-math.sin(z.a),math.cos(z.a);lx,ly=z.pt(34,2190);k=z.s*z.k
@@ -84,15 +84,12 @@ def front(c,z):
         r=min(w,h)*.47;rr(c,x,y,w,h,r);c.set_source_rgb(*SHAD);c.fill_preserve();c.save();c.clip();rr(c,x-8,y-10,w-1,h+3,r);c.set_source_rgb(*rgb(244,232,225));c.fill();c.restore()
         rr(c,x,y,w,h,r);c.set_source_rgb(*LINE);c.set_line_width(LW);c.stroke()
 SX,SY,SW,SH=245,685,591,1279
-ZK=1.36
-def zoom(i):
-    # (시작, 다 커짐, 줄기 시작, 다 줄어듦, 가로 자리, 세로 자리). 자리는 화면 안 비율
-    for a,b,c,d,x,y,x2,y2 in ZM:
-        if a<=i<=d:
-            u=ez((i-a)/(b-a)) if i<b else 1-ez((i-c)/(d-c)) if i>c else 1
-            v=ez((i-b-0)/50) if i>b else 0
-            return 1+(ZK-1)*u,lerp(x,x2,0),lerp(y,y2,0)
-    return 1,.5,.5
+def zoom(i):  # KEY: (장, 크기, 가로 자리, 세로 자리, 가운데로 끄는 정도). 두 열쇠 사이만 움직이고, 같은 값이면 멈춤
+    if i<=KEY[0][0]:return KEY[0][1:]
+    for p,q in zip(KEY,KEY[1:]):
+        if p[0]<=i<=q[0]:
+            u=ez((i-p[0])/max(1,q[0]-p[0]));return tuple(lerp(a,b,u) for a,b in zip(p[1:],q[1:]))
+    return KEY[-1][1:]
 CA={}
 import os
 ZOOM=os.environ.get('ZOOM');FIRST=cv2.imread(D+'first.png')
@@ -105,10 +102,7 @@ def port(k,n):
     im=fr(k,n);return im if k=='p' else cv2.rotate(im,cv2.ROTATE_90_CLOCKWISE)
 def frame(i):
     k,n,ii,x=SEQ[i];out=BG.copy();z=X(max(0,min(1,(i-R0)/RN)))
-    k_,fx_,fy_=zoom(i);z.k=k_
-    if k_>1:
-        # 화면 속 보여 줄 곳(fx,fy)이 가운데로 오게
-        z.k=1;X0,Y0=z.pt(SX+SW-fy_*SW,SY+fx_*SH);z.k=k_;u_=(k_-1)/(ZK-1);TXx,TYy=lerp(X0,540,u_),lerp(Y0,1060,u_);z.ox=(TXx-k_*X0)/(1-k_);z.oy=(TYy-k_*Y0)/(1-k_)
+    k_,fx_,fy_,w_=zoom(i);X0,Y0=(z.pt(SX+fx_*SW,SY+fy_*SH) if i<R0 else z.pt(SX+SW-fy_*SW,SY+fx_*SH));z.k=k_;z.tx=lerp(X0,540,w_)-k_*X0;z.ty=lerp(Y0,1060,w_)-k_*Y0
     im=port(k,n)
     if x and ii<x and i>ii:
         q=SEQ[i-ii-1];a=(ii+1)/(x+1);im=cv2.addWeighted(im,a,cv2.resize(port(q[0],q[1]),(im.shape[1],im.shape[0]),interpolation=cv2.INTER_AREA),1-a,0)
@@ -131,14 +125,21 @@ def frame(i):
     paint(out,lambda c:front(c,z))
     put_title(out,184)
     if ZOOM and i>=N-34:   # 화면 속으로 들어가며 이야기로
-        u=ez((i-N+34)/33);cx,cy=z.pt(SX+SW/2,SY+SH/2);k_=1+1.9*u;tx,ty=lerp(cx,540,u),lerp(cy,960,u)
+        u=ez((i-N+34)/33);cx,cy=z.pt(SX+SW/2,SY+SH/2);k_=1+1.1*u;cx,cy=z.pt(SX+SW-.52*SW,SY+.38*SH);tx,ty=lerp(cx,540,u),lerp(cy,960,u)
         out=cv2.warpAffine(out,np.float32([[k_,0,tx-k_*cx],[0,k_,ty-k_*cy]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);v=ez((i-N+22)/21);out=cv2.addWeighted(FIRST,v,out,1-v,0)
     elif not ZOOM and i>N-14:out=cv2.addWeighted(out,(N-i)/14,np.full_like(out,255),1-(N-i)/14,0)
     return out
 TAPS=[(k,next((i for i,(q,f,_,_) in enumerate(SEQ) if q==k and f>=t[0]+4),max(i for i,e in enumerate(SEQ) if e[0]==k)),t[1],t[2]) for k in J for t in J[k]['taps'] if any(q==k and abs(f-(t[0]+4))<4 for q,f,_,_ in SEQ)]
 q_=lambda k,n:next(i for i,(a,f,_,_) in enumerate(SEQ) if a==k and f>=n)
-# 곰이 앉을 때 한 번 다가가 꾸미기까지 유지, 친구 카페로 갈 때 한 번 물러남
-ZM=[(q_('l',l['bubble'])-34,q_('l',l['bubble'])+18,q_('g',g['decorated'])+14,q_('g',g['decorated'])+58,.53,.5,.53,.5)]
+WD=(1,.5,.5,0);RM=(1.5,.38,.52,1);QZ=(1.45,.68,.50,1);DC=(1.22,.52,.5,1);RP=(1.5,.37,.52,1);FR=(1.42,.38,.52,1)
+Lb,Lq,Lo=q_('l',l['bubble']),q_('l',l['quiz']),q_('l',l['ok']);Gd,Ge,Gs,Gf=q_('g',g['deco']),q_('g',g['decorated']),q_('g',g['street']),q_('g',g['friend'])
+def seqk(L):
+    K=[(0,)+WD];
+    for a,b,v in L:K+=[(a,)+K[-1][1:],(b,)+v]
+    return K
+# 곰 → 문제 → 서빙 → 꾸미기(칸과 방이 같이 보이게) → 바뀐 방 → 거리(넓게) → 친구 방
+KEY=seqk([(Lb-48,Lb+4,RM),(Lq,Lq+30,QZ),(Lo+26,Lo+62,RM),(Gd-14,Gd+22,DC),(Ge,Ge+34,RP),(Gs-6,Gs+26,WD),(Gf-4,Gf+46,FR)])
+for p_,k2 in zip(KEY,KEY[1:]):assert k2[0]>=p_[0],(p_,k2)
 if __name__=='__main__':
     a=sys.argv[1:]
     if a[0]=='go':
