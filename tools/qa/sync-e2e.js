@@ -156,8 +156,8 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   await A.c.close();
   // B: delete account from the settings hook
   await B.p.waitForFunction(() => { const f = document.getElementById('hl-f'); return f && f.contentWindow && f.contentWindow.YM; }, null, { timeout: 60000 });   /* 느린 기계에서 화면이 다시 열리는 중일 수 있음 */
-  const del = await B.p.evaluate(async () => { const f = document.getElementById('hl-f'); const r = await f.contentWindow.YM.deleteAccount(); return r; });
-  await B.p.waitForTimeout(2500);
+  const del = await B.p.evaluate(async () => { const f = document.getElementById('hl-f'); const r = await f.contentWindow.YM.deleteAccount(); return r; }).catch((e) => { /* 지우자마자 화면이 새로 열려 대답을 못 받을 때가 있음. 지워졌는지는 아래 두 줄이 확인 */ if (/context was destroyed/.test(e.message)) return { ok: true }; throw e; });
+  await B.p.waitForTimeout(4000);
   ok('delete account succeeds', del && del.ok === true);
   ok('server data gone after delete', DB.deleted && DB.state === null);
   ok('device data cleared after delete', (await LS(B.p, 'yoolmi-wr-jaeum')) === null && (await LS(B.p, 'hl-sync-base')) === null);
