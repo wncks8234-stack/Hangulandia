@@ -26,7 +26,7 @@
     trek: cut(T.trek, [0, 0, 0]), rain: cut(T.rain, [2, 1, 0]), trip: cut(T.trip, [0, 0, 0]), lab: cut(T.lab, [1, 0, 0]), biz: cut(T.biz, [1, 1, 0]), /* 카페는 바빠도 한 번은 */
     quiz: (h) => (s < 3 ? h : Math.round(h * [.6, .35, .17][i])),
     words: (v) => (s < 3 ? v : [c === 'LH' ? 1 : 2, 1, 0][i]),
-    /* 글자 쓰기: rep = 글자마다 몇 번, cap = 묶음마다 몇 자까지 */ rep: s < 3 ? window.HLMis.R : 1, cap: s < 4 ? 99 : s === 4 ? 5 : 3 }; };
+    /* 글자 쓰기: rep = 글자마다 몇 번, cap = 묶음마다 몇 자까지 */ rep: s < 3 ? window.HLMis.R(c === 'LH' && n === 1 ? 'jaeum' : '') : 1, cap: s < 4 ? 99 : s === 4 ? 5 : 3 }; };
 
   /* 하루 최대. n = 가짓수(강의까지) */
   const max = (c, s, lec) => (lec ? { n: 3, book: s === 5 ? 2 : 1, trek: 1, write: s >= 3 ? 5 : 4, vocab: 1, rain: 1, quiz: 2, sent: 1, biz: 1, trip: 1 } : { n: 3, trek: 2, write: 12, vocab: 2, rain: 2, quiz: c === 'GE' ? 4 : 3, sent: 1, biz: 1, trip: 1 });
