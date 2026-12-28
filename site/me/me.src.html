@@ -1730,6 +1730,9 @@ html.bmon{overflow:hidden}
 .bmhd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}.bmhd h2{margin:0;font-size:19px}
 .bmx{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}.bmx:hover{background:var(--side)}.bmx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .bmbd{overflow:auto;padding:0 20px 20px}
+.bw{width:min(460px,100%)}.bwl{list-style:none;margin:4px 0 18px;padding:0}.bwl li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.bwl img{width:38px;height:38px;object-fit:contain;flex:none}.bwl .l3 img{width:20px;height:20px}.bwl p{flex:1;min-width:0;margin:0}.bwl b{display:block;font-size:17px}.bwl span{font-size:15px;color:var(--sub)}.bwl em{font-style:normal;font-size:15px;white-space:nowrap;color:var(--sub)}.bwl .nw em{font-size:19px;font-weight:700;color:var(--ink)}
+.bw{word-break:keep-all}.bwb{margin:0;font-size:17px;font-weight:700;line-height:1.5}.bws{margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--sub)}.bwg{width:100%;margin:22px 0 0;min-height:54px;font-size:17px;border:0;text-align:center}.bwn{display:block;margin:4px auto 0;padding:12px 20px;font-size:16px}
+@media (max-height:640px){.bw .bmhd{padding:12px 20px 4px}.bw .bmbd{padding-bottom:8px}.bwl{margin-bottom:10px}.bwl li{padding:7px 0}.bwb{font-size:16px;line-height:1.4}.bws{font-size:15px;line-height:1.45}.bwg{margin-top:12px;min-height:48px}.bwn{margin-top:0}}
 .acnm{overflow:hidden;text-overflow:ellipsis}.aci b{display:flex;align-items:center;gap:6px}.acdots{display:inline-flex;gap:3px;flex:none}.acdots i{width:6px;height:6px;border-radius:50%;background:#E8E3D8}
 .bmsh{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bmsh li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
@@ -4632,18 +4635,18 @@ function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<di
       (all?['LH','SS','GE'].map(function(l){return '<b>'+esc(lvName(l))+'</b>'+ls(l);}).join(''):ls(s)))+
     li(lc('교재','Libros'),lc('PDF 파일이에요. 종이책은 보내지 않아요. 받은 파일은 기간이 끝나도 쓸 수 있어요.','Son archivos PDF; no enviamos libros impresos. Los que descargues son tuyos aunque termine tu acceso.'))+
     li(lc('앱','App'),s==='LH'?lc('씨앗 레벨까지 열려요.','Se abre hasta el nivel Semilla.'):lc('씨앗부터 시작해서 '+lvName(top)+'까지 열려요.','Empiezas en Semilla y se abre hasta '+lvName(top)+'.'))+
-    li(lc('기간','Acceso'),lc('결제한 날부터 '+PDAY[s]+'일이에요. 끝나면 강의와 앱이 닫혀요.',PDAY[s]+' días desde el pago. Al terminar, se cierran las clases y la app.')+(lvLeft(s)?' '+lc('지금 남은 날에 더해져요.','Se suman a los días que te quedan.'):''))+
+    li(lc('기간','Acceso'),lc('결제한 날부터 '+PDAY[s]+'일이에요. 끝나면 강의와 앱이 닫혀요.',PDAY[s]+' días desde el pago. Al terminar, se cierran las clases y la app.')+(lvLeft(s)?' '+lc('이용 중인 같은 레벨을 다시 사면 끝나는 날 뒤로 이어져요.','Si ya lo tienes, los días siguen después de tu fecha final.'):'')+(all?'':' '+lc('다른 레벨의 남은 날은 더해지지 않아요.','Los días que te quedan de otro nivel no se suman.')))+
     (all?li(lc('다음 레벨','Siguiente nivel'),lc('새싹과 꽃잎 강의는 앞 레벨 시험에 합격하면 열려요.','Las clases de Brote y Pétalo se abren al aprobar el examen del nivel anterior.')):
       s==='GE'?'':li(lc('다음 레벨','Siguiente nivel'),lc((s==='LH'?'새싹':'꽃잎')+'은 들어 있지 않아요. 시험에 합격한 뒤 따로 사요.',(s==='LH'?'Brote':'Pétalo')+' no está incluido. Se compra aparte al aprobar el examen.')))+
     li(lc('환불','Reembolso'),lc('14일 안이고 유료 영상을 50분 넘게 보지 않았으면 전액 돌려드려요. 아르헨티나는 10일 안이면 언제나 전액이에요.','Total dentro de 14 días si viste hasta 50 minutos de clases pagas. En Argentina, dentro de 10 días siempre es total.'))+
     li(lc('계정','Cuenta'),lc('한 사람만 쓸 수 있어요.','Es para una sola persona.'))+'</dl></details>';}
 /* 16:53 사장님: 결제할 때 약관 동의 기록(서버 pay_consents). 약관을 고치면 이 날짜도 같이 바꾸기. 동의 문장은 결제 버튼이 있는 곳마다 보여야 함 */
-var TERMSV='2026-12-26-draft';
+var TERMSV='2026-12-28-draft';
 function termsLine(){return '<p class="lp-n lp-e">'+lc('결제하면 <a class="lk" href="/terms">이용약관</a>에 동의하는 거예요. 만 14세부터 결제할 수 있고, 만 14~17세는 보호자가 대신 결제할 수 있어요.','Al pagar aceptas los <a class="lk" href="/terms#es">términos de uso</a>. Puedes pagar desde los 14 años; si tienes entre 14 y 17, puede pagar tu madre, padre o tutor.')+'</p>';}
 /* 2026-12-27 출시 감사: 결제가 아직 안 열렸으면(서버 pay_checkout_config가 비어 있음) 누를 수 없는 '결제하기' 대신 먼저 알려 줘요. 결제가 열리면 저절로 버튼이 나와요 */
 function payOpen(l){var c=PAY.cfg;return DEMO||!c||!!(c.token&&c.prices&&c.prices[l]);}
 function payClosed(){return '<p class="lp-n">'+esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a></p>';}
-function lvBuy(s){if(!payOpen(s))return payClosed();return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>'+termsLine();}
+function lvBuy(s){if(!payOpen(s))return payClosed();return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status" hidden></p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>'+(s==='ALL'?'':'<p class="lp-n lp-e">'+lc('기간은 레벨마다 결제한 날부터 따로 세요. 두 레벨을 함께 사면 기간도 같이 지나가요.','Cada nivel cuenta desde el día que lo pagas. Si compras dos juntos, sus días corren al mismo tiempo.')+'</p>')+termsLine();}
 function lvHead(s){var sv=s==='ALL'&&lvSave(),lf=lvLeft(s);return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+(lf?lc(lf+'일 + '+PDAY[s]+'일',lf+' + '+PDAY[s]+' días'):lc(PDAY[s]+'일 동안',PDAY[s]+' días'))+'</small></h2><div class="lp-pr">'+(sv?'<s>'+esc(sv.sum)+'</s>':'')+'<b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div></div>';}
 function lvPanel(rec){var s=BP.sel||rec||'LH',ok=canBuy(s);
   var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+(l===rec?'<em>'+lc('추천','Para ti')+'</em>':'')+(l==='ALL'?LV3():lvIcon(l,''))+'<span>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</span></button>';};
@@ -5129,9 +5132,32 @@ function payLocal(){
 }
 function myUid(){try{var a=store();var b=a.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).sub;}catch(e){return null;}}
 function buyMsg(l,html){var m=document.getElementById('buy-'+l);if(m){m.hidden=false;m.innerHTML=html;m.scrollIntoView({block:'nearest',behavior:'smooth'});}}
-function buy(l){
+/* 2026-12-28 14:01 사장님: 이용 중인 레벨이 있는데 다른 레벨을 사거나 같은 레벨을 다시 살 때, 결제창 앞에서 기간 규칙을 날짜로 반드시 설명. '알겠어요'를 눌러야 결제창이 열림 */
+function bwEnd(from,n){var k=new Date(new Date(from).getTime()+32400000+n*86400000).toISOString().slice(0,10);return k+'T23:59:59+09:00';}
+function bwNeed(){return mine().filter(function(p){return daysTo(p.ends_at)<3650;});}
+function bwOpen(l){var a=bwNeed().slice().sort(function(x,y){return LVORD[x.level]-LVORD[y.level];}),all=l==='ALL',nm=all?lc('세 레벨','los tres niveles'):lvName(l),n=PDAY[l],
+    same=a.filter(function(p){return p.pack||p.level===l;}).sort(function(x,y){return new Date(y.ends_at)-new Date(x.ends_at);})[0],oth=a.filter(function(p){return !same||(!all&&p.level!==l&&!p.pack);}),
+    ne=bwEnd(same?same.ends_at:Date.now(),n),row=function(ic,b,d,sm,c){return '<li'+(c?' class="'+c+'"':'')+'>'+ic+'<p><b>'+b+'</b><span>'+d+'</span></p><em>'+sm+'</em></li>';},dl=function(d){return lc(d+'일',d===1?'1 día':d+' días');};
+  var rows=oth.map(function(p){var d=daysTo(p.ends_at);return row(lvIcon(p.level,''),esc(lvName(p.level)),lc(fmtMD(p.ends_at)+'까지 그대로','Sigue hasta el '+fmtMD(p.ends_at)),lc(d+'일 남음',d===1?'Queda 1 día':'Quedan '+d+' días'));}).join('')+
+    row(all?LV3():lvIcon(l,''),esc(all?lc('세 레벨','Los tres niveles'):nm),same?lc(fmtMD(same.ends_at)+' → '+fmtMD(ne)+'까지','Del '+fmtMD(same.ends_at)+' al '+fmtMD(ne)):lc('오늘부터 '+fmtMD(ne)+'까지','Desde hoy hasta el '+fmtMD(ne)),(same?'+':'')+dl(n),'nw '+(all?'':l));
+  var on=oth.map(function(p){return lvName(p.level);}),big=same?lc('지금 끝나는 날 뒤로 '+n+'일이 이어져요.','Los '+n+' días empiezan cuando termine tu acceso actual.')
+      :oth.length===1?lc(on[0]+'의 남은 '+daysTo(oth[0].ends_at)+'일은 '+nm+'에 더해지지 않아요.','Los días que te quedan de '+on[0]+' no se suman a '+nm+'.')
+      :lc('다른 레벨의 남은 날은 '+nm+'에 더해지지 않아요.','Los días que te quedan de otros niveles no se suman a '+nm+'.'),
+    sub=same?(oth.length?lc('다른 레벨의 끝나는 날은 바뀌지 않아요.','Las fechas de tus otros niveles no cambian.'):''):all?lc('결제한 날부터 세 레벨을 같이 세요. 새싹과 꽃잎은 앞 레벨 시험에 합격하면 열려요.','Los tres niveles cuentan desde el día del pago. Brote y Pétalo se abren al aprobar el examen anterior.')
+      :lc('레벨마다 결제한 날부터 따로 세요. 오늘 결제하면 오늘부터 기간이 같이 지나가요.','Cada nivel cuenta desde el día que lo pagas. Si pagas hoy, los días de tus niveles corren al mismo tiempo.');
+  var w=document.getElementById('bwm');if(!w){w=document.createElement('div');w.id='bwm';w.className='bmw';document.body.appendChild(w);}
+  document.documentElement.classList.add('bmon');
+  w.innerHTML='<div class="bmsc" data-bwx></div><div class="bm bw" role="dialog" aria-modal="true" aria-labelledby="bwh"><div class="bmhd"><h2 id="bwh">'+lc('결제 전에 기간을 확인해요','Antes de pagar, revisa tus fechas')+'</h2></div><div class="bmbd"><ul class="bwl">'+rows+'</ul><p class="bwb">'+esc(big)+'</p>'+(sub?'<p class="bws">'+esc(sub)+'</p>':'')+
+    '<button class="pill bwg" data-bwg="'+l+'">'+lc('알겠어요, 결제할게요','Entendido, quiero pagar')+'</button><button class="lk bwn" data-bwx>'+lc('나중에 할게요','Ahora no')+'</button></div></div>';
+  w._b=document.activeElement;var g=w.querySelector('.bwn');if(g)g.focus({preventScroll:true});}
+function bwClose(){var w=document.getElementById('bwm');if(!w)return;var b=w._b;w.remove();document.documentElement.classList.remove('bmon');try{if(b&&b.isConnected)b.focus({preventScroll:true});}catch(e){}}
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-bwg]');if(g){var l=g.dataset.bwg;bwClose();buy(l,1);return;}if(e.target.closest&&e.target.closest('[data-bwx]'))bwClose();});
+document.addEventListener('keydown',function(e){var w=document.getElementById('bwm');if(!w)return;if(e.key==='Escape')bwClose();else if(e.key==='Tab'){var f=[].slice.call(w.querySelectorAll('button')),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+window.addEventListener('hashchange',bwClose);
+function buy(l,ok){
   if(PAY.busy)return;
   if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
+  if(!ok&&bwNeed().length){bwOpen(l);return;}
   payCfg().then(function(c){
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
     if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
@@ -5735,6 +5761,7 @@ var CHQ=[
  ['refund',0,'환불하고 싶어요','Quiero un reembolso'],
  ['receipt',0,'영수증이 필요해요','Necesito mi recibo'],
  ['end',0,'이용 기간이 끝나면 어떻게 돼요?','¿Qué pasa cuando termina mi acceso?'],
+ ['two',0,'씨앗이 남았는데 새싹을 사면요?','¿Y si compro Brote antes de terminar Semilla?'],
  ['gift',0,'선물은 어떻게 해요?','¿Cómo regalo un nivel?'],
  ['giftin',0,'선물을 받았는데 안 열려요','Me regalaron un nivel y no se abre'],
  ['parent',0,'부모님이 대신 결제해도 돼요?','¿Mi mamá o mi papá pueden pagar por mí?'],
@@ -5780,6 +5807,7 @@ function chAns(k){
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
    refund:['결제하고 14일 안이고 유료 영상을 50분 넘게 보지 않았다면 이유를 묻지 않고 전액 돌려드려요. 아르헨티나는 10일 안이면 언제나 전액이에요.','Si pasaron menos de 14 días y viste hasta 50 minutos de clases pagas, te devuelvo todo, sin preguntas. En Argentina, en 10 días siempre es total.'],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
+   two:['레벨마다 결제한 날부터 따로 세요. 씨앗이 20일 남았을 때 새싹을 사면 씨앗은 20일 뒤에 끝나고, 새싹은 오늘부터 100일이에요. 남은 20일은 새싹에 더해지지 않아요.','Cada nivel cuenta desde el día que lo pagas. Si te quedan 20 días de Semilla y compras Brote, Semilla termina en 20 días y Brote dura 100 días desde hoy. Esos 20 días no se suman a Brote.'],
    end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
