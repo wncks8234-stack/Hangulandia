@@ -10,7 +10,8 @@ import sys
 ONLY=set(sys.argv[1:])
 # 테마: (늘여도 되는 구간들(너비 비율), 단계마다 통째로 반복할 구간들)
 W3=lambda a,b,c:[a,b,c]
-KEEP={'berry':([(.155,.174),(.70,.765)],W3([],[],[])),'castle':([(.265,.31),(.51,.57)],W3([],[],[(.262,.745)])),
+KEEP={'wood':([(.20,.80)],W3([(.265,.424)],[(.265,.424)]*2,[(.265,.424)]*3)),'arcade':([(.215,.335),(.53,.64)],W3([],[(.22,.53)],[(.22,.53)]*2)),'forest':([(.19,.78)],W3([],[],[])),'candy':([(.19,.80)],W3([],[],[])),
+ 'berry':([(.155,.174),(.70,.765)],W3([],[],[])),'castle':([(.265,.31),(.51,.57)],W3([],[],[(.262,.745)])),
  'sea':([(.17,.33),(.49,.70)],W3([],[],[])),'cloud':([(.19,.29),(.54,.82)],W3([],[],[])),'blossom':([(.19,.33),(.50,.82)],W3([],[],[])),
  'mexico':([(.125,.165),(.65,.72)],W3([],[],[(.125,.655)])),'circus':([(.20,.74)],W3([(.296,.4385)],[(.296,.4385)]*3,[(.296,.4385)]*4)),
  'winter':([(.16,.82)],W3([(.218,.422)],[(.218,.422)]*2,[(.218,.422)]*3)),'beach':([(.17,.80)],W3([],[],[])),
@@ -45,7 +46,7 @@ for f in sorted(glob.glob(M+'/cf-k2-back-*.webp')):
     if th in KEEP:
       out=keep(a,th,L,dx);out=out.crop(out.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox())
       out.save(os.path.join(M,f'cf-k2-back{L}-{th}.webp'),quality=90,method=4);continue
-    s=PY/PX;out=Image.new('RGBA',(w+dx,h+dy+int(PX*.5*s)+2),(0,0,0,0))
+    s=slope(a);dy=int(round(dx*s));out=Image.new('RGBA',(w+dx,h+dy+int(PX*.5*s)+2),(0,0,0,0))
     xm=int(w*.42);slab=int(PX*.5)
     left=a.crop((0,0,xm,h));right=a.crop((xm,0,w,h));sl=a.crop((xm-slab,0,xm,h))
     out.paste(left,(0,0),left)
