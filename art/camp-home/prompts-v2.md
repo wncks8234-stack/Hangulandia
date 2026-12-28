@@ -47,3 +47,13 @@ Exactly the attached picture, same size and position, only now it is a bright mo
 
 ## 검사
 같은 모양이 두 번 나오나 · 좌우가 똑같나 · 창문 3개 이하 · 작게 줄여도 알아보이나 · 두 번째 모습(지금 앱의 집)과 한 가족 같나.
+
+## 대화 3 · 씨앗 (12/28 더함, 첨부 refs/camp-tent.png)
+**camp-tent-3** 살림집이 된 큰 텐트
+```
+The idea: the little tent has become ONE roomy, comfortable canvas lodge. One tall main tent with a gently leaning wooden pole and the same single yellow flag on top. A low side room of the same cream canvas grows out of the right side only, with its own sloping roof and a crooked little stove pipe. On the left side one wide canvas awning is held up by a single wooden pole. The tall entrance is a little left of the middle, with one curtain tied to one side. One small round window in the right room. A simple plain wooden floor in front. One wooden chair under the awning. One sewn patch. Large calm cream canvas. Nothing else.
+```
+**camp-tent-3-day** 새싹의 -day 요청과 같음.
+
+## 12/28 받은 결과
+7장 모두 받아 dev에 넣음. 꽃잎 4번 요청으로 나온 그림이 낮고 아담해서 **꽃 여관(3번)** 으로 쓰고, 같은 대화에서 "같은 집이 두 배로 자란 탑"을 부탁해 꽃 호텔(4번)을 받음. 원본 `src/`, 자르기 `cut.py`.
