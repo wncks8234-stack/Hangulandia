@@ -3,13 +3,13 @@
 out/<영상 이름>/ 폴더가 생겨요. 이 폴더를 그대로 R2에 올려요. 이름 뒤 글자는 매번 달라요."""
 import argparse, json, pathlib, secrets, shutil, subprocess as sp
 Q = [(360, 24, '500k', '64k'), (480, 23, '900k', '96k'), (720, 22, '1800k', '128k'), (1080, 22, '3200k', '128k')]
-a = argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('lesson'); a.add_argument('--es'); a.add_argument('--ko'); a.add_argument('--out', default='out'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('lesson'); a.add_argument('--es'); a.add_argument('--ko'); a.add_argument('--out', default='out'); a.add_argument('--fill', type=int, default=0, help='양옆 검은 칸을 슬라이드 배경색으로 잇기: 가릴 폭(px). 2560 원본의 씨앗 슬라이드는 160'); a = a.parse_args()
 pr = json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height:format=duration', '-of', 'json', a.src]))
 vs = next(s for s in pr['streams'] if s['codec_type'] == 'video'); dur = float(pr['format']['duration'])
 if not any(s['codec_type'] == 'audio' for s in pr['streams']): raise SystemExit('소리가 없는 파일이에요')
 qs = [q for q in Q if q[0] <= vs['height']] or Q[:1]
 vid = a.lesson.lower() + '-' + secrets.token_hex(5); d = pathlib.Path(a.out) / vid; d.mkdir(parents=True)
-n = len(qs); fc = f'[0:v]fps=30,split={n}' + ''.join(f'[s{i}]' for i in range(n)) + ';' + ';'.join(f'[s{i}]scale=-2:{q[0]}[v{i}]' for i, q in enumerate(qs))
+n = len(qs); side = f'fillborders=left={a.fill}:right={a.fill}:mode=smear,' if a.fill else ''; fc = f'[0:v]fps=30,{side}split={n}' + ''.join(f'[s{i}]' for i in range(n)) + ';' + ';'.join(f'[s{i}]scale=-2:{q[0]}[v{i}]' for i, q in enumerate(qs))
 c = ['ffmpeg', '-v', 'error', '-y', '-i', a.src, '-filter_complex', fc]
 for i, (h, crf, mr, ab) in enumerate(qs):
     c += ['-map', f'[v{i}]', '-map', '0:a:0', f'-crf:v:{i}', str(crf), f'-maxrate:v:{i}', mr, f'-bufsize:v:{i}', str(int(mr[:-1]) * 2) + 'k', f'-b:a:{i}', ab]
@@ -17,7 +17,7 @@ c += ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-profile:
       '-f', 'hls', '-hls_time', '10', '-hls_playlist_type', 'vod', '-hls_flags', 'independent_segments+single_file', '-master_pl_name', 'master.m3u8',
       '-var_stream_map', ' '.join(f'v:{i},a:{i},name:q{q[0]}' for i, q in enumerate(qs)), '-hls_segment_filename', str(d / '%v/v.ts'), str(d / '%v/i.m3u8')]
 sp.check_call(c)
-sp.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', str(min(3, dur / 4)), '-i', a.src, '-frames:v', '1', '-vf', 'scale=-2:480', '-q:v', '4', str(d / 'poster.jpg')])
+sp.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', str(min(3, dur / 4)), '-i', a.src, '-frames:v', '1', '-vf', side + 'scale=-2:480', '-q:v', '4', str(d / 'poster.jpg')])
 subs = []
 for l in ('es', 'ko'):
     if getattr(a, l): shutil.copy(getattr(a, l), d / f'{l}.vtt'); subs.append(l)
