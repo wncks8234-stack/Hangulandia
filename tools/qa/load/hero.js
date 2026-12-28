@@ -12,9 +12,9 @@ const seed=Object.assign(S(1),{'yoolmi-lang':L});await c.addInitScript(o=>{if(se
 const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:'+PORT+'/Hangulandia/?next=Main.dc.html');await p.waitForTimeout(8000);await p.evaluate(()=>{const s=document.getElementById('hl-sp');if(s)s.remove();});await p.evaluate(()=>window.__hlGo('Mapa.dc.html'));await p.waitForTimeout(4500);
 const fr=()=>p.frames().find(x=>x.url().includes('Mapa.dc.html'));let i=0;const shot=async(n)=>{await p.screenshot({path:`${SH}/f${W}_${i++}.png`});console.log(i-1,n);};
 await fr().evaluate(()=>{const q=[...document.querySelectorAll('.jrs')].find(e=>e.__q&&e.__q.t==='c'&&e.__q.n===1).__q;const b=[...document.querySelectorAll('#mp-scroll button[data-ny]')].find(x=>Math.round(+x.getAttribute('data-ny'))===Math.round(q.y));if(q.go)q.go();else b.click();});await p.waitForTimeout(4000);await shot('강의 전');
-const hit=await fr().evaluate(()=>{const m=document.querySelector('.hs .mn').getBoundingClientRect(),l=document.querySelector('.hs-lc').getBoundingClientRect();return [m,l].map(r=>{const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!(e&&e.closest('.hs'))});});console.log('눌림',hit);
+const hit=await fr().evaluate(()=>{const m=document.querySelector('.hs .go').getBoundingClientRect(),l=document.querySelector('.hs-lc').getBoundingClientRect();return [m,l].map(r=>{const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!(e&&e.closest('.hs'))});});console.log('눌림',hit);
 const tap=async(q)=>{const h=await fr().$(q);const r=await h.boundingBox();await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);};
-await tap('.hs .mn');await p.waitForTimeout(700);await shot('회색 누름');
+await tap('.hs .go');await p.waitForTimeout(700);await shot('회색 누름');
 const st=JSON.parse(S(2)['yoolmi-lparts']).d;await p.waitForTimeout(3900);
 const pop=c.waitForEvent('page',{timeout:4000}).catch(()=>null);await tap('.hs-lc');const q=await pop;await p.waitForTimeout(500);await shot('강의 누른 뒤');console.log(await fr().evaluate(()=>[!!document.querySelector('.mp-sheet'),document.visibilityState]));console.log('열린 주소',q&&q.url());if(q)await q.close();
 await p.evaluate(d=>{const o=window.__hlAuth||{};window.__hlAuth=new Proxy(o,{get:(t,k)=>k==='lesson'?(n)=>Promise.resolve(n==='web_parts'?d:{}):t[k]});},st);
