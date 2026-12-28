@@ -34,7 +34,7 @@ begin
     return jsonb_build_object('ok', true, 'already', true);
   end if;
 
-  v_endd := (public.pay_base(p_user) at time zone 'Asia/Seoul')::date + public.level_days(v_level);
+  v_endd := (public.pay_base_v2(p_user, v_level) at time zone 'Asia/Seoul')::date + public.level_days(v_level);
   v_end := ((v_endd + 1)::timestamp at time zone 'Asia/Seoul') - interval '1 second';
   v_pack := v_level = 'ALL';
   if v_pack then  -- 패키지: 지금 시작할 수 있는 가장 높은 레벨로 기록, 나머지는 합격하면 자동으로 열림
