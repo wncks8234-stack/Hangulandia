@@ -1,0 +1,14 @@
+{
+  // 학생용 앱 app.coreanayoolmi.com (2026-12-28). app-live 가지에 push하면 Cloudflare가 올림
+  // 주소의 .html을 그대로 둠: 화면 코드가 파일 이름을 봄
+  "name": "yoolmi-app",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/media/*.mp3", "/media/*.mp4", "/media/*.m4a"]
+  }
+}
