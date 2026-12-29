@@ -5527,17 +5527,20 @@ function crParts(L){var P=ptOf(L.id),A=P&&P.ready&&L.open?(P.parts||[]):[],T=CRT
     return {no:p.no,s:p.s,e:p.e,n:c?(k?c.ko:c.es):(k?p.ko:(p.es||p.ko)),l:c&&c.l?c.l[k?0:1]:'',g:c?c.g.map(function(x){return x[k?0:1];}):[],sub:c?c.s.map(function(x,j){return {t:x[0],e:c.s[j+1]?c.s[j+1][0]:p.e,n:x[k?1:2],d:x[k?3:4]};}):[]};});}
 function crMin(a,b){var m=Math.max(1,Math.round((b-a)/60));return lc(m+'분',m+' min');}
 /* 퍼즐: rows = 줄마다 조각 번호. 옆 조각과 이어지는 볼록한 곳은 오른쪽 · 아래로 */
+/* 강마다 이음매의 [방향, 자리]: 조각 모양이 강마다 다 다르게(2026-12-29 17:28 사장님). 앱 heroes.js의 JN과 앞 세 값을 같게 */
+var CRJ={'LH-1':[[1,.42],[1,.34],[-1,.4],[-1,.5]],'LH-2':[[-1,.36],[1,.44],[1,.34]],'LH-3':[[1,.34],[-1,.42],[1,.42]],'LH-4':[[-1,.44],[-1,.34],[-1,.34]]};
 function crPuzzle(L,A,seen,sel,mob){
   var land=mob&&mob!=='m'&&window.innerWidth>window.innerHeight,W=land?812:mob?358:1384,rows=[],n=A.length||1;if(!mob||land)rows=[A.length?A.map(function(_,i){return i;}):[0]];else for(var i=0;i<n;i+=2)rows.push(i+1<n?[i,i+1]:[i]);
   var rh=land?178:mob?(rows.length===1?220:rows.length===2?(window.innerHeight<640?122:152):128):Math.min(420,Math.max(230,Math.round(window.innerHeight*.41))),H=mob?rh*rows.length:Math.round(rh*1384/Math.max(700,Math.min(1488,window.innerWidth-72))),R=mob?15:32;if(!mob)rh=H;
-  function v(x,y0,y1){var y=(y0+y1)/2,s=y1>y0?1:-1,r=R*s;return 'L'+x+' '+(y-r*.9)+'C'+(x+R*.1)+' '+(y-r*.45)+' '+(x+R*.45)+' '+(y-r*.95)+' '+(x+R*.95)+' '+(y-r*.85)+'C'+(x+R*1.75)+' '+(y-r*.6)+' '+(x+R*1.75)+' '+(y+r*.6)+' '+(x+R*.95)+' '+(y+r*.85)+'C'+(x+R*.45)+' '+(y+r*.95)+' '+(x+R*.1)+' '+(y+r*.45)+' '+x+' '+(y+r*.9)+'L'+x+' '+y1;}
-  function h(y,x0,x1){var x=(x0+x1)/2,s=x1>x0?1:-1,r=R*s;return 'L'+(x-r*.9)+' '+y+'C'+(x-r*.45)+' '+(y+R*.1)+' '+(x-r*.95)+' '+(y+R*.45)+' '+(x-r*.85)+' '+(y+R*.95)+'C'+(x-r*.6)+' '+(y+R*1.75)+' '+(x+r*.6)+' '+(y+R*1.75)+' '+(x+r*.85)+' '+(y+R*.95)+'C'+(x+r*.95)+' '+(y+R*.45)+' '+(x+r*.45)+' '+(y+R*.1)+' '+(x+r*.9)+' '+y+'L'+x1+' '+y;}
+  var J=CRJ[L.id]||[];function jn(k){return J[k]||[1,.5];}
+  function v(x,y0,y1,j){var y=Math.min(y0,y1)+Math.abs(y1-y0)*j[1],D=R*j[0],s=y1>y0?1:-1,r=R*s;return 'L'+x+' '+(y-r*.9)+'C'+(x+D*.1)+' '+(y-r*.45)+' '+(x+D*.45)+' '+(y-r*.95)+' '+(x+D*.95)+' '+(y-r*.85)+'C'+(x+D*1.75)+' '+(y-r*.6)+' '+(x+D*1.75)+' '+(y+r*.6)+' '+(x+D*.95)+' '+(y+r*.85)+'C'+(x+D*.45)+' '+(y+r*.95)+' '+(x+D*.1)+' '+(y+r*.45)+' '+x+' '+(y+r*.9)+'L'+x+' '+y1;}
+  function h(y,x0,x1,j){var x=Math.min(x0,x1)+Math.abs(x1-x0)*j[1],D=R*j[0],s=x1>x0?1:-1,r=R*s;return 'L'+(x-r*.9)+' '+y+'C'+(x-r*.45)+' '+(y+D*.1)+' '+(x-r*.95)+' '+(y+D*.45)+' '+(x-r*.85)+' '+(y+D*.95)+'C'+(x-r*.6)+' '+(y+D*1.75)+' '+(x+r*.6)+' '+(y+D*1.75)+' '+(x+r*.85)+' '+(y+D*.95)+'C'+(x+r*.95)+' '+(y+D*.45)+' '+(x+r*.45)+' '+(y+D*.1)+' '+(x+r*.9)+' '+y+'L'+x1+' '+y;}
   var src=IMG+'hero-'+L.id+'.webp',df='',o='',top='';
   rows.forEach(function(rw,ri){var cw=W/rw.length,y0=ri*rh,y1=y0+rh;rw.forEach(function(i,ci){var x0=ci*cw,x1=x0+cw,d='M'+x0+' '+y0;
-    if(ri){var up=rows[ri-1],uw=W/up.length;if(up.length>rw.length)up.forEach(function(_,k){d+=h(y0,k*uw,(k+1)*uw);});else d+=h(y0,x0,x1);}else d+='L'+x1+' '+y0;
-    d+=ci<rw.length-1?v(x1,y0,y1):'L'+x1+' '+y1;
-    if(ri<rows.length-1){var dn=rows[ri+1];d+=h(y1,x1,x0);}else d+='L'+x0+' '+y1;
-    d+=(ci?v(x0,y1,y0):'')+'Z';
+    if(ri){var up=rows[ri-1],uw=W/up.length;if(up.length>rw.length)up.forEach(function(_,k){d+=h(y0,k*uw,(k+1)*uw,jn(1+k));});else d+=h(y0,x0,x1,jn(1+ci));}else d+='L'+x1+' '+y0;
+    d+=ci<rw.length-1?v(x1,y0,y1,jn(ri*3+ci)):'L'+x1+' '+y1;
+    if(ri<rows.length-1){var dn=rows[ri+1];d+=h(y1,x1,x0,jn(1+ci));}else d+='L'+x0+' '+y1;
+    d+=(ci?v(x0,y1,y0,jn(ri*3+ci-1)):'')+'Z';
     var p=A[i],dn2=p&&seen.indexOf(p.no)>=0,im='<image href="'+src+'" width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid slice"';
     df+='<clipPath id="crc'+i+'"><path d="'+d+'"/></clipPath>';
     o+='<g class="pc'+(dn2?' dn':'')+(i===sel?' sl':'')+'"'+(p?' role="button" tabindex="0" data-cp="'+p.no+'" aria-label="'+esc(p.n+' · '+crMin(p.s,p.e)+(dn2?' · '+lc('봤어요','vista'):''))+'"':'')+' clip-path="url(#crc'+i+')">'+im+'/><g class="mu">'+im+' filter="url(#crg)"/><rect width="'+W+'" height="'+H+'" fill="#F3E9D8" opacity="'+(p&&i===sel?.4:.62)+'"/></g><path class="ln" d="'+d+'"/></g>';
