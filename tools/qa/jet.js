@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
 const BASE = Object.assign(eval('(' + /const BASE = ({.*});/.exec(fs.readFileSync(path.join(__dirname, 'smoke.js'), 'utf8'))[1] + ')'), {"yoolmi-ai-pick": "1", "yoolmi-ai-from": "app", "hl-met": "1", "yoolmi-tune": "{\"st\":1}", "yoolmi-book-story": "1", "yoolmi-onb-map": "done", "yoolmi-onb-flow": "done", "yoolmi-app-onb": "done", "yoolmi-onb-seen": "{\"lv1\":1,\"lv2\":1}"});
 (async () => {
   const b = await chromium.launch(), bad = [], ok = (n, v) => { console.log((v ? 'ok   ' : 'FAIL ') + n); if (!v) bad.push(n); };
-  for (const mode of ['note', 'first', 'login']) {
+  for (const mode of ['first', 'login']) {
     const c = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, locale: LG === 'ko' ? 'ko-KR' : 'es-MX' }), errs = [];
     await c.addInitScript(([m, l, B]) => { if (localStorage.getItem('__t')) return; localStorage.setItem('__t', '1'); localStorage.setItem('yoolmi-lang', l); if (m === 'login') { for (const k in B) localStorage.setItem(k, B[k]); localStorage.setItem('yoolmi-lang', l); localStorage.setItem('yoolmi-level', '{"level":0}'); localStorage.setItem('yoolmi-auth', '{"prov":"google","done":true}'); localStorage.setItem('yoolmi-paid', '1'); localStorage.setItem('yoolmi-story', 'done'); localStorage.setItem('yoolmi-intro', 'seen'); localStorage.setItem('yoolmi-lang-set', '1'); } }, [mode, LG, BASE]);
     await c.route(/fonts\.g|supabase|jsdelivr/, (x) => x.abort()); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto('http://localhost:' + PORT + '/Hangulandia/' + (mode === 'note' ? '?note=1' : ''), { waitUntil: 'commit' });

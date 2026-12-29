@@ -316,6 +316,8 @@
       LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
       changed = true;
     }
+    var nl = LS.getItem('hl-lang-new'); if (nl) { LS.removeItem('hl-lang-new'); if (LS.getItem('yoolmi-lang') !== nl) { LS.setItem('yoolmi-lang', nl); changed = true; } LS.setItem('yoolmi-lang-set', '1'); }   /* 12/29: 로그인 전에 고른 언어가 이김 */
+    window.__hlPulled = 1;
     if (typeof r.paid === 'boolean') { if (LS.getItem('yoolmi-paid') !== (r.paid ? '1' : '0')) changed = true; LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); }   /* 12/29: 회원 여부가 바뀌면 화면도 바로 바뀌게 */
     /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
     try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
@@ -415,7 +417,7 @@
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
     signOut: function () {
-      var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
+      var fin = function () { var kl = LS.getItem('yoolmi-lang'); applyState({}); if (kl) { LS.setItem('yoolmi-lang', kl); LS.setItem('yoolmi-lang-set', '1'); } /* 12/29: 로그아웃해도 고른 언어는 남김 */ ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
       if (!sb) { fin(); return Promise.resolve(); }
       /* 12/27: 저장이 끝난 것을 보고 나가요. 못 올린 기록이 있으면 알려 주고, 1분 안에 한 번 더 누르면 그대로 나감 */
       var left = function () { return LS.getItem('hl-sync-uid') === user.id && (diff().n || coinsNow() !== coinsBase() || cafeDelta() || getOp()); };
