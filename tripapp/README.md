@@ -5,3 +5,5 @@
 4. `python3 snd.py` · `ZOOM=1 python3 comp.py go 0` · `go 1` → v0+v1을 p1.mp4로 · `bash join.sh` → out.mp4
 2부는 ../film4t.py: story.wav(m4_12를 56초로 늘린 것)를 BGM으로 `python3 film4t.py go` → story.mp4
 음악만 바꿀 때: usual.mp3를 넣고 snd.py → join.sh
+
+12-29 3판: 2부를 뽑기 전에 `python3 planes.py` · `python3 friends.py`를 한 번씩(비행기 · 친구를 떼어 낸 그림이 art/에 생김), `python3 tripapp/storysnd.py`로 story.wav.

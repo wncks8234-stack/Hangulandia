@@ -9,7 +9,7 @@ def three(f,M,im,t):  # 세 친구 세 칸 (구름이 걷히면 다 같이 있�
     paises(f,t,T3+1.6,T3+5.0)
 # 다른 나라들: 자막 아래에 작게, 박자(0.5초)에 하나씩. 한국어 아래 스페인어
 PAIS=[[('페루','Perú'),('칠레','Chile'),('에콰도르','Ecuador')]]
-def paises(f,t,a,b,y=650,dy=122,gap=60):
+def paises(f,t,a,b,y=640,dy=122,gap=60):
     i=0
     for r,row in enumerate(PAIS):
         g=[(glyph(k,62),glyph(e,42)) for k,e in row];w=[max(q.shape[1] for q in x) for x in g];x=(W-sum(w)-gap*(len(g)-1))/2
@@ -62,8 +62,8 @@ def go_(fn=None):
         r=fn(f,M,im,t) if fn else None;f=f if r is None else r;f=f.copy() if not f.flags.writeable else f;trip(f,t);return f
     return g
 def calm(f,M,im,t):  # 도착: 뒤쪽 집들은 안개로 옅게, 친구들과 비행기만 또렷하게
-    y=np.clip((np.arange(H)-640)/330,0,1);m=(.86*(1-y*y*(3-2*y)))[:,None,None];f[:]=(f*(1-m)+np.float32([255,240,222])*m).astype(np.uint8)
-    x,yy=pt(M,im,.20,.72);bub(f,t,44.7,46.0,bubble('안녕하세요!',74,-1),310,1120);petals(f,t,5,5,.8,40,60)
+    y=np.clip((np.arange(H)-700)/230,0,1);m=(.90*(1-y*y*(3-2*y)))[:,None,None];f[:]=(f*(1-m)+np.float32([255,240,222])*m).astype(np.uint8)
+    bub(f,t,44.75,46.0,bubble('안녕하세요!',74,-1),310,1120);petals(f,t,5,5,.8,40,60)
 def hello(f,M,im,t):
     x,y=pt(M,im,.40,.33);bub(f,t,30.0,33.0,bubble('안녕하세요!',88,1),W*.28,560);petals(f,t,5,3,.8,40,60)
 P_=lambda n:(lambda f,M,im,t:petals(f,t,n,3,.8,40,60))
@@ -151,15 +151,72 @@ def descend(f,M,im,t):  # 한글란디아로 내려감
     p=seg(t,41.3,44.7);x=lerp(-160,900,p);y=lerp(420,1010,p**1.25);z=lerp(.62,.80,p);plane(f,'_p3',x,y,z,25+3*math.sin(p*3));petals(f,t,8,5,.8,40,90)
 def door(f,M,im,t):  # 첫 장면: 문 쪽으로 다가감
     pass
+# ---- 기내에 친구들이 한 명씩 (12-29). 재료: friends.py. 좌석 위로 뿅 올라옴 ----
+_LS=[  # 왼쪽 좌석 윤곽(그림 좌표). 앞줄부터. 오른쪽은 좌우 뒤집기
+ [(0,934),(45,936),(92,950),(132,977),(160,1014),(176,1068),(181,1130),(181,1536),(0,1536)],
+ [(0,843),(40,834),(100,831),(170,835),(228,853),(268,884),(293,930),(303,1000),(306,1066),(330,1076),(330,1536),(0,1536)],
+ [(0,850),(124,834),(143,812),(178,798),(240,794),(308,799),(348,819),(373,858),(383,920),(384,966),(391,972),(391,1536),(0,1536)],
+ [(0,840),(250,800),(268,783),(308,776),(368,780),(398,797),(413,840),(418,912),(422,1000),(422,1536),(0,1536)],
+ [(0,820),(322,776),(345,764),(400,764),(425,775),(440,810),(444,880),(444,1536),(0,1536)]]
+def _seat(r):
+    if ('s',r) not in _q:
+        m=np.zeros((1536,1024),np.uint8)
+        for q in _LS[:r+1]:
+            P=np.int32(q);cv2.fillPoly(m,[P],255,cv2.LINE_AA);P=P.copy();P[:,0]=1023-P[:,0];cv2.fillPoly(m,[P],255,cv2.LINE_AA)
+        m[:,455:570]=0;_q['s',r]=m.astype(np.float32)[...,None]/255
+    return _q['s',r]
+# (줄, 가로, 다 올라왔을 때 그림 가운데 높이, 크기, 그림, 뒤집기, 나오는 초)
+PAX=[(4,424,752,.30,'_f_panda',0,24.6),(4,603,752,.30,'_f_dog',1,25.1),(2,318,808,.40,'_f_E4g',1,23.2),(2,706,770,.50,'_f_fox',0,23.9),
+(1,190,818,.50,'_f_E4e',1,21.9),(1,834,824,.50,'_f_E4f',0,22.5)]
+def _tos():  # 통로의 승무원 토순이는 늘 맨 앞
+    if 'tos' not in _q:
+        d=np.abs(cv2.imread('art/E4c.png').astype(int)-cv2.imread('art/E4b_2.png')).max(2);m=(d>14).astype(np.uint8);m[:600]=0;m[1300:]=0;m[:,:370]=0;m[:,660:]=0;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((15,15),np.uint8));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);c=max(c,key=cv2.contourArea);o=np.zeros_like(m);cv2.drawContours(o,[c],-1,1,-1);_q['tos']=cv2.GaussianBlur(cv2.dilate(o,np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.9)[...,None]
+    return _q['tos']
+CUTY={'_f_E4e':372,'_f_E4f':372,'_f_E4g':236}  # 가방이 좌석 옆으로 보이지 않게 아래를 자름
+def cabin(f,M,im,t):
+    A=im.astype(np.float32);C=A.copy()
+    for r in(4,3,2,1,0):
+        hit=False
+        for (row,x,y,s,k,fl,t0) in PAX:
+            if row!=r or t<t0:continue
+            u=back(min(1,(t-t0)/.42),1.3);hit=True
+            if k in('_f_sofia','_f_daniel'):
+                j=t-t0;k+='_joy' if j<1.2 or t>28.2 else '_wave' if (int((t-t0-1.2)/.45)%2==0 and t<27.6) else '_0'
+            sp=rgba(k)*np.float32([.965,.95,1.0,1]);h=sp.shape[0]*s
+            if k in CUTY:sp[CUTY[k]:]=0
+            B=np.zeros((1920,1080,3),np.uint8);B[:1536,:1024]=C.astype(np.uint8);put(B,sp[:,::-1] if fl else sp,x,y+(1-u)*h*.8,s);C=B[:1536,:1024].astype(np.float32)
+        if hit:m=_seat(r);C=C*(1-m)+A*m
+    g=cam(C.astype(np.uint8),t,T3-.4,29.6,(.5,.52,1.0),(.5,.50,1.05),lin)[0];f[:]=g;motes(f,t,10,6,(100,500,980,1500),(170,220,255),.35,16,(3,7));paises(f,t,T3+1.4,T3+4.7)
+    bub(f,t,27.2,28.9,bubble('안… 녕?',74,-1),300,700)
+def hop(k,t0):
+    def g(f,M,im,t):
+        if ('c',k) not in _q:_q['c',k]=cv2.imread(f'art/_c_{k}.png')
+        x0,y0={'E4e':(213,711),'E4f':(202,749),'E4g':(148,813)}[k];sp=rgba('_f_'+k);h,w=sp.shape[:2];d=0
+        for a in(.55,.97,1.95):
+            u=(t-t0-a)/.36
+            if 0<u<1:d=max(d,4*u*(1-u)*(44 if a!=.97 else 26))
+        B=_q['c',k].copy();o=B.copy();cx=x0+w*.56;cv2.ellipse(o,(int(cx),y0+h-14),(int(w*.36*(1-d/150)),17),0,0,360,(118,140,176),-1,cv2.LINE_AA);k_=.42;B=cv2.addWeighted(o,k_,B,1-k_,0)
+        C=np.zeros((1920,1080,3),np.uint8);C[:1536,:1024]=B;put(C,sp,x0+w/2,y0+h/2-d);f[:]=cam(C[:1536,:1024],t,t0-.4,t0+3.4,(.5,.5,1.0),(.5,.53,1.08),lin)[0]
+    return g
+def ticket():
+    if 'tk' not in _q:
+        o=Image.new('RGBA',(920,440),(0,0,0,0));d=ImageDraw.Draw(o);d.rounded_rectangle([12,12,908,428],46,fill=(255,250,240,255),outline=BR+(255,),width=13);d.rounded_rectangle([19,19,901,120],40,fill=(247,178,188,255));d.rectangle([19,80,901,120],fill=(247,178,188,255));d.text((460,70),'TARJETA DE EMBARQUE',font=F_(56),fill=BR+(255,),anchor='mm')
+        d.text((60,200),'한글란디아행',font=F_(104),fill=(214,92,66,255),anchor='lm');d.text((62,300),'HANGULANDIA',font=F_(62),fill=BR+(255,),anchor='lm');d.text((62,374),'승객: 바로 너!',font=F_(52),fill=BR+(255,),anchor='lm')
+        for y in range(136,420,26):d.line([700,y,700,y+13],fill=(200,160,150,255),width=6)
+        d.text((804,212),'1',font=F_(130),fill=BR+(255,),anchor='mm');d.text((804,300),'ENERO',font=F_(54),fill=BR+(255,),anchor='mm');d.text((804,364),'1월 1일',font=F_(46),fill=BR+(255,),anchor='mm');_q['tk']=pmul(o)
+    return _q['tk']
+def invite(f,M,im,t):  # 토순이가 탑승권을 내밂
+    petals(f,t,6,3,.8,40,60)
+    if t>48.35:x,y=pt(M,im,.40,.51);put(f,ticket(),x-150,y+14,.52*pop(t,48.35,d=.5),-7+1.2*math.sin(t*1.6))
 def end3(t0):
     M=lambda n,t,y,d,c=None:Soft(t0+d,60,[(n,ww(t,c))],y,.05,ew=0)
     return [M(84,'1월 1일 씨앗 레벨부터 시작!',700,0,HI),M(50,'El 1 de enero empieza el nivel Semilla',806,.2),M(74,'동영상 강의 · 교재 · 학습 앱',950,.45),M(48,'Videoclases · Material · App de estudio',1044,.6),M(58,'coreanayoolmi.com',1180,.8,HI)]
 shots=[S(0,[(0,'E4a')],(.5,.5,1.0),(.36,.57,2.3),0,ease=lambda u:.16*u+.84*max(0,(u-.55)/.45)**3),S(3.75,[(3.75,'E4b_2'),(6.0,'E4c',.3)],(.5,.56,1.22),(.5,.53,1.04),.45,seat,ease=lambda u:1-(1-u)**2),
 S(8.6,'B4a',(.5,.5,1.0),(.5,.5,1.0),.35,runway),S(10.95,'E4d',(.5,.5,1.0),(.5,.5,1.0),.5,climb),
-S(12.1,'E4e',(.5,.5,1.0),(.5,.53,1.08),.4,go_()),S(15.1,'E4f',(.5,.5,1.0),(.5,.53,1.08),.4,go_()),S(18.1,'E4g',(.5,.5,1.0),(.5,.53,1.08),.4,go_()),
-S(T3,'P_three',(.5,.5,1.0),(.5,.5,1.0),.4,go_(three)),S(29.3,'B4b',(.5,.5,1.0),(.5,.5,1.0),.45,cruise),
+S(12.1,'E4e',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4e',12.1)),S(15.1,'E4f',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4f',15.1)),S(18.1,'E4g',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4g',18.1)),
+S(T3,'E4b_2',(.5,.5,1.0),(.5,.5,1.0),.4,cabin),S(29.3,'B4b',(.5,.5,1.0),(.5,.5,1.0),.45,cruise),
 S(33.0,'B5a',(.5,.5,1.0),(.5,.5,1.0),.6,look),S(41.9,'B7c',(.5,.5,1.0),(.5,.5,1.0),.45,descend),S(44.0,'B6c',(.5,.5,1.0),(.5,.54,1.05),.45,calm),
-S(46.3,[(46.3,'B7a'),(48.3,'B7b',.25)],(.5,.5,1.0),(.5,.52,1.07),.5,P_(6))]
+S(46.3,[(46.3,'B7a'),(48.3,'B7b',.25)],(.5,.5,1.0),(.5,.52,1.07),.5,invite)]
 caps=[K(.8,5.4,[('한글란디아로 가는',88,1),('첫 비행기예요.',88,0)],['Es el primer vuelo a Hangulandia.'],True),
 K(6.1,8.4,[('오늘은 친구들을',88,0),('찾으러 가요.',92,1)],['Hoy vamos a buscar a los amigos.'],True),
 K(12.4,14.5,[('멕시코에서,',98,0)],['Desde México,']),K(15.4,17.5,[('콜롬비아에서,',98,0)],['desde Colombia,']),K(18.4,20.3,[('아르헨티나에서,',98,0)],['desde Argentina…']),
