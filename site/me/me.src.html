@@ -2313,10 +2313,16 @@ a.frr:hover{border-color:#C9A878}
 :is(.nv,.rail a)[href="#/ai"]:is(:hover,.pop) .mv{animation:icS .8s cubic-bezier(.4,0,.2,1) both;transform-origin:50% 50%}@keyframes icS{to{transform:rotate(180deg)}}
 :is(.nv,.rail a)[href="#/print"]:is(:hover,.pop) .mv{animation:icR .8s ease both}@keyframes icR{0%{transform:translateY(-7px);opacity:0}55%{transform:none;opacity:1}100%{transform:none}}
 :is(.nv,.rail a)[href="#/help"]:is(:hover,.pop) svg{animation:icT .7s ease both;transform-origin:50% 85%}@keyframes icT{0%,100%{transform:none}30%{transform:rotate(-14deg)}65%{transform:rotate(11deg)}}
-/* 장면 전환: 한옥 문을 열고 교실로 */
-.crdoor{position:fixed;inset:0;z-index:99999;display:flex;perspective:1500px;overflow:hidden;transform-origin:var(--ox) var(--oy)}.crdoor>i{flex:1;box-sizing:border-box;border:clamp(12px,2vw,24px) solid var(--w1);background:linear-gradient(90deg,var(--w2) 0 5px,transparent 5px) 0 0/calc(100%/5) 100%,linear-gradient(var(--w2) 0 5px,transparent 5px) 0 0/100% calc(100%/9),#FBF1DD;position:relative}
-.crdoor>i:first-child{transform-origin:0 50%;border-right-width:8px}.crdoor>i:last-child{transform-origin:100% 50%;border-left-width:8px}.crdoor>i::after{content:"";position:absolute;top:50%;width:16px;height:34px;margin-top:-17px;border-radius:9px;background:#D9A441}.crdoor>i:first-child::after{right:12px}.crdoor>i:last-child::after{left:12px}
-.crdoor{--w1:#8B5A36;--w2:#B98556}.crdoor.SS{--w1:#5F7A45;--w2:#93AD74}.crdoor.GE{--w1:#A85A6E;--w2:#D594A3}
+/* 입장하기: 고른 조각 카드가 영상 창으로, 교재 카드가 교재 창으로 그 자리에서 커짐. 나가기는 거꾸로 (2026-12-29 11:34 사장님, 시안 2번) */
+.crvt.cro1 .cry[data-crt="v"],.crvt.crn1 .dwin[data-k="v"]{view-transition-name:cr-v}.crvt.cro1 .cry[data-crt="b"],.crvt.crn1 .dwin[data-k="b"]{view-transition-name:cr-b}.crvt .dkin,.crvt .cry{animation:none!important}
+.crvt::view-transition{background:var(--bg,#FBF9F5)}
+.crvt::view-transition-group(cr-v),.crvt::view-transition-group(cr-b){animation-duration:.6s;animation-timing-function:cubic-bezier(.32,.08,.12,1);overflow:hidden;border-radius:18px;z-index:2}
+.crvt::view-transition-group(cr-b){animation-delay:.045s}
+.crvt::view-transition-image-pair(*){isolation:auto}.crvt::view-transition-old(*),.crvt::view-transition-new(*){mix-blend-mode:normal;animation:none}
+.crvt::view-transition-new(root){animation:fdin .38s .06s ease-in-out both}
+.crvt::view-transition-new(cr-v),.crvt::view-transition-new(cr-b){animation:fdin .24s .04s ease-in-out both}
+.crvt.crx1::view-transition-new(cr-v),.crvt.crx1::view-transition-new(cr-b){animation:none}.crvt.crx1::view-transition-old(cr-v),.crvt.crx1::view-transition-old(cr-b){z-index:1;animation:pgout .3s .24s ease-in-out both}
+.crvt.crx1::view-transition-new(root){animation:fdin .4s .14s ease-in-out both}
 @media (prefers-reduced-motion:reduce){.lkp-i svg,.nv *,.rail a *,.fq *,.tres2 *{animation:none!important}}
 /* 2026-12-27 출시 감사: 손가락으로 누르는 글자 단추는 보이는 모양 그대로 누르는 자리만 44px로 */
 @media (pointer:coarse){button.lk,.lang button{position:relative}button.lk::after,.lang button::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}}
@@ -4500,7 +4506,7 @@ function fsOn(){return document.body.classList.contains('fsm');}
 /* 2026-12-24 율미: 전체 화면 버튼 = '수업 들어가기' (길쭉하게, 들어가는 느낌) */
 function fsLbl(on){var ko=lang==='ko';return on?DKI.fsx+'<span>'+(ko?'수업 나가기':'Salir de la clase')+'</span>':'<i class="fsp" aria-hidden="true"></i><span>'+(ko?'수업 들어가기':'Entrar a la clase')+'<small>'+(ko?'전체 화면':'Pantalla completa')+'</small></span><i class="fsa" aria-hidden="true">→</i>';}
 function fsUpd(){var on=fsOn();[].forEach.call(document.querySelectorAll('.fsb[data-dfull],.mvb[data-dfull]'),function(b){if(b.classList.contains('fsb2'))b.innerHTML=fsLbl(on);else{var ko=lang==='ko';b.innerHTML=(on?DKI.fsx:DKI.fs)+'<span>'+(on?(ko?'전체 화면 끄기':'Salir'):(ko?'전체 화면':'Pantalla completa'))+'</span>';}b.setAttribute('aria-pressed',on);});}
-function fsNative(el,on){try{if(on){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}}else if(document.fullscreenElement===el&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(x){}}
+function fsNative(el,on){if(CDR&&el===document.documentElement){CDN=[el,on];return;}try{if(on){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}}else if(document.fullscreenElement===el&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(x){}}
 function fsSet(on,soft){fsSet.t=Date.now();document.body.classList.toggle('fsm',on);if(on)crMode(SEG&&SEG.id===BD.id?'play':'pick');else{SEG=null;try{curPl&&curPl.pause();}catch(e){}document.body.classList.remove('crp','crv','crbig','crbo','crbf','crvw');CR.tab='r';CR.big=false;var Lx=byId(BD.id);if(Lx)ptRedraw(Lx);}if(on)setTimeout(function(){raiSay('fs',{},{cool:900000});},700);if(!soft)fsNative(document.documentElement,on&&!document.fullscreenElement);if(!on&&document.fullscreenElement===document.documentElement)fsNative(document.documentElement,false);fsUpd();
   /* 2026-12-27: 들어갈 때 창이 작게 겹쳐 나와 늘어나던 것 → 처음부터 제자리에 두고 전체가 떠오름. 전체 화면으로 화면 크기가 바뀌면 조용히 다시 맞춤 */
   var dk=document.getElementById('desk'),fit=function(){if(document.getElementById('desk')&&!dkMob())dkLayout(DK.lay,!on);};
@@ -5422,7 +5428,7 @@ function crLevels(L){
     return on||it.length<2?'<span class="'+c+'"'+(on?' aria-current="true"':'')+'>'+b+'</span>':'<a class="'+c+'" href="#/lesson/'+esc(g?g.id:x.l+'-1')+'">'+b+'</a>';}).join('')+'</nav>';}
 /* ---------- 2026-12-28 14:55 율미: 들어가기 전에 조각 하나 · 교재 하나를 골라 놓고 '입장하기' ----------
    고른 것은 레벨마다 이 기기에 기억(yl-set-레벨 = {l:강, n:조각(0 = 전체), b:교재}). 바꾸기 전까지 그대로. 안에서는 보기만 하고 바꾸지 않음 */
-function crSet(lv,v){var k='yl-set-'+lv,o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}if(v){for(var i in v)o[i]=v[i];try{localStorage.setItem(k,JSON.stringify(o));}catch(e){}}return o;}
+function crSet(lv,v){var k='yl-set-'+(myUid()||'guest')+'-'+lv,o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}if(v){for(var i in v)o[i]=v[i];try{localStorage.setItem(k,JSON.stringify(o));}catch(e){}}return o;}
 function crGot(L){var o=crSet(L.level),x=o.l?byId(o.l):null,p=null,b=o.b?byId(o.b):null;if(x&&x.open&&o.n!==undefined){var A=crParts(x);p=o.n===0?(x.video?{no:0,n:lc('전체 보기','Clase completa')}:null):A.filter(function(q){return q.no===o.n;})[0]||null;}if(b&&!(b.open&&b.pdf))b=null;return {l:p?x:null,p:p,b:b};}
 function crOne(x,p){var A=crParts(x),i=-1;A.forEach(function(q,k){if(q.no===p.no)i=k;});var g=crPuzzle(x,A.length?A:[],p.no===0?A.map(function(q){return q.no;}):[p.no],i,'m').replace(/<text[\s\S]*?<\/text>/g,'').replace(/ (role="button" tabindex="0"|data-cp="\d+")/g,'').replace('role="group"','aria-hidden="true"');
   if(i<0)return g;var m=/viewBox="0 0 (\d+) (\d+)"/.exec(g),W=+m[1],H=+m[2],R=Math.ceil(A.length/2),ro=Math.floor(i/2),one=ro===R-1&&A.length%2,w=one?W:W/2,h=H/R,x0=one?0:(i%2)*w,y0=ro*h,a=Math.max(0,x0-28),b=Math.max(0,y0-28),c=Math.min(W,x0+w+28),d=Math.min(H,y0+h+28);
@@ -5455,21 +5461,18 @@ function crReady(L){nbList(function(){var e=document.getElementById('crhome'),x=
   var card=function(k,ok,im,t1,t2){return '<button class="cry'+(ok?'':' no')+(CR.pop===k?' pop':'')+'" data-crt="'+k+'"><span class="im">'+(ok?im:k==='v'?crMix(L):crFan(L,nm))+'</span><span class="tx"><small>'+(ok?k==='v'?lc('강의 조각','Parte de la clase'):lc('교재','Material'):'')+'</small><b>'+esc(t1)+'</b><i>'+esc(t2)+'</i></span>'+(ok?'<em>'+lc('바꾸기','Cambiar')+'</em>':'')+'</button>';};
   var h=crSay(L,g,nx)+'<div class="crys">'+card('v',!!g.p,g.p?crOne(g.l,g.p):'',g.p?g.p.n:lc('강의 조각 고르기','Elige una parte de la clase'),g.p?t('lessonN',{n:g.l.no})+(g.p.no?' · '+crMin(g.p.s,g.p.e):'')+(dn?' · '+lc('봤어요','vista'):''):lc('오늘 들을 부분을 하나만','Solo una para hoy'))
    +card('b',!!g.b,g.b?'<span class="bcv"><img src="'+IMG+'book-'+esc(g.b.level)+'-cvl.webp" alt="" width="640" height="905">'+(nm?'<em class="mknm">'+esc(nm)+'</em>':'')+rdMark(g.b.id)+'</span>':'',g.b?lc('교재 ','Material ')+g.b.no:lc('교재 고르기','Elige un material'),g.b?title(g.b):lessonsOf(L.level).some(function(x){return x.pdf;})?lc('같이 펼 교재를 하나만','Solo uno para acompañar'):lc('만들고 있어요','Está en camino'))+'</div>';
+  if(g.b&&(!DEMO||!isPaid()))setTimeout(function(){if(document.getElementById('crhome')&&!document.hidden)rdLoad(g.b).catch(function(){});},600);/* 고른 교재를 미리 받아, 카드가 커질 때 바로 책이 보이게 */
   CR.pop='';return h+'<div class="crye"><button class="crgo" data-cre'+(g.p||g.b?'':' disabled')+'>'+lc('입장하기','Entrar')+'</button>'+(nx?'<button class="cryn" data-crn="'+nx.no+'">'+lc('다음 조각으로 바꾸기: ','Cambiar a la siguiente: ')+esc(nx.n)+'</button>':'')+'</div>';}
 function crHome(){var L=byId(BD.id),e=document.getElementById('crhome');if(fsOn())fsSet(false);if(e&&L)e.innerHTML=crReady(L);window.scrollTo(0,0);}
-/* 2026-12-29 사장님: 장면이 바뀌는 순간의 움직임.
-   들어갈 때: 뒤의 한옥으로 다가가며 문이 커지고 → 양쪽으로 열리면 교실. 나올 때는 거꾸로. 고른 조각 · 교재는 그 자리에서 카드로 날아옴 */
-var CDR=0;
-function crDoor(out,fn){if(axReduce()||CDR||!document.body.animate){fn();return;}CDR=1;var L=byId(BD.id),d=document.createElement('div'),mob=window.innerWidth<=760,bg=document.querySelector('.nt2bg'),wr=document.querySelector('.nt2');
-  d.className='crdoor '+((L&&L.level)||'LH');d.style.setProperty('--ox',mob?'30%':'17%');d.style.setProperty('--oy',mob?'82%':'84%');d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i>';var l=d.firstChild,r=d.lastChild,E='cubic-bezier(.45,.05,.25,1)',end=function(){d.remove();CDR=0;};
-  setTimeout(end,1900);/* 안전장치 */
-  if(!out){if(wr)wr.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.05)'}],{duration:260,easing:'ease-in',fill:'forwards'}).finished.then(function(a){setTimeout(function(){a.cancel();},300);},function(){});
-    if(bg){bg.style.transformOrigin=(mob?'30%':'17%')+' 84%';bg.animate([{transform:'none'},{transform:'scale(1.7)'}],{duration:400,easing:'cubic-bezier(.5,0,.8,.4)'});}
-    document.documentElement.appendChild(d);
-    d.animate([{transform:'scale(.05,.09)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.5,0,.6,1)'}).onfinish=function(){try{fn();}catch(x){end();throw x;}
-      setTimeout(function(){l.animate([{transform:'none'},{transform:'rotateY(82deg)'}],{duration:520,easing:E,fill:'forwards'});r.animate([{transform:'none'},{transform:'rotateY(-82deg)'}],{duration:520,easing:E,fill:'forwards'}).onfinish=end;d.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:520,fill:'forwards'});},70);};}
-  else{document.documentElement.appendChild(d);l.animate([{transform:'rotateY(82deg)'},{transform:'none'}],{duration:340,easing:E});r.animate([{transform:'rotateY(-82deg)'},{transform:'none'}],{duration:340,easing:E}).onfinish=function(){try{fn();}catch(x){end();throw x;}
-      setTimeout(function(){d.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:'scale(.05,.09)',opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.5,1)',fill:'forwards'}).onfinish=end;},50);};}}
+/* 2026-12-29 사장님(시안 2번): 입장하기 = 카드가 그대로 커져 수업 창이 됨, 나가기 = 거꾸로. 고른 조각 · 교재는 그 자리에서 카드로 날아옴.
+   브라우저 전체 화면은 화면 크기를 바꿔 움직임을 끊으므로, 다 펼쳐진 다음에 켜고 끔(CDN) */
+var CDR=0,CDN=null;
+function crDoor(out,fn){if(CDR)return;var h=document.documentElement;if(axReduce()||document.hidden||!document.startViewTransition){fn();return;}
+  CDR=1;CDN=null;var c=h.classList,ran=false,go=function(){if(ran)return;ran=true;fn();},end=function(){if(!CDR)return;CDR=0;c.remove('crvt','cro1','crn1','crx1');var q=CDN;CDN=null;if(q){fsNative(q[0],q[1]);if(q[1])[150,400,800].forEach(function(ms){setTimeout(function(){if(fsOn()&&document.getElementById('desk')&&!dkMob())dkLayout(DK.lay,false);},ms);});}};
+  c.add('crvt',out?'crn1':'cro1');if(out)c.add('crx1');
+  try{var vt=document.startViewTransition(function(){c.remove('cro1','crn1');go();var t0=Date.now();return new Promise(function(ok){(function w(){/* 다른 강을 골랐으면 그 강 화면이 그려질 때까지 잠깐 기다림 */if(!CR.go&&fsOn()===!out||Date.now()-t0>600){c.add(out?'cro1':'crn1');ok();}else setTimeout(w,16);})();});});
+    vt.ready.catch(function(){});vt.updateCallbackDone.catch(function(){});vt.finished.then(end,end);setTimeout(function(){if(CDR){try{vt.skipTransition();}catch(x){}setTimeout(end,60);}},1700);/* 안전장치 */}
+  catch(e){go();end();}}
 function crOut(){if(CR.v==='play'&&fsOn())crDoor(1,crHome);else crHome();}
 function crRect(e){if(!e||!e.getBoundingClientRect)return null;var r=e.getBoundingClientRect();return r.width>4?r:null;}
 function crFly(k,f){if(!f||axReduce())return;var m=document.querySelector('#crhome [data-crt="'+k+'"] .im');m=m&&(m.querySelector('.bcv,svg,img')||m);var t=crRect(m);if(!t||!m.animate)return;var z=Math.min(3,Math.max(f.width/t.width,.5)),c=m.closest('.cry');if(c)c.style.zIndex=3;
@@ -5533,7 +5536,7 @@ var crFt=0;function crFullTick(L,t){if(SEG||CR.v!=='play'||Date.now()-crFt<5000)
 function crTick(t){CR.t=t;rdFollow(t);var b=document.querySelectorAll('#crsb [data-crs]');[].forEach.call(b,function(x){var a=+x.dataset.crs,e=+x.dataset.e,on=t>=a-.5&&t<e-.5,d=t>=e-.5;if(x.classList.contains('on')!==on)x.classList.toggle('on',on);if(x.classList.contains('dn')!==d)x.classList.toggle('dn',d);x.querySelector('u').style.width=on?Math.max(0,Math.min(100,(t-a)/(e-a)*100)).toFixed(1)+'%':'0';});}
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.crpz [data-cp]')){e.preventDefault();e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],[data-crw],[data-crbg],[data-crvw],[data-crpp],[data-cre],[data-crn],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
-  if(b.dataset.cro!==undefined){fsSet(false);return;}
+  if(b.dataset.cro!==undefined){crDoor(1,function(){fsSet(false);});return;}
   if(b.dataset.cre!==undefined){crDoor(0,crEnter);return;}
   if(b.dataset.crn!==undefined){crChoose(L,{n:+b.dataset.crn},'v');return;}
   if(b.dataset.crback!==undefined){crOut();return;}
@@ -6863,7 +6866,7 @@ document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]')
 window.addEventListener('hashchange',function(e){var d=document.documentElement,i0=navIdx((e.oldURL||'').split('#')[1]),i1=navIdx(location.hash);var dir=i0>-1&&i1>-1&&i0!==i1?(i1>i0?1:-1):0;pgSwap(function(){if(dir)moCls(dir>0?'mo-r':'mo-l');route();},dir);});
 /* 옛 화면과 새 화면을 겹쳐 바꾸고, 새 화면의 칸이 차례로 살짝 들어옴. 움직임은 끝나면 흔적이 남지 않음(칸이 원래 가진 움직임을 건드리지 않음) */
 function pgSwap(fn,dir){var d=document.documentElement;
-  if(axReduce()||document.hidden){fn();return;}
+  if(axReduce()||document.hidden||CDR){fn();return;}
   if(document.startViewTransition&&S&&!document.fullscreenElement&&!document.body.classList.contains('fsm')&&Date.now()-(fsSet.t||0)>900){/* 전체 화면이 풀리는 중에는 겹쳐 바꾸기가 걸려서 바로 바꿈 */try{d.classList.add('pgvt');var n=pgSwap.n=(pgSwap.n||0)+1,vt=document.startViewTransition(function(){fn();pgIn(dir,1);});setTimeout(function(){try{vt.skipTransition();}catch(x){}},700);/* 안전장치: 겹쳐 바꾸기가 걸리면 0.7초 뒤 새 화면을 바로 보여 줌(브라우저 기본은 4초) */vt.ready.catch(function(){});vt.finished.then(function(){if(pgSwap.n===n)d.classList.remove('pgvt');},function(){});return;}catch(e){d.classList.remove('pgvt');}}
   fn();pgIn(dir,0);}
 function pgIn(dir,vt){if(axReduce())return;var w=document.querySelector('.main>.wrap')||document.querySelector('.wrap');if(!w||!w.animate)return;
