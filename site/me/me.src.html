@@ -4580,7 +4580,7 @@ var appTab=appDev==='pc'?'and':appDev;
 /* 2026-12-26 17:01 율미: 할 일의 '앱'을 누르면 설치 안내가 아니라 앱으로.
    안드로이드 = 설치한 앱이 바로 열려요(없으면 앱의 설치 화면). 아이폰 · 컴퓨터는 웹에서 홈 화면 앱을 열 수 없어서 아이콘을 누르라고 알려 줘요.
    앱을 한 번도 안 쓴 학생과 메뉴의 '앱 받기'는 설치 안내 그대로 */
-var APP_GO='https://wncks8234-stack.github.io/Hangulandia/app/';
+var APP_GO='https://app.coreanayoolmi.com/';
 function appUsed(){try{var G=gardenState();return G?!!G.used:!!appToday();}catch(e){return false;}}
 function appTell(btn){var pc=appDev==='pc',w=document.createElement('div');w.className='tnm apg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
   w.innerHTML='<div class="tnm-c">'+img('tosuni-wave','','apg-i').replace('loading="lazy"','')+'<b class="tnm-t">'+(pc?lc('앱은 휴대폰에서 열어요','La app se abre en tu teléfono'):lc('홈 화면에서 토순이 아이콘을 눌러요','Toca el icono de Tosuni en tu pantalla de inicio'))+'</b><p class="tnm-s">'+(pc?lc('휴대폰 홈 화면의 토순이 아이콘을 누르면 오늘 미션이 이어져요.','Toca el icono de Tosuni en tu teléfono y sigue con tu misión de hoy.'):lc('아이폰은 웹에서 앱을 바로 열 수 없어요. 오늘 미션은 앱에 그대로 있어요.','En iPhone la web no puede abrir la app. Tu misión de hoy te espera ahí.'))+'</p><div class="tnm-b"><a class="lk" href="#/app">'+lc('설치하는 법','Cómo instalarla')+'</a><button class="pill" data-tnmx="1">'+lc('알겠어요','Entendido')+'</button></div></div>';
@@ -6190,7 +6190,7 @@ var WB={d:null,st:null,busy:false,err:'',lv:null,sel:{},opt:{img:1,es:1,rom:1,ex
 /* 2026-12-24: 종이 크기 A4 / 레터(멕시코 등은 레터가 기본) */
 try{WB.ps=localStorage.getItem('yl-wbps')||(/-(MX|US|CO|VE|CL|CR|GT|PA|DO|SV|HN|NI|PR)$/i.test(navigator.language||'')?'lt':'a4');}catch(x){WB.ps='a4';}
 var WBDEF={opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'}; /* 기본 세팅 */
-var WBIMG='https://wncks8234-stack.github.io/Hangulandia/app/_blob/'; /* /app 은 GitHub Pages 로 302, 바로 그쪽에서 받아요 */
+var WBIMG='https://app.coreanayoolmi.com/_blob/'; /* 단어장 그림 1,752장. 앱 묶음에는 낱개로 없어서 app-live의 public/_blob에 따로 둠(cf/blobs.py) */
 try{var _wbo=JSON.parse(localStorage.getItem('yoolmi-wb-opt')||'null');if(_wbo){WB.opt=_wbo.opt||WB.opt;WB.lay=_wbo.lay||WB.lay;}}catch(e){}
 function wbSave(){try{localStorage.setItem('yoolmi-wb-opt',JSON.stringify({opt:WB.opt,lay:WB.lay}));}catch(e){}}
 function wbLoad(){if(WB.busy)return;WB.busy=true;
