@@ -1,0 +1,199 @@
+/* 2026-12-28 14:28 율미: 왼쪽 위는 '내 수업'으로 나가기, '조각 고르기'는 강의 '전체 화면' 옆(휴대폰은 위 가운데) */
+.crld,.crph,.crpn{display:none!important}.crrt{justify-self:end;display:flex;align-items:center;gap:26px}
+body.fsm.crv.crnb:not(.crmo) .crpn{display:flex!important}
+@media (max-width:760px) and (orientation:portrait){body.fsm.crv:not(.crbo) .crph{display:flex!important;justify-self:center;white-space:nowrap}body.fsm.crv:not(.crbo) .crtop .crv-t{display:none}.crtop .crb{white-space:nowrap}body.fsm.crv .crtop{gap:6px}}
+/* 2026-12-28 14:29 율미: 전체 화면을 눈에 띄게(그림 + 노란 바탕), 교재 '접기'는 없애고 제목을 눌러 다른 교재 고르기 */
+.rdt .crfb,.crrt .crx .d:has(svg){display:flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border-radius:99px;background:#FBE7A6;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;transition:background .2s}.crfb svg,.crrt .crx .d svg{width:17px;height:17px;flex:none}.rdt .crfb:hover,.crrt .crx:hover .d:has(svg){background:#F6D778}
+.rdt .crfb{position:relative}.rdt .crfb::after{content:'';position:absolute;inset:-5px 0}
+.rdt .rdw.crfb{display:none}@media (min-width:761px) and (min-height:521px){.rdt .rdw.crfb{display:flex}body.fsm.crv.crbf .rdt .rdw.crfb,body.fsm.crv.crbo .rdt .rdw.crfb{display:none}}
+@media (max-width:760px),(max-height:520px){.crrt .crx .d{display:none!important}}
+.rdt .rdn{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;text-align:left;color:var(--ink)}.rdt .rdn b{flex:0 1 auto}.rdn svg{width:16px;height:16px;flex:none;color:#A08C78}.rdn:hover svg{color:var(--ink)}
+@container bk (max-width:430px){.rdt .crfb span{display:none}.rdt .crfb{padding:0 11px}}@container bk (max-width:300px){.rdt .rdn b{display:block}}
+.vt [data-crback]{color:var(--ink)}
+@container bk (max-width:560px){.rdt input{width:72px}.rdt{gap:12px}}
+/* 2026-12-28 14:40 율미: 휴대폰. 영상 아래 큰 버튼 두 개, 교재 크게면 한 면이 다 보이고 강의는 맨 아래 줄로 */
+.crab,body .crmb{display:none}
+@media (max-width:760px) and (orientation:portrait){
+ body.fsm.crv:not(.crbo) .crph{display:none!important}body.fsm.crv:not(.crbo) .crtop .crv-t{display:block;font-size:22px;overflow:hidden;text-overflow:ellipsis}body.fsm.crv:not(.crbo) .crrt{display:none}
+ body.fsm.crv:not(.crbo) .crtop{grid-template-columns:1fr auto 1fr;height:46px}body.fsm.crv:not(.crbo) .desk{height:calc(100dvh - 46px)!important}
+ body.fsm.crv:not(.crbig):not(.crbo) .dwin[data-k="v"]>.dbd{gap:0;padding:0}
+ body.fsm.crv:not(.crbig):not(.crbo) .crab{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px 0;flex:none}
+ .crab button,.crmb .crbv{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:#FBE7A6;color:var(--ink);font-size:16px;font-weight:700;white-space:nowrap}.crab button:first-child{background:#F3EADC}.crab svg,.crbv svg{width:21px;height:21px;flex:none}
+ /* 같이 볼 때는 교재 머리 줄을 접어 교재가 더 보이게. 표시 · 다른 교재는 '교재 크게'에서 */
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.rdt,body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.mkt{display:none}
+ body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{margin:10px 8px 0!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}
+ body.fsm.crv:not(.crbig):not(.crbo) .rdp{top:10px}
+ /* 교재 크게 */
+ body.fsm.crv.crbig .desk{height:calc(100dvh - 46px - 68px - env(safe-area-inset-bottom))!important}
+ body.fsm.crv.crbig .crmb{display:flex;align-items:center;gap:6px;position:fixed;z-index:69;left:0;right:0;bottom:0;height:68px;box-sizing:content-box;padding:0 10px env(safe-area-inset-bottom) 116px;background:#FFFDF6;border-top:1px solid #E6DACA}
+ .crmb b{flex:1;min-width:0;font:400 19px 'Yoolmi Hand','Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crmb .crpp{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}.crpp svg{width:23px;height:23px}.crpp .p2,body.vplay .crpp .p1{display:none}body.vplay .crpp .p2{display:block}.crmb .crbv{min-height:42px;padding:0 13px 0 11px;font-size:15px}
+ body.fsm.crv.crbig .desk .dwin[data-k="v"]{left:10px!important;right:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;width:96px!important;height:54px!important;border:0!important;outline:1px solid #DCCDB9;border-radius:8px!important}body.fsm.crv.crbig .desk .dwin[data-k="v"] iframe{pointer-events:none}
+ body.fsm.crv.crbig .desk .dwin[data-k="b"]{border:0!important}
+ body.fsm.crv.crbig .rda.z1:not(.dw),body.fsm.crv.crbo .rda.z1:not(.dw){scroll-snap-type:y proximity}.rda.z1 .rdg{scroll-snap-align:start}
+}
+@media (max-width:360px) and (orientation:portrait){.crab button{font-size:15px;gap:6px}.crmb b{display:none}.crmb{justify-content:flex-end}}
+/* 2026-12-28 14:55 율미: 조각 하나 · 교재 하나를 놓고 '입장하기' */
+.crfp{display:none}
+.crys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;width:min(100%,900px);margin:auto auto 0}
+.cry{position:relative;display:flex;flex-direction:column;min-width:0;border:1.5px solid #DCCDB9;border-radius:20px;background:#FFFDF6;color:var(--ink);text-align:left;overflow:hidden;transition:border-color .2s}.cry:hover{border-color:#E0A93A}
+.cry .im{display:grid;place-items:center;height:min(44dvh,400px);padding:26px;box-sizing:border-box;background:#FBF3E3}.cry .im>svg{width:100%;height:100%}.cry .bcv{height:100%}.cry .crpz.one .pc:not(.sl){display:none}.cry .crpz{margin:0!important}
+.cry .tx{display:block;padding:18px 22px 20px}.cry small{display:block;font-size:14px;color:var(--sub)}.cry b{display:block;margin-top:3px;font:400 30px/1.2 'Yoolmi Hand','Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cry i{display:block;margin-top:4px;font-style:normal;font-size:15.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cry>em{position:absolute;right:22px;bottom:22px;font-style:normal;font-size:15px;font-weight:700;color:#8A6A1F}
+.cry.no{border-style:dashed;border-color:#CDB99F}.cry.no .im{color:#B79F82}.cry.no .im>svg{width:52px;height:52px}
+.cry.pop .im>*{animation:cryp .42s cubic-bezier(.2,.9,.3,1.15)}@keyframes cryp{from{transform:translateY(-18px) scale(.9);opacity:0}}
+.crye{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px auto auto;width:min(100%,360px)}.crye .crgo{width:100%;min-height:60px;border-radius:18px;background:var(--ink);color:#FFFBF3;font-size:19px;font-weight:700}.crye .crgo:disabled{background:#E6DACA;color:#9C8B78}.cryn{min-height:44px;font-size:15.5px;color:#8A6A1F;font-weight:700}
+@media (max-width:760px){.crys{gap:12px;margin:auto 0 0}.cry{border-radius:16px}.cry .im{height:min(38dvh,270px);padding:14px 12px}.cry .bcv{height:auto;width:min(100%,calc((min(38dvh,270px) - 28px)*.707))}.cry .tx{padding:12px 13px 40px}.cry b{font-size:23px}.cry i{font-size:14px}.cry small{font-size:13px}.cry>em{left:13px;right:auto;bottom:12px;font-size:14.5px}.crye{width:100%;margin-top:18px}.crye .crgo{min-height:56px;font-size:18px}}
+@media (max-height:520px) and (orientation:landscape){.cry .bcv{height:100%;width:auto}.crys{width:min(100%,560px)}.cry{flex-direction:row}.cry .im{width:44%;height:150px;padding:10px;flex:none}.cry .tx{padding:14px 12px 36px}.cry b{white-space:normal;font-size:20px}.cry i{white-space:normal}.cry>em{left:calc(44% + 12px);right:auto;bottom:10px}.crye{margin-top:12px}.crye .crgo{min-height:46px}}
+@media (prefers-reduced-motion:reduce){.cry.pop .im>*{animation:none}}
+/* 휴대폰 안: '교재 크게'는 위 오른쪽 */
+@media (max-width:760px) and (orientation:portrait){body.fsm.crv:not(.crbo) .crrt{display:flex}body.fsm.crv:not(.crbo) .crrt .crx{display:none}body.fsm.crv:not(.crbo):not(.crbig) .crfp{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border-radius:99px;background:#FBE7A6;color:var(--ink);font-size:14.5px;font-weight:700;white-space:nowrap}.crfp svg{width:19px;height:19px}}
+/* 2026-12-28 15:03 율미: 내 수업 첫 화면. 휴대폰은 위에 조각, 아래에 교재 */
+.nt2s .crhome{max-width:940px!important}.crhm2{width:100%;display:flex;flex-direction:column}.crhm2 .crys{margin:0 auto}.crhm2 .crye{margin:28px auto 0}.crhome .zrm-h .crlv.many{margin-bottom:26px}.crhm2 .cry .im{height:min(38dvh,360px)}.crhm2 .cry .bcv{height:100%}
+@media (max-width:760px) and (orientation:portrait){.nt2s .nt2.zrm.crhome{padding-top:20px}.crhome .zrm-h{padding:0}.crhm2 .crys{grid-template-columns:minmax(0,1fr);gap:12px}.crhm2 .cry{flex-direction:row;height:clamp(150px,25svh,216px)}.crhm2 .cry .im{width:46%;height:100%;flex:none;padding:14px}.crhm2 .cry .bcv{height:100%;width:auto}.crhm2 .cry .tx{align-self:center;flex:1;min-width:0;padding:10px 14px 34px 18px}.crhm2 .cry b{font-size:26px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.crhm2 .cry i{white-space:normal;font-size:14.5px}.crhm2 .cry>em{left:calc(46% + 18px);bottom:14px}.crhm2 .crye{margin-top:14px}.crhome .zrm-h .crlv.many{margin-bottom:16px}}
+@media (max-width:360px) and (orientation:portrait){.crhm2 .cry b{font-size:21px}.crhm2 .cry .im{width:42%}.crhm2 .cry .tx{padding-left:13px}.crhm2 .cry>em{left:calc(42% + 13px)}}
+@media (max-width:760px) and (max-height:760px){body:not(.fsm) .main:has(.crhome){padding-bottom:20px!important}}
+/* 2026-12-28 15:11 율미: 휴대폰 수업 화면. 위 제목 줄 없이, 맨 아래 한 줄에 나가기 · 영상 · 교재. 영상 · 교재는 누르면 그것만 전체 화면 */
+body .crvx{display:none}
+@media (max-width:760px) and (orientation:portrait){
+ body.fsm.crv .crtop{display:none!important}
+ body.fsm.crv:not(.crbo) .desk,body.fsm.crv.crbo .desk,body.fsm.crv.crbig .desk{height:calc(100dvh - 62px - env(safe-area-inset-bottom))!important}
+ body.fsm.crv .crmb,body.fsm.crv.crbig .crmb{display:flex;align-items:center;gap:8px;position:fixed;z-index:69;left:0;right:0;bottom:0;height:62px;box-sizing:content-box;padding:0 10px env(safe-area-inset-bottom);background:#FFFDF6;border-top:1px solid #E6DACA}
+ .crmb button{color:var(--ink)}.crmb svg{width:21px;height:21px;flex:none}
+ .crmb .dx{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 8px 0 4px;margin-right:auto;font-size:15px;color:var(--sub);white-space:nowrap}
+ .crmb .dv,.crmb .db{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 17px 0 14px;border-radius:14px;background:#FBE7A6;font-size:16px;font-weight:700;white-space:nowrap;gap:7px}.crmb .db span{display:flex;align-items:center;gap:7px}.crmb .db .o2{display:none}.crbig .crmb .db .o1{display:none}.crbig .crmb .db .o2{display:flex}.crbig .crmb .db{background:#F3EADC}
+ .crmb .crpp{display:none}body.fsm.crv.crbig .crmb .crpp{display:grid;width:78px;height:46px;border-radius:8px;position:relative;z-index:71}.crbig .crpp svg{padding:5px;box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:rgba(255,253,246,.86)}
+ body.fsm.crv.crbig .crmb .dx span{display:none}body.fsm.crv.crbig .crmb .dx{margin-right:0;padding:0 6px;min-width:42px;justify-content:center}body.fsm.crv.crbig .crmb .dv{margin-left:auto}
+ body.fsm.crv.crbig .desk .dwin[data-k="v"]{left:62px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:78px!important;height:44px!important}
+ body.fsm.crv.crbo .crmb .dv,body.fsm.crv.crbo .crmb .db{display:none}
+ body.fsm.crv.crbig .crmb{z-index:72;background:none}
+ /* 영상 전체 화면: 세운 채로도 가로로 꽉 차게 돌려 보여 줌 */
+ body.fsm.crv.crvw .desk .dwin[data-k="v"]{z-index:90!important;position:static!important}
+ body.fsm.crv.crvw .dbd>.player{position:fixed!important;z-index:90;inset:0 auto auto 0!important;width:100dvh!important;height:100vw!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);border-radius:0!important;background:#FBF9F5!important}
+ body.fsm.crv.crvw .player iframe{pointer-events:auto!important}
+ body.fsm.crv.crvw .crvx{display:grid;place-items:center;position:fixed;z-index:91;top:calc(10px + env(safe-area-inset-top));right:10px;width:46px;height:46px;border-radius:50%;background:rgba(63,49,41,.62);color:#FFFBF3}.crvx svg{width:22px;height:22px}
+}
+@media (max-width:360px) and (orientation:portrait){.crmb .dv,.crmb .db{padding:0 11px 0 9px;font-size:15px;gap:5px}.crmb .db span{gap:5px}.crmb{gap:6px;padding-left:6px!important;padding-right:6px!important}body.fsm.crv.crbig .desk .dwin[data-k="v"]{left:54px!important;width:64px!important;height:36px!important;bottom:calc(13px + env(safe-area-inset-bottom))!important}body.fsm.crv.crbig .crmb .crpp{width:64px}}
+/* 2026-12-28 15:13 율미: 휴대폰을 가로로 돌리면(수업 화면만) 왼쪽 영상 · 오른쪽 교재, 버튼은 왼쪽 끝 세로 한 줄, 사이를 끌어 크기 조절 */
+@media (max-height:520px) and (orientation:landscape){
+ body.fsm.crv{--rl:calc(66px + env(safe-area-inset-left));overflow:hidden}
+ body.fsm.crv .crtop{display:none!important}
+ body.fsm.crv .crmb,body.fsm.crv.crbig .crmb{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;z-index:72;left:0;top:0;bottom:0;width:66px;box-sizing:content-box;padding:10px 0 10px env(safe-area-inset-left);background:#FFFDF6;border-right:1px solid #E6DACA}
+ .crmb button{color:var(--ink)}.crmb svg{width:21px;height:21px;flex:none}
+ .crmb .dx,.crmb .dv,.crmb .db{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:56px;min-height:54px;padding:0;border-radius:14px;font-size:12.5px;font-weight:700;line-height:1.15;text-align:center}.crmb .dx{margin-bottom:auto;font-weight:400;color:var(--sub)}.crmb .dv,.crmb .db{background:#FBE7A6}
+ .crmb .db span{display:flex;flex-direction:column;align-items:center;gap:3px}.crmb .db .o2{display:none}.crbig .crmb .db .o1{display:none}.crbig .crmb .db .o2{display:flex}.crbig .crmb .db{background:#F3EADC}
+ .crmb .crpp{display:none}body.fsm.crv.crbig .crmb .crpp{display:grid;place-items:center;width:56px;height:36px}.crpp .p2,body.vplay .crpp .p1{display:none}body.vplay .crpp .p2{display:block}.crbig .crpp svg{padding:5px;box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:rgba(255,253,246,.86)}
+ body.fsm.crv.crbo .crmb .dv,body.fsm.crv.crbo .crmb .db{display:none}
+ body.fsm.crv .desk,body.fsm.crv .desk.mob.land{position:relative!important;margin:0 0 0 var(--rl)!important;width:calc(100vw - var(--rl))!important;height:100dvh!important;grid-template-rows:minmax(0,1fr)!important;grid-template-columns:minmax(0,var(--crw,55%)) minmax(0,1fr)!important}
+ body.fsm.crv .desk .dwin[data-k="v"]{display:flex!important;grid-column:1!important;grid-row:1!important;align-self:center!important}
+ body.fsm.crv .desk .dwin[data-k="v"]>.dbd{display:flex!important;flex-direction:column!important;justify-content:center!important;padding:0 0 0 12px!important;gap:0;height:100dvh!important;box-sizing:border-box}body.fsm.crv:not(.crvw):not(.crbig) .desk .dbd>.player{margin:auto 0!important}body.fsm.crv .dbd>.player{width:100%!important;max-height:calc(100dvh - 20px)!important;border-radius:12px!important;overflow:hidden}body.fsm.crv .crsb,body.fsm.crv .crab{display:none!important}
+ body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{display:flex!important;grid-column:2!important;grid-row:1!important;margin:10px calc(10px + env(safe-area-inset-right)) 0 22px!important;border-bottom:0!important;border-radius:14px 14px 0 0!important}
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.rdt,body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.mkt{display:none}body.fsm.crv:not(.crbig):not(.crbo) .rdp{top:10px}
+ body.fsm.crv:not(.crbig):not(.crbo) .desk>.crdv{display:block!important;position:absolute;z-index:20;top:0;bottom:0;left:var(--crw,55%);width:22px;touch-action:none}
+ .crdv::after{content:'';position:absolute;top:50%;left:8px;width:6px;height:52px;margin-top:-26px;border-radius:9px;background:#D9C7B0}.crdg .crdv::after{background:#E0A93A}
+ body.fsm.crv.crbig .desk,body.fsm.crv.crbo .desk,body.fsm.crv.crbig .desk.mob.land,body.fsm.crv.crbo .desk.mob.land{grid-template-columns:minmax(0,1fr)!important}
+ body.fsm.crv.crbig .desk .dwin[data-k="b"],body.fsm.crv.crbo .desk .dwin[data-k="b"]{display:flex!important;grid-column:1!important;grid-row:1!important;border:0!important}
+ body.fsm.crv.crbig .desk .dwin[data-k="v"]{position:fixed!important;z-index:71!important;pointer-events:none!important;left:calc(5px + env(safe-area-inset-left))!important;right:auto!important;top:auto!important;bottom:136px!important;width:56px!important;height:32px!important;border:0!important;border-radius:8px!important}body.fsm.crv.crbig .desk .dwin[data-k="v"]>.dbd{padding:0!important;height:auto!important}body.fsm.crv.crbig .dbd>.player{border-radius:8px!important}body.fsm.crv.crbig .desk .dwin[data-k="v"] iframe{pointer-events:none}
+ body.fsm.crv.crbig .crmb{background:none}
+ .rdt{min-height:42px}.rdt input{display:block!important;width:120px}.mkt{min-height:44px}.mkn{position:fixed;left:auto!important;right:12px;top:10px!important;width:290px}.mkn textarea{height:84px}
+ .crsh .crsf{grid-template-columns:repeat(4,minmax(0,1fr))}
+ /* 영상 전체 화면 */
+ body.fsm.crv.crvw .desk .dwin[data-k="v"]{position:static!important;z-index:90!important;pointer-events:auto!important}body.fsm.crv.crvw .dbd>.player{position:fixed!important;z-index:90;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important;background:#FBF9F5!important}body.fsm.crv.crvw .player iframe{pointer-events:auto!important}
+ body.fsm.crv.crvw .crvx{display:grid;place-items:center;position:fixed;z-index:91;top:10px;right:calc(10px + env(safe-area-inset-right));width:46px;height:46px;border-radius:50%;background:rgba(63,49,41,.62);color:#FFFBF3}.crvx svg{width:22px;height:22px}
+}
+/* 2026-12-28 15:47 율미: 가로로 돌려 교재만 볼 때 두 쪽을 양옆에(책을 펼친 것처럼) */
+.rdi.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;align-items:start}.rdi.two .rdg{margin:0}.rdi.two .bksmp{grid-column:1/-1}
+/* 2026-12-28 16:59 율미: (컴퓨터) 내 수업 맨 위 AI 안내 */
+.crsay{display:none}
+@media (min-width:761px) and (min-height:521px){.crsay{display:flex;align-items:center;gap:20px;width:min(100%,900px);box-sizing:border-box;margin:0 auto 20px;padding:14px 26px 14px 20px;border-radius:20px;background:radial-gradient(90% 160% at 0 0,color-mix(in srgb,var(--b1) 42%,transparent),transparent 70%),var(--b0);color:var(--tx)}
+.crsay .sf{flex:none;width:90px;height:90px;margin:-4px 0;display:block}.crsay .sf .aif{width:100%;height:100%;object-fit:contain;animation:zbo 3.8s ease-in-out infinite}.crsay .st{min-width:0;text-align:left;word-break:keep-all}.crsay small{display:block;font-size:14px;line-height:1.4;color:var(--sb)}.crsay b{display:block;margin-top:3px;font-size:19px;font-weight:500;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.crsay .sg{flex:none;margin-left:auto;min-height:44px;padding:0 4px;font-size:16px;font-weight:700;color:var(--ac);white-space:nowrap}.crhm2 .cryn{display:none}
+.crhm2 .cry .im{height:clamp(160px,calc(100dvh - 496px),360px)}.crhome:has(.crlv.many) .crhm2 .cry .im{height:clamp(150px,calc(100dvh - 592px),360px)}.crhm2 .crye{margin-top:20px}}
+@media (min-width:761px) and (max-width:1000px){.crsay b{font-size:18px}.crsay{flex-wrap:wrap;row-gap:0}.crsay .st{flex:1 1 0}.crsay .sg{flex-basis:100%;text-align:left;padding-left:110px}}
+@media (min-width:761px) and (max-width:1000px) and (min-height:521px){.crhm2 .cry .im{height:270px;padding:18px}.crhm2 .cry .bcv{height:auto;width:min(100%,165px)}.crhm2 .cry .tx{padding-bottom:52px}.crhm2 .cry b{white-space:normal;font-size:26px}.crhm2 .cry i{white-space:normal}.crhm2 .cry>em{left:22px;right:auto;bottom:18px}}
+/* 2026-12-29 15:54 사장님(시안 2번): 고른 카드는 진한 갈색으로 뒤집힘. 안 고른 카드는 그대로 점선 · 흰색 */
+.crhm2 .cry:not(.no){background:var(--ink);border-color:var(--ink)}.crhm2 .cry:not(.no) .im{background:#FFF6DC;border-radius:13px;margin:8px 8px 0}.crhm2 .cry:not(.no) b{color:#FFFBF3}.crhm2 .cry:not(.no) small,.crhm2 .cry:not(.no) i{color:#D9C9B4}.crhm2 .cry:not(.no)>em{color:#F9DC78}/* 16:00 사장님: 카드와 헷갈리지 않게 '입장하기'는 노랑 */.crhm2 .crgo:not(:disabled){background:#F9DC78;color:#3F3129}.crhm2 .cry.pop:not(.no){animation:crfl .4s ease-out}@keyframes crfl{from{background:#FFFDF6;border-color:#DCCDB9}}
+@media (max-width:760px) and (orientation:portrait){.crhm2 .cry:not(.no) .im{width:calc(46% - 8px);height:calc(100% - 16px);margin:8px 0 8px 8px}}@media (max-width:360px) and (orientation:portrait){.crhm2 .cry:not(.no) .im{width:calc(42% - 8px)}}
+@media (prefers-reduced-motion:reduce){.crhm2 .cry.pop:not(.no){animation:none}}
+/* 2026-12-29 15:00 사장님: 휴대폰에도 AI 안내. 카드 위에 낮은 한 줄 */
+@media (max-width:760px) and (orientation:portrait){.crsay{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;box-sizing:border-box;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:radial-gradient(90% 160% at 0 0,color-mix(in srgb,var(--b1) 42%,transparent),transparent 70%),var(--b0);color:var(--tx)}
+.crsay .sf{flex:none;width:62px;height:62px;margin-left:-4px;display:block}.crsay .sf .aif{width:100%;height:100%;object-fit:contain}.crsay .st{flex:1 1 0;min-width:0;text-align:left;word-break:keep-all}.crsay small{display:block;font-size:13px;line-height:1.35;color:var(--sb)}.crsay b{display:block;margin-top:2px;font-size:16.5px;font-weight:500;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}.crsay .sg{flex-basis:100%;text-align:left;min-height:44px;padding:0 0 0 70px;font-size:15px;font-weight:700;color:var(--ac)}.crhm2:has(.crsay .sg) .cryn{display:none}
+.crhome:has(.crsay) .crhm2 .cry{height:clamp(136px,21svh,200px)}}
+@media (max-width:760px) and (max-height:600px) and (orientation:portrait){.crsay b{font-size:15.5px}.crsay{padding:8px 12px}.crsay .sf{width:54px;height:54px}.crhome:has(.crsay) .crhm2 .cry{height:126px}.crhm2 .cry .tx{padding-top:4px;padding-bottom:28px}.crhm2 .cry>em{bottom:9px}}
+/* 2026-12-29 16:03 사장님: 말은 한 낱말씩 안개가 걷히듯 사라락, 뒤에는 고른 AI의 색 빛무리가 천천히 떠다님(몽환적으로) */
+.crsay{position:relative;overflow:hidden;isolation:isolate}.crsay .w{display:inline-block;animation:crw .9s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d)}@keyframes crw{from{opacity:0;filter:blur(7px);transform:translate(-3px,7px)}}
+:is(.crsay,.hbr) .fg{position:absolute;inset:0;z-index:-1;pointer-events:none}:is(.crsay,.hbr) .fg i{position:absolute;border-radius:50%;aspect-ratio:1;background:radial-gradient(closest-side,var(--f),transparent);animation:crfg 13s ease-in-out infinite alternate}
+:is(.crsay,.hbr) .fg i:nth-child(1){--f:color-mix(in srgb,#FFB9D6 70%,transparent);width:58%;left:36%;top:-90%;--x:-16%;--y:14%}:is(.crsay,.hbr) .fg i:nth-child(2){--f:color-mix(in srgb,#C9BBFF 72%,transparent);width:50%;right:-14%;top:-20%;--x:-22%;--y:-12%;animation-duration:17s}:is(.crsay,.hbr) .fg i:nth-child(3){--f:color-mix(in srgb,#FFF6D6 85%,transparent);width:46%;left:-12%;top:-30%;--x:20%;--y:10%;animation-duration:15s}
+:is(.crsay,.hbr)[data-ai=ai_firefly] .fg i{opacity:.34}:is(.crsay,.hbr)[data-ai=ai_ink] .fg i{opacity:.55}@keyframes crfg{to{transform:translate(var(--x),var(--y)) scale(1.15)}}
+.hbr .fg{z-index:-2}.hbr .fg i:nth-child(1){top:-30%;width:78%}.hbr .fg i:nth-child(2){width:74%;top:auto;bottom:-26%}.hbr .fg i:nth-child(3){width:70%;top:38%}
+@media (prefers-reduced-motion:reduce){.hbr .fg i{animation:none}}
+@media (prefers-reduced-motion:reduce){.crsay *{animation:none!important}}
+/* 빈 카드: 흩어진 조각 · 펼친 교재 */
+.cry.no .im>svg{width:100%;height:100%;min-height:0;box-sizing:border-box;padding:4px 10px}.crpz.mix{overflow:visible}.crpz.mix .pc{transition:translate .5s ease}.crpz.mix .pc:nth-of-type(1){translate:-9px -8px;rotate:-2deg}.crpz.mix .pc:nth-of-type(2){translate:11px -5px;rotate:2.5deg}.crpz.mix .pc:nth-of-type(3){translate:-7px 9px;rotate:1.5deg}.crpz.mix .pc:nth-of-type(4){translate:10px 10px;rotate:-2deg}.crpz.mix .pc{transform-box:fill-box;transform-origin:center}
+.cry.no:hover .crpz.mix .pc{translate:0 0;rotate:0deg}
+.cry .im{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.cry .im .fan{position:relative;display:block;width:34%;max-width:150px;aspect-ratio:640/905}.cry .fan .bcv{position:absolute;inset:0;width:100%!important;height:100%!important;transform-origin:50% 130%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .4s ease}.fan .bcv img{border:1px solid #E6D9C4;border-radius:4px 9px 9px 4px;background:#FFF8E8}.cry.no .tx small:empty{display:none}
+@media (prefers-reduced-motion:reduce){.crpz.mix .pc,.fan .bcv{transition:none!important}}
+/* 2026-12-28 17:12 율미: 책갈피. 표지 위로 나온 리본에 보던 쪽 */
+.bcv .bkm{position:absolute;right:11cqw;top:-2.5cqw;width:13cqw;height:23cqw;font-style:normal;background:#E07A5F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:grid;place-items:start center}.bcv .bkm span{margin-top:4.5cqw;color:#FFFBF3;font:700 7.6cqw/1 'Noto Sans KR',sans-serif}
+.cry.no .tx{padding-bottom:22px}@media (max-width:760px) and (orientation:portrait){.crhm2 .cry.no .tx{padding-bottom:10px}.crhm2 .cry.no b{-webkit-line-clamp:3}}
+/* 2026-12-29 15:21 사장님(홈 AI 칸 시안 3번): AI를 크게, 할 일은 오른쪽에 줄로만. 인사 → 진도 → 오늘 순서와 진도 막대는 그대로 */
+.hbr{--b0:#FFE3BD;--ac:#DB6F22;--dt:#F0C08A;--tx:#4A2C12;--sb:#7A481D;--os:min(390px,71cqw);--pd:32px}
+.hbr[data-ai=ai_bubble]{--b0:#E3DEFF;--ac:#7259CC;--dt:#C3B9F3;--tx:#33295C;--sb:#5B4F92}
+.hbr[data-ai=ai_ink]{--b0:#E4E6DD;--ac:#2F7E6C;--dt:#C2C9BB;--tx:#262D2D;--sb:#4F5A58}
+.hbr[data-ai=ai_firefly]{--b0:#27306A;--ac:#FFD977;--dt:#4F5AA0;--tx:#FFF4D2;--sb:#C8CEF4}
+.hbr .zba,.hbr .zbm::before,.hbr .zbc::after{display:none!important}
+.hbr.hcard{padding:28px 32px 26px;border-radius:28px;min-height:372px}
+.hbr .zbh{display:block;min-height:0;padding:0 0 0 2px}.hbr .zbt{position:relative}
+.hbr .zbb{position:absolute;z-index:-1;left:calc(var(--os)*-.333);bottom:calc(var(--os)*-.33);width:var(--os);height:var(--os)}
+.hbr .zbt b{font:400 41px/1.26 'Yoolmi Hand','Noto Sans KR',sans-serif;letter-spacing:0;margin-top:2px}.hbr .zbt small{font-size:16px}
+.hbr .zbg{display:block;flex:none;margin:auto 0 0 auto;padding-top:22px;width:min(54%,330px)}
+.hbr .zbc{flex-direction:row;justify-content:flex-start;gap:14px;min-height:68px;padding:8px 2px;border-radius:0;background:none;border-top:1.5px solid color-mix(in srgb,var(--tx) 20%,transparent);text-align:left;overflow:visible}
+.hbr .zbc:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.hbr .zbo{height:46px;width:54px;max-width:none;flex:none;object-fit:contain}.hbr .zbv{width:44px;height:44px;margin:0 5px;flex:none}.hbr .zbv svg{width:24px;height:24px}
+.hbr .zbn{font-size:19px;flex:1;min-width:0}.zbgo{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.hbr .zbk{position:static;margin:0;width:30px;height:30px;flex:none}.hbr .zbk svg{width:19px;height:19px}.hbr .zbc.ok .zbgo{display:none}
+.hbr>.zbd:not(.big),.hbr>.zbz,.hbr>.tgc{width:min(54%,330px);margin-left:auto;margin-right:0;box-sizing:border-box}
+.hbr>.zbz{margin-top:0;padding-top:11px;border-top:1.5px solid color-mix(in srgb,var(--tx) 20%,transparent)}.hbr>.zbg+.zbd{margin-top:0;padding-top:16px;border-top:1.5px solid color-mix(in srgb,var(--tx) 20%,transparent)}.hbr>.zbz+.zbd{margin-top:12px}
+.hbr>.zbd .zby{flex-wrap:wrap;gap:2px 12px}
+.hbr.hfree .zbt b{font-size:33px;line-height:1.32}.hbr.hfree .zbc{min-height:66px}
+@media (max-width:760px){.hbr{--os:min(250px,56cqw);--pd:20px}.hbr.hcard{padding:22px 20px 20px;min-height:392px}.hbr .zbt b{font-size:32px}.hbr.hfree .zbt b{font-size:27px}.hbr .zbt small{font-size:15px}
+ .hbr .zbg,.hbr>.zbd:not(.big),.hbr>.zbz,.hbr>.tgc{width:61%}.hbr .zbc,.hbr.hfree .zbc{min-height:62px;gap:10px}.hbr .zbo{height:40px;width:46px}.hbr .zbv{width:38px;height:38px;margin:0 4px}.hbr .zbn{font-size:17px}.hbr .zby{font-size:13.5px}}
+@media (max-width:360px){.hbr .zbgo{display:none}.hbr .zbt b{font-size:29px}}
+/* 2026-12-29 16:33 사장님: 오늘 할 일을 하나씩(4초) 크게 */
+.hbr{--k0:.29;--k1:.18}.zbi b{font-size:24px;font-weight:500;line-height:1.4;letter-spacing:-.01em}.zbi .ps{text-wrap:balance}.zbi .ps.one{top:112px;bottom:24px;display:flex;flex-direction:column;align-items:center}.zbi .ps.em{top:26px;left:114px;min-height:72px;display:flex;align-items:center;text-align:left}.zbi .em b{font-size:22px}
+.live .zbm{animation:zbIn .6s calc(var(--t,0ms) + .05s) ease-out backwards,zbA1 .9s calc(var(--t,0ms) + var(--w1)) cubic-bezier(.5,0,.15,1) both,zbA2 .9s calc(var(--t,0ms) + var(--z)) cubic-bezier(.5,0,.15,1) forwards}@keyframes zbA1{from{transform:translate(calc(50cqw + var(--pd) - var(--os)*.167),calc(108px - var(--hh,392px) + var(--os)*.17)) scale(var(--k0))}to{transform:translate(calc(66px - var(--os)*.167),calc(62px - var(--hh,392px) + var(--os)*.17)) scale(var(--k1))}}@keyframes zbA2{from{transform:translate(calc(66px - var(--os)*.167),calc(62px - var(--hh,392px) + var(--os)*.17)) scale(var(--k1))}to{transform:none}}
+.zbi .one .zb1p{display:grid;place-items:center;height:92px;margin-top:4px}.live .one .zb1p{animation:zbO .6s calc(var(--t,0ms) + var(--in) + var(--d)) cubic-bezier(.3,1.4,.5,1) backwards}.zbi .one .zbo{height:84px;width:auto;max-width:120px;animation:none}.zbi .one .zbv{width:76px;height:76px}.zbi .one .zbv svg{width:36px;height:36px}.zbi .one b.s{font-weight:700;margin-top:12px}
+.zb1{display:flex;align-items:center;justify-content:center;width:min(100%,320px);min-height:54px;margin-top:auto;border-radius:16px;background:#F9DC78;color:#3F3129;font-size:17px;font-weight:700;text-decoration:none;pointer-events:auto}.live .zb1{animation:zbx .5s calc(var(--t,0ms) + var(--in) + 1s) backwards}.zb1d{display:flex;gap:8px;margin-top:14px}.zb1d u{width:8px;height:8px;border-radius:50%;background:var(--dt)}.zb1d .on{background:var(--ac)}
+@media (max-width:760px){.hbr{--k0:.46;--k1:.26}.zbi b{font-size:20px}.zbi .em b{font-size:18.5px}.zbi .ps.em{left:108px;top:24px}.zbi .ps.one{top:110px;bottom:20px}}
+@media (prefers-reduced-motion:reduce){.hbr .zbm{animation:none}}
+/* 2026-12-29 14:47 사장님(나가기 시안 4번): PC · 태블릿 수업 화면은 위 줄 없이 강의 · 교재가 다 씀.
+   화면 맨 아래에 마우스를 대면(태블릿은 아래 작은 선을 누르면) 수업 화면이 살짝 작아지고 그 아래에 나가기 */
+.crhot,.crshd{display:none}
+@media (min-width:761px) and (min-height:521px){
+ body.fsm.crv .desk,body.fsm.crv .desk.mob,body.fsm.crv .desk.mob.land{height:100dvh!important;transform-origin:50% 0;transition:transform .5s cubic-bezier(.25,1,.35,1),border-radius .5s}
+ body.fsm.crv .crtop{display:block;position:fixed;inset:auto 0 0;height:0;padding:0;z-index:74}
+ body.fsm.crv .crtop .crv-t{display:none}
+ body.fsm.crv .crtop .crhm{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));min-height:72px;padding:0 44px;gap:12px;color:var(--ink);font-size:21px;font-weight:700;opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .2s ease-in,transform .25s ease-in}
+ .crtop .crhm svg{width:24px;height:24px}
+ body.fsm.crv.crex{background:#F3E6CD!important}
+ body.fsm.crv.crex .desk{transform:scale(.868);border-radius:26px!important;background:var(--bg,#FBF9F5)!important}
+ body.fsm.crv.crex .crtop .crhm{opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:opacity .3s .08s,transform .42s .08s cubic-bezier(.2,1,.3,1)}
+ body.fsm.crv .crhot{display:block;position:fixed;z-index:73;left:0;right:0;bottom:0;height:14px;padding:0;border:0;background:none;cursor:default}
+ .crhot::after{content:"";position:absolute;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));width:64px;height:4px;margin-left:-32px;border-radius:9px;background:#D3BF9F;transition:opacity .2s}
+ body.fsm.crv.crex .crhot{height:calc(100dvh*.132)}body.fsm.crv.crex .crhot::after{opacity:0}
+ body.fsm.crv.crex .crshd{display:block;position:fixed;z-index:73;inset:0 0 calc(100dvh*.132)}
+ body.fsm.crv.crex .crrt{visibility:hidden}
+ /* '나란히 보기 · 강의 같이 보기'는 교재 줄 오른쪽 끝, 영상만 볼 때는 소주제 줄 오른쪽 */
+ body.fsm.crv .crtop .crrt{position:fixed;top:7px;right:20px}
+ body.fsm.crv.crnb .crtop .crrt{top:auto;bottom:14px;right:24px}
+ body.fsm.crv:is(.crbf,.crbo) .rdt{padding-right:206px}
+ body.fsm.crv.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 76px)*16/9))!important}body.fsm.crv.crnb:not(.crmo) .dwin[data-k="v"]>.dbd{padding-bottom:14px}
+}
+@media (min-width:761px) and (min-height:521px) and (hover:none){body.fsm.crv:not(.crex) .crhot{left:50%;right:auto;width:180px;margin-left:-90px;height:calc(26px + env(safe-area-inset-bottom))}}
+@media (min-width:761px) and (min-height:521px) and (orientation:landscape){body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="v"]{margin:12px 11px 14px 12px!important}body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="b"]{margin:12px 12px 14px 11px!important}}
+@media (min-width:761px) and (min-height:521px) and (orientation:portrait){body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="v"]{margin:12px 14px 0!important}body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk .dwin[data-k="b"]{margin:12px 14px 16px!important}}
+/* 2026-12-29 율미: 영상만 담았을 때는 영상만 */
+body.fsm.crv.crvo.crvo.crvo.crvo.crvo .desk .dwin[data-k="b"],body.fsm.crv.crvo.crvo.crvo .desk>.crdv,body.fsm.crvn .crmb .db{display:none!important}
+body.fsm.crv.crvo.crvo.crvo .desk{grid-template-columns:minmax(0,1fr)!important}
+body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118px)*16/9))!important}
+@media (max-width:760px) and (orientation:portrait){body.fsm.crv.crvo.crvo.crvo:not(.crvw) .desk{grid-template-rows:minmax(0,1fr)!important}body.fsm.crv.crvo.crvo.crvo:not(.crvw) .desk .dwin[data-k="v"]{height:100%!important}body.fsm.crv.crvo.crvo.crvo:not(.crvw) .desk .dwin[data-k="v"]>.dbd{height:100%!important;display:flex!important;flex-direction:column;justify-content:center!important}}
+@media (max-height:520px) and (orientation:landscape){body.fsm.crv.crvo:not(.crvw) .desk .dwin[data-k="v"]>.dbd{padding-right:12px!important}}
+@media (prefers-reduced-motion:reduce){body.fsm.crv .desk,body.fsm.crv .crtop .crhm{transition:none!important}}

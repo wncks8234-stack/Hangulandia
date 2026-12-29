@@ -1,0 +1,103 @@
+/* ---------- 결제 (Paddle, 2026-12-23) ---------- */
+function payCfg(){
+  if(PAY.cfg)return Promise.resolve(PAY.cfg);
+  if(DEMO)return Promise.resolve(PAY.cfg={env:null});
+  return rpc('pay_checkout_config').then(function(c){PAY.cfg=c||{env:null};var p=PAY.cfg.prices||{};
+    ['LH','SS','GE','ALL'].forEach(function(l){if(p[l]){PRICE[l]=+p[l].usd;if(p[l].regular)PREG[l]=+p[l].regular;if(+p[l].days)PDAY[l]=+p[l].days;}});return PAY.cfg;}).catch(function(){return PAY.cfg={env:null};});
+}
+function payJs(){
+  if(window.Paddle)return Promise.resolve(window.Paddle);
+  return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=function(){ok(window.Paddle);};s.onerror=no;document.head.appendChild(s);});
+}
+function payInit(P,c){
+  if(PAY.init)return;if(c.env==='sandbox')P.Environment.set('sandbox');
+  P.Initialize({token:c.token,eventCallback:function(ev){
+    if(!ev)return;
+    if(ev.name==='checkout.completed'){if(PAY.lv==='gift')giftWatch();else payWatch(PAY.lv);}
+    if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
+    if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll)m.hidden=true;}
+  }});PAY.init=true;
+}
+/* 학생 나라 가격: 위치는 Paddle.js가 IP로 알아봐요. 세금이 들어간 최종 금액(total)을 보여 줘요. */
+function payLocal(){
+  if(PAY.loc||DEMO)return;PAY.loc=true;
+  payCfg().then(function(c){
+    var p=c&&c.prices||{},ids=['LH','SS','GE','ALL'].filter(function(l){return p[l];});
+    if(!c||!c.token||!ids.length){PAY.loc=false;return;}
+    return payJs().then(function(P){payInit(P,c);
+      return P.PricePreview({items:ids.map(function(l){return {priceId:p[l].id,quantity:1};})});
+    }).then(function(r){
+      var li=r&&r.data&&r.data.details&&r.data.details.lineItems||[];
+      ids.forEach(function(l){var x=li.filter(function(i){return i.price&&i.price.id===p[l].id;})[0];
+        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&r.data.currencyCode!=='USD'?' '+r.data.currencyCode:'');});
+      document.querySelectorAll('[data-amt]').forEach(function(e){e.innerHTML=priceHtml(e.dataset.amt,1);});
+      document.querySelectorAll('[data-reg]').forEach(function(e){e.hidden=true;});document.querySelectorAll('[data-tax]').forEach(function(e){e.hidden=false;});
+      if(LOC.ALL&&/^#\/?(billing|pick|test)/.test(location.hash)&&!PAY.busy&&document.querySelector('.lp,.li3')){var sy=scrollY;route();window.scrollTo(0,sy);}
+    });
+  }).catch(function(){PAY.loc=false;});
+}
+function myUid(){try{var a=store();var b=a.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b)))).sub;}catch(e){return null;}}
+function buyMsg(l,html){var m=document.getElementById('buy-'+l);if(m){m.hidden=false;m.innerHTML=html;m.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+/* 2026-12-28 14:01 사장님: 이용 중인 레벨이 있는데 다른 레벨을 사거나 같은 레벨을 다시 살 때, 결제창 앞에서 기간 규칙을 날짜로 반드시 설명. '알겠어요'를 눌러야 결제창이 열림 */
+function bwEnd(from,n){var k=new Date(new Date(from).getTime()+32400000+n*86400000).toISOString().slice(0,10);return k+'T23:59:59+09:00';}
+function bwNeed(){return mine().filter(function(p){return daysTo(p.ends_at)<3650;});}
+function bwOpen(l){var a=bwNeed().slice().sort(function(x,y){return LVORD[x.level]-LVORD[y.level];}),all=l==='ALL',nm=all?lc('세 레벨','los tres niveles'):lvName(l),n=PDAY[l],
+    same=a.filter(function(p){return p.pack||p.level===l;}).sort(function(x,y){return new Date(y.ends_at)-new Date(x.ends_at);})[0],oth=a.filter(function(p){return !same||(!all&&p.level!==l&&!p.pack);}),
+    ne=bwEnd(same?same.ends_at:Date.now(),n),row=function(ic,b,d,sm,c){return '<li'+(c?' class="'+c+'"':'')+'>'+ic+'<p><b>'+b+'</b><span>'+d+'</span></p><em>'+sm+'</em></li>';},dl=function(d){return lc(d+'일',d===1?'1 día':d+' días');};
+  var rows=oth.map(function(p){var d=daysTo(p.ends_at);return row(lvIcon(p.level,''),esc(lvName(p.level)),lc(fmtMD(p.ends_at)+'까지 그대로','Sigue hasta el '+fmtMD(p.ends_at)),lc(d+'일 남음',d===1?'Queda 1 día':'Quedan '+d+' días'));}).join('')+
+    row(all?LV3():lvIcon(l,''),esc(all?lc('세 레벨','Los tres niveles'):nm),same?lc(fmtMD(same.ends_at)+' → '+fmtMD(ne)+'까지','Del '+fmtMD(same.ends_at)+' al '+fmtMD(ne)):lc('오늘부터 '+fmtMD(ne)+'까지','Desde hoy hasta el '+fmtMD(ne)),(same?'+':'')+dl(n),'nw '+(all?'':l));
+  var on=oth.map(function(p){return lvName(p.level);}),big=same?lc('지금 끝나는 날 뒤로 '+n+'일이 이어져요.','Los '+n+' días empiezan cuando termine tu acceso actual.')
+      :oth.length===1?lc(on[0]+'의 남은 '+daysTo(oth[0].ends_at)+'일은 '+nm+'에 더해지지 않아요.','Los días que te quedan de '+on[0]+' no se suman a '+nm+'.')
+      :lc('다른 레벨의 남은 날은 '+nm+'에 더해지지 않아요.','Los días que te quedan de otros niveles no se suman a '+nm+'.'),
+    sub=same?(oth.length?lc('다른 레벨의 끝나는 날은 바뀌지 않아요.','Las fechas de tus otros niveles no cambian.'):''):all?lc('결제한 날부터 세 레벨을 같이 세요. 새싹과 꽃잎은 앞 레벨 시험에 합격하면 열려요.','Los tres niveles cuentan desde el día del pago. Brote y Pétalo se abren al aprobar el examen anterior.')
+      :lc('레벨마다 결제한 날부터 따로 세요. 오늘 결제하면 오늘부터 기간이 같이 지나가요.','Cada nivel cuenta desde el día que lo pagas. Si pagas hoy, los días de tus niveles corren al mismo tiempo.');
+  var w=document.getElementById('bwm');if(!w){w=document.createElement('div');w.id='bwm';w.className='bmw';document.body.appendChild(w);}
+  document.documentElement.classList.add('bmon');
+  w.innerHTML='<div class="bmsc" data-bwx></div><div class="bm bw" role="dialog" aria-modal="true" aria-labelledby="bwh"><div class="bmhd"><h2 id="bwh">'+lc('결제 전에 기간을 확인해요','Antes de pagar, revisa tus fechas')+'</h2></div><div class="bmbd"><ul class="bwl">'+rows+'</ul><p class="bwb">'+esc(big)+'</p>'+(sub?'<p class="bws">'+esc(sub)+'</p>':'')+
+    '<button class="pill bwg" data-bwg="'+l+'">'+lc('알겠어요, 결제할게요','Entendido, quiero pagar')+'</button><button class="lk bwn" data-bwx>'+lc('나중에 할게요','Ahora no')+'</button></div></div>';
+  w._b=document.activeElement;var g=w.querySelector('.bwn');if(g)g.focus({preventScroll:true});}
+function bwClose(){var w=document.getElementById('bwm');if(!w)return;var b=w._b;w.remove();document.documentElement.classList.remove('bmon');try{if(b&&b.isConnected)b.focus({preventScroll:true});}catch(e){}}
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-bwg]');if(g){var l=g.dataset.bwg;bwClose();buy(l,1);return;}if(e.target.closest&&e.target.closest('[data-bwx]'))bwClose();});
+document.addEventListener('keydown',function(e){var w=document.getElementById('bwm');if(!w)return;if(e.key==='Escape')bwClose();else if(e.key==='Tab'){var f=[].slice.call(w.querySelectorAll('button')),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+window.addEventListener('hashchange',bwClose);
+function buy(l,ok){
+  if(PAY.busy)return;
+  if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
+  if(!ok&&bwNeed().length){bwOpen(l);return;}
+  payCfg().then(function(c){
+    var pr=c&&c.prices&&c.prices[l],uid=myUid();
+    if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
+    PAY.busy=true;buyMsg(l,esc(t('paying')));
+    /* 결제표: 서버가 살 수 있는지 확인하고 줘요. 결제 알림 때 다시 확인해요. */
+    Promise.all([payJs(),rpc('pay_ticket_v2',{p_level:l,p_gift_to:null,p_terms:TERMSV,p_lang:lang})]).then(function(a){var P=a[0],tk=a[1]||{};
+      if(!tk.ok){PAY.busy=false;S.can=S.can||{};S.can[l]=false;route();toast(t('payNo'));return;}
+      payInit(P,c);PAY.lv=l;
+      P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
+        customData:{user_id:uid,level:l,ticket:tk.ticket},
+        settings:{displayMode:'overlay',theme:'light',locale:lang==='ko'?'ko':'es',allowLogout:false}});
+    }).catch(function(){PAY.busy=false;buyMsg(l,esc(t('payErr'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');});
+  });
+}
+function payWatch(l){
+  var n=0;PAY.poll=1;buyMsg(l,esc(t('payWait')));
+  (function tick(){
+    n++;rpc('my_space').then(function(j){
+      var ac=(j.purchases||[]).filter(function(p){return p.active&&(l==='ALL'?p.pack:p.level===l);}),ok=ac.length;if(ok&&l==='ALL')l=ac[0].level;
+      if(ok){var ad=S.admin;S=j;S.admin=ad;PAY.poll=0;PAY.busy=false;try{window.Paddle.Checkout.close();}catch(e){}RD={lv:l,steps:0,done:0};location.hash='#/ready';route();return;}
+      if(n<30)setTimeout(tick,2000);else{PAY.poll=0;PAY.busy=false;buyMsg(l,esc(t('payLate')));}
+    }).catch(function(){if(n<30)setTimeout(tick,3000);});
+  })();
+}
+function legal(){return '<p class="sm" style="margin-top:18px"><a class="lk" href="/privacy'+(lang==='es'?'#es':'')+'">'+t('legal')+'</a> · <a class="lk" href="/terms'+(lang==='es'?'#es':'')+'">'+t('terms')+'</a></p>';}
+/* 2026-12-25 출시 점검 P0-1: 인스타 · 틱톡 · 페북 앱 안 브라우저는 구글이 로그인을 막아요(403 disallowed_useragent). 먼저 Chrome · Safari로 열도록 안내 */
+var INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|KAKAOTALK|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|; wv\)/i.test(navigator.userAgent),IOSD=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function inappBox(){var ko=lang==='ko',u=location.origin+'/me?go=google',it='intent://'+location.host+'/me?go=google#Intent;scheme=https;package=com.android.chrome;end';
+  return '<div class="inapp"><b>'+(ko?'이 앱 안에서는 구글 로그인이 막혀요':'Google no deja iniciar sesión dentro de esta app')+'</b><p>'+(ko?'인스타그램 · 틱톡 · 페이스북 안의 화면에서는 구글이 로그인을 허락하지 않아요. '+(IOSD?'Safari':'Chrome')+'에서 열면 바로 돼요.':'Instagram, TikTok y Facebook abren las páginas dentro de su app, y ahí Google no permite entrar. En '+(IOSD?'Safari':'Chrome')+' funciona al instante.')+'</p>'+
+   (IOSD?'<ol><li>'+(ko?'오른쪽 위(또는 아래) <b>···</b> 를 눌러요':'Toca <b>···</b> arriba (o abajo) a la derecha')+'</li><li>'+(ko?'<b>외부 브라우저에서 열기</b>를 골라요':'Elige <b>Abrir en el navegador</b>')+'</li></ol>':'<a class="pill inopen" href="'+it+'">'+(ko?'Chrome에서 열기':'Abrir en Chrome')+'</a>')+
+   '<button class="lk" data-act="cplink" data-u="'+esc(u)+'">'+(ko?'주소 복사하기':'Copiar el enlace')+'</button><button class="lk inany" data-act="login">'+(ko?'그래도 여기서 해 보기':'Intentar aquí de todos modos')+'</button></div>';}
+function vLogin(err,expired){
+  document.title='Coreana Yoolmi';
+  if(INAPP&&!err)return '<div class="login"><div class="card"><h1 class="hand">'+t('loginT')+'</h1>'+inappBox()+'<a class="back" href="'+(lang==='ko'?'/ko':'/')+'">'+t('backHome')+'</a>'+legal()+'</div></div>';
+  return '<div class="login"><div class="card"><h1 class="hand">'+t('loginT')+'</h1>'+(expired?'<p class="lgexp">'+(lang==='ko'?'로그인 시간이 끝났어요. 다시 로그인해 주세요. 진도와 결제는 그대로 있어요.':'Tu sesión terminó. Vuelve a entrar; tu avance y tus pagos siguen ahí.')+'</p>':'')+'<p>'+(SA?lc('결제한 구글 계정으로 들어오면 내 수업이 바로 열려요.','Entra con la cuenta de Google con la que pagaste y verás tus clases.'):t('loginP'))+'</p><button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>'+t('google')+'</button>'+(err?'<div class="err">'+esc(err)+'</div>':'')+''+(SA?'':'<a class="back" href="'+(lang==='ko'?'/ko':'/')+'">'+t('backHome')+'</a>')+legal()+'</div></div>';
+}
+

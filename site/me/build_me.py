@@ -1,18 +1,30 @@
 """학생 공간 /me 만들기: python3 build_me.py <출력 폴더>
-me.src.html + 손글씨 글꼴(쓰는 글자만) → <출력>/me.html, <출력>/_me/yh-<hash>.woff"""
+src/ 안의 조각(order.txt 차례) + 손글씨 글꼴(쓰는 글자만) → <출력>/me.html, <출력>/_me/yh-<hash>.woff"""
 import sys, os, re, hashlib
 from fontTools import subset
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBKEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'  # 공개 키(publishable). 비밀 키 아님.
-FONT = os.environ.get('YL_HAND_TTF', os.path.join(HERE, 'omyu_es2.ttf'))
+FONT = os.environ.get('YL_HAND_TTF', os.path.join(HERE, 'hand.woff'))  # 손글씨. 자주 쓰는 한글 2,350자 + 이 저장소에서 쓰는 글자
+def source():
+    """화면별로 나눈 조각을 order.txt 차례대로 이어 붙임(2026-12-29에 me.src.html 하나를 나눔)"""
+    d = os.path.join(HERE, 'src')
+    if os.path.exists(os.path.join(HERE, 'me.src.html')):
+        sys.exit('site/me/me.src.html은 이제 쓰지 않아요. 고칠 곳은 site/me/src/ 안의 조각이에요. 옮긴 뒤 지워 주세요')
+    order = open(os.path.join(d, 'order.txt'), encoding='utf-8').read().split()
+    have = {os.path.relpath(os.path.join(r, f), d) for r, _, fs in os.walk(d) for f in fs if f.endswith(('.html', '.css', '.js'))}
+    if have != set(order):
+        sys.exit('order.txt와 파일이 안 맞음: ' + ', '.join(sorted(have ^ set(order))))
+    return ''.join(open(os.path.join(d, n), encoding='utf-8', newline='').read() for n in order)
 def build(out):
-    src = open(os.path.join(HERE, 'me.src.html'), encoding='utf-8').read()
+    src = source()
     # 앱과 같이 쓰는 AI 말(앱 ↔ 강의 · 교재 균형)
     src = src.replace('/*__HLBAL__*/', open(os.path.join(HERE, '..', '..', 'src', 'shared', 'balance.js'), encoding='utf-8').read())
     chars = set(re.sub(r'<[^>]+>', '', src)) | set('0123456789US$·,.!¡¿?()- ')
     chars = ''.join(sorted(c for c in chars if not c.isspace() or c == ' '))
     o = subset.Options(); o.flavor = 'woff'; o.layout_features = ['*']
     f = subset.load_font(FONT, o); s = subset.Subsetter(o); s.populate(text=chars); s.subset(f)
+    have = f.getBestCmap(); miss = [c for c in chars if '가' <= c <= '힣' and ord(c) not in have]
+    if miss: print('손글씨에 없는 글자(다른 글씨체로 보임):', ''.join(miss))
     os.makedirs(os.path.join(out, '_me'), exist_ok=True)
     tmp = os.path.join(out, '_me', 'yh.woff'); subset.save_font(f, tmp, o)
     h = hashlib.sha256(open(tmp, 'rb').read()).hexdigest()[:10]

@@ -329,7 +329,7 @@ open(os.path.join(OUT, '_headers'), 'w').write(
 
 open(os.path.join(OUT, '_redirects'), 'w').write(REDIRECTS)
 
-# 학생 공간 /me (로그인 후 화면): me/me.src.html + 손글씨 글꼴(쓰는 글자만)
+# 학생 공간 /me (로그인 후 화면): me/src/ 조각 + 손글씨 글꼴(쓰는 글자만)
 sys.path.insert(0, os.path.join(HERE, 'me'))
 import build_me
 _me_font = build_me.build(OUT)

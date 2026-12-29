@@ -1,5 +1,5 @@
 """맵과 챕터 화면의 강의 조각 그림: 학생 화면 퍼즐 그림(site/me/img/hero-LH-강.webp)에서 얼굴 · 물건이 잘리지 않게 자름.
-값 = 조각 몸통의 [왼쪽, 위, 너비]. 몸통 84 x 76에 볼록한 곳 18씩 더해서 자름. 새 강의가 나오면 여기와 heroes.js의 JN, me.src.html의 CRJ에 더하기."""
+값 = 조각 몸통의 [왼쪽, 위, 너비]. 몸통 84 x 76에 볼록한 곳 18씩 더해서 자름. 새 강의가 나오면 여기와 heroes.js의 JN, site/me/src/js/19-class-enter.js의 CRJ에 더하기."""
 import os
 from PIL import Image
 R = os.path.join(os.path.dirname(__file__), '..')
