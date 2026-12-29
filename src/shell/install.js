@@ -37,7 +37,7 @@
      아이폰은 홈 화면 앱의 저장소가 따로라 로그인은 설치한 앱 안에서. '설치 없이 쓰기'는 작은 링크로 남김(7일 동안 다시 안 띄움). */
   var gls = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } };
   {
-    window.__hlGate = true;
+    window.__hlInstallGate = true; /* 2026-12-29 토순이: __hlGate(미리 받기 함수)를 덮어써서 "is not a function" 오류가 났어요 */
     var gua = navigator.userAgent || '';
     var gIOS = /iPhone|iPad|iPod/i.test(gua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var gIPad = /iPad/i.test(gua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
