@@ -123,19 +123,24 @@ two(8.3,12.1,'여기도 없고, *저기도 없고…*','Aquí no. Allí tampoco�
 two(23.0,25.4,'*나*','yo',kn=140,en=58),two(26.1,28.0,'*비*','lluvia',kn=140,en=58),
 two(28.5,29.8,'무슨 *뜻이었더라?*','¿Qué significaba?'),two(34.5,36.1,'아, *나!*','¡Ah, yo!',kn=120,en=62),
 two(36.8,39.7,'*조각을* 맞추면…','Si unimos las piezas…'),two(40.3,43.2,'*나비!*','¡Mariposa!',kn=132,en=54),
-two(51.7,54.7,'단어는 *가까이* 있었어요.','Las palabras estaban cerca.'),two(60.2,64.6,'다음 단어도 *같이* 담을래요?','¿Guardamos juntos la próxima palabra?'),end3(65.6)],[])
+two(51.55,52.95,'단어는 *가까이* 있었어요.','Las palabras estaban cerca.'),two(60.2,64.6,'다음 단어도 *같이* 담을래요?','¿Guardamos juntos la próxima palabra?'),end3(65.6)],[])
 DK=dict(edge=(52,44,70),ew=.10)
 def night(t0,t1,ko,es):
     k=rich(ko,KO,True);return [Soft(t0,t1,[k],296,.13,**DK),Soft(t0+.35,t1,[rich(es,ES,True)],296+int(k[0]*1.24),.08,**DK)]
 caps+=night(15.8,18.3,'오늘은 *하나도* 못 찾았어요.','Hoy no encontró ninguna.')
 # 빠르기(12-29 11:16 율미: 이야기는 아주 조금 여유롭게, 특히 초반). 위의 시각은 처음 판 기준이고, 여기서 한꺼번에 늘림
-from warp7 import G,GI,KN
+from warp7 import *
+shots=[x for x in shots if x.ims[0][1] not in OUT]
 import ep
 _r=ep.render
 class _C:
     def __init__(s,c):s.c=c
     def draw(s,f,t):s.c.draw(f,G(t))
 def _slow(name,SH,caps,dur,audio,frames=None):
-    return _r(name,[(GI(a),(lambda t,fn=fn:fn(G(t))),GI(a+x)-GI(a)) for a,fn,x in SH],[_C(c) for c in caps],GI(dur),audio,frames=frames)
+    E=[a for a,_,_ in SH[1:]]+[dur];O=[]
+    for (a,fn,x),e in zip(SH,E):
+        n1=GI(e-1e-4)   # 새 시각으로 이 장면이 끝나는 때. 그 뒤(겹치는 동안)는 뺀 장면을 건너뛰지 않고 이어서 움직임
+        O.append((GI(a),(lambda t,fn=fn,n1=n1:fn(G(t) if t<=n1 else G(n1-1e-4)+(t-n1))),x))
+    return _r(name,O,[_C(c) for c in caps],DUR,audio,frames=frames)
 ep.render=_slow
 if __name__=='__main__':film('E7',shots,caps,END,D=D,first_dark=False)
