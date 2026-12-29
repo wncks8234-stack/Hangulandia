@@ -90,5 +90,5 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     const nx = el.querySelector('.nx'); if (nx) nx.onclick = () => el.__d.sel(el.__d.nx.i);
   }
   W.addEventListener('resize', () => { const e = D.querySelector('.hs'); if (e && e.__d) requestAnimationFrame(() => draw(e, e.__d)); });
-  W.HLHero = { draw, has: (id) => !!H[id] };
+  W.HLHero = { draw, has: (id) => !!H[id], /* 맵의 작은 친구(signs.js) */ ar: (id, v) => arOf(H[id], v), mini: (b, id, v, w) => fig(b, H[id], v, w) };
 })();
