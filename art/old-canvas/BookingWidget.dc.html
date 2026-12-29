@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>무료 상담 예약</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+@font-face{font-family:'Yoolmi Hand';src:url('/_blob/aa33ddfb07e3a1c65ef9f7e07d568a29') format('woff');font-display:swap;size-adjust:110%}
+body{margin:0}
+/* BookingWidget: 공개 랜딩(Main · DetailKoH · Story*)에도 들어가므로 모든 클래스에 bw- 접두어를 쓴다 */
+.bw{container-type:inline-size;width:100%;box-sizing:border-box;background:#FFFFFF;color:#3F3129;font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:16px;line-height:1.6;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:32px;word-break:keep-all;overflow-wrap:break-word}
+.bw *{box-sizing:border-box}
+.bw-h{margin:0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:700;font-size:24px;line-height:1.35;color:#3F3129}
+.bw-h .bw-n{color:#82601C;margin-right:6px}
+.bw-sec{display:flex;flex-direction:column;gap:12px}
+.bw-sep{border-top:1px solid #EFE6D8;padding-top:24px}
+.bw-note{margin:0;font-size:14px;line-height:1.6;color:#6B5D52}
+.bw-note b{color:#3F3129;font-weight:700}
+.bw-cm{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}
+@container (min-width:720px){.bw-cm{grid-template-columns:repeat(4,1fr)}}
+.bw-cm li{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden}
+.bw-cm-n{position:absolute;top:10px;left:14px;font-size:13px;font-weight:700;color:#8A766B}
+.bw-cm-art{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:28px 10px 4px;min-height:96px}
+.bw-cm-cap{margin:0;padding:4px 12px 14px;font-size:14px;line-height:1.5;text-align:center;color:#3F3129}
+@media (max-width:480px){.bw-cm-cap{font-size:14px;padding:4px 8px 12px}}
+.bw-lbl{font-size:14px;color:#6B5D52}
+.bw-in{min-height:52px;width:100%;max-width:520px;padding:0 14px;border:1px solid #EFE6D8;border-radius:14px;background:#FFFFFF;font:inherit;font-size:16px;color:#3F3129}
+.bw-in:focus{outline:2px solid #3F3129;outline-offset:1px}
+.bw-diff{margin:0;font-size:14px;line-height:1.6;color:#6B5D52}
+.bw-pick{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.bw-pick>section{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.bw-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.bw-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.bw-day,.bw-slot{min-height:64px;padding:6px;border:1px solid #EFE6D8;border-radius:14px;background:#FFFFFF;color:#3F3129;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.bw-slot{min-height:52px}
+.bw-day:hover,.bw-slot:hover{border-color:#C9A85A}
+.bw-day[aria-pressed="true"],.bw-slot[aria-pressed="true"]{background:#3F3129;border-color:#3F3129;color:#FFFFFF}
+.bw-day:focus-visible,.bw-slot:focus-visible,.bw-btn:focus-visible,.bw-link:focus-visible{outline:2px solid #3F3129;outline-offset:2px}
+.bw-day small{font-size:12px;line-height:1.3;opacity:.8}
+.bw-day span,.bw-slot span{font-size:18px;font-weight:700;line-height:1.3}
+.bw-gt{font-size:14px;font-weight:700;color:#3F3129}
+.bw-gt small{font-weight:400;color:#8A766B;margin-left:6px;font-size:13px}
+.bw-empty{margin:0;padding:24px 16px;border-radius:14px;background:#FBF9F5;text-align:center;font-size:14px;color:#6B5D52}
+.bw-big{font-size:20px;font-weight:700;line-height:1.4;color:#3F3129}
+.bw-msg{padding:14px 16px;border:1px solid #EFE6D8;border-radius:14px;background:#FBF9F5;font-size:14px;line-height:1.7}
+.bw-acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.bw-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:#3F3129;color:#FFFFFF;font:700 16px/1 'Noto Sans KR',sans-serif;text-decoration:none;cursor:pointer}
+.bw-off{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 28px;border-radius:999px;background:#F3ECE2;color:#6B5D52;font-size:15px;font-weight:700;line-height:1.3;text-align:center}
+.bw-off small{font-size:12px;font-weight:400}
+.bw-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#3F3129;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.bw-link-off{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:#8A766B}
+.bw-agree{display:flex;flex-direction:column;gap:14px;padding:18px 0 4px;border-top:1px dashed #E6DED3;max-width:560px}
+.bw-ck{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:#3F3129;cursor:pointer}
+.bw-ck input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#3F3129;cursor:pointer}
+.bw-ckt{display:block;min-width:0}
+.bw-ck a{color:#3F3129;text-decoration:underline;text-underline-offset:3px}
+.bw-ck small{display:block;font-size:13px;line-height:1.5;color:#8A766B;margin-top:2px}
+.bw-tag{font-size:13px;font-weight:700;color:#B5544B;margin-right:8px}
+.bw-tag.bw-opt{color:#6B8F5E}
+.bw-g{width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div lang="{{lang}}" class="bw">
+
+<section class="bw-sec" aria-labelledby="bw-ct">
+<h2 id="bw-ct" class="bw-h">{{t.cTitle}}</h2>
+<ol class="bw-cm"><li style="background: #F9DCE4"><span class="bw-cm-n">1</span><div class="bw-cm-art"><img src="/_blob/6055b20252c2d5de3887d4d78607277c" alt="" style="height: 80px; width: auto; max-width: 100%; min-width: 0; object-fit: contain"></div><p class="bw-cm-cap">{{t.c1}}</p></li><li style="background: #F3ECE2"><span class="bw-cm-n">2</span><div class="bw-cm-art"><img src="/_blob/68c78f54b8ee0b76b732351a94ccb285" alt="" style="height: 84px; width: auto; max-width: 100%; min-width: 0; object-fit: contain"></div><p class="bw-cm-cap">{{t.c2}}</p></li><li style="background: #E3EFD9"><span class="bw-cm-n">3</span><div class="bw-cm-art"><img src="/_blob/40d83a295a1c66f325cee14a57d94379" alt="" style="height: 44px; width: auto; max-width: 31%; min-width: 0; object-fit: contain"><img src="/_blob/a48d9b09b7f38e96b8dd49434d0b16f5" alt="" style="height: 46px; width: auto; max-width: 31%; min-width: 0; object-fit: contain"><img src="/_blob/4ae2f3e8fe168f210267c56143163929" alt="" style="height: 52px; width: auto; max-width: 31%; min-width: 0; object-fit: contain"></div><p class="bw-cm-cap">{{t.c3}}</p></li><li style="background: #FBE7A6"><span class="bw-cm-n">4</span><div class="bw-cm-art"><img src="/_blob/2824b488d829cd442da15d094c3c47e8" alt="" style="height: 80px; width: auto; max-width: 100%; min-width: 0; object-fit: contain"></div><p class="bw-cm-cap">{{t.c4}}</p></li></ol>
+<p class="bw-note"><b>{{t.hoursLbl}}</b> {{t.hours}}</p>
+<sc-if value="{{hasLocalHours}}" hint-placeholder-val="{{ false }}"><p class="bw-note"><b>{{localHoursLbl}}</b> {{localHours}}</p></sc-if>
+</section>
+
+<sc-if value="{{needPick}}" hint-placeholder-val="{{ true }}"><section class="bw-sec bw-sep" aria-labelledby="bw-s0">
+<h3 id="bw-s0" class="bw-h"><span class="bw-n">1</span>{{t.s0}}</h3>
+<label for="bw-country" class="bw-lbl">{{t.countryLbl}}</label>
+<select id="bw-country" class="bw-in" onChange="{{onCountry}}">
+<option value="" selected="{{noCountry}}">{{t.choose}}</option>
+<sc-for list="{{countries}}" as="k" hint-placeholder-count="5"><option value="{{k.id}}" selected="{{k.sel}}">{{k.label}}</option></sc-for>
+</select>
+<sc-if value="{{detected}}" hint-placeholder-val="{{ false }}"><p class="bw-note">{{t.detected}}</p></sc-if>
+<sc-if value="{{noCountry}}" hint-placeholder-val="{{ true }}"><p class="bw-note">{{t.needCountry}}</p></sc-if>
+<sc-if value="{{showDiff}}" hint-placeholder-val="{{ false }}"><p class="bw-diff">{{diffText}}</p></sc-if>
+</section></sc-if>
+
+<sc-if value="{{hasCountry}}" hint-placeholder-val="{{ false }}">
+<div class="bw-pick bw-sep">
+<section aria-labelledby="bw-s1">
+<h3 id="bw-s1" class="bw-h"><span class="bw-n">{{n1}}</span>{{t.s1}}</h3>
+<div class="bw-days">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="12"><button type="button" class="bw-day" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" aria-label="{{c.aria}}"><small>{{c.wd}}</small><span>{{c.label}}</span></button></sc-for>
+</div>
+<p class="bw-note">{{availText}}</p>
+</section>
+
+<section aria-labelledby="bw-s2">
+<h3 id="bw-s2" class="bw-h"><span class="bw-n">{{n2}}</span>{{t.s2}}</h3>
+<sc-if value="{{noDay}}" hint-placeholder-val="{{ true }}"><p class="bw-empty">{{t.pickDay}}</p></sc-if>
+<sc-if value="{{hasDay}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="bw-big">{{dayTitle}}</span>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="bw-gt">{{g.title}}<small>{{g.kst}}</small></span>
+<div class="bw-slots">
+<sc-for list="{{g.slots}}" as="s" hint-placeholder-count="3"><button type="button" class="bw-slot" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" aria-label="{{s.aria}}"><span>{{s.big}}</span></button></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSlot}}" hint-placeholder-val="{{ false }}">
+<section class="bw-sec bw-sep" aria-labelledby="bw-s3">
+<h3 id="bw-s3" class="bw-h"><span class="bw-n">{{n3}}</span>{{t.s3}}</h3>
+<span class="bw-big">{{localSummary}}</span>
+<span class="bw-note">{{kstSummary}}</span>
+<div class="bw-agree">
+<sc-if value="{{agreeAsk}}" hint-placeholder-val="{{ true }}"><label class="bw-ck"><input type="checkbox" checked="{{agreeOn}}" onChange="{{togAgree}}"><span class="bw-ckt"><b class="bw-tag">{{t.req}}</b>{{t.agreeHead}}<a href="{{termsHref}}" target="_blank" rel="noopener">{{t.terms}}</a>{{t.and}}<a href="{{privHref}}" target="_blank" rel="noopener">{{t.priv}}</a>{{t.agreeTail}}</span></label></sc-if>
+<label class="bw-ck"><input type="checkbox" checked="{{mktOn}}" onChange="{{togMkt}}"><span class="bw-ckt"><b class="bw-tag bw-opt">{{t.opt}}</b>{{t.mkt}}<small>{{t.mktSub}}</small></span></label>
+</div>
+<div class="bw-acts">
+<sc-if value="{{agreeOn}}" hint-placeholder-val="{{ false }}"><a href="{{goHref}}" onClick="{{saveConsent}}" class="bw-btn"><sc-if value="{{showG}}" hint-placeholder-val="{{ true }}"><span class="bw-g" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg></span></sc-if>{{goLabel}}</a></sc-if>
+<sc-if value="{{agreeOff}}" hint-placeholder-val="{{ true }}"><span class="bw-off" aria-disabled="true">{{goLabel}}<small>{{t.needAgree}}</small></span></sc-if>
+</div>
+<p class="bw-note">{{t.after}}</p>
+</section>
+</sc-if>
+
+<p class="bw-note bw-sep">{{t.contact}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ko","es"],"default":"ko"},"inapp":{"editor":"boolean","default":false},"$preview":{"width":1000,"height":900}}'>
+class Component extends DCLogic {
+// 연락처 설정: wa = 왓츠앱 번호(국가번호 포함, 숫자만, 예: 821012345678), dm = DM 링크(예: https://ig.me/m/아이디)
+links() { return { wa: '', dm: '' }; }
+countries() {
+return [
+{ id: 'AR', label: 'Argentina', tz: 'America/Argentina/Buenos_Aires' }, { id: 'BO', label: 'Bolivia', tz: 'America/La_Paz' }, { id: 'BR', label: 'Brasil (hora de Brasilia)', tz: 'America/Sao_Paulo' },
+{ id: 'CL', label: 'Chile', tz: 'America/Santiago' }, { id: 'CO', label: 'Colombia', tz: 'America/Bogota' }, { id: 'CR', label: 'Costa Rica', tz: 'America/Costa_Rica' },
+{ id: 'CU', label: 'Cuba', tz: 'America/Havana' }, { id: 'EC', label: 'Ecuador', tz: 'America/Guayaquil' }, { id: 'SV', label: 'El Salvador', tz: 'America/El_Salvador' },
+{ id: 'ES', label: 'España (península)', tz: 'Europe/Madrid' }, { id: 'US', label: 'Estados Unidos (hora del Este)', tz: 'America/New_York' }, { id: 'GT', label: 'Guatemala', tz: 'America/Guatemala' },
+{ id: 'HN', label: 'Honduras', tz: 'America/Tegucigalpa' }, { id: 'MX', label: 'México', tz: 'America/Mexico_City' }, { id: 'NI', label: 'Nicaragua', tz: 'America/Managua' },
+{ id: 'PA', label: 'Panamá', tz: 'America/Panama' }, { id: 'PY', label: 'Paraguay', tz: 'America/Asuncion' }, { id: 'PE', label: 'Perú', tz: 'America/Lima' },
+{ id: 'PR', label: 'Puerto Rico', tz: 'America/Puerto_Rico' }, { id: 'DO', label: 'República Dominicana', tz: 'America/Santo_Domingo' }, { id: 'UY', label: 'Uruguay', tz: 'America/Montevideo' },
+{ id: 'VE', label: 'Venezuela', tz: 'America/Caracas' }
+];
+}
+detect() {
+if (this._det !== undefined) return this._det;
+let tz = '';
+try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+const C = this.countries();
+let c = C.find((x) => x.tz === tz);
+if (!c) {
+const pre = [['America/Argentina/', 'AR'], ['America/Buenos_Aires', 'AR'], ['America/Cordoba', 'AR'], ['America/Catamarca', 'AR'], ['America/Mendoza', 'AR'], ['America/Jujuy', 'AR'], ['America/Indiana/', 'US'], ['America/Kentucky/', 'US'], ['America/Boise', 'US'], ['America/Anchorage', 'US'], ['Pacific/Honolulu', 'US'], ['America/Monterrey', 'MX'], ['America/Merida', 'MX'], ['America/Cancun', 'MX'], ['America/Chihuahua', 'MX'], ['America/Mazatlan', 'MX'], ['America/Tijuana', 'MX'], ['America/Hermosillo', 'MX'], ['America/Bahia', 'BR'], ['America/Fortaleza', 'BR'], ['America/Recife', 'BR'], ['America/Manaus', 'BR'], ['America/Belem', 'BR'], ['America/Chicago', 'US'], ['America/Denver', 'US'], ['America/Los_Angeles', 'US'], ['America/Phoenix', 'US'], ['America/Detroit', 'US'], ['America/Puerto_Rico', 'PR'], ['Atlantic/Canary', 'ES'], ['America/Punta_Arenas', 'CL']];
+const m = pre.find((p) => tz.indexOf(p[0]) === 0);
+if (m) c = C.find((x) => x.id === m[1]);
+}
+this._det = c ? { id: c.id, tz: tz } : null;
+return this._det;
+}
+// 상담 받는 요일(0=일 … 6=토)과 시간대(한국 시간, 분 단위). 월~토 10:00–10:30, 22:00–22:30, 한 사람 10분. 바꾸려면 여기만 고치면 돼요.
+cfg() { return { weekdays: [1, 2, 3, 4, 5, 6], windows: [[600, 630], [1320, 1350]], step: 10, daysAhead: 14, maxDays: 12 }; }
+// 한국 날짜 기준 상담일 목록 (내일부터)
+kdays() { if (this._kd) return this._kd; const c = this.cfg(); const k = new Date(Date.now() + 9 * 3600e3); const out = [];
+for (let i = 1; i <= c.daysAhead; i++) { const d = new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + i)); if (c.weekdays.indexOf(d.getUTCDay()) < 0) continue;
+out.push({ key: d.toISOString().slice(0, 10), y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), wd: (d.getUTCDay() + 6) % 7 }); }
+this._kd = out; return out; }
+pad(n) { return (n < 10 ? '0' : '') + n; }
+kUtc(D, min) { return Date.UTC(D.y, D.m, D.d, Math.floor(min / 60) - 9, min % 60); }
+// 한 순간(UTC ms)을 학생 시간대의 날짜·시각으로
+lp(tz, ms) {
+try {
+const ps = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms));
+const g = (t) => Number(ps.find((x) => x.type === t).value);
+const y = g('year'), mo = g('month') - 1, d = g('day'), h = g('hour') % 24, mi = g('minute');
+return { y: y, m: mo, d: d, h: h, mi: mi, wd: (new Date(Date.UTC(y, mo, d)).getUTCDay() + 6) % 7, key: y + '-' + this.pad(mo + 1) + '-' + this.pad(d), time: this.pad(h) + ':' + this.pad(mi) };
+} catch (e) { return null; }
+}
+offsetMin(tz, dt) {
+try {
+const ps = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(dt);
+const g = (t) => Number(ps.find((x) => x.type === t).value);
+return Math.round((Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute'), g('second')) - dt.getTime()) / 60000);
+} catch (e) { return 0; }
+}
+renderVals() {
+const S = Object.assign({ day: null, slot: null, copied: false }, this.state || {});
+const ko = (this.props.lang ?? 'ko') !== 'es';
+const cf = this.cfg(); const KD = this.kdays(); const C = this.countries(); const det = this.detect();
+const pc = (this.props && this.props.country) || ''; const pcN = !!pc;
+const cid = pc || (S.country !== undefined ? S.country : (det ? det.id : ''));
+const country = C.find((c) => c.id === cid);
+const tz = country ? ((det && det.id === cid) ? det.tz : country.tz) : null;
+const nm = country ? country.label.replace(/ \(.*\)/, '') : '';
+const t = ko
+? { cTitle: '10분 상담에서 이런 걸 해요', c1: '반갑게 인사하고, 배우고 싶은 이유를 들어요', c2: '가볍게 말해 보며 지금 레벨을 확인해요', c3: '씨앗 · 새싹 · 꽃잎 중 맞는 레벨을 골라요', c4: '수업 · 앱 · 수강료, 궁금한 건 다 물어봐요',
+ hoursLbl: '상담 시간', hours: '월~토, 한국 시간 10:00–10:30 · 22:00–22:30. 한 사람 10분, 구글 미트로 만나요.', contact: '그 밖의 질문은 WhatsApp +82 10-2327-5003 · 이메일 coreanayoolmi@gmail.com로 보내 주세요.',
+ s0: '나라', s1: '날짜', s2: '시간', s3: '확인하고 예약하기', countryLbl: '참여하는 나라', choose: '나라를 골라 주세요…', pickDay: '먼저 날짜를 골라 주세요.', P: ['새벽', '오전', '오후', '저녁'], korea: '한국',
+ needCountry: '나라를 고르면 예약할 수 있는 날짜가 내 시간으로 나와요.', detected: '기기 시간대에 맞춰 골라 두었어요. 다르면 바꿔 주세요.', prev: '한국보다 하루 전', next: '한국보다 하루 뒤',
+ sendVia: '아래 버튼으로 이 메시지를 보내 주세요. 율미가 시간을 확정하면 구글 미트 링크를 보내 드려요.', wa: '왓츠앱으로 보내기', waSoon: '[왓츠앱 연결 예정]', dmBtn: 'DM으로 보내기', dmSoon: '[DM 주소 연결 예정]', dmHint: 'DM을 누르면 메시지가 자동으로 복사돼요. 대화창에 붙여 넣어 보내 주세요.', copy: '메시지 복사', copied: '복사했어요!', req: '[필수]', agreeHead: '', opt: '[선택]', terms: '이용약관', and: '과 ', priv: '개인정보 처리방침', agreeTail: '에 동의해요', mkt: '새 수업 · 할인 소식을 이메일로 받을게요', mktSub: '한 달에 [2번] 정도 보내요. 메일 아래 수신 거부로 언제든 끌 수 있어요.', needAgree: '필수 항목에 동의해 주세요', goG: '구글로 로그인하고 예약하기', goIn: '예약하기', after: '예약하면 율미가 시간을 확정하고, 구글 미트 링크를 메일로 보내 드려요. 상담 하루 전까지 바꾸거나 취소할 수 있어요.', avail: '날짜와 시간은 모두 내 나라 시간이에요.' }
+: { cTitle: 'En la asesoría de 10 minutos:', c1: 'Nos saludamos y me cuentas por qué quieres aprender', c2: 'Hablamos un poco para ver tu nivel', c3: 'Elegimos tu nivel: Semilla, Brote o Pétalo', c4: 'Clases, app y precio: pregúntame todo',
+ hoursLbl: 'Horario:', hours: 'lun a sáb, 10:00–10:30 y 22:00–22:30 (hora de Corea). Cada asesoría dura 10 minutos, por Google Meet.', contact: 'Para otras dudas, escríbenos por WhatsApp +82 10-2327-5003 o email coreanayoolmi@gmail.com.',
+ s0: 'País', s1: 'Día', s2: 'Hora', s3: 'Revisa y reserva', countryLbl: 'País desde el que participas', choose: 'Elige tu país…', pickDay: 'Elige primero un día.', P: ['Madrugada', 'Mañana', 'Tarde', 'Noche'], korea: 'Corea',
+ needCountry: 'Elige tu país para ver los días disponibles en tu hora.', detected: 'Lo elegimos según la zona horaria de tu dispositivo. Cámbialo si no es correcto.', prev: 'un día antes que en Corea', next: 'un día después que en Corea',
+ sendVia: 'Envía este mensaje con el botón de abajo. Cuando Yoolmi confirme la hora, te mandamos el enlace de Google Meet.', wa: 'Enviar por WhatsApp', waSoon: '[WhatsApp: enlace pendiente]', dmBtn: 'Enviar por DM', dmSoon: '[DM: enlace pendiente]', dmHint: 'Al tocar DM, el mensaje se copia solo. Pégalo en el chat y envíalo.', copy: 'Copiar mensaje', copied: '¡Copiado!', req: '[Obligatorio]', agreeHead: 'Acepto los ', opt: '[Opcional]', terms: 'Términos de uso', and: ' y la ', priv: 'Política de privacidad', agreeTail: '', mkt: 'Quiero recibir por email novedades de clases y descuentos', mktSub: 'Te escribimos unas [2] veces al mes. Puedes darte de baja cuando quieras desde el email.', needAgree: 'Acepta los puntos obligatorios', goG: 'Reservar con Google', goIn: 'Reservar', after: 'Cuando reserves, Yoolmi confirmará la hora y te enviará el enlace de Google Meet por email. Puedes cambiarla o cancelarla hasta un día antes.', avail: 'Los días y las horas están en la hora de tu país.' };
+const DN = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const DS = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+const DK = ['월', '화', '수', '목', '금', '토', '일'];
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fullK = (D) => (D.m + 1) + '월 ' + D.d + '일 (' + DK[D.wd] + ')';
+const fullE = (D) => DN[D.wd] + ' ' + D.d + ' de ' + MES[D.m];
+const full = (D) => ko ? fullK(D) : fullE(D);
+const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+const kt = (min) => this.pad(Math.floor(min / 60)) + ':' + this.pad(min % 60);
+// 모든 상담 칸을 학생 시간대의 날짜로 묶는다 (날짜 칸도 학생 날짜)
+const LD = []; const ldMap = {};
+if (tz) {
+KD.forEach((D) => { cf.windows.forEach((w, wi) => { for (let m = w[0]; m < w[1]; m += cf.step) { const ms = this.kUtc(D, m); const p = this.lp(tz, ms); if (!p) continue;
+if (!ldMap[p.key]) { if (LD.length >= cf.maxDays) continue; ldMap[p.key] = { key: p.key, y: p.y, m: p.m, d: p.d, wd: p.wd, slots: [] }; LD.push(ldMap[p.key]); }
+ldMap[p.key].slots.push({ id: String(ms), ms: ms, kd: D, km: m, wi: wi, p: p }); } }); });
+}
+const cur = LD.find((d) => d.key === S.day) || null;
+const cells = LD.map((D) => { const sel = !!cur && cur.key === D.key; return { wd: ko ? DK[D.wd] : DS[D.wd], label: ko ? (D.m + 1) + '/' + D.d : D.d + ' ' + MS[D.m], aria: full(D), pressed: sel ? 'true' : 'false', pick: () => this.setState({ day: D.key, slot: null, copied: false }) }; });
+let groups = [];
+if (cur) {
+const gm = {}; const order = [];
+cur.slots.forEach((s) => { const gk = s.kd.key + '|' + s.wi; const per = s.p.h < 6 ? 0 : (s.p.h < 12 ? 1 : (s.p.h < 19 ? 2 : 3));
+if (!gm[gk]) { const w = cf.windows[s.wi]; gm[gk] = { title: t.P[per] + ' · ' + s.p.time + '–', kst: ko ? '한국 ' + kt(w[0]) + '–' + kt(w[1]) : 'Corea ' + kt(w[0]) + '–' + kt(w[1]), slots: [], last: s }; order.push(gk); }
+const sel = S.slot === s.id; gm[gk].last = s;
+gm[gk].slots.push({ big: s.p.time, aria: s.p.time + ' (' + t.korea + ' ' + kt(s.km) + ')', pressed: sel ? 'true' : 'false', pick: () => this.setState({ slot: s.id, copied: false }) }); });
+groups = order.map((k) => { const g = gm[k]; const e = this.lp(tz, g.last.ms + cf.step * 60000); g.title += e ? e.time : ''; return g; });
+}
+const dayTitle = cur ? cap(full(cur)) + ' · ' + nm : '';
+// 상담 시간을 내 시간으로도 (첫 상담일 기준)
+let localHours = '';
+if (tz && KD.length) { const D = KD[0]; const parts = cf.windows.map((w) => { const a = this.lp(tz, this.kUtc(D, w[0])); const b = this.lp(tz, this.kUtc(D, w[1])); if (!a || !b) return ''; const dd = Date.UTC(a.y, a.m, a.d) - Date.UTC(D.y, D.m, D.d); return a.time + '–' + b.time + (dd < 0 ? ' (' + t.prev + ')' : (dd > 0 ? ' (' + t.next + ')' : '')); }).filter(Boolean);
+localHours = ko ? parts.join(' · ') : parts.join(' y '); }
+let diffText = '';
+if (tz && KD.length) { const off = this.offsetMin(tz, new Date(this.kUtc(KD[0], 720))); const h = (540 - off) / 60;
+diffText = ko ? '한국이 ' + nm + '보다 ' + Math.abs(h) + '시간 ' + (h >= 0 ? '빨라요.' : '늦어요.') : 'Corea va ' + Math.abs(h) + ' h ' + (h >= 0 ? 'por delante de ' : 'por detrás de ') + nm + '.'; }
+let kstSummary = '', localSummary = '', message = '';
+const sl = cur ? cur.slots.find((s) => s.id === S.slot) : null;
+if (sl) {
+const k = kt(sl.km); const e = this.lp(tz, sl.ms + cf.step * 60000); const L = sl.p;
+localSummary = cap(full(L)) + ', ' + L.time + (e ? '–' + e.time : '') + ' · ' + nm;
+kstSummary = ko ? '한국 시간: ' + fullK(sl.kd) + ' ' + k : 'En Corea: ' + fullE(sl.kd) + ', ' + k;
+message = 'Hola, quiero reservar la asesoría gratis de coreano. Propongo: ' + fullE(sl.kd) + ', ' + k + ' (hora de Corea). En mi país (' + nm + ') es el ' + fullE(L) + ' a las ' + L.time + '.';
+}
+const Lk = this.links();
+const inapp = !!(this.props && this.props.inapp); const preAg = !!(this.props && (this.props.agreed === true || this.props.agreed === 'true')); const agree = preAg || !!S.agree; const mkt = !!S.mkt;
+return {
+agreeOn: agree, agreeOff: !agree, agreeAsk: !preAg, mktOn: mkt, showG: !inapp,
+togAgree: (e) => this.setState({ agree: !!(e && e.target && e.target.checked) }), togMkt: (e) => this.setState({ mkt: !!(e && e.target && e.target.checked) }),
+goLabel: inapp ? t.goIn : t.goG, goHref: (this.props && this.props.next) || 'HomeBooked.dc.html',
+saveConsent: () => { try { window.localStorage.setItem('yoolmi-consent', JSON.stringify({ terms: true, marketingEmail: mkt, at: new Date().toISOString(), slot: sl ? sl.id : '' })); } catch (e) {} },
+lang: ko ? 'ko' : 'es', termsHref: ko ? 'Terms.dc.html' : 'Terms.dc.html#es', privHref: ko ? 'Privacy.dc.html' : 'Privacy.dc.html#es', t: t, cells: cells, availText: t.avail,
+hasLocalHours: !!localHours, localHours: localHours, localHoursLbl: ko ? '내 시간(' + nm + ')' : 'En tu hora (' + nm + '):',
+countries: C.map((c) => ({ id: c.id, label: c.label, sel: c.id === cid })), noCountry: !cid, hasCountry: !!tz,
+detected: !!(det && det.id === cid && S.country === undefined && !pcN),
+needPick: !pcN, onCountry: (e) => this.setState({ country: e.target.value, day: null, slot: null, copied: false }),
+n1: pcN ? '1' : '2', n2: pcN ? '2' : '3', n3: pcN ? '3' : '4',
+hasDay: !!cur, noDay: !cur, dayTitle: dayTitle, groups: groups,
+showDiff: !!tz, diffText: diffText,
+hasSlot: !!message, kstSummary: kstSummary, localSummary: localSummary, message: message,
+copyLabel: S.copied ? t.copied : t.copy,
+waReady: !!Lk.wa, waMissing: !Lk.wa, waHref: Lk.wa ? 'https://wa.me/' + Lk.wa + '?text=' + encodeURIComponent(message) : '',
+dmReady: !!Lk.dm, dmMissing: !Lk.dm, dmHref: Lk.dm,
+copyQuiet: () => { try { navigator.clipboard.writeText(message).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },
+copy: () => { try { navigator.clipboard.writeText(message).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} }
+};
+}
+}
+</script>
+</body>
+</html>

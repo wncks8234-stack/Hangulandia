@@ -5,9 +5,9 @@
 set -euo pipefail
 [ -n "${1:-}" ] || { echo '바뀐 점 한 줄을 적어 주세요'; exit 1; }
 top=$(git rev-parse --show-toplevel); cd "$top"
-git fetch -q origin dev site-live
+git fetch -q origin +refs/heads/dev:refs/remotes/origin/dev +refs/heads/site-live:refs/remotes/origin/site-live
 [ -z "$(git status --porcelain -- site src/rain src/shared cf/site)" ] || { echo '아직 커밋 안 한 것이 있어요'; exit 1; }
-[ -z "$(git diff --name-only HEAD origin/dev -- site src/rain src/shared cf/site 2>/dev/null || git diff --name-only HEAD FETCH_HEAD -- site)" ] || { echo 'dev 최신이 아니에요. 먼저 합치기'; exit 1; }
+[ -z "$(git diff --name-only HEAD origin/dev -- site src/rain src/shared cf/site)" ] || { echo 'dev 최신이 아니에요. 먼저 합치기'; exit 1; }
 sha=$(git rev-parse --short HEAD); w=$(mktemp -d); trap 'git worktree remove --force "$w/t" 2>/dev/null || true; rm -rf "$w"' EXIT
 python3 site/build_site.py "$w/public"
 git worktree add -q --detach "$w/t" origin/site-live

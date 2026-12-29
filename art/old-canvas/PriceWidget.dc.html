@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수강료 · 나라별 화폐</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+@font-face{font-family:'Yoolmi Hand';src:url('/_blob/aa33ddfb07e3a1c65ef9f7e07d568a29') format('woff');font-display:swap;size-adjust:110%}
+
+body{margin:0}
+.pw-in:focus{outline:2px solid #3F3129;outline-offset:1px}
+</style>
+</helmet>
+<div lang="{{lang}}" style="width: 100%; box-sizing: border-box; background: #FFFFFF; color: #3F3129; font-family: 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif; font-weight: 400; padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 24px">
+
+<p style="margin: 0; align-self: flex-start; font-size: 15px; line-height: 1.5"><b style="padding: 4px 12px; border-radius: 999px; background: #F4D36B">{{t.promo}}</b><br><span style="display: inline-block; margin-top: 6px; font-size: 14px; color: #6B5D52">{{t.regular}}</span></p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px">
+<sc-if value="{{needPick}}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 280px; max-width: 420px; display: flex; flex-direction: column; gap: 6px">
+<label for="pw-country" style="font-size: 14px; font-weight: 500">{{t.countryLbl}}</label>
+<select id="pw-country" class="pw-in" onChange="{{onCountry}}" style="min-height: 52px; box-sizing: border-box; padding: 0 12px; border: 1px solid #3F3129; background: #FFFFFF; font: inherit; font-size: 16px; color: #3F3129">
+<option value="" selected="{{noCountry}}">{{t.choose}}</option>
+<sc-for list="{{countries}}" as="k" hint-placeholder-count="5"><option value="{{k.id}}" selected="{{k.sel}}">{{k.label}}</option></sc-for>
+</select>
+</div></sc-if>
+<p style="flex: 1 1 260px; margin: 0; font-size: 13px; line-height: 1.6; color: #6B5D52">{{hint}}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<article style="border: 1px solid #D9CFC4; border-top: 5px solid {{p.color}}; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px"><img src="{{p.img}}" alt="" style="width: 36px; height: 36px; object-fit: contain"><h3 style="margin: 0; font-family: 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif; font-weight: 700; font-size: 24px">{{p.name}}</h3></div>
+<span style="font-size: 14px; color: #6B5D52">{{p.plan}}</span>
+<span style="font-size: 14px; color: #3F3129; font-weight: 500">{{p.app}}</span>
+<strong style="font-family: 'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; margin-top: 6px">{{p.main}}</strong>
+<span style="font-size: 14px; color: #6B5D52">{{p.sub}}</span>
+</article>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<sc-if value="{{showEnroll}}" hint-placeholder-val="{{ true }}"><a href="Clase.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #3F3129; color: #FBF9F5; font-size: 15px; font-weight: 500; text-decoration: none">{{t.enroll}}</a></sc-if>
+<span style="font-size: 13px; line-height: 1.6; color: #6B5D52">{{t.pay}}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ko","es"],"default":"ko"},"showEnroll":{"editor":"boolean","default":true},"$preview":{"width":1000,"height":520}}'>
+class Component extends DCLogic {
+// 오픈 기념 가격 끝나는 날. 연장하면 여기만 고쳐요 (예: '2월 28일' / '28 de febrero').
+promo() { return { ko: '1월 31일', es: '31 de enero' }; }
+// 가격(세금 포함 달러, 2026-12-23 율미: 학생 나라 돈 · 그 나라 세금 방식). krw는 현지 금액 참고 계산용(usd ÷ 0.000712). mxn은 Paddle 멕시코 가격과 같은 고정값. 정가: 씨앗 15 · 새싹 35 · 꽃잎 35
+plans() { return [
+{ id: 'seed', ko: '씨앗', es: 'Semilla', krw: 14031, mxn: 199, usd: 9.99, planKo: '녹화 강의 4개 · PDF 교재', appKo: '50일 이용 · 앱 포함', appEs: '50 días de acceso · app incluida', planEs: '4 clases grabadas · material PDF', color: '#FADB7A', img: '/_blob/fe359674bcf6fe51b44fd09e637eb8a9' },
+{ id: 'sprout', ko: '새싹', es: 'Brote', krw: 46334, mxn: 649, usd: 32.99, planKo: '녹화 강의 8개 · PDF 교재', appKo: '100일 이용 · 앱 포함', appEs: '100 días de acceso · app incluida', planEs: '8 clases grabadas · material PDF', color: '#A3D7AB', img: '/_blob/68f3741e9676c50bd3227d01cade3a1c' },
+{ id: 'petal', ko: '꽃잎', es: 'Pétalo', krw: 46334, mxn: 649, usd: 32.99, planKo: '녹화 강의 8개 · PDF 교재', appKo: '100일 이용 · 앱 포함', appEs: '100 días de acceso · app incluida', planEs: '8 clases grabadas · material PDF', color: '#F5B3C5', img: '/_blob/99a4008ba523d8e2b7ce901195d69ddb' }
+]; }
+// 임시 참고 환율: 1원이 현지 화폐로 얼마인지. 실제 결제 금액은 Paddle 결제 화면에서 정해져요. 연동 전까지 주기적으로 고쳐 주세요.
+rates() { return { ARS: 1.064, BOB: 0.0050, BRL: 0.0037, CLP: 0.658, COP: 2.17, CRC: 0.36, USD: 0.000712, EUR: 0.00061, GTQ: 0.0055, HNL: 0.0185, MXN: 0.0121, NIO: 0.026, PYG: 5.2, PEN: 0.0025, DOP: 0.044, UYU: 0.0285 }; }
+ratesDate() { return '2026-11'; }
+countries() { return [
+['AR', 'Argentina', 'ARS'], ['BO', 'Bolivia', 'BOB'], ['BR', 'Brasil', 'BRL'], ['CL', 'Chile', 'CLP'], ['CO', 'Colombia', 'COP'], ['CR', 'Costa Rica', 'CRC'], ['CU', 'Cuba', 'USD'], ['EC', 'Ecuador', 'USD'], ['SV', 'El Salvador', 'USD'], ['ES', 'España', 'EUR'], ['US', 'Estados Unidos', 'USD'], ['GT', 'Guatemala', 'GTQ'], ['HN', 'Honduras', 'HNL'], ['MX', 'México', 'MXN'], ['NI', 'Nicaragua', 'NIO'], ['PA', 'Panamá', 'USD'], ['PY', 'Paraguay', 'PYG'], ['PE', 'Perú', 'PEN'], ['PR', 'Puerto Rico', 'USD'], ['DO', 'República Dominicana', 'DOP'], ['UY', 'Uruguay', 'UYU'], ['VE', 'Venezuela', 'USD'], ['KR', 'Corea del Sur · 한국', 'KRW']
+]; }
+nice(v) { const step = v >= 100000 ? 1000 : v >= 10000 ? 100 : v >= 1000 ? 10 : v >= 100 ? 1 : 0.5; return Math.round(v / step) * step; }
+fmt(v, cur, ko) { try { return new Intl.NumberFormat(ko ? 'ko' : 'es-AR', { maximumFractionDigits: v < 100 ? 1 : 0 }).format(v) + ' ' + cur; } catch (e) { return v + ' ' + cur; } }
+renderVals() {
+const ko = (this.props.lang ?? 'ko') !== 'es';
+const S = this.state || {}; const pc = (this.props && this.props.country) || ''; const cid = pc || S.country || '';
+const C = this.countries(); const c = C.find((x) => x[0] === cid);
+const cur = c ? c[2] : null; const rate = cur && cur !== 'KRW' ? this.rates()[cur] : null;
+const t = ko
+? { promo: '오픈 기념 가격 · ' + this.promo().ko + '까지 · 지금 시작하면 다음 레벨도 이 가격', regular: '오픈 기념 가격이 끝나면 정가: 씨앗 US$15 · 새싹 US$35 · 꽃잎 US$35', countryLbl: '어느 나라에서 결제하나요?', choose: '나라를 골라 주세요…', enroll: '수강 신청하기', pay: '결제는 판매 대행사 Paddle이 안전하게 처리해요. 결제 화면에는 내 나라 돈으로, 그 나라 세금 기준으로 보여요.' }
+: { promo: 'Precio de lanzamiento · hasta el ' + this.promo().es + ' · si empiezas ahora, los siguientes niveles te quedan a este precio', regular: 'Después, precio regular: Semilla US$15 · Brote US$35 · Pétalo US$35', countryLbl: '¿Desde qué país pagas?', choose: 'Elige tu país…', enroll: 'Inscribirme', pay: 'El pago lo procesa de forma segura nuestro revendedor Paddle. En la ventana de pago verás el precio en tu moneda y con los impuestos de tu país.' };
+const hint = !c ? (ko ? '나라를 고르면 내 나라 화폐로 얼마인지 보여 드려요.' : 'Elige tu país y verás el precio en tu moneda.')
+: cur === 'MXN' ? (ko ? '세금 포함 금액이에요. 결제 화면과 같아요.' : 'IVA incluido. Es el mismo monto de la ventana de pago.') : rate ? (ko ? '현지 금액은 참고용 환율(' + this.ratesDate() + ')로 계산한 대략의 값이에요. 실제 결제 금액은 결제 화면에서 확정돼요.' : 'El monto local es aproximado (tipo de cambio de referencia, ' + this.ratesDate() + '). El monto final se confirma al pagar.')
+: (ko ? '미국 달러 기준 금액이에요.' : 'Precio en dólares estadounidenses.');
+const plans = this.plans().map((p) => {
+const fixed = cur === 'MXN'; const local = fixed ? this.fmt(p.mxn, cur, ko) : rate ? this.fmt(this.nice(p.krw * rate), cur, ko) : null;
+return { name: ko ? p.ko : p.es, plan: ko ? p.planKo : p.planEs, app: ko ? p.appKo : p.appEs, color: p.color, img: p.img,
+main: ko ? (local && cur !== 'USD' ? (fixed ? '' : '약 ') + local : 'US$' + p.usd) : (local && cur !== 'USD' ? (fixed ? '' : '≈ ') + local : 'US$' + p.usd),
+sub: ko ? (local && cur !== 'USD' ? 'US$' + p.usd : (c ? '' : '나라를 고르면 현지 금액이 나와요')) : (local && cur !== 'USD' ? 'US$' + p.usd : (c ? '' : 'Elige tu país para ver tu moneda')) };
+});
+return { showEnroll: this.props.showEnroll ?? true, lang: ko ? 'ko' : 'es', t: t, hint: hint, plans: plans, noCountry: !cid,
+countries: C.map((x) => ({ id: x[0], label: x[1] + ' (' + x[2] + ')', sel: x[0] === cid })),
+onCountry: (e) => this.setState({ country: e.target.value }), needPick: !pc };
+}
+}
+</script>
+</body>
+</html>
