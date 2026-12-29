@@ -71,5 +71,5 @@
     };
     R.play(first || 'stand'); blink(); return R;
   }
-  W.HLAct = { make: make, load: load, two: has2, has: (n) => !!ATLAS[n] };
+  W.HLAct = { make: make, load: load, two: has2, has: (n) => !!ATLAS[n], ar: (n) => 1 / ATLAS[n][4] /* 가로 / 세로 */ };
 })();

@@ -21,9 +21,58 @@
     '3-3': { fl: 1, ar: 1.18 }, /* 시든 꽃 → 활짝 */
     '4-1': { img: ['ms-13-5'], ar: 1.533, tx: ['불', '물', 49, 56, .13] }, /* 섞인 이름표가 제자리로 */
     '4-2': { img: ['ms-21-3'], ar: .927, tx: ['모기<br>구이', '고기<br>구이', 48, 58, .15] },
-    '4-3': { img: ['ms-13-6'], ar: 1.302, tx: ['', '한글나라', 50, 60, .125] }
+    '4-3': { img: ['ms-13-6'], ar: 1.302, tx: ['', '한글나라', 50, 60, .125] },
+    /* 새싹 · 꽃잎 (12/29 16:54 사장님 "응 다 바꾸고"). act = [_, 하기 전, 마침] 자세 */
+    's1-1': { img: ['ep-s1-horn'], ar: 1.17, dim: 1 }, /* 메아리 나팔 */
+    's1-2': { img: ['ep-s1-stump-0', 'ep-s1-stump-1'], ar: [1.621, 1.123] }, /* 새순 */
+    's1-3': { act: 'deer', pose: ['you', 'you', 'joy'] }, /* 사슴 */
+    's2-1': { img: ['ep-umb', 'ep-umb-o'], ar: [0.593, 1.091] }, /* 우산을 찾음 */
+    's2-2': { act: 'sq', pose: ['look', 'look', 'joy'] }, /* 다람쥐 */
+    's2-3': { act: 'blue', pose: ['sad', 'sad', 'band'] }, /* 날개에 붕대 */
+    's3-1': { img: ['ep-tower-0', 'ep-tower-1'], ar: [0.848, 0.839] }, /* 시계탑 문 */
+    's3-2': { act: 'owl', pose: ['doze', 'doze', 'joy'] }, /* 멈춘 시계 앞 부엉이 */
+    's3-3': { act: 'owl', pose: ['sleep', 'sleep', 'up'] }, /* 열쇠를 안고 잠든 부엉이 */
+    's4-1': { act: 'blue', pose: ['stand', 'stand', 'joy'] }, /* 파랑새 */
+    's4-2': { img: ['ep-rock-0'], ar: 0.961, dim: 1 }, /* 사계절 바위 */
+    's4-3': { act: 'tos', pose: ['cold', 'cold', 'boot'] }, /* 추운 토순이 → 따뜻한 옷 */
+    's5-1': { act: 'bear', pose: ['back0', 'back0', 'peek'] }, /* 등 돌린 곰 */
+    's5-2': { act: 'bear', pose: ['sad', 'sad', 'sit'] }, /* 같이 앉음 */
+    's5-3': { img: ['ep-band'], ar: 1.208, dim: 1 }, /* 붕대 */
+    's6-1': { img: ['ep-lodge-0', 'ep-lodge-1'], ar: [1.494, 1.505] }, /* 산장 */
+    's6-2': { img: ['ep-cup-w', 'ep-cup'], ar: [1.143, 1.417] }, /* 걸어가는 찻잔 */
+    's6-3': { act: 'neo', pose: ['stand', 'stand', 'bag'] }, /* 너구리 가게 */
+    's7-1': { img: ['ep-slab'], ar: 2.402, dim: 1 }, /* 계단 돌 */
+    's7-2': { act: 'goat', pose: ['apple', 'apple', 'eat'] }, /* 사과 */
+    's7-3': { act: 'goat', pose: ['come', 'come', 'joy'] }, /* 산양 할머니 */
+    's8-1': { act: 'deer', pose: ['shy', 'shy', 'joy'] }, /* 메아리의 주인 */
+    's8-2': { img: ['ep-boulder', 'ep-spring'], ar: [1.138, 1.599] }, /* 바위 → 샘 */
+    's8-3': { act: 'goat', pose: ['up', 'up', 'joy'] }, /* 산꼭대기 */
+    'g1-1': { act: 'flo', pose: ['doze', 'doze', 'joy'] }, /* 꽃집 토순이 */
+    'g1-2': { img: ['ep-pic-0', 'ep-pic-2'], ar: [1.32, 1.326] }, /* 멈춘 그림 */
+    'g1-3': { fl: 1, ar: 1.18 }, /* 꽃 */
+    'g2-1': { img: ['ep-paper'], ar: 0.847, dim: 1 }, /* 편지 */
+    'g2-2': { act: 'maru', pose: ['duck', 'duck', 'joy'] }, /* 바람 */
+    'g2-3': { act: 'flo', pose: ['rub', 'rub', 'joy'] }, /* 하늘이 생각난 꽃집 토순이 */
+    'g3-1': { img: ['ep-boat-0', 'ep-boat-1'], ar: [2.077, 2.557] }, /* 배 */
+    'g3-2': { act: 'ferry', pose: ['sleep', 'sleep', 'joy'] }, /* 사공 할머니 */
+    'g3-3': { act: 'ferry', pose: ['oar', 'oar', 'joy'] }, /* 안개 속 뱃길 */
+    'g4-1': { img: ['ep-slab'], ar: 2.402, dim: 1 }, /* 돌다리 */
+    'g4-2': { act: 'ferry', pose: ['box', 'box', 'joy'] }, /* 도시락 */
+    'g4-3': { act: 'maru', pose: ['think', 'think', 'joy'] }, /* 마루의 대답 */
+    'g5-1': { img: ['ep-rubble', 'ep-wall-0'], ar: [1.612, 1.086] }, /* 무너진 담 */
+    'g5-2': { img: ['ep-wall-0', 'ep-wall-1'], ar: [1.086, 1.083] }, /* 담 너머 목소리 */
+    'g5-3': { act: 'kid', pose: ['stand', 'stand', 'joy'] }, /* 동네 아이 */
+    'g6-1': { act: 'gate', pose: ['hunt', 'hunt', 'key'] }, /* 문지기 할아버지 */
+    'g6-2': { img: ['ep-pic-3'], ar: 1.326, dim: 1 }, /* 그림일기 */
+    'g6-3': { act: 'kid', pose: ['call', 'call', 'joy'] }, /* 같이 가자 */
+    'g7-1': { act: 'maru', pose: ['sad', 'sad', 'joy'] }, /* 마루의 집 */
+    'g7-2': { svg: ['soil', 'sprout'], ar: [2, 1] }, /* 씨앗 → 새싹 */
+    'g7-3': { fl: 1, ar: 1.18 }, /* 궁전 꽃밭 */
+    'g8-1': { act: 'baby', pose: ['cry', 'cry', 'joy'] }, /* 아기 */
+    'g8-2': { act: 'lamp', pose: ['sleep', 'sleep', 'lift'] }, /* 등불지기 */
+    'g8-3': { img: ['ep-env', 'ep-lantern'], ar: [1.446, 1.021] } /* 편지 → 하늘 등불 */
   };
-  const arOf = (h, v) => Array.isArray(h.ar) ? h.ar[v === 2 ? 1 : 0] : h.ar;
+  const arOf = (h, v) => !h.ar ? W.HLAct.ar(h.act) : Array.isArray(h.ar) ? h.ar[v === 2 ? 1 : 0] : h.ar;
   const CSS = `.hs{position:fixed;inset:0;pointer-events:none;z-index:4;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;color:#3F3129}
 .mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .hb.hb{position:absolute!important;display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-width:0!important;min-height:0!important;font:inherit;color:#3F3129!important;text-shadow:none!important;text-decoration:none;text-align:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs *{text-shadow:none!important;color:#3F3129!important}
@@ -37,10 +86,11 @@
 .hs .gh i{position:absolute;left:46%;top:60%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;border:5px solid #FFF6D8;box-sizing:border-box;animation:hsW .6s ease-out .7s both}@keyframes hsW{0%{transform:scale(.55);opacity:0}15%{opacity:.95}100%{transform:scale(1.25);opacity:0}}
 .hs .nw2 .fg{animation:hsP2 .7s cubic-bezier(.3,1.5,.5,1) .3s both}@keyframes hsP2{0%{transform:none}35%{transform:scale(1.12,.94)}65%{transform:scale(.97,1.08)}100%{transform:none}}.hs .hd{animation:hsH .01s linear 1.98s both}@keyframes hsH{from{opacity:0}to{opacity:1}}
 .hs .tx{display:inline-block;margin-top:6px;padding:5px 16px 6px;border-radius:16px;background:rgba(255,251,243,.93)}.hs .tx .lb{margin:0}.hs .sm{display:block;font-size:16px;line-height:1.25;margin-top:1px;word-break:keep-all}
-.mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .hb.hb.wt{display:flex!important;align-items:center;gap:6px;transform:translateX(-50%);width:max-content;text-align:left}.hs .wt .wp{flex:none}.hs .wt .tx{margin:0;flex:none}.hs .wt .sm{white-space:nowrap}
+.mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .hb.hb.wt{display:flex!important;align-items:center;gap:6px;transform:translateX(-50%);width:max-content!important;text-align:left}.hs .wt .wp{flex:none}.hs .wt .tx{margin:0;flex:0 1 auto;min-width:0}.hs .wt .sm{white-space:nowrap}
 .hs .rc{position:absolute;left:0;right:0;top:0;overflow:hidden;-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}.hs .ry{position:absolute;overflow:visible}.hs .ry g{transform-origin:0 0;animation:hsR 26s linear infinite}@keyframes hsR{to{transform:rotate(360deg)}}
 .hs .ry.nw{animation:hsO .8s cubic-bezier(.2,.8,.3,1) 1.65s both}@keyframes hsO{from{transform:scale(.1);opacity:0}to{transform:none;opacity:1}}
-.hs .in{animation:hsI .4s ease 2.25s both}@keyframes hsI{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.hs .in{animation:hsI .4s ease 2.25s both}
+.hs.en .mn .fg{animation:hsP .6s cubic-bezier(.3,1.5,.5,1) 1.15s both}.hs.en .sd .fg{animation:hsP .5s cubic-bezier(.3,1.5,.5,1) 1.45s both}.hs.en .sd~.sd .fg{animation-delay:1.65s}.hs.en .rc{animation:hsH .4s ease 1.5s both}@keyframes hsI{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .hs .lb{display:block;margin-top:5px;font-size:19px;font-weight:700;line-height:1.15;word-break:keep-all}
 .hs .bb{display:inline-block;margin-top:5px;padding:7px 14px;border:1.6px solid #6E4B33;border-radius:16px;background:#FFFBF3;font-size:18px;font-weight:700;line-height:1.2;word-break:keep-all}
 .mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .go.go{padding:0 22px!important;border-radius:999px!important;background:#F4D36B!important;font-size:25px!important;font-weight:700!important;line-height:1.1;white-space:nowrap}
@@ -59,20 +109,23 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
   }
   function fig(b, h, v, w) { /* 상자 안에 주인공 넣기 */
     const f = b.querySelector('.fg'); if (h.fl) { const X = W.HLTrek && W.HLTrek.flower, u = X ? 'data:image/svg+xml,' + encodeURIComponent(X(v === 2, v !== 2).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')) : M('hs-yoolmi'); f.innerHTML = `<span style="display:flex;align-items:flex-end;justify-content:center;height:100%">${[.86, 1, .8].map((k) => `<img src="${u}" alt="" style="width:${k * 52}%!important;flex:none;margin:0 ${-9.500 * k}%">`).join('')}</span>`; return null; }
+    if (h.svg) { const u = ((W.HLTrek || {}).svg || {})[h.svg[v === 2 ? 1 : 0]] || ''; f.innerHTML = `<img src="data:image/svg+xml,${encodeURIComponent(u.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))}" alt="">`; return null; }
     if (!h.act) { const n = h.img[v === 2 ? 1 : 0] || h.img[0]; f.innerHTML = `<img src="${n[0] === '_' ? n : M(n)}" alt=""${h.dim && v !== 2 ? ' style="filter:saturate(.3) brightness(1.2)"' : ''}>` + (h.tx ? `<span class="tt" style="left:${h.tx[2]}%;top:${h.tx[3]}%;font-size:${w * h.tx[4]}px!important">${h.tx[v === 2 ? 1 : 0]}</span>` : ''); return null; }
     const a = W.HLAct && W.HLAct.make(f, h.act, h.pose[v]); if (a) a.play(h.pose[v]); return a;
   }
   function draw(el, d) {
     if (!D.getElementById('hs-css')) { const s = D.createElement('style'); s.id = 'hs-css'; s.textContent = CSS; D.head.appendChild(s); }
-    el.__d = d; el.className = 'hs';
+    el.__d = d; el.classList.add('hs');
     const G = geo(el); if (!(G.b - G.a > 60)) return;
     const sig = JSON.stringify([d.i, d.it.map((x) => [x.v, x.nw, x.t]), d.lec, d.nx && d.nx.t, Object.values(G).map(Math.round)]); if (el.__s === sig) return; el.__s = sig;
-    const T = d.it[d.i], h = H[T.id], A = G.b - G.a, fh0 = Math.min(A * (A < 300 ? .45 : .55), 236), ar = arOf(h, T.v), fw = Math.min(fh0 * ar, G.w * (ar < .95 ? .4 : .5)), fh = fw / ar, fy = G.b - fh - (fh0 - fh) * .3;
+    /* 챕터를 누르면 강의 · 버튼 다음에 친구들이 하나씩 튀어나옴(12/29 16:54 사장님). 강의를 막 보고 온 때는 그 모션이 먼저 */
+    if (!el.__en) { el.__en = Date.now(); if (!d.it.some((x) => x.nw)) { el.classList.add('en'); setTimeout(() => el.classList.remove('en'), 2600); } }
+    const T = d.it[d.i], h = H[T.key], A = G.b - G.a, fh0 = Math.min(A * (A < 300 ? .45 : .55), 236), ar = arOf(h, T.v), fw = Math.min(fh0 * ar, G.w * (ar < .95 ? .4 : .5)), fh = fw / ar, fy = G.b - fh - (fh0 - fh) * .3;
     const bh = A < 300 ? 42 : 50, ph = Math.max(60, Math.min(A - bh - 84, 210)), y0 = G.a + Math.max(0, (A - ph - bh - 84) * .45);
     const by = fy - 12 - bh, sp = Math.max(40, Math.min(by - 8 - G.a, 96)), sy = G.a + Math.max(0, (by - 8 - G.a - sp) * .6);
     let s = '';
     if (T.v === 1) { const R = Math.min(G.w * .56, fh0 * 1.15), y = fy + fh / 2; s += `<div class="rc" style="left:${G.cx - G.w / 2}px;right:auto;width:${G.w}px;height:${G.b}px"><svg class="ry ${T.nw ? 'nw' : ''}" style="${box(G.w / 2, y - R, R * 2, R * 2)}" viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="hsg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF0AE" stop-opacity="0"/></radialGradient></defs><circle r="82" fill="url(#hsg)"/><g>${[...Array(12)].map((_, i) => `<path d="M0 0L-9 -100L9 -100Z" fill="url(#hsg)" transform="rotate(${i * 30})"/>`).join('')}</g></svg></div>`; }
-    let n = 0; d.it.forEach((x, i) => { if (i === d.i) return; const w = Math.min(G.w * .2, 84) * (arOf(H[x.id], x.v) < .95 ? .72 : 1), hh = w / arOf(H[x.id], x.v), X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
+    let n = 0; d.it.forEach((x, i) => { if (i === d.i) return; const w = Math.min(G.w * .2, 84) * (arOf(H[x.key], x.v) < .95 ? .72 : 1), hh = w / arOf(H[x.key], x.v), X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
     s += `<button type="button" class="hb mn ${T.nw === 1 ? 'nw' : T.nw ? 'nw2' : T.v === 1 ? 'on' : ''}" data-hero="1" aria-label="${esc(T.a)}" style="${box(G.cx, fy, fw, fh)}"><span class="fg"></span></button>`;
     const L = d.lec, tag = L.href ? `a href="${esc(L.href)}" target="_blank" rel="noopener"` : 'button type="button"', end = L.href ? 'a' : 'button';
     const nw = T.nw === 1, at = `style="left:50%;transform:translateX(-50%);top:${by}px;height:${bh}px!important;line-height:${bh}px"`, w = sp * 1.1;
@@ -82,7 +135,7 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     if (T.v === 2) { if (d.nx) s += `<button type="button" class="hb go nx" ${at}>${esc(d.nx.t)}</button>`; } else s += `<button type="button" class="hb go ${nw ? 'in' : ''}" data-hero="1" ${at}>${esc(T.t)}${esc(d.go)}</button>`;
     if (nw) s += `<div class="gh" style="${box(G.cx + ph * .015, y0, ph * 1.1, ph)};--dx:${sp * .035 + (ph - sp) * .55}px;--dy:${sy - y0}px;--k:${sp / ph}">${piece(2, 1, 0, !L.href)}<i></i></div>`;
     el.innerHTML = s;
-    el.querySelectorAll('.sd').forEach((b) => { const i = +b.dataset.i; fig(b, H[d.it[i].id], d.it[i].v, b.offsetWidth); b.onclick = () => el.__d.sel(i); });
+    el.querySelectorAll('.sd').forEach((b) => { const i = +b.dataset.i; fig(b, H[d.it[i].key], d.it[i].v, b.offsetWidth); b.onclick = () => el.__d.sel(i); });
     const mn = el.querySelector('.mn'), ac = mn && fig(mn, h, T.v, fw);
     if (T.nw) { const a1 = T.nw === 1, sfx = (n) => { try { W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} }; if (ac && a1) ac.play('stand'); setTimeout(() => { if (mn.isConnected) sfx('pop'); }, a1 ? 700 : 350); if (ac) setTimeout(() => { if (mn.isConnected) ac.play(a1 ? 'jump' : 'joy'); }, a1 ? 2450 : 500); }
     el.querySelectorAll('[data-hero]').forEach((b) => { b.onclick = () => el.__d.hero(); });
@@ -90,5 +143,5 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     const nx = el.querySelector('.nx'); if (nx) nx.onclick = () => el.__d.sel(el.__d.nx.i);
   }
   W.addEventListener('resize', () => { const e = D.querySelector('.hs'); if (e && e.__d) requestAnimationFrame(() => draw(e, e.__d)); });
-  W.HLHero = { draw, has: (id) => !!H[id], /* 맵의 작은 친구(signs.js) */ ar: (id, v) => arOf(H[id], v), mini: (b, id, v, w) => fig(b, H[id], v, w) };
+  W.HLHero = { draw, has: (id) => !!H[id], H };
 })();
