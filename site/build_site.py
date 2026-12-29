@@ -67,8 +67,8 @@ REDIRECTS = """/ko            /DetailKoH.dc   200
 /Pay.dc.html   /                    302
 /HomeBooked.dc.html /              302
 /Clase.dc.html /                   302
-/app           https://wncks8234-stack.github.io/Hangulandia/app/    302
-/app/*         https://wncks8234-stack.github.io/Hangulandia/app/:splat    302
+/app           https://app.coreanayoolmi.com/    302
+/app/*         https://app.coreanayoolmi.com/:splat    302
 """
 
 

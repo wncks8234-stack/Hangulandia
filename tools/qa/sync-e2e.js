@@ -113,7 +113,7 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   await A.p.waitForTimeout(3000); const n1 = DB.v2;
   await A.p.waitForTimeout(19000);
   ok('screen write saved after a short wait (storage event)', n1 === n0 && DB.v2 === n0 + 1 && DB.state['yoolmi-tg-LH'] === '{"LH1a":["물"]}', 'calls ' + n0 + '/' + n1 + '/' + DB.v2);
-  ok('no save when nothing changed', await (async () => { const m = DB.v2; await hide(A.p); await A.p.waitForTimeout(600); return DB.v2 === m; })());
+  ok('no save when nothing changed', await (async () => { const m = DB.v2; await hide(A.p); await A.p.waitForTimeout(600); /* 12/29: 회원 표시가 바뀌면 홈이 다시 열려 화면용 표시(인사 · 말풍선)만 남을 수 있음. 공부 기록이 저장되면 실패 */ return DB.v2 === m || (DB.v2 === m + 1 && Object.keys(DB.lastSet).every((k) => /^yoolmi-(ai-hello|tsn-msg)$/.test(k))); })());
   ok('no script errors on device A', A.p.__errs.length === 0, A.p.__errs.join(' | '));
 
   // B: new phone, same account -> progress restored and kept after screens load
