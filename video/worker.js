@@ -1,6 +1,6 @@
 /* 강의 영상 문지기 (Cloudflare Worker). 영상은 비공개 R2(BUCKET)에 있고, 결제를 확인한 표(ticket)가 있어야만 나가요.
    주소: /e/<영상>?t=<표>            재생 화면(iframe). 학생 공간 · 앱이 쓰던 player.js 방식 그대로 말함
-        /v/<표>/<영상>/<파일>        화질 목록 · 영상 조각 · 자막
+        /v/<표>/<영상>/<파일>        화질 목록(master = 전체, p1 · p2… = 조각만) · 영상 조각 · 자막
         /_lib/<파일>                 재생기 코드 (표 없이)
    표는 서버 web_play가 만들고 web_video_check가 확인해요. 비밀 키는 어디에도 없어요. */
 const VID = /^[a-z0-9][a-z0-9-]{3,60}$/, TKT = /^[0-9a-f]{48}$/, FILE = /^(?:[a-z0-9_-]+\/)?[a-z0-9_.-]+$/i;
@@ -65,31 +65,41 @@ function page(vid, t, meta) {
 @media(max-width:420px){#c{padding:26px 4px 3px;font-size:13px}#c button{min-width:36px}}</style>
 <video id="v" controls playsinline preload="metadata" controlslist="nodownload" poster="/v/${t}/${vid}/poster.jpg">${subs}</video><div id="c"><button id="cp" type="button"></button><span id="ct"></span><input id="cr" type="range" min="0" max="1000" value="0" step="1"><button id="cs" type="button">1×</button><button id="cm" type="button"></button><button id="cf" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM18 15h2v5h-5v-2h3zM6 15v3h3v2H4v-5z"/></svg></button></div><div id="m" role="alert"><span></span><button type="button"></button></div>
 <script src="/_lib/player.min.js"></script><script src="/_lib/hls.min.js"></script><script>
-(function(){var v=document.getElementById('v'),src='/v/${t}/${vid}/master.m3u8',h=null,ready=false,fix=0;
+(function(){var v=document.getElementById('v'),base='/v/${t}/${vid}/',h=null,ready=false,fix=0;
+/* 2026-12-29 사장님: 조각은 시간만 옮기지 않고 그 조각만 따로 된 영상으로. M = 조각 영상 목록(meta.json parts), cur = 지금 영상(0 = 전체), off = 전체에서 이 영상이 시작하는 초. 바깥 화면에는 늘 전체 기준 시각으로 알려서 진도 · 환불 셈은 그대로 */
+var M=${JSON.stringify((meta.parts || []).map(x => ({ s: +x.s, e: +x.e, p: x.p | 0 })))},cur=-1,off=0,pend=null,live=false,want=false;
+function abs(){return pend!==null?pend:v.currentTime+off;}
+function go(x){x=+x||0;if(!live){pend=x;return;}v.currentTime=Math.max(0,x-off);}
+var V={play:function(){want=true;if(cur<0)return;var q=v.play();if(q&&q.catch)q.catch(function(){});return q;},pause:function(){want=false;v.pause();},addEventListener:function(n,f){v.addEventListener(n,function(e){if(n==='timeupdate'&&!live)return;if(n==='ended'&&cur>0)return;f(e);});}};
+Object.defineProperties(V,{currentTime:{get:abs,set:go},duration:{get:function(){return M.length?M[M.length-1].e:v.duration;}},paused:{get:function(){return v.paused;}},buffered:{get:function(){return v.buffered;}}});
+['volume','muted','loop'].forEach(function(k){Object.defineProperty(V,k,{get:function(){return v[k];},set:function(x){v[k]=x;}});});
 var ko=/[?&]l=ko/.test(location.search)||(!/[?&]l=/.test(location.search)&&/^ko/.test(navigator.language||''));document.documentElement.lang=ko?'ko':'es';
-var ad=new playerjs.HTML5Adapter(v);
+var ad=new playerjs.HTML5Adapter(V);
 v.addEventListener('contextmenu',function(e){e.preventDefault();});
-v.addEventListener('loadedmetadata',function(){if(!ready){ready=true;ad.ready();}});
+v.addEventListener('loadedmetadata',function(){live=true;if(pend!==null){var x=pend;pend=null;if(x-off>.5)v.currentTime=x-off;}if(!ready){ready=true;ad.ready();}draw();});
 function msg(){var m=document.getElementById('m');m.children[0].textContent=ko?'영상이 잠시 멈췄어요. 인터넷을 확인하고 다시 열어 주세요.':'El video se detuvo. Revisa tu internet y vuelve a abrirlo.';m.children[1].textContent=ko?'다시 열기':'Volver a abrir';m.style.display='grid';}
-document.querySelector('#m button').onclick=function(){try{parent.postMessage(JSON.stringify({context:'yoolmi-video',event:'reopen',seconds:v.currentTime}),'*');}catch(e){}document.getElementById('m').style.display='none';if(h){h.startLoad();}else{v.load();}};
+document.querySelector('#m button').onclick=function(){try{parent.postMessage(JSON.stringify({context:'yoolmi-video',event:'reopen',seconds:abs()}),'*');}catch(e){}document.getElementById('m').style.display='none';if(h){h.startLoad();}else{v.load();}};
 if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:400000});
 h.on(Hls.Events.ERROR,function(_,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&fix++<3)h.recoverMediaError();else msg();});
-h.loadSource(src);h.attachMedia(v);}else{v.src=src;v.addEventListener('error',msg);}
+h.attachMedia(v);}else v.addEventListener('error',msg);
+function load(k){if(k===cur)return;var at=cur<0?pend:abs(),m=k?M[k-1]:null;live=false;cur=k;off=m?m.s:0;pend=at===null?null:(m?Math.min(Math.max(at,m.s),m.e-1):at);v.pause();var u=base+(m?'p'+m.p:'master')+'.m3u8';if(h)h.loadSource(u);else{v.src=u;v.load();}if(want)V.play();}
+/* 조각 영상이 있으면 바깥 화면이 무엇을 볼지 알려 준 다음에 불러와요(헛되이 두 번 받지 않게). 1.5초 동안 말이 없으면 전체 */
+if(M.length){ready=true;setTimeout(function(){ad.ready();},0);setTimeout(function(){if(cur<0)load(0);},1500);}else load(0);
 /* 2026-12-28 율미: 조각을 볼 때는 그 조각만 하나의 영상처럼(시간 · 막대가 0부터 조각 길이까지). 부모 화면이 {method:'part',s,e}로 알려 줌. e가 0이면 원래 재생기 */
 var P=null,D=document.documentElement,$=function(i){return document.getElementById(i);},drag=false,hd=0,I={p:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.500z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',v:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 8.500a4.500 4.500 0 0 1 0 7v-2a2.500 2.500 0 0 0 0-3z"/></svg>',m:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 9.400 16.400 8 18.500 10.100 20.600 8 22 9.400 19.900 11.500 22 13.600 20.600 15 18.500 12.900 16.400 15 15 13.600 17.100 11.500z"/></svg>'};
 function f(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);}
 function show(){D.classList.remove('hide');clearTimeout(hd);hd=setTimeout(function(){if(P&&!v.paused&&!drag)D.classList.add('hide');},2800);}
-function draw(){if(!P)return;var L=P.e-P.s,t=Math.min(L,Math.max(0,v.currentTime-P.s));$('ct').textContent=f(t)+' / '+f(L);if(!drag)$('cr').value=Math.round(t/L*1000);$('cp').innerHTML=v.paused?I.p:I.s;$('cp').setAttribute('aria-label',v.paused?(ko?'재생':'Reproducir'):(ko?'멈춤':'Pausa'));$('cm').innerHTML=v.muted?I.m:I.v;$('cs').textContent=v.playbackRate+'×';}
-function tog(){if(v.paused){if(P&&v.currentTime>=P.e-.6)v.currentTime=P.s;v.play();}else v.pause();}
+function draw(){if(!P)return;var L=P.e-P.s,t=Math.min(L,Math.max(0,abs()-P.s));$('ct').textContent=f(t)+' / '+f(L);if(!drag)$('cr').value=Math.round(t/L*1000);$('cp').innerHTML=v.paused?I.p:I.s;$('cp').setAttribute('aria-label',v.paused?(ko?'재생':'Reproducir'):(ko?'멈춤':'Pausa'));$('cm').innerHTML=v.muted?I.m:I.v;$('cs').textContent=v.playbackRate+'×';}
+function tog(){if(v.paused){if(P&&abs()>=P.e-.6)go(P.s);V.play();}else V.pause();}
 window.addEventListener('message',function(e){if(e.source!==parent)return;var d;try{d=JSON.parse(e.data);}catch(x){return;}if(!d||d.context!=='yoolmi-video'||d.method!=='part')return;
-P=d.e>d.s?{s:+d.s,e:+d.e}:null;D.classList.toggle('pt',!!P);D.classList.remove('hide');v.controls=!P;draw();show();});
-v.addEventListener('timeupdate',function(){if(P&&v.currentTime>=P.e-.1&&!v.paused)v.pause();draw();});['play','pause','volumechange','ratechange','seeked'].forEach(function(n){v.addEventListener(n,function(){draw();show();});});
+P=d.e>d.s?{s:+d.s,e:+d.e}:null;var k=0;if(P)M.forEach(function(m,i){if(Math.abs(m.s-P.s)<1.6&&Math.abs(m.e-P.e)<1.6)k=i+1;});if(k)P={s:M[k-1].s,e:M[k-1].e};load(k);D.classList.toggle('pt',!!P);D.classList.remove('hide');v.controls=!P;draw();show();});
+v.addEventListener('timeupdate',function(){if(P&&live&&abs()>=P.e-.1&&!v.paused)V.pause();draw();});['play','pause','volumechange','ratechange','seeked'].forEach(function(n){v.addEventListener(n,function(){draw();show();});});
 v.addEventListener('click',function(e){if(!P)return;if(D.classList.contains('hide')&&matchMedia('(pointer:coarse)').matches){show();return;}tog();show();});document.addEventListener('mousemove',show);
 $('cp').onclick=tog;$('cm').onclick=function(){v.muted=!v.muted;};$('cs').onclick=function(){var a=[1,1.25,1.5,.75];v.playbackRate=a[(a.indexOf(v.playbackRate)+1)%4];};
 $('cr').setAttribute('aria-label',ko?'재생 위치':'Posición');$('cs').setAttribute('aria-label',ko?'빠르기':'Velocidad');$('cm').setAttribute('aria-label',ko?'소리':'Sonido');$('cf').setAttribute('aria-label',ko?'전체 화면':'Pantalla completa');
-$('cr').oninput=function(){drag=true;show();if(P)$('ct').textContent=f(this.value/1000*(P.e-P.s))+' / '+f(P.e-P.s);};$('cr').onchange=function(){drag=false;if(P)v.currentTime=P.s+Math.min(this.value/1000*(P.e-P.s),P.e-P.s-1);};
+$('cr').oninput=function(){drag=true;show();if(P)$('ct').textContent=f(this.value/1000*(P.e-P.s))+' / '+f(P.e-P.s);};$('cr').onchange=function(){drag=false;if(P)go(P.s+Math.min(this.value/1000*(P.e-P.s),P.e-P.s-1));};
 $('cf').onclick=function(){if(document.fullscreenElement){document.exitFullscreen();return;}var q=D.requestFullscreen||D.webkitRequestFullscreen;if(q)q.call(D);else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();};
-document.addEventListener('keydown',function(e){if(!P||e.target.id==='cr')return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tog();}else if(e.key==='ArrowRight')v.currentTime=Math.min(P.e-1,v.currentTime+5);else if(e.key==='ArrowLeft')v.currentTime=Math.max(P.s,v.currentTime-5);});
+document.addEventListener('keydown',function(e){if(!P||e.target.id==='cr')return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tog();}else if(e.key==='ArrowRight')go(Math.min(P.e-1,abs()+5));else if(e.key==='ArrowLeft')go(Math.max(P.s,abs()-5));});
 })();</script></html>`;
 }
 
