@@ -66,6 +66,9 @@ noZoom(document);
   function savedPos(){ try { var v = JSON.parse(LS.getItem('yoolmi-bgm-pos') || 'null'); if (!v) return 0; return v.p + (v.on ? (Date.now() - v.t) / 1000 : 0); } catch(e){ return 0; } }
   function save(on){ if (!P || !buf) return; var L = buf.le - buf.ls; var p = ((ac.currentTime - P.t0) + P.off) % L; try { LS.setItem('yoolmi-bgm-pos', JSON.stringify({ p: p, t: Date.now(), on: !!on })); } catch(e){} }
   var saveT = null;
+  /* 12/29: 설치한 앱과 브라우저 탭이 같이 열려 있으면 둘 다 노래하던 것 → 마지막에 쓴 창 하나만 소리를 냄 */
+  var MY = String(Math.random()), bc = null; try { bc = new BroadcastChannel('hl-bgm'); bc.onmessage = function(e){ if (e.data !== MY) { if (P || SC.P) stop(); if (ov && vid) vid.muted = true; } }; } catch(e){}
+  function mine(){ try { bc && bc.postMessage(MY); } catch(e){} }
   function start(){
     if (!isOn()) return;
     if (ov || (ari && !ari.paused)) return;
@@ -75,7 +78,8 @@ noZoom(document);
     start._busy = true;
     load().then(function(lp){
       start._busy = false;
-      if (P || !isOn()) return;
+      if (P || !isOn() || ov || (ari && !ari.paused)) return; /* 12/29 사장님: 노래를 푸는 몇 초 사이에 이야기 영상이 열리면 영상 음악 위로 홈 노래가 겹쳐 나오던 것 */
+      mine();
       var L = lp.le - lp.ls; var off = ((savedPos() % L) + L) % L;
       var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(bgmTarget(), c.currentTime + 1.2); g.connect(c.destination);
       var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g);
@@ -97,7 +101,7 @@ noZoom(document);
   /* 풀어 놓은 노래는 한 곡에 40~55MB. 카페 노래를 다 들으면 300MB가 되어 폰이 앱을 꺼 버릴 수 있어서 마지막 두 곡만 둠 (2026-12-27) */
   function scKeep(n){ var i = SC.use.indexOf(n); if (i >= 0) SC.use.splice(i, 1); SC.use.push(n); while (SC.use.length > 2) delete SC.bufs[SC.use.shift()]; }
   function scStop(sec){ if (!SC.P) return; sec = sec || 0.8; var s = SC.P.src, g = SC.P.g; try { SC.pos[SC.P.n] = (ac.currentTime - SC.P.t0) % SC.P.L; /* 다시 오면 듣던 곳부터 */ } catch(e){} SC.P = null; try { fadeG(g.gain, 0.0001, sec); s.stop(ac.currentTime + sec + 0.1); } catch(e){ try { s.stop(); } catch(e2){} } }
-  function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || (SC.P && SC.P.n === n) || !isOn()) return; scStop(2.4); var g = c.createGain(), at = SC.pos[n] || 0; g.gain.value = 0.0001; g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls + at); SC.P = { src: s, g: g, n: n, t0: c.currentTime - at, L: lp.le - lp.ls }; bgmRamp(2.4); /* 12/22 사장님: 새 곡이 준비된 뒤에 지금 곡과 겹치며 바뀜 (빈 틈 없음) */ }).catch(function(){ if (SC.cur === n) { SC.cur = SC.want = 'main'; scStop(1.6); bgmRamp(1.6); } }); }
+  function scPlay(n){ var c = ctx(); if (!c || !isOn()) return; scLoad(n).then(function(lp){ if (SC.cur !== n || (SC.P && SC.P.n === n) || !isOn() || ov) return; scStop(2.4); var g = c.createGain(), at = SC.pos[n] || 0; g.gain.value = 0.0001; g.connect(c.destination); var s = c.createBufferSource(); s.buffer = lp.buf; s.loop = true; s.loopStart = lp.ls; s.loopEnd = lp.le; s.connect(g); s.start(0, lp.ls + at); SC.P = { src: s, g: g, n: n, t0: c.currentTime - at, L: lp.le - lp.ls }; bgmRamp(2.4); /* 12/22 사장님: 새 곡이 준비된 뒤에 지금 곡과 겹치며 바뀜 (빈 틈 없음) */ }).catch(function(){ if (SC.cur === n) { SC.cur = SC.want = 'main'; scStop(1.6); bgmRamp(1.6); } }); }
   /* 2026-12-27 사장님: 미션은 비법책이 아니라 강의 영상을 보면 체크. 그 책에 이어진 강의 조각을 다 봤으면 챕터 진도(yoolmi-book-*)를 채움. 영상이 아직 없는 챕터만 비법책으로 대신 */
   W.__hlPartMark = function(){ try { var C = JSON.parse(LS.getItem('yoolmi-lparts') || 'null'); if (!C || !Array.isArray(C.d)) return 0; var my = JSON.parse(LS.getItem('yoolmi-lpart') || '{}') || {}, n = 0; C.d.forEach(function(L){ if (!L.ready || !L.open) return; var by = {}; (L.parts || []).forEach(function(p){ if (!p.book) return; var ok = L.done || (L.seen || []).indexOf(p.no) >= 0 || (my[L.lesson] || []).indexOf(p.no) >= 0; by[p.book] = (by[p.book] !== false) && ok; }); for (var k in by) if (by[k] && LS.getItem('yoolmi-book-' + k) !== '1') { LS.setItem('yoolmi-book-' + k, '1'); LS.setItem('yoolmi-lpck', ((LS.getItem('yoolmi-lpck') || '') + ',' + k).replace(/^,/, '')); n++; } }); return n; } catch(e){ return 0; } };
   setInterval(function(){ var s = (LS.getItem('yoolmi-lparts') || '').length + '|' + (LS.getItem('yoolmi-lparts') || '').slice(0, 24) + (LS.getItem('yoolmi-lpart') || ''); if (s !== W.__hlPmS) { W.__hlPmS = s; W.__hlPartMark(); } }, 1500);
@@ -135,6 +139,7 @@ noZoom(document);
     /* one video file (sound effects only) + Arirang played in sync, whatever the music setting:
        this is exactly the old music-off file's soundtrack, so only one video needs to ship */
     var music = false; /* 음악이 영상 안에 들어 있어 아리랑을 따로 틀지 않음 */
+    scStop(0.4); mine();
     { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
     ov = document.createElement('div'); ov.id = 'hl-story'; /* 2026-12-26: 이 이름이 없어서 영상이 나오는 동안 뒤에서 AI 안내가 같이 시작되던 것 */
     setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) { c.style.opacity = '0'; setTimeout(function(){ c.remove(); }, 450); } }, 1200);
@@ -162,7 +167,7 @@ noZoom(document);
       sk.style.cssText = 'position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:rgba(30,20,14,.55);color:#fff;font:700 16px/1 Yoolmi Hand,system-ui,sans-serif;letter-spacing:.02em;display:none;align-items:center;gap:6px;opacity:0;transition:opacity .4s ease;cursor:pointer;z-index:3';
       sk.innerHTML = (es ? 'Saltar' : '건너뛰기') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
       sk.addEventListener('click', function(e){ e.stopPropagation(); introClose(); });
-      var skOn = function(){ if (sk.style.display !== 'none') return; sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); }; if (tries >= 1) skOn(); vid.addEventListener('timeupdate', function(){ if ((vid.currentTime || 0) >= 3) skOn(); });
+      var skOn = function(){ if (sk.style.display !== 'none') return; sk.style.display = 'flex'; requestAnimationFrame(function(){ sk.style.opacity = '1'; }); }; ov.addEventListener('click', skOn); /* 12/29 사장님: 화면을 누르면 위쪽에 건너뛰기 */
     }
     onDone = opt.onDone || null;
     var snd = document.createElement('button'); snd.type = 'button';
@@ -229,17 +234,6 @@ noZoom(document);
   /* 2026-12-26: 인터넷 끊김 화면이나 '건너뛸까요?' 창이 떠 있는 동안 영상 · 소리도 같이 멈췄다가 그 자리부터 */
   var holdN = 0; var introHold = function(on){ if (!ov || !vid) { holdN = 0; return; } if (on) { if (!vid.paused) { holdN = 1; try { vid.pause(); } catch(e){} } } else if (holdN) { holdN = 0; var q = vid.play(); if (q && q.catch) q.catch(function(){}); } };
   W.__hlIntro = { hold: introHold, open: function(){ return !!ov; }, play: introPlay, close: introClose, playing: function(){ return !!ov || !!(ari && !ari.paused); } };
-  /* first launch as an installed app: show the intro video once */
-  try {
-    var standalone = (W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || W.navigator.standalone === true;
-    if (standalone && !localStorage.getItem('hl-inst-intro')) {
-      localStorage.setItem('hl-inst-intro', '1');
-      /* brand-new users get the intro from the first-run story anyway; here we cover people who already saw it in the browser */
-      if (localStorage.getItem('yoolmi-intro') === 'seen' || localStorage.getItem('yoolmi-story') === 'done') {
-        setTimeout(function(){ try { introPlay(localStorage.getItem('yoolmi-lang') === 'es' ? 'es' : 'ko', { auto: true }); } catch(e){} }, 900);
-      }
-    }
-  } catch(e){}
   W.__hlBgm = { start: start, stop: stop, gesture: gesture, isOn: isOn, playing: function(){ return !!P || !!(ari && !ari.paused); } };
   W.addEventListener('pagehide', function(){ save(!!P); });
   document.addEventListener('visibilitychange', function(){ if (!ac) return; try { if (document.hidden) { save(!!P); voiceHush(); ac.suspend(); if (ari && !ari.paused) { ari.pause(); ari._resume = true; } } else { wake(ac); /* 음악을 껐어도 효과음은 나야 함 */ if (ari && ari._resume) { ari._resume = false; var q = ari.play(); if (q && q.catch) q.catch(function(){}); } } } catch(e){} });
@@ -838,7 +832,13 @@ noZoom(document);
   var cfg = function(){ var v = tune(); return aiId() + ':' + (v ? +v.st : ''); };
   var keep = function(){ try { LS.setItem('hl-cfg', cfg()); } catch(e){} };
   window.__hlCfgKeep = keep;
-  var done = function(w){ keep(); w.remove(); try { document.getElementById('hl-f').contentWindow.location.reload(); } catch(e){} };
+  /* 12/29 사장님 "다음 화면 전환이 어색함": 고른 AI가 가운데로 와서 커지고, 그 뒤에서 홈을 새로 불러온 다음 들판이 걷히며 홈이 나타남 */
+  var done = function(w){ keep(); var fr = document.getElementById('hl-f'), im = w.querySelector('.o.on img') || w.querySelector('.me.big'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = Date.now(), old = null; w.style.pointerEvents = 'none';
+    if (im && im.animate && !rm) { var r = im.getBoundingClientRect(), c = im.cloneNode(), k = 150 / r.width; c.className = ''; c.style.cssText = 'position:fixed;margin:0;max-width:none;z-index:2;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;transform:none'; im.style.visibility = 'hidden'; w.appendChild(c); var inn = w.querySelector('.in'); inn.style.transition = 'opacity .45s ease'; inn.style.opacity = '0'; var dx = innerWidth / 2 - r.left - r.width / 2, dy = innerHeight * .44 - r.top - r.height / 2;
+      c.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: 950, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' }); w.__orb = [c, dx, dy, k]; }
+    try { old = fr.contentWindow.document; fr.contentWindow.location.reload(); } catch(e){}
+    var out = function(){ if (w.__orb) w.__orb[0].animate([{ transform: 'translate(' + w.__orb[1] + 'px,' + w.__orb[2] + 'px) scale(' + w.__orb[3] + ')', opacity: 1 }, { transform: 'translate(' + w.__orb[1] + 'px,' + (w.__orb[2] - 46) + 'px) scale(' + w.__orb[3] * .72 + ')', opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'both' }); w.style.transition = 'opacity 1s ease'; w.style.opacity = '0'; setTimeout(function(){ w.remove(); }, 1020); };
+    (function look(){ var ok = false; try { var d = document.getElementById('hl-f').contentWindow.document; ok = d !== old && d.readyState === 'complete' && !!d.querySelector('img.plant-sway'); } catch(e){} var n = Date.now() - t0; if ((ok && n > (rm ? 0 : 1250)) || n > 7000) { setTimeout(out, 350); return; } setTimeout(look, 90); })(); };
   var how = function(w, inn, id, cb){
     var ko = LS.getItem('yoolmi-lang') !== 'es', a = AIS.filter(function(x){ return x.id === id; })[0] || AIS[0], st = 1, T = 50; /* 앱은 누구나 씨앗(50일)부터 */
     var es50 = T + '\u00a0días de Semilla?', Y = { ai_star: [['씨앗 ' + T + '일을 어떻게 보내고 싶어요?', '고른 방법에 맞춰 하루에 할 일을 나눠 드릴게요.', '홈페이지에서 강의를 볼 때도 제가 곁에 있을게요.'], ['¿Cómo quieres vivir tus ' + es50, 'Reparto lo de cada día según lo que elijas.', 'También estaré contigo en las clases de la web.']], ai_bubble: [['씨앗 ' + T + '일을 어떻게 보내고 싶어?', '퐁! 네가 고른 대로 하루에 할 일을 나눠 줄게.', '홈페이지에서 강의를 볼 때도 내가 곁에 있을게.'], ['¿Cómo quieres vivir tus ' + es50, '¡Pop! Reparto lo de cada día como elijas.', '¡También estaré contigo en las clases de la web!']], ai_firefly: [['씨앗 ' + T + '일을 어떻게 걸어 볼까요?', '고른 길을 따라 하루에 할 일을 비춰 줄게요.', '홈페이지에서 강의를 볼 때도 조용히 곁에 있을게요.'], ['¿Cómo quieres recorrer tus ' + es50, 'Iluminaré lo de cada día según tu camino.', 'También te alumbraré en las clases de la web.']], ai_ink: [['씨앗 ' + T + '일을 어찌 보내고 싶으시오?', '고른 방법대로 하루에 할 일을 나누어 드리리다.', '홈페이지에서 강의를 볼 때도 곁에 있겠소.'], ['¿Cómo desea vivir sus ' + es50, 'Repartiré lo de cada día según su elección.', 'También le acompañaré en las clases de la web.']] }[a.id][ko ? 0 : 1];
