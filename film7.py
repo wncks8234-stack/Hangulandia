@@ -129,7 +129,7 @@ def end3(t0):
     for c in L:c.t1=90
     return L
 END=65.0;D=70.0
-caps=sum([two(.4,3.0,'이 배낭은 *아직* 비어 있어요.','Esta mochila todavía está vacía.'),two(5.6,7.8,'*단어를* 찾으러 가요.','Sale a buscar palabras.'),
+caps=sum([two(.4,3.0,'이 배낭은 *아직* 비어 있어요.','Esta mochila todavía está vacía.'),two(5.6,7.35,'*단어를* 찾으러 가요.','Sale a buscar palabras.'),
 two(8.1,12.1,'여기도 없고, *저기도 없고…*','Aquí no. Allí tampoco…'),
 two(23.0,25.4,'*나*','yo',kn=140,en=58),two(26.1,28.0,'*비*','lluvia',kn=140,en=58),
 two(28.5,29.8,'무슨 *뜻이었더라?*','¿Qué significaba?'),two(34.5,36.1,'아, *나!*','¡Ah, yo!',kn=120,en=62),
