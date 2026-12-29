@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261228.2307-264f2ba', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261229.0442-100450a', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -260,6 +260,7 @@
   }
 
   function pull() {
+    var su = LS.getItem('hl-sync-uid'); if (su && su !== user.id) LS.removeItem('yoolmi-paid');   /* 12/29: 다른 계정으로 들어오면 앞 사람의 회원 표시를 쓰지 않음 */
     return sb.rpc('get_my_state').then(function (res) {
       if (res.error) throw res.error;
       var r = res.data || {};
@@ -315,7 +316,9 @@
       LS.setItem('yoolmi-auth', JSON.stringify({ prov: (user.app_metadata && user.app_metadata.provider) || 'google', at: Date.now(), done: false }));
       changed = true;
     }
-    if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+    var nl = LS.getItem('hl-lang-new'); if (nl) { LS.removeItem('hl-lang-new'); if (LS.getItem('yoolmi-lang') !== nl) { LS.setItem('yoolmi-lang', nl); changed = true; } LS.setItem('yoolmi-lang-set', '1'); }   /* 12/29: 로그인 전에 고른 언어가 이김 */
+    window.__hlPulled = 1;
+    if (typeof r.paid === 'boolean') { if (LS.getItem('yoolmi-paid') !== (r.paid ? '1' : '0')) changed = true; LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); }   /* 12/29: 회원 여부가 바뀌면 화면도 바로 바뀌게 */
     /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
     try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
     if (applyClass(r)) changed = true;
@@ -356,7 +359,7 @@
       if (r.state_at) LS.setItem('hl-sync-ts', r.state_at);
       if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - sentC);
       if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
-      if (typeof r.paid === 'boolean') LS.setItem('yoolmi-paid', r.paid ? '1' : '0');
+      if (typeof r.paid === 'boolean') { var pd = LS.getItem('yoolmi-paid'); LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); if (pd === '1' && !r.paid && frameShown()) reloadFrame(); }
       if (coinsNow() !== coinsBase() || cafeDelta()) soon();
     }, function (e) { pushing = null; retryLater(e); });
     return pushing;
@@ -414,7 +417,7 @@
       return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
     },
     signOut: function () {
-      var fin = function () { applyState({}); ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
+      var fin = function () { var kl = LS.getItem('yoolmi-lang'); applyState({}); if (kl) { LS.setItem('yoolmi-lang', kl); LS.setItem('yoolmi-lang-set', '1'); } /* 12/29: 로그아웃해도 고른 언어는 남김 */ ['hl-sync-uid', 'hl-sync-at', 'hl-sync-ts', 'hl-sync-base', 'hl-sync-op', 'hl-sync-coins'].forEach(function (k) { LS.removeItem(k); }); location.replace(location.pathname); };
       if (!sb) { fin(); return Promise.resolve(); }
       /* 12/27: 저장이 끝난 것을 보고 나가요. 못 올린 기록이 있으면 알려 주고, 1분 안에 한 번 더 누르면 그대로 나감 */
       var left = function () { return LS.getItem('hl-sync-uid') === user.id && (diff().n || coinsNow() !== coinsBase() || cafeDelta() || getOp()); };
