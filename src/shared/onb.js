@@ -116,10 +116,14 @@
     function sitOn() { if (ov.querySelector('.sitcss')) return; var c = D.createElement('style'); c.className = 'sitcss'; c.textContent = '[data-tsn] .tsn-ai,[data-tsn] .gm-ail{visibility:hidden!important}'; ov.appendChild(c); }
     function sit(fly) {
       var t = rectOf(ov, seatEl()), ic = who.querySelector('.ai2>*') || who.firstElementChild; if (!t || !t.width || !ic) return false;
-      if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width }; }
+      if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var bb = 0, bo = who.querySelector('.ai2') || ic; try { bb = new DOMMatrix(getComputedStyle(bo).transform).m42 || 0; } catch (x) {} bo.style.animation = 'none'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width, b: bb }; }
       var k = t.width / seat.w, dx = t.cx - seat.x - seat.cx * k, dy = t.cy - seat.y - seat.cy * k, to = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
+      if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        /* 12/29 사장님 "뚝뚝 끊김": 꺾인 두 토막 대신 둥근 길 하나로, 떠 있던 높이에서 그대로 출발. 어두운 바탕(무거운 그림자)은 다 앉은 뒤에 움직임 */
+        var fr = [], N = 30, cx = dx * .5 + (dx < 0 ? 1 : -1) * Math.min(46, Math.abs(dy) * .22), cy = Math.min(0, dy) * .55 - 24; for (var f = 0; f <= N; f++) { var u = f / N, e = u * u * u * (u * (u * 6 - 15) + 10), v = 1 - e, sc = 1 + (k - 1) * e; fr.push({ transform: 'translate3d(' + (2 * v * e * cx + e * e * dx).toFixed(2) + 'px,' + (v * v * seat.b + 2 * v * e * cy + e * e * dy).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')' }); }
+        who.style.willChange = 'transform'; who.animate(fr, { duration: 1050, easing: 'linear' });
+      }
       who.style.transform = to;
-      if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) who.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (dx * .35 + 26) + 'px,' + (dy * .55) + 'px) scale(' + ((1 + k) / 2) + ')', offset: .55 }, { transform: to }], { duration: 900, easing: 'cubic-bezier(.45,0,.25,1)' });
       return t;
     }
     /* 2026-12-27 21:44 율미: 맵에서 토순이가 둘로 보이던 것. s.me = 화면 속 토순이. 안내 토순이가 그 자리로 폴짝 들어가고, 그 뒤로는 화면 속 토순이가 말함 */
@@ -173,8 +177,8 @@
       if (k >= ST.length) { fin(false); return; }
       if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
       var s = ST[k], stay = s.sit && lastC === 'ai', hop = s.me && i >= 0 && !ST[i].me && lastC && lastC !== 'ai' && meEl(s);
-      busy = true; bub.style.opacity = '0'; if (!stay && !hop) who.style.opacity = '0'; if (s.sit) sitOn();
-      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
+      if (s.land && !hop) try { s.land(); } catch (e) {} busy = true; bub.style.opacity = '0'; if (!stay && !hop) who.style.opacity = '0'; if (s.sit) sitOn();
+      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true), on = function () { show(); bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }; if (fly) setTimeout(on, 1060); else on(); }, s.wait || 0); };
       if (hop) { meIn(s, run); return; }
       if (s.pre) { try { var r = s.pre(); if (r && r.then) { r.then(run, run); return; } } catch (e) {} }
       run();
@@ -187,7 +191,7 @@
       var land = home && !skipped && !el && lastC === 'ai' && !ST[i].sit && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (land) { if (sk) sk.style.display = 'none'; bub.style.opacity = '0'; hole.style.opacity = '0'; land = !!sit(true); }
       setTimeout(function () { var sc = ov.querySelector('.sitcss'); if (sc) sc.remove(); ov.style.opacity = '0';
-      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280); }, land ? 900 : 0);
+      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280); }, land ? 1060 : 0);
     }
     var sk = ov.querySelector('.sk'); if (sk) sk.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fin(true); });
     var lock = Date.now() + 600;
@@ -235,7 +239,9 @@
     var tx = D.createElement('span'); tx.style.cssText = 'white-space:pre-line;transition:opacity .3s ease'; box.appendChild(tx);
     var say = function (k, e) { tx.style.opacity = '0'; setTimeout(function () { tx.textContent = KO ? k : e; tx.style.opacity = '1'; box.style.opacity = '1'; box.style.transform = 'none'; }, 220); };
     var sfx = function (n) { try { W.parent && W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} };
-    var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; if (plant) { plant.style.transition = ''; plant.style.opacity = '1'; } }); at(ms + 850, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
+    var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; 
+      /* 12/29 사장님 "식물이 겹쳐 보임": 장면의 그림과 홈의 그림이 함께 보이던 것 → 장면 그림을 홈 그림 자리로 살짝 맞춘 뒤 한 번에 바꿈 */
+      var q = plant && plant.getBoundingClientRect(); if (cur && q && q.width) { cur.style.transition = 'left .5s ease,top .5s ease,width .5s ease'; cur.style.left = (q.left - o.left) / z + 'px'; cur.style.top = (q.top - o.top) / z + 'px'; cur.style.width = q.width / z + 'px'; } }); at(ms + 950, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
     var K = { S: S, L: L, Y: Y, vw: vw, vh: vh, cx: L + S / 2, gy: Y + S * .8, at: at, img: img, go: go, put: put, say: say, sfx: sfx, end: end, last: function (how) { put(plant && plant.src ? plant.src : 'seed2', how || 'hop'); }, wob: function () { if (cur) go(cur, [{ transform: 'none' }, { transform: 'rotate(-1.6deg)' }, { transform: 'rotate(1.6deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], 480); } };
     /* 2026-12-26: 전화를 받거나 인터넷이 끊긴 사이 이야기가 혼자 지나가던 것 → 돌아오면 이 장면을 처음부터 다시(12초) */
     /* (앱이 가려지면 setInterval은 쉬게 되어 있어 setTimeout으로 확인) */
@@ -251,7 +257,12 @@
     /* 그림이 다 온 뒤에 시작(늦으면 2.5초 뒤 그냥 시작) */
     var n = names.i.length; names.i.forEach(function (x) { var im = new Image(); im.onload = im.onerror = function () { if (--n <= 0) start(); }; im.src = 'media/pl-' + x + '.webp'; }); setTimeout(start, 2500);
   }
-  function lightSeed(plant, done) {
+  /* 심기 전에는 홈의 씨앗을 숨김(이야기보다 씨앗이 먼저 비치던 것) */
+  function seedHide() { var c = D.getElementById('hl-noseed'); if (get() === 'seed') { if (!c && D.head) { c = D.createElement('style'); c.id = 'hl-noseed'; c.textContent = 'img.plant-sway{opacity:0!important}'; D.head.appendChild(c); } } else if (c) c.remove(); }
+  try { seedHide(); setInterval(seedHide, 400); } catch (e) {}
+  /* 화면이 다 자리 잡을 때까지(들어오는 움직임이 끝날 때까지) 기다렸다가 심음 */
+  function lightSeed(plant, done) { var n = 0, p = ''; (function w() { var r = plant && plant.getBoundingClientRect(), s = r ? [r.left, r.top, r.width].map(Math.round).join() : ''; if (plant) plant.style.animation = 'none'; if (plant && n++ < 14 && (s !== p || n < 4)) { p = s; setTimeout(w, 130); return; } lightSeed1(plant, function () { set('home'); seedHide(); if (done) done(); }); })(); }
+  function lightSeed1(plant, done) {
     var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
       var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
@@ -346,9 +357,17 @@
   function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var HA = W.parent.__hlAuth; if (HA && HA.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return true; /* 12/29: 회원이 아니면 안내 화면 위에 아무 안내도 안 띄움 */ } catch (e) {} try { if (D.getElementById('hl-grow') || D.getElementById('hl-trek') || (W.HLFarm && W.HLFarm.on)) return true; /* 12/28: 텃밭에서 문제를 푸는데 '챕터 1 밭 수확 완료' 안내가 문제를 덮던 것 */ /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
   function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story|ch|pc|write|home', vil: 'vil', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
+  /* 12/29 사장님 첫 안내: 씨앗(seed) → 홈 AI(home: 오늘의 미션 · 물 주기) → 맵(map) → 단어 캠프(words) → 마을(town) → 홈 마무리(end) → done.
+     건너뛰기 없음. 앱을 껐다 켜거나 다른 화면으로 가도 지금 단계의 화면으로 데려가 이어서 함 */
+  var PAGE = { seed: 'Main.dc.html', home: 'Main.dc.html', map: 'Mapa.dc.html', words: 'Quiz.dc.html#words', town: 'Quiz.dc.html', end: 'Main.dc.html' }, RT = 0;
+  function here() { var n = location.pathname.split('/').pop(); return n + (n === 'Quiz.dc.html' && location.hash === '#words' ? '#words' : ''); }
+  function route() { try { var p = PAGE[get()], P = W.parent; if (!p || P === W || !P.__hlGo || p === here() || D.hidden || hiddenFrame() || Date.now() - RT < 2500 || W.frameElement.id !== 'hl-f') return; var A = P.__hlAuth; if (A && A.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return; var q = P.document, sp = q.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || q.getElementById('hl-story') || q.getElementById('hl-aipick') || q.getElementById('hl-off')) return; if (D.getElementById('hl-onb') || D.getElementById('hl-seed') || D.getElementById('hl-film')) return; RT = Date.now(); P.__hlGo(p); } catch (e) {} }
+  setInterval(route, 700);
+  function next(st) { set(st); RT = 0; setTimeout(route, 60); }
+  function touring() { return !!PAGE[get()]; }
   /* 자라면서 열리는 것: 새 온보딩을 마친 사람에게만, 하나씩 한 번 */
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
   function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; (function (t) { coach(typeof t.steps === 'function' ? t.steps() : t.steps, { noSkip: !t.skip, onEnd: function (sk) { mark(t.id); /* 12/28: 시작할 때 적어서, 말하는 도중 앱을 끄면 다시는 안 나오던 것 → 다 들은 뒤에 적음 */ if (t.end) t.end(sk); } }); })(it); return true; } return false; }
-  W.HLOnb = { pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
+  W.HLOnb = { next: next, touring: touring, pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
 })();

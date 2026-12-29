@@ -5365,7 +5365,8 @@ function ptwAll(id){try{return JSON.parse(localStorage.getItem('yl-ptw-'+id)||'{
 function ptwPut(id,no,w){try{var a=ptwAll(id);a[no]=Math.round(w);localStorage.setItem('yl-ptw-'+id,JSON.stringify(a));}catch(e){}}
 /* 앱의 영상 그림(#/lesson/강의/p번호)으로 들어오면 그 조각을 열고, 보던 곳이 그 조각 안이면 거기부터 */
 function segFromLink(L){if(!SEGQ||SEGQ.id!==L.id||!L.open)return;if(PT.d===null){var n=0,w=setInterval(function(){if(PT.d!==null||++n>40){clearInterval(w);if(PT.d!==null)segFromLink(L);}},250);return;}
-  var no=SEGQ.no;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+  var no=SEGQ.no,bag=SEGQ.bag;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+  if(bag){crChoose(L,{l:L.id,n:no},'v');return;}/* 2026-12-29 사장님: 앱 맵에서 온 조각은 바로 재생하지 않고 고른 칸에 담아 둠 → 교재까지 고르고 입장하기 */
   var at=L.seconds>p.s+5&&L.seconds<p.e-5?L.seconds-3:p.s;segStart(L,no,at);if(!fsOn())fsSet(true);else crMode('play');}
 function ptLoad(after){if(PT.busy)return;PT.busy=true;rpc('web_parts',{}).then(function(d){PT.busy=false;PT.d=Array.isArray(d)?d:[];if(after)after();}).catch(function(){PT.busy=false;PT.d=PT.d||[];});}
 function ptOf(id){var a=PT.d||[];for(var i=0;i<a.length;i++)if(a[i].lesson===id)return a[i];return null;}
@@ -6791,7 +6792,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   if(!S)return;
   try{var nx0=sessionStorage.getItem('yl-next');if(nx0){sessionStorage.removeItem('yl-next');if(location.hash!==nx0&&!/^#\/(ready|billing)/.test(location.hash)){location.hash=nx0;return;}}}catch(e){}
   var h=location.hash.replace(/^#\/?/,'')||'home',parts=h.split('/');
-  if(parts[0]==='lesson'&&/^p\d+$/.test(parts[2]||'')){if(SEGH!==h){SEGH=h;SEGQ={id:parts[1],no:+parts[2].slice(1)};}}else SEGH='';
+  if(parts[0]==='lesson'&&/^p\d+$/.test(parts[2]||'')){if(SEGH!==h){SEGH=h;SEGQ={id:parts[1],no:+parts[2].slice(1),bag:parts[3]==='bag'};}}else SEGH='';
   var v={home:vHome,lessons:function(){var b=BD.id&&byId(BD.id);return vRoom(b&&!b.done?BD.id:null);},books:function(){DK.open.b=1;return vRoom(BD.id);},app:vApp,billing:vBilling,pick:vPick,help:vHelp,test:vTest,ai:vAI,print:vPrint,more:vMore,admin:vAdmin,up:vUp,book:vUp,words:function(){PN.k='wd';return vPrint();},exam:function(){return vExam(['LH_FIN','SS_UP','GE_FIN'].indexOf(parts[1])>-1?parts[1]:'SS_UP');},cert:function(){return vCert(['LH','SS','GE'].indexOf(parts[1])>-1?parts[1]:'SS');}}[parts[0]];
   try{var lvn=S&&mine().length?curLevel():'',tn=parts[0]!=='ai'?lvn:'';document.documentElement.setAttribute('data-tint',tn);document.documentElement.setAttribute('data-lvl',lvn);}catch(x){}
   /* 2026-12-25 율미: 처음 AI 고르기는 결제한 학생이 AI 학습 플래너에 처음 들어올 때만 (다른 화면은 막지 않아요) */
