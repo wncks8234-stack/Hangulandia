@@ -1,14 +1,13 @@
-/* 맵 챕터 화면: 강의를 보면 에피소드 주인공이 깨어나요 (2026-12-28 사장님, 1강부터).
-   강의 조각 하나 = 에피소드 하나. 18:36 사장님: 강의 전에는 회색 강의 조각만 + 안 눌리는 에피소드 버튼 →
-   90%를 보면 그제서야 주인공이 나오고 '하기' → 에피소드를 마치면 고쳐진 모습. 21:23 사장님: 색은 조금씩 차지 않고 90%가 되면 한 번에.
-   다 보고 처음 돌아왔을 때 회색 조각이 딱 색으로 바뀌는 모습을 한 번 보여 줌. 색이 된 조각은 위에 작게 남고(누르면 다시 보기),
-   큰 버튼은 늘 같은 자리에 하나만: 큰 버튼은 늘 같은 자리에 하나만: 에피소드 하기 → 마치면 다음 강의(다 마쳤으면 없음).
+/* 맵 챕터 화면: 에피소드 주인공 (2026-12-28 사장님). 에피소드를 마치면 고쳐진 모습.
+   12/29 15:33 사장님: 강의를 봐야 열리던 것을 없앰. 에피소드는 처음부터 열려 있고, 강의는 위의 작은 조각으로 권함
+   (아직이면 회색 조각 + 이름 · 시간, 다 보면 색. 새로 다 보고 돌아오면 색이 되는 모습을 한 번).
+   큰 버튼은 늘 같은 자리에 하나만: 에피소드 하기 → 마치면 다음 에피소드(다 마쳤으면 없음).
    21:50 사장님: 한글 쓰기 = 수첩. 수첩은 1-2에서 여우가 건네주므로 여기에 버튼을 두지 않음.
-   HLHero.draw(빈 상자, 자료). 자료는 Mapa.dc.html의 hsVals가 만듦. v: 0 강의 전 · 1 에피소드 열림 · 2 에피소드 마침, nw: 방금 바뀐 값 */
+   HLHero.draw(빈 상자, 자료). 자료는 Mapa.dc.html의 hsVals가 만듦. v: 1 아직 · 2 마침, nw: 1 강의를 막 다 봄 · 2 에피소드를 막 마침 */
 (() => {
   'use strict';
   const D = document, W = window, M = (n) => `media/${n}.webp`;
-  /* 에피소드마다 주인공: img = [강의 전 · 열림, 마침] + 가로/세로, act = 움직이는 친구와 자세 셋 */
+  /* 에피소드마다 주인공: img = [열림, 마침] + 가로/세로, act = 움직이는 친구와 자세 셋 */
   const H = {
     '1-1': { img: ['ms-21-1', 'ms-21-2'], ar: 1.3 },
     '1-2': { act: 'fox', pose: ['sad', 'stand', 'joy'], ar: 1 / 1.332 },
@@ -37,12 +36,11 @@
 .hs .gh .pz{transform-origin:46% 60%;animation:hsS .55s cubic-bezier(.3,1.6,.5,1) .66s both}@keyframes hsS{0%{transform:none}30%{transform:scale(.93)}60%{transform:scale(1.12)}100%{transform:none}}
 .hs .gh i{position:absolute;left:46%;top:60%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;border:5px solid #FFF6D8;box-sizing:border-box;animation:hsW .6s ease-out .7s both}@keyframes hsW{0%{transform:scale(.55);opacity:0}15%{opacity:.95}100%{transform:scale(1.25);opacity:0}}
 .hs .nw2 .fg{animation:hsP2 .7s cubic-bezier(.3,1.5,.5,1) .3s both}@keyframes hsP2{0%{transform:none}35%{transform:scale(1.12,.94)}65%{transform:scale(.97,1.08)}100%{transform:none}}.hs .hd{animation:hsH .01s linear 1.98s both}@keyframes hsH{from{opacity:0}to{opacity:1}}
-.hs .pu .pz{animation:hsU .55s ease 2}.hs .tx{display:inline-block;margin-top:6px;padding:5px 16px 6px;border-radius:16px;background:rgba(255,251,243,.93)}.hs .tx .lb{margin:0}.hs .sm{display:block;font-size:16px;line-height:1.25;margin-top:1px;word-break:keep-all}
-.mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .go.go.of{background:#E3DED5!important}.mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .go.of.of{color:#8C8175!important}
+.hs .tx{display:inline-block;margin-top:6px;padding:5px 16px 6px;border-radius:16px;background:rgba(255,251,243,.93)}.hs .tx .lb{margin:0}.hs .sm{display:block;font-size:16px;line-height:1.25;margin-top:1px;word-break:keep-all}
+.mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .hb.hb.wt{display:flex!important;align-items:center;gap:6px;transform:translateX(-50%);width:max-content;text-align:left}.hs .wt .wp{flex:none}.hs .wt .tx{margin:0;flex:none}.hs .wt .sm{white-space:nowrap}
 .hs .rc{position:absolute;left:0;right:0;top:0;overflow:hidden;-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}.hs .ry{position:absolute;overflow:visible}.hs .ry g{transform-origin:0 0;animation:hsR 26s linear infinite}@keyframes hsR{to{transform:rotate(360deg)}}
 .hs .ry.nw{animation:hsO .8s cubic-bezier(.2,.8,.3,1) 1.65s both}@keyframes hsO{from{transform:scale(.1);opacity:0}to{transform:none;opacity:1}}
 .hs .in{animation:hsI .4s ease 2.25s both}@keyframes hsI{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-@keyframes hsU{45%{transform:scale(1.13)}}
 .hs .lb{display:block;margin-top:5px;font-size:19px;font-weight:700;line-height:1.15;word-break:keep-all}
 .hs .bb{display:inline-block;margin-top:5px;padding:7px 14px;border:1.6px solid #6E4B33;border-radius:16px;background:#FFFBF3;font-size:18px;font-weight:700;line-height:1.2;word-break:keep-all}
 .mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .go.go{padding:0 22px!important;border-radius:999px!important;background:#F4D36B!important;font-size:25px!important;font-weight:700!important;line-height:1.1;white-space:nowrap}
@@ -68,23 +66,23 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     if (!D.getElementById('hs-css')) { const s = D.createElement('style'); s.id = 'hs-css'; s.textContent = CSS; D.head.appendChild(s); }
     el.__d = d; el.className = 'hs';
     const G = geo(el); if (!(G.b - G.a > 60)) return;
-    const sig = JSON.stringify([d.i, d.tip, d.it.map((x) => [x.v, x.nw, x.t]), d.lec, d.nx && d.nx.t, Object.values(G).map(Math.round)]); if (el.__s === sig) return; el.__s = sig;
+    const sig = JSON.stringify([d.i, d.it.map((x) => [x.v, x.nw, x.t]), d.lec, d.nx && d.nx.t, Object.values(G).map(Math.round)]); if (el.__s === sig) return; el.__s = sig;
     const T = d.it[d.i], h = H[T.id], A = G.b - G.a, fh0 = Math.min(A * (A < 300 ? .45 : .55), 236), ar = arOf(h, T.v), fw = Math.min(fh0 * ar, G.w * (ar < .95 ? .4 : .5)), fh = fw / ar, fy = G.b - fh - (fh0 - fh) * .3;
-    const bh = A < 300 ? 42 : 50, th = d.tip ? 50 : 62, ph = Math.max(60, Math.min(A - th - bh - 22, 210)), y0 = G.a + Math.max(0, (A - ph - th - bh - 22) * .45);
+    const bh = A < 300 ? 42 : 50, ph = Math.max(60, Math.min(A - bh - 84, 210)), y0 = G.a + Math.max(0, (A - ph - bh - 84) * .45);
     const by = fy - 12 - bh, sp = Math.max(40, Math.min(by - 8 - G.a, 96)), sy = G.a + Math.max(0, (by - 8 - G.a - sp) * .6);
     let s = '';
     if (T.v === 1) { const R = Math.min(G.w * .56, fh0 * 1.15), y = fy + fh / 2; s += `<div class="rc" style="left:${G.cx - G.w / 2}px;right:auto;width:${G.w}px;height:${G.b}px"><svg class="ry ${T.nw ? 'nw' : ''}" style="${box(G.w / 2, y - R, R * 2, R * 2)}" viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="hsg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF0AE" stop-opacity="0"/></radialGradient></defs><circle r="82" fill="url(#hsg)"/><g>${[...Array(12)].map((_, i) => `<path d="M0 0L-9 -100L9 -100Z" fill="url(#hsg)" transform="rotate(${i * 30})"/>`).join('')}</g></svg></div>`; }
-    let n = 0; d.it.forEach((x, i) => { if (i === d.i || (d.tip && A < 330)) return; const q = H[x.id], w = x.v ? Math.min(G.w * .2, 84) * (arOf(q, x.v) < .95 ? .72 : 1) : A < 330 ? 46 : 62, hh = x.v ? w / arOf(q, x.v) : w * .909, X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
-    if (T.v) s += `<button type="button" class="hb mn ${T.nw === 1 ? 'nw' : T.nw ? 'nw2' : T.v === 1 ? 'on' : ''}" data-hero="1" aria-label="${esc(T.a)}" style="${box(G.cx, fy, fw, fh)}"><span class="fg"></span></button>`;
+    let n = 0; d.it.forEach((x, i) => { if (i === d.i) return; const w = Math.min(G.w * .2, 84) * (arOf(H[x.id], x.v) < .95 ? .72 : 1), hh = w / arOf(H[x.id], x.v), X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
+    s += `<button type="button" class="hb mn ${T.nw === 1 ? 'nw' : T.nw ? 'nw2' : T.v === 1 ? 'on' : ''}" data-hero="1" aria-label="${esc(T.a)}" style="${box(G.cx, fy, fw, fh)}"><span class="fg"></span></button>`;
     const L = d.lec, tag = L.href ? `a href="${esc(L.href)}" target="_blank" rel="noopener"` : 'button type="button"', end = L.href ? 'a' : 'button';
-    if (T.v === 0) { const w = Math.min(G.w - 24, 330), y = y0;
-      s += `<${tag} class="hb hs-lc${d.tip ? ' pu' : ''}" aria-label="${esc(L.a)}" style="${box(G.cx, y, w, ph + th + 6)}"><span style="display:block;width:${ph * 1.1}px;margin:0 auto;padding-left:${ph * .03}px;box-sizing:border-box">${piece(0, 1, 0, !L.href)}</span>${d.tip ? `<span class="bb" role="status">${esc(d.tip)}</span>` : `<span class="tx"><span class="lb">${esc(L.t)}</span><span class="sm">${esc(L.st)}</span></span>`}</${end}><button type="button" class="hb go of" data-hero="1" aria-disabled="true" aria-label="${esc(T.a)}" style="left:50%;transform:translateX(-50%);top:${y + ph + th + 18}px;height:${bh}px!important">${esc(T.t)}</button>`; }
-    else { const nw = T.nw === 1, at = `style="left:50%;transform:translateX(-50%);top:${by}px;height:${bh}px!important;line-height:${bh}px"`, w = sp * 1.1;
-      s += `<${tag} class="hb hs-lc ${nw ? 'hd' : ''}" aria-label="${esc(L.a + ' · ' + L.g)}" style="${box(G.cx + sp * .05, sy, w, sp)}">${piece(1, 2, 0, !L.href)}</${end}>`;
-      if (T.v === 2) { if (d.nx) s += `<button type="button" class="hb go nx" ${at}>${esc(d.nx.t)}</button>`; } else s += `<button type="button" class="hb go ${nw ? 'in' : ''}" data-hero="1" ${at}>${esc(T.t)}${esc(d.go)}</button>`;
-      if (nw) s += `<div class="gh" style="${box(G.cx + ph * .015, y0, ph * 1.1, ph)};--dx:${sp * .035 + (ph - sp) * .55}px;--dy:${sy - y0}px;--k:${sp / ph}">${piece(2, 1, 0, !L.href)}<i></i></div>`; }
+    const nw = T.nw === 1, at = `style="left:50%;transform:translateX(-50%);top:${by}px;height:${bh}px!important;line-height:${bh}px"`, w = sp * 1.1;
+    /* 강의: 다 봤으면 색이 된 조각만, 아직이면 회색 조각 옆에 이름과 시간 */
+    s += L.dn ? `<${tag} class="hb hs-lc ${nw ? 'hd' : ''}" aria-label="${esc(L.a)}" style="${box(G.cx + sp * .05, sy, w, sp)}">${piece(1, 2, 0, !L.href)}</${end}>`
+      : `<${tag} class="hb hs-lc wt" aria-label="${esc(L.a)}" style="left:${G.cx}px!important;top:${sy}px!important;height:${sp}px!important;max-width:${G.w - 28}px"><span class="wp" style="width:${w}px">${piece(0, 2, 0, !L.href)}</span><span class="tx"><span class="lb">${esc(L.t)}</span><span class="sm">${esc(L.st)}</span></span></${end}>`;
+    if (T.v === 2) { if (d.nx) s += `<button type="button" class="hb go nx" ${at}>${esc(d.nx.t)}</button>`; } else s += `<button type="button" class="hb go ${nw ? 'in' : ''}" data-hero="1" ${at}>${esc(T.t)}${esc(d.go)}</button>`;
+    if (nw) s += `<div class="gh" style="${box(G.cx + ph * .015, y0, ph * 1.1, ph)};--dx:${sp * .035 + (ph - sp) * .55}px;--dy:${sy - y0}px;--k:${sp / ph}">${piece(2, 1, 0, !L.href)}<i></i></div>`;
     el.innerHTML = s;
-    el.querySelectorAll('.sd').forEach((b) => { const i = +b.dataset.i; if (d.it[i].v) fig(b, H[d.it[i].id], d.it[i].v, b.offsetWidth); else b.querySelector('.fg').innerHTML = piece(0, 0, 1); b.onclick = () => el.__d.sel(i); });
+    el.querySelectorAll('.sd').forEach((b) => { const i = +b.dataset.i; fig(b, H[d.it[i].id], d.it[i].v, b.offsetWidth); b.onclick = () => el.__d.sel(i); });
     const mn = el.querySelector('.mn'), ac = mn && fig(mn, h, T.v, fw);
     if (T.nw) { const a1 = T.nw === 1, sfx = (n) => { try { W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} }; if (ac && a1) ac.play('stand'); setTimeout(() => { if (mn.isConnected) sfx('pop'); }, a1 ? 700 : 350); if (ac) setTimeout(() => { if (mn.isConnected) ac.play(a1 ? 'jump' : 'joy'); }, a1 ? 2450 : 500); }
     el.querySelectorAll('[data-hero]').forEach((b) => { b.onclick = () => el.__d.hero(); });

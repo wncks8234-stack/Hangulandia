@@ -7,6 +7,8 @@ PUBKEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'  # 공개 키(publisha
 FONT = os.environ.get('YL_HAND_TTF', os.path.join(HERE, 'omyu_es2.ttf'))
 def build(out):
     src = open(os.path.join(HERE, 'me.src.html'), encoding='utf-8').read()
+    # 앱과 같이 쓰는 AI 말(앱 ↔ 강의 · 교재 균형)
+    src = src.replace('/*__HLBAL__*/', open(os.path.join(HERE, '..', '..', 'src', 'shared', 'balance.js'), encoding='utf-8').read())
     chars = set(re.sub(r'<[^>]+>', '', src)) | set('0123456789US$·,.!¡¿?()- ')
     chars = ''.join(sorted(c for c in chars if not c.isspace() or c == ' '))
     o = subset.Options(); o.flavor = 'woff'; o.layout_features = ['*']
