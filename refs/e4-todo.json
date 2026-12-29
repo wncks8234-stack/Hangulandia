@@ -67,5 +67,22 @@
    "E4x",
    "PICTURE 17: edit the previous picture. Same camera, same background. The only change: Tosuni now holds the blank boarding pass out toward us with both paws, happy smile with closed eyes. The boarding pass stays completely blank."
   ]
+ ],
+ "pairs": [
+  [
+   "E4e2",
+   "refs/full-E4e.jpg",
+   "edit the attached picture. Exactly the same place, camera, light and drawing style. The only change: the bear has turned around and walks away toward the parked airplane, seen from behind, pulling his suitcase, one arm still waving."
+  ],
+  [
+   "E4f2",
+   "refs/full-E4f.jpg",
+   "edit the attached picture. Exactly the same place, camera, light and drawing style. The only change: the cat now runs happily toward the parked airplane, seen from the side and slightly behind, small backpack bouncing."
+  ],
+  [
+   "E4g2",
+   "refs/full-E4g.jpg",
+   "edit the attached picture. Exactly the same place, camera, light and drawing style. The only change: the penguin now waddles toward the parked airplane, seen from behind, pulling the small suitcase, scarf blowing a little in the wind."
+  ]
  ]
 }
