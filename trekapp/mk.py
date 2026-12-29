@@ -23,7 +23,7 @@ def seqk(L):
     K=[(0,)+WD]
     for a,b,v in L:K+=[(a,)+K[-1][1:],(b,)+v]
     return K
-KEY=seqk([(q_(m['lupa0']+5)-6,q_(m['lupa0']+5)+22,CD),(q_(m['rain']+2)-8,q_(m['rain']+2)+20,WD)])
+KEY=[(0,)+WD,(N,)+WD]   # 12-29 14:19 율미: 앱에서는 확대하지 않음. 이야기로 넘어갈 때만 확대
 '''+s[j:]
 i=s.index("        u=ez((i-N+34)/33)");j=s.index("out=cv2.warpAffine(out",i)
 s=s[:i]+"        u=ez((i-N+34)/33);cx,cy=z.pt(SX+.70*SW,SY+.15*SH);k_=1+1.5*u;tx,ty=lerp(cx,540,u),lerp(cy,620,u)\n        "+s[j:]

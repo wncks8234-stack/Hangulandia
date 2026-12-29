@@ -141,7 +141,7 @@ def seqk(L):
     K=[(0,)+WD]
     for a,b,v in L:K+=[(a,)+K[-1][1:],(b,)+v]
     return K
-KEY=seqk([(q_(m['lupa0']+5)-6,q_(m['lupa0']+5)+22,CD),(q_(m['rain']+2)-8,q_(m['rain']+2)+20,WD)])
+KEY=[(0,)+WD,(N,)+WD]   # 12-29 14:19 율미: 앱에서는 확대하지 않음. 이야기로 넘어갈 때만 확대
 for p_,k2 in zip(KEY,KEY[1:]):assert k2[0]>=p_[0],(p_,k2)
 if __name__=='__main__':
     a=sys.argv[1:]
