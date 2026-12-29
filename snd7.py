@@ -1,11 +1,12 @@
 # 2부 소리: 노래 m7_1 + 앱 녹음(나 · 비 · 나비) + 작은 효과음 → story7.wav
 import subprocess,numpy as np,scipy.io.wavfile as w
+from warp7 import GI
 SR=48000;W='/home/claude/wx/';MD='/home/claude/dev/assets/media/'
 dec=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
 FX=lambda k:np.fromfile(W+f'fx/{k}.f32',np.float32)[:,None]*np.ones((1,2),np.float32)
-o=dec('m7_1.wav')[:70*SR];n=len(o);dk=np.ones(n);fx=np.zeros((n+SR*3,2))
+o=dec('m7_1.wav')[:78*SR];n=len(o);dk=np.ones(n);fx=np.zeros((n+SR*3,2))
 def put(a,t,v,d=0):
-    i=int(t*SR);fx[i:i+len(a)]+=a*v
+    t=GI(t);i=int(t*SR);fx[i:i+len(a)]+=a*v
     if d:dk[int((t-.15)*SR):int((t+d)*SR)]=.5
 r=np.random.default_rng(2);nz=lambda s:r.normal(0,1,int(s*SR))
 def lp(x,a):

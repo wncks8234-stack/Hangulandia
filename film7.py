@@ -128,4 +128,14 @@ DK=dict(edge=(52,44,70),ew=.10)
 def night(t0,t1,ko,es):
     k=rich(ko,KO,True);return [Soft(t0,t1,[k],296,.13,**DK),Soft(t0+.35,t1,[rich(es,ES,True)],296+int(k[0]*1.24),.08,**DK)]
 caps+=night(15.8,18.3,'오늘은 *하나도* 못 찾았어요.','Hoy no encontró ninguna.')
+# 빠르기(12-29 11:16 율미: 이야기는 아주 조금 여유롭게, 특히 초반). 위의 시각은 처음 판 기준이고, 여기서 한꺼번에 늘림
+from warp7 import G,GI,KN
+import ep
+_r=ep.render
+class _C:
+    def __init__(s,c):s.c=c
+    def draw(s,f,t):s.c.draw(f,G(t))
+def _slow(name,SH,caps,dur,audio,frames=None):
+    return _r(name,[(GI(a),(lambda t,fn=fn:fn(G(t))),GI(a+x)-GI(a)) for a,fn,x in SH],[_C(c) for c in caps],GI(dur),audio,frames=frames)
+ep.render=_slow
 if __name__=='__main__':film('E7',shots,caps,END,D=D,first_dark=False)

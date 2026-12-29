@@ -9,6 +9,7 @@ SEG=[('w',8,m['curtain']+4,1,0),('w',m['curtain']+4,m['room']-6,1.4,0),('w',m['r
 ('w',m['badge0']+31,m['badge']-14,1.4,9),('w',m['rain']+2,m['last'],1.42,9),('w',m['last'],m['end']-1,1.1,0)]
 SEQ=[]
 for k,a,b,st,x in SEG:
+    st*=1.13   # 11:16 율미: 앱은 조금만 더 빠르게
     for i in range(int((b-a)/st)):SEQ.append((k,min(J[k]['n']-1,int(a+i*st)),i,x))
 N=len(SEQ);R0=10**6;RN=40
 def fidx(k,n):
