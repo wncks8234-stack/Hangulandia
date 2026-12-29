@@ -467,7 +467,9 @@ noZoom(document);
     try { var d = fr.contentDocument; if (d && d.title) document.title = d.title; } catch(e){}
     try { history.replaceState(history.state, '', './'); } catch(e){}
     try { W.__hlTsnRender && W.__hlTsnRender(); } catch(e){} }
-  function show(u){ var U = abs(u); if (!U) return; W.__hlNavT = Date.now(); var k = keyOf(U); want = k; var cur = F(), fr = frames[k];
+  /* 2026-12-29 사장님: 회원이 아니면(또는 확인 전이면) 홈의 안내 화면 말고는 못 감 */
+  function barred(){ try { return !!(W.__hlAuth && W.__hlAuth.enabled) && W.localStorage.getItem('yoolmi-paid') !== '1'; } catch(e){ return false; } }
+  function show(u){ if (barred() && !/Main\.dc\.html/.test(String(u || ''))) u = 'Main.dc.html'; var U = abs(u); if (!U) return; W.__hlNavT = Date.now(); var k = keyOf(U); want = k; var cur = F(), fr = frames[k];
     if (fr && !fr.isConnected) { delete frames[k]; fr = null; }
     if (fr && fr.__ready && sameDoc(fr, U) && k !== 'misc') { touch(k); swapTo(fr); return; }
     if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }

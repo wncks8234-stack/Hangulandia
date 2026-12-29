@@ -37,7 +37,7 @@
   function lang() { try { return (W.localStorage.getItem('yoolmi-lang') || 'ko') === 'es' ? 'es' : 'ko'; } catch (e) { return 'ko'; } }
   function vis(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
 
-  function run(ST, opt, host) {
+  function run(ST, opt, host) { /* 12/29: 회원 확인 전 · 비회원 안내 화면 위에는 안내를 띄우지 않음 */ try { var HA = window.parent.__hlAuth; if (HA && HA.enabled && window.localStorage.getItem('yoolmi-paid') !== '1') return; } catch (e) {} 
     opt = opt || {}; opt.single = true;
     if (D.getElementById('hl-tour')) return;
     var ko = lang() === 'ko';
