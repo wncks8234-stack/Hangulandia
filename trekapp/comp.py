@@ -3,12 +3,10 @@ import cv2,json,sys,subprocess,math,numpy as np,cairocffi as C
 D='/home/claude/wx/';W,H=1080,1920
 J={'w':json.load(open(D+'fr/w.json'))};m={n:a for a,n in J['w']['marks']}
 PT=[t[0] for t in J['w']['taps'] if t[0]>m['hit 바다']][0]   # 오리(pato) 빗방울을 치기 직전까지
-SEG=[('w',8,m['curtain']+4,1,0),('w',m['curtain']+4,m['room']-6,1.4,0),('w',m['room']-6,m['ask']+4,1,0),('w',m['ask']+4,m['pack']+4,1,0),('w',m['pack']+4,m['packed']-8,1.55,0),
-('w',m['lupa0']+6,m['lupa2']+3,1.12,9),('w',m['bru']+4,m['bruM'],1.05,9),('w',m['bruM'],m['bru2']+9,1.05,0),('w',m['pz']+3,m['pzok'],1.02,9),('w',m['pzok'],m['pzok']+46,1,0),
-('w',m['badge0']+31,m['badge']-14,1.4,9),('w',m['rain']+2,m['hit 바다']+12,1.42,9),('w',m['hit 바다']+12,PT-2,1.0,0)]
+# 빠르기는 찍을 때 정함(shoot1.py의 t.v). 여기서는 한 장도 건너뛰지 않음 → 끊김 없음
+SEG=[('w',6,m['packed']-5,1,0),('w',m['lupa0']+5,m['lupa2']+3,1,10),('w',m['bru']+4,m['bru2']+8,1,10),('w',m['pz']+3,m['pzok']+33,1,10),('w',m['badge0']+20,m['badge']-9,1,10),('w',m['rain']+2,PT-2,1,10)]
 SEQ=[]
 for k,a,b,st,x in SEG:
-    st*=1.13   # 11:16 율미: 앱은 조금만 더 빠르게
     for i in range(int((b-a)/st)):SEQ.append((k,min(J[k]['n']-1,int(a+i*st)),i,x))
 N=len(SEQ);R0=10**6;RN=40
 def fidx(k,n):
@@ -132,7 +130,7 @@ def frame(i):
     paint(out,lambda c:front(c,z))
     put_title(out,184)
     if ZOOM and i>=N-34:   # 화면 속으로 들어가며 이야기로
-        u=ez((i-N+34)/33);cx,cy=z.pt(SX+.31*SW,SY+.15*SH);k_=1+1.5*u;tx,ty=lerp(cx,540,u),lerp(cy,620,u)
+        u=ez((i-N+34)/33);cx,cy=z.pt(SX+.70*SW,SY+.15*SH);k_=1+1.5*u;tx,ty=lerp(cx,540,u),lerp(cy,620,u)
         out=cv2.warpAffine(out,np.float32([[k_,0,tx-k_*cx],[0,k_,ty-k_*cy]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);v=ez((i-N+22)/21);out=cv2.addWeighted(FIRST,v,out,1-v,0)
     elif not ZOOM and i>N-14:out=cv2.addWeighted(out,(N-i)/14,np.full_like(out,255),1-(N-i)/14,0)
     return out
@@ -143,7 +141,7 @@ def seqk(L):
     K=[(0,)+WD]
     for a,b,v in L:K+=[(a,)+K[-1][1:],(b,)+v]
     return K
-KEY=seqk([(q_(m['lupa0']+6)-6,q_(m['lupa0']+6)+22,CD),(q_(m['rain']+2)-8,q_(m['rain']+2)+20,WD)])
+KEY=seqk([(q_(m['lupa0']+5)-6,q_(m['lupa0']+5)+22,CD),(q_(m['rain']+2)-8,q_(m['rain']+2)+20,WD)])
 for p_,k2 in zip(KEY,KEY[1:]):assert k2[0]>=p_[0],(p_,k2)
 if __name__=='__main__':
     a=sys.argv[1:]

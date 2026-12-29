@@ -29,14 +29,14 @@ def mk(p,b,ls={},dsf=2):
     pg.add_init_script(PRE+CLK+LIVE)
     return pg
 class T:
-    def __init__(s,pg,tag):s.pg=pg;s.tag=tag;s.n=0;s.taps=[];s.marks=[];s.on=True;s.map=[]
+    def __init__(s,pg,tag):s.pg=pg;s.tag=tag;s.n=0;s.taps=[];s.marks=[];s.on=True;s.map=[];s.v=1.0
     def fr(s,k='Quiz'):return next((f for f in s.pg.frames if k in f.url),None)
     def mark(s,m):s.marks.append([s.n,m]);print(s.tag,s.n,m,flush=True)
     def f(s,k=1):
         for _ in range(k):
             for q in s.pg.frames:
-                try:q.evaluate('dt=>window.__step&&window.__step(dt)',DT)
+                try:q.evaluate('dt=>window.__step&&window.__step(dt)',DT*s.v)
                 except Exception as e:pass
             if s.on:s.pg.screenshot(path=f'{F}/{s.tag}{s.n:05d}.jpg',type='jpeg',quality=93,animations='allow');s.n+=1
-    def sec(s,t):s.f(round(t*30))
-    def skip(s,t):s.on=False;s.f(round(t*30));s.on=True
+    def sec(s,t):s.f(round(t*30/s.v))
+    def skip(s,t):s.on=False;s.f(round(t*30/s.v));s.on=True

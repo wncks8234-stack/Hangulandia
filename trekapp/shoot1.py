@@ -17,7 +17,7 @@ class U_(T):
         if not xy:
             print('!! 없음',js);s.pg.screenshot(path='/tmp/miss.png');s.save();raise SystemExit
         s.taps.append([s.n,*xy]);s.f(pre);s.q("()=>window.__el.click()")
-    def slide(s,sl,n=16):
+    def slide(s,sl,n=14):
         r=s.q("(sl)=>{const k=[...document.querySelectorAll('[data-sl=\"'+sl+'\"] [data-knob]')].filter(e=>e.getBoundingClientRect().width>0)[0];window.__k=k;const r=k.getBoundingClientRect(),T=k.closest('[data-sl]').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,T.right-24]}",sl)
         x,y,X2=r;ev="([t,X,Y])=>window.__k.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,clientX:X,clientY:Y,isPrimary:true}))"
         a=s.n;s.q(ev,['pointerdown',x,y]);P=[]
@@ -40,20 +40,20 @@ with sync_playwright() as p:
     pg.evaluate("__hlGo('Quiz.dc.html#words')");pg.wait_for_timeout(9000)
     pg.evaluate("()=>{window.__hold=1;const o=window.__hlSfx;window.__hlSfx=k=>{window.__sl.push([window.__fn||0,'fx:'+k])};window.__sl=[]}");pg.wait_for_timeout(300)
     t=U_(pg,'w');t.drags=[];t.cur=t.fr();t0=time.time()
-    t.mark('camp');t.sec(1.5);t.tap("document.querySelector('button.hs')");t.mark('curtain');t.sec(3.4);t.mark('room');t.sec(.5)
-    t.tap("[...document.querySelectorAll('[data-g7=\"29\"]')].pop()");t.mark('ask');t.sec(1.2);t.tap("document.querySelector('.go.hz')");t.mark('pack');t.sec(3.6)
+    t.v=1.13;t.mark('camp');t.sec(1.5);t.tap("document.querySelector('button.hs')");t.v=1.55;t.mark('curtain');t.sec(3.4);t.v=1.13;t.mark('room');t.sec(.5)
+    t.tap("[...document.querySelectorAll('[data-g7=\"29\"]')].pop()");t.mark('ask');t.sec(1.2);t.tap("document.querySelector('.go.hz')");t.v=1.7;t.mark('pack');t.sec(3.6)
     t.mark('packed');t.tap("document.querySelector('.vw-bag:not(.vw-bagE)')");t.sec(.4);t.skip(1);
     t.on=False
     for _ in range(8):
         if 'Uno menos' in t.q("document.body.innerHTML") and t.q("()=>{const e=document.querySelector('[aria-label=\"Uno menos\"]');if(e&&!e.disabled)e.click();return 1}"):t.f(6)
     t.on=True
     if t.q("()=>!!(%s)"%B('Vamos')):t.mark('ask2');t.sec(.5);t.tap(B('Vamos'))
-    t.wait('[data-sl="intro"] [data-knob]');t.mark('lupa0');t.sec(.8);t.mark('lupa');t.sec(2.6);t.slide('intro');t.mark('lupa2');t.sec(1.0)
+    t.wait('[data-sl="intro"] [data-knob]');t.v=1.25;t.mark('lupa0');t.sec(.8);t.mark('lupa');t.sec(2.6);t.slide('intro');t.mark('lupa2');t.sec(1.0)
     t.on=False;t.slide('intro',6);t.sec(2);t.q("()=>{(%s).click()}"%B('Usar la br'));t.sec(2);t.on=True
-    t.mark('bru0');t.sec(.6);t.tap(B('Comprobar'));t.mark('bru');t.sec(1.5);t.tap(B('significado'));t.mark('bruM');t.sec(1.4);t.slide('rec');t.mark('bru2');t.sec(.9)
+    t.mark('bru0');t.sec(.6);t.tap(B('Comprobar'));t.v=1.18;t.mark('bru');t.sec(1.5);t.tap(B('significado'));t.mark('bruM');t.sec(1.4);t.slide('rec');t.mark('bru2');t.sec(.9)
     t.on=False;t.q("()=>{(%s).click()}"%B('significado'));t.sec(1);t.slide('rec',6);t.sec(2);t.on=True
-    t.mark('pz0');t.sec(.4);t.tap(B('Empezar'));t.mark('pz');t.sec(1.1);t.tap(TL('오'));t.sec(.55);t.tap(TL('리'));t.mark('pzok');t.sec(2.6)
-    t.on=False;t.sec(1);t.q("()=>{(%s).click()}"%TL('나'));t.sec(.4);t.q("()=>{(%s).click()}"%TL('무'));t.f(20);t.on=True;t.mark('badge0');t.sec(4);t.mark('badge');t.save()
+    t.mark('pz0');t.sec(.4);t.tap(B('Empezar'));t.v=1.15;t.mark('pz');t.sec(1.1);t.tap(TL('오'));t.sec(.55);t.tap(TL('리'));t.mark('pzok');t.sec(2.6)
+    t.on=False;t.sec(1);t.q("()=>{(%s).click()}"%TL('나'));t.sec(.4);t.q("()=>{(%s).click()}"%TL('무'));t.f(20);t.on=True;t.v=1.55;t.mark('badge0');t.sec(4);t.mark('badge');t.save()
     pg.evaluate("window.__hlRain({lang:'es',exit:'camp',words:[['나무','árbol'],['바다','mar'],['오리','pato'],['포도','uva'],['우유','leche'],['바나나','plátano'],['아기','bebé'],['지도','mapa']],say(w){__sl.push([window.__fn||0,'ko:'+w])},win(){return 5},onClose(){}})")
     t.on=False;ev=lambda c:rf.evaluate("c=>window.__ev(c)",c);rf=None
     for _ in range(100):
@@ -64,14 +64,14 @@ with sync_playwright() as p:
         except Exception:pass
     t.cur=rf
     print(ev("(()=>{for(const d of [...drops])drop(d,'x',1);const O=['우유','오리','바다','나무'];const all=[...LEARN];bag[0]=O.map(k=>all.find(w=>w[0]===k)).filter(Boolean);n0=0;next=.05;return bag[0].map(w=>w[0]).join()})()"))
-    pg.wait_for_timeout(300);t.f(16);t.on=True;t.mark('rain')
+    pg.wait_for_timeout(300);t.f(16);t.on=True;t.v=1.55;t.mark('rain')
     for w in('나무','바다','오리'):
         for _ in range(120):
             if ev("drops.some(d=>d.word[0]==='%s'&&d.p>.07)"%w):break
             t.f()
         ev("drops.forEach(d=>hint(d))");t.sec(.35)
         for k in ev("keysOf('%s')"%w):
-            t.taps.append([t.n]+ev("(()=>{const r=K['%s'].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()"%k));t.f(3);ev("press('%s')"%k);t.f(3)
+            t.taps.append([t.n]+ev("(()=>{const r=K['%s'].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()"%k));t.f(2);ev("press('%s')"%k);t.f(2)
         t.mark('hit '+w);ev("next=.25");t.sec(.3)
     for _ in range(60):
         if ev("drops.length>0&&drops[0].p>.06"):break

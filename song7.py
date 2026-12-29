@@ -6,7 +6,7 @@ from scipy import signal as sg
 from scipy.ndimage import minimum_filter1d,gaussian_filter1d
 from pedalboard import Pedalboard,HighpassFilter,HighShelfFilter,PeakFilter,Compressor
 import pyloudnorm as pl
-SR=48000;D=64.0;BT=.5;SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3';TMP=os.environ.get('TMPDIR','/tmp')+'/s6b';os.makedirs(TMP,exist_ok=True)
+SR=48000;D=66.0;BT=.5;SF='/usr/share/sounds/sf3/MuseScore_General_Full.sf3';TMP=os.environ.get('TMPDIR','/tmp')+'/s6b';os.makedirs(TMP,exist_ok=True)
 NN=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
 def p(s): return 12*(int(s[-1])+1)+NN[s[0]]+s.count('#')-s[1:].count('b')
 Q={'':(0,4,7),'m':(0,3,7),'7':(0,4,7,10),'m7':(0,3,7,10)}
@@ -16,7 +16,7 @@ T=dict(I1='C|G4:.5 A4:.5 B4:1 C5:2',A1='C Em|E5:1 D5:.5 C5:.5 B4:1 G4:1',A2='F C
 B1='F G|C5:.5 D5:.5 E5:1 D5:2',B2='Em Am|B4:1 D5:1 C5:2',B3='Dm7 G7|A4:.5 B4:.5 C5:1 F5:1 D5:1',B4='C G7|E5:1.5 C5:.5 D5:2',E1='F G7|A4:1 C5:1 F5:1 D5:1',I2='F C|A4:.5 C5:.5 F5:1 E5:2',E3='Dm7 G7|F5:1 E5:.5 D5:.5 B4:1 D5:1',E2='C|C5:4')
 # 마디: (가락, 세기, 옮김). 0-6초 똑똑 · 6-14 문이 열림 · 14-22 편지 · 22-30 심기 · 30-38 꽃밭 · 38-50 모두 함께 · 50-54 끝
 G_=7;H=9
-F=[('I1',.36,G_),('A1',.40,G_),('A2',.44,G_),('A4',.48,G_),('B1',.56,G_),('B2',.56,G_),('B3',.28,G_),('B4',.28,G_),('A3',.26,G_),('A4',.30,G_),('I1',.30,G_),('A1',.46,G_),('B1',.42,G_),('B4',.36,G_),('K',.3,G_),('K2',.35,G_),('K',.35,G_),('K2',.4,G_),('E1',.52,G_),('B4',.62,G_)]+[(w,.92,H) for w in('A1','A2','A3','A4')]+[(w,.88,H) for w in('B1','B2','B3','B4')]+[('A1',1.,H),('I2',.82,H),('E3',.86,H),('E2',.9,H)]
+F=[('I1',.36,G_),('A1',.40,G_),('A2',.44,G_),('A4',.48,G_),('B1',.56,G_),('B2',.56,G_),('B3',.28,G_),('B4',.28,G_),('A3',.26,G_),('A4',.30,G_),('I1',.30,G_),('A1',.46,G_),('A2',.48,G_),('B1',.42,G_),('B4',.36,G_),('K',.3,G_),('K2',.35,G_),('K',.35,G_),('K2',.4,G_),('E1',.52,G_),('B4',.62,G_)]+[(w,.92,H) for w in('A1','A2','A3','A4')]+[(w,.88,H) for w in('B1','B2','B3','B4')]+[('A1',1.,H),('I2',.82,H),('E3',.86,H),('E2',.9,H)]
 PR=dict(flute=73,clar=71,pizz=45,bass=32,harp=46,glock=9,strings=48,horn=60,guitar=24,drum=-1,trum=56,piano=0)
 def make(ver):
     R=np.random.default_rng(60+ver);E={k:[] for k in PR}
@@ -73,8 +73,8 @@ def make(ver):
     def gliss(b,lo,tr,up=14,v=.42,st=.07):  # 하프가 주르륵 올라감 → 다음 부분을 염
         sc=[m for m in range(lo,lo+40) if (m-tr)%12 in(0,2,4,5,7,9,11)][:up]
         for i,m in enumerate(sc):n('harp',b-(up-i)*st*2,m,1.2,v*(.6+.6*i/up))
-    gliss(16,60,G_);gliss(44,57,G_);gliss(80,55,H,18,.55);gliss(112,57,H,16,.45)
-    for b in(80,112):n('drum',b,49,2,.40)
+    gliss(16,60,G_);gliss(44,57,G_);gliss(84,55,H,18,.55);gliss(116,57,H,16,.45)
+    for b in(84,116):n('drum',b,49,2,.40)
     dry=np.zeros((int((D+3)*SR),2));wet=dry.copy()
     LV=dict(flute=(.62,.30,.10),clar=(1.1,.28,-.2),pizz=(3.0,.22,-.25),bass=(.95,.08,.05),harp=(1.15,.32,.25),glock=(4.5,.35,.35),strings=(.85,.42,-.1),horn=(1.1,.5,.3),guitar=(1.7,.15,.3),drum=(2.6,.16,.2),trum=(1.5,.35,-.3),piano=(1.5,.34,-.08))
     for k,ev in E.items():
@@ -98,5 +98,5 @@ def make(ver):
     e=int(1.0*SR);y[-e:]*=(np.cos(np.linspace(0,np.pi/2,e))**1.5)[:,None];M=pl.Meter(SR);y=y*10**((-15-M.integrated_loudness(y))/20)
     a=np.abs(y).max(1);nd=np.minimum(1,.85/np.maximum(a,1e-6));w=int(.004*SR);gg=gaussian_filter1d(minimum_filter1d(nd,w*8),w*2);y=np.clip(y*gg[:,None],-.89,.89)
     sf.write(f'm7_{ver}.wav',y,SR,subtype='PCM_16');print(f'm7_{ver}','%.1f LUFS'%M.integrated_loudness(y),'최대 %.2f'%np.abs(y).max(),'눌림 %.1fdB'%(20*np.log10(gg.min())))
-    db=[20*np.log10(np.sqrt((y[int(i*2*SR):int((i*2+2)*SR)]**2).mean())+1e-9) for i in range(32)];print('2초마다 크기',' '.join('%.0f'%q for q in db))
+    db=[20*np.log10(np.sqrt((y[int(i*2*SR):int((i*2+2)*SR)]**2).mean())+1e-9) for i in range(33)];print('2초마다 크기',' '.join('%.0f'%q for q in db))
 for v in (sys.argv[1:] or '12'):make(int(v))
