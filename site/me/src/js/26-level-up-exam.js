@@ -39,6 +39,8 @@ var EXK={LH:{kind:'LH_FIN',next:'SS'},SS:{kind:'SS_UP',next:'GE'},GE:{kind:'GE_F
 function exLv(kind){return kind==='LH_FIN'?'LH':kind==='SS_UP'?'SS':'GE';}
 function exName(kind){return kind==='LH_FIN'?lc('씨앗 수료 시험','Examen final de Semilla'):kind==='SS_UP'?lc('새싹 → 꽃잎 시험','Examen Brote → Pétalo'):lc('꽃잎 수료 시험','Examen final de Pétalo');}
 function vExam(kind){
+  /* 2026-12-29 사장님: 무료 학생이 주소를 직접 쳐도 잠금 화면. 강의를 다 듣고 이용만 끝난 학생은 그대로 볼 수 있음 */
+  if(!isPaid()&&!lvDone(exLv(kind)))return shell('lessons',lockPg(lc('시험은 레벨을 시작하면 열려요','Los exámenes se abren con un nivel'),[lc('강의를 모두 들으면 볼 수 있어요','Se abren al terminar todas las clases'),lc('합격하면 수료증을 받아요','Si apruebas, recibes tu certificado'),lc('떨어져도 다음 날 다시 볼 수 있어요','Si no apruebas, puedes repetirlo al día siguiente')]));
   var ko=lang==='ko',lvX=exLv(kind),isUp=kind!=='GE_FIN',name=exName(kind),back=kind==='SS_UP'?'#/up':'#/lessons';
   var shell0=shell;shell=function(r,x){return shell0('lessons',lsHead(lvX)+x+'</div>');};try{
   /* 2026-12-23 율미 결정: 한국 시험지 느낌 (명조체, ①②③④, 성명 칸, 끝에 채점된 시험지 한 장) */

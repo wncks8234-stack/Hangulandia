@@ -115,7 +115,7 @@ function rdShelf(){var el=document.getElementById('bkpane'),L=byId(BD.id);if(!el
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crb],[data-rdx],[data-rdf],[data-crt]');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
   if(b.dataset.rdx!==undefined){if(c.contains('crbo')){c.remove('crbo');CR.tab='b';crMode('pick');return;}rdShelf();return;}
   if(b.dataset.rdf!==undefined){RDR.follow=RDR.due=true;RDR.at=CR.t||SEG.at;rdBack();rdJump(true);return;}
-  if(b.dataset.crt!==undefined){if(b.dataset.crt==='r'){crHome();return;}CR.tab=b.dataset.crt;if(!fsOn())fsSet(true,true);else crDraw();window.scrollTo(0,0);crDeal();return;}
+  if(b.dataset.crt!==undefined){if(b.dataset.crt==='r'){crHome();return;}CR.tab=b.dataset.crt;var pv=b.dataset.crt==='v'?crFirst(L):null;if(!fsOn())fsSet(true,true);else crDraw();window.scrollTo(0,0);if(pv){location.hash='#/lesson/'+pv.id;return;}crDeal();return;}
   var x=byId(b.dataset.crb);if(!x)return;if(!x.open){location.hash='#/billing';return;}
   if(CR.v==='pick'){crChoose(L,{b:x.id},'b',b.querySelector('.bcv'));return;}
   CR.ab=x.id;RDR.pt='';crOpenBook(L);});

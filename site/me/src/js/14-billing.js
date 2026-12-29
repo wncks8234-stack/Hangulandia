@@ -86,7 +86,7 @@ function lvIntro(){var row=function(l){return '<li><button data-act="bpgo" data-
 function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('결제 도움말','Ayuda con el pago')+'</summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p>'+legal()+'</details>'+
   (gift?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+'</div>';}
 function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded();
-  return shell('billing','<h1 class="hi hand lvh1">'+lc('어디서 시작할까요?','¿Por dónde empiezas?')+'</h1>'+(le?'<p class="li3n">'+esc(endedT(le))+' '+endedP()+'</p>':'')+lvPanel(lvRec())+(le?'<p class="lp-n"><button class="lk" data-act="billh">'+lc('결제 내역','Mis pagos')+'</button></p>':'')+lvFoot(1));}
+  return shell('billing','<h1 class="hi hand lvh1">'+lc('어디서 시작할까요?','¿Por dónde empiezas?')+'</h1>'+(le?'<p class="li3n"><b>'+esc(endedT(le))+'</b>'+endedP()+'</p>':'')+lvPanel(lvRec())+(le?'<p class="lp-n"><button class="lk" data-act="billh">'+lc('결제 내역','Mis pagos')+'</button></p>':'')+lvFoot(1));}
 function vBilling(){
   if(mine().length)return vBillPaid();
   payLocal();

@@ -86,6 +86,8 @@ function crReady(L){nbList(function(){var e=document.getElementById('crhome'),x=
    +card('b',!!g.b,g.b?'<span class="bcv"><img src="'+IMG+'book-'+esc(g.b.level)+'-cvl.webp" alt="" width="640" height="905">'+(nm?'<em class="mknm">'+esc(nm)+'</em>':'')+rdMark(g.b.id)+'</span>':'',g.b?lc('교재 ','Material ')+g.b.no:lc('교재 고르기','Elige un material'),g.b?title(g.b):lessonsOf(L.level).some(function(x){return x.pdf;})?lc('같이 펼 교재를 하나만','Solo uno para acompañar'):lc('만들고 있어요','Está en camino'))+'</div>';
   if(g.b&&(!DEMO||!isPaid()))setTimeout(function(){if(document.getElementById('crhome')&&!document.hidden)rdLoad(g.b).catch(function(){});},600);/* 고른 교재를 미리 받아, 카드가 커질 때 바로 책이 보이게 */
   CR.pop='';return h+'<div class="crye"><button class="crgo" data-cre'+(g.p||g.b?'':' disabled')+'>'+lc('입장하기','Entrar')+'</button>'+(nx?'<button class="cryn" data-crn="'+nx.no+'">'+lc('다음 조각으로 바꾸기: ','Cambiar a la siguiente: ')+esc(nx.n)+'</button>':'')+'</div>';}
+/* 2026-12-29 사장님: 지금 강에 영상이 없으면 볼 수 있는 강을 먼저 엶(아직 안 들은 강 → 영상 있는 첫 강). 바꿀 것이 없으면 null */
+function crFirst(L){if(!L.open||L.video)return null;var a=lessonsOf(L.level).filter(function(x){return x.open&&x.video;});return a.filter(function(x){return !x.done;})[0]||a[0]||null;}
 function crHome(){var L=byId(BD.id),e=document.getElementById('crhome');if(fsOn())fsSet(false);if(e&&L)e.innerHTML=crReady(L);window.scrollTo(0,0);}
 /* 2026-12-29 사장님(시안 2번): 입장하기 = 카드가 그대로 커져 수업 창이 됨, 나가기 = 거꾸로. 고른 조각 · 교재는 그 자리에서 카드로 날아옴.
    브라우저 전체 화면은 화면 크기를 바꿔 움직임을 끊으므로, 다 펼쳐진 다음에 켜고 끔(CDN) */
