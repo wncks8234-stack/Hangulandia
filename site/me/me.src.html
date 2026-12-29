@@ -2603,7 +2603,7 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .dcm{transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 .dc3.go .dcm.pk{z-index:2}
 .dc3.go .dcm:not(.pk){opacity:0;transform:translateY(26px) scale(.9)}
-.dcfly{position:fixed;z-index:40;object-fit:cover;border-radius:18px;pointer-events:none;will-change:transform,opacity}.dcpp{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden}.dcpp i{position:absolute;top:0;display:block;will-change:transform,opacity}
+.dcfly{position:fixed;z-index:40;object-fit:cover;border-radius:18px;pointer-events:none;will-change:transform,opacity}
 /* 다른 기기에서 이미 뽑은 날: 뒷면 카드 한 장 */
 .dc3:has(.dcm:only-child){justify-content:center}@media (max-width:760px){.dc3 .dcm:only-child{flex:none;width:min(46vw,190px)!important}}
 .dc:has(.dc3.go) .dch,.dc:has(.dc3.go) .dcgate{opacity:0;transition:opacity .3s ease}
@@ -4334,7 +4334,7 @@ function homeMis2(){var a=myAI(),M=[];try{M=YLAIM.msgs();}catch(e){}var m=M[0]||
   var o={n:L?L.no:1,N:P?P.N:0,k:P?P.k:0,d:dT},prog=P&&P.k&&P.k<P.N?S2(g.d?2:1,o):tx(!g.d?2:g.d>=g.N?10:1);
   /* 오늘 한마디 · 다 했을 때 */
   var hasV=open.some(function(x){return x.k==='v';}),pv=(it.filter(function(x){return x.k==='r';})[0]?stPrev(L)||L:L),hd=!it.length?tx(8):hasV&&P&&P.nx&&P.nx.l?S2(3,{l:P.nx.l}):hasV?S2(4,o):k0==='b'?S2(5,o):k0==='r'?S2(6,{n:pv?pv.no:o.n}):S2(7),
-    now=P&&P.k&&P.k<P.N?S2(9,{n:o.n,k:ko?HBORD[P.k-1]||P.k:P.k}):g.d&&(!P||!P.k)?S2(10,{d:dT}):S2(11,o),kn=P?P.s.map(function(p){return p.l;}).filter(Boolean).slice(-2):[],kn1=kn.length?S2(12,{l:kn.length>1?(ko?hbWa(kn[0])+' '+kn[1]:kn[0]+' y '+kn[1]):kn[0]}):'',nx1=P&&P.nx&&P.nx.l?S2(13,{l:P.nx.l}):'';
+    now=P&&P.k&&P.k<P.N?S2(9,{n:o.n,k:ko?HBORD[P.k-1]||P.k:P.k}):g.d&&(!P||!P.k)?S2(10,{d:dT}):S2(11,o),kn=P?P.s.map(function(p){return p.l;}).filter(Boolean).slice(-2):[],kn1=kn.length?S2(12,{l:kn.length>1?(ko?hbWa(kn[0])+' '+kn[1]:kn[0]+' y '+kn[1]):kn[0]}):'';
   if(all)hd=now;
   /* 하루 한 번: 아직 못 봤으면 wait(보이면 시작), 도는 중에 다시 그려지면 이어서. 다 했을 때도 하루 한 번 */
   var gp=P&&P.k&&P.k<P.N?{N:P.N,d:P.k,D:g.D,st:g.st,r:g.r}:g;/* 말이 조각을 세면 막대도 조각으로 */
@@ -4345,11 +4345,11 @@ function homeMis2(){var a=myAI(),M=[];try{M=YLAIM.msgs();}catch(e){}var m=M[0]||
   var w1=all||!open.length?0:7500;
   var tz=0;sc=sc.map(function(s){var at=tz;tz+=s[0];return '<div class="ps'+(s[2]?' one':'')+'" style="--in:'+at+'ms;--o:'+(tz-250)+'ms">'+s[1]+'</div>';}).join('');if(w1)sc+='<div class="ps em" style="--in:'+w1+'ms;--o:'+(tz-250)+'ms"><b>'+hbWords(hd,.1)+'</b></div>';MO.hbL=tz+2600;MO.hbZ=tz;
   var el=MO.hb?Date.now()-MO.hb:0,st=axReduce()||!dcToday()?'':MO.hb&&MO.hbK===LS&&el<MO.hbL?'live':moLs(LS)!==kstISO()?'live wait':'';if(st==='live wait')MO.hb=0;
-  var note=all&&(kn1||nx1)?[kn1,nx1].filter(Boolean).join('. ').replace(/([.!])\. /g,'$1 '):H.LT?lc('오늘은 이만큼이면 충분해요','Hoy con esto basta')+(end&&daysTo(end)<=1?'':moLs('yl-more')===td||(function(){try{return localStorage.getItem('yl-more')===td;}catch(e){return false;}})()?'. '+lc('내일부터 '+(DGL?'하루 ':'')+dgAll(DGL||dgRec())+'예요','Desde mañana, al día: '+dgAll(DGL||dgRec())):lc('. 내일부터 남은 날에 맞춰 이어 가요','. Mañana repartimos lo que falta')):H.vw?H.vw.replace(/<[^>]+>/g,''):'';
+  var note=all?'':H.LT?lc('오늘은 이만큼이면 충분해요','Hoy con esto basta')+(end&&daysTo(end)<=1?'':moLs('yl-more')===td||(function(){try{return localStorage.getItem('yl-more')===td;}catch(e){return false;}})()?'. '+lc('내일부터 '+(DGL?'하루 ':'')+dgAll(DGL||dgRec())+'예요','Desde mañana, al día: '+dgAll(DGL||dgRec())):lc('. 내일부터 남은 날에 맞춰 이어 가요','. Mañana repartimos lo que falta')):H.vw?H.vw.replace(/<[^>]+>/g,''):'';
   return '<section class="hcard hmis2 hbr '+st+'" id="hbr" data-ai="'+a.id+'" data-ls="'+LS+'" style="--z:'+tz+'ms;--w1:'+(w1||tz)+'ms'+(st==='live'?';--t:-'+el+'ms':'')+'"><span class="fg" aria-hidden="true"><i></i><i></i><i></i></span>'+(st?hbWave():'')+'<div class="zbh"><a class="zbb" href="#/ai" aria-label="'+lc('AI 학습 플래너','Planificador IA')+'"><span class="zbm">'+aiFace(a)+'</span></a><div class="zbt"><small>'+esc(all?S2(8):hbBal(a.id,H,g)||how)+'</small><b>'+(st?hbWords(hd,tz/1000+.4):esc(hd))+'</b></div></div>'+
     (st?'<div class="zbi" aria-hidden="true">'+sc+'</div>':'')+
     '<div class="zbg" data-n="'+Math.min(4,it.length)+'"'+(mt.lv?' style="'+mt.lv+'"':'')+'>'+it.map(function(x,i){return '<a class="zbc'+(x.ok?' ok':'')+(x.nw?' '+x.nw:'')+'" href="'+x.h+'" data-zgo="'+x.k+'" style="--i:'+i+'">'+hbPic(x,H)+'<span class="zbn">'+esc(x.k==='v'&&P&&P.nx&&!x.ok?lc(P.nx.n+' 강의 ',P.nx.n+', ')+crMin(P.nx.s,P.nx.e):x.t)+'</span>'+ZGO+(x.ok?'<span class="zbk" role="img" aria-label="'+lc('다 했어요','Hecho')+'"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.200 4.200L19 7"/></svg></span>':'')+'</a>';}).join('')+'</div>'+
-    (note?'<p class="zbz">'+esc(note)+'</p>':'')+hbBar(g)+tgCard()+'</section>';}
+    (note?'<p class="zbz">'+esc(note)+'</p>':'')+tgCard()+'</section>';}
 /* 21:10 율미: 누르면 바로 이동. 강의 · 교재 · 복습은 내 수업에 멈추지 않고 그 영상 · 교재를 바로 엶(내 수업의 같은 버튼을 대신 누름) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.zbc[data-zgo],.zb1[data-zgo]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||a.dataset.zgo==='a')return;
   var k=a.dataset.zgo,h=a.getAttribute('href'),n=0;(function f(){if(location.hash!==h&&n>3)return;var b=location.hash===h&&document.querySelector('.nt2go[data-dfull]');if(b){var had=b.dataset.ntw;if(k!=='v')b.dataset.ntw='b';b.click();if(k!=='v'&&!had)delete b.dataset.ntw;return;}var ch=location.hash===h&&document.querySelector('.crhome [data-cre]');if(ch){var XL=byId(BD.id),XG=XL&&crGot(XL);if(k==='v'&&XG&&XG.p&&XG.b&&XG.l.id===XL.id)crEnter();return;}if(n++<20)setTimeout(f,60);})();});
@@ -7096,7 +7096,7 @@ function dcDraw(tp){if(dcToday()||DC.busy)return;DC.busy=true;
   var box0=document.getElementById('dc3'),t0=Date.now();if(box0){[].forEach.call(box0.querySelectorAll('button'),function(b){b.disabled=true;});box0.classList.add('go','wt');var pk=box0.querySelector('[data-dcd="'+tp+'"]');if(pk)pk.classList.add('pk0','pk');}
   rpc('web_dcard_draw',{p_topic:tp,p_day:kstISO()}).then(function(v){if(!dcSet(v))throw 0;var c=dcToday(),im=new Image(),ok=0,go=function(){if(ok)return;ok=1;DC.busy=false;setTimeout(function(){dcShow(c);},Math.max(0,240-(Date.now()-t0)));};var big=matchMedia('(min-width:761px)').matches,n0=0,one=function(q){(q.decode?q.decode().catch(function(){}):Promise.resolve()).then(function(){if(++n0===2)go();});};im.src=dcSrc(c);one(im);var im2=new Image();im2.src=big?DCIMG+c.t+(c.i+1)+'-b.webp':dcSrc(c);one(im2);setTimeout(go,2500);}).catch(function(){DC.busy=false;if(box0){box0.classList.remove('go','wt');[].forEach.call(box0.querySelectorAll('.pk'),function(b){b.classList.remove('pk0','pk');});}if(box0)[].forEach.call(box0.querySelectorAll('button'),function(b){b.disabled=false;});toast(t('netErr'));});}
 /* 2026-12-27 율미: 뽑을 때와 뽑힌 뒤의 움직임.
-   고른 카드가 가운데로 와서 → 살짝 숨을 고르고 → 뒤집히고 → 그 그림이 그대로 커지며 홈 배경이 되고 → 글이 한 줄씩, 색종이가 한 번 흩날려요.
+   고른 카드가 가운데로 와서 → 살짝 숨을 고르고 → 뒤집히고 → 그 그림이 그대로 커지며 홈 배경이 되고 → 글이 한 줄씩 나와요.
    모두 transform · opacity만 써서 가벼워요. '움직임 줄이기'면 바로 바뀌어요 */
 function dcAn(el,kf,o){return el&&el.animate?el.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.2,.75,.2,1)'},o)):null;}
 function dcCenter(btn){var b=btn.getBoundingClientRect(),p=btn.parentNode.getBoundingClientRect();return Math.round(p.left+p.width/2-(b.left+b.width/2));}
@@ -7116,8 +7116,7 @@ function dcOpenHome(box,btn,c,still){var sec=box.closest('.dc');if(!sec||!sec.is
   var ns=tmp.firstChild,big=matchMedia('(min-width:761px)').matches;sec.replaceWith(ns);var hm=document.querySelector('.hmis2');if(hm){hm.outerHTML=mine().length?homeMis2():homeFree();hbSee();moSee();}
   if(typeof railFit==='function')setTimeout(railFit,30);window.scrollTo(0,0);
   if(!big)dcWatch();if(still)return;
-  if(big)dcToBanner(ns.querySelector('.dcbn'),r0,c);else dcGrow(ns.querySelector('.dcbc'),r0);
-  dcPaper(c.t,big?420:520);}
+  if(big)dcToBanner(ns.querySelector('.dcbn'),r0,c);else dcGrow(ns.querySelector('.dcbc'),r0);}
 /* 뽑은 작은 카드 자리에서 그대로 커지며 홈 배경 자리로 가요 */
 function dcGrow(el,r0){if(!el||!el.animate)return;var r=el.getBoundingClientRect();if(!r.width)return;var k=r0.width/r.width,x=r0.left+r0.width/2-(r.left+r.width/2),y=r0.top+r0.height/2-(r.top+r.height/2);
   el.classList.add('dcin');el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+k+')'},{transform:'none'}],{duration:760,easing:'cubic-bezier(.3,.75,.2,1)'});setTimeout(function(){el.classList.remove('dcin');},1500);}
@@ -7129,11 +7128,7 @@ function dcToBanner(bn,r0,c){var im=bn&&bn.querySelector('.dcbni');if(!im||!im.a
   dcAn(f,[{transform:'none',opacity:1},{opacity:1,offset:.5},{transform:'translate('+x+'px,'+y+'px) scale('+k+')',opacity:0}],{duration:760,easing:'cubic-bezier(.4,.1,.2,1)'});setTimeout(function(){f.remove();},800);
   im.animate([{opacity:0,transform:'scale(1.07)'},{opacity:1,transform:'none'}],{duration:1300,delay:260,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
   [].forEach.call(bn.querySelectorAll('.dcbnt>*'),function(e,i){e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:560,delay:560+i*110,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});}
-/* 종이를 오려 만든 카드 그림에 맞춘 작은 색종이. 한 번만 내려오고 사라져요 */
-function dcPaper(t,delay){var C={A:['#F4D36B','#E9B04A','#F2B7A0','#A9CFA4'],B:['#8CBB7B','#C9DFA8','#F4D36B','#5F9A63'],D:['#F2B8C6','#E5857A','#6FA79B','#F6D89A']}[t]||['#F4D36B'],w=document.createElement('div'),W=innerWidth;w.className='dcpp';w.setAttribute('aria-hidden','true');document.body.appendChild(w);
-  for(var i=0;i<14;i++){var e=document.createElement('i'),z=8+i*5%9,x=W*(.12+.78*((i*37)%100)/100),d=(i%2?1:-1)*(26+i*7%40);e.style.cssText='left:'+x+'px;width:'+z+'px;height:'+Math.round(z*(i%3?1.5:.8))+'px;background:'+C[i%C.length]+';border-radius:'+(i%3===2?'50% 50% 50% 0':'2px');w.appendChild(e);
-    e.animate([{transform:'translate(0,-30px) rotate(0)',opacity:0},{opacity:.95,offset:.12},{opacity:.95,offset:.7},{transform:'translate('+d+'px,'+Math.round(innerHeight*(.5+.3*(i%4)/4))+'px) rotate('+(d>0?300:-300)+'deg)',opacity:0}],{duration:1900+i*70,delay:delay+i*45,easing:'cubic-bezier(.25,.45,.5,1)',fill:'both'});}
-  setTimeout(function(){w.remove();},delay+3700);}
+/* 2026-12-29 16:48 사장님: AI가 인사할 때 색종이가 겹쳐서 뺌 */
 /* 크게 보기: 휴대폰은 세로 카드, PC는 가로 배너 */
 function dcView(){var c=dcToday();if(!c)return;var v=dc$('dcvw');
   if(!v){v=document.createElement('div');v.id='dcvw';v.className='dcvw';document.body.appendChild(v);
