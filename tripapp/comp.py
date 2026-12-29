@@ -136,7 +136,7 @@ def seqk(L):
     K=[(0,1.)]
     for a,b,v in L:K+=[(a,K[-1][1]),(b,v)]
     return K
-KEY=seqk([(q_(m['board']+10)+4,q_(m['board']+10)+26,1.24),(q_(m['buy'])+14,q_(m['buy'])+34,1.),(q_(m['sky'])-2,q_(m['sky'])+20,1.24),(q_(m['land']+2)-14,q_(m['land']+2)+6,1.),(q_(m['see']+2)-2,q_(m['see']+2)+18,1.2),(q_(m['home']+4)-12,q_(m['home']+4)+6,1.),(q_(m['bag'])+2,q_(m['bag'])+20,1.22),(q_(m['postal'])-26,q_(m['postal'])-6,1.)])
+KEY=[(0,1.),(N,1.)]  # 12-29 율미: 앱 부분에서는 확대하지 않음. 이야기로 넘어갈 때(ZOOM)만 확대
 for p_,k2 in zip(KEY,KEY[1:]):assert k2[0]>=p_[0],(p_,k2)
 if __name__=='__main__':
     a=sys.argv[1:]
