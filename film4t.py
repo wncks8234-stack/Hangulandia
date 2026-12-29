@@ -48,7 +48,7 @@ def look(f,M,im,t):
     for k in(('B5a',) if t<38.9 else ('B5e',) if t>39.08 else ('B5a','B5e')):
         a=L(k,None if k=='B5a' else 'B5a').astype(np.float32);g=glass(k);out.append(a*(1-g)+e*g)
     x=out[0] if len(out)==1 else out[0]*(1-seg(t,38.9,39.08))+out[1]*seg(t,38.9,39.08)
-    return cam(x.astype(np.uint8),t,32.6,42.2,(.45,.5,1.0),(.47,.49,1.07),lin)[0]
+    return cam(x.astype(np.uint8),t,35.0,41.8,(.45,.5,1.0),(.47,.49,1.07),lin)[0]
 TR=()  # 율미: 나라 사이 구름은 넣지 않기
 def trip(f,t):  # 나라와 나라 사이: 구름이 지나가고 비행기가 슝
     for c0 in TR:
@@ -138,13 +138,14 @@ def climb(f,M,im,t):  # 구름 위로: 배경은 천천히, 비행기는 앞으�
     if 'sun' not in _q:_q['sun']=cv2.imread('art/_b_sun.png')
     u=t-10.9;s=1.42-.03*u;f[:]=cv2.warpAffine(_q['sun'],np.float32([[s,0,-150-46*u],[0,s,-90+34*u]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     x,y,r=pose(t);plane(f,'_p1',x,y,1.0,r,1,tuple(lerp(1,v,seg(t,10.9,11.6)) for v in(.92,.95,1.0)));puffs(f,u,((1500,1860,1.5,1050,0,1),(2900,1900,1.6,1150,1,1)),(.93,.80,1.0))
-def cruise(f,M,im,t):  # 친구들을 태우고: 왼쪽 아래에서 들어와 오른쪽 위로
+def cruise(f,M,im,t):
+    t=t-2.0  # 친구들을 태우고: 왼쪽 아래에서 들어와 오른쪽 위로
     if 'sky' not in _q:_q['sky']=cv2.imread('art/_b_sky.png')
     u=t-29;s=1.34;f[:]=cv2.warpAffine(_q['sky'],np.float32([[s,0,-60-34*u],[0,s,-30+20*u]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     p=ez(seg(t,28.9,31.0));q=seg(t,30.6,33.6);x=lerp(-420,520,p)+260*q*q+40*seg(t,29,33);y=lerp(1190,860,p)-150*q*q+5*math.sin(t*1.9);z=lerp(1.42,1.22,p)-.10*q
     for i in range(2):  # 비행운
         ax,ay=x-250*z,y+(70+38*i)*z;P=np.int32([[ax,ay],[ax,ay+10],[ax-900,ay+290],[ax-900,ay+262]]);o=f.copy();cv2.fillPoly(o,[P],(250,238,255),cv2.LINE_AA);cv2.addWeighted(o,.38,f,.62,0,f)
-    plane(f,'_p3',x,y,z,0);puffs(f,u,((1500,1790,1.35,560,0,1),(2700,1840,1.5,620,1,1),(4100,1800,1.4,640,0,1)),(1,.90,.98))
+    plane(f,'_p3',x,y,z,0);puffs(f,u,((100,1810,1.3,60,1,1),(720,1840,1.3,60,0,1),(1340,1810,1.3,60,1,1)),(1,.90,.98));puffs(f,u,((1500,1790,1.35,560,0,1),(2700,1840,1.5,620,1,1),(4100,1800,1.4,640,0,1)),(1,.90,.98))
 def descend(f,M,im,t):  # 한글란디아로 내려감
     if 'land' not in _q:_q['land']=cv2.imread('art/_b_land.png')
     u=seg(t,41.5,44.6);s=lerp(1.25,1.42,ez(u));f[:]=cv2.warpAffine(_q['land'],np.float32([[s,0,540-lerp(500,540,u)*s],[0,s,min(0,lerp(0,1920-1536*1.42,ez(u)))]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
@@ -184,10 +185,11 @@ def cabin(f,M,im,t):
                 j=t-t0;k+='_joy' if j<1.2 or t>28.2 else '_wave' if (int((t-t0-1.2)/.45)%2==0 and t<27.6) else '_0'
             sp=rgba(k)*np.float32([.965,.95,1.0,1]);h=sp.shape[0]*s
             if k in CUTY:sp[CUTY[k]:]=0
-            B=np.zeros((1920,1080,3),np.uint8);B[:1536,:1024]=C.astype(np.uint8);put(B,sp[:,::-1] if fl else sp,x,y+(1-u)*h*.8,s);C=B[:1536,:1024].astype(np.float32)
+            B=np.zeros((1920,1080,3),np.uint8);B[:1536,:1024]=C.astype(np.uint8);w=(t-29.35-.05*(x%5))/.42;dip=26*s/.5*math.sin(math.pi*(w%1))**2 if 0<w<4 else 0;put(B,sp[:,::-1] if fl else sp,x,y+(1-u)*h*.8+dip,s);C=B[:1536,:1024].astype(np.float32)
         if hit:m=_seat(r);C=C*(1-m)+A*m
-    g=cam(C.astype(np.uint8),t,T3-.4,29.6,(.5,.52,1.0),(.5,.50,1.05),lin)[0];f[:]=g;motes(f,t,10,6,(100,500,980,1500),(170,220,255),.35,16,(3,7));paises(f,t,T3+1.4,T3+4.7)
+    g=cam(C.astype(np.uint8),t,T3-.4,31.7,(.5,.52,1.0),(.5,.50,1.05),lin)[0];f[:]=g;motes(f,t,10,6,(100,500,980,1500),(170,220,255),.35,16,(3,7));paises(f,t,T3+1.4,T3+4.7)
     bub(f,t,27.2,28.9,bubble('안… 녕?',74,-1),300,700)
+    bub(f,t,29.4,31.0,bubble('안녕!',104,-1),300,690);bub(f,t,29.65,31.0,bubble('안녕!',88,1),800,720)
 def hop(k,t0):
     def g(f,M,im,t):
         if ('c',k) not in _q:_q['c',k]=cv2.imread(f'art/_c_{k}.png')
@@ -214,13 +216,13 @@ def end3(t0):
 shots=[S(0,[(0,'E4a')],(.5,.5,1.0),(.36,.57,2.3),0,ease=lambda u:.16*u+.84*max(0,(u-.55)/.45)**3),S(3.75,[(3.75,'E4b_2'),(6.0,'E4c',.3)],(.5,.56,1.22),(.5,.53,1.04),.45,seat,ease=lambda u:1-(1-u)**2),
 S(8.6,'B4a',(.5,.5,1.0),(.5,.5,1.0),.35,runway),S(10.95,'E4d',(.5,.5,1.0),(.5,.5,1.0),.5,climb),
 S(12.1,'E4e',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4e',12.1)),S(15.1,'E4f',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4f',15.1)),S(18.1,'E4g',(.5,.5,1.0),(.5,.53,1.08),.4,hop('E4g',18.1)),
-S(T3,'E4b_2',(.5,.5,1.0),(.5,.5,1.0),.4,cabin),S(29.3,'B4b',(.5,.5,1.0),(.5,.5,1.0),.45,cruise),
-S(33.0,'B5a',(.5,.5,1.0),(.5,.5,1.0),.6,look),S(41.9,'B7c',(.5,.5,1.0),(.5,.5,1.0),.45,descend),S(44.0,'B6c',(.5,.5,1.0),(.5,.54,1.05),.45,calm),
+S(T3,'E4b_2',(.5,.5,1.0),(.5,.5,1.0),.4,cabin),S(31.3,'B4b',(.5,.5,1.0),(.5,.5,1.0),.45,cruise),
+S(35.4,'B5a',(.5,.5,1.0),(.5,.5,1.0),.6,look),S(41.4,'B7c',(.5,.5,1.0),(.5,.5,1.0),.45,descend),S(44.0,'B6c',(.5,.5,1.0),(.5,.54,1.05),.45,calm),
 S(46.3,[(46.3,'B7a'),(48.3,'B7b',.25)],(.5,.5,1.0),(.5,.52,1.07),.5,invite)]
 caps=[K(.8,5.4,[('한글란디아로 가는',88,1),('첫 비행기예요.',88,0)],['Es el primer vuelo a Hangulandia.'],True),
 K(6.1,8.4,[('오늘은 친구들을',88,0),('찾으러 가요.',92,1)],['Hoy vamos a buscar a los amigos.'],True),
 K(12.4,14.5,[('멕시코에서,',98,0)],['Desde México,']),K(15.4,17.5,[('콜롬비아에서,',98,0)],['desde Colombia,']),K(18.4,20.3,[('아르헨티나에서,',98,0)],['desde Argentina…']),
 K(21.7,26.0,[('그리고 더',88,0),('다양한 곳에서!',92,1)],['¡Y de muchos lugares más!']),K(26.7,29.0,[('자리가 점점',88,0),('채워져요.',92,1)],['Los asientos se van llenando.']),
-K(38.9,41.6,[('저기 봐!',80,0),('한글란디아야!',90,1)],['¡Miren! ¡Es Hangulandia!']),K(44.2,45.9,[('환영해요!',104,1)],['¡Bienvenidos!']),
+K(38.9,41.0,[('저기 봐!',80,0),('한글란디아야!',90,1)],['¡Miren! ¡Es Hangulandia!']),K(44.2,45.9,[('환영해요!',104,1)],['¡Bienvenidos!']),
 K(47.0,51.0,[('다음 비행기, 같이 탈래?',90,1)],['¿Vienes en el próximo vuelo?'],y=290)]+end3(52.0)
 if __name__=='__main__':film('E4T',shots,caps,51.3,D=56.0,first_dark=False)
