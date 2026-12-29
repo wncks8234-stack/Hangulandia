@@ -1,10 +1,14 @@
 {
   // 홈페이지 coreanayoolmi.com (2026-12-29). site-live 가지에 push하면 Cloudflare가 저절로 올림
   "name": "coreanayoolmi-site",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // 소리 · 영상만 worker.js를 거침(아이폰은 조각으로 받아야 재생함). /_blob/74a2…는 율미 인사 영상
+    "run_worker_first": ["/_me/*.mp4", "/_me/*.mp3", "/_blob/74a26e3cf6ca62be60b4478188688448"]
   }
 }
