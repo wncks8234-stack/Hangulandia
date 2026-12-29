@@ -1,0 +1,10 @@
+{
+  // 홈페이지 coreanayoolmi.com (2026-12-29). site-live 가지에 push하면 Cloudflare가 저절로 올림
+  "name": "coreanayoolmi-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

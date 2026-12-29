@@ -5,6 +5,8 @@
 | --- | --- | --- |
 | `dev` | source: screens, tools, assets, SQL, CI | developers (push here) |
 | `main` | built test site served by GitHub Pages | **CI only** — never push by hand |
+| `app-live` | student app (app.coreanayoolmi.com), Cloudflare publishes it | only when the owner says so |
+| `site-live` | homepage + student space (coreanayoolmi.com), Cloudflare publishes it | `site/release.sh`, only when the owner says so |
 
 Push to `dev` → `.github/workflows/deploy-test.yml` runs: sync e2e test → build → static gate → browser smoke test → publish to `main`.
 If any step fails nothing is published; the live test app stays on the last good build.

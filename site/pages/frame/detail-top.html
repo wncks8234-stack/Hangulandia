@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}"><head>
+{{HEAD}}
+
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<script src="@frame/dc-runtime.js"></script>
+{{LOADCSS}}<style>#yl-load{transition:opacity .45s ease}#yl-load.yl-out{opacity:0;pointer-events:none}[role=dialog][aria-modal]{visibility:hidden}html.yl-ready [role=dialog][aria-modal]{visibility:visible}</style><style>[data-yl-off] *,[data-yl-off] *::before,[data-yl-off] *::after{animation-play-state:paused!important}</style></head>
+<body>{{LOADER}}<script>(function(){var t0=Date.now();function done(){document.documentElement.classList.add("yl-ready");var l=document.getElementById("yl-load");if(!l)return;l.classList.add("yl-out");setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},520)}function chk(){var h=document.querySelector(".hero h1");var ok=h&&h.getBoundingClientRect().height>0;if(ok){var f=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(done,250)});return}if(Date.now()-t0>9000){done();return}setTimeout(chk,120)}chk()})();</script><script>(function(){if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.removeAttribute("data-yl-off"):e.target.setAttribute("data-yl-off","")})},{rootMargin:"160px"}),n=0;function go(){var s=document.querySelectorAll("main>section,main>div,section");if(s.length<4&&n++<60){setTimeout(go,200);return}[].forEach.call(s,function(x){if(!x._yl){x._yl=1;io.observe(x)}})}go()})();</script>
+<x-dc>
+<helmet>
+<style>{{FONTS}}</style>
+<style>
