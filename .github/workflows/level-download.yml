@@ -17,7 +17,7 @@ on:
 # 예약(schedule)과 손으로 돌리기(workflow_dispatch)는 기본 가지(main)에 있는 파일만 돼서 dev에서는 안 써요.
 concurrency:
   group: level-download
-  cancel-in-progress: true
+  cancel-in-progress: false  # 바쁠 때 계속 취소되지 않게: 도는 것은 끝까지, 기다리는 것은 가장 새 것 하나만
 permissions:
   contents: read
 jobs:
