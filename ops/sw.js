@@ -1,5 +1,5 @@
 /* 토순이 서버실 앱(관리자용) — 화면 파일만 보관해요. 서버 숫자는 늘 새로 받아요(보관하지 않음). */
-var C = 'hl-ops-20261230.0924-8f88001', SHELL = ['./', './index.html', './manifest.webmanifest', './ts.webp', './icon-192.png', './icon-512.png'];
+var C = 'hl-ops-20261230.0929-a50003b', SHELL = ['./', './index.html', './manifest.webmanifest', './ts.webp', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('hl-ops-') === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
