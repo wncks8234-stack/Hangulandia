@@ -170,7 +170,7 @@ function obReset(){var w=document.getElementById('ob1');if(!w)return;OB.ai=null;
   [].forEach.call(w.querySelectorAll('.obo-i'),function(b){b.classList.remove('on','still');b.setAttribute('aria-pressed','false');b.style.removeProperty('--dx');});
   document.getElementById('obsay').innerHTML='';var nx=w.querySelector('[data-ob="next"]'),re=w.querySelector('[data-obre]');if(nx)nx.disabled=true;if(re)re.hidden=true;}
 
-/* 2026-12-24 율미: 결제 전 학생 = 둘러보기 3장 + AI 코치 잠금. 무료 = 씨앗 1강(일부)·교재(일부)·오늘의 카드·레벨 테스트·질문하기 (일부 분량은 율미가 나중에 정함) */
+/* 2026-12-24 율미: 결제 전 학생 = 둘러보기 3장 + AI 코치 잠금. 무료 = 씨앗 1강 첫 조각(7분, 12/30 사장님)·교재 6쪽·오늘의 카드·레벨 테스트·질문하기 */
 function isPaid(){return !!(S&&(S.admin||mine().length));}
 /* 2026-12-29 사장님: 무료는 완전히 잠금. 뒤에 진짜 화면을 비치지 않음 */
 function lockPg(tt,li){return '<section class="lkp"><span class="lkp-i">'+LOCKI+'</span><h1>'+tt+'</h1><ul>'+li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><p class="lkp-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/home">'+lc('무료로 할 수 있는 것','Qué puedo hacer gratis')+'</a></p></section>';}

@@ -22,36 +22,41 @@ function ptwAll(id){try{return JSON.parse(localStorage.getItem('yl-ptw-'+id)||'{
 function ptwPut(id,no,w){try{var a=ptwAll(id);a[no]=Math.round(w);localStorage.setItem('yl-ptw-'+id,JSON.stringify(a));}catch(e){}}
 /* 앱의 영상 그림(#/lesson/강의/p번호)으로 들어오면 그 조각을 열고, 보던 곳이 그 조각 안이면 거기부터 */
 function segFromLink(L){if(!SEGQ||SEGQ.id!==L.id||!L.open)return;if(PT.d===null){var n=0,w=setInterval(function(){if(PT.d!==null||++n>40){clearInterval(w);if(PT.d!==null)segFromLink(L);}},250);return;}
-  var no=SEGQ.no,bag=SEGQ.bag;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+  var no=ptLk(L,SEGQ.no)?1:SEGQ.no,bag=SEGQ.bag;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
   if(bag){crChoose(L,{l:L.id,n:no},'v');return;}/* 2026-12-29 사장님: 앱 맵에서 온 조각은 바로 재생하지 않고 고른 칸에 담아 둠 → 교재까지 고르고 입장하기 */
   var at=L.seconds>p.s+5&&L.seconds<p.e-5?L.seconds-3:p.s;segStart(L,no,at);if(!fsOn())fsSet(true);else crMode('play');}
 function ptLoad(after){if(PT.busy)return;PT.busy=true;rpc('web_parts',{}).then(function(d){PT.busy=false;PT.d=Array.isArray(d)?d:[];if(after)after();}).catch(function(){PT.busy=false;PT.d=PT.d||[];});}
 function ptOf(id){var a=PT.d||[];for(var i=0;i<a.length;i++)if(a[i].lesson===id)return a[i];return null;}
 function ptSeen(id){var a=[];try{a=JSON.parse(localStorage.getItem('yl-pt-'+id)||'[]')||[];}catch(e){}var P=ptOf(id);if(P)(P.seen||[]).forEach(function(n){if(a.indexOf(n)<0)a.push(n);});return a;}
 function ptMark(id,no){var a=ptSeen(id);if(a.indexOf(no)<0){a.push(no);try{localStorage.setItem('yl-pt-'+id,JSON.stringify(a));}catch(e){}}var P=ptOf(id);if(P){P.seen=P.seen||[];if(P.seen.indexOf(no)<0)P.seen.push(no);}rpc('web_part_seen_mark',{p_lesson:id,p_no:no}).catch(function(){});}
+/* 2026-12-30 10:18 사장님: 무료는 1강 전체가 아니라 첫 조각(1-1강)만. ptLim = 이 학생이 이 강에서 볼 수 있는 조각 수(0 = 제한 없음), ptLk = 잠긴 조각인지(0번 = 전체 보기).
+   여기는 화면만 막음. 진짜 막는 것은 서버 표(web_video_tickets.part)와 문지기(video/worker.js) */
+function ptLim(L){return L&&L.free&&!S.admin&&!mine().some(function(p){return p.level===L.level||p.pack;})?(L.free_part||1):0;}
+function ptLk(L,no){var m=ptLim(L);return !!m&&(!no||no>m);}
+function ptOver(L,t){var m=ptLim(L),P=m&&ptOf(L.id),p=P&&(P.parts||[])[m-1];if(!p||t<=p.e+1)return false;try{curPl.pause();curPl.setCurrentTime(SEG?SEG.s:p.s);}catch(e){}return true;}
 function ptMin(p){return Math.max(1,Math.round((p.e-p.s)/60));}
 function ptBar(L){
   if(PT.d===null){ptLoad(function(){var b=document.getElementById('ptbar');if(b)b.outerHTML=ptBar(byId(b.dataset.id)||L);});return '<div id="ptbar" data-id="'+esc(L.id)+'"></div>';}
   var P=ptOf(L.id);if(!P||!P.ready||!L.open||!(P.parts||[]).length)return '<div id="ptbar" data-id="'+esc(L.id)+'"></div>';
   var seen=L.done?P.parts.map(function(p){return p.no;}):ptSeen(L.id);
-  return '<div id="ptbar" class="ptbar" data-id="'+esc(L.id)+'"><span class="pth">'+lc('조각으로 보기','Por partes')+'</span>'+P.parts.map(function(p){var dn=seen.indexOf(p.no)>=0,on=SEG&&SEG.id===L.id&&SEG.no===p.no;
+  return '<div id="ptbar" class="ptbar" data-id="'+esc(L.id)+'"><span class="pth">'+lc('조각으로 보기','Por partes')+'</span>'+P.parts.filter(function(p){return !ptLk(L,p.no);}).map(function(p){var dn=seen.indexOf(p.no)>=0,on=SEG&&SEG.id===L.id&&SEG.no===p.no;
     return '<button class="ptc'+(dn?' dn':'')+(on?' on':'')+'" data-pt="'+esc(L.id)+'" data-ptn="'+p.no+'" aria-pressed="'+(on?'true':'false')+'"><b>'+(dn?'✓':p.no)+'</b><span>'+esc(lang==='ko'?p.ko:(p.es||p.ko))+'</span><small>'+lc(ptMin(p)+'분',ptMin(p)+' min')+'</small></button>';}).join('')+'</div>';}
 function ptRedraw(L){var b=document.getElementById('ptbar');if(b)b.outerHTML=ptBar(L);var o=document.querySelector('#ptbar .ptc.on');if(o){var r=o.parentNode;r.scrollLeft=Math.max(0,o.offsetLeft-(r.clientWidth-o.offsetWidth)/2);}}
-function segStart(L,no,at){if(at===undefined)ptwPut(L.id,no,0);var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
+function segStart(L,no,at){if(ptLk(L,no))return;if(at===undefined)ptwPut(L.id,no,0);var P=ptOf(L.id),p=P&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
   SEG={id:L.id,no:no,s:p.s,e:p.e,at:at===undefined?p.s:at,w:at===undefined?0:Math.max(+ptwAll(L.id)[no]||0,0),prev:-1,fin:false,p:p};var o=document.querySelector('#player .ptend');if(o)o.remove();ptRedraw(L);if(fsOn()){document.body.classList.remove('crbo');crMode('play');CR.t=SEG.at;crOpenBook(L);}crPart();
   if(curPl&&curPlay&&curPlay.id===L.id){try{curPl.setCurrentTime(SEG.at);curPl.play();}catch(e){}}}
 var PW={id:'',w:{},prev:-1};
 function ptFree(L,t){/* 조각을 고르지 않고 그냥 이어 봐도, 한 조각을 90% 넘게 보면 본 조각으로 */var P=ptOf(L.id);if(!P||!(P.parts||[]).length)return;if(PW.id!==L.id){PW={id:L.id,w:ptwAll(L.id),prev:-1};}
   var d=t-PW.prev;PW.prev=t;if(!(d>0&&d<2.5))return;var p=P.parts.filter(function(x){return t>=x.s&&t<x.e;})[0];if(!p)return;PW.w[p.no]=(PW.w[p.no]||0)+d;if(Math.floor(PW.w[p.no]/5)!==Math.floor((PW.w[p.no]-d)/5))ptwPut(L.id,p.no,PW.w[p.no]);
   if(PW.w[p.no]>=(p.e-p.s)*PTOK&&ptSeen(L.id).indexOf(p.no)<0){ptMark(L.id,p.no);ptRedraw(L);}}
-function segTick(L,t){if(!SEG||SEG.id!==L.id){try{ptFree(L,t);}catch(e){}return;}if(SEG.fin)return;var pv=SEG.prev,d=t-pv,mv=pv>=0&&d>0&&d<2.5;SEG.prev=t;
+function segTick(L,t){if(ptOver(L,t))return;if(!SEG||SEG.id!==L.id){try{ptFree(L,t);}catch(e){}return;}if(SEG.fin)return;var pv=SEG.prev,d=t-pv,mv=pv>=0&&d>0&&d<2.5;SEG.prev=t;
   /* 2026-12-28: 조각을 고른 뒤 막대로 다른 곳에 가서 보면 기록이 안 남던 것 → 3초 넘게 밖에서 보면 고른 조각을 풀고, 보는 곳의 조각으로 셈 */
   if(t<SEG.s-1||t>SEG.e+1){if(mv)SEG.o=(SEG.o||0)+d;if((SEG.o||0)>3){SEG=null;PW={id:'',w:{},prev:-1};ptRedraw(L);}return;}SEG.o=0;
   if(mv){SEG.w+=d;if(SEG.w-(SEG.wp||0)>5){SEG.wp=SEG.w;ptwPut(L.id,SEG.no,SEG.w);}if(SEG.w>=(SEG.e-SEG.s)*PTOK&&ptSeen(L.id).indexOf(SEG.no)<0){ptMark(L.id,SEG.no);ptRedraw(L);}}
   if(t>=SEG.e-0.4&&mv){SEG.fin=true;try{curPl.pause();}catch(e){}if(SEG.w>=(SEG.e-SEG.s)*PTOK)ptMark(L.id,SEG.no);ptRedraw(L);segAfter(L);}}
 function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],k=A.indexOf(SEG.p),nx=A[k+1],R=SEG.p.recall,ko=lang==='ko';
   var bkn=SEG.p.book&&PTBN[SEG.p.book]?PTBN[SEG.p.book][ko?0:1]:'';
-  var go='<div class="ptgo"'+(R&&R.o&&R.o.length?' hidden':'')+'>'+(nx?'<button class="pill" data-ptgo="next">'+lc('다음 조각 보기','Siguiente parte')+'</button>':'')+'<button class="lk" data-ptgo="again">'+lc('이 조각 다시 보기','Ver otra vez')+'</button><button class="lk" data-ptgo="x">'+(fsOn()?lc('나가기','Salir'):lc('닫기','Cerrar'))+'</button>'+(bkn&&isPaid()?'<p class="ptapp">'+lc('앱에서는 맵 그림책 \''+bkn+'\'으로 이어서 연습해요.','En la app sigue con el libro «'+bkn+'» del mapa.')+'</p>':'')+'</div>';
+  var go='<div class="ptgo"'+(R&&R.o&&R.o.length?' hidden':'')+'>'+(nx&&ptLk(L,nx.no)?'<a class="pill" href="#/billing">'+lc(lvName(L.level)+' 열고 이어 보기','Abrir '+lvName(L.level)+' y seguir')+'</a>':nx?'<button class="pill" data-ptgo="next">'+lc('다음 조각 보기','Siguiente parte')+'</button>':'')+'<button class="lk" data-ptgo="again">'+lc('이 조각 다시 보기','Ver otra vez')+'</button><button class="lk" data-ptgo="x">'+(fsOn()?lc('나가기','Salir'):lc('닫기','Cerrar'))+'</button>'+(bkn&&isPaid()?'<p class="ptapp">'+lc('앱에서는 맵 그림책 \''+bkn+'\'으로 이어서 연습해요.','En la app sigue con el libro «'+bkn+'» del mapa.')+'</p>':'')+'</div>';
   var h='<div class="ptend" role="dialog" aria-label="'+esc(lc('조각 끝','Parte terminada'))+'">';
   /* 아직 90%가 안 됐으면 몇 분 더 보면 되는지. 다시 보기를 눌러도 본 시간은 그대로 쌓임 */var lk=ptSeen(L.id).indexOf(SEG.no)<0?Math.max(1,Math.ceil(((SEG.e-SEG.s)*PTOK-SEG.w)/60)):0;
   if(lk){h+='<p class="ptq">'+lc(lk+'분만 더 보면 이 조각을 다 봐요','Mira '+lk+' min más y terminas esta parte')+'</p>';R=null;go=go.replace(' hidden','');}

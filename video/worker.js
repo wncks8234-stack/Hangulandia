@@ -3,7 +3,8 @@
         /v/<표>/<영상>/<파일>        화질 목록(master = 전체, p1 · p2… = 조각만) · 영상 조각 · 자막
         /_lib/<파일>                 재생기 코드 (표 없이)
         /b/<표>/<레벨>/<파일>.pdf    교재(2026-12-30). 버킷의 book/ 아래. 표는 서버 web_book이 만듦
-   표는 서버 web_play가 만들고 web_video_check가 확인해요. 비밀 키는 어디에도 없어요. */
+   표는 서버 web_play가 만들고 web_video_check_v2가 확인해요. 비밀 키는 어디에도 없어요.
+   2026-12-30 사장님: 무료는 첫 조각만. 표에 part가 있으면 그 조각까지의 파일만 내보내요(전체 목록 master도 막음). */
 const VID = /^[a-z0-9][a-z0-9-]{3,60}$/, TKT = /^[0-9a-f]{48}$/, FILE = /^(?:[a-z0-9_-]+\/)?[a-z0-9_.-]+$/i;
 const TYPES = { m3u8: 'application/vnd.apple.mpegurl', ts: 'video/mp2t', vtt: 'text/vtt; charset=utf-8', js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg' };
 const PARENTS = 'https://coreanayoolmi.com https://www.coreanayoolmi.com https://coreanayoolmi.pages.dev https://wncks8234-stack.github.io';
@@ -12,16 +13,24 @@ const seen = new Map(); // 표 → { exp, ok } (이 기계 안에서만 잠깐 �
 
 const BOOK = /^book(?:put)?\/(LH|SS|GE)\/[A-Za-z0-9-]{1,60}\.pdf$/;
 async function ticketOk(env, t, vid) {
-  if (!TKT.test(t) || !(VID.test(vid) || BOOK.test(vid))) return false;
+  if (!TKT.test(t) || !(VID.test(vid) || BOOK.test(vid))) return null;
   const k = t + '/' + vid, now = Date.now(), c = seen.get(k);
   if (c && c.until > now) return c.ok;
-  const r = await fetch((env.SB_URL || SB_URL) + '/rest/v1/rpc/web_video_check', {
+  const ask = fn => fetch((env.SB_URL || SB_URL) + '/rest/v1/rpc/' + fn, {
     method: 'POST', headers: { apikey: env.SB_KEY || SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_ticket: t, p_video: vid }) });
+  let r = await ask('web_video_check_v2');
+  if (r.status === 404) r = await ask('web_video_check'); // 서버에 새 함수가 아직 없으면 전처럼(전체)
   if (!r.ok) throw new Error('check ' + r.status);
-  const left = +(await r.json()) || 0; // 남은 초. 0이면 안 열림
+  const j = await r.json(), left = (typeof j === 'number' ? j : +(j || {}).left) || 0, ok = left > 0 ? { part: +(j || {}).part || 0 } : null; // left = 남은 초(0이면 안 열림), part = 볼 수 있는 조각 수(0 = 전체)
   if (seen.size > 5000) seen.clear();
-  seen.set(k, { ok: left > 0, until: now + (left > 0 ? Math.min(left, 300) : 5) * 1000 });
-  return left > 0;
+  seen.set(k, { ok, until: now + (left > 0 ? Math.min(left, 300) : 5) * 1000 });
+  return ok;
+}
+/* 조각까지만 되는 표로 이 파일을 봐도 되는지. 조각 파일은 pieces.py가 p1 · p2…로 이름 붙임 */
+function partOk(n, f) {
+  if (!n || /^(poster\.jpg|(ko|es)\.vtt)$/.test(f)) return true;
+  const m = /^p(\d+)(?:\.m3u8$|-q\d+\/)/.exec(f);
+  return !!m && +m[1] >= 1 && +m[1] <= n;
 }
 const no = (s, m) => new Response(m, { status: s, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 
@@ -69,11 +78,11 @@ function page(vid, t, meta) {
 <script src="/_lib/player.min.js"></script><script src="/_lib/hls.min.js"></script><script>
 (function(){var v=document.getElementById('v'),base='/v/${t}/${vid}/',h=null,ready=false,fix=0;
 /* 2026-12-29 사장님: 조각은 시간만 옮기지 않고 그 조각만 따로 된 영상으로. M = 조각 영상 목록(meta.json parts), cur = 지금 영상(0 = 전체), off = 전체에서 이 영상이 시작하는 초. 바깥 화면에는 늘 전체 기준 시각으로 알려서 진도 · 환불 셈은 그대로 */
-var M=${JSON.stringify((meta.parts || []).map(x => ({ s: +x.s, e: +x.e, p: x.p | 0 })))},cur=-1,off=0,pend=null,live=false,want=false;
+var M=${JSON.stringify((meta.parts || []).map(x => ({ s: +x.s, e: +x.e, p: x.p | 0 })))},FULL=${+meta.full || 0},cur=-1,off=0,pend=null,live=false,want=false;
 function abs(){return pend!==null?pend:v.currentTime+off;}
 function go(x){x=+x||0;if(!live){pend=x;return;}v.currentTime=Math.max(0,x-off);}
 var V={play:function(){want=true;if(cur<0)return;var q=v.play();if(q&&q.catch)q.catch(function(){});return q;},pause:function(){want=false;v.pause();},addEventListener:function(n,f){v.addEventListener(n,function(e){if(n==='timeupdate'&&!live)return;if(n==='ended'&&cur>0)return;f(e);});}};
-Object.defineProperties(V,{currentTime:{get:abs,set:go},duration:{get:function(){return M.length?M[M.length-1].e:v.duration;}},paused:{get:function(){return v.paused;}},buffered:{get:function(){return v.buffered;}}});
+Object.defineProperties(V,{currentTime:{get:abs,set:go},duration:{get:function(){return FULL||(M.length?M[M.length-1].e:v.duration);}},paused:{get:function(){return v.paused;}},buffered:{get:function(){return v.buffered;}}});
 ['volume','muted','loop'].forEach(function(k){Object.defineProperty(V,k,{get:function(){return v[k];},set:function(x){v[k]=x;}});});
 var ko=/[?&]l=ko/.test(location.search)||(!/[?&]l=/.test(location.search)&&/^ko/.test(navigator.language||''));document.documentElement.lang=ko?'ko':'es';
 var ad=new playerjs.HTML5Adapter(V);
@@ -84,7 +93,7 @@ document.querySelector('#m button').onclick=function(){try{parent.postMessage(JS
 if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:400000});
 h.on(Hls.Events.ERROR,function(_,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&fix++<3)h.recoverMediaError();else msg();});
 h.attachMedia(v);}else v.addEventListener('error',msg);
-function load(k){if(k===cur)return;var at=cur<0?pend:abs(),m=k?M[k-1]:null;live=false;cur=k;off=m?m.s:0;pend=at===null?null:(m?Math.min(Math.max(at,m.s),m.e-1):at);v.pause();var u=base+(m?'p'+m.p:'master')+'.m3u8';if(h)h.loadSource(u);else{v.src=u;v.load();}if(want)V.play();}
+function load(k){if(FULL&&!k)k=1;/* 무료 표: 전체 대신 첫 조각 */if(k===cur)return;var at=cur<0?pend:abs(),m=k?M[k-1]:null;live=false;cur=k;off=m?m.s:0;pend=at===null?null:(m?Math.min(Math.max(at,m.s),m.e-1):at);v.pause();var u=base+(m?'p'+m.p:'master')+'.m3u8';if(h)h.loadSource(u);else{v.src=u;v.load();}if(want)V.play();}
 /* 조각 영상이 있으면 바깥 화면이 무엇을 볼지 알려 준 다음에 불러와요(헛되이 두 번 받지 않게). 1.5초 동안 말이 없으면 전체 */
 if(M.length){ready=true;setTimeout(function(){ad.ready();},0);setTimeout(function(){if(cur<0)load(0);},1500);}else load(0);
 /* 2026-12-28 율미: 조각을 볼 때는 그 조각만 하나의 영상처럼(시간 · 막대가 0부터 조각 길이까지). 부모 화면이 {method:'part',s,e}로 알려 줌. e가 0이면 원래 재생기 */
@@ -132,10 +141,12 @@ export default {
       if (p[0] === '_lib' && p.length === 2 && FILE.test(p[1])) return await file(env, ctx, req, '_lib/' + p[1], true);
       if (p[0] === 'e' && p.length === 2) {
         const t = u.searchParams.get('t') || '';
-        if (!await ticketOk(env, t, p[1])) return no(403, 'closed');
+        const tk = await ticketOk(env, t, p[1]);
+        if (!tk) return no(403, 'closed');
         const mo = await env.BUCKET.get(p[1] + '/meta.json');
         if (!mo) return no(404, 'not found');
         const meta = await mo.json(); meta.subs = (meta.subs || []).filter(x => /^(ko|es)$/.test(x));
+        if (tk.part) { meta.full = Math.max(+meta.duration || 0, ...(meta.parts || []).map(x => +x.e)); meta.parts = (meta.parts || []).filter(x => (x.p | 0) >= 1 && (x.p | 0) <= tk.part); if (!meta.parts.length) return no(403, 'closed'); }
         return new Response(page(p[1], t, meta), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'origin', 'x-content-type-options': 'nosniff',
           'content-security-policy': "default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; frame-ancestors " + PARENTS + (env.DEV_PARENTS ? ' ' + env.DEV_PARENTS : '') } });
       }
@@ -143,7 +154,8 @@ export default {
       if (p[0] === 'v' && (p.length === 4 || p.length === 5)) {
         const f = p.slice(3).join('/');
         if (!FILE.test(f) || f.includes('..')) return no(404, 'not found');
-        if (!await ticketOk(env, p[1], p[2])) return no(403, 'closed');
+        const tk = await ticketOk(env, p[1], p[2]);
+        if (!tk || !partOk(tk.part, f)) return no(403, 'closed');
         return await file(env, ctx, req, p[2] + '/' + f, false);
       }
       return no(404, 'not found');

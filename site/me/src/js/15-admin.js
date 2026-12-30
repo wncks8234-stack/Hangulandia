@@ -129,7 +129,7 @@ function vAdOps(){
 /* 2026-12-24 밤 율미: 운영 흐름 한눈에 보기. 학생이 들어와서 다음 레벨까지 가는 길을 8칸으로, 칸마다 지금 불 색깔.
    불은 admin_ops_status의 lights(key)로 정해요. 토순이도 같은 8칸 이름으로 점검해요(tools/agents/tosuni.md). */
 var OPSFLOW=[
- {k:'tour',t:'둘러보기',s:'무료 씨앗 1강 · 교재 6쪽',w:'자동'},
+ {k:'tour',t:'둘러보기',s:'무료 씨앗 1강 첫 조각 · 교재 6쪽',w:'자동'},
  {k:'pay',t:'결제',s:'Paddle 결제 → 결제 알림',w:'자동',keys:['webhook_quiet']},
  {k:'open',t:'강의 열림',s:'결제 확인되면 레벨이 열려요',w:'자동 · 막히면 복구 버튼',keys:['pay_open']},
  {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video','web_errors']},

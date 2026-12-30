@@ -64,7 +64,7 @@ function chAns(k){
   /* 2026-12-24 율미: 답은 짧게, 핵심만. 한두 문장 + 그림 카드 */
   var ko=lang==='ko',m=mine(),em=esc(S.email||'');
   var A={
-   tryf:['씨앗 1강 영상과 교재 앞부분, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la clase 1 de Semilla con el inicio del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
+   tryf:['씨앗 1강 첫 조각(7분)과 교재 6쪽, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la primera parte de la clase 1 de Semilla (7 min), 6 páginas del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
    gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 50일, 새싹과 꽃잎은 100일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 50 días; Brote y Pétalo, 100.'],
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
@@ -100,7 +100,7 @@ function chAns(k){
    carrot:['당근은 앱에서 공부하면 모이는 보상이에요. 앱 안에서 꾸미기와 게임에 써요.','Las zanahorias son tu premio por estudiar en la app. Las usas en la app para decorar y jugar.'],
    appvid:['강의와 교재는 여기 학생 공간에서, 매일 연습은 앱에서 해요.','Las clases y el material están aquí; la práctica diaria, en la app.'],
    video:(m.length?['와이파이를 확인하고 새로고침해 봐요. 그래도 안 되면 크롬이나 사파리 최신 버전으로 열어 주세요.','Revisa tu wifi y recarga. Si sigue igual, abre en Chrome o Safari actualizados.']
-     :['지금은 열린 레벨이 없어서 무료 1강만 볼 수 있어요.','Ahora solo puedes ver la clase 1 gratis, porque no tienes un nivel abierto.']),
+     :['지금은 열린 레벨이 없어서 1강 첫 조각(7분)만 볼 수 있어요.','Ahora solo puedes ver la primera parte de la clase 1 (7 min), porque no tienes un nivel abierto.']),
    pdf:['‘내 수업’에서 강의에 들어가면 ‘교재’ 창이 열려요. 인쇄는 왼쪽 메뉴 ‘인쇄하기’에서 해요. 파일로 내려받을 수는 없어요.','En “Mi clase”, entra a la clase y se abre la ventana “Material”. Para imprimir, ve a “Imprimir” en el menú. No se descarga como archivo.'],
    notes:['저절로 저장돼서 같은 계정이면 어느 기기에서나 보여요. 이용 기간이 끝나도 3개월 동안 보관하고, 그 안에 다시 결제하면 그대로 보여요.','Se guardan solas y las ves en cualquier dispositivo con tu cuenta. Al terminar tu acceso las guardamos 3 meses; si vuelves a pagar en ese plazo, estarán ahí.'],
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],

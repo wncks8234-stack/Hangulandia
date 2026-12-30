@@ -6,7 +6,7 @@ function appTell(btn){var pc=appDev==='pc',w=document.createElement('div');w.cla
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#/app"]');if(!a||e.defaultPrevented||!isPaid()||!a.closest('.htd,.hbr,.hgd,.ntb,.aim,.ax,.rai,.htodo,.hmis,.hmis2,.nxup')||!appUsed())return;
   e.preventDefault();e.stopPropagation();if(appDev==='and'){var w=window.open(APP_GO,'_blank','noopener');return;}appTell(a);},true);
 function vApp(){
-  if(!isPaid())return shell('app','<div class="apfree">'+homeApp()+'<p class="lkp-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/lessons">'+lc('무료 1강 먼저 보기','Ver primero la clase 1 gratis')+'</a></p></div>');
+  if(!isPaid())return shell('app','<div class="apfree">'+homeApp()+'<p class="lkp-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/lessons">'+lc('무료 강의 7분 먼저 보기','Ver primero 7 min gratis')+'</a></p></div>');
   var ko=lang==='ko',G=GUIDE[appTab][lang],fill=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
   var tabs='<div class="lvtabs" role="tablist">'+['and','ios'].map(function(k){return '<button role="tab" aria-selected="'+(k===appTab)+'" class="'+(k===appTab?'on':'')+'" data-dev="'+k+'">'+GUIDE[k][lang].n+'</button>';}).join('')+'</div>';
   var steps='<ol class="ins">'+G.s.map(function(x,i){return '<li><span class="no">'+(i+1)+'</span><div class="inst"><b>'+fill(x[0])+'</b><p>'+fill(x[1])+'</p></div>'+mk(appTab,i)+'</li>';}).join('')+'</ol>';

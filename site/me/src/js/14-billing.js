@@ -82,7 +82,7 @@ function lvLocked(l){var ge=l==='GE',td=tdone();
 function lvIntro(){var row=function(l){return '<li><button data-act="bpgo" data-l="'+l+'">'+(l==='ALL'?LV3():lvIcon(l,''))+'<span><b>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</b>'+(l==='ALL'?'':'<small>'+lc(LVW[l][0],LVW[l][1])+'</small>')+'</span><b class="li3p" data-amt="'+l+'">'+priceHtml(l)+'</b></button></li>';};
   return '<h1 class="hi hand lvh1">'+lc('씨앗에서 꽃잎까지','De Semilla a Pétalo')+'</h1><div class="li-w"><ol class="li3">'+LVS.map(row).join('')+'</ol>'+
     '<div class="li-q"><h2 class="li3q hand">'+lc('한글, 읽을 수 있어요?','¿Ya lees hangul?')+'</h2><div class="li3b"><button class="pill" data-act="bpgo" data-l="LH">'+lc('처음이에요','Todavía no')+'</button><a class="pill ghost" href="#/test" data-tr="1">'+lc('읽을 수 있어요','Sí, ya leo')+'</a></div>'+
-    '<p class="li3a"><a class="lk" href="#/lesson/LH-1">'+lc('1강 무료로 보기','Ver la clase 1 gratis')+'</a></p></div></div>';}
+    '<p class="li3a"><a class="lk" href="#/lesson/LH-1">'+lc('첫 강의 7분 무료로 보기','Ver 7 min de la clase 1 gratis')+'</a></p></div></div>';}
 function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('결제 도움말','Ayuda con el pago')+'</summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p>'+legal()+'</details>'+
   (gift?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+'</div>';}
 function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded();

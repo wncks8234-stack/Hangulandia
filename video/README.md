@@ -16,3 +16,7 @@
 - 부르는 법(Supabase SQL): `select net.http_post(url := '<프로젝트 주소>/functions/v1/book-sync', headers := jsonb_build_object('Content-Type','application/json','x-recon-secret',(select decrypted_secret from vault.decrypted_secrets where name='recon_secret')), body := '{}'::jsonb, timeout_milliseconds := 90000)` → `net._http_response`에서 `bytes`와 `r2`가 같은지 확인
 - 잊어도 학생 화면은 옛 길(Supabase)로 연다. 끄기 = `app_config.book_r2`를 false로
 - 지금 떠 있는 Worker = dev 028b0a1의 `video/worker.js`(12/30 12:01). 바로 앞 판은 Cloudflare 배포 목록의 2be9e0fa
+
+## 무료는 첫 조각만 (2026-12-30 사장님, **아직 서버 · 문지기에 올리지 않음**)
+- 차례: `supabase/migrations/20261230000006_free_first_part.sql` 적용 → `worker.js` 배포 → 홈페이지. SQL이 아직 없으면 새 `worker.js`는 전처럼 전체를 틀어요(깨지지 않음).
+- 무료 표(`web_video_tickets.part = 1`)로는 `p1` 파일 · 포스터 · 자막만 나가요. 조각이 나뉘지 않은 영상은 무료 표로 열리지 않아요.
