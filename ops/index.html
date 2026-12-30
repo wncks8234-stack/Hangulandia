@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF9F5">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="서버실">
+<title>토순이 서버실</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* 2026-12-30 사장님: 관리자만 쓰는 서버실 앱. GitHub Pages(시험판 주소 /ops/)에만, Cloudflare에는 올리지 않음.
+   앱과 같은 색 · 버튼과 도형은 적게 · 그림자 없음 */
+:root{--fg:#3F3129;--mu:#6B5D52;--bg:#FBF9F5;--card:#FFFBF3;--line:#EFE6D8;--ok:#6E9A4C;--warn:#E0A93A;--bad:#C9503F;--grey:#B5A99E;--btn:#F4D36B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+header{display:flex;gap:12px;align-items:center}
+header img{width:56px;height:auto;flex:none}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:13px;margin:0}
+.lead{font-size:17px;margin:14px 0 4px;font-weight:600}
+h2{font-size:15px;margin:24px 0 8px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-height:74px}
+.flow li.red{border-color:var(--bad)}
+.flow b{display:flex;align-items:center;gap:6px;font-size:14px}
+.flow small{display:block;color:var(--mu);font-size:12px;margin-top:3px;line-height:1.35}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--grey)}
+.green .dot{background:var(--ok)}.yellow .dot{background:var(--warn)}.red .dot{background:var(--bad)}.grey .dot{background:var(--grey)}
+.no{color:var(--mu);font-weight:400;font-size:12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.num .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.num .l{font-size:12px;color:var(--mu)}
+.num .n{font-size:12px;color:var(--mu)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo .dot{margin-top:6px}
+.todo p{margin:0}.todo small{color:var(--mu);font-size:12.5px;display:block}
+.rep{border-bottom:1px solid var(--line);padding:10px 0}.rep:last-child{border-bottom:0}
+.rep summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.rep summary::-webkit-details-marker{display:none}
+.rep .who{font-weight:700;min-width:44px}
+.rep .t{flex:1}.rep .at{color:var(--mu);font-size:12px;white-space:nowrap}
+.rep ul{margin:8px 0 0 54px;padding:0 0 0 14px;font-size:13.5px}.rep ul li{margin-bottom:4px}
+.rep .ask{margin:8px 0 0 54px;font-size:13.5px;color:var(--fg)}
+.rep .ask b{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.chart svg{display:block;width:100%;height:120px}
+.chart text{font-size:10px;fill:var(--mu)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--btn);color:var(--fg);font:inherit;font-weight:700;padding:14px;margin-top:18px}
+.lk{background:none;border:0;color:var(--mu);font:inherit;font-size:13px;text-decoration:underline;padding:6px 0;cursor:pointer}
+.msg{color:var(--mu);font-size:14px;margin:18px 0}
+.bad{color:var(--bad)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--mu);font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="ts.webp" alt="">
+    <div>
+      <h1>토순이 서버실</h1>
+      <p class="sub" id="at">한글란디아 서버</p>
+    </div>
+  </header>
+
+  <section id="login" hidden>
+    <p class="msg">관리자 계정(구글)으로 들어와 주세요. 한 번 들어오면 이 폰에서는 계속 열려요.</p>
+    <button class="btn" id="go">구글로 들어가기</button>
+    <p class="msg bad" id="loginErr" hidden></p>
+  </section>
+
+  <section id="noadmin" hidden>
+    <p class="msg">이 계정은 관리자가 아니에요. 사장님 관리자 계정으로 들어와 주세요.</p>
+    <button class="lk" id="out1">다른 계정으로</button>
+  </section>
+
+  <main id="board" hidden>
+    <p class="lead" id="lead">읽는 중…</p>
+
+    <h2>운영 흐름 8칸</h2>
+    <ol class="flow" id="flow"></ol>
+
+    <h2>지금 숫자</h2>
+    <div class="nums">
+      <div class="card num"><div class="l">결제 완료 · 30일</div><div class="v" id="nPay">—</div><div class="n" id="nPay2"></div></div>
+      <div class="card num"><div class="l">강의 영상</div><div class="v" id="nVid">—</div><div class="n">연결된 강의 / 전체</div></div>
+      <div class="card num"><div class="l">이용권 있는 계정</div><div class="v" id="nStu">—</div><div class="n">시험 계정도 세어요</div></div>
+      <div class="card num"><div class="l">공부 기록 사본</div><div class="v" id="nBak">—</div><div class="n">30시간 안에 만든 것</div></div>
+    </div>
+
+    <h2>지금 볼 것</h2>
+    <div class="card"><ul class="todo" id="todo"></ul></div>
+
+    <h2>매일 기록 <span class="sub" style="font-weight:400">· GitHub에 남긴 숫자</span></h2>
+    <div class="card chart">
+      <div class="legend"><span><i style="background:var(--bad)"></i>학생 오류(24시간)</span><span><i style="background:var(--ok)"></i>DB MB</span></div>
+      <div id="trend"><p class="msg" style="margin:6px 0">읽는 중…</p></div>
+    </div>
+
+    <h2>오피스 보고</h2>
+    <div class="card" id="reps"></div>
+
+    <div class="foot"><span id="ver">열 때마다 새로 읽어요 · 1분마다 다시</span><button class="lk" id="out2">나가기</button></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var C = {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true}, $ = function (i) { return document.getElementById(i); };
+  var LOG = 'https://raw.githubusercontent.com/wncks8234-stack/Hangulandia/dev/tools/agents/log/server-';
+  var sb = window.supabase.createClient(C.supabaseUrl, C.anonKey, { auth: { flowType: 'pkce', storageKey: 'hl-ops-auth', persistSession: true, detectSessionInUrl: true } });
+  var CELLS = [
+    [1, '둘러보기', ['free_missing']], [2, '결제', ['webhook_quiet', 'recon_stale', 'recon_missing']], [3, '강의 열림', ['pay_open']],
+    [4, '강의 보기', ['bunny_key', 'no_video', 'web_errors']], [5, '진도 기록', ['backup_stale']], [6, '14일 환불', ['refund_open', 'refund_over']],
+    [7, '기간 끝', ['ending']], [8, '다음 레벨', []]];
+  var RANK = { green: 0, yellow: 1, grey: 2, red: 3 }, KR = { green: '정상', yellow: '주의', grey: '확인 필요', red: '고칠 것' };
+  var WHO = { tosuni: '토순이', cat: '고양이', yoolmi: '율미', meeting: '회의' }, ST = { ok: '괜찮음', warn: '주의', bad: '고칠 것' };
+  var busy = 0, timer = 0;
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function show(id) { ['login', 'noadmin', 'board'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  function kst(iso) { try { return new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }); } catch (e) { return ''; } }
+
+  function flow(d) {
+    var L = d.lights || [], c = { green: 0, yellow: 0, grey: 0, red: 0 };
+    var rows = CELLS.map(function (x) {
+      var lv = 'green', why = '정상';
+      L.forEach(function (l) { if (x[2].indexOf(l.key) >= 0 && RANK[l.lv] > RANK[lv]) { lv = l.lv; why = l.text; } });
+      if (x[0] === 7 && (d.ending || []).length && RANK[lv] < 1) { lv = 'yellow'; why = d.ending.length + '명이 3일 안에 끝나요'; }
+      c[lv]++; return { no: x[0], name: x[1], lv: lv, why: why };
+    });
+    $('flow').replaceChildren.apply($('flow'), rows.map(function (r) {
+      var li = el('li', r.lv), b = el('b'); b.append(el('span', 'dot'), el('span', 'no', r.no), r.name); li.append(b, el('small', '', r.why)); li.title = KR[r.lv]; return li;
+    }));
+    return c;
+  }
+
+  function nums(d) {
+    var p = d.pays || {}, v = d.videos || {};
+    $('nPay').textContent = p.ok != null ? p.ok : '—';
+    $('nPay2').textContent = '막힘 ' + (p.blocked || 0) + ' · 환불 ' + (p.refunds || 0);
+    $('nPay2').className = 'n' + (p.blocked ? ' bad' : '');
+    $('nVid').textContent = (v.done != null ? v.done : '—') + ' / ' + (v.all != null ? v.all : '—');
+    $('nStu').textContent = d.students != null ? d.students : '—';
+    $('nBak').textContent = d.backups != null ? d.backups : '—';
+  }
+
+  function todo(d) {
+    var L = (d.lights || []).slice().sort(function (a, b) { return RANK[b.lv] - RANK[a.lv]; });
+    if (!L.length) { $('todo').replaceChildren(el('li', '', '지금은 볼 것이 없어요.')); return; }
+    $('todo').replaceChildren.apply($('todo'), L.map(function (l) {
+      var li = el('li', l.lv), t = el('div'); t.append(el('p', '', l.text), el('small', '', l.todo || '')); li.append(el('span', 'dot'), t); return li;
+    }));
+  }
+
+  function reps(list) {
+    var last = {};
+    (list || []).forEach(function (r) { if (r.removed) return; if (!last[r.agent] || r.at > last[r.agent].at) last[r.agent] = r; });
+    var order = ['meeting', 'tosuni', 'cat', 'yoolmi'].filter(function (k) { return last[k]; });
+    if (!order.length) { $('reps').replaceChildren(el('p', 'msg', '아직 보고가 없어요.')); return; }
+    $('reps').replaceChildren.apply($('reps'), order.map(function (k) {
+      var r = last[k], lines = (r.lines || []).filter(function (s) { return !/^흐름:/.test(s); });
+      var dt = el('details', 'rep'), sm = el('summary'), lv = r.status === 'bad' ? 'red' : r.status === 'warn' ? 'yellow' : 'green';
+      var dot = el('span', 'dot'); dot.style.marginTop = '6px'; sm.className = lv;
+      sm.append(dot, el('span', 'who', WHO[k] || k), el('span', 't', lines[0] || ''), el('span', 'at', kst(r.at)));
+      dt.append(sm);
+      if (lines.length > 1) { var ul = el('ul'); lines.slice(1).forEach(function (s) { ul.append(el('li', '', s)); }); dt.append(ul); }
+      if ((r.ask || []).length) { var a = el('div', 'ask'); a.append(el('b', '', '사장님이 정하실 것')); r.ask.forEach(function (s) { a.append(el('div', '', '· ' + s)); }); dt.append(a); }
+      return dt;
+    }));
+  }
+
+  function trend() {
+    var now = new Date(Date.now() + 9 * 3600e3), m = function (d) { return d.toISOString().slice(0, 7); };
+    var prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+    Promise.all([m(prev), m(now)].map(function (k) { return fetch(LOG + k + '.jsonl', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); }))
+      .then(function (t) {
+        var rows = t.join('\n').split('\n').map(function (s) { try { return s.trim() ? JSON.parse(s) : null; } catch (e) { return null; } }).filter(Boolean);
+        var by = {}; rows.forEach(function (r) { by[r.day] = r; }); rows = Object.keys(by).sort().slice(-30).map(function (k) { return by[k]; });
+        var box = $('trend');
+        if (rows.length < 2) { box.replaceChildren(el('p', 'msg', rows.length ? '기록 ' + rows.length + '일. 이틀부터 그래프가 생겨요 (토순이가 매일 아침 한 줄씩 남겨요).' : '아직 기록이 없어요.')); box.firstChild.style.margin = '6px 0'; return; }
+        var W = 320, H = 120, pl = 22, pr = 26, pt = 8, pb = 18, n = rows.length;
+        var x = function (i) { return pl + i * (W - pl - pr) / (n - 1); };
+        var e = rows.map(function (r) { return +r.err_student_24h || 0; }), db = rows.map(function (r) { return +r.db_mb || 0; });
+        var eMax = Math.max(3, Math.max.apply(null, e)), dMax = Math.max(50, Math.ceil(Math.max.apply(null, db) / 50) * 50);
+        var ye = function (v) { return H - pb - v / eMax * (H - pt - pb); }, yd = function (v) { return H - pb - v / dMax * (H - pt - pb); };
+        var path = function (a, y) { return a.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(''); };
+        var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="날짜별 학생 오류와 DB 크기">' +
+          '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="#EFE6D8"/>' +
+          '<path d="' + path(db, yd) + '" fill="none" stroke="#6E9A4C" stroke-width="2"/>' +
+          '<path d="' + path(e, ye) + '" fill="none" stroke="#C9503F" stroke-width="2"/>' +
+          '<text x="' + pl + '" y="' + (H - 4) + '">' + rows[0].day.slice(5) + '</text>' +
+          '<text x="' + (W - pr) + '" y="' + (H - 4) + '" text-anchor="end">' + rows[n - 1].day.slice(5) + '</text>' +
+          '<text x="0" y="' + (pt + 6) + '">' + eMax + '</text>' +
+          '<text x="' + W + '" y="' + (pt + 6) + '" text-anchor="end">' + dMax + 'MB</text></svg>';
+        box.innerHTML = s;   /* 숫자로만 만든 그림(기록의 글자는 넣지 않음) */
+      });
+  }
+
+  function load() {
+    if (busy || document.hidden) return; busy = 1;
+    Promise.all([sb.rpc('admin_ops_status_v2'), sb.rpc('admin_agent_reports')]).then(function (res) {
+      busy = 0;
+      var a = res[0], b = res[1];
+      if (a.error) { if (a.error.code === '42501' || /admin/.test(a.error.message || '')) { show('noadmin'); return; } throw a.error; }
+      show('board');
+      var d = a.data || {}, c = flow(d);
+      nums(d); todo(d); reps(b.data);
+      $('lead').textContent = (c.red ? '고칠 것이 있어요 · 빨강 ' + c.red + '칸' : '서버는 정상이에요') +
+        (c.grey ? ' · 회색 ' + c.grey : '') + (c.yellow ? ' · 노랑 ' + c.yellow : '');
+      $('lead').className = 'lead' + (c.red ? ' bad' : '');
+      $('at').textContent = '확인 ' + kst(d.at || new Date().toISOString()) + ' (서울)';
+    }).catch(function (e) {
+      busy = 0; show('board'); $('lead').textContent = '서버를 못 읽었어요. 인터넷을 확인해 주세요.'; $('lead').className = 'lead bad';
+    });
+    trend();
+  }
+
+  function start() {
+    sb.auth.getSession().then(function (r) {
+      if (!r.data || !r.data.session) { show('login'); return; }
+      load(); clearInterval(timer); timer = setInterval(load, 60000);
+    });
+  }
+  $('go').onclick = function () {
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
+      if (r.error) { $('loginErr').hidden = false; $('loginErr').textContent = '로그인을 시작하지 못했어요: ' + r.error.message; }
+    });
+  };
+  $('out1').onclick = $('out2').onclick = function () { sb.auth.signOut({ scope: 'local' }).then(function () { show('login'); }); };
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN') { history.replaceState(null, '', location.pathname); start(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  start();
+})();
+</script>
+</body>
+</html>
