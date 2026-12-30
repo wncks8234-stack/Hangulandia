@@ -61,9 +61,9 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='inbx'){try{sessionStorage.setItem('yl-inb','x');}catch(e){}route();}
   else if(el.dataset.act==='mnav'){navOpen(!document.documentElement.classList.contains('mnav'));}
   else if(el.dataset.act==='mclose'){navOpen(false);}
-  else if(el.dataset.act==='logout'){navOpen(false);logout();}
+  else if(el.dataset.act==='logout'){navOpen(false,1);logout();}
   else if(el.dataset.act==='billh')billOpen();
-  else if(el.dataset.act==='bill'){navOpen(false);if(/^#\/billing/.test(location.hash))route();else location.hash='#/billing';}
+  else if(el.dataset.act==='bill'){if(/^#\/billing/.test(location.hash)){navOpen(false);route();}else if(!navGo('#/billing'))location.hash='#/billing';}
   else if(el.dataset.act==='bp'){if(BP.sel!==el.dataset.l){BP.sel=el.dataset.l;BP.mv=1;var by=scrollY;route();window.scrollTo(0,by);BP.mv=0;var bt=document.querySelector('.lp-t [aria-selected=true]');if(bt)bt.focus({preventScroll:true});}}
   else if(el.dataset.act==='bpmore'){BP.more=!el.parentNode.open;}
   else if(el.dataset.act==='bpgo'){BP.sel=el.dataset.l;location.hash='#/pick';}
@@ -109,7 +109,8 @@ document.addEventListener('submit',function(e){var f=e.target;
 });
 window.addEventListener('online',function(){document.querySelectorAll('[data-act=plretry],[data-act=bkretry],[data-act=pgretry]').forEach(function(b){b.click();});});
 window.addEventListener('hashchange',function(){navOpen(false);if(typeof BM!=='undefined'&&BM.open)billClose();});/* 2026-12-25: 다른 화면으로 가면 결제 관리 창도 닫힘 */
-document.addEventListener('click',function(e){if(e.target.closest('.sb a[href]'))navOpen(false);});
+document.addEventListener('click',function(e){var a=e.target.closest('.sb a[href]');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)==='#'&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&navGo(h))e.preventDefault();else navOpen(false,1);});
+window.addEventListener('popstate',function(){if(!(history.state||{}).mn&&document.documentElement.classList.contains('mnav'))navOpen(false,1);});
 (function(){var sx=null,sy=0,op=false,mob=function(){return window.matchMedia('(max-width:760px)').matches&&!document.body.classList.contains('fsm');};
   document.addEventListener('touchstart',function(e){if(e.touches.length!==1||!mob()){sx=null;return;}var x=e.touches[0].clientX;op=document.documentElement.classList.contains('mnav');if(!op&&x>88){sx=null;return;}sx=x;sy=e.touches[0].clientY;},{passive:true});
   document.addEventListener('touchmove',function(e){if(sx===null)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)+6){sx=null;return;}if(!op&&dx>36){sx=null;navOpen(true);}else if(op&&dx<-36){sx=null;navOpen(false);}},{passive:true});

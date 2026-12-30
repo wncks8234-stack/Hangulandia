@@ -195,7 +195,10 @@ function railShape(){var r=document.querySelector('.rail');if(!r||!r.offsetWidth
   var cy=null;if(a){var ra=a.getBoundingClientRect(),rb=r.getBoundingClientRect();cy=ra.top-rb.top+ra.height/2;}sv.setAttribute('viewBox','0 0 '+W+' '+H);pa.setAttribute('d',railPath(W,H,cy));}
 window.addEventListener('resize',function(){railShape();});
 function railSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RAILI[k]+'</svg>';}
-function navOpen(on){var d=document.documentElement;d.classList.toggle('mnav',!!on);var b=document.querySelector('.rail .rmenu');if(b)b.setAttribute('aria-expanded',on?'true':'false');}
+/* 2026-12-30: 메뉴를 연 채 뒤로 가기 = 메뉴만 닫힘. 열 때 칸 하나를 쌓고(mn), 닫을 때 치움. q=1이면 치우지 않음 */
+function navOpen(on,q){var d=document.documentElement,was=d.classList.contains('mnav');try{if(on&&!was&&window.matchMedia('(max-width:760px)').matches)history.pushState({mn:1},'');else if(!on&&was&&!q&&(history.state||{}).mn)history.back();}catch(e){}d.classList.toggle('mnav',!!on);var b=document.querySelector('.rail .rmenu');if(b)b.setAttribute('aria-expanded',on?'true':'false');}
+/* 메뉴에서 다른 화면으로: 쌓아 둔 칸을 그 화면으로 바꿔 끼움 */
+function navGo(h){if(!(history.state||{}).mn){navOpen(false,1);return false;}if(h===location.hash){navOpen(false);return true;}navOpen(false,1);location.replace(h);return true;}
 function railNav(route){var ai=-1,pop=route!==railNav._r;railNav._r=route;
   var items=NAV.map(function(n,i){var on=route===n[0]||(route==='lesson'&&n[0]==='lessons')||(route==='books'&&n[0]==='lessons');if(on)ai=i;return '<a class="'+(on?'on'+(pop?' pop':''):'')+'" href="#/'+n[0]+'" aria-label="'+esc(navLbl(n[1]))+'"'+(on?' aria-current="page"':'')+'>'+railSvg(n[0])+'</a>';}).join('');
   var H=RAILH||320,W=56;
