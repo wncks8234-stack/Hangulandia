@@ -1989,3 +1989,6 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 #h-class.pk{padding-bottom:clamp(96px,10vw,140px)}
 #h-class.pk::before{background:linear-gradient(180deg,#F1E6EF 0%,#F2E6EE 30%,#F3E3E8 48%,#F5DEE0 64%,#F8D6D3 80%,#FACFC9 92%,#FBCDC5 100%)!important}
 main #h-levels::before{background:linear-gradient(180deg,#F5F2E2 0%,#F2F3E4 45%,#E9F2EA 76%,#EFF4EC 86%,#F6F7F1 94%,#FBF9F5 100%)!important}
+.pk-h3{margin:clamp(28px,4vw,52px) 0 0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.3;color:#3F3129;text-align:center}
+.pk .bk5{margin-top:0!important}.pk .sl5{width:100%}
+.pk-ba{width:100%;max-width:760px;display:flex;flex-direction:column;gap:20px;align-items:center}.pk-ba .pk-h3{margin:0}.pk-ba .ba1-card{width:100%;box-sizing:border-box}
