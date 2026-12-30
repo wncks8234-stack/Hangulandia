@@ -1960,3 +1960,79 @@ html body .hs-list li{padding:7px 14px;border-radius:999px;background:rgba(255,2
 .cf-app:not(:has(.sl5-r:checked)) .cf-track{left:calc(50% - var(--cfp) * 0.5 - var(--cfg) * 0)}.cf-app:not(:has(.sl5-r:checked)) .cf-it:first-child{opacity:1;transform:none;filter:none}.cf-app:not(:has(.sl5-r:checked)) .cf-caps p:first-child{display:block}
 
 /*apt: 02 앱 제목 줄바꿈*/#h-app #h-ap-t{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;max-width:100%!important}@media (max-width:640px){#h-app #h-ap-t{font-size:28px!important}}
+/* 2026-12-30 다섯 칸으로 줄임(시안): 받는 것 · 씨앗 가격 */
+button.hero-cue{border:0;font-family:inherit;cursor:pointer}
+.pk{padding:clamp(72px,9vw,120px) 0;display:flex;flex-direction:column;align-items:center;gap:40px}
+.pk-hd{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;word-break:keep-all;text-wrap:balance}
+.pk-p{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);text-align:left;font-family:'Noto Sans KR',sans-serif;color:#3F3129}
+.pk-pr{margin:10px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pk-pr strong{font-size:clamp(40px,4.6vw,52px);line-height:1;font-weight:800}
+.pk-pr>span{display:flex;flex-direction:column;font-size:14px;line-height:1.5;color:#6B5D52}.pk-pr b{color:#82601C}
+.pk-n{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;font-family:'Noto Sans KR',sans-serif;font-size:16px;color:#6B5D52}
+.pk-n li{display:flex;align-items:center;gap:8px}.pk-n img{width:30px;height:30px;object-fit:contain}.pk-n b{color:#3F3129}
+@media (max-width:760px){.pk{gap:28px}#h-book .cta4.cta-seed{padding:0 26px!important;gap:10px!important;max-width:100%}#h-book .cta-seed b{font-size:23px!important}}
+#h-class.pk{padding-bottom:clamp(96px,10vw,140px)}
+#h-class.pk::before{background:linear-gradient(180deg,#F1E6EF 0%,#F2E6EE 30%,#F3E3E8 48%,#F5DEE0 64%,#F8D6D3 80%,#FACFC9 92%,#FBCDC5 100%)!important}
+.pk-h3{margin:clamp(28px,4vw,52px) 0 0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.3;color:#3F3129;text-align:center}
+.pk-ba{width:100%;max-width:760px;display:flex;flex-direction:column;gap:20px;align-items:center}.pk-ba .pk-h3{margin:0}.pk-ba .ba1-card{width:100%;box-sizing:border-box}
+/* 배우는 흐름: 아래로 내리며 1 → 2 → 3. 컴퓨터는 왼쪽 글이 따라오고 오른쪽 그림이 지나감 */
+.stp3{width:100%;max-width:1040px;display:flex;flex-direction:column}
+.st3{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(40px,6vw,88px);padding:0 0 clamp(88px,9vw,130px) 44px}
+.st3:last-child{padding-bottom:0}
+.st3::after{content:"";position:absolute;left:5px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--c)}.st3::before{content:"";position:absolute;left:11px;top:24px;bottom:-14px;width:2px;background:linear-gradient(180deg,var(--c),var(--d))}.st3:last-child::before{bottom:0}
+.s1{--c:#E0A93A;--d:#6E9A4C}.s2{--c:#6E9A4C;--d:#C96A84}.s3{--c:#C96A84;--d:rgba(201,106,132,0)}
+.st3 header{position:sticky;top:34vh;align-self:start}
+.st3::before{z-index:0}.st3 h3{margin:0 0 12px;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(34px,3.8vw,48px);line-height:1.2;color:#3F3129;word-break:keep-all;text-wrap:balance}
+.st3 p{margin:0;font-size:18px;line-height:1.65;color:#6B5D52;word-break:keep-all;text-wrap:balance}
+.st3-m{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;min-width:0}.st3-m img{display:block;height:auto}
+.m2 img{width:calc(50% - 10px);max-width:270px;border-radius:28px}.m2 img+img{margin-top:64px}
+.m3 .cf3{width:100%;border-radius:22px}.m3 img:not(.cf3){width:calc(50% - 10px);max-width:250px;border-radius:26px}
+@media (max-width:860px){.st3{grid-template-columns:1fr;gap:22px;padding:0 0 76px}.st3::before,.st3::after{display:none}.st3 header{position:static;text-align:center}.st3 h3{font-size:34px;margin-bottom:6px}.st3 p{font-size:16px}.st3-m{gap:12px}.bks{gap:8px}.m2 img,.m3 img:not(.cf3){width:calc(50% - 6px);border-radius:20px}.m2 img+img{margin-top:34px}}
+.pk-ph{width:min(540px,52%);height:auto;border-radius:22px}
+.pk-i ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.pk-i li{display:flex;flex-direction:column;gap:2px;word-break:keep-all}.pk-i li b{font-size:18px;color:#3F3129}.pk-i li span{font-size:15px;line-height:1.5;color:#6B5D52}
+.pk-i .pk-pr{margin-top:24px;flex-wrap:nowrap}.pk-pr>span{max-width:300px;word-break:keep-all}
+@media (max-width:860px){.pk-p{flex-direction:column;gap:24px}.pk-ph{width:100%}.les{gap:14px 10px}.les img{border-radius:14px}.les span{font-size:14px}}
+/* 02 합리적인 가격 */
+.vs{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px;font-family:'Noto Sans KR',sans-serif;text-align:left}
+.vs h3{margin:0 0 10px;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.35;text-align:center;color:#3F3129;word-break:keep-all;text-wrap:balance}
+.vs mark{color:inherit;background:linear-gradient(transparent 62%,rgba(244,211,107,.85) 62%)}
+.vs p{margin:0;display:grid;grid-template-columns:230px minmax(0,1fr) 110px;align-items:center;gap:16px;font-size:16px;color:#6B5D52;word-break:keep-all}
+.vs i{height:18px;border-radius:99px;background:#D9D2C6}.vs b{font-size:18px;color:#6B5D52;white-space:nowrap}
+.vs .vs-b{color:#3F3129;font-weight:700}.vs-b i{width:50%;background:#F4D36B}.vs-b b{color:#3F3129;font-size:22px}
+.vs small,.lv3 small{font-size:13px;line-height:1.55;color:#6F6055;text-align:center;word-break:keep-all;text-wrap:balance}
+.lv3{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Noto Sans KR',sans-serif;margin-top:12px}
+.lv3 ul{list-style:none;margin:0 0 14px;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.lv3 li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px;font-size:15px;color:#6B5D52}.lv3 li+li{border-left:1px solid #D8E0CF}
+.lv3 img{height:46px;width:auto;object-fit:contain;margin-bottom:4px}.lv3 li b{font-size:18px;color:#3F3129}.lv3 strong{font-size:24px;color:#3F3129}.lv3 em{font-style:normal;font-size:14px;color:#82601C;font-weight:700}
+.lv3 p{margin:0;font-size:18px;color:#3F3129;text-align:center;word-break:keep-all}.lv3 p b{font-size:26px;background:linear-gradient(transparent 62%,rgba(244,211,107,.85) 62%)}
+@media (max-width:640px){.vs{margin-top:8px}.vs p{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.vs p i{grid-column:1/-1;grid-row:2;height:14px}.lv3 strong{font-size:21px}.lv3 li{padding:4px 2px}}
+/* 강의 → 교재 → 앱 (숫자 없이 이어 읽기) */
+.st3 header small{display:block;margin-top:14px;font-size:14px;line-height:1.55;font-weight:700;color:#82601C;word-break:keep-all;text-wrap:balance}
+.st3 h3{font-size:clamp(30px,3.3vw,42px)}
+.m1{gap:14px}.m1 .cl{width:100%;border-radius:20px;border:1px solid #E6DED3}.m1 .cl2{width:45%;border-radius:14px;border:1px solid #E6DED3;align-self:center}
+.les{list-style:none;margin:0;padding:0 0 0 8px;width:calc(55% - 16px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:16px;line-height:1.4;color:#3F3129;word-break:keep-all}.les b{color:#82601C;margin-right:6px}
+.bk2{gap:18px;flex-wrap:nowrap;align-items:flex-start}.mk{position:relative;display:block;width:50%}.mk:last-child{margin-top:44px}.mk img{width:100%;border-radius:12px;border:1px solid #E6DED3}
+.mk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.mk .hl{fill:none;stroke-width:19;stroke-linecap:round;mix-blend-mode:multiply;opacity:.85}.mk .pn{fill:none;stroke:#3E6FB0;stroke-width:3.4;stroke-linecap:round}.mk text{font-family:'Yoolmi Hand',sans-serif;font-size:40px;letter-spacing:.08em;fill:#3E6FB0}
+.st-end{margin:clamp(20px,3vw,40px) 0 0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-size:clamp(30px,3.6vw,44px);line-height:1.35;text-align:center;color:#3F3129;word-break:keep-all;text-wrap:balance}.st-end mark{color:inherit;background:linear-gradient(transparent 62%,rgba(244,211,107,.85) 62%)}
+@media (max-width:860px){.st3 h3{font-size:31px}.st3 header small{margin-top:8px}.m1 .cl2{width:44%}.les{width:calc(56% - 16px);font-size:14px;gap:6px;padding-left:4px}.bk2{gap:10px}.mk:last-child{margin-top:24px}}
+/* 내 교실(학생 화면) */
+.s0{--c:#5E93B8;--d:#E0A93A}
+.st3-m.m0{gap:0;justify-content:space-between;align-items:flex-start}.m0 .au{width:100%;border-radius:20px;border:1px solid #E6DED3}
+.m0 .au-p{width:76%;margin:-9% -2% 0 auto;border-radius:26px;border:8px solid #3F3129;position:relative;box-sizing:border-box}
+.au-b{width:100%;padding:30px 0 0}.au-b ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 16px}.au-b li b{display:block;font-size:17px;color:#3F3129}.au-b li span{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:#6B5D52;word-break:keep-all}.au-b small{display:block;margin-top:16px;font-size:14px;line-height:1.5;color:#82705F;word-break:keep-all}
+@media (max-width:1100px){.au-b ul{grid-template-columns:1fr 1fr;justify-content:stretch}}
+@media (max-width:860px){.m0 .au{border-radius:14px}.m0 .au-p{width:92%;margin:-8% 0 0 auto;border-width:6px;border-radius:20px}.au-b{padding:22px 2px 0}.au-b li b{font-size:16px}.au-b li span{font-size:14px;line-height:1.45}.au-b small{margin-top:12px}}
+/* 율미와 함께 차근차근: 결제 전에 드는 의문과 답 */
+.pk-why{box-sizing:border-box;width:min(1100px,calc(100vw - 48px));margin-top:clamp(44px,5vw,64px);text-align:left}
+.pk-why h3{margin:0 0 clamp(20px,2.6vw,32px);font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(30px,3.3vw,42px);line-height:1.3;text-align:center;color:#3F3129;word-break:keep-all}
+.pk-why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk-why li{display:flex;flex-direction:column;padding:4px 22px;border-left:1px solid #DCD0C2;word-break:keep-all}.pk-why li:first-child{border-left:0}
+.pk-why li small{font-size:14px;line-height:1.45;font-weight:700;color:#82601C}.pk-why li b{margin-top:6px;font-size:19px;line-height:1.35;color:#3F3129}.pk-why li span{margin-top:8px;font-size:16px;line-height:1.6;color:#6B5D52}
+@media (max-width:1000px){.pk-why ul{grid-template-columns:1fr 1fr;row-gap:28px}.pk-why li:nth-child(odd){border-left:0}}
+@media (max-width:760px){.pk-why{width:100%}.pk-why ul{grid-template-columns:1fr;row-gap:0}.pk-why li{border-left:0;border-top:1px solid #DCD0C2;padding:18px 4px}.pk-why li:last-child{padding-bottom:0}}
+.pk-why li img{width:104px;height:84px;object-fit:contain;object-position:left bottom;margin-bottom:14px}
+@media (max-width:760px){.pk-why li{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:18px;align-content:center}.pk-why li img{grid-row:1/4;width:76px;height:72px;object-position:center;align-self:center;margin:0}.pk-why li span{margin-top:4px}.pk-why li b{margin-top:3px}}
+.pk-i .pk-pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.pk-pr .pr-b{grid-column:1/-1;justify-self:start;padding:3px 12px;border-radius:999px;background:#F4D36B;font-size:15px;color:#3F3129}
+.lv3.lv1 ul{display:grid;text-align:left;justify-items:start;grid-template-columns:auto auto auto auto;width:auto;gap:10px 16px;margin:0 0 6px;align-items:center}.lv3.lv1 li{display:contents}.lv1 li img{width:32px;height:32px;margin:0}.lv3.lv1 li strong{font-size:18px;font-weight:700}.lv1 li>span{font-size:18px;color:#3F3129}.lv3.lv1 li b{font-size:20px}.lv1 li>span em{margin-left:4px;font-size:14px;color:#82705F}.lv1 li i{font-style:normal;font-size:15px;color:#6B5D52}
+@media (max-width:640px){.lv3.lv1 ul{gap:10px 10px}.lv3.lv1 li strong{font-size:16px}.lv3.lv1 li b{font-size:18px}.lv1 li>span em{display:block;margin:0}.lv1 li i{font-size:14px}}
+.pk-pr .pr-t{grid-column:1/-1;max-width:none;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.pr-s{appearance:none;-webkit-appearance:none;border:0;border-bottom:1.5px solid #B9A88F;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E4A3A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center/11px;padding:8px 22px 7px 2px;min-height:44px;font:inherit;font-size:16px;color:#3F3129;cursor:pointer}.pr-s:focus-visible{outline:2px solid #82601C;outline-offset:3px}
