@@ -1,6 +1,6 @@
 /* 맵의 책장과 무전 (2026-12-27 사장님 확정). 쓰는 곳: Mapa
-   HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, faces, go }, busy, book, sig })
-     비법책 서가: 레벨 이름(나무판 위 글자), 맨 위 칸 = 무전 기록(친구를 만난 뒤), 아래 칸 = 비법책(씨앗은 에피소드를 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
+   HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, face, tip, go }, busy, book, sig })
+     비법책 서가: 지금 맵의 레벨 책만, 레벨은 색으로만. 맨 위 칸 = 그 레벨 친구 한 사람의 무전(새싹 소피아 · 꽃잎 다니엘), 아래 칸 = 비법책(씨앗은 에피소드를 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
    HLShelf.gift({ ko, c, names, bg, next }) 이야기를 마치면 비법책을 받는 화면
    HLShelf.ring({ ko, name, onAnswer }) 무전이 토순이 머리 위 약간 오른쪽에서 울림. 안 받으면 책장으로 들어감 → fly() */
 (() => {
@@ -11,6 +11,7 @@
   const F = "'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif";
   /* 한옥 서가 (12/27 09:10 사장님: 우리 그림체 + 한국적인 느낌). 그림 자르기: art/shelf/cut.py */
   const COL = { LH: '#B9770E', SS: '#5E8F3E', GE: '#D9688A' };
+  const TOP = (c) => `media/sh-top${{ LH: '-LH', GE: '-GE' }[c] || ''}.webp`; /* 12/30 10:39 사장님: 레벨은 글자 대신 색으로만(단청 판 · 책 표지). 초록 = 새싹 · 노랑 = 씨앗 · 분홍 = 꽃잎, 만들기 art/shelf/level.py */
   const LN = '#6B4427', PM = '#FFF3D9';
   const CSS = `#hl-shelf{position:fixed;inset:0;z-index:110;background:#F6E2C0;color:#3F3129;font-family:${F};opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.3,1)}
 #hl-shelf.on{opacity:1;transform:none}
@@ -22,16 +23,17 @@
 #hl-shelf .tb{position:relative;z-index:2;flex:none;height:calc(var(--w)*.089);background:url(media/sh-bar.webp) 0 0/100% 100%;display:flex;justify-content:center;align-items:stretch;gap:calc(var(--w)*.03)}
 #hl-shelf .tb button{position:relative;min-width:calc(var(--w)*.2);border:0;background:none;padding:0 6px;font:inherit;font-size:calc(var(--w)*.05);color:#8A5A2E;cursor:pointer;-webkit-tap-highlight-color:transparent}#hl-shelf .tb button:before{content:'';position:absolute;inset:-6px 0}
 #hl-shelf .tb button[aria-selected=true]{color:#3F2A1B;font-weight:700}#hl-shelf .tb button span{display:inline-block;line-height:1.12;padding:0 3px 1px;border-bottom:3.5px solid transparent}#hl-shelf .tb button[aria-selected=true] span{border-color:var(--c)}
-#hl-shelf .tn{display:flex;align-items:center;font-size:calc(var(--w)*.052);font-weight:700;line-height:1;color:#3F2A1B}
-#hl-shelf .bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#9C5F42;-webkit-overflow-scrolling:touch;scrollbar-width:none}#hl-shelf .bd::-webkit-scrollbar{display:none}
-#hl-shelf .rw{position:relative;height:calc(var(--w)*.386);padding:0 calc(var(--w)*.1);display:flex;justify-content:center;box-sizing:border-box}
+#hl-shelf .tb[hidden]{display:none}
+#hl-shelf .bd{flex:1;min-height:0;margin-top:calc(var(--w)*-.014);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:#9C5F42;-webkit-overflow-scrolling:touch;scrollbar-width:none}#hl-shelf .bd::-webkit-scrollbar{display:none}
+#hl-shelf .bd:after{content:'';flex:1 0 0px;background:url(media/sh-row.webp) 0 0/100% calc(var(--w)*.386) no-repeat}
+#hl-shelf .rw{flex:none;position:relative;height:calc(var(--w)*.386);padding:0 calc(var(--w)*.1);display:flex;justify-content:center;box-sizing:border-box}
 #hl-shelf .rw:before{content:'';position:absolute;inset:0;background:url(media/sh-row.webp) 0 0/100% 100%}
 #hl-shelf .it{position:relative;z-index:1;width:33.33%;height:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #hl-shelf .pk{position:absolute;left:50%;bottom:24.5%;transform:translateX(-50%);transition:translate .2s ease}#hl-shelf .it:active .pk{translate:0 -4px}
 #hl-shelf .pk img,#hl-shelf .pk svg{display:block;height:calc(var(--w)*.248);width:auto}
-#hl-shelf .rd{position:relative;z-index:1;width:100%;height:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#hl-shelf .rd .rs{position:absolute;left:50%;bottom:24%;width:calc(var(--w)*.69);transform:translateX(-50%)}#hl-shelf .rd .rs>img{display:block;width:100%}
-#hl-shelf .rd em{position:absolute;top:55.8%;width:18.4%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font:700 calc(var(--w)*.06)/1 ${F};color:#C9A97C}#hl-shelf .rd em img{width:100%;margin-bottom:-14%}#hl-shelf .rd em.q{align-items:center}#hl-shelf .rd em:nth-of-type(1){left:12.1%}#hl-shelf .rd em:nth-of-type(2){left:87.9%}
-#hl-shelf .rd .nm{font-size:calc(var(--w)*.043)}#hl-shelf .rd .dt{right:38%;top:14%}
+#hl-shelf .rd{position:relative;z-index:1;width:100%;height:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#hl-shelf .rd .rs{position:absolute;left:50%;bottom:24%;width:calc(var(--w)*.46);transform:translateX(-50%)}#hl-shelf .rd .rs>img{display:block;width:100%}
+#hl-shelf .rd em{position:absolute;top:55.8%;left:17.9%;width:27.6%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font:700 calc(var(--w)*.06)/1 ${F};color:#C9A97C}#hl-shelf .rd em img{width:100%;margin-bottom:-14%}#hl-shelf .rd em.q{align-items:center}
+#hl-shelf .rd .nm{font-size:calc(var(--w)*.043)}#hl-shelf .rd .dt{right:15%;top:10%}
 #hl-shelf .nm{position:absolute;left:1.5%;right:1.5%;bottom:2.4%;height:20.5%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.0375);line-height:1.05;letter-spacing:-.01em;font-weight:700;color:#4A2F1C;text-align:center;word-break:keep-all;text-wrap:balance}
 #hl-shelf .it.lk .nm{font-weight:400;color:#7B5330}
 #hl-shelf .dt{position:absolute;right:-5px;top:-3px;width:17px;height:17px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFF3D6;box-sizing:border-box}
@@ -80,7 +82,7 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
     if (cur) return;
     const o = make(), box = D.createElement('div'), back = W.__hlBack; let q = o, at = o.at, tipT = 0, sig = o.sig;
     box.id = 'hl-shelf'; box.className = 'gdi-ov'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', o.ko ? '비법책' : 'Libros secretos');
-    box.innerHTML = `<div class="sf"><div class="hd"><img src="media/sh-top.webp" alt=""><h2>${o.ko ? '비법책' : 'Libros secretos'}</h2><button type="button" class="x" aria-label="${o.ko ? '닫기' : 'Cerrar'}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#3F3129" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="tb" role="tablist"></div><div class="bd"></div></div><div class="tp" role="status"></div>`;
+    box.innerHTML = `<div class="sf"><div class="hd"><img src="${TOP(o.tabs[0].c)}" alt=""><h2>${o.ko ? '비법책' : 'Libros secretos'}</h2><button type="button" class="x" aria-label="${o.ko ? '닫기' : 'Cerrar'}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#3F3129" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="tb" role="tablist"></div><div class="bd"></div></div><div class="tp" role="status"></div>`;
     const fit = () => { const w = box.firstChild.offsetWidth, h = box.offsetHeight; if (w) { box.style.setProperty('--w', w + 'px'); box.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); box.style.setProperty('--tf', o.ko ? .068 : .046); } };
     const $ = (s) => box.querySelector(s), bd = $('.bd'), tb = $('.tb'), tp = $('.tp');
     const tip = (t) => { tp.textContent = t; tp.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tp.classList.remove('on'), 2300); };
@@ -88,8 +90,8 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
     const row = (list) => { const r = D.createElement('div'); r.className = 'rw'; list.forEach((x) => r.appendChild(x)); return r; };
     const draw = (keep) => {
       const y = bd.scrollTop; tb.innerHTML = ''; bd.innerHTML = '';
-      if (q.tabs.length === 1) { /* 12/30: 지금 맵의 레벨 책만 → 고르는 줄 대신 레벨 이름만 */ const b = D.createElement('div'); b.className = 'tn'; b.textContent = q.tabs[0].name; tb.appendChild(b); } else q.tabs.forEach((t, i) => { const b = D.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === at); b.style.setProperty('--c', COL[t.c]); b.innerHTML = '<span></span>'; b.firstChild.textContent = t.name; b.onclick = () => { if (at !== i) { at = i; draw(); } }; tb.appendChild(b); });
-      if (q.radio) { const b = D.createElement('button'), r = q.radio; b.type = 'button'; b.className = 'rd'; b.setAttribute('aria-label', r.t); b.innerHTML = `<span class="rs"><img src="media/sh-radio.webp" alt="">${r.faces.map((f) => f ? `<em><img src="${f}" alt=""></em>` : '<em class="q">?</em>').join('')}${r.nw ? '<i class="dt"></i>' : ''}</span><span class="nm"></span>`; b.lastChild.textContent = r.t; b.onclick = r.go; bd.appendChild(row([b])); }
+      tb.hidden = q.tabs.length === 1; if (!tb.hidden) q.tabs.forEach((t, i) => { const b = D.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === at); b.style.setProperty('--c', COL[t.c]); b.innerHTML = '<span></span>'; b.firstChild.textContent = t.name; b.onclick = () => { if (at !== i) { at = i; draw(); } }; tb.appendChild(b); });
+      if (q.radio) { const b = D.createElement('button'), r = q.radio; b.type = 'button'; b.className = 'rd'; b.setAttribute('aria-label', r.t); b.innerHTML = `<span class="rs"><img src="media/sh-radio1.webp" alt="">${r.face ? `<em><img src="${r.face}" alt=""></em>` : '<em class="q">?</em>'}${r.nw ? '<i class="dt"></i>' : ''}</span><span class="nm"></span>`; b.lastChild.textContent = r.t; b.onclick = () => { if (r.tip) tip(r.tip); else r.go(); }; bd.appendChild(row([b])); }
       const t = q.tabs[at], pic = (k) => `<img src="media/sh-b-${k}.webp" alt="">`;
       t.rows.forEach((r) => bd.appendChild(row(r.map((b) => item(b.on ? '' : 'lk', pic(b.on ? t.c : 'lock') + (!b.on ? '' : b.nw ? '<i class="dt"></i>' : b.read ? '<i class="ck"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' : ''), b.t, () => { if (b.on) q.book(b.id, t.c); else tip(b.tip); }, b.t + (b.on ? '' : ' · ' + b.tip))))));
       bd.querySelectorAll('.nm').forEach((e) => { let z = parseFloat(getComputedStyle(e).fontSize); for (let i = 0; i < 5 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); i++) e.style.fontSize = (z *= .92) + 'px'; });
@@ -137,7 +139,7 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
       g.id = 'hl-gift'; g.className = 'gdi-ov'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', T('비법책을 받았어요', 'Recibiste un libro secreto'));
       g.style.setProperty('--tf', o.ko ? .068 : .046);
       const cut = () => { const h = W.innerHeight, w = Math.min(W.innerWidth, 480); g.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); }; cut();
-      g.innerHTML = `<div class="wl"><i></i></div><div class="in"><div class="hd"><img src="media/sh-top.webp" alt=""><b>${T('비법책', 'Libros secretos')}</b></div><div class="up"><h2>${n > 1 ? T(`비법책 ${n}권을 받았어요!`, `¡Recibiste ${n} libros secretos!`) : T('비법책을 받았어요!', '¡Recibiste un libro secreto!')}</h2><div class="bs${n > 1 ? ' m' : ''}" aria-hidden="true">${list.map(() => `<span class="bk"><img class="op" src="media/sh-b-${o.c}.webp" alt=""><img class="lk" src="media/sh-b-lock.webp" alt=""></span>`).join('')}</div></div>
+      g.innerHTML = `<div class="wl"><i></i></div><div class="in"><div class="hd"><img src="${TOP(o.c)}" alt=""><b>${T('비법책', 'Libros secretos')}</b></div><div class="up"><h2>${n > 1 ? T(`비법책 ${n}권을 받았어요!`, `¡Recibiste ${n} libros secretos!`) : T('비법책을 받았어요!', '¡Recibiste un libro secreto!')}</h2><div class="bs${n > 1 ? ' m' : ''}" aria-hidden="true">${list.map(() => `<span class="bk"><img class="op" src="media/sh-b-${o.c}.webp" alt=""><img class="lk" src="media/sh-b-lock.webp" alt=""></span>`).join('')}</div></div>
         <div class="nm"><span></span></div><div class="dn"><div class="tx"><p>${T('배운 것이 이 안에 다 있어요.<br>맵의 ‘비법책’에서 언제든 꺼내 보세요.', 'Aquí está todo lo que aprendiste.<br>Búscalo cuando quieras en «Secretos», en el mapa.')}</p></div>
         <div class="tx bt"><button type="button" data-r="open">${T('펼쳐 보기', 'Abrir el libro')}</button><button type="button" class="t" data-r="${o.next ? 'next' : 'map'}">${o.next ? T('다음 이야기', 'Siguiente episodio') : T('맵으로', 'Al mapa')}</button></div></div></div>`;
       g.querySelector('.nm span').textContent = list.join(' · ') + (n > 3 ? ' …' : '');
