@@ -241,6 +241,14 @@ def main():
     # 앱 밖에서 여는 쪽
     for f in ['delete-account.html'] + (['demo.html'] if a.channel == 'test' else []):
         write(f, read(SRC, 'pages', f).replace('__HL_CFG__', json.dumps(config)))
+    # 관리자 서버실 앱(/ops/, 사장님 폰 홈 화면) — 2026-12-30 사장님: GitHub Pages(시험판)에만, Cloudflare(학생용)에는 넣지 않음
+    if a.channel == 'test':
+        os.makedirs(os.path.join(OUT, 'ops'))
+        for f in sorted(os.listdir(os.path.join(SRC, 'ops'))):
+            if f.endswith(('.html', '.js', '.webmanifest')):
+                write('ops/' + f, read(SRC, 'ops', f).replace('__HL_CFG__', json.dumps(config)).replace('__HL_VER__', version))
+            else:
+                shutil.copy(os.path.join(SRC, 'ops', f), os.path.join(OUT, 'ops', f))
     # 단어 비: 묶음 퀴즈
     subprocess.check_call([sys.executable, os.path.join(SRC, 'rain', 'build_rain.py'), '--app', OUT])
 

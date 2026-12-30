@@ -1,0 +1,15 @@
+{
+ "name": "토순이 서버실",
+ "short_name": "서버실",
+ "description": "한글란디아 관리자용 서버 · 오피스 보고",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FBF9F5",
+ "theme_color": "#FBF9F5",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+ ]
+}

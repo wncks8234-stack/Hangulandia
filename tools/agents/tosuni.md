@@ -13,7 +13,7 @@
 
 ## 사장님께 보여 주는 곳 = 서버실 판 (그림으로)
 - [한글란디아 서버 매일 보고서](https://claude.ai/artifact/9oF1zHicyLuW4kJsHBHyhf) — 열 때마다 Supabase를 새로 읽어요(아무것도 저장하지 않음). 맨 위 한 줄 · 8칸 색 · 학생 오류 · 실제 학생 · 결제 · DB, 30일 오류 · 결제 막대, 영상 · DB 채워진 정도, 토순이 마지막 보고, 자동 작업, 7일 오류 종류.
-- 폰: Claude 앱에서 이 링크를 열면 같은 판이 그대로 보여요.
+- 폰: **토순이 서버실 앱** https://wncks8234-stack.github.io/Hangulandia/ops/ (관리자 구글 계정, 홈 화면에 추가). 원본 `src/ops/`, 시험판 빌드(--channel test)에만 들어가서 GitHub Pages로만 나가요(Cloudflare 학생용에는 없음). 관리자 함수 `admin_ops_status_v2` · `admin_agent_reports`를 읽고, 매일 기록 그래프는 GitHub `tools/agents/log/`를 읽어요. 데이터는 저장하지 않아요.
 - 판의 계산을 바꾸면 이 문서도 같이 고쳐요. 8칸 나누기는 판의 `flow`(admin_ops_status_v2 불 → 칸)와 같아야 해요.
 
 ## 기록은 GitHub에 (2026-12-30 사장님: "깃허브 연결해서 하자. 괜히 데이터베이스 차지하지 말고")
