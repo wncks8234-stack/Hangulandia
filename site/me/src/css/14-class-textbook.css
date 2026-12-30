@@ -47,8 +47,8 @@ body.crdg{cursor:col-resize;user-select:none}body.crdg iframe{pointer-events:non
 @media (max-width:760px),(max-height:520px){.mkt{min-height:46px;padding:0 6px}.mkt button{padding:0 6px;font-size:14.5px}.mkn{position:fixed;left:12px!important;right:12px;top:calc(56px + env(safe-area-inset-top))!important;width:auto}.mkn textarea{height:104px}}
 /* 2026-12-28 13:45 율미: 진짜 나만의 교재 느낌 */
 .mkl u{border-radius:3px 7px 4px 8px/6px 4px 7px 3px;margin:-.3% 0 0 -.4%;padding:0 .4% 0 .4%}.mkp{position:absolute;inset:0;width:100%!important;height:100%!important}.mkp path{fill:none;stroke:#2F62B5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mkl,.bcv{container-type:inline-size}.mknm{position:absolute;font:400 9cqw/1.1 'Yoolmi Hand','Noto Sans KR',sans-serif;color:#2F62B5;white-space:nowrap;max-width:50%;overflow:hidden;text-overflow:ellipsis;rotate:-3deg;transform-origin:0 50%;padding:0 1cqw .6cqw;border-bottom:.7cqw solid #2F62B5;border-radius:0 0 40% 10%/0 0 1cqw 1cqw}
-.bcv{display:block;position:relative;aspect-ratio:640/905}.bcv .mknm{left:12.5%;top:37%}.bcv img{height:100%!important;width:100%!important}.crsf button:hover img{translate:none}.bcv{transition:translate .25s ease}.crsf button:hover .bcv{translate:0 -5px}
+.mkl,.bcv{container-type:inline-size}
+.bcv{display:block;position:relative;aspect-ratio:640/905}.bcv img{height:100%!important;width:100%!important}.crsf button:hover img{translate:none}.bcv{transition:translate .25s ease}.crsf button:hover .bcv{translate:0 -5px}
 .crsf small.my{color:#2F62B5;margin-top:5px}
 .mkn textarea,.mkls .hw span{font:400 21px/1.45 'Yoolmi Hand','Noto Sans KR',sans-serif}.mkt .ic svg{display:block;width:27px;height:27px;margin:auto;opacity:.75}.mkt .ic.on{border-radius:12px;background:#FBE7A6}.mkt .ic.on svg{opacity:1}
 @media (min-width:1000px) and (min-height:521px){.crshelf .bcv{height:max(270px,calc(50dvh - 82px))}}
@@ -61,7 +61,7 @@ body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{margin:10
  body.fsm.crv:not(.crbf):not(.crbo):not(.crnb) .dwin[data-k="v"]>.dbd{padding-left:24px}body.fsm.crv:not(.crbf):not(.crbo):not(.crnb) .crsb{padding:0 4px}body.fsm.crv:not(.crbf):not(.crbo) .dbd>.player{border-radius:14px!important;overflow:hidden;background:none}body.fsm.crv:not(.crbf):not(.crbo) .player iframe{clip-path:inset(3px round 13px)}
  body.fsm.crv:not(.crnb):not(.crbf):not(.crbo) .desk>.crdv{left:var(--crw,61.8%)}}
 body.fsm.crv .bkpane{container:bk/inline-size}@container bk (max-width:430px){.rdt input{display:none}.rdt{gap:12px;padding:0 12px}}@container bk (max-width:300px){.rdt b{display:none}.rdt{justify-content:space-between}.mkt{padding:0 2px;flex-wrap:wrap}.mkt button:not(.r){padding:0 4px;min-width:36px}}
-.mkt .ic.on{background:#FBE7A6!important;border-radius:12px!important}.bcv .mknm{top:38.5%}
+.mkt .ic.on{background:#FBE7A6!important;border-radius:12px!important}
 /* 2026-12-28 14:00 율미: 테두리는 연하게, 강의도 교재와 똑같은 틀 · 제목 줄 · 배우는 내용 */
 .vt,.crsb small{display:none}
 body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{border:1.5px solid #DCCDB9!important;border-radius:16px!important}

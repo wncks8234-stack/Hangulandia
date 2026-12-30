@@ -3,8 +3,6 @@
 var MK={tool:'',on:false,id:'',d:null,ls:false},MKC={y:'#FFE680',p:'#FFC9D6',b:'#BFE3FF'};
 function mkKey(id){return 'yl-mk-'+(myUid()||'guest')+'-'+id;}
 function mkLoad(id){MK.id=id;MK.on=false;MK.tool='';MK.ls=false;var d=null;try{d=JSON.parse(localStorage.getItem(mkKey(id))||'null');}catch(e){}MK.d={v:1,h:(d&&d.h)||[],m:(d&&d.m)||[],s:(d&&d.s)||[],r:(d&&d.r)||0,b:(d&&d.b)||{}};}
-/* 표지에 적는 이름: 스페인어 이름은 앞 이름만 */
-function mkName(){var n=String((S&&S.name)||'').trim();if(/^[\u0000-\u024f\s]+$/.test(n))n=n.split(/\s+/)[0];return n.slice(0,12);}
 function mkPath(t){var d='M'+t[0][0].toFixed(1)+' '+t[0][1].toFixed(1);if(t.length<3)return d+'L'+t[t.length-1][0].toFixed(1)+' '+(t[t.length-1][1]+.1).toFixed(1);for(var i=1;i<t.length-1;i++)d+='Q'+t[i][0].toFixed(1)+' '+t[i][1].toFixed(1)+' '+((t[i][0]+t[i+1][0])/2).toFixed(1)+' '+((t[i][1]+t[i+1][1])/2).toFixed(1);return d+'L'+t[t.length-1][0].toFixed(1)+' '+t[t.length-1][1].toFixed(1);}
 function mkSave(){nbLater(MK.id);try{localStorage.setItem(mkKey(MK.id),JSON.stringify(MK.d));}catch(e){toast(lc('이 기기에 자리가 없어 저장하지 못했어요','No hay espacio en este dispositivo para guardar'));}}
 function mkId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
@@ -19,7 +17,6 @@ function mkTool(k){if(k==='l'){mkList(!MK.ls);return;}mkList(false);MK.tool=MK.t
 function mkPaint(p){if(!p.c||!MK.d)return;var L=p.el.querySelector('.mkl');if(!L){L=document.createElement('div');L.className='mkl';}p.el.appendChild(L);var k=p.c,X=function(x){return ((x-k.m)/(1-2*k.m)*100).toFixed(3)+'%';},Y=function(y){return ((y-k.t)/(1-k.t-k.b)*100).toFixed(3)+'%';};
   L.innerHTML=MK.d.h.concat(MK.tmp&&MK.tmp.p===p.n?[MK.tmp]:[]).filter(function(h){return h.p===p.n&&h.r;}).map(function(h){return h.r.map(function(r){return '<u style="left:'+X(r[0])+';top:'+Y(r[1])+';width:'+(r[2]/(1-2*k.m)*100).toFixed(3)+'%;height:'+(r[3]/(1-k.t-k.b)*100).toFixed(3)+'%;background:'+(MKC[h.c]||MKC.y)+'"></u>';}).join('');}).join('')
    +(function(){var q=MK.d.s.concat(MK.tmp&&MK.tmp.t?[MK.tmp]:[]).filter(function(x){return x.p===p.n;});return q.length?'<svg class="mkp" preserveAspectRatio="none" viewBox="'+[k.m*k.vw,k.t*k.vh,k.vw*(1-2*k.m),k.vh*(1-k.t-k.b)].map(function(v){return v.toFixed(2);}).join(' ')+'">'+q.map(function(x){return '<path d="'+mkPath(x.t.map(function(a){return [a[0]*k.vw,a[1]*k.vh];}))+'"/>';}).join('')+'</svg>':'';})()
-   +(p.n===1&&MK.id==='LH-1'&&mkName()?'<em class="mknm" style="left:'+X(.125)+';top:'+Y(.39)+'">'+esc(mkName())+'</em>':'')
    +MK.d.m.filter(function(m){return m.p===p.n;}).map(function(m){return '<button data-mkm="'+esc(m.id)+'" style="left:'+X(m.x)+';top:'+Y(m.y)+'" aria-label="'+esc(lc('메모','Nota')+': '+(m.s||'').slice(0,60))+'">'+MKI+'</button>';}).join('');}
 /* 글줄 찾기: 가까운 글자들을 한 줄로 묶음 [x0,y0,x1,y1,글] */
 function mkLines(p,doc){if(p.ln)return Promise.resolve(p.ln);return doc.getPage(p.n).then(function(pg){var v=pg.getViewport({scale:1});return pg.getTextContent().then(function(c){var I=[];c.items.forEach(function(t){if(!t.width||!t.str)return;var q=v.convertToViewportPoint(t.transform[4],t.transform[5]),h=t.height||Math.abs(t.transform[3])||10;I.push({x:q[0]/v.width,X:(q[0]+t.width)/v.width,y:(q[1]-h*.92)/v.height,Y:(q[1]+h*.28)/v.height,s:t.str.replace(/[\u0000-\u001f]/g,' ')});});
@@ -109,7 +106,7 @@ function rdMine(id){var p=0,n=0,d;try{p=(JSON.parse(localStorage.getItem(rdKey(i
 /* 서재 */
 function crShelfHtml(lv,cls){var A=lessonsOf(lv),any=A.some(function(x){return x.pdf;});if(!any)return '<p class="rdm">'+esc(lc(lvName(lv)+' 교재는 만들고 있어요','El material de '+lvName(lv)+' está en camino'))+'</p>';
   /* 2026-12-28 율미: 속지 말고 표지, 2 × 2로 크게, 받침 막대 없이 */
-  var nm=mkName(),h='<div class="crsf">'+A.map(function(x){return '<button data-crb="'+esc(x.id)+'"'+(x.open&&x.pdf?'':' class="off"')+'><span class="bcv"><img src="'+IMG+'book-'+esc(lv)+'-cvl.webp" alt="" width="640" height="905">'+(x.open&&x.pdf&&nm?'<em class="mknm">'+esc(nm)+'</em>':'')+(x.open&&x.pdf?rdMark(x.id):'')+'</span><span><b>'+lc('교재 ','Material ')+x.no+'</b><small>'+esc(title(x))+'</small>'+(x.open&&x.pdf?rdMine(x.id):'')+'</span></button>';}).join('')+'</div>';
+  var h='<div class="crsf">'+A.map(function(x){return '<button data-crb="'+esc(x.id)+'"'+(x.open&&x.pdf?'':' class="off"')+'><span class="bcv"><img src="'+IMG+'book-'+esc(lv)+'-cvl.webp" alt="" width="640" height="905">'+(x.open&&x.pdf?rdMark(x.id):'')+'</span><span><b>'+lc('교재 ','Material ')+x.no+'</b><small>'+esc(title(x))+'</small>'+(x.open&&x.pdf?rdMine(x.id):'')+'</span></button>';}).join('')+'</div>';
   return '<div class="'+cls+'">'+h+'</div>';}
 function rdShelf(){var el=document.getElementById('bkpane'),L=byId(BD.id);if(!el||!L)return;bookTok++;mkClose();MK.on=false;MK.tool='';RDR.shelf=true;RDR.id='';RDR.st=null;el.innerHTML='<div class="crsh"><h3>'+lc('어떤 교재를 펼까요?','¿Qué material abrimos?')+'</h3>'+crShelfHtml(L.level,'')+'</div>';crTop();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-crb],[data-rdx],[data-rdf],[data-crt]');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
