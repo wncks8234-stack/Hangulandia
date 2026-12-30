@@ -86,8 +86,8 @@ function crMix(L){var x=lessonsOf(L.level).filter(function(y){return y.open&&y.v
 function crFan(L,nm){var B=lessonsOf(L.level).filter(function(y){return y.pdf;}).slice(0,4),n=B.length;return n?'<span class="fan" aria-hidden="true">'+B.map(function(y,i){return '<span class="bcv" style="--r:'+((i-(n-1)/2)*11).toFixed(1)+'deg;--x:'+((i-(n-1)/2)*34).toFixed(0)+'%"><img src="'+IMG+'book-'+esc(L.level)+'-cvl.webp" alt="" width="640" height="905"></span>';}).join('')+'</span>':'';}
 /* 2026-12-30 12:48 사장님: 시험 화면이 저절로 뜨지 않게. 강의를 다 들으면 이 버튼이 켜지고, 학생이 눌러야 시험지로 감 */
 function crExam(L){var l=L.level,A=lessonsOf(l),m=A.filter(function(x){return !x.done;}).length;if(!EXK[l]||!isPaid()||!A.length)return '';
-  if(m&&!S.admin)return '<button class="crex" aria-disabled="true" data-crex="'+m+'">'+LOCKI+lc('시험 보기','Examen')+'</button>';
-  if(!LU)luLoad();return luCert(l)?'<a class="crex on" href="#/cert/'+l+'">'+lc('수료증','Certificado')+'</a>':'<a class="crex on" href="#/exam/'+EXK[l].kind+'">'+lc('시험 보기','Examen')+'</a>';}
+  if(m&&!S.admin)return '<button class="crxm" aria-disabled="true" data-crxm="'+m+'">'+LOCKI+lc('시험 보기','Examen')+'</button>';
+  if(!LU)luLoad();return luCert(l)?'<a class="crxm on" href="#/cert/'+l+'">'+lc('수료증','Certificado')+'</a>':'<a class="crxm on" href="#/exam/'+EXK[l].kind+'">'+lc('시험 보기','Examen')+'</a>';}
 function exLeft(m){return ['한','두','세','네','다섯','여섯','일곱','여덟'][m-1]||m;}
 function crReady(L){nbList(function(){var e=document.getElementById('crhome'),x=byId(BD.id);if(e&&x&&!fsOn())e.innerHTML=crReady(x);});var g=crGot(L),nm=mkName(),dn=g.p&&g.p.no&&ptSeen(g.l.id).indexOf(g.p.no)>=0,nx=null;if(dn){var A=crParts(g.l);A.forEach(function(p,i){if(p.no===g.p.no)nx=A[i+1]||null;});}if(nx&&ptLk(g.l,nx.no))nx=null;
   var card=function(k,ok,im,t1,t2){return '<button class="cry'+(ok?'':' no')+(CR.pop===k?' pop':'')+'" data-crt="'+k+'"><span class="im">'+(ok?im:k==='v'?crMix(L):crFan(L,nm))+'</span><span class="tx"><small>'+(ok?k==='v'?lc('강의 조각','Parte de la clase'):lc('교재','Material'):'')+'</small><b>'+esc(t1)+'</b><i>'+esc(t2)+'</i></span>'+(ok?'<em>'+lc('바꾸기','Cambiar')+'</em>':'')+'</button>';};
@@ -108,17 +108,17 @@ function crDoor(out,fn){if(CDR)return;var h=document.documentElement;if(axReduce
     vt.ready.catch(function(){});vt.updateCallbackDone.catch(function(){});vt.finished.then(end,end);setTimeout(function(){if(CDR){try{vt.skipTransition();}catch(x){}setTimeout(end,60);}},1700);/* 안전장치 */}
   catch(e){go();end();}}
 /* 아래 끝에 마우스 → 화면이 작아지며 나가기(crex). 위로 올리거나 수업 화면을 누르면 닫힘. 처음 들어온 기기에서 한 번 저절로 보여 줌 */
-var CRE=0;
+var CRE=0,CRH=0;/* CRH: 저절로 보여 주는 동안은, 가만히 있는 마우스(입장하기를 누른 자리) 때문에 열린 채로 남지 않게 */
 function crEx(v){clearTimeout(CRE);var c=document.body.classList;c.toggle('crex',!!v&&c.contains('crv')&&!dkMob()&&!CDR);}
 function crExOff(ms){clearTimeout(CRE);CRE=setTimeout(function(){crEx(0);},ms);}
 (function(){var D=document,ex=function(){return D.body.classList.contains('crex');},id=function(e,k){return e.target&&e.target.id===k;},ms=function(e){return e.pointerType==='mouse';};
-  D.addEventListener('pointerover',function(e){if(!D.body.classList.contains('crv'))return;if(ms(e)&&id(e,'crhot')){crEx(1);return;}if(!ex())return;if(e.target.closest&&e.target.closest('.crhm'))clearTimeout(CRE);else if(ms(e)&&id(e,'crshd'))crExOff(180);});
+  D.addEventListener('pointerover',function(e){if(!D.body.classList.contains('crv'))return;if(ms(e)&&id(e,'crhot')){if(!CRH)crEx(1);return;}if(!ex())return;if(e.target.closest&&e.target.closest('.crhm'))clearTimeout(CRE);else if(ms(e)&&id(e,'crshd'))crExOff(180);});
   D.addEventListener('click',function(e){if(id(e,'crshd'))crEx(0);else if(id(e,'crhot')&&!ex())setTimeout(function(){crEx(1);},0);});
   /* 창 모드에서 마우스가 빠르게 화면 아래로 빠져나갈 때 */
   D.documentElement.addEventListener('mouseleave',function(e){if(D.body.classList.contains('crv')&&e.clientY>=window.innerHeight-2){crEx(1);crExOff(2600);}});
   D.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.crhm')&&e.target.matches(':focus-visible'))crEx(1);});
   D.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.crhm'))crExOff(200);});})();
-function crExHint(){try{if(dkMob()||axReduce()||localStorage.getItem('yl-exh'))return;localStorage.setItem('yl-exh','1');}catch(e){return;}setTimeout(function(){if(CR.v==='play'&&fsOn()){crEx(1);crExOff(1900);}},1500);}
+function crExHint(){try{if(dkMob()||axReduce()||localStorage.getItem('yl-exh'))return;localStorage.setItem('yl-exh','1');}catch(e){return;}setTimeout(function(){if(CR.v==='play'&&fsOn()){CRH=1;crEx(1);crExOff(1900);setTimeout(function(){CRH=0;},2500);}},1500);}
 function crOut(){if(CR.v==='play'&&fsOn())crDoor(1,crHome);else crHome();}
 function crRect(e){if(!e||!e.getBoundingClientRect)return null;var r=e.getBoundingClientRect();return r.width>4?r:null;}
 function crFly(k,f){if(!f||axReduce())return;var m=document.querySelector('#crhome [data-crt="'+k+'"] .im');m=m&&(m.querySelector('.bcv,svg,img')||m);var t=crRect(m);if(!t||!m.animate)return;var z=Math.min(3,Math.max(f.width/t.width,.5)),c=m.closest('.cry');if(c)c.style.zIndex=3;
@@ -204,9 +204,9 @@ function crFull(L){var t=0;try{t=+localStorage.getItem('yl-full-'+L.id)||0;}catc
 var crFt=0;function crFullTick(L,t){if(SEG||CR.v!=='play'||Date.now()-crFt<5000)return;crFt=Date.now();try{localStorage.setItem('yl-full-'+L.id,Math.floor(t));}catch(e){}}
 function crTick(t){CR.t=t;var b=document.querySelectorAll('#crsb [data-crs]');[].forEach.call(b,function(x){var a=+x.dataset.crs,e=+x.dataset.e,on=t>=a-.5&&t<e-.5,d=t>=e-.5;if(x.classList.contains('on')!==on)x.classList.toggle('on',on);if(x.classList.contains('dn')!==d)x.classList.toggle('dn',d);x.querySelector('u').style.width=on?Math.max(0,Math.min(100,(t-a)/(e-a)*100)).toFixed(1)+'%':'0';});}
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.crpz [data-cp]')){e.preventDefault();e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],[data-crw],[data-crbg],[data-crvw],[data-crpp],[data-cre],[data-crn],[data-crex],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],[data-crw],[data-crbg],[data-crvw],[data-crpp],[data-cre],[data-crn],[data-crxm],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
   if(b.dataset.cro!==undefined){crDoor(1,function(){fsSet(false);});return;}
-  if(b.dataset.crex){var em=+b.dataset.crex;toast(lc(exLeft(em)+' 강만 더 들으면 시험을 볼 수 있어요',em>1?'Te faltan '+em+' clases para el examen':'Te falta 1 clase para el examen'));return;}
+  if(b.dataset.crxm){var em=+b.dataset.crxm;toast(lc(exLeft(em)+' 강만 더 들으면 시험을 볼 수 있어요',em>1?'Te faltan '+em+' clases para el examen':'Te falta 1 clase para el examen'));return;}
   if(b.dataset.cre!==undefined){crDoor(0,crEnter);return;}
   if(b.dataset.crn!==undefined){crChoose(L,{n:+b.dataset.crn},'v');return;}
   if(b.dataset.crback!==undefined){crOut();return;}
