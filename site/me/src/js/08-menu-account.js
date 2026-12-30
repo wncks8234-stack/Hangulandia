@@ -114,6 +114,7 @@ function bmNext(){
   var row=function(l){
     var ok=canBuy(l),pv=PREV[l],c=pv?lvCount(pv):[0,0],dn=pv&&lvDone(pv),mon=PDAY[l]+(ko?'일':' días');
     var price='<span class="bmnp">'+priceHtml(l)+' · '+mon+'</span>';
+    if(LVOFF[l])return '<div class="bmnx">'+lvIcon(l,'bmnxi off')+'<div><b>'+esc(lvName(l))+'</b><small>'+L('곧 열려요','Muy pronto')+'</small></div><span class="bmnr">'+price+'</span></div>';
     if(ok)return '<a class="bmnx open" href="#/billing" data-act="bmgo">'+lvIcon(l,'bmnxi')+'<div><b>'+esc(lvName(l))+'</b><small>'+L('지금 결제할 수 있어요','Ya puedes comprarlo')+'</small></div><span class="bmnr">'+price+'<em>'+L('결제하기','Comprar')+' →</em></span></a>';
     /* 잠김: 이전 레벨 강의 → 시험 → 열림 */
     var st=!own.length&&l==='SS'?0:(dn?1:0),pvn=esc(lvName(pv));

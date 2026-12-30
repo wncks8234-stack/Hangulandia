@@ -14,8 +14,8 @@ function luCard(l){
   if(!LU){luLoad();return '';}
   var c=luCert(l);
   if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 완료 종이 보기','Ver mi logro de '+lvName(l))+'</a>'+(l!=='GE'&&!LVOFF[EXK[l].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
-  if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('자음 · 모음, 받침, 기초 인사에서 12문제가 나오고, 8개 이상 맞히면 새싹이 열려요. 떨어지면 다시 볼 강의를 알려 드리고, 다음 날 다시 볼 수 있어요.','Son 12 preguntas de consonantes, vocales, batchim y saludos básicos. Con 8 aciertos se abre Brote. Si no apruebas, te decimos qué clase repasar y puedes repetirlo al día siguiente.')+'</p>';
-  return l==='SS'?'<p class="cl"><a class="pill" href="#/exam/SS_UP">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+lc('새싹 시험에 합격하면 꽃잎이 열려요.','Al aprobar el examen de Brote se abre Pétalo.')+'</p>'
+  if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('자음 · 모음, 받침, 기초 인사에서 12문제가 나오고, 8개 이상 맞히면 '+(LVOFF.SS?'합격이에요':'새싹이 열려요')+'. 떨어지면 다시 볼 강의를 알려 드리고, 다음 날 다시 볼 수 있어요.','Son 12 preguntas de consonantes, vocales, batchim y saludos básicos. Con 8 aciertos '+(LVOFF.SS?'apruebas':'se abre Brote')+'. Si no apruebas, te decimos qué clase repasar y puedes repetirlo al día siguiente.')+'</p>';
+  return l==='SS'?'<p class="cl"><a class="pill" href="#/exam/SS_UP">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+(LVOFF.GE?lc('합격하면 완료 종이를 받아요.','Si apruebas, recibes tu hoja de logro.'):lc('새싹 시험에 합격하면 꽃잎이 열려요.','Al aprobar el examen de Brote se abre Pétalo.'))+'</p>'
     :'<p class="cl"><a class="pill" href="#/exam/GE_FIN">'+lc('꽃잎 수료 시험 보기','Hacer el examen final de Pétalo')+'</a></p>';
 }
 /* 2026-12-30 12:32 사장님(시안 1번 '시험지'): 올라가기 화면과 시험 첫 화면을 시험지 한 장으로 합침. 옛 주소 #/up은 새싹 시험지로 */
@@ -50,7 +50,7 @@ function vExam(kind){
         nx.open?go1('#/lesson/'+nx.id,k||pct(nx)?lc(nx.no+'강 이어 보기','Seguir con la clase '+nx.no):lc(nx.no+'강 보기','Ver la clase '+nx.no)):'<a class="pill" href="#/billing">'+LOCKI+lc('레벨 열기','Desbloquear')+'</a>');}
     if(st.wait)return sheet1(big(lc('오늘은 이미 봤어요<br>내일 다시 볼 수 있어요','Hoy ya lo hiciste<br>Puedes repetirlo mañana'))+(st.last&&st.last.score!=null?'<p class="kxcap">'+lc('지난번 ','Última vez: ')+st.last.score+' / '+st.last.total+'</p>':''),go1('#/lessons',lc('강의 다시 보기','Repasar las clases')));
     return sheet1('<div class="kxn"><b>'+lc('수험생 유의 사항','Antes de empezar')+'</b><ol>'+
-        '<li>'+lc('모두 '+tot+'문항이에요. '+nd+'문항 이상 맞히면 '+(lvX==='GE'?'완료 종이를 받아요.':lvName(EXK[lvX].next)+'이 열려요.'),'Son '+tot+' preguntas. Con '+nd+' o más '+(lvX==='GE'?'recibes tu hoja de logro.':'se abre '+lvName(EXK[lvX].next)+'.'))+'</li>'+
+        '<li>'+lc('모두 '+tot+'문항이에요. '+nd+'문항 이상 맞히면 '+(lvX==='GE'||LVOFF[EXK[lvX].next]?'완료 종이를 받아요.':lvName(EXK[lvX].next)+'이 열려요.'),'Son '+tot+' preguntas. Con '+nd+' o más '+(lvX==='GE'||LVOFF[EXK[lvX].next]?'recibes tu hoja de logro.':'se abre '+lvName(EXK[lvX].next)+'.'))+'</li>'+
         '<li>'+lc('답은 <span style="white-space:nowrap">① ② ③ ④</span> 중에서 하나를 골라요.','Elige una respuesta: <span style="white-space:nowrap">① ② ③ ④</span>.')+'</li>'+
         '<li>'+lc('나갔다 와도 오늘은 이어서 풀 수 있어요.','Si sales, hoy puedes seguir donde quedaste.')+'</li>'+
         '<li>'+lc('떨어지면 다음 날 다시 볼 수 있어요.','Si no apruebas, puedes repetirlo al día siguiente.')+'</li></ol></div>',
