@@ -39,7 +39,7 @@ function money(a,c){if(a==null)return '';var n=+a,v=n%1?n.toFixed(2):String(n);c
 function fmtDT(iso){var d=new Date(iso),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);return fmtDate(iso)+' · '+hm;}
 function fmtMD(iso){var d=new Date(iso);return lang==='ko'?(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long'});}
 function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:'',lv:''};bmDraw();
-  rpc('my_refund_info').then(function(r){BM.rf=r||[];bmDraw();}).catch(function(){});rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});
+  rpc('my_payments').then(function(r){BM.data=r||{buys:[],gifts:[]};bmDraw();}).catch(function(){BM.err=1;bmDraw();});
   rpc('my_app_progress').then(function(r){BM.app=r||{};bmDraw();}).catch(function(){});
   rpc('my_level_badges').then(function(r){var n=Object.keys(BADGE).length;BADGE=r||{};bmDraw();if(Object.keys(BADGE).length!==n)route();}).catch(function(){});}
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
@@ -54,15 +54,13 @@ function bmExt(p){
   if(d>7)return '<p class="bmext later">'+CI.clock+(ko?'끝나기 7일 전부터 무료로 '+n+'일 늘릴 수 있어요':'7 días antes del final podrás sumar '+n+' días gratis')+'</p>';
   return '<button class="bmextb" data-act="ext" data-lv="'+p.level+'"'+(BM.busy?' disabled':'')+'><b>'+(ko?'무료로 '+n+'일 늘리기':'Sumar '+n+' días gratis')+'</b><small>'+(ko?'레벨마다 한 번만 쓸 수 있어요':'Una sola vez por nivel')+'</small></button>';
 }
-/* 2026-12-24 밤 율미: 환불은 14일 안 + 유료 영상을 실제로 본 시간 50분 이하. 지금 본 시간을 같이 보여 줘요 (서버 my_refund_info) */
-function bmRfMin(l){var ko=lang==='ko',a=(BM.rf||[]).filter(function(x){return x.level===l;})[0];if(!a)return ko?' · 전액 환불':'';
-  return a.ok?(ko?' · 본 시간 '+a.watched_min+'/50분 · 전액 환불':' · '+a.watched_min+'/50 min'):(ko?' · 50분 넘게 봐서 환불 조건 밖':' · más de 50 min vistos');}
+/* 2026-12-30 16:58 사장님: 우리만의 기준(14일 · 50분) 없이 Paddle 환불 정책을 따름. 신청 단추와 날짜(14일)만 보여 줌 */
 function bmCancel(p){
-  /* 2026-12-24 율미 결정: 구매 취소(철회 · botón de arrepentimiento)는 이용 중 카드 안에. 14일 안 전액 환불 */
+  /* 2026-12-24 율미 결정: 구매 취소(철회 · botón de arrepentimiento)는 이용 중 카드 안에 */
   var ko=lang==='ko',d=BM.data;if(!d)return '';
   var r=(d.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active'&&x.refund_until&&new Date(x.refund_until)>Date.now();}).sort(function(x,y){return new Date(y.at)-new Date(x.at);})[0];
   if(!r)return '';
-  return '<a class="bmcan" href="'+(hmIs(r)?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener"><span>'+(ko?'구매 취소(철회)':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+bmRfMin(p.level)+' →</small></a>';
+  return '<a class="bmcan" href="'+(hmIs(r)?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener"><span>'+(ko?'환불 신청':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+' →</small></a>';
 }
 function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();if(!BM.open)route();
   rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;if(!BM.open&&(!r||!r.ok))route();

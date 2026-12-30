@@ -70,9 +70,9 @@ function chAns(k){
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
    card:['대부분 은행이 해외 결제를 막아서 그래요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Casi siempre tu banco bloquea las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
    price:['내 나라 돈으로 보여요. 대부분 나라는 세금 포함이고, 미국 등 몇 나라는 결제할 때 세금이 더해져요.','Se muestra en tu moneda. En la mayoría de países ya incluye impuestos; en algunos, como EE. UU., se suman al pagar.'],
-   twice:['걱정 마요. 결제 관리에서 두 번 결제됐는지 확인하고, 14일 안이면 하나를 바로 환불할 수 있어요.','Tranquilidad: revisa en Mis pagos si se cobró dos veces. En 14 días puedes reembolsar uno al momento.'],
+   twice:['걱정 마요. 결제 관리에서 두 번 결제됐는지 확인하고, paddle.net에서 하나를 환불 신청해요. 두 번 결제는 언제든 돌려드려요.','Tranquilidad: revisa en Mis pagos si se cobró dos veces y pide el reembolso de uno en paddle.net. Un cobro doble siempre se devuelve.'],
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
-   refund:['결제하고 14일 안이고 유료 영상을 50분 넘게 보지 않았다면 이유를 묻지 않고 전액 돌려드려요. 아르헨티나는 10일 안이면 언제나 전액이에요.','Si pasaron menos de 14 días y viste hasta 50 minutos de clases pagas, te devuelvo todo, sin preguntas. En Argentina, en 10 días siempre es total.'],
+   refund:[T.ko.refund,T.es.refund],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
    two:['레벨마다 결제한 날부터 따로 세요. 씨앗이 20일 남았을 때 새싹을 사면 씨앗은 20일 뒤에 끝나고, 새싹은 오늘부터 100일이에요. 남은 20일은 새싹에 더해지지 않아요.','Cada nivel cuenta por separado desde el día que lo pagas, así que los días que te quedan de Semilla no se suman a Brote. Por ejemplo, si te quedan 20 días de Semilla y compras Brote hoy, Semilla termina en 20 días y Brote dura 100 días desde hoy.'],
    end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
@@ -116,7 +116,7 @@ function chLinks(k){
   var ko=lang==='ko',L=function(a,b){return ko?a:b;},bill='<button class="lk" data-act="bill">'+t('billing')+' →</button>',pad='<a class="lk" href="https://paddle.net" target="_blank" rel="noopener">paddle.net →</a>',shop='<a class="lk" href="#/billing">'+t('billT')+' →</a>';
   return {tryf:'<a class="lk" href="#/home">'+L('무료로 해 보기','Probar gratis')+' →</a>',gets:shop,pay:'<a class="lk" href="#/lessons">'+L('강의 보러 가기','Ir a mis clases')+' →</a>',
     card:shop,price:shop,twice:bill+pad,nocard:shop,
-    refund:'<button class="lk" data-act="bill">'+L('내 환불 가능 날짜','Hasta cuándo puedo pedirlo')+' →</button>'+pad,
+    refund:'<button class="lk" data-act="bill">'+L('신청할 수 있는 날짜','Hasta cuándo puedo pedirlo')+' →</button>'+pad,
     receipt:pad,parent:shop,share:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',end:bill,gift:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',
     giftin:'<button class="lk" data-act="logout">'+t('logout')+'</button>',
     level:'<a class="lk" href="#/test" data-tr="1">'+L('레벨 테스트 보기','Hacer el test')+' →</a>',
@@ -173,9 +173,9 @@ function chVis(k){
   case 'pay':return vLevels()+(m.length?'':vAcct());
   case 'card':return '<div class="vpm">'+['Visa · Mastercard','PayPal','Apple Pay','Google Pay'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+vSteps([[CI.pay,L('은행 앱 → 해외 · 온라인 결제 켜기','App del banco → activa compras internacionales')],[CI.refund,L('결제 창에서 다시 시도','Intenta otra vez')]]);
   case 'price':return vTrio(['LH','SS','GE'].map(function(l){return [lvIcon(l,'vimg'),esc(lvName(l)),priceHtml(l)+' · '+PDAY[l]+(ko?'일':' días')];}));
-  case 'twice':return vSteps([[CI.pay,L('결제 관리에서 결제 내역 보기','Mira tu historial en Mis pagos')],[CI.refund,L('14일 안 · 영수증 메일이나 paddle.net에서 하나 환불','En 14 días · reembolsa uno desde el correo o paddle.net')]]);
+  case 'twice':return vSteps([[CI.pay,L('결제 관리에서 결제 내역 보기','Mira tu historial en Mis pagos')],[CI.refund,L('영수증 메일이나 paddle.net에서 하나 환불 신청','Pide el reembolso de uno desde el correo o paddle.net')]]);
   case 'nocard':return '<div class="vpm">'+['PayPal','Apple Pay','Google Pay',L('가족 카드','Tarjeta de un familiar')].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="bsm">'+L('가족 카드로 낼 때도 로그인은 내 계정으로 해요. 그래도 안 되면 아래에 써서 보내 주세요.','Con tarjeta de un familiar, entra con tu propia cuenta. Si nada funciona, escríbeme abajo.')+'</p>';
-  case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안 · 유료 영상 50분 이하면 신청 (영수증 메일 · paddle.net)','En 14 días y hasta 50 min de clases pagas (correo · paddle.net)')],[CI.ok,L('전액 환불 · 레벨이 닫혀요','Reembolso total · el nivel se cierra')]]);
+  case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안에 신청 (영수증 메일 · paddle.net)','Pídelo en 14 días (correo · paddle.net)')],[CI.ok,L('Paddle이 확인 · 환불되면 레벨이 닫혀요','Paddle lo revisa · si se devuelve, el nivel se cierra')]]);
   case 'receipt':return vSteps([[CI.wa,L('메일함에서 ‘Paddle’ 찾기','Busca “Paddle” en tu correo')],[CI.pay,L('없으면 paddle.net → 결제한 메일 넣기','Si no, paddle.net → escribe tu correo')]])+'<p class="bsm">'+L('판매는 해외 회사 Paddle이 맡아요. 그래서 멕시코 CFDI(factura)는 받기 어려울 수 있어요.','La venta la hace Paddle, una empresa extranjera, así que probablemente no podrás recibir una factura CFDI de México.')+'</p>';
   case 'end':return vLevels()+vSteps([[CI.clock,L('끝나는 날 · 강의 · 교재 · 앱 닫힘','Al terminar se cierra todo')],[CI.lost,L('기록은 3개월 보관','Tu progreso se guarda 3 meses')],[CI.gift,L('끝나기 7일 전 · 무료로 한 번 늘리기','7 días antes · extensión gratis una vez')],[CI.pay,L('다시 결제하면 이어서','Vuelves a pagar y sigues')]]);
   case 'gift':return vSteps([[CI.level,L('선물은 씨앗','Se regala Semilla')],[GLOGO,L('받는 분 구글 메일 넣기','Escribe su correo de Google')],[CI.gift,L('그 메일로 로그인하면 열림','Se abre al entrar con ese correo')]]);

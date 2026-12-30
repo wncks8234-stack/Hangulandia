@@ -10,10 +10,10 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
     var st=rf?lc('환불됨','Reembolsado'):gv&&p.status==='waiting'?lc('받기 전','Sin abrir'):'';
     var can=!rf&&!gt&&p.refund_until&&new Date(p.refund_until)>Date.now();
     var hm=hmIs(p),more='<div class="pgm">'+(hm?'<small class="sm">'+lc('영수증은 결제할 때 온 Hotmart 메일에 있어요','El recibo está en el correo de Hotmart')+'</small>':'<a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+lc('영수증 다시 받기','Volver a recibir el recibo')+' (paddle.net) →</a>')+
-      (can?'<a class="pgcan" href="'+(hm?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener">'+lc('구매 취소(철회)','Botón de arrepentimiento')+'<small>'+lc(fmtMD(p.refund_until)+'까지','Hasta el '+fmtMD(p.refund_until))+(gv?'':bmRfMin(p.level))+'</small></a>':
-        (gt?'':'<small class="sm">'+(rf?lc('환불이 끝났어요','Ya se reembolsó'):lc('구매 취소 기간(14일)이 지났어요','Pasó el plazo de 14 días'))+'</small>'))+'</div>';
+      (can?'<a class="pgcan" href="'+(hm?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener">'+lc('환불 신청','Botón de arrepentimiento')+'<small>'+lc(fmtMD(p.refund_until)+'까지','Hasta el '+fmtMD(p.refund_until))+'</small></a>':
+        (gt?'':'<small class="sm">'+(rf?lc('환불이 끝났어요','Ya se reembolsó'):lc('환불 신청 기간(14일)이 지났어요','Pasó el plazo de 14 días'))+'</small>'))+'</div>';
     return '<li class="'+(rf?'off':'')+'"><details><summary><span class="pgt"><b>'+ttl+'</b><small>'+sub+'</small></span><span class="pga"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em>'+st+'</em>':'')+'</span><i class="pgch" aria-hidden="true"></i></summary>'+more+'</details></li>';}).join('')+'</ul>'+
-    '<p class="sm pgnote">'+lc('줄을 누르면 영수증 · 구매 취소가 나와요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver el recibo o cancelar la compra. El recibo también está en el correo de Paddle.')+'</p>';}
+    '<p class="sm pgnote">'+lc('줄을 누르면 영수증 · 환불 신청이 나와요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver el recibo o pedir el reembolso. El recibo también está en el correo de Paddle.')+'</p>';}
 function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){return p.level===l;})[0];},ORD=['LH','SS','GE'],la=lvLeft('ALL');
   var top=Math.max.apply(null,m.map(function(p){return ORD.indexOf(p.level);}).concat([0]));
   return '<p class="sm pgnote">'+lc('레벨마다 결제한 날부터 따로 시작해요. 지금 레벨은 원래 끝나는 날까지 볼 수 있어요.','Cada nivel empieza el día que lo pagas. Tu nivel actual sigue abierto hasta su fecha.')+'</p><div class="pb-rows pglv">'+
@@ -62,7 +62,7 @@ function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<di
     li(lc('기간','Acceso'),lc('결제한 날부터 '+PDAY[s]+'일이에요. 끝나면 강의와 앱이 닫혀요.',PDAY[s]+' días desde el pago. Al terminar, se cierran las clases y la app.')+(lvLeft(s)?' '+lc('이용 중인 같은 레벨을 다시 사면 끝나는 날 뒤로 이어져요.','Si ya lo tienes, los días siguen después de tu fecha final.'):'')+(all?'':' '+lc('다른 레벨의 남은 날은 더해지지 않아요.','Los días que te quedan de otro nivel no se suman.')))+
     (all?li(lc('다음 레벨','Siguiente nivel'),lc('새싹과 꽃잎 강의는 앞 레벨 시험에 합격하면 열려요.','Las clases de Brote y Pétalo se abren al aprobar el examen del nivel anterior.')):
       s==='GE'?'':li(lc('다음 레벨','Siguiente nivel'),lc((s==='LH'?'새싹':'꽃잎')+'은 들어 있지 않아요. 시험에 합격한 뒤 따로 사요.',(s==='LH'?'Brote':'Pétalo')+' no está incluido. Se compra aparte al aprobar el examen.')))+
-    li(lc('환불','Reembolso'),lc('14일 안이고 유료 영상을 50분 넘게 보지 않았으면 전액 돌려드려요. 아르헨티나는 10일 안이면 언제나 전액이에요.','Total dentro de 14 días si viste hasta 50 minutos de clases pagas. En Argentina, dentro de 10 días siempre es total.'))+
+    li(lc('환불','Reembolso'),t('refund'))+
     li(lc('계정','Cuenta'),lc('한 사람만 쓸 수 있어요.','Es para una sola persona.'))+'</dl></details>';}
 /* 16:53 사장님: 결제할 때 약관 동의 기록(서버 pay_consents). 약관을 고치면 이 날짜도 같이 바꾸기. 동의 문장은 결제 버튼이 있는 곳마다 보여야 함 */
 var TERMSV='2026-12-28-draft';

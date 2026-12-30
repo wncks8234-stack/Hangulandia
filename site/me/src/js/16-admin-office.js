@@ -166,7 +166,7 @@ function vAdPay(){
     ['학생','바로 공부 시작','학생 공간 강의 · 교재 · 앱이 함께 열림'],
     ['Paddle','세금을 내고 정산해요','학생 나라에 세금 · 수수료 빼고 사장님께']];
   var flow='<ol class="pyf">'+S5.map(function(s,i){return '<li><span class="pyn">'+(i+1)+'</span><small>'+s[0]+'</small><b>'+s[1]+'</b><span class="sm">'+s[2]+'</span></li>';}).join('')+'</ol>';
-  var refund='<p class="pyr"><span>환불</span>결제 후 14일 안 요청 → Paddle이 결제한 수단으로 돌려줌 → 우리 서버가 그 기간을 자동으로 닫음</p>';
+  var refund='<p class="pyr"><span>환불</span>paddle.net에서 신청 → Paddle이 정책대로 정하고 결제한 수단으로 돌려줌 → 우리 서버가 그 기간을 자동으로 닫음</p>';
   var M=function(p,tax){var net=p/(1+tax),fee=p*0.05+0.5;return [ (p-net).toFixed(2), fee.toFixed(2), (net-fee).toFixed(2)];};
   var rows=[['한국 학생',0.10],['멕시코 학생',0.16],['아르헨티나 · 스페인 학생',0.21]].map(function(c){var a=M(5,c[1]),b=M(10,c[1]);
     return '<tr><th>'+c[0]+' <small>세금 '+Math.round(c[1]*100)+'%</small></th><td>−'+a[0]+'</td><td>−'+a[1]+'</td><td><b>'+a[2]+'</b></td><td>−'+b[0]+'</td><td>−'+b[1]+'</td><td><b>'+b[2]+'</b></td></tr>';}).join('');

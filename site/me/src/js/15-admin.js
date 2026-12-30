@@ -134,7 +134,7 @@ var OPSFLOW=[
  {k:'open',t:'강의 열림',s:'결제 확인되면 레벨이 열려요',w:'자동 · 막히면 복구 버튼',keys:['pay_open']},
  {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video','web_errors']},
  {k:'track',t:'진도 기록',s:'본 시간 · 진도 · 재생 기기',w:'자동'},
- {k:'refund',t:'14일 환불',s:'본 시간 50분 이하면 전액',w:'Paddle · 막히면 회수 버튼',keys:['refund_open','refund_over']},
+ {k:'refund',t:'환불',s:'Paddle 환불 정책을 따름',w:'Paddle · 막히면 회수 버튼',keys:['refund_open','refund_over']},
  {k:'end',t:'기간 끝',s:'7일 전 무료 연장 · 3일 전 안내',w:'자동',keys:['ending']},
  {k:'next',t:'다음 레벨',s:'시험 합격 → 다음 레벨',w:'자동',keys:[]}];
 function opsFlow(d){
@@ -184,7 +184,7 @@ function opsGuide(){
    ['4. 회색: 결제 알림이 안 와요','Paddle → Developer Tools → Notifications에서 알림 주소가 켜져 있는지 봐요.','주소는 …/functions/v1/paddle-webhook 이어야 해요.','꺼져 있으면 켜고, 실패한 알림을 다시 보내기(Replay) 해요.'],
    ['5. 복구 버튼이 "키 없음"이라고 해요','Paddle → Developer Tools → Authentication에서 API 키를 만들어요(읽기 권한).','Supabase Vault에 paddle_api_key(실제), paddle_api_key_sandbox(테스트) 이름으로 넣어요.'],
    ['6. 빨강: 환불됐는데 강의가 열려 있음','\'수강권 회수\'를 눌러요. Paddle에서 환불이 승인된 것만 닫아요.','아직 승인 전이면 "환불 없음"이라고 나와요. 하루 뒤 다시 눌러요.'],
-   ['7. 학생이 환불을 원해요','결제 후 14일 안이고, 유료 영상을 50분 이하로 봤으면 전액 환불이에요. 결제 관리 창에 본 시간이 보여요.','아르헨티나 학생은 10일 안이면 무조건 전액이에요.','환불은 학생이 paddle.net에서 신청하거나, 사장님이 Paddle → Transactions에서 Refund를 눌러요. 그러면 강의는 자동으로 닫혀요.'],
+   ['7. 학생이 환불을 원해요','Paddle 환불 정책을 따라요. 14일 안에 paddle.net에서 신청하면 Paddle이 보고 정해요.','결제 오류 · 두 번 결제 · 나라 법이 정한 기간(예: 아르헨티나 10일)은 돌려줘요. 카드사 분쟁으로 가기 전에 먼저 돌려주는 것이 싸요.','환불은 학생이 paddle.net에서 신청하거나, 사장님이 Paddle → Transactions에서 Refund를 눌러요. 그러면 강의는 자동으로 닫혀요.'],
    ['8. 노랑: 영상이 없는 강의','Bunny 유료 라이브러리에 올릴 때 이름을 LH-2처럼(레벨-번호) 지어요.','연결은 Claude에게 "LH-2 영상 연결해 줘"라고 말해요.'],
    ['9. 학생의 앱 기록이 사라졌어요','학생 탭에서 그 학생을 눌러 \'앱 기록 되돌리기\'를 봐요.','챕터와 책 수를 보고 사라지기 전 날짜의 \'이 기록으로\'를 눌러요.','학생에게: "Ya recuperamos tu progreso. Cierra la app y vuelve a abrirla." 라고 보내요.'],
    ['10. 앱이나 홈페이지가 여러 학생에게 안 돼요','이 화면의 \'공지 띄우기\'에서 맞는 글을 골라 켜요.','운영 현황의 앱 오류 칸을 Claude에게 보여 줘요. 새 버전 때문이면 "앱 이전 버전으로 돌려 줘"라고 말해요.','고쳐지면 \'해결됐어요\'로 바꾸고, 하루 뒤에 공지를 꺼요. 못 쓴 날만큼 이용 기간을 한 번에 늘려 줘요.']];

@@ -49,7 +49,6 @@ function demoRpc(n,b){
   if(n==='admin_home_remove'){DEMO_ST.hm=(DEMO_ST.hm||[]).filter(function(x){return x.id!==b.p_id;});return Promise.resolve({ok:true});}
   if(n==='web_play')return Promise.resolve({ok:false,why:'not_ready'});
   if(n==='web_play_v2')return Promise.resolve(/[?&]parts=1/.test(location.search)&&window.playerjs?{ok:true,url:'about:blank'}:{ok:false,why:'not_ready'});
-  if(n==='my_refund_info'){if(none)return Promise.resolve([]);return Promise.resolve([{level:'LH',ok:true,watched_min:12,limit_min:50}]);}
   if(n==='admin_ops_status')return Promise.resolve(OPSDEMO);
   if(n==='is_admin')return Promise.resolve(/[?&]admin=1/.test(location.search));
   if(n==='admin_pay_consents')return Promise.resolve([{at:new Date().toISOString(),level:'LH',days:50,gift:false,terms:TERMSV,lang:'es',txn:'txn_01demo',email:'sofia@example.com'}]);

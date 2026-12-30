@@ -224,3 +224,4 @@ body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118
 @media (min-width:761px) and (min-height:521px){.crhm2 .cry.no{justify-content:center;text-align:center}.crhm2 .cry.no .tx{margin-bottom:auto}}
 @media (max-width:760px) and (orientation:portrait){.crhm2 .cry.no .hole{max-height:96px}.crhm2 .cry.no .im{width:36%}}
 @media (max-height:520px) and (orientation:landscape){.crhm2 .cry.no .tx{align-self:center;padding-bottom:12px}}
+.rfl{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
