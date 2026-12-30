@@ -13,7 +13,7 @@ function luCard(l){
   if(l!=='LH'&&l!=='SS'&&l!=='GE')return '';
   if(!LU){luLoad();return '';}
   var c=luCert(l);
-  if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 수료증 보기','Ver mi certificado de '+lvName(l))+'</a>'+(l!=='GE'&&!LVOFF[EXK[l].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
+  if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 완료 종이 보기','Ver mi logro de '+lvName(l))+'</a>'+(l!=='GE'&&!LVOFF[EXK[l].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
   if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('자음 · 모음, 받침, 기초 인사에서 12문제가 나오고, 8개 이상 맞히면 새싹이 열려요. 떨어지면 다시 볼 강의를 알려 드리고, 다음 날 다시 볼 수 있어요.','Son 12 preguntas de consonantes, vocales, batchim y saludos básicos. Con 8 aciertos se abre Brote. Si no apruebas, te decimos qué clase repasar y puedes repetirlo al día siguiente.')+'</p>';
   return l==='SS'?'<p class="cl"><a class="pill" href="#/exam/SS_UP">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+lc('새싹 시험에 합격하면 꽃잎이 열려요.','Al aprobar el examen de Brote se abre Pétalo.')+'</p>'
     :'<p class="cl"><a class="pill" href="#/exam/GE_FIN">'+lc('꽃잎 수료 시험 보기','Hacer el examen final de Pétalo')+'</a></p>';
@@ -30,7 +30,7 @@ function exLv(kind){return kind==='LH_FIN'?'LH':kind==='SS_UP'?'SS':'GE';}
 function exName(kind){return kind==='LH_FIN'?lc('씨앗 수료 시험','Examen final de Semilla'):kind==='SS_UP'?lc('새싹 → 꽃잎 시험','Examen Brote → Pétalo'):lc('꽃잎 수료 시험','Examen final de Pétalo');}
 function vExam(kind){
   /* 2026-12-29 사장님: 무료 학생이 주소를 직접 쳐도 잠금 화면. 강의를 다 듣고 이용만 끝난 학생은 그대로 볼 수 있음 */
-  if(!isPaid()&&!lvDone(exLv(kind)))return shell('lessons',lockPg(lc('시험은 레벨을 시작하면 열려요','Los exámenes se abren con un nivel'),[lc('강의를 모두 들으면 볼 수 있어요','Se abren al terminar todas las clases'),lc('합격하면 수료증을 받아요','Si apruebas, recibes tu certificado'),lc('떨어져도 다음 날 다시 볼 수 있어요','Si no apruebas, puedes repetirlo al día siguiente')]));
+  if(!isPaid()&&!lvDone(exLv(kind)))return shell('lessons',lockPg(lc('시험은 레벨을 시작하면 열려요','Los exámenes se abren con un nivel'),[lc('강의를 모두 들으면 볼 수 있어요','Se abren al terminar todas las clases'),lc('합격하면 완료 종이를 받아요','Si apruebas, recibes tu hoja de logro'),lc('떨어져도 다음 날 다시 볼 수 있어요','Si no apruebas, puedes repetirlo al día siguiente')]));
   var ko=lang==='ko',lvX=exLv(kind),isUp=kind!=='GE_FIN',name=exName(kind),back='#/lessons';
   var shell0=shell;shell=function(r,x){return shell0('lessons',x);};try{
   /* 2026-12-23 율미 결정: 한국 시험지 느낌 (명조체, ①②③④, 성명 칸, 끝에 채점된 시험지 한 장) */
@@ -43,14 +43,14 @@ function vExam(kind){
     /* 시험지 첫 장: 강의가 남았으면 들은 강을 답안지처럼 까맣게, 다 들었으면 유의 사항 */
     var A=lessonsOf(lvX),N=A.length,left=A.filter(function(x){return !x.done;}),m=left.length,nx=left[0],big=function(x){return '<p class="kxbg">'+x+'</p>';},
       sheet1=function(mid,go){return shell('home','<div class="kx kxf">'+head()+'<div class="kxmid">'+mid+'</div>'+go+'</div>');},go1=function(h,x){return '<a class="pill" href="'+h+'">'+x+'</a>';};
-    if(luCert(lvX))return sheet1(big(lc('이미 합격했어요!','¡Ya aprobaste!')),go1('#/cert/'+lvX,lc('수료증 보기','Ver certificado')));
+    if(luCert(lvX))return sheet1(big(lc('이미 합격했어요!','¡Ya aprobaste!')),go1('#/cert/'+lvX,lc('완료 종이 보기','Ver mi logro')));
     if(!st.done&&!lvDone(lvX)&&!S.admin&&nx){var k=N-m,num=exLeft(m);
       return sheet1(big(!nx.open?lc(lvName(lvX)+' 강의를 다 들으면<br>시험지가 열려요','Termina las clases de '+lvName(lvX)+'<br>y se abre tu examen'):!k?lc('강의 '+N+'개를 다 들으면<br>시험지가 열려요','Termina las '+N+' clases<br>y se abre tu examen'):lc(num+' 강만 더 들으면<br>시험지가 열려요',(m>1?'Te faltan '+m+' clases':'Te falta 1 clase')+'<br>para abrir el examen'))+
         '<ol class="kxdot" aria-label="'+lc(N+'강 중 '+k+'강을 들었어요',k+' de '+N+' clases vistas')+'">'+A.map(function(x){return '<li class="'+(x.done?'on':'')+'">'+x.no+'</li>';}).join('')+'</ol><p class="kxcap">'+lc('들은 강은 까맣게 칠해져요','Cada clase que terminas se rellena')+'</p>',
         nx.open?go1('#/lesson/'+nx.id,k||pct(nx)?lc(nx.no+'강 이어 보기','Seguir con la clase '+nx.no):lc(nx.no+'강 보기','Ver la clase '+nx.no)):'<a class="pill" href="#/billing">'+LOCKI+lc('레벨 열기','Desbloquear')+'</a>');}
     if(st.wait)return sheet1(big(lc('오늘은 이미 봤어요<br>내일 다시 볼 수 있어요','Hoy ya lo hiciste<br>Puedes repetirlo mañana'))+(st.last&&st.last.score!=null?'<p class="kxcap">'+lc('지난번 ','Última vez: ')+st.last.score+' / '+st.last.total+'</p>':''),go1('#/lessons',lc('강의 다시 보기','Repasar las clases')));
     return sheet1('<div class="kxn"><b>'+lc('수험생 유의 사항','Antes de empezar')+'</b><ol>'+
-        '<li>'+lc('모두 '+tot+'문항이에요. '+nd+'문항 이상 맞히면 '+(lvX==='GE'?'수료증을 받아요.':lvName(EXK[lvX].next)+'이 열려요.'),'Son '+tot+' preguntas. Con '+nd+' o más '+(lvX==='GE'?'recibes tu certificado.':'se abre '+lvName(EXK[lvX].next)+'.'))+'</li>'+
+        '<li>'+lc('모두 '+tot+'문항이에요. '+nd+'문항 이상 맞히면 '+(lvX==='GE'?'완료 종이를 받아요.':lvName(EXK[lvX].next)+'이 열려요.'),'Son '+tot+' preguntas. Con '+nd+' o más '+(lvX==='GE'?'recibes tu hoja de logro.':'se abre '+lvName(EXK[lvX].next)+'.'))+'</li>'+
         '<li>'+lc('답은 <span style="white-space:nowrap">① ② ③ ④</span> 중에서 하나를 골라요.','Elige una respuesta: <span style="white-space:nowrap">① ② ③ ④</span>.')+'</li>'+
         '<li>'+lc('나갔다 와도 오늘은 이어서 풀 수 있어요.','Si sales, hoy puedes seguir donde quedaste.')+'</li>'+
         '<li>'+lc('떨어지면 다음 날 다시 볼 수 있어요.','Si no apruebas, puedes repetirlo al día siguiente.')+'</li></ol></div>',
@@ -66,7 +66,7 @@ function vExam(kind){
       (ok?'<p class="kxp">'+(kind==='LH_FIN'?(LVOFF.SS?lc('씨앗을 수료했어요. 새싹이 열리면 바로 시작할 수 있어요.','Terminaste Semilla. Cuando abra Brote, podrás empezar enseguida.'):lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.')):isUp?(LVOFF.GE?lc('새싹을 수료했어요. 꽃잎이 열리면 바로 시작할 수 있어요.','Terminaste Brote. Cuando abra Pétalo, podrás empezar enseguida.'):lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.')):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p>'
         :'<p class="kxp">'+lc('아쉬워요. 내일 다시 볼 수 있어요. 내일은 다른 문제가 나와요.','Casi. Puedes repetirlo mañana, con otras preguntas.')+'</p>')+
       sheet+(ok?'':exReview(r))+
-      '<p class="kxgo">'+(ok?'<a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp&&!LVOFF[EXK[lvX].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':''):'<a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a>')+'</p></div>');}
+      '<p class="kxgo">'+(ok?'<a class="pill" href="#/cert/'+lvX+'">'+lc('완료 종이 보기','Ver mi logro')+'</a>'+(isUp&&!LVOFF[EXK[lvX].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':''):'<a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a>')+'</p></div>');}
   if(EX.err){var m={not_done:lc('강의를 다 들어야 볼 수 있어요.','Primero termina todas las clases.'),tomorrow:lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.'),passed:lc('이미 합격했어요!','¡Ya aprobaste!')}[EX.err]||t('netErr');
     return shell('home','<div class="kx">'+head()+'<p class="kxp">'+esc(m)+'</p><p class="kxgo"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p></div>');}
   var d=EX.d,i=EX.i,q=d.qs[i],all=EX.a.filter(function(x){return x!=null;}).length;
@@ -93,14 +93,14 @@ function exSubmit(){var d=EX.d,a=[];for(var i=0;i<d.total;i++)a.push(EX.a[i]==nu
   EX.busy=true;route();
   rpc('exam_submit',{p_id:d.id,p_answers:a}).then(function(r){EX.busy=false;if(!r||!r.ok){EX.err=(r&&r.why)==='closed'?'tomorrow':'x';route();return;}
     EX.res=r;if(r.passed)MO.st=Date.now();try{localStorage.removeItem('yoolmi-exam-'+d.id);}catch(e){}LU=null;S.can=S.can||{};if(r.passed&&EX.kind==='SS_UP')S.can.GE=true;if(r.passed&&EX.kind==='LH_FIN')S.can.SS=true;route();}).catch(function(){EX.busy=false;toast(t('netErr'));route();});}
-/* 수료증 (학생 공간에만) */
+/* 완료 종이 (학생 공간에만) */
 function vCert(l){var shell0=shell;shell=function(r,x){return shell0('lessons',x);};try{return vCert0(l);}finally{shell=shell0;}}
 function vCert0(l){
   if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
   var c=luCert(l);if(!c){try{history.replaceState(null,'','#/exam/'+EXK[l].kind);}catch(e){}return vExam(EXK[l].kind);}/* 아직 없으면 빈 화면 대신 그 레벨 시험지로 */
   var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
   return shell('home','<div class="cert cert-'+l+'"><img class="certi" src="'+IMG+'done-'+l+'.webp" alt=""><h1 class="hand">'+ctT(l)+'</h1><p class="certn">'+nm+'</p><p class="sm">'+esc(d)+'</p><p class="certs hand">Coreana Yoolmi</p></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
-    (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 이 수료증으로 들어갈 수 있어요.','Cuando abra Fruto, este certificado te dará acceso.')+'</p>':''));
+    (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 꽃잎을 마친 학생은 바로 들어갈 수 있어요.','Cuando abra Fruto, podrás entrar por haber terminado Pétalo.')+'</p>':''));
 }
 /* 2026-12-30 15:18 사장님: 수료증 대신 가벼운 '레벨 완료 종이'(시안 1번). 빈 종이에 그 레벨 식물 하나. 화면과 같은 모양을 저장 · 인쇄 그림(1754×1240)으로 */
 function ctT(l){return lc(lvName(l)+' 완료',lvName(l)+', completado');}

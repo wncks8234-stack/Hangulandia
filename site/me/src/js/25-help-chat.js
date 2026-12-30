@@ -47,7 +47,7 @@ var CHQ=[
  ['pdf',3,'교재는 어디 있어요?','¿Dónde está el material?'],
  ['notes',3,'교재에 적은 메모는 얼마나 남아 있어요?','¿Cuánto tiempo se guardan mis notas?'],
  ['live',3,'라이브 수업도 있어요?','¿Hay clases en vivo?'],
- ['cert',3,'수료증은 어디서 받아요?','¿Dónde está mi certificado?'],
+ ['cert',3,'완료 종이는 어디서 받아요?','¿Dónde está mi hoja de logro?'],
  ['acct',3,'다른 구글 계정으로 들어왔어요','Entré con otra cuenta de Google'],
  ['relog',3,'왜 다시 로그인하라고 해요?','¿Por qué me pide entrar de nuevo?'],
  ['share',3,'가족이 한 계정을 같이 써도 돼요?','¿Podemos usar una cuenta en familia?'],
@@ -104,7 +104,7 @@ function chAns(k){
    pdf:['‘내 수업’에서 강의에 들어가면 ‘교재’ 창이 열려요. 인쇄는 왼쪽 메뉴 ‘인쇄하기’에서 해요. 파일로 내려받을 수는 없어요.','En “Mi clase”, entra a la clase y se abre la ventana “Material”. Para imprimir, ve a “Imprimir” en el menú. No se descarga como archivo.'],
    notes:['저절로 저장돼서 같은 계정이면 어느 기기에서나 보여요. 이용 기간이 끝나도 3개월 동안 보관하고, 그 안에 다시 결제하면 그대로 보여요.','Se guardan solas y las ves en cualquier dispositivo con tu cuenta. Al terminar tu acceso las guardamos 3 meses; si vuelves a pagar en ese plazo, estarán ahí.'],
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],
-   cert:['레벨 시험에 합격하면 학생 공간에 수료증이 생겨요.','Al aprobar el examen, tu certificado aparece en tu espacio.'],
+   cert:['레벨 시험에 합격하면 학생 공간에 완료 종이가 생겨요. 그림으로 저장하거나 인쇄할 수 있어요.','Al aprobar el examen, tu hoja de logro aparece en tu espacio. Puedes guardarla como imagen o imprimirla.'],
    acct:['결제와 기록은 계정마다 따로예요. 로그아웃하고 결제한 계정으로 다시 들어와 주세요.','Los pagos y el progreso van por cuenta. Cierra sesión y entra con la cuenta con la que pagaste.'],
    name:['이름은 구글 계정의 이름을 써요. 나에게만 보여요. 앱에서 다른 학생에게는 카페 이름이 보여요.','Usamos el nombre de tu cuenta de Google y solo lo ves tú. En la app, los demás ven el nombre de tu café.'],
    langq:['바로 여기서 바꿀 수 있어요.','Puedes cambiarlo aquí mismo.'],
@@ -185,7 +185,7 @@ function chVis(k){
   case 'level':return S.test?'<div class="vcard vlv">'+lvIcon(S.test.level,'vli')+'<div><small>'+L('지난 레벨 테스트','Tu último test')+'</small><b>'+esc(lvName(S.test.level))+'</b><small>'+TSEC[lang][0]+' '+S.test.h+'/6 · '+TSEC[lang][1]+' '+S.test.l+'/7 · '+TSEC[lang][2]+' '+S.test.g+'/12</small></div></div>'
      :'<div class="vcard">'+['LH','SS','GE'].map(function(l){return lvIcon(l,'vli');}).join('')+'<div><b>'+L('25문제 · 약 10분','25 preguntas · unos 10 min')+'</b><small>'+L('한글 → 생활 표현 → 문법','Hangul → Expresiones → Gramática')+'</small></div></div>';
   case 'lock':return vTrio([['LH',L('누구나','Para todos')],['SS',L('씨앗 시험 합격','Aprobar Semilla')],['GE',L('새싹 시험 합격','Aprobar Brote')]].map(function(x){var ok=canBuy(x[0]);return [lvIcon(x[0],'vimg'+(ok?'':' off')),esc(lvName(x[0])),(LVOFF[x[0]]?L('곧 열려요','Muy pronto'):ok?'<em class="vok">'+L('열림','Abierto')+'</em>':x[1])];}));
-  case 'exam':return vSteps([[CI.video,L('레벨 강의 다 듣기','Termina las clases del nivel')],[CI.level,L('레벨 시험','Examen del nivel')],[CI.ok,L('합격 → 수료증 · 다음 레벨','Apruebas → certificado y siguiente nivel')]]);
+  case 'exam':return vSteps([[CI.video,L('레벨 강의 다 듣기','Termina las clases del nivel')],[CI.level,L('레벨 시험','Examen del nivel')],[CI.ok,L('합격 → 완료 종이 · 다음 레벨','Apruebas → hoja de logro y siguiente nivel')]]);
   case 'fail':return vSteps([[CI.video,L('결과에 나온 강의 다시 보기','Repasa las clases que te indica')],[CI.clock,L('내일 다시 · 횟수 제한 없음','Mañana otra vez · sin límite')],[CI.refund,L('볼 때마다 문제가 달라요','Cada vez cambian las preguntas')]]);
   case 'retest':return '<div class="vcard">'+['LH','SS','GE'].map(function(l){return lvIcon(l,'vli');}).join('')+'<div><b>'+L('25문제 · 약 10분','25 preguntas · unos 10 min')+'</b><small>'+L('결과는 씨앗 또는 새싹','Resultado: Semilla o Brote')+'</small></div></div>';
   case 'seed':return '<div class="vsplit"><div>'+img('dk-a','','vimg')+'<small>'+L('앱','App')+'</small><b>'+esc(lvName('LH'))+L('부터',' primero')+'</b></div><div>'+lvIcon(lv==='LH'?'SS':lv,'vimg')+'<small>'+L('강의 · 교재','Clases y material')+'</small><b>'+L('산 레벨부터','Desde tu nivel')+'</b></div></div>';
@@ -202,7 +202,7 @@ function chVis(k){
   case 'video':return vLevels();
   case 'pdf':return '<div class="vbook">'+img('book-LH-1','','')+'<div><b>'+L('강의 · 교재 → 교재 열기','Clases y material → Abrir')+'</b><small>'+L('화면에서 보기 · 인쇄 가능','En pantalla o impreso')+'</small></div></div>';
   case 'live':return vTrio([[img('dk-v','','vimg'),L('녹화 강의','Clases'),L('약 30분','grabadas · ~30 min')],[img('dk-b','','vimg'),L('교재','Material')],[img('dk-a','','vimg'),L('앱','App'),L('매일 연습','Práctica diaria')]]);
-  case 'cert':return vSteps([[CI.level,L('시험 합격','Apruebas el examen')],[CI.ok,L('학생 공간에 수료증','Certificado en tu espacio')]]);
+  case 'cert':return vSteps([[CI.level,L('시험 합격','Apruebas el examen')],[CI.ok,L('학생 공간에 완료 종이','Hoja de logro en tu espacio')]]);
   case 'acct':return vAcct();
   case 'name':return '<div class="vcard"><span class="acp">'+esc((S.name||S.email||'?').charAt(0).toUpperCase())+'</span>'+'<div><small>'+L('지금 이름','Tu nombre ahora')+'</small><b>'+esc(S.name||'—')+'</b></div></div>';
   case 'langq':return '<div class="lang vlang"><button data-lang="ko" class="'+(ko?'on':'')+'">한국어</button><button data-lang="es" class="'+(!ko?'on':'')+'">Español</button></div>';
