@@ -201,7 +201,7 @@ function chVis(k){
   case 'appvid':return '<div class="vsplit"><div>'+img('dk-v','','vimg')+'<small>'+L('학생 공간','Tu espacio')+'</small><b>'+L('강의 · 교재','Clases y material')+'</b></div><div>'+img('dk-a','','vimg')+'<small>'+L('앱','App')+'</small><b>'+L('매일 10~20분 연습','10–20 min diarios')+'</b></div></div>';
   case 'video':return vLevels();
   case 'pdf':return '<div class="vbook">'+img('book-LH-1','','')+'<div><b>'+L('강의 · 교재 → 교재 열기','Clases y material → Abrir')+'</b><small>'+L('화면에서 보기 · 인쇄 가능','En pantalla o impreso')+'</small></div></div>';
-  case 'live':return vTrio([[img('dk-v','','vimg'),L('녹화 강의','Clases'),L('약 50분','grabadas · ~50 min')],[img('dk-b','','vimg'),L('교재','Material')],[img('dk-a','','vimg'),L('앱','App'),L('매일 연습','Práctica diaria')]]);
+  case 'live':return vTrio([[img('dk-v','','vimg'),L('녹화 강의','Clases'),L('약 30분','grabadas · ~30 min')],[img('dk-b','','vimg'),L('교재','Material')],[img('dk-a','','vimg'),L('앱','App'),L('매일 연습','Práctica diaria')]]);
   case 'cert':return vSteps([[CI.level,L('시험 합격','Apruebas el examen')],[CI.ok,L('학생 공간에 수료증','Certificado en tu espacio')]]);
   case 'acct':return vAcct();
   case 'name':return '<div class="vcard"><span class="acp">'+esc((S.name||S.email||'?').charAt(0).toUpperCase())+'</span>'+'<div><small>'+L('지금 이름','Tu nombre ahora')+'</small><b>'+esc(S.name||'—')+'</b></div></div>';

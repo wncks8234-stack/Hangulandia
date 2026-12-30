@@ -49,12 +49,12 @@ var LV3=function(){return '<span class="l3">'+lvIcon('LH','')+lvIcon('SS','')+lv
 /* 16:00 사장님: 강의 · 교재 · 앱은 실사로(책상 사진 rd-*.webp, 만드는 법 art/real-desk). 강의는 '4강 × 50분'처럼 */
 function lvShot(s){return img('rd-'+s,lc('노트북 속 율미 강의, 한국어 교재, 휴대폰 속 한글란디아 앱','Clase de Yoolmi en la laptop, libro de coreano y la app Hangulandia en el celular'),'lp-h');}
 function lvGets(s){var n=s==='ALL'?S.lessons.length:lessonsOf(s).length,it=function(a,b){return '<li><b>'+a+'</b><span>'+b+'</span></li>';};
-  return '<ul class="lp-l">'+it(lc('강의','Clases'),lc(n+'개 × 50분',n+' × 50 min'))+it(lc('교재','Libros'),lc(n+'권',n+' libros'))+it(lc('앱','App'),/* 16:40 사장님: 앱은 산 레벨까지 열림(누구나 씨앗부터 시작) */lc(lvName(s==='ALL'?'GE':s)+'까지','hasta '+lvName(s==='ALL'?'GE':s)))+'</ul>';}
+  return '<ul class="lp-l">'+it(lc('강의','Clases'),s==='LH'?lc(n+'개 × 약 30분',n+' × ~30 min'):lc(n+'개',n+' clases'))+it(lc('교재','Libros'),lc(n+'권',n+' libros'))+it(lc('앱','App'),/* 16:40 사장님: 앱은 산 레벨까지 열림(누구나 씨앗부터 시작) */lc(lvName(s==='ALL'?'GE':s)+'까지','hasta '+lvName(s==='ALL'?'GE':s)))+'</ul>';}
 /* 16:47 사장님: 받는 것과 안 받는 것을 분명히(나중에 딴 말이 없게). 펼쳐 보는 '자세히 보기'. 규칙이 바뀌면 여기 · 약관 · 질문하기를 같이 고치기 */
 function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<div><dt>'+h+'</dt><dd>'+b+'</dd></div>';},
   ls=function(l){return '<ol>'+lessonsOf(l).map(function(x){return '<li>'+esc(title(x))+'</li>';}).join('')+'</ol>';};
   return '<details class="lp-d"'+(BP.more?' open':'')+'><summary data-act="bpmore">'+lc('자세히 보기','Ver detalles')+'<i class="pgch" aria-hidden="true"></i></summary><dl>'+
-    li(lc('강의','Clases'),lc('녹화 영상이에요. 하나에 약 50분이고, 기간 안에는 몇 번이든 볼 수 있어요. 라이브 수업은 없어요.','Son videos grabados de unos 50 minutos. Puedes verlos las veces que quieras durante tu acceso. No hay clases en vivo.')+
+    li(lc('강의','Clases'),lc('녹화 영상이에요. '+(s==='LH'?'하나에 약 30분이고, ':'')+'기간 안에는 몇 번이든 볼 수 있어요. 라이브 수업은 없어요.','Son videos grabados'+(s==='LH'?' de unos 30 minutos':'')+'. Puedes verlos las veces que quieras durante tu acceso. No hay clases en vivo.')+
       (all?['LH','SS','GE'].map(function(l){return '<b>'+esc(lvName(l))+'</b>'+ls(l);}).join(''):ls(s)))+
     li(lc('교재','Libros'),lc('화면으로 보고, 필요한 쪽은 바로 인쇄해요. 파일로 내려받을 수는 없고, 종이책은 보내지 않아요.','Los ves en pantalla e imprimes las páginas que quieras. No se descargan como archivo ni enviamos libros impresos.'))+
     li(lc('책갈피와 메모','Marcapáginas y notas'),lc('교재에 칠하고 적은 것은 저절로 저장돼요. 이용 기간이 끝나도 3개월 동안 보관하고, 그 안에 다시 결제하면 그대로 보여요.','Lo que marcas y escribes en el material se guarda solo. Al terminar tu acceso lo guardamos 3 meses; si vuelves a pagar en ese plazo, estará ahí.'))+
