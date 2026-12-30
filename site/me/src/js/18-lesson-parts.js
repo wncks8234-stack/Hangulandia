@@ -25,10 +25,12 @@ function segFromLink(L){if(!SEGQ||SEGQ.id!==L.id||!L.open)return;if(PT.d===null)
   var no=ptLk(L,SEGQ.no)?1:SEGQ.no,bag=SEGQ.bag;SEGQ=null;var P=ptOf(L.id),p=P&&P.ready&&(P.parts||[]).filter(function(x){return x.no===no;})[0];if(!p)return;
   if(bag){crChoose(L,{l:L.id,n:no},'v');return;}/* 2026-12-29 사장님: 앱 맵에서 온 조각은 바로 재생하지 않고 고른 칸에 담아 둠 → 교재까지 고르고 입장하기 */
   var at=L.seconds>p.s+5&&L.seconds<p.e-5?L.seconds-3:p.s;segStart(L,no,at);if(!fsOn())fsSet(true);else crMode('play');}
-function ptLoad(after){if(PT.busy)return;PT.busy=true;rpc('web_parts',{}).then(function(d){PT.busy=false;PT.d=Array.isArray(d)?d:[];if(after)after();}).catch(function(){PT.busy=false;PT.d=PT.d||[];});}
+function ptLoad(after){if(PT.busy)return;PT.busy=true;rpc('web_parts',{}).then(function(d){PT.busy=false;PT.d=Array.isArray(d)?d:[];PT.d.forEach(function(p){ptAll(p.lesson);});if(after)after();}).catch(function(){PT.busy=false;PT.d=PT.d||[];});}
 function ptOf(id){var a=PT.d||[];for(var i=0;i<a.length;i++)if(a[i].lesson===id)return a[i];return null;}
 function ptSeen(id){var a=[];try{a=JSON.parse(localStorage.getItem('yl-pt-'+id)||'[]')||[];}catch(e){}var P=ptOf(id);if(P)(P.seen||[]).forEach(function(n){if(a.indexOf(n)<0)a.push(n);});return a;}
-function ptMark(id,no){var a=ptSeen(id);if(a.indexOf(no)<0){a.push(no);try{localStorage.setItem('yl-pt-'+id,JSON.stringify(a));}catch(e){}}var P=ptOf(id);if(P){P.seen=P.seen||[];if(P.seen.indexOf(no)<0)P.seen.push(no);}rpc('web_part_seen_mark',{p_lesson:id,p_no:no}).catch(function(){});}
+/* 2026-12-30 사장님: 순서와 상관없이 조각을 모두 보면 그 강의는 '다 들음'(시험도 이것으로 열림). 서버는 20261230000007_all_parts_done.sql */
+function ptAll(id){var P=ptOf(id),L=byId(id),q=(P&&P.seen)||[];if(!L||L.done||!P||!(P.parts||[]).length)return;if(P.parts.every(function(p){return q.indexOf(p.no)>=0;}))L.done=true;}
+function ptMark(id,no){var a=ptSeen(id);if(a.indexOf(no)<0){a.push(no);try{localStorage.setItem('yl-pt-'+id,JSON.stringify(a));}catch(e){}}var P=ptOf(id);if(P){P.seen=P.seen||[];if(P.seen.indexOf(no)<0)P.seen.push(no);ptAll(id);}rpc('web_part_seen_mark',{p_lesson:id,p_no:no}).catch(function(){});}
 /* 2026-12-30 10:18 사장님: 무료는 1강 전체가 아니라 첫 조각(1-1강)만. ptLim = 이 학생이 이 강에서 볼 수 있는 조각 수(0 = 제한 없음), ptLk = 잠긴 조각인지(0번 = 전체 보기).
    여기는 화면만 막음. 진짜 막는 것은 서버 표(web_video_tickets.part)와 문지기(video/worker.js) */
 function ptLim(L){return L&&L.free&&!S.admin&&!mine().some(function(p){return p.level===L.level||p.pack;})?(L.free_part||1):0;}

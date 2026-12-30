@@ -44,7 +44,7 @@ function vExam(kind){
     var A=lessonsOf(lvX),N=A.length,left=A.filter(function(x){return !x.done;}),m=left.length,nx=left[0],big=function(x){return '<p class="kxbg">'+x+'</p>';},
       sheet1=function(mid,go){return shell('home','<div class="kx kxf">'+head()+'<div class="kxmid">'+mid+'</div>'+go+'</div>');},go1=function(h,x){return '<a class="pill" href="'+h+'">'+x+'</a>';};
     if(luCert(lvX))return sheet1(big(lc('이미 합격했어요!','¡Ya aprobaste!')),go1('#/cert/'+lvX,lc('수료증 보기','Ver certificado')));
-    if(!st.done&&!lvDone(lvX)&&!S.admin&&nx){var k=N-m,num=['한','두','세','네','다섯','여섯','일곱','여덟'][m-1]||m;
+    if(!st.done&&!lvDone(lvX)&&!S.admin&&nx){var k=N-m,num=exLeft(m);
       return sheet1(big(!nx.open?lc(lvName(lvX)+' 강의를 다 들으면<br>시험지가 열려요','Termina las clases de '+lvName(lvX)+'<br>y se abre tu examen'):!k?lc('강의 '+N+'개를 다 들으면<br>시험지가 열려요','Termina las '+N+' clases<br>y se abre tu examen'):lc(num+' 강만 더 들으면<br>시험지가 열려요',(m>1?'Te faltan '+m+' clases':'Te falta 1 clase')+'<br>para abrir el examen'))+
         '<ol class="kxdot" aria-label="'+lc(N+'강 중 '+k+'강을 들었어요',k+' de '+N+' clases vistas')+'">'+A.map(function(x){return '<li class="'+(x.done?'on':'')+'">'+x.no+'</li>';}).join('')+'</ol><p class="kxcap">'+lc('들은 강은 까맣게 칠해져요','Cada clase que terminas se rellena')+'</p>',
         nx.open?go1('#/lesson/'+nx.id,k||pct(nx)?lc(nx.no+'강 이어 보기','Seguir con la clase '+nx.no):lc(nx.no+'강 보기','Ver la clase '+nx.no)):'<a class="pill" href="#/billing">'+LOCKI+lc('레벨 열기','Desbloquear')+'</a>');}

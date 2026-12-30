@@ -33,7 +33,7 @@ function hookProgress(f,L){
 function push(L,s,d){
   s=Math.floor(+s||0);d=Math.floor(+d||0);/* 서버는 정수만 받아요(영상 길이 2071.067처럼 소수면 22P02 오류) */
   if(s===lastSaved)return;saveT=Date.now();lastSaved=s;
-  L.seconds=s;if(d)L.duration=d;if(d&&s>=d*0.9)L.done=true;L.seen_at=new Date().toISOString();
+  L.seconds=s;if(d)L.duration=d;var hp=ptOf(L.id);if(d&&s>=d*0.9&&!(hp&&(hp.parts||[]).length))L.done=true;/* 조각이 있는 강의는 조각을 다 봐야(ptAll) */L.seen_at=new Date().toISOString();
   rpc('web_save_progress_v2',{p_lesson:L.id,p_seconds:s,p_duration:d||null}).catch(function(){lastSaved=-1;/* 옛 저장 함수로 넘기지 않음(본 시간 확인이 없었음). 다음 저장 때 다시 보내요 */});
 }
 
