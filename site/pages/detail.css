@@ -1985,3 +1985,7 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pk-n li{display:flex;align-items:center;gap:8px}.pk-n img{width:30px;height:30px;object-fit:contain}.pk-n b{color:#3F3129}
 @media (max-width:760px){.pk-g{grid-template-columns:1fr;gap:22px}.pk{gap:28px}.pk-why{grid-template-columns:1fr;gap:14px;padding:20px 0 0;width:100%}.pk-why h3{max-width:none;padding:0}.pk-why li{padding:0 0 0 14px}.pk-p{flex-direction:column;gap:26px}.pk-cv{width:170px}.pk-c .cta4.cta-seed{padding:0 26px!important;max-width:100%}.pk-c .cta-seed b{font-size:22px!important}.pk-c .cta4.cta-seed{padding:0 20px!important;gap:10px!important}}
 #h-levels+#h-faq>div:first-child{margin-top:clamp(28px,5vw,64px)!important}
+/* 노을 장면과 위아래 칸의 색을 부드럽게 이음 */
+#h-class.pk{padding-bottom:clamp(96px,10vw,140px)}
+#h-class.pk::before{background:linear-gradient(180deg,#F1E6EF 0%,#F2E6EE 30%,#F3E3E8 48%,#F5DEE0 64%,#F8D6D3 80%,#FACFC9 92%,#FBCDC5 100%)!important}
+main #h-levels::before{background:linear-gradient(180deg,#F5F2E2 0%,#F2F3E4 45%,#E9F2EA 76%,#EFF4EC 86%,#F6F7F1 94%,#FBF9F5 100%)!important}
