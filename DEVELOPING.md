@@ -55,6 +55,7 @@ node tools/qa/smoke.js                 # every screen opens without errors
 sh tools/qa/cafe-all.sh                # cafe: layout, a full day of business, guests, decorating
 node tools/qa/preload.js               # level downloads: counts, offline, level up (also runs on every push)
 node tools/qa/preload-user.js          # REQUIRED in every app check and before every release (owner 2026-12-27): a student of each level
+node tools/qa/chaos.js                 # 출시 전: 학생이 겪는 사고(끊김, 서버 오류, 저장 공간 참, 깨진 기록, 시계, 마구 누르기, 이용 끝, 하다가 끄기). prod 빌드로. 고르기: chaos.js net,save
                                        # walks through every screen and nothing may be fetched late; slow / cut-off / restarted / full phones (~14 min)
 HL_FORCE_AUTH=1 python3 tools/build.py && node tools/qa/sync-e2e.js
 ```
