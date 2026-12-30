@@ -2,6 +2,7 @@
    주소: /e/<영상>?t=<표>            재생 화면(iframe). 학생 공간 · 앱이 쓰던 player.js 방식 그대로 말함
         /v/<표>/<영상>/<파일>        화질 목록(master = 전체, p1 · p2… = 조각만) · 영상 조각 · 자막
         /_lib/<파일>                 재생기 코드 (표 없이)
+        /b/<표>/<레벨>/<파일>.pdf    교재(2026-12-30). 버킷의 book/ 아래. 표는 서버 web_book이 만듦
    표는 서버 web_play가 만들고 web_video_check가 확인해요. 비밀 키는 어디에도 없어요. */
 const VID = /^[a-z0-9][a-z0-9-]{3,60}$/, TKT = /^[0-9a-f]{48}$/, FILE = /^(?:[a-z0-9_-]+\/)?[a-z0-9_.-]+$/i;
 const TYPES = { m3u8: 'application/vnd.apple.mpegurl', ts: 'video/mp2t', vtt: 'text/vtt; charset=utf-8', js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg' };
@@ -9,8 +10,9 @@ const PARENTS = 'https://coreanayoolmi.com https://www.coreanayoolmi.com https:/
 const SB_URL = 'https://ycjnjjcmnxwsgclllzch.supabase.co', SB_KEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'; // 누구나 봐도 되는 공개 키
 const seen = new Map(); // 표 → { exp, ok } (이 기계 안에서만 잠깐 기억)
 
+const BOOK = /^book\/(LH|SS|GE)\/[A-Za-z0-9-]{1,60}\.pdf$/;
 async function ticketOk(env, t, vid) {
-  if (!TKT.test(t) || !VID.test(vid)) return false;
+  if (!TKT.test(t) || !(VID.test(vid) || BOOK.test(vid))) return false;
   const k = t + '/' + vid, now = Date.now(), c = seen.get(k);
   if (c && c.until > now) return c.ok;
   const r = await fetch((env.SB_URL || SB_URL) + '/rest/v1/rpc/web_video_check', {
@@ -103,6 +105,17 @@ document.addEventListener('keydown',function(e){if(!P||e.target.id==='cr')return
 })();</script></html>`;
 }
 
+/* 교재: 학생 화면(다른 주소)이 fetch로 받으므로 우리 주소에만 CORS를 엶. 폰에 두고 다시 쓰는 일은 학생 화면이 함 */
+async function book(env, req, t, key) {
+  const o = req.headers.get('origin') || '', okO = (PARENTS + (env.DEV_PARENTS ? ' ' + env.DEV_PARENTS : '')).split(' ').includes(o);
+  const wrap = r => { if (okO) r.headers.set('access-control-allow-origin', o); r.headers.set('vary', 'origin'); return r; };
+  if (!BOOK.test(key)) return wrap(no(404, 'not found'));
+  if (!await ticketOk(env, t, key)) return wrap(no(403, 'closed'));
+  const f = await env.BUCKET.get(key);
+  if (!f) return wrap(no(404, 'not found'));
+  return wrap(new Response(req.method === 'HEAD' ? null : f.body, { headers: { 'content-type': 'application/pdf', 'content-length': String(f.size), 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } }));
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return no(405, 'method');
@@ -118,6 +131,7 @@ export default {
         return new Response(page(p[1], t, meta), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'origin', 'x-content-type-options': 'nosniff',
           'content-security-policy': "default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; frame-ancestors " + PARENTS + (env.DEV_PARENTS ? ' ' + env.DEV_PARENTS : '') } });
       }
+      if (p[0] === 'b' && p.length === 4) return await book(env, req, p[1], 'book/' + p[2] + '/' + p[3]);
       if (p[0] === 'v' && (p.length === 4 || p.length === 5)) {
         const f = p.slice(3).join('/');
         if (!FILE.test(f) || f.includes('..')) return no(404, 'not found');

@@ -45,7 +45,7 @@ function logErr(m){try{if(DEMO||!store())return;m=String(m||'').slice(0,400);if(
   api('/rest/v1/rpc/log_client_error',{p_ver:'me-web',p_page:('me:'+(location.hash||'#/home').replace(/^#\/?/,'').split('/')[0]+' '+innerWidth+'x'+innerHeight).slice(0,60),p_msg:m+(navigator.onLine===false?' [offline]':'')}).catch(function(){});}catch(_){}}
 window.addEventListener('error',function(e){if(e&&e.message)logErr('js: '+e.message+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0));});
 window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&String(r.message)==='nologin')return;logErr('promise: '+(r&&r.message||r));});
-function logout(){
+function logout(){bookClear();
   nbFlush();var a=store();clear();
   if(a&&!DEMO)fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(function(){});
   location.href=SA?'/me':lang==='ko'?'/ko':'/';

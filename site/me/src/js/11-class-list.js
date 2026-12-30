@@ -70,7 +70,22 @@ var bookTok=0;
 function bufProg(r,cb){if(!r.ok)throw new Error('http '+r.status);var tot=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader||!tot)return r.arrayBuffer();
   var rd=r.body.getReader(),got=0,parts=[];return (function pump(){return rd.read().then(function(x){if(x.done){var u=new Uint8Array(got),o=0;parts.forEach(function(p){u.set(p,o);o+=p.length;});return u.buffer;}parts.push(x.value);got+=x.value.length;try{cb(got,tot);}catch(_){}return pump();});})();}
 function pdfWait(el){return function(g,tt){if(!el)return;var b=el.querySelector('.pdfw');if(!b){el.innerHTML='<p class="bkmsg pdfw"></p>';b=el.querySelector('.pdfw');}b.textContent=(lang==='ko'?'교재 여는 중 · ':'Abriendo el material · ')+Math.round(g/tt*100)+'% · '+(tt/1048576).toFixed(1)+'MB';};}
-function bookBuf(L,smp,el){return (smp?fetch('/_me/free/LH-sample.pdf'):api('/storage/v1/object/sign/textbooks/'+L.pdf.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));})).then(function(r){return bufProg(r,pdfWait(el));});}
+/* 2026-12-30 사장님: 교재도 Cloudflare에서. 열 때마다 서버가 이용 중인지 먼저 확인하고(web_book), 받은 교재는 이 기기에 두고 다시 씀(파일 이름이 바뀌면 새로 받음).
+   아직 안 켰거나 새 길이 안 되면 옛 길(Supabase 저장소)로 엶 */
+var BKC='yl-book';
+function bookOld(path){return api('/storage/v1/object/sign/textbooks/'+path.split('/').map(encodeURIComponent).join('/'),{expiresIn:900}).then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));});}
+function bookCache(){return window.caches?caches.open(BKC).catch(function(){return null;}):Promise.resolve(null);}
+function bookClear(){try{if(window.caches)caches.delete(BKC).catch(function(){});}catch(_){}}
+function bookGet(path,cb){var key='https://book.local/'+path;
+  return rpc('web_book',{p_path:path}).catch(function(){return null;}).then(function(j){
+    if(j&&j.why==='locked'){bookClear();throw new Error('locked');}
+    if(!j||!j.ok||!j.url)return bookOld(path).then(function(r){return bufProg(r,cb);});
+    return bookCache().then(function(c){return (c?c.match(key).catch(function(){}):Promise.resolve()).then(function(h){
+      if(h)return h.arrayBuffer();
+      return fetch(j.url).then(function(r){if(!r.ok)throw new Error('r2 '+r.status);return bufProg(r,cb);}).then(function(b){
+        if(c)c.keys().then(function(ks){var lv=path.replace(/-\d{8}\.pdf$/,'');ks.forEach(function(q){if(q.url!==key&&q.url.indexOf('https://book.local/'+lv+'-')===0)c.delete(q);});return c.put(key,new Response(b.slice(0),{headers:{'content-type':'application/pdf'}}));}).catch(function(){});
+        return b;},function(e){logErr('book r2 '+path+': '+(e&&e.message||e));return bookOld(path).then(function(r){return bufProg(r,cb);});});});});});}
+function bookBuf(L,smp,el){return smp?fetch('/_me/free/LH-sample.pdf').then(function(r){return bufProg(r,pdfWait(el));}):bookGet(L.pdf,pdfWait(el));}
 function mountBook(L){
   var el=document.getElementById('bkpane');if(!el)return;var tok=++bookTok;
   if(!L.open){el.innerHTML='<p class="bkmsg">'+t('locked')+'</p>';return;}

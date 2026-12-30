@@ -54,8 +54,7 @@ function openPdf(path,back){
   var box=el.querySelector('#pvpages');
   box.innerHTML='<p class="pvmsg pdfw">'+(lang==='ko'?'교재 여는 중…':'Abriendo el material…')+'</p>';var pw=pdfWait(box);
   var bytes=DEMO?fetch(window.__ylDemoPdf||'').then(function(r){return bufProg(r,pw);}):
-    api('/storage/v1/object/sign/textbooks/'+path.split('/').map(encodeURIComponent).join('/'),{expiresIn:900})
-     .then(function(j){return fetch(SB+'/storage/v1'+(j.signedURL||j.signedUrl));}).then(function(r){return bufProg(r,pw);});
+    bookGet(path,pw);
   Promise.all([bytes,pdfjs()]).then(function(a){
     if(!PV||PV.el!==el)return;
     var buf=a[0],lib=a[1];
