@@ -9,7 +9,7 @@ function giftBox(){
     '<form class="gform" data-gf="1"><div class="glv" role="group">'+lvs+'</div>'+
     '<label class="sm" for="gto">'+t('giftTo')+'</label><input id="gto" name="to" type="email" autocomplete="off" placeholder="nombre@gmail.com" value="'+esc(GF.to)+'" required>'+
     '<p class="sm">'+t('giftCheck')+' '+t('appSeed')+'</p>'+
-    (payOpen('LH')?'<button class="pill" type="submit">'+t('giftBtn')+'</button><p class="buymsg" id="buy-gift" role="status" hidden></p>'+termsLine():payClosed())+'</form>'+
+    (payOpen('LH')?'<button class="pill" type="submit">'+t('giftBtn')+'</button><p class="buymsg" id="buy-gift" role="status" hidden></p>'+termsLine():'<p class="lp-n">'+paySoon('LH')+'</p>')+'</form>'+
     (sent?'<h2 class="st">'+t('giftSent')+'</h2>'+sent:'');
 }
 function giftMsg(g){

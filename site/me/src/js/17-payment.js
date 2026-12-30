@@ -63,11 +63,12 @@ window.addEventListener('hashchange',bwClose);
 function buy(l,ok,card){
   if(PAY.busy)return;if(LVOFF[l]){toast(lc('곧 열려요','Muy pronto'));return;}
   if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
+  if(!payOpen(l)){buyMsg(l,paySoon(l));return;}
   if(!ok&&bwNeed().length){bwOpen(l);return;}
   Promise.all([payCfg(),PAY.hm?0:hmLoad()]).then(function(z){var c=z[0];
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
     if(!card&&hmOn(l)){hmOpen(l,DEMO||!!(c&&c.token&&pr));return;}
-    if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
+    if(!c||!c.token||!pr||!uid){buyMsg(l,paySoon(l));return;}
     PAY.busy=true;buyMsg(l,esc(t('paying')));
     /* 결제표: 서버가 살 수 있는지 확인하고 줘요. 결제 알림 때 다시 확인해요. */
     Promise.all([payJs(),rpc('pay_ticket_v2',{p_level:l,p_gift_to:null,p_terms:TERMSV,p_lang:lang})]).then(function(a){var P=a[0],tk=a[1]||{};
