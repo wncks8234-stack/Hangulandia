@@ -182,8 +182,8 @@
      No polling timer: a screen's localStorage write fires a 'storage' event here, and we save
      at most once per 20 s, plus when the app is hidden or closed (battery). */
   var sb = null, user = null, pendingReload = false, pushing = null, dirtyT = 0;
-  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|trek-to$|rt-|trip-rcv|onb-at-|store))/;  /* per-device keys: never uploaded, never wiped by a server state */
-  /* 2026-12-30 사장님: 에피소드를 마친 기록(yoolmi-trek-…)은 계정에 저장(전에는 폰에만 남아 폰을 바꾸면 사라짐). trek-to(길 안내 자리)만 이 폰에 */
+  var DEVICE = /^(yoolmi-(app-max|bgm|sfx|plant-anim|open-|platform|intro-try|rm-last|data-v|reco-pos|reco-hide|tw-pos|tw-dur|tw-hide|last-seen|g3in|vk-run|ic-say|report-now|goal-u-|tsn-geo|tsn-y|lparts|devid|horn-|trek-to$|rt-(?!(?:so|da)\d+$)|trip-rcv|onb-at-|store))/;  /* per-device keys: never uploaded, never wiped by a server state */
+  /* 2026-12-30 사장님: 에피소드를 마친 기록(yoolmi-trek-…)은 계정에 저장(전에는 폰에만 남아 폰을 바꾸면 사라짐). trek-to(길 안내 자리)만 이 폰에. 무전을 마친 표시(yoolmi-rt-so1 …)도 계정에(11:28 사장님), 글자로 보기 · 울린 목록(rt-text · rt-rung)은 이 폰에만 */
   var PROT = { 'yoolmi-coins': 1, 'yoolmi-paid': 1, 'yoolmi-pay': 1, 'yoolmi-chat-ban': 1, 'yoolmi-chat-strike': 1 };  /* the server decides these */
   function snapshot() {
     var o = {};
