@@ -41,12 +41,12 @@ function ofBubble(k){var i=ofInfo(k),A=OFA[k];
     '<ul>'+i.lines.slice(0,6).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
     (i.ask&&i.ask.length?'<p class="of-ask"><b>사장님 결정이 필요해요</b>'+i.ask.slice(0,3).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</p>':'')+'</div>';}
 
-/* 아침 보고 회의: agent='meeting' 보고의 lines를 "율미: …", "토순이: …", "고양이: …" 대본으로 읽어 한 줄씩 보여 줘요. 없으면 셋의 최신 보고 첫 줄로 만들어요. */
+/* 아침 보고 회의: agent='meeting' 보고의 lines를 "반장: …", "토순이: …", "고양이: …" 대본으로 읽어 한 줄씩 보여 줘요. 없으면 셋의 최신 보고 첫 줄로 만들어요. */
 var OFT={step:0,timer:null};
-var OFSP={'율미':'ym','토순이':'ts','고양이':'ct'};
+var OFSP={'반장':'ym','율미':'ym','토순이':'ts','고양이':'ct'};
 function ofMeetScript(){
   var m=(OF.rep||[]).filter(function(x){return x.agent==='meeting';})[0],out=[];
-  if(m){(m.lines||[]).forEach(function(l){var t=String(l),mm=t.match(/^\s*(율미|토순이|고양이)\s*[:：]\s*(.+)$/);out.push(mm?{k:OFSP[mm[1]],t:mm[2]}:{k:'',t:t});});return {at:m.at,lines:out,ask:m.ask||[]};}
+  if(m){(m.lines||[]).forEach(function(l){var t=String(l),mm=t.match(/^\s*(반장|율미|토순이|고양이)\s*[:：]\s*(.+)$/);out.push(mm?{k:OFSP[mm[1]],t:mm[2]}:{k:'',t:t});});return {at:m.at,lines:out,ask:m.ask||[]};}
   var ask=[];['ts','ct','ym'].forEach(function(k){var i=ofInfo(k);out.push({k:k,t:i.lines[0]});ask=ask.concat(i.ask||[]);});
   out.push({k:'ym',t:'오늘은 여기까지예요. 결정이 필요한 건 아래에 모아 뒀어요.'});return {at:null,lines:out,ask:ask};
 }
@@ -79,12 +79,12 @@ function vOfBoard(){
       '<span class="ofb-l">'+esc(head)+'</span>'+(notes?'<span class="ofb-n">'+notes+'</span>':'')+flow+dots+'</button>';}).join('');
   // 사장님이 정할 것: 최근 보고(사람마다 마지막 것 + 회의)에서 모아서 같은 질문은 합쳐요
   var srcs=['yoolmi','tosuni','cat','meeting'].map(last).filter(Boolean),asks=[];
-  var WHO={yoolmi:'율미',tosuni:'토순이',cat:'고양이',meeting:'회의'};
+  var WHO={yoolmi:'반장',tosuni:'토순이',cat:'고양이',meeting:'회의'};
   srcs.forEach(function(r){(r.ask||[]).forEach(function(q){var hit=asks.filter(function(x){return ofbSame(x.q,q);})[0];if(hit){if(hit.who.indexOf(WHO[r.agent])<0)hit.who.push(WHO[r.agent]);}else asks.push({q:q,who:[WHO[r.agent]]});});});
   asks.sort(function(a,b){return b.who.length-a.who.length;});
   var ask=asks.length?'<div class="ofb-a"><h3>사장님이 정할 것 <small>'+asks.length+'개</small></h3><ol>'+asks.slice(0,6).map(function(x){return '<li>'+esc(x.q)+'<small>'+x.who.join(' · ')+(x.who.length>1?' 같이 물음':'')+'</small></li>';}).join('')+'</ol></div>':'';
   var mt=last('meeting'),sum='';
-  if(mt&&mt.lines&&mt.lines.length){var z=mt.lines.slice().reverse().filter(function(x){return /^율미\s*:/.test(x);})[0]||mt.lines[mt.lines.length-1];sum='<p class="ofb-m"><b>회의 정리</b><span>'+esc(z.replace(/^율미\s*:\s*/,''))+'</span><small>'+ofbAgo(mt.at)+'</small></p>';}
+  if(mt&&mt.lines&&mt.lines.length){var z=mt.lines.slice().reverse().filter(function(x){return /^(반장|율미)\s*:/.test(x);})[0]||mt.lines[mt.lines.length-1];sum='<p class="ofb-m"><b>회의 정리</b><span>'+esc(z.replace(/^(반장|율미)\s*:\s*/,''))+'</span><small>'+ofbAgo(mt.at)+'</small></p>';}
   return '<section class="ofb" aria-label="오늘 보고 한눈에"><h2 class="adh" style="margin-top:0">오늘 보고 한눈에</h2>'+sum+'<div class="ofb-g">'+cards+'</div>'+ask+'</section>';
 }
 function vAdOffice(){
@@ -94,7 +94,7 @@ function vAdOffice(){
     return '<button class="of-tile" data-ofr="'+x+'" style="view-transition-name:of-'+x+'"><span class="of-mini">'+ofScene(x,false)+'</span><span class="of-lab">'+(st?'<i class="of-dot '+st+'"></i>':'')+lab+'</span></button>';}).join('');
   var talk='';
   if(rm==='mt'){
-    talk=OF.meet?ofMeetTalk():'<p class="of-call"><button class="pill" data-ofm="1">소집하기</button><span class="sm">율미 · 토순이 · 고양이가 아침 보고 회의를 들려줘요</span></p>';
+    talk=OF.meet?ofMeetTalk():'<p class="of-call"><button class="pill" data-ofm="1">소집하기</button><span class="sm">반장 · 토순이 · 고양이가 아침 보고 회의를 들려줘요</span></p>';
   }else talk='<div class="of-talk">'+(OF.say===rm?ofBubble(rm):'<p class="sm">'+OFA[rm].n+'를 누르면 오늘 보고를 들려줘요</p>')+'</div>';
   return vOfBoard()+'<section class="of" aria-label="오피스"><div class="of-hd"><b class="hand">'+R.n+'</b>'+(rm==='mt'&&OF.meet?'<button class="lk" data-ofm="0">회의 끝내기</button>':'')+'</div>'+
     '<div class="of-sc" style="view-transition-name:of-'+rm+'">'+ofScene(rm,true)+'</div>'+talk+
@@ -102,9 +102,9 @@ function vAdOffice(){
 }
 
 /* 보고 기록(아카이브) */
-var OFDEMO=[{id:4,agent:'meeting',at:new Date().toISOString(),status:'warn',lines:['토순이: 서버는 괜찮아요. 오류는 시험 계정에서만 났어요.','고양이: 그런데 강의실 제목이 작은 폰에서 잘려요. 스페인어가 더 심해요.','율미: 학생이 매일 보는 곳이니 오늘 먼저 고쳐요.','고양이: 홈페이지 버튼 그림자도 있어요. 홈페이지라 사장님 허락이 필요해요.','토순이: 배포는 고친 뒤 한 번에 하면 돼요.'],notes:[],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:3,agent:'cat',at:new Date().toISOString(),status:'warn',lines:['홈페이지 버튼에 그림자가 있어요.','강의실 제목이 작은 폰에서 잘려요.'],notes:[{t:'찍은 화면',n:100},{t:'걸린 화면',n:30}],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:2,agent:'tosuni',at:new Date(Date.now()-3e6).toISOString(),status:'ok',lines:['서버 정상, DB 15MB.'],notes:[],ask:[]},{id:1,agent:'yoolmi',at:new Date(Date.now()-864e5).toISOString(),status:'ok',lines:['오늘은 챙길 일이 없어요.'],notes:[],ask:[]}];
+var OFDEMO=[{id:4,agent:'meeting',at:new Date().toISOString(),status:'warn',lines:['토순이: 서버는 괜찮아요. 오류는 시험 계정에서만 났어요.','고양이: 그런데 강의실 제목이 작은 폰에서 잘려요. 스페인어가 더 심해요.','반장: 학생이 매일 보는 곳이니 오늘 먼저 고쳐요.','고양이: 홈페이지 버튼 그림자도 있어요. 홈페이지라 사장님 허락이 필요해요.','토순이: 배포는 고친 뒤 한 번에 하면 돼요.'],notes:[],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:3,agent:'cat',at:new Date().toISOString(),status:'warn',lines:['홈페이지 버튼에 그림자가 있어요.','강의실 제목이 작은 폰에서 잘려요.'],notes:[{t:'찍은 화면',n:100},{t:'걸린 화면',n:30}],ask:['홈페이지 버튼 그림자를 지울까요?']},{id:2,agent:'tosuni',at:new Date(Date.now()-3e6).toISOString(),status:'ok',lines:['서버 정상, DB 15MB.'],notes:[],ask:[]},{id:1,agent:'yoolmi',at:new Date(Date.now()-864e5).toISOString(),status:'ok',lines:['오늘은 챙길 일이 없어요.'],notes:[],ask:[]}];
 var OFX={on:false,ag:'',mon:'',months:null,list:null,busy:false,open:{},ed:null,del:null,gone:{},err:''};
-var OFN={yoolmi:['ym','율미'],tosuni:['ts','토순이'],cat:['ct','고양이'],meeting:['mt','회의']};
+var OFN={yoolmi:['ym','반장'],tosuni:['ts','토순이'],cat:['ct','고양이'],meeting:['mt','회의']};
 function ofMonKey(d){d=d?new Date(d):new Date();var k=new Date(d.getTime()+9*3600e3);return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0');}
 function ofMonName(m){var p=m.split('-');return p[0]+'년 '+(+p[1])+'월';}
 function ofArcLoad(){if(OFX.busy)return;OFX.busy=true;OFX.err='';
@@ -121,7 +121,7 @@ function vOfArc(){
   if(OFX.list===null)ofArcLoad();
   var ms=OFX.months||[],cur=OFX.mon||ofMonKey();
   var mons=(ms.length?ms:[{m:cur,n:0}]).map(function(x){return '<button class="of-fc'+(x.m===cur?' on':'')+'" data-ofxmo="'+x.m+'">'+ofMonName(x.m)+' <small>'+x.n+'</small></button>';}).join('');
-  var chips=[['','전체'],['yoolmi','율미'],['tosuni','토순이'],['cat','고양이'],['meeting','회의']].map(function(c){return '<button class="of-fc sm'+(OFX.ag===c[0]?' on':'')+'" data-ofxa="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  var chips=[['','전체'],['yoolmi','반장'],['tosuni','토순이'],['cat','고양이'],['meeting','회의']].map(function(c){return '<button class="of-fc sm'+(OFX.ag===c[0]?' on':'')+'" data-ofxa="'+c[0]+'">'+c[1]+'</button>';}).join('');
   var L=OFX.list||[],day='',h='';
   L.forEach(function(r){var d=new Date(r.at),k=(d.getMonth()+1)+'월 '+d.getDate()+'일';if(k!==day){day=k;h+='<h3 class="of-day">'+k+'</h3>';}
     var n=OFN[r.agent]||['mt',r.agent],img=n[0]==='mt'?'<i class="of-mt">회의</i>':'<img src="'+IMG+n[0]+'-3.webp" alt="">',id=String(r.id),op=!!OFX.open[id],ln=r.lines||[],ak=r.ask||[];

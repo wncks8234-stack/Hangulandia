@@ -71,12 +71,12 @@ function vAdmin(){
   return shell('admin',h);
 }
 
-/* 관리자 오피스 (2026-12-23 v2) — 방 4개: 회의실 mt · 율미 ym · 토순이 ts · 고양이 ct. 그림: ChatGPT, site/me/img/rm-*.webp, ym/ts/ct-1~4.webp
+/* 관리자 오피스 (2026-12-23 v2) — 방 4개: 회의실 mt · 반장 ym(2026-12-30 이름 바꿈, 옛 이름 율미) · 토순이 ts · 고양이 ct. 그림: ChatGPT, site/me/img/rm-*.webp, ym/ts/ct-1~4.webp
    큰 화면 = 지금 보는 방, 아래 줄 = 다른 방(줌 회의처럼), 누르면 그 방이 커져요. 보고는 서버 agent_reports(관리자만). */
 var OF={room:'mt',say:'',meet:false,rep:null,busy:false};
 var OFW=1202,OFH=798;
-var OFA={ym:{n:'율미',job:'학생 경험',c:'#F6C9A0',img:'ym',s:0.30,w:398},ts:{n:'토순이',job:'서버 · 앱',c:'#BFE3C8',img:'ts',s:0.30,w:335},ct:{n:'고양이',job:'디자인',c:'#D9CBF0',img:'ct',s:0.30,w:363}};
-var OFR={mt:{n:'회의실',bd:[60.7,13.2,18.8,18.6]},ym:{n:'율미 방',bd:[66.6,16.3,17,15.7]},ts:{n:'토순이 서버실',bd:[67.4,14.8,17.2,15.5]},ct:{n:'고양이 디자인실',bd:[66.6,15.8,17.5,15.7]}};
+var OFA={ym:{n:'반장',job:'학생 경험',c:'#F6C9A0',img:'ym',s:0.30,w:398},ts:{n:'토순이',job:'서버 · 앱',c:'#BFE3C8',img:'ts',s:0.30,w:335},ct:{n:'고양이',job:'디자인',c:'#D9CBF0',img:'ct',s:0.30,w:363}};
+var OFR={mt:{n:'회의실',bd:[60.7,13.2,18.8,18.6]},ym:{n:'반장 방',bd:[66.6,16.3,17,15.7]},ts:{n:'토순이 서버실',bd:[67.4,14.8,17.2,15.5]},ct:{n:'고양이 디자인실',bd:[66.6,15.8,17.5,15.7]}};
 var OFK={ym:'yoolmi',ts:'tosuni',ct:'cat'};
 function ofPos(cx,by,w){return 'left:'+((cx-w/2)/OFW*100).toFixed(2)+'%;bottom:'+((OFH-by)/OFH*100).toFixed(2)+'%;width:'+(w/OFW*100).toFixed(2)+'%';}
 /* ---------- 2026-12-24 율미: 관리자 '운영 현황' (Gemini · ChatGPT 토론 반영) ----------
