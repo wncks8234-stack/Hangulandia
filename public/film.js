@@ -1,4 +1,4 @@
-/* 한글의 역사 1 · 2 · 3: 그림 여섯 장이 천천히 움직이는 짧은 영화 (맵 레벨 입구에서 열림, 쓰는 곳: Mapa)
+/* 한글의 역사 1 · 2 · 3: 그림 여섯 장(1편은 여덟 장)이 천천히 움직이는 짧은 영화 (맵 레벨 입구에서 열림, 쓰는 곳: Mapa)
    HLFilm.play('story' | 'storySS' | 'storyGE', { ko, onEnd })
    그림: media/film-<L|S|G><1~6>.webp (요청문 art/story-films). 글자 없는 그림 위에 고른 언어의 자막만 얹는다.
    화면을 누르면 다음 장면, 위 오른쪽 단추로 건너뛰기. */
@@ -32,7 +32,14 @@
         ['L6', '이제 *누구나* 쓸 수 있어요.', 'Ahora *cualquiera* puede escribir.', [1.12, 0, -2], [1.03, 0, 0],
           '1446년, 책으로 널리 알렸어요. 그 책에는 아무리 느린 사람도 열흘이면 배운다고 적혀 있어요.',
           'En 1446 se dio a conocer en un libro. Allí dice que hasta el más lento la aprende en diez días.'],
+        ['L7', '백성들도 *쉽게 읽게 됐어요.*', 'El pueblo pudo *leer con facilidad.*', [1.03, 0, 0], [1.14, 0, -2],
+          '한자를 몰라도 괜찮았어요. 1593년에는 임금이 백성에게 알리는 글을 한글로 썼어요.',
+          'Ya no hacía falta saber caracteres chinos. En 1593, un rey escribió en hangul su aviso al pueblo.'],
+        ['L8', '보고 싶은 마음도 *쓰게 됐어요.*', 'Y pudo *escribir lo que sentía.*', [1.12, 2, -2], [1.03, 0, 0],
+          '1490년쯤 한 군인이 아내에게 한글로 쓴 편지가 남아 있어요. 분과 바늘을 사서 보낸다는 다정한 편지예요.',
+          'Aún existe la carta en hangul que un soldado escribió a su esposa hacia 1490: le enviaba polvos de tocador y agujas.'],
       ],
+      last: false, // 12/29 사장님: 1편은 마지막 한마디 없이 끝남
     },
     storySS: {
       title: ['한글의 역사 2', 'Historia del hangul 2'],
@@ -151,7 +158,7 @@
     };
     const show = (i) => {
       if (over) return;
-      if (i > film.scenes.length) return finish();
+      if (i > film.scenes.length || (i === film.scenes.length && film.last === false)) return finish();
       clearTimeout(timer);
       clearTimeout(noteTimer);
       note.classList.remove('on');

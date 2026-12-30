@@ -32,6 +32,7 @@
     + '#hl-onb .who{position:absolute;left:6px;width:148px;height:172px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .who img{max-height:172px;max-width:148px;display:block;scale:-1 1}/* 12/24 사장님: 토순이가 오른쪽 말풍선을 마주 보게 */'
     + '#hl-onb .who img.pop{animation:hoP .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes hoP{0%{transform:scale(.7) translateY(12px);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}'
+    + '#hl-onb .who .ai2{will-change:transform}' /* 12/30: 동작 줄이기 폰에서 AI 둘레에 검은 네모가 생기던 것 */
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
     + '#hl-onb .who.me img{max-width:none;max-height:none;width:100%;height:100%;scale:none}#hl-onb .bub.me:before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:#FFFBF3;border:2px solid #8A766B;border-right:0;border-bottom:0;transform:rotate(45deg)}#hl-onb .bub.me.up:before{top:auto;bottom:-9px;transform:rotate(225deg)}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
@@ -52,7 +53,8 @@
     + '#hl-onb .bub.ai-bubble{background:linear-gradient(160deg,#F4ECFF 0,#E9F7FB 55%,#FFF4FA 100%);border-color:#A99BD6}#hl-onb .bub.ai-bubble .n{color:#8A5AAE}'
     + '#hl-onb .bub.ai-firefly{background:radial-gradient(90% 60% at 80% 0%,#3B3F78 0,rgba(59,63,120,0) 70%),linear-gradient(180deg,#262A52,#1E2240);border-color:#4B4380;color:#F3EEDC}#hl-onb .bub.ai-firefly .n{color:#E8C24A}#hl-onb .bub.ai-firefly .h,#hl-onb .bub.ai-firefly .pg b{color:#BDB6E6}#hl-onb .bub.ai-firefly .pg i{border-color:rgba(243,238,220,.45)}'
     + '#hl-onb .bub.ai-ink{background:radial-gradient(60% 45% at 100% 0%,rgba(46,39,36,.16) 0,rgba(46,39,36,.06) 45%,rgba(46,39,36,0) 70%),radial-gradient(40% 30% at 0% 100%,rgba(62,156,134,.12) 0,rgba(62,156,134,0) 70%),#FBF7EE;border-color:#5A524C}#hl-onb .bub.ai-ink .n{color:#2F7E6C}#hl-onb .bub.ai-ink:after{content:"";position:absolute;right:12px;top:12px;width:11px;height:11px;border-radius:2px;background:rgba(196,72,58,.65)}'
-    + '#hl-onb .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}';
+    + '#hl-onb .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
+    + '@media (orientation:portrait){#hl-onb{left:max(0px,calc(50% - 195px));right:max(0px,calc(50% - 195px))}}/* 12/30 고양이: 세운 태블릿(iPad Mini · Air)에서 토순이 · 건너뛰기가 가운데 폰 화면 밖 검은 곳에 나오던 것 → 안내 판을 390 틀 안으로. 폰(390 이하)은 그대로, 가로(카페)도 그대로 */';
   function aiSk() { try { var eq = JSON.parse(W.localStorage.getItem('yoolmi-equip') || '{}') || {}, ow = JSON.parse(W.localStorage.getItem('yoolmi-owned') || '[]') || []; var k = eq.ai; return (k && ow.indexOf(k) >= 0 ? k : 'ai_star').replace('ai_', ''); } catch (e) { return 'star'; } }
   function aiIcon() {
     /* 12/22 사장님: 고른 AI 모습 그대로 (홈 AI 아이콘을 그대로 복사) */
@@ -116,10 +118,14 @@
     function sitOn() { if (ov.querySelector('.sitcss')) return; var c = D.createElement('style'); c.className = 'sitcss'; c.textContent = '[data-tsn] .tsn-ai,[data-tsn] .gm-ail{visibility:hidden!important}'; ov.appendChild(c); }
     function sit(fly) {
       var t = rectOf(ov, seatEl()), ic = who.querySelector('.ai2>*') || who.firstElementChild; if (!t || !t.width || !ic) return false;
-      if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width }; }
+      if (!seat) { who.style.transform = 'none'; who.style.transformOrigin = '0 0'; var bb = 0, bo = who.querySelector('.ai2') || ic; try { bb = new DOMMatrix(getComputedStyle(bo).transform).m42 || 0; } catch (x) {} bo.style.animation = 'none'; var a = rectOf(ov, ic), w = rectOf(ov, who); if (!a || !a.width) return false; seat = { x: w.left, y: w.top, cx: a.cx - w.left, cy: a.cy - w.top, w: a.width, b: bb }; }
       var k = t.width / seat.w, dx = t.cx - seat.x - seat.cx * k, dy = t.cy - seat.y - seat.cy * k, to = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
+      if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        /* 12/29 사장님 "뚝뚝 끊김": 꺾인 두 토막 대신 둥근 길 하나로, 떠 있던 높이에서 그대로 출발. 어두운 바탕(무거운 그림자)은 다 앉은 뒤에 움직임 */
+        var fr = [], N = 30, cx = dx * .5 + (dx < 0 ? 1 : -1) * Math.min(46, Math.abs(dy) * .22), cy = Math.min(0, dy) * .55 - 24; for (var f = 0; f <= N; f++) { var u = f / N, e = u * u * u * (u * (u * 6 - 15) + 10), v = 1 - e, sc = 1 + (k - 1) * e; fr.push({ transform: 'translate3d(' + (2 * v * e * cx + e * e * dx).toFixed(2) + 'px,' + (v * v * seat.b + 2 * v * e * cy + e * e * dy).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')' }); }
+        who.style.willChange = 'transform'; who.animate(fr, { duration: 1050, easing: 'linear' });
+      }
       who.style.transform = to;
-      if (fly && who.animate && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) who.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (dx * .35 + 26) + 'px,' + (dy * .55) + 'px) scale(' + ((1 + k) / 2) + ')', offset: .55 }, { transform: to }], { duration: 900, easing: 'cubic-bezier(.45,0,.25,1)' });
       return t;
     }
     /* 2026-12-27 21:44 율미: 맵에서 토순이가 둘로 보이던 것. s.me = 화면 속 토순이. 안내 토순이가 그 자리로 폴짝 들어가고, 그 뒤로는 화면 속 토순이가 말함 */
@@ -173,8 +179,8 @@
       if (k >= ST.length) { fin(false); return; }
       if (KEY) try { ls().setItem(KEY, String(k)); } catch (e) {}
       var s = ST[k], stay = s.sit && lastC === 'ai', hop = s.me && i >= 0 && !ST[i].me && lastC && lastC !== 'ai' && meEl(s);
-      busy = true; bub.style.opacity = '0'; if (!stay && !hop) who.style.opacity = '0'; if (s.sit) sitOn();
-      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true); show(); setTimeout(function () { bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }, fly ? 820 : 0); }, s.wait || 0); };
+      if (s.land && !hop) try { s.land(); } catch (e) {} busy = true; bub.style.opacity = '0'; if (!stay && !hop) who.style.opacity = '0'; if (s.sit) sitOn();
+      var run = function () { if (s.wait > 1000) hole.style.opacity = '0'; /* 문이 열리고 층을 옮기는 동안은 화면을 가리지 않음 */ setTimeout(function () { hole.style.opacity = ''; i = k; var fly = stay && !seat && sit(true), on = function () { show(); bub.style.opacity = '1'; who.style.opacity = '1'; busy = false; }; if (fly) setTimeout(on, 1060); else on(); }, s.wait || 0); };
       if (hop) { meIn(s, run); return; }
       if (s.pre) { try { var r = s.pre(); if (r && r.then) { r.then(run, run); return; } } catch (e) {} }
       run();
@@ -187,7 +193,7 @@
       var land = home && !skipped && !el && lastC === 'ai' && !ST[i].sit && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (land) { if (sk) sk.style.display = 'none'; bub.style.opacity = '0'; hole.style.opacity = '0'; land = !!sit(true); }
       setTimeout(function () { var sc = ov.querySelector('.sitcss'); if (sc) sc.remove(); ov.style.opacity = '0';
-      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280); }, land ? 900 : 0);
+      setTimeout(function () { try { ov.remove(); } catch (e) {} if (el) { try { FWD = 1; el.click(); } catch (x) {} FWD = 0; } if (opt.onEnd) { try { opt.onEnd(!!skipped); } catch (e) {} } }, 280); }, land ? 1060 : 0);
     }
     var sk = ov.querySelector('.sk'); if (sk) sk.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fin(true); });
     var lock = Date.now() + 600;
@@ -235,7 +241,9 @@
     var tx = D.createElement('span'); tx.style.cssText = 'white-space:pre-line;transition:opacity .3s ease'; box.appendChild(tx);
     var say = function (k, e) { tx.style.opacity = '0'; setTimeout(function () { tx.textContent = KO ? k : e; tx.style.opacity = '1'; box.style.opacity = '1'; box.style.transform = 'none'; }, 220); };
     var sfx = function (n) { try { W.parent && W.parent.__hlSfx && W.parent.__hlSfx(n); } catch (e) {} };
-    var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; if (plant) { plant.style.transition = ''; plant.style.opacity = '1'; } }); at(ms + 850, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
+    var end = function (ms) { at(ms, function () { box.style.opacity = '0'; ov.style.backgroundColor = 'transparent'; 
+      /* 12/29 사장님 "식물이 겹쳐 보임": 장면의 그림과 홈의 그림이 함께 보이던 것 → 장면 그림을 홈 그림 자리로 살짝 맞춘 뒤 한 번에 바꿈 */
+      var q = plant && plant.getBoundingClientRect(); if (cur && q && q.width) { cur.style.transition = 'left .5s ease,top .5s ease,width .5s ease'; cur.style.left = (q.left - o.left) / z + 'px'; cur.style.top = (q.top - o.top) / z + 'px'; cur.style.width = q.width / z + 'px'; } }); at(ms + 950, function () { over = true; T.forEach(clearTimeout); try { ov.remove(); } catch (e) {} if (plant) { plant.style.opacity = ''; plant.style.transition = ''; plant.style.animation = ''; } if (done) done(); }); };
     var K = { S: S, L: L, Y: Y, vw: vw, vh: vh, cx: L + S / 2, gy: Y + S * .8, at: at, img: img, go: go, put: put, say: say, sfx: sfx, end: end, last: function (how) { put(plant && plant.src ? plant.src : 'seed2', how || 'hop'); }, wob: function () { if (cur) go(cur, [{ transform: 'none' }, { transform: 'rotate(-1.6deg)' }, { transform: 'rotate(1.6deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], 480); } };
     /* 2026-12-26: 전화를 받거나 인터넷이 끊긴 사이 이야기가 혼자 지나가던 것 → 돌아오면 이 장면을 처음부터 다시(12초) */
     /* (앱이 가려지면 setInterval은 쉬게 되어 있어 setTimeout으로 확인) */
@@ -251,7 +259,12 @@
     /* 그림이 다 온 뒤에 시작(늦으면 2.5초 뒤 그냥 시작) */
     var n = names.i.length; names.i.forEach(function (x) { var im = new Image(); im.onload = im.onerror = function () { if (--n <= 0) start(); }; im.src = 'media/pl-' + x + '.webp'; }); setTimeout(start, 2500);
   }
-  function lightSeed(plant, done) {
+  /* 심기 전에는 홈의 씨앗을 숨김(이야기보다 씨앗이 먼저 비치던 것) */
+  function seedHide() { var c = D.getElementById('hl-noseed'); if (get() === 'seed') { if (!c && D.head) { c = D.createElement('style'); c.id = 'hl-noseed'; c.textContent = 'img.plant-sway{opacity:0!important}'; D.head.appendChild(c); } } else if (c) c.remove(); }
+  try { seedHide(); setInterval(seedHide, 400); } catch (e) {}
+  /* 화면이 다 자리 잡을 때까지(들어오는 움직임이 끝날 때까지) 기다렸다가 심음 */
+  function lightSeed(plant, done) { var n = 0, p = ''; (function w() { var r = plant && plant.getBoundingClientRect(), s = r ? [r.left, r.top, r.width].map(Math.round).join() : ''; if (plant) plant.style.animation = 'none'; if (plant && n++ < 14 && (s !== p || n < 4)) { p = s; setTimeout(w, 130); return; } (W.__noLH && W.__noLH() ? function (p1, f) { levelGift('rain', p1, f); } : lightSeed1)(plant, function () { set('home'); seedHide(); if (done) done(); }); })(); }
+  function lightSeed1(plant, done) {
     var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
       var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
@@ -276,12 +289,13 @@
   function levelGift(kind, plant, done) {
     var t2;
     if (kind === 'rain') {
+      var nw = W.__noLH && W.__noLH(); /* 12/30: 새싹부터 시작하는 학생은 심은 꽃이 없음 */
       t2 = ['봄비를 마신 땅에서 새싹이 돋았어요.\n이제 이 숲을 함께 되살려요!', 'La tierra bebió la lluvia y salió un brote. ¡Revivamos juntos este bosque!'];
       plantStage(plant, 'rgba(52,70,104,.5)', { i: ['soil-s', 'cloud1', 'cloud2', 'drop', 'splash', 'spr1', 'spr2', 'spr3'], t: t2 }, function (k) {
         var S = k.S, cx = k.cx, w = S * .7, top = Math.max(128, k.Y - S * .28), land = k.Y + S * .84;
         k.at(150, function () { k.put('soil-s', 'rise'); });
-        k.at(450, function () { k.say('심어 준 꽃 덕분에 잿빛 들판이 되살아났어요.', 'Gracias a tu flor, el campo de ceniza volvió a la vida.'); });
-        k.at(3300, function () { k.say('그 소식을 듣고,\n비구름이 마른 숲으로 달려왔어요.', 'Una nube oyó la noticia y corrió al bosque seco.'); });
+        k.at(450, function () { nw ? k.say('불이 지나간 숲이 바싹 말랐어요.', 'El fuego dejó seco el bosque.') : k.say('심어 준 꽃 덕분에 잿빛 들판이 되살아났어요.', 'Gracias a tu flor, el campo de ceniza volvió a la vida.'); });
+        k.at(3300, function () { nw ? k.say('숲을 돕고 싶어서\n비구름이 달려왔어요.', 'Una nube quiso ayudar\ny vino corriendo.') : k.say('그 소식을 듣고,\n비구름이 마른 숲으로 달려왔어요.', 'Una nube oyó la noticia y corrió al bosque seco.'); });
         k.at(5600, function () { k.say('“나도 도울래!” 아껴 둔 봄비를 뿌려 줘요.', '«¡Yo también ayudo!» Y regala su lluvia de primavera.'); });
         var sm = k.img('cloud1', w * .5, cx + S * .2, top - w * .16, 'opacity:0;z-index:3;');
         k.go(sm, [{ opacity: 0, transform: 'translateX(' + k.vw * .5 + 'px) scaleX(-1)' }, { opacity: .95, transform: 'translateX(0) scaleX(-1)' }], 1900, { delay: 3500, easing: 'cubic-bezier(.2,.7,.3,1)' });
@@ -346,9 +360,17 @@
   function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var HA = W.parent.__hlAuth; if (HA && HA.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return true; /* 12/29: 회원이 아니면 안내 화면 위에 아무 안내도 안 띄움 */ } catch (e) {} try { if (D.getElementById('hl-grow') || D.getElementById('hl-trek') || (W.HLFarm && W.HLFarm.on)) return true; /* 12/28: 텃밭에서 문제를 푸는데 '챕터 1 밭 수확 완료' 안내가 문제를 덮던 것 */ /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
   function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story|ch|pc|write|home', vil: 'vil', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
+  /* 12/29 사장님 첫 안내: 씨앗(seed) → 홈 AI(home: 오늘의 미션 · 물 주기) → 맵(map) → 단어 캠프(words) → 마을(town) → 홈 마무리(end) → done.
+     건너뛰기 없음. 앱을 껐다 켜거나 다른 화면으로 가도 지금 단계의 화면으로 데려가 이어서 함 */
+  var PAGE = { seed: 'Main.dc.html', home: 'Main.dc.html', map: 'Mapa.dc.html', words: 'Quiz.dc.html#words', town: 'Quiz.dc.html', end: 'Main.dc.html' }, RT = 0;
+  function here() { var n = location.pathname.split('/').pop(); return n + (n === 'Quiz.dc.html' && location.hash === '#words' ? '#words' : ''); }
+  function route() { try { var p = PAGE[get()], P = W.parent; if (!p || P === W || !P.__hlGo || p === here() || D.hidden || hiddenFrame() || Date.now() - RT < 2500 || W.frameElement.id !== 'hl-f') return; var A = P.__hlAuth; if (A && A.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return; var q = P.document, sp = q.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || q.getElementById('hl-story') || q.getElementById('hl-aipick') || q.getElementById('hl-off')) return; if (D.getElementById('hl-onb') || D.getElementById('hl-seed') || D.getElementById('hl-film')) return; RT = Date.now(); P.__hlGo(p); } catch (e) {} }
+  setInterval(route, 700);
+  function next(st) { set(st); RT = 0; setTimeout(route, 60); }
+  function touring() { return !!PAGE[get()]; }
   /* 자라면서 열리는 것: 새 온보딩을 마친 사람에게만, 하나씩 한 번 */
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
   function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; (function (t) { coach(typeof t.steps === 'function' ? t.steps() : t.steps, { noSkip: !t.skip, onEnd: function (sk) { mark(t.id); /* 12/28: 시작할 때 적어서, 말하는 도중 앱을 끄면 다시는 안 나오던 것 → 다 들은 뒤에 적음 */ if (t.end) t.end(sk); } }); })(it); return true; } return false; }
-  W.HLOnb = { pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
+  W.HLOnb = { next: next, touring: touring, pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
 })();

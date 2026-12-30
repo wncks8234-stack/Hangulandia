@@ -37,7 +37,7 @@
      아이폰은 홈 화면 앱의 저장소가 따로라 로그인은 설치한 앱 안에서. '설치 없이 쓰기'는 작은 링크로 남김(7일 동안 다시 안 띄움). */
   var gls = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } };
   {
-    window.__hlGate = true;
+    window.__hlInstallGate = true; /* 2026-12-29 토순이: __hlGate(미리 받기 함수)를 덮어써서 "is not a function" 오류가 났어요 */
     var gua = navigator.userAgent || '';
     var gIOS = /iPhone|iPad|iPod/i.test(gua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var gIPad = /iPad/i.test(gua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -61,6 +61,7 @@
       already: '이미 설치했다면 홈 화면에서 토순이 아이콘을 찾아 열어요.',
       sam1: '아래쪽 ≡ 메뉴를 눌러요', sam2: '‘페이지 추가’ → ‘홈 화면’을 눌러요',
       toChrome: '크롬으로 열기', toChromeSub: '이 브라우저에서는 설치가 안 돼요. 크롬으로 열면 버튼 한 번으로 설치할 수 있어요.',
+      noChrome: '크롬이 없나요? 먼저 크롬을 받아 주세요',
       toSafari: '사파리로 열기', inSub: '이 앱 안에서는 설치가 안 돼요. 브라우저로 열어 주세요.',
       igT: '오른쪽 위 ··· 를 누르고 ‘외부 브라우저에서 열기’를 눌러요', igA: '오른쪽 위 ⋮ 를 누르고 ‘다른 브라우저로 열기’를 눌러요',
       ios1: '아래쪽 공유 버튼을 눌러요', ios1p: '오른쪽 위 공유 버튼을 눌러요', ios1c: '주소창 오른쪽의 공유 버튼을 눌러요', ios1n: '(안 보이면 ⋯ 를 누르고 ‘공유’)',
@@ -79,6 +80,7 @@
       already: 'Si ya la instalaste, búscala en tu pantalla de inicio con el ícono de Tosuni.',
       sam1: 'Toca el menú ≡ abajo', sam2: 'Toca “Agregar página” → “Pantalla de inicio”',
       toChrome: 'Abrir en Chrome', toChromeSub: 'En este navegador no se puede instalar. En Chrome se instala con un solo botón.',
+      noChrome: '¿No tienes Chrome? Descárgalo primero',
       toSafari: 'Abrir en Safari', inSub: 'Dentro de esta app no se puede instalar. Ábrela en el navegador.',
       igT: 'Toca ··· arriba a la derecha y elige “Abrir en el navegador”', igA: 'Toca ⋮ arriba a la derecha y elige “Abrir en otro navegador”',
       ios1: 'Toca el botón Compartir abajo', ios1p: 'Toca el botón Compartir arriba a la derecha', ios1c: 'Toca el botón Compartir junto a la dirección', ios1n: '(si no lo ves, toca ⋯ y luego Compartir)',
@@ -111,12 +113,14 @@
       '#hl-gate li .hg-n{flex:none;width:26px;height:26px;border-radius:50%;background:#FBE7A6;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}#hl-gate li small{display:block;font-size:12px;color:#8A7B70}#hl-gate .hg-gi{width:22px;height:22px;flex:none}' +
       '#hl-gate .hg-st{font-size:13px;font-weight:700;color:#6B5D52;margin:16px 0 4px}#hl-gate .hg-note{font-size:13px;line-height:1.55;background:#E3EFD9;border-radius:12px;padding:10px 12px;margin:8px 0}' +
       '#hl-gate .hg-sm{font-size:13px;line-height:1.55;color:#6B5D52;margin:6px 0;text-align:center}#hl-gate .hg-ok{text-align:center;margin:8px 0 6px}#hl-gate .hg-gok{width:56px;height:56px}#hl-gate .hg-ok b{display:block;font-size:20px;margin-top:6px}' +
-      '#hl-gate .hg-sp{flex:1}#hl-gate.ios .hg-w{padding-bottom:calc(56px + env(safe-area-inset-bottom))}#hl-gate .hg-skip{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#82601C;font-weight:700;min-height:44px;cursor:pointer}' +
+      '#hl-gate .hg-sp{flex:1}#hl-gate.ios .hg-w{padding-bottom:calc(56px + env(safe-area-inset-bottom))}#hl-gate .hg-skip{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#82601C;font-weight:700;min-height:44px;cursor:pointer}#hl-gate .hg-nc{margin:2px auto 6px;min-height:0;padding:13px 8px;text-align:center;text-decoration:underline;text-underline-offset:4px}' +
       '#hl-gate .hg-ar{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:18px solid #F4D36B;animation:hlb 1s ease-in-out infinite}' +
       '#hl-gate .hg-ar.top{bottom:auto;top:calc(4px + env(safe-area-inset-top));left:auto;right:18px;transform:none;border-top:0;border-bottom:18px solid #F4D36B}' +
       '@keyframes hlb{50%{margin-bottom:8px}}#hl-gate .hg-ar.top{animation:hlt 1s ease-in-out infinite}@keyframes hlt{50%{margin-top:8px}}';
     var li = function(n, ic, t, s){ return '<li><span class="hg-n">' + n + '</span>' + (ic || '') + '<span>' + t + (s ? '<small>' + s + '</small>' : '') + '</span></li>'; };
     var copyBtn = function(){ return '<button type="button" class="hg-pill hg-pill2" data-g="copy">' + G.copy + '</button><p class="hg-sm" data-g="cmsg" hidden>' + G.copied + '</p>'; };
+    /* 2026-12-30 12:05 사장님: 크롬이 없는 폰은 '크롬으로 열기'를 눌러도 같은 화면으로 돌아와 막혔어요 → 플레이 스토어의 크롬으로 */
+    var noChrome = function(){ return '<a class="hg-skip hg-nc" href="https://play.google.com/store/apps/details?id=com.android.chrome">' + G.noChrome + '</a>'; };
     function body(){
       if (gState === 'back' && (gAnd || gIOS)) return '';
       if (gState === 'ok') return '<div class="hg-ok">' + CHECK + '<b>' + G.ok + '</b></div><p class="hg-sm">' + G.okSub + '</p>';
@@ -124,10 +128,10 @@
       /* 안드로이드 */
       if (gAnd) {
         if (gKakao) return '<a class="hg-pill" href="' + kakaoOut + '">' + G.toChrome + '</a><p class="hg-sm">' + G.inSub + '</p><p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' + copyBtn();
-        if (gInApp || (!gChromeA && !gSam)) return '<a class="hg-pill" href="' + intentChrome + '">' + G.toChrome + '</a><p class="hg-sm">' + (gInApp ? G.inSub : G.toChromeSub) + '</p>' + (gInApp ? '<p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' : '') + copyBtn();
+        if (gInApp || (!gChromeA && !gSam)) return '<a class="hg-pill" href="' + intentChrome + '">' + G.toChrome + '</a><p class="hg-sm">' + (gInApp ? G.inSub : G.toChromeSub) + '</p>' + noChrome() + (gInApp ? '<p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' : '') + copyBtn();
         var top = gDeferred ? '<button type="button" class="hg-pill" data-g="go">' + (gState === 'again' ? G.again : G.install) + '</button>'
           : '<button type="button" class="hg-pill" disabled>' + G.waiting + '</button>';
-        var man = gState === 'manual' || gState === 'again' ? '<p class="hg-st">' + G.manualT + '</p><ol>' + (gSam ? li(1, '', G.sam1) + li(2, PLUS, G.sam2) : li(1, DOTS, G.and1) + li(2, PLUS, G.and2) + li(3, '', G.and3)) + '</ol><p class="hg-sm">' + G.already + '</p>' + (gSam ? '<a class="hg-pill hg-pill2" href="' + intentChrome + '">' + G.toChrome + '</a>' : '') : '';
+        var man = gState === 'manual' || gState === 'again' ? '<p class="hg-st">' + G.manualT + '</p><ol>' + (gSam ? li(1, '', G.sam1) + li(2, PLUS, G.sam2) : li(1, DOTS, G.and1) + li(2, PLUS, G.and2) + li(3, '', G.and3)) + '</ol><p class="hg-sm">' + G.already + '</p>' + (gSam ? '<a class="hg-pill hg-pill2" href="' + intentChrome + '">' + G.toChrome + '</a>' + noChrome() : '') : '';
         if (gState === 'manual' && !gDeferred) top = '';
         return top + man + '<p class="hg-sm">' + G.wifi + '</p>';
       }

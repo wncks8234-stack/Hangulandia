@@ -93,7 +93,7 @@
       if (!i) { what('LH'); return; }
       const w = (c) => { const n = LV.slice(LV.indexOf(c), i + 1).reduce((a, x) => a + CH[x], 0), ch = ko ? '챕터 ' + n + '개' : n + ' capítulos';
         return '<button type="button" class="way" data-c="' + c + '">' + (ko ? NM[c][0] + '부터' : 'Desde ' + NM[c][1]) + '<small>' + (c === 'LH' ? (ko ? '글자와 소리부터 차근차근' : 'Letras y sonidos, paso a paso') : c === me ? (ko ? NM[c][0] + '만 한 번 더' : 'Solo ' + NM[c][1] + ', una vez más') : (ko ? '새싹과 꽃잎을 다시' : 'Brote y Pétalo otra vez')) + ' · ' + ch + '</small></button>'; };
-      const b = S.page('<div class="pap wide"><h2>' + (ko ? '어디서부터 다시 심을까요?' : '¿Desde dónde volvemos a plantar?') + '</h2>' + (days < 0 ? '' : '<div class="sub">' + (ko ? '이용 기간이 ' + days + '일 남았어요.' + (days < 60 ? '\n' + NM[me][0] + '부터 하면 알맞아요.' : '') : 'Te queda' + (days > 1 ? 'n ' + days + ' días' : ' 1 día') + ' de acceso.' + (days < 60 ? '\nMejor desde ' + NM[me][1] + '.' : '')) + '</div>') + '<div class="ways">' + LV.slice(0, i + 1).map(w).join('') + '</div></div>');
+      const b = S.page('<div class="pap wide"><h2>' + (ko ? '어디서부터 다시 심을까요?' : '¿Desde dónde volvemos a plantar?') + '</h2>' + (days < 0 ? '' : '<div class="sub">' + (ko ? '이용 기간이 ' + days + '일 남았어요.' + (days < 60 ? '\n' + NM[me][0] + '부터 하면 알맞아요.' : '') : 'Te queda' + (days > 1 ? 'n ' + days + ' días' : ' 1 día') + ' de acceso.' + (days < 60 ? '\nMejor desde ' + NM[me][1] + '.' : '')) + '</div>') + '<div class="ways">' + LV.slice(W.__noLH && W.__noLH() ? 1 : 0, i + 1).map(w).join('') + '</div></div>');
       b.querySelectorAll('.way').forEach((x) => { x.onclick = () => what(x.dataset.c); });
     };
 
