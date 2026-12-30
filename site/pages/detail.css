@@ -2031,3 +2031,4 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pk-why li img{width:104px;height:84px;object-fit:contain;object-position:left bottom;margin-bottom:14px}
 @media (max-width:760px){.pk-why li{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:18px;align-content:center}.pk-why li img{grid-row:1/4;width:76px;height:72px;object-position:center;align-self:center;margin:0}.pk-why li span{margin-top:4px}.pk-why li b{margin-top:3px}}
 .lv1 span{display:flex;justify-content:center;gap:12px;margin-bottom:10px}.lv1 span img{width:34px;height:34px;object-fit:contain}
+.pk-i .pk-pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.pk-pr .pr-b{grid-column:1/-1;justify-self:start;padding:3px 12px;border-radius:999px;background:#F4D36B;font-size:15px;color:#3F3129}.lv1 em{font-style:normal;font-size:15px;color:#82705F;margin-left:4px;white-space:nowrap}
