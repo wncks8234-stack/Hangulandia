@@ -2038,9 +2038,9 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pr-s{appearance:none;-webkit-appearance:none;border:0;border-bottom:1.5px solid #B9A88F;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E4A3A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center/11px;padding:8px 22px 7px 2px;min-height:44px;font:inherit;font-size:16px;color:#3F3129;cursor:pointer}.pr-s:focus-visible{outline:2px solid #82601C;outline-offset:3px}
 /* 01 끝: 흩어진 획이 모여 '한글' (틀 없이) */
 .aft{width:100%;max-width:980px;margin:clamp(4px,1vw,12px) auto 0;text-align:center}.aft h3{margin:0;font:700 17px/1.5 'Noto Sans KR',sans-serif;color:#82501C}
-.han svg{display:block;width:100%;max-width:760px;height:auto;margin:clamp(14px,2vw,24px) auto 0;overflow:visible}.han path{fill:none;stroke:#3F3129;stroke-width:133;stroke-linecap:round;stroke-linejoin:round}
+#h-class .han svg[role="img"][aria-label]{display:block;width:100%!important;max-width:760px;height:auto;margin:clamp(14px,2vw,24px) auto 0;overflow:visible}.han path{fill:none;stroke:#3F3129;stroke-width:133;stroke-linecap:round;stroke-linejoin:round}
 .han .cp{position:relative;height:1.6em;margin:clamp(10px,1.4vw,18px) 0 0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-size:clamp(23px,2.4vw,28px);line-height:1.6;color:#3F3129}.han .cp span{position:absolute;left:0;right:0;transition:opacity .45s}.han .cp span:first-child{opacity:0}
-@media (max-width:760px){.han svg{max-width:none;width:128%;margin:34px -14% 0}.han .cp{margin-top:22px}}
+@media (max-width:760px){#h-class .han svg[role="img"][aria-label]{max-width:none;width:100%!important;margin:22px 0 0}.han .cp{margin-top:22px}}
 /* 02 정리: 한 문장 → 사진과 가격 → 받는 것 한 줄씩 → 다음 레벨 */
 .vs1{margin:0;font-family:'Yoolmi Hand','Fredoka','Noto Sans KR',sans-serif;font-size:clamp(25px,2.8vw,34px);line-height:1.4;text-align:center;color:#3F3129;word-break:keep-all;text-wrap:balance}.vs1 mark{color:inherit;background:linear-gradient(transparent 62%,rgba(244,211,107,.85) 62%)}
 .pk-i .pk-pr{margin:0}.pk-i .pk-pr>strong{font-size:clamp(52px,5.4vw,68px)}.pk-i .pk-pr>span:last-child{font-size:15px;line-height:1.6}.pk-i .pk-pr>span:last-child b{font-size:17px}
