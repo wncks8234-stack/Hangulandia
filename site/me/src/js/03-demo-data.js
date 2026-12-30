@@ -15,7 +15,7 @@ function demoRpc(n,b){
   if(n==='extend_my_access'){DEXT=1;return Promise.resolve({ok:true,days:b&&b.p_level==='LH'?3:5});}
   if(n==='my_payments'){if(none)return Promise.resolve({buys:[],gifts:[]});var d7=new Date(Date.now()-7*86400000);d7.setHours(14,32,0,0);var d40=new Date(Date.now()-40*86400000);d40.setHours(21,5,0,0);
     return Promise.resolve({buys:[{kind:'buy',level:DLV,at:d7.toISOString(),starts_at:d7.toISOString(),ends_at:new Date(Date.now()+(DLEFT+(DEXT?3:0))*86400000).toISOString(),amount:9,currency:'USD',status:'active',source:'paddle',refund_until:new Date(d7.getTime()+14*86400000).toISOString(),card:'Visa ···4242',extended_at:DEXT?new Date().toISOString():null,ext_days:DEXT?3:null}],
-      gifts:[{kind:'gave_gift',level:'LH',at:d40.toISOString(),days:50,amount:9,currency:'USD',status:'granted',to:'ana@gmail.com',refund_until:new Date(d40.getTime()+14*86400000).toISOString(),card:'PayPal'}]});}
+      gifts:!GIFTON?[]:[{kind:'gave_gift',level:'LH',at:d40.toISOString(),days:50,amount:9,currency:'USD',status:'granted',to:'ana@gmail.com',refund_until:new Date(d40.getTime()+14*86400000).toISOString(),card:'PayPal'}]});}
   if(n==='web_onb'){DEMO_ONB=DEMO_ONB||(/[?&]onb=1/.test(location.search)?{ready:false,seen:false,icon:false,gift:/[?&]gift=1/.test(location.search)}:{ready:true,seen:true,icon:!/[?&]inb=1/.test(location.search),gift:false});if(b&&b.p_mark)DEMO_ONB[b.p_mark]=true;return Promise.resolve(JSON.parse(JSON.stringify(DEMO_ONB)));}
   if(n==='my_space'){
     var end=new Date(Date.now()+(DLEFT+(DEXT?3:0))*86400000).toISOString(),st=new Date(Date.now()-7*86400000).toISOString(); /* 데모: 이용 7일째 */

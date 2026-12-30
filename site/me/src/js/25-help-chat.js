@@ -58,7 +58,7 @@ var CHQ=[
 
 /* 2026-12-29 사장님: 무료 회원에게는 가격 · 레벨 · 체험 이야기만, 레벨 회원에게는 쓰는 이야기만 */
 var CHPAID=['two','end','exam','fail','seed','addhome','lostic','bug','lost','device','carrot','rain','notes','cert','twice','receipt'],CHFREE=['tryf','gets','lock','level','retest'];
-function chList(){var p=isPaid(),had=(S.purchases||[]).length>0;return CHQ.filter(function(q){return p?CHFREE.indexOf(q[0])<0||(q[0]==='lock'&&!S.admin):CHPAID.indexOf(q[0])<0||(had&&['twice','receipt'].indexOf(q[0])>=0);});}
+function chList(){var p=isPaid(),had=(S.purchases||[]).length>0;return CHQ.filter(function(q){if(!GIFTON&&(q[0]==='gift'||q[0]==='giftin')||LVOFF.SS&&(q[0]==='two'||q[0]==='seed'))return false;return p?CHFREE.indexOf(q[0])<0||(q[0]==='lock'&&!S.admin):CHPAID.indexOf(q[0])<0||(had&&['twice','receipt'].indexOf(q[0])>=0);});}
 var CHG={ko:['결제','레벨','앱 · 오류','강의 · 계정'],es:['Pagos','Nivel','App y errores','Clases y cuenta']};
 function chAns(k){
   /* 2026-12-24 율미: 답은 짧게, 핵심만. 한두 문장 + 그림 카드 */
@@ -79,7 +79,7 @@ function chAns(k){
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
    parent:['네! 만 14~17세는 보호자가 결제해도 돼요. 결제할 때 로그인은 꼭 학생 계정으로 해 주세요.','¡Sí! Si tienes de 14 a 17 años, tu madre, padre o tutor puede pagar. Al pagar, entra siempre con la cuenta del estudiante.'],
-   share:['계정은 한 사람에 하나예요. 같이 쓰면 진도와 시험 기록이 섞여요. 가족에게는 씨앗을 선물할 수 있어요.','Cada cuenta es para una sola persona: si la comparten, se mezclan el avance y los exámenes. A tu familia puedes regalarle Semilla.'],
+   share:['계정은 한 사람에 하나예요. 같이 쓰면 진도와 시험 기록이 섞여요.'+(GIFTON?' 가족에게는 씨앗을 선물할 수 있어요.':''),'Cada cuenta es para una sola persona: si la comparten, se mezclan el avance y los exámenes.'+(GIFTON?' A tu familia puedes regalarle Semilla.':'')],
    level:S.test?['지난 테스트 결과는 ‘'+esc(lvName(S.test.level))+'’이에요.','Tu último test dio “'+esc(lvName(S.test.level))+'”.']
      :['처음이라면 씨앗부터 추천해요. 한글을 잘 읽으면 레벨 테스트를 봐요.','Si es tu primera vez, empieza por Semilla. Si ya lees hangul, haz el test de nivel.'],
    lock:LVOFF.SS||LVOFF.GE?[(LVOFF.SS?'새싹과 꽃잎은 아직 준비하고 있어요. 곧 열려요. 열리면 ':'꽃잎은 아직 준비하고 있어요. 곧 열려요. ')+'새싹은 씨앗 시험이나 레벨 테스트에, 꽃잎은 새싹 시험에 합격하면 살 수 있어요.',(LVOFF.SS?'Todavía estamos preparando Brote y Pétalo. Abrimos muy pronto. Cuando abran, ':'Todavía estamos preparando Pétalo. Abrimos muy pronto. ')+'Brote se compra al aprobar el examen de Semilla o el test de nivel, y Pétalo, al aprobar el de Brote.']:['새싹은 씨앗 시험이나 레벨 테스트에, 꽃잎은 새싹 시험에 합격하면 열려요.','Brote se abre al aprobar el examen de Semilla o el test de nivel; Pétalo, al aprobar el de Brote.'],
@@ -117,7 +117,7 @@ function chLinks(k){
   return {tryf:'<a class="lk" href="#/home">'+L('무료로 해 보기','Probar gratis')+' →</a>',gets:shop,pay:'<a class="lk" href="#/lessons">'+L('강의 보러 가기','Ir a mis clases')+' →</a>',
     card:shop,price:shop,twice:bill+pad,nocard:shop,
     refund:'<button class="lk" data-act="bill">'+L('신청할 수 있는 날짜','Hasta cuándo puedo pedirlo')+' →</button>'+pad,
-    receipt:pad,parent:shop,share:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',end:bill,gift:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',
+    receipt:pad,parent:shop,share:!GIFTON?'':'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',end:bill,gift:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',
     giftin:'<button class="lk" data-act="logout">'+t('logout')+'</button>',
     level:'<a class="lk" href="#/test" data-tr="1">'+L('레벨 테스트 보기','Hacer el test')+' →</a>',
     retest:'<a class="lk" href="#/test" data-tr="1">'+L('레벨 테스트 보기','Hacer el test')+' →</a>',
@@ -181,7 +181,7 @@ function chVis(k){
   case 'gift':return vSteps([[CI.level,L('선물은 씨앗','Se regala Semilla')],[GLOGO,L('받는 분 구글 메일 넣기','Escribe su correo de Google')],[CI.gift,L('그 메일로 로그인하면 열림','Se abre al entrar con ese correo')]]);
   case 'giftin':return vAcct()+vSteps([[CI.gift,L('선물 메일 확인 (보낸 분에게 물어봐요)','Pregunta a quien te regaló qué correo escribió')],[CI.refund,L('다르면 로그아웃 → 그 메일로 로그인','Si es otro, cierra sesión y entra con ese')]]);
   case 'parent':return vSteps([[GLOGO,L('학생 구글 계정으로 로그인','Entra con la cuenta del estudiante')],[CI.pay,L('결제 창에서 보호자 카드 · PayPal','En la ventana de pago, tarjeta o PayPal del adulto')],[CI.ok,L('학생 계정에 바로 열림','Se abre en la cuenta del estudiante')]])+'<p class="bsm">'+L('만 14세 미만은 아직 수업을 신청할 수 없어요.','Por ahora no aceptamos menores de 14 años.')+'</p>';
-  case 'share':return vSteps([[GLOGO,L('한 사람 = 구글 계정 하나','Una persona = una cuenta de Google')],[CI.lost,L('같이 쓰면 진도 · 시험 기록이 섞여요','Si la comparten, se mezcla el avance')],[CI.gift,L('가족에게는 씨앗 선물','A tu familia, regálale Semilla')]]);
+  case 'share':return vSteps([[GLOGO,L('한 사람 = 구글 계정 하나','Una persona = una cuenta de Google')],[CI.lost,L('같이 쓰면 진도 · 시험 기록이 섞여요','Si la comparten, se mezcla el avance')]].concat(GIFTON?[[CI.gift,L('가족에게는 씨앗 선물','A tu familia, regálale Semilla')]]:[]));
   case 'level':return S.test?'<div class="vcard vlv">'+lvIcon(S.test.level,'vli')+'<div><small>'+L('지난 레벨 테스트','Tu último test')+'</small><b>'+esc(lvName(S.test.level))+'</b><small>'+TSEC[lang][0]+' '+S.test.h+'/6 · '+TSEC[lang][1]+' '+S.test.l+'/7 · '+TSEC[lang][2]+' '+S.test.g+'/12</small></div></div>'
      :'<div class="vcard">'+['LH','SS','GE'].map(function(l){return lvIcon(l,'vli');}).join('')+'<div><b>'+L('25문제 · 약 10분','25 preguntas · unos 10 min')+'</b><small>'+L('한글 → 생활 표현 → 문법','Hangul → Expresiones → Gramática')+'</small></div></div>';
   case 'lock':return vTrio([['LH',L('누구나','Para todos')],['SS',L('씨앗 시험 합격','Aprobar Semilla')],['GE',L('새싹 시험 합격','Aprobar Brote')]].map(function(x){var ok=canBuy(x[0]);return [lvIcon(x[0],'vimg'+(ok?'':' off')),esc(lvName(x[0])),(LVOFF[x[0]]?L('곧 열려요','Muy pronto'):ok?'<em class="vok">'+L('열림','Abierto')+'</em>':x[1])];}));

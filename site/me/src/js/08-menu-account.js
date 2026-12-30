@@ -145,7 +145,7 @@ function bmBody(){
   var now=m.length?m.map(function(p){var st=bmStat(p);
       return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Ver detalles')+' →</span></div></button>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
-  return (m.length?'':bmShelf())+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(ko?'다시 결제 · 선물':'Volver a pagar · Regalar')+' →</a></p>'+now+
+  return (m.length?'':bmShelf())+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(GIFTON?(ko?'다시 결제 · 선물':'Volver a pagar · Regalar'):(ko?'다시 결제':'Volver a pagar'))+' →</a></p>'+now+
     bmNext()+
     '<button class="bmall" data-act="bmlv" data-lv="all"><span>'+CI.pay+(ko?'전체 결제 내역':'Todos los pagos')+'</span><i>→</i></button>'+
     '<p class="bmout"><button class="lk" data-act="del">'+(ko?'계정 탈퇴':'Borrar cuenta')+'</button></p>';

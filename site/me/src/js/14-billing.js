@@ -22,7 +22,7 @@ function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){ret
     var sm=o?lc('이용 중이에요','Lo tienes activo'):ed&&ok&&!lf?lc('끝났어요','Terminó'):k?esc(k.t)+(k.a?' · '+k.a:''):lf?lc('남은 날과 더해 '+(lf+dd)+'일','En total '+(lf+dd)+' días'):t('what'+l);
     return '<div class="pb-row'+(ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+'</b><span><span data-amt="'+l+'">'+priceHtml(l)+'</span> · '+lc(dd+'일',dd+' días')+'</span><small>'+sm+'</small></div>'+side+(ok?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+(!PACKON?'':'<div class="pb-row"><span class="pb-ri3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span><div class="pb-rt"><b>'+lc('세 레벨 한꺼번에','Los tres niveles')+'</b><span><span data-amt="ALL">'+priceHtml('ALL')+'</span> · '+lc('250일','250 días')+'</span><small>'+(la?lc('남은 날과 더해 '+(la+250)+'일','En total '+(la+250)+' días'):'')+'</small></div>'+(payOpen('ALL')?'<button class="pgbuy" data-buy="ALL">'+lc('결제하기','Pagar')+'</button>':'')+'<p class="buymsg" id="buy-ALL" role="status" hidden></p></div>')+'</div>'+(payOpen('LH')?termsLine():payClosed());}
 function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
-  var tb=[['pay',lc('결제 내역','Pagos')],['lv',lc('레벨 결제','Niveles')],['gift',lc('선물하기','Regalar')]];
+  var tb=[['pay',lc('결제 내역','Pagos')],['lv',lc('레벨 결제','Niveles')]].concat(GIFTON?[['gift',lc('선물하기','Regalar')]]:[]);
   if(!tb.some(function(x){return x[0]===PG.tab;}))PG.tab='pay';
   var h='<h1 class="hi hand">'+t('billing')+'</h1>'+pgPasses(m)+
     '<div class="pgtabs" role="tablist">'+tb.map(function(x){return '<button role="tab" data-act="pgt" data-t="'+x[0]+'" aria-selected="'+(PG.tab===x[0])+'">'+x[1]+'</button>';}).join('')+'</div><div class="pgbody">';
@@ -85,7 +85,7 @@ function lvIntro(){var row=function(l){return '<li><button data-act="bpgo" data-
     '<div class="li-q"><h2 class="li3q hand">'+lc('한글, 읽을 수 있어요?','¿Ya lees hangul?')+'</h2><div class="li3b"><button class="pill" data-act="bpgo" data-l="LH">'+lc('처음이에요','No, empiezo de cero')+'</button><a class="pill ghost" href="#/test" data-tr="1">'+lc('읽을 수 있어요','Sí, ya leo')+'</a></div>'+
     '<p class="li3a"><a class="lk" href="#/lesson/LH-1">'+lc('첫 강의 7분 무료로 보기','Ver 7 min de la clase 1 gratis')+'</a></p></div></div>';}
 function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('결제 도움말','Ayuda con el pago')+'</summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p>'+legal()+'</details>'+
-  (gift?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+'</div>';}
+  (gift&&GIFTON?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+'</div>';}
 function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded();
   return shell('billing','<h1 class="hi hand lvh1">'+lc('어디서 시작할까요?','¿Por dónde empiezas?')+'</h1>'+(le?'<p class="li3n"><b>'+esc(endedT(le))+'</b>'+endedP()+'</p>':'')+lvPanel(lvRec())+(le?'<p class="lp-n"><button class="lk" data-act="billh">'+lc('결제 내역','Mis pagos')+'</button></p>':'')+lvFoot(1));}
 function vBilling(){

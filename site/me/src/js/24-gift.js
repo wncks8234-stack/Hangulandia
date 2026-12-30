@@ -16,7 +16,7 @@ function giftMsg(g){
   return lang==='ko'?'선물로 Coreana Yoolmi '+lvName(g.lv)+'을(를) 보냈어요! coreanayoolmi.com/me 에서 '+g.to+' 구글 계정으로 로그인하면 바로 열려요.'
     :'¡Te regalé '+lvName(g.lv)+' de Coreana Yoolmi! Entra en coreanayoolmi.com/me con tu cuenta de Google '+g.to+' y ya estará abierto.';
 }
-function giftBuy(to){
+function giftBuy(to){if(!GIFTON)return;
   var l='LH';GF.lv=l;to=String(to||'').trim().toLowerCase();GF.to=to;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){buyMsg('gift',esc(t('giftBad')));return;}
   if(S.email&&to===S.email.toLowerCase()){buyMsg('gift',esc(t('giftSelf')));return;}
