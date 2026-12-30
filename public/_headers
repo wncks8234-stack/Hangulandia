@@ -18,6 +18,10 @@
   Content-Type: image/webp
   Cache-Control: public, max-age=31536000, immutable
 
+/_blob/74a26e3cf6ca62be60b4478188688448
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/8e150f0461a7f077d1d8513d6d69c049
   Content-Type: image/png
   Cache-Control: public, max-age=31536000, immutable
@@ -30,11 +34,7 @@
   Content-Type: image/webp
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/74a26e3cf6ca62be60b4478188688448
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
-/_me/yh-261f063f58.woff
+/_me/yh-7984c5ba52.woff
   Content-Type: font/woff
   Cache-Control: public, max-age=31536000, immutable
 
