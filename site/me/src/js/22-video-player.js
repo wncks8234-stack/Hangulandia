@@ -21,7 +21,7 @@ function hookProgress(f,L){
     var pl=new window.playerjs.Player(f),dur=L.duration||0;
     pl.on('ready',function(){if(!f.isConnected)return;curPl=pl;crPart();
       if(SEG&&SEG.id===L.id){try{pl.setCurrentTime(SEG.at);pl.play();}catch(e){}}else if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
-      pl.getDuration&&pl.getDuration(function(d){dur=d;});
+      pl.getDuration&&pl.getDuration(function(d){dur=Math.floor(+d||0)||dur;});
       pl.on('timeupdate',function(d){if(!f.isConnected)return;var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);if(fsOn()){crTick(+d.seconds||0);crFullTick(L,+d.seconds||0);}raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
       pl.on('play',function(){document.body.classList.add('vplay');raiVid('play',L);});
       pl.on('pause',function(){if(!f.isConnected)return;document.body.classList.remove('vplay');raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);});});
@@ -31,6 +31,7 @@ function hookProgress(f,L){
   if(window.playerjs)go();else{var s=document.createElement('script');s.src=pjsSrc(f.src);s.onload=go;document.head.appendChild(s);}
 }
 function push(L,s,d){
+  s=Math.floor(+s||0);d=Math.floor(+d||0);/* 서버는 정수만 받아요(영상 길이 2071.067처럼 소수면 22P02 오류) */
   if(s===lastSaved)return;saveT=Date.now();lastSaved=s;
   L.seconds=s;if(d)L.duration=d;if(d&&s>=d*0.9)L.done=true;L.seen_at=new Date().toISOString();
   rpc('web_save_progress_v2',{p_lesson:L.id,p_seconds:s,p_duration:d||null}).catch(function(){lastSaved=-1;/* 옛 저장 함수로 넘기지 않음(본 시간 확인이 없었음). 다음 저장 때 다시 보내요 */});
