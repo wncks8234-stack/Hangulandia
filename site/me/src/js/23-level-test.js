@@ -51,7 +51,7 @@ function vTest(){
   var i=TS.i,q=TQ[i],sec=tSec(i),w=Math.round(i/TQ.length*100);
   var h='<div class="tq"><div class="tqh"><a class="lk" href="#/billing">← '+(ko?'나가기':'Salir')+'</a><span class="sm">'+TSEC[lang][sec]+' · '+(i+1)+' / '+TQ.length+'</span></div>'+
     '<span class="bar"><i style="width:'+w+'%"></i></span>'+
-    '<h1 class="tqk">'+esc(q[0])+'</h1><p class="tqe">'+esc(q[1])+'</p>'+
+    (!ko&&i<6?'<h1 class="tqk">'+esc(q[1])+'</h1><p class="tqe">'+esc(q[0])+'</p>':'<h1 class="tqk">'+esc(q[0])+'</h1><p class="tqe">'+esc(q[1])+'</p>')+/* 한글을 아직 못 읽는 학생: 한글 문제는 스페인어를 크게 */
     '<div class="tqo">'+q[2].map(function(o,k){return '<button class="'+(TS.a[i]===k?'on':'')+'" data-ta="'+k+'">'+esc(o)+'</button>';}).join('')+'</div>'+
     (i?'<button class="lk" data-tb="1">← '+(ko?'이전 문제':'Anterior')+'</button>':'<p class="sm">'+(ko?'하루에 한 번 볼 수 있어요':'Una vez al día')+'</p>')+'</div>';
   return shell('billing',h);
@@ -74,7 +74,7 @@ function testResult(r){
   var n=(r.h||0)+(r.l||0)+(r.g||0),W=trWrong(r),go=TS.go&&!axReduce();TS.go=false;if(go)setTimeout(function(){tsCount(n);},0);var rt=lc('틀린 문제 다시 보기 '+W.length+'개',W.length===1?'Revisar la que fallé':'Revisar las '+W.length+' que fallé');
   var h='<div class="tsc"><small>'+lc('25개 중에','De 25 preguntas')+'</small><b class="n"><span id="tscn">'+n+'</span><i>'+lc('개 맞았어요',n===1?' correcta':' correctas')+'</i></b><div class="tsr">'+[[r.h||0,6],[r.l||0,7],[r.g||0,12]].map(function(x,i){return '<div style="--w:'+(x[0]/x[1]).toFixed(3)+';--i:'+i+'"><span>'+TSEC[lang][i]+'</span><u></u><em>'+x[0]+' / '+x[1]+'</em></div>';}).join('')+'</div></div>'+
     (W.length?'<p class="tsv"><button class="lk" data-trv="t" data-t="'+esc(rt)+'">'+(TRV.on?lc('접기','Cerrar'):rt)+'</button></p>':'')+'<div id="trvw">'+trHtml(r)+'</div>'+
-   '<div class="tr2">'+lvIcon(lv,'')+'<h1 class="hand">'+lc(lvName(lv)+'부터 시작해요','Empieza por '+lvName(lv))+'</h1><p class="lp-n">'+(lv==='SS'?lc('한글을 모두 읽고 생활 표현도 알고 있어요','Ya lees hangul y conoces expresiones básicas'):(r.h||0)<6?lc('한글 읽기부터 다지면 그다음이 쉬워져요','Con el hangul bien firme, lo demás es más fácil'):lc('한글은 잘 읽어요. 생활 표현을 조금 더 익히면 새싹이에요','Lees bien el hangul. Con unas expresiones más, pasas a Brote'))+'</p></div>';
+   '<div class="tr2">'+lvIcon(lv,'')+'<h1 class="hand">'+lc(lvName(lv)+'부터 시작해요','Empieza por '+lvName(lv))+'</h1><p class="lp-n">'+(lv==='SS'?lc('한글을 모두 읽고 생활 표현도 알고 있어요','Ya lees hangul y conoces expresiones básicas')+((r.g||0)>=10?lc('. 꽃잎은 새싹 시험에 합격하면 열려요','. Pétalo se abre al aprobar el examen de Brote'):''):(r.h||0)<6?lc('한글 읽기부터 다지면 그다음이 쉬워져요','Con el hangul bien firme, lo demás es más fácil'):lc('한글은 잘 읽어요. 생활 표현을 조금 더 익히면 새싹이에요','Lees bien el hangul. Con unas expresiones más, pasas a Brote'))+'</p></div>';
   if(hv){var nx=contLesson();h+='<p class="lp-n">'+lc(lvName(lv)+'은 이미 있어요.','Ya tienes '+lvName(lv)+'.')+'</p><a class="pill lp-go" href="#/lesson/'+(nx?nx.id:lv+'-1')+'">'+lc(nx?nx.no+'강 이어서 보기':'내 수업으로',nx?'Seguir con la clase '+nx.no:'Ir a mi clase')+'</a>';}
   else{payLocal();h+='<section class="lp lp-'+lv+'">'+lvShot(lv)+'<div class="lp-b">'+lvHead(lv)+lvGets(lv)+lvMore(lv)+lvBuy(lv)+'</div></section>'+(o==='ALL'&&!PACKON?'':'<p class="lp-n lp-o"><button class="lk" data-act="bpgo" data-l="'+o+'">'+(lv==='SS'?lc('씨앗부터 할래요','Prefiero empezar por Semilla'):lc('세 레벨 한꺼번에','Ver los tres juntos'))+'</button></p>');}
   return '<div class="tres2'+(go?' go':'')+'">'+h+(tdone()?'':'<p class="lp-n"><button class="lk" data-tr="1">'+lc('테스트 다시 보기','Repetir el test')+'</button></p>')+lvFoot(0)+'</div>';

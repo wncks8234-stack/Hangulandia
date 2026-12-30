@@ -97,7 +97,7 @@ function exSubmit(){var d=EX.d,a=[];for(var i=0;i<d.total;i++)a.push(EX.a[i]==nu
 function vCert(l){var shell0=shell;shell=function(r,x){return shell0('lessons',x);};try{return vCert0(l);}finally{shell=shell0;}}
 function vCert0(l){
   if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
-  var c=luCert(l);if(!c)return shell('home','<p class="prose">'+lc('아직 수료증이 없어요.','Todavía no tienes este certificado.')+'</p>');
+  var c=luCert(l);if(!c){try{history.replaceState(null,'','#/exam/'+EXK[l].kind);}catch(e){}return vExam(EXK[l].kind);}/* 아직 없으면 빈 화면 대신 그 레벨 시험지로 */
   var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
   return shell('home','<div class="cert"><small>Coreana Yoolmi</small><h1 class="hand">'+lc('수료증','Certificado')+'</h1>'+lvIcon(l,'certi')+
     '<p class="certn">'+nm+'</p><p>'+(l==='LH'?lc('씨앗 레벨을 모두 마쳤어요.','Terminó el nivel Semilla.'):l==='SS'?lc('새싹 레벨을 모두 마쳤어요.','Terminó el nivel Brote.'):lc('꽃잎 레벨까지 모두 마쳤어요.','Terminó el nivel Pétalo.'))+'</p>'+

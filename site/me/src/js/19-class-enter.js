@@ -68,6 +68,9 @@ var CRS={ai_star:[{s0:'{n}강을 시작할 차례예요',s:'{n}강 {N}조각 중
   {s0:'Toca abrir la clase {n}',s:'Ha visto {k} de {N} partes de la clase {n}',sN:'Ha visto las {N} partes de la clase {n}',a:'Elija la parte y el material de hoy',g:'El material está listo. Ahora elija una parte',b:'«{p}». Elija también el material',c:'Hoy toca «{p}», {m}. Entre cuando guste',f:'Hoy verá la clase {n} de principio a fin',d:'Ha terminado «{p}». La siguiente es «{q}»',e:'Ahora puede ver la clase completa',x:'Elija una parte de la clase {y}'}]};
 /* 무료 조각을 다 들은 학생에게(AI마다): [윗줄, 할 말] 한 · 스 */
 var CRFREE={ai_star:[['무료 조각을 다 들었어요','씨앗을 시작하면 다음 조각이 바로 이어져요'],['Ya viste la parte gratis','Con Semilla sigues con la siguiente parte']],ai_bubble:[['우와, 무료 조각을 다 들었어!','퐁! 씨앗을 시작하면 다음 조각이 이어져'],['¡Guau, viste la parte gratis!','¡Pop! Con Semilla sigue la próxima parte']],ai_firefly:[['첫 조각에 불이 켜졌어요','씨앗을 시작하면 다음 별도 켤 수 있어요'],['Ya brilla tu primera parte','Con Semilla enciendes la siguiente']],ai_ink:[['첫 조각을 익히셨소','씨앗을 시작하면 다음 조각이 이어지오'],['Ha visto la primera parte','Con Semilla continúa la siguiente']]};
+/* 강의를 다 들었을 때 · 합격했을 때(AI마다): [윗줄, 할 말] 한 · 스 */
+var CRXM={ai_star:[['강의를 모두 들었어요','시험이 열렸어요. 준비되면 ‘시험 보기’를 눌러요'],['Ya viste todas las clases','Se abrió tu examen. Cuando quieras, toca «Examen»']],ai_bubble:[['우와, 강의를 모두 들었어!','퐁! 시험이 열렸어. 준비되면 ‘시험 보기’를 눌러!'],['¡Guau, viste todas las clases!','¡Pop! Se abrió tu examen. Toca «Examen» cuando quieras']],ai_firefly:[['모든 별에 불이 켜졌어요','시험이 열렸어요. 준비되면 ‘시험 보기’를 눌러요'],['Brillan todas tus clases','Se abrió tu examen. Toca «Examen» con calma']],ai_ink:[['강의를 모두 익히셨소','시험이 열렸소. 준비되면 ‘시험 보기’를 누르시오'],['Ha visto todas las clases','Se abrió su examen. Toque «Examen» cuando guste']]},
+ CRXP={ai_star:[['시험에 합격했어요','다시 보고 싶은 조각을 골라도 좋아요'],['Aprobaste el examen','Puedes repasar la parte que quieras']],ai_bubble:[['우와, 시험에 합격했어!','다시 보고 싶은 조각을 골라 봐!'],['¡Guau, aprobaste el examen!','¡Repasa la parte que quieras!']],ai_firefly:[['합격의 별이 떴어요','다시 켜고 싶은 조각을 골라도 좋아요'],['Brilla tu examen aprobado','Puedes repasar la parte que quieras']],ai_ink:[['시험에 합격하셨소','다시 볼 조각을 골라도 좋소'],['Ha aprobado el examen','Puede repasar la parte que guste']]};
 function crSay(L,g,nx){var a=myAI(),T=(CRS[a.id]||CRS.ai_star)[lang==='ko'?0:1],all=lessonsOf(L.level),V=function(x){return x.open&&x.video;};
   /* 이야기할 강: 골라 둔 조각의 강 → 없으면 아직 다 안 들은 첫 강 */
   var left=function(x){var A=crParts(x),q=ptSeen(x.id);return A.length?A.some(function(p){return q.indexOf(p.no)<0;}):!x.done;};
@@ -76,8 +79,9 @@ function crSay(L,g,nx){var a=myAI(),T=(CRS[a.id]||CRS.ai_star)[lang==='ko'?0:1],
   var st=!g.p?(g.b?'g':full?(ny?'x':'e'):'a'):!g.p.no?'f':full?(ny?'x':'e'):seen?(nx?'d':'a'):g.b||!all.some(function(y){return y.pdf;})?'c':'b';
   var f=function(t){if(k===1)t=t.replace('Ya brillan {k}','Ya brilla {k}');return t.replace(/\{(\w)\}/g,function(m,c){return o[c];});},one=f(T[!k?'s0':full?'sN':'s']),say=f(T[st]),lm=ptLim(x);
   if(lm&&k>=lm){var z=(CRFREE[a.id]||CRFREE.ai_star)[lang==='ko'?0:1];st='z';one=z[0];say=z[1];}
+  var xd=isPaid()&&EXK[L.level]&&lvDone(L.level)&&!(g.p&&!seen);if(xd){var Z=luCert(L.level)?CRXP:CRXM,z2=(Z[a.id]||Z.ai_star)[lang==='ko'?0:1];st='z2';one=z2[0];say=z2[1];}
   /* 목표와 견준 말은 지금 레벨에서만(홈 AI 칸과 같은 셈) */
-  if(isPaid()&&L.level===curLevel()&&k)try{var h=hbGo(homeIt()),B=(HBT[a.id]||HBT.ai_star)[lang==='ko'?0:1];if(h.st>=3&&h.st<=5)one+=' · '+B[h.st].replace('{r}',h.r);}catch(e){}
+  if(!xd&&isPaid()&&L.level===curLevel()&&k)try{var h=hbGo(homeIt()),B=(HBT[a.id]||HBT.ai_star)[lang==='ko'?0:1];if(h.st>=3&&h.st<=5)one+=' · '+B[h.st].replace('{r}',h.r);}catch(e){}
   var tx=one+'|'+say,now=Date.now();if(CR.sy!==tx||now-CR.syT>4000){CR.sy=tx;CR.syT=now;}/* 같은 말이 다시 그려져도 처음부터 또 나오지 않게 */var ws=function(s,d){return s.split(' ').map(function(w,i){return '<span class="w" style="--d:'+(d+i*.11-(now-CR.syT)/1000).toFixed(2)+'s">'+esc(w)+'</span>';}).join(' ');};
   return '<div class="hbr crsay" data-ai="'+a.id+'"><span class="fg" aria-hidden="true"><i></i><i></i><i></i></span><a href="#/ai" class="sf" aria-label="'+lc('AI 학습 플래너','Planificador IA')+'">'+aiFace(a)+'</a><div class="st" aria-live="polite"><small>'+ws(one,.1)+'</small><b>'+ws(say,.45)+'</b></div>'+(st==='d'?'<button class="sg" data-crn="'+nx.no+'">'+lc('이 조각으로 바꾸기','Cambiar a esta parte')+'</button>':st==='z'?'<a class="sg" href="#/billing">'+lc('씨앗 열기','Abrir Semilla')+'</a>':'')+'</div>';}
 /* 2026-12-28 17:11 율미: 빈 카드에 + 대신 고를 것 자체를 보여 줌. 흩어진 퍼즐 조각 · 부채처럼 펼친 교재 */
@@ -97,7 +101,7 @@ function crReady(L){nbList(function(){var e=document.getElementById('crhome'),x=
   CR.pop='';return h+'<div class="crye"><div class="crgb"><button class="crgo" data-cre'+(g.p||g.b?'':' disabled')+'>'+lc('입장하기','Entrar')+'</button>'+crExam(L)+'</div>'+(nx?'<button class="cryn" data-crn="'+nx.no+'">'+lc('다음 조각으로 바꾸기: ','Cambiar a la siguiente: ')+esc(nx.n)+'</button>':'')+'</div>';}
 /* 2026-12-29 사장님: 지금 강에 영상이 없으면 볼 수 있는 강을 먼저 엶(아직 안 들은 강 → 영상 있는 첫 강). 바꿀 것이 없으면 null */
 function crFirst(L){if(!L.open||L.video)return null;var a=lessonsOf(L.level).filter(function(x){return x.open&&x.video;});return a.filter(function(x){return !x.done;})[0]||a[0]||null;}
-function crHome(){var L=byId(BD.id),e=document.getElementById('crhome');if(fsOn())fsSet(false);if(e&&L)e.innerHTML=crReady(L);window.scrollTo(0,0);}
+function crHome(){var L=byId(BD.id),e=document.getElementById('crhome');if(CR.adv&&L){crSet(L.level,CR.adv);CR.adv=null;}if(fsOn())fsSet(false);if(e&&L)e.innerHTML=crReady(L);window.scrollTo(0,0);}
 /* 2026-12-29 사장님(시안 2번): 입장하기 = 카드가 그대로 커져 수업 창이 됨, 나가기 = 거꾸로. 고른 조각 · 교재는 그 자리에서 카드로 날아옴.
    브라우저 전체 화면은 화면 크기를 바꿔 움직임을 끊으므로, 다 펼쳐진 다음에 켜고 끔(CDN) */
 var CDR=0,CDN=null;
@@ -126,6 +130,19 @@ function crFly(k,f){if(!f||axReduce())return;var m=document.querySelector('#crho
 /* 고르는 화면이 열릴 때: 흩어진 조각이 모이고, 교재는 부채처럼 펼쳐짐 */
 function crDeal(){if(axReduce())return;var b=document.getElementById('crpk');if(!b)return;[].forEach.call(b.querySelectorAll('.crpz .pc'),function(e,i){if(e.animate)e.animate([{transform:'translate('+[-46,30,-24,52][i%4]+'px,'+[34,-40,44,-26][i%4]+'px) rotate('+[-5,4,3,-4][i%4]+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:480,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});});
   var B=b.querySelectorAll('.crsf button'),bx=crRect(b.querySelector('.crsf'));if(bx)[].forEach.call(B,function(e,i){var r=e.getBoundingClientRect();e.animate([{transform:'translate('+((bx.left+bx.width/2-r.left-r.width/2)*.8)+'px,'+((bx.top+bx.height/2-r.top-r.height/2)*.6+30)+'px) rotate('+(i-1.5)*7+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:480,delay:i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});});}
+/* 2026-12-30 학생 점검: 강을 다 들으면 다음 강 첫 조각을 담아 둠(교재도 같이 보던 강이면 다음 강 교재로) */
+function crNextSet(L){var n=lessonsOf(L.level).filter(function(x){return x.no===L.no+1&&x.open&&x.video;})[0];if(!n)return null;var A=crParts(n),q=ptSeen(n.id);if(!A.length)return null;var v={l:n.id,n:(A.filter(function(p){return q.indexOf(p.no)<0;})[0]||A[0]).no};if(crSet(L.level).b===L.id&&n.pdf)v.b=n.id;return v;}
+function crUp(L){var u=nextUp(L),v=crNextSet(L);CR.adv=null;if(!u)return;SEG=null;if(v&&/^#\/lesson/.test(u.h)){crSet(L.level,v);CR.go=true;}else if(fsOn())fsSet(false);location.hash=u.h;}
+/* 다른 화면에서 '이 강 · 이 교재'를 눌러 왔을 때 그대로 담아 둠. w: v 강의 · b 교재 · a 둘 다 */
+var CRQ=null;
+function crAim(id,w,cb){var n=0;(function go(){if(PT.d===null&&n++<40){if(!PT.busy)ptLoad();setTimeout(go,100);return;}var L=byId(id),v={};if(!L||!L.open)return;
+  var A=crParts(L).filter(function(p){return !ptLk(L,p.no);}),q=ptSeen(id);if(w!=='b'&&L.video&&A.length){v.l=id;v.n=(A.filter(function(p){return q.indexOf(p.no)<0;})[0]||A[0]).no;}if(w!=='v'&&L.pdf)v.b=id;
+  crSet(L.level,v);if(BD.id===id&&!fsOn())crHome();if(cb)cb();})();}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target,a=t&&t.closest('.kx a[href^="#/lesson/"],.li3a a[href^="#/lesson/"],.tres2 a.lp-go[href^="#/lesson/"]');if(a)CRQ=a.getAttribute('href').split('/')[2];
+  var u=t&&t.closest('.nxup .ntgo');if(u){var L=byId(BD.id);if(L){e.preventDefault();crUp(L);}}});
+/* 휴대폰 뒤로 가기: 고르는 화면 · 수업에서 홈으로 나가지 않고 '내 수업' 첫 화면으로 한 단계만 */
+function crHist(){try{var s=history.state||{};if(s.cr)return;if(!s.cr0)history.replaceState({cr0:1},'');history.pushState({cr:1},'');}catch(e){}}
+window.addEventListener('popstate',function(){if(fsOn()&&!(history.state||{}).cr&&/^#\/(lesson|lessons|books)/.test(location.hash)){if(document.fullscreenElement)fsNative(document.documentElement,false);crOut();}});
 function crChoose(L,v,k,f){var r=crRect(f);crSet(L.level,v);CR.pop=r?'':k;crHome();crFly(k,r);}
 function crEnter(){var L=byId(BD.id),g=crGot(L);RDR.pt='';CR.ab='';if(g.p&&g.b)crWide('');if(!g.p){if(g.b){SEG=null;crPart();if(!fsOn())fsSet(true);document.body.classList.add('crbo');crMode('play');rdOpen(g.b.id);}return;}
   if(g.l.id!==L.id){CR.go=true;location.hash='#/lesson/'+g.l.id;return;}

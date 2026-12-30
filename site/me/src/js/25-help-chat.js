@@ -246,7 +246,7 @@ function vHelp(){
       body+=yo('<p>'+(ko?'이것도 궁금해요?':'¿También te preguntas…?')+'</p>'+ql(chNext(k).slice(0,2)),'chz-sm');}
   }
   var all='<details class="chz-all"><summary>'+(ko?'모든 질문 보기':'Ver todas las preguntas')+'</summary>'+CHG[lang].map(function(g,gi){return '<p class="chz-k">'+esc(g)+'</p>'+ql(chList().filter(function(q){return q[1]===gi;}));}).join('')+'</details>';
-  var foot='<div class="chz-ft">'+all+'<p class="chz-wa">'+(ko?'목록에 답이 없으면':'¿No está tu duda?')+' <a class="lk" href="'+waLink(k?chQ(k):'','')+'" target="_blank" rel="noopener">'+CI.wa+(ko?'WhatsApp으로 율미 선생님께':'Pregúntale a Yoolmi por WhatsApp')+'</a> <small>· '+t('ch48')+'</small></p></div>';
+  var foot='<div class="chz-ft">'+all+'<p class="chz-wa">'+(ko?'목록에 답이 없으면':'¿No está tu duda?')+' <a class="lk" href="'+waLink(k?chQ(k):'','')+'" target="_blank" rel="noopener">'+CI.wa+(ko?'WhatsApp으로 율미 선생님께':'Pregúntale a Yoolmi por WhatsApp')+'</a> <small><i class="dt">· </i>'+t('ch48')+'</small></p></div>';
   var box='<div class="chz"><div class="chz-hd">'+av+'<div><b>'+(ko?'율미 선생님':'Profe Yoolmi')+'</b><small>'+(ko?'자동 답변이에요 · 직접 묻고 싶으면 WhatsApp':'Respuestas automáticas · para preguntar directo, WhatsApp')+'</small></div></div>'+
     '<div class="chbody chz-b" aria-live="polite">'+body+'</div>'+foot+'</div>';
   return shell('help',box+legal());

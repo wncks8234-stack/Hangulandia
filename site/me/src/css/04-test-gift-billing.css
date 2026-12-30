@@ -95,7 +95,7 @@
 .pgl{list-style:none;margin:0;padding:0}.pgl>li{border-bottom:1px solid var(--line)}.pgl>li.off{opacity:.6}
 .pgl summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 2px;cursor:pointer}.pgl summary::-webkit-details-marker{display:none}
 .pgt{flex:1;min-width:0}.pgt b{display:block;font-size:15px;font-weight:600}.pgt small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
-.pgto{font-weight:400;color:var(--sub);word-break:break-all}.pgx{font-size:12.5px;font-weight:600;color:#6E9A4C}
+.pgto{font-weight:400;color:var(--sub);overflow-wrap:anywhere}@media (max-width:760px){.pgto{display:block}}.pgx{font-size:12.5px;font-weight:600;color:#6E9A4C}
 .pga{text-align:right;flex:none}.pga b{font-size:15px}.pga em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .pgch{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;flex:none;transition:transform .2s}
 .pgl details[open] .pgch{transform:rotate(225deg);margin-top:4px}

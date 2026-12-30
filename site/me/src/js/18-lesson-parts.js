@@ -56,20 +56,25 @@ function segTick(L,t){if(ptOver(L,t))return;if(!SEG||SEG.id!==L.id){try{ptFree(L
   if(t<SEG.s-1||t>SEG.e+1){if(mv)SEG.o=(SEG.o||0)+d;if((SEG.o||0)>3){SEG=null;PW={id:'',w:{},prev:-1};ptRedraw(L);}return;}SEG.o=0;
   if(mv){SEG.w+=d;if(SEG.w-(SEG.wp||0)>5){SEG.wp=SEG.w;ptwPut(L.id,SEG.no,SEG.w);}if(SEG.w>=(SEG.e-SEG.s)*PTOK&&ptSeen(L.id).indexOf(SEG.no)<0){ptMark(L.id,SEG.no);ptRedraw(L);}}
   if(t>=SEG.e-0.4&&mv){SEG.fin=true;try{curPl.pause();}catch(e){}if(SEG.w>=(SEG.e-SEG.s)*PTOK)ptMark(L.id,SEG.no);ptRedraw(L);segAfter(L);}}
-function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],k=A.indexOf(SEG.p),nx=A[k+1],R=SEG.p.recall,ko=lang==='ko';
+/* 다음에 볼 조각: 바로 뒤 → 없으면 아직 안 본 조각 */
+function segNx(L){var A=((ptOf(L.id)||{}).parts)||[],q=ptSeen(L.id);return A[A.indexOf(SEG.p)+1]||A.filter(function(p){return p.no!==SEG.no&&q.indexOf(p.no)<0&&!ptLk(L,p.no);})[0]||null;}
+/* 문제와 답이 영상 칸보다 길면 잘리던 것 → 칸 위에 떠서 필요한 만큼 길어짐 */
+function ptFit(){var o=document.querySelector('#player .ptend'),b=document.getElementById('player');if(!o||!b)return;o.style.cssText='';if(!fsOn()||o.scrollHeight<=o.clientHeight+1)return;var r=b.getBoundingClientRect();o.style.cssText='position:fixed;inset:auto;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;min-height:'+r.height+'px;max-height:'+Math.max(r.height,window.innerHeight-r.top-64)+'px;box-sizing:border-box;z-index:40';}
+window.addEventListener('resize',function(){setTimeout(ptFit,60);});
+function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],nx=segNx(L),up=!nx&&!ptLim(L)?nextUp(L):null,R=SEG.p.recall,ko=lang==='ko';
   var bkn=SEG.p.book&&PTBN[SEG.p.book]?PTBN[SEG.p.book][ko?0:1]:'';
-  var go='<div class="ptgo"'+(R&&R.o&&R.o.length?' hidden':'')+'>'+(nx&&ptLk(L,nx.no)?'<a class="pill" href="#/billing">'+lc(lvName(L.level)+' 열고 이어 보기','Abrir '+lvName(L.level)+' y seguir')+'</a>':nx?'<button class="pill" data-ptgo="next">'+lc('다음 조각 보기','Siguiente parte')+'</button>':'')+'<button class="lk" data-ptgo="again">'+lc('이 조각 다시 보기','Ver otra vez')+'</button><button class="lk" data-ptgo="x">'+(fsOn()?lc('나가기','Salir'):lc('닫기','Cerrar'))+'</button>'+(bkn&&isPaid()?'<p class="ptapp">'+lc('앱에서는 맵 그림책 \''+bkn+'\'으로 이어서 연습해요.','En la app sigue con el libro «'+bkn+'» del mapa.')+'</p>':'')+'</div>';
+  var go='<div class="ptgo"'+(R&&R.o&&R.o.length?' hidden':'')+'>'+(nx&&ptLk(L,nx.no)?'<a class="pill" href="#/billing">'+lc(lvName(L.level)+' 열고 이어 보기','Abrir '+lvName(L.level)+' y seguir')+'</a>':nx?'<button class="pill" data-ptgo="next">'+lc('다음 조각 보기','Siguiente parte')+'</button>':up?'<button class="pill" data-ptgo="up">'+esc(up.t)+'</button>':'')+'<button class="lk" data-ptgo="again">'+lc('이 조각 다시 보기','Ver otra vez')+'</button><button class="lk" data-ptgo="x">'+(fsOn()?lc('나가기','Salir'):lc('닫기','Cerrar'))+'</button>'+(bkn&&isPaid()?'<p class="ptapp">'+lc('앱에서는 맵 그림책 \''+bkn+'\'으로 이어서 연습해요.','En la app sigue con el libro «'+bkn+'» del mapa.')+'</p>':'')+'</div>';
   var h='<div class="ptend" role="dialog" aria-label="'+esc(lc('조각 끝','Parte terminada'))+'">';
   /* 아직 90%가 안 됐으면 몇 분 더 보면 되는지. 다시 보기를 눌러도 본 시간은 그대로 쌓임 */var lk=ptSeen(L.id).indexOf(SEG.no)<0?Math.max(1,Math.ceil(((SEG.e-SEG.s)*PTOK-SEG.w)/60)):0;
   if(lk){h+='<p class="ptq">'+lc(lk+'분만 더 보면 이 조각을 다 봐요','Mira '+lk+' min más y terminas esta parte')+'</p>';R=null;go=go.replace(' hidden','');}
   if(R&&R.o&&R.o.length)h+='<p class="ptq0">'+lc('떠올려 봐요 · 점수는 없어요','Recuerda · sin puntos')+'</p><p class="ptq">'+esc(ko?R.ko:(R.es||R.ko))+'</p><div class="pto">'+R.o.map(function(o,i){return '<button data-ptr="'+i+'">'+esc(o)+'</button>';}).join('')+'</div><p class="ptf" aria-live="polite"></p>';
   else if(!lk)h+='<p class="ptq">'+lc('조각 하나 끝!','¡Parte terminada!')+'</p>';
-  var d=document.createElement('div');d.innerHTML=h+go+'</div>';box.appendChild(d.firstChild);}
+  var d=document.createElement('div');d.innerHTML=h+go+'</div>';box.appendChild(d.firstChild);if(up)CR.adv=crNextSet(L);ptFit();}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-pt],[data-ptgo],[data-ptr]');if(!t)return;
   if(t.dataset.pt){var L=byId(t.dataset.pt);if(L&&L.open)segStart(L,+t.dataset.ptn);return;}
   var L2=SEG&&byId(SEG.id);if(!L2)return;
   if(t.dataset.ptr!==undefined){var R=SEG.p.recall||{},k=+t.dataset.ptr,a=R.a|0,bx=t.closest('.ptend');[].forEach.call(bx.querySelectorAll('[data-ptr]'),function(b){var i=+b.dataset.ptr;b.disabled=true;b.className=i===a?'ok':(i===k?'no':'');});
-    var f=bx.querySelector('.ptf');if(f)f.textContent=k===a?lc('맞아요!','¡Correcto!'):lc('괜찮아요, 정답은 초록색이에요.','Tranquilo, la correcta está en verde.');var g=bx.querySelector('.ptgo');if(g){g.hidden=false;try{bx.scrollTo({top:bx.scrollHeight,behavior:'smooth'});}catch(x){bx.scrollTop=bx.scrollHeight;}}return;}
+    var f=bx.querySelector('.ptf');if(f)f.textContent=k===a?lc('맞아요!','¡Correcto!'):lc('괜찮아요, 정답은 초록색이에요.','No pasa nada, la correcta está en verde.');var g=bx.querySelector('.ptgo');if(g){g.hidden=false;ptFit();}return;}
   var g2=t.dataset.ptgo,o=document.querySelector('#player .ptend');if(o)o.remove();
-  if(g2==='next'){var P=ptOf(L2.id),A=(P&&P.parts)||[],nx=A[A.indexOf(SEG.p)+1];if(nx){crSet(L2.level,{l:L2.id,n:nx.no});/* 안에서 다음으로 넘어가면 골라 둔 조각도 같이 */segStart(L2,nx.no);}}else if(g2==='again')segStart(L2,SEG.no,ptSeen(L2.id).indexOf(SEG.no)<0?SEG.s:undefined);else{SEG=null;ptRedraw(L2);if(fsOn())crOut();}});
+  if(g2==='up'){crUp(L2);return;}if(g2==='next'){var nx=segNx(L2);if(nx){crSet(L2.level,{l:L2.id,n:nx.no});/* 안에서 다음으로 넘어가면 골라 둔 조각도 같이 */segStart(L2,nx.no);}}else if(g2==='again')segStart(L2,SEG.no,ptSeen(L2.id).indexOf(SEG.no)<0?SEG.s:undefined);else{SEG=null;ptRedraw(L2);if(fsOn())crOut();}});
 

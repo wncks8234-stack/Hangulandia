@@ -102,7 +102,7 @@ function nbKeepT(lv){var a=Object.keys(NB.n).filter(function(b){var x=NB.n[b];re
 /* 처음 교재를 폈을 때 한 번 */
 function nbHello(el){if(!isPaid()&&!nbOn())return;var k='yl-nb-hi-'+(myUid()||'guest');try{if(localStorage.getItem(k))return;}catch(e){return;}
   el.insertAdjacentHTML('beforeend','<div class="nbh" role="note"><b>'+lc('칠하고 적은 것은 저절로 저장돼요','Tus marcas y notas se guardan solas')+'</b><p>'+lc('이용 기간이 끝나도 3개월 동안 보관해요. 그 안에 다시 시작하면 그대로 보여요.','Al terminar tu acceso las guardamos 3 meses. Si vuelves en ese plazo, estarán ahí.')+'</p><button data-nbh>'+lc('알겠어요','Entendido')+'</button></div>');
-  el.querySelector('[data-nbh]').onclick=function(){try{localStorage.setItem(k,'1');}catch(e){}this.parentNode.remove();};}
+  var x=el.querySelector('.nbh'),off=function(){try{localStorage.setItem(k,'1');}catch(e){}if(x)x.remove();x=null;};el.querySelector('[data-nbh]').onclick=off;/* 교재를 계속 가리지 않게 9초 뒤 저절로 닫힘 */setTimeout(off,9000);}
 /* 내 흔적: 읽던 쪽 · 표시 수 */
 function rdMark(id){var p=0;try{p=(JSON.parse(localStorage.getItem(rdKey(id))||'{}')||{}).p||0;}catch(e){}return p>1?'<em class="bkm" aria-label="'+esc(lc('책갈피 '+p+'쪽','Marcapáginas: pág. '+p))+'"><span>'+p+'</span></em>':'';}
 function rdMine(id){var p=0,n=0,d;try{p=(JSON.parse(localStorage.getItem(rdKey(id))||'{}')||{}).p||0;d=JSON.parse(localStorage.getItem(mkKey(id))||'null');if(d)n=(d.h||[]).length+(d.m||[]).length+(d.s||[]).length;var v=NB.n[id];if(v&&v.r!==((d&&d.r)||0)&&!nbDirty(d))n=v.n;}catch(e){}var a=[];if(p>1)a.push(lc('책갈피 '+p+'쪽','Marcapáginas: pág. '+p));if(n)a.push(lc('표시 '+n+'개',n===1?'1 marca':n+' marcas'));return a.length?'<small class="my">'+a.join(' · ')+'</small>':'';}
