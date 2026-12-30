@@ -1165,7 +1165,7 @@ aria: t.bedName.replace('{n}', n) + ' · ' + (locked ? t.locked.replace('{n}', n
 }
 if (stPend.length && !this._stampT) { this._stampT = setTimeout(() => { this._stampT = null; try { stPend.forEach((n) => window.localStorage.removeItem('yoolmi-qstamp-' + cls + '-w' + n)); } catch (e) {} try { this.hlSfx && this.hlSfx('ok'); } catch (e) {} }, 700); }
 let QC = 0, QEQ = {}; try { QC = parseInt(window.localStorage.getItem('yoolmi-coins') || '0', 10) || 0; QEQ = JSON.parse(window.localStorage.getItem('yoolmi-equip') || '{}') || {}; } catch (e) {}
-let QOWN = []; try { QOWN = JSON.parse(window.localStorage.getItem('yoolmi-owned') || '[]') || []; } catch (e) {}
+let QOWN = []; try { QOWN = JSON.parse(window.localStorage.getItem('yoolmi-owned') || '[]') || []; if (!Array.isArray(QOWN)) QOWN = []; } catch (e) {}
 const SKINS = { ts_strawberry: { f: 'none', a: '', img: '/_blob/d5f0e1fe58781db7cfc36e613b76a552' }, ts_farmer: { f: 'none', a: '', img: '/_blob/bd478b2ac9fbb9c250ba77ca888b5cdb' }, ts_chef: { f: 'none', a: '', img: '/_blob/633f43f581dc0172e36784c96ea96528' }, ts_wizard: { f: 'none', a: '', img: '/_blob/99ad79d7e35c3ad5bbdc5d4dc1d086c0' }, ts_princess: { f: 'none', a: '', img: '/_blob/2a0b427695f54d17f7912dc76034e7dd' }, ts_hanbok_blue: { f: 'none', a: '', img: '/_blob/b71ade36f05e533b207bbbdd035dc33a' }, ts_hanbok_pink: { f: 'none', a: '', img: '/_blob/626f91893f5cad74cbb6e25e57740fa7' } };
 const SK = QOWN.indexOf(QEQ.tos) >= 0 ? SKINS[QEQ.tos] : null;
 const coinBase = { coins: String(QC), tosFilter: SK ? SK.f : 'none' };

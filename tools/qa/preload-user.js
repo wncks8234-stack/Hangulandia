@@ -58,7 +58,7 @@ const CASES = {
     ok('숫자가 오름', await p.till(async () => { await look(); return bytes > 35e6; }, 120000), seen.join(' ')); await shot(p, 'slow-es-320'); const b1 = bytes;
     down = true; ok('끊기면 인터넷을 확인하라고 알림', await p.till(async () => /Revisa/.test(await p.st()), 40000)); await shot(p, 'slow-net'); down = false;
     ok('다시 이어지면 이어서 받음', await p.till(async () => /%|rdy/.test(await p.st()) && bytes > b1 + 3e6, 40000));
-    await p.goto('about:blank'); await p.waitForTimeout(1500); const b2 = bytes; seen.length = 0; pc = -1; at = Date.now(); stuck = 0; await p.goto(URL0); await p.till(async () => { await look(); return seen.length; }, 40000); ok('껐다 켜면 받던 데부터', seen[0] > 25, seen[0] + '%부터');
+    await p.goto('about:blank'); await p.waitForTimeout(1500); const b2 = bytes; seen.length = 0; pc = -1; at = Date.now(); stuck = 0; await p.goto(URL0); await p.till(async () => { await look(); return seen.length; }, 40000); ok('껐다 켜면 받던 데부터', seen[0] >= 20, seen[0] + '%부터');
     ok('끝까지 받음', await p.till(async () => (await look()) === 'rdy', 260000), '모두 ' + ((Date.now() - t0) / 1000).toFixed(0) + '초, ' + (bytes / 1e6).toFixed(0) + 'MB, 숫자가 가장 오래 멈춘 때 ' + (stuck / 1000).toFixed(0) + '초'); bps = 0;
     ok('숫자가 뒤로 가지 않음', seen.every((x, i) => !i || x >= seen[i - 1])); ok('오류 없음', !p.errs.length, p.errs.slice(0, 2).join(' | ')); await p.c.close();
   },

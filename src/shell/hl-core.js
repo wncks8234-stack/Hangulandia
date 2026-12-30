@@ -358,7 +358,7 @@
     pushing = sb.rpc('save_state_v5', { p_set: d.set, p_del: d.del, p_base_at: LS.getItem('hl-sync-ts') || null, p_coins_delta: op.dc, p_cafe_delta: op.dk, p_client_ver: HL.ver, p_op: op.id }).then(function (res) {
       pushing = null;
       if (res.error) { report('save_state_v5: ' + res.error.message, 'core'); retryLater(res.error); return; }
-      retryN = 0; LS.removeItem('hl-sync-op');
+      retryN = 0;
       var r = res.data || {};
       var cafeDuring = (cafeNow() == null || sentK == null) ? 0 : cafeNow() - sentK;   /* coins this phone earned/spent while we were saving */
       var base = getBase() || {};
@@ -379,8 +379,9 @@
       if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - sentC);
       if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
       if (typeof r.paid === 'boolean') { var pd = LS.getItem('yoolmi-paid'); LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); if (pd === '1' && !r.paid && frameShown()) reloadFrame(); }
+      LS.removeItem('hl-sync-op');   /* 맨 끝에: 폰 저장 공간이 꽉 차 중간에 멈춰도 같은 번호로 다시 보내 당근이 두 번 더해지지 않게(2026-12-30) */
       if (coinsNow() !== coinsBase() || cafeDelta()) soon();
-    }, function (e) { pushing = null; retryLater(e); });
+    }).then(null, function (e) { pushing = null; retryLater(e); });
     return pushing;
   }
   /* owner 2026-12-24: 서버 연결이 끊겼다가 다시 이어지면 제대로 이어서 — 저장 실패는 다시 시도(15초 → 30초 → 1분 → 2분), 로그인 표가 만료됐으면 새로 받고, 다시 연결되면 바로 받아 오고 올려요 */
@@ -496,13 +497,16 @@
     }
   };
 
+  /* 2026-12-30 앱 점검: 인터넷이 끊긴 채 켜면 이 부품을 못 받고, 다시 연결돼도 앱을 껐다 켤 때까지 저장 · 강의가 안 됐음 → 연결되면(또는 잠시 뒤에) 다시 받음 */
+  var sdkN = 0;
   function loadSdk(cb) {
+    var again = 0, retry = function () { if (!again) return; clearTimeout(again); again = 0; W.removeEventListener('online', retry); loadSdk(cb); };
     var s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
     s.integrity = HL.cfg.sdkIntegrity || '';
     if (!s.integrity) s.removeAttribute('integrity');
     s.crossOrigin = 'anonymous';
-    s.onload = cb; s.onerror = function () { report('supabase sdk load failed', 'core'); if (W.__hlAuthBusy) { W.__hlAuthBusy = false; authFail('sdk'); } };
+    s.onload = cb; s.onerror = function () { s.remove(); if (!sdkN) report('supabase sdk load failed', 'core'); again = setTimeout(retry, Math.min(120000, 8000 * Math.pow(2, sdkN++))); W.addEventListener('online', retry); if (W.__hlAuthBusy) { W.__hlAuthBusy = false; authFail('sdk'); } };
     document.head.appendChild(s);
   }
   function initAuth() {
