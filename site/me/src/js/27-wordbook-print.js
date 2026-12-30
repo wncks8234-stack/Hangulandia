@@ -1,8 +1,11 @@
 /* ---------- 단어장 만들기 · 인쇄 (2026-12-23 율미 결정) ----------
    유료 학생만. 앱 단어 탐험에서 열린 만큼(앱과 같은 규칙: 졸업 · 숙제 · 그림책 · 1장). 그림 · 뜻 · 발음 · 예문 · 따라 쓰기를 넣고 빼고, 표 / 카드 모양. 인쇄 → PDF로 저장 */
 var WB={d:null,st:null,busy:false,err:'',lv:null,sel:{},opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'};
-/* 2026-12-24: 종이 크기 A4 / 레터(멕시코 등은 레터가 기본) */
-try{WB.ps=localStorage.getItem('yl-wbps')||(/-(MX|US|CO|VE|CL|CR|GT|PA|DO|SV|HN|NI|PR)$/i.test(navigator.language||'')?'lt':'a4');}catch(x){WB.ps='a4';}
+/* 종이 크기 A4 / 레터. 고른 것은 이 기기에 기억. 처음에는 브라우저 말의 나라, 없으면 시간대로(아메리카 = 레터, A4를 쓰는 남미 나라는 빼고. 2026-12-30) */
+function wbPs0(){var l=navigator.language||'',z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  if(/-(MX|US|CA|CO|VE|CL|CR|GT|PA|DO|SV|HN|NI|PR)$/i.test(l))return 'lt';
+  return /^America\//.test(z)&&!/Argentina|Buenos_Aires|Cordoba|Lima|La_Paz|Asuncion|Montevideo|Guayaquil|Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem/.test(z)?'lt':'a4';}
+try{WB.ps=localStorage.getItem('yl-wbps')||wbPs0();}catch(x){WB.ps=wbPs0();}
 var WBDEF={opt:{img:1,es:1,rom:1,ex:0,tr:1},lay:'tbl'}; /* 기본 세팅 */
 var WBIMG='https://app.coreanayoolmi.com/_blob/'; /* 단어장 그림 1,752장. 앱 묶음에는 낱개로 없어서 app-live의 public/_blob에 따로 둠(cf/blobs.py) */
 try{var _wbo=JSON.parse(localStorage.getItem('yoolmi-wb-opt')||'null');if(_wbo){WB.opt=_wbo.opt||WB.opt;WB.lay=_wbo.lay||WB.lay;}}catch(e){}
@@ -27,16 +30,19 @@ function wbEx(ex){return esc(ex).replace(/\[([^\]]+)\]/g,'<u>$1</u>');}
 var WBA=125,WBB=12.5; /* 쓰는 자리 폭(mm) · 칸 크기 */
 function wbMax(){var o=WB.opt;return WB.lay==='card'?6:WB.lay==='test'?12:(o.tr||o.ex?9:13);}
 function wbSplit(W){var mx=wbMax(),n=Math.ceil(W.length/mx),sz=n?Math.ceil(W.length/n):0,out=[];for(var i=0;i<W.length;i+=sz)out.push(W.slice(i,i+sz));return out;}
-function wbPgN(W){return W.length?wbSplit(W).length+(WB.lay==='test'&&WB.key!==0?Math.ceil(W.length/120):0):0;}
+function wbPgN(W){return W.length?wbSplit(W).length+(WB.lay==='test'&&WB.key!==0?Math.ceil(W.length/wbKeyN()):0):0;}
+function wbKeyN(){return WB.ps==='lt'?105:114;} /* 정답지 한 장에 들어가는 단어 수(3칸) */
 function wbSyl(w){return w.replace(/\s+/g,' ').trim().split('');}
 function wbGroup(sy,cls,sz){return '<span class="wbgp">'+sy.map(function(ch){return ch===' '?'<b class="wbsp"></b>':'<i class="'+cls+'" style="width:'+sz+'mm;height:'+sz+'mm;font-size:'+(sz*.72).toFixed(1)+'mm">'+(cls?esc(ch):'')+'</i>';}).join('')+'</span>';}
 function wbBoxes(w,lvl,area,blank){var sy=wbSyl(w[0]),L=sy.filter(function(c){return c!==' ';}).length,sp=sy.length-L,
     gw=L*WBB+sp*WBB/2,gap=4,n=Math.max(1,Math.floor((area+gap)/(gw+gap))),sz=WBB,h='';
   if(gw>area){sz=Math.max(7,(area)/(L+sp/2));n=1;}
+  /* 한 번밖에 안 들어가는 긴 말: 칸을 조금 줄여 나란히(10mm 이상일 때), 아니면 두 줄로. 흐린 글자 한 번 + 빈칸 한 번(2026-12-30) */
+  var two=false;if(n===1&&!blank){var s2=(area-gap)/2/(L+sp/2);if(s2>=10)sz=Math.min(WBB,s2);else{sz=Math.min(10,area/(L+sp/2));two=true;}n=2;}
   if(blank)n=1; /* 시험지: 한 번만 */
   var tr=blank?0:(lvl==='LH'?2:1);if(n<=tr)tr=Math.max(0,n-1)||1;
   for(var r=0;r<n;r++)h+=wbGroup(sy,r<tr?'ft':'',sz);
-  return '<span class="wbtr">'+h+'</span>';}
+  return '<span class="wbtr'+(two?' two':'')+'">'+h+'</span>';}
 function wbImg(w){return w[4]?'<img src="'+WBIMG+w[4]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span class="wbni"></span>';}
 function wbPages(W0){var W=W0||[],o=WB.opt,pages=wbSplit(W),nm=esc(S.name||''),lay=WB.lay==='card'||WB.lay==='test'?WB.lay:'tbl';if(!pages.length)return '';
   var lvn=W.map(function(x){return x.c;}).filter(function(v,i,a){return a.indexOf(v)===i;}).map(lvName).join(' · ');
@@ -51,7 +57,7 @@ function wbPages(W0){var W=W0||[],o=WB.opt,pages=wbSplit(W),nm=esc(S.name||''),l
         '<b>'+esc(w[0])+'</b>'+(o.rom?'<small>'+esc(w[2])+'</small>':'')+(o.es?'<span>'+esc(w[1])+'</span>':'')+(o.ex&&w[7]?'<em>'+wbEx(w[7])+'</em>':'')+(o.tr?wbBoxes(w,x.c,70,0):'')+'</div>';}).join('')+'</div>';
     else body='<div class="wbt wbtt">'+pg.map(function(x){no++;var w=x.w;return '<div class="wbr"><span class="wbno">'+no+'</span>'+(o.img?wbImg(w):'')+'<div class="wbw"><span>'+esc(w[1])+'</span>'+(o.ex&&w[7]?'<em>'+esc(w[7]).replace(/\[([^\]]+)\]/g,'( &nbsp; )')+'</em>':'')+'</div>'+wbBoxes(w,x.c,WBA-8+(o.img?0:21),1)+'</div>';}).join('')+'</div>';
     return '<section class="wbp wbp-'+lay+'">'+head(pi)+body+foot(pi)+'</section>';}).join('');
-  if(lay==='test'&&WB.key!==0){for(var ki=0;ki<W.length;ki+=120){html+='<section class="wbp wbp-key"><header><span><b class="wbhd">'+esc(lvn)+' · '+lc('정답','Respuestas')+'</b></span><span></span></header><ol class="wbkey" start="'+(ki+1)+'">'+W.slice(ki,ki+120).map(function(x){return '<li>'+esc(x.w[0])+' <small>'+esc(x.w[2])+'</small></li>';}).join('')+'</ol>'+foot(tot-1)+'</section>';}}
+  if(lay==='test'&&WB.key!==0){var kn=wbKeyN();for(var ki=0;ki<W.length;ki+=kn){html+='<section class="wbp wbp-key"><header><span><b class="wbhd">'+esc(lvn)+' · '+lc('정답','Respuestas')+'</b></span><span></span></header><ol class="wbkey" start="'+(ki+1)+'">'+W.slice(ki,ki+kn).map(function(x){return '<li'+(x.w[0].length+x.w[2].length>20?' class="lg"':'')+'>'+esc(x.w[0])+' <small>'+esc(x.w[2])+'</small></li>';}).join('')+'</ol>'+foot(pages.length+ki/kn)+'</section>';}}
   return html;}
 window.addEventListener('afterprint',function(){document.documentElement.classList.remove('wbprinting');var el=document.getElementById('wbprint');if(el)el.innerHTML='';});
 
@@ -75,14 +81,15 @@ function pnOpt(){var ko=lang==='ko',h='';
   if(PN.k==='wd'){if(!isPaid()||!WB.d)return '';var lv=prLvs();if(!lv.length)return '';if(lv.indexOf(PR.wlv)<0)PR.wlv=lv.indexOf(curLevel())>=0?curLevel():lv[0];var c=PR.wlv,G=WB.d[c]||[];
     if(!PN.wi&&!prWords().length){PN.wi=1;((WBSET[c]||[])[0]||[0,0,[]])[2].forEach(function(g){PR.ws[c+':'+g]=1;});}
     if(lv.length>1)h+='<div class="pnr">'+lv.map(function(l){return pnBtn('data-pnv="'+l+'"',l===c,esc(lvName(l)));}).join('')+'</div>';
-    h+='<div class="pnr">'+(WBSET[c]||[]).map(function(x,i){return pnBtn('data-pns="'+i+'"',prSetOn(c,i),esc(ko?x[0]:x[1]));}).join('')+'</div><div class="pnr">'+[['tbl',lc('따라 쓰기','Escritura')],['card',lc('그림 카드','Tarjetas')],['test',lc('시험지','Prueba')]].map(function(x){return pnBtn('data-pny="'+x[0]+'"',WB.lay===x[0],x[1]);}).join('')+'</div>';return '<div class="pno">'+h+'</div>';}
+    h+='<div class="pnr">'+(WBSET[c]||[]).map(function(x,i){return pnBtn('data-pns="'+i+'"',prSetOn(c,i),esc(ko?x[0]:x[1]));}).join('')+'</div><div class="pnr">'+[['tbl',lc('따라 쓰기','Escritura')],['card',lc('그림 카드','Tarjetas')],['test',lc('시험지','Prueba')]].map(function(x){return pnBtn('data-pny="'+x[0]+'"',WB.lay===x[0],x[1]);}).join('')+'</div>';return '<div class="pno">'+h+pnPaper()+'</div>';}
   var ls=myLevels().filter(function(l){return lessonsOf(l).some(function(x){return x.open;});}),L=pnL();
   if(ls.length>1)h+='<div class="pnr">'+ls.map(function(l){return pnBtn('data-pnl="'+l+'"',l===pnLv(),esc(lvName(l)));}).join('')+'</div>';
   h+='<div class="pnr">'+pnLs().map(function(x){return pnBtn('data-pni="'+x.id+'"',L&&x.id===L.id,t('lessonN',{n:x.no}));}).join('')+'</div>';
-  return '<div class="pno">'+h+'</div>';}
+  return '<div class="pno">'+h+pnPaper()+'</div>';}
+function pnPaper(){return '<div class="pnr pnpp" role="group" aria-label="'+lc('종이 크기','Tamaño del papel')+'">'+pnBtn('data-pnz="a4"',WB.ps!=='lt','A4')+pnBtn('data-pnz="lt"',WB.ps==='lt',lc('레터','Carta'))+'</div>';}
 function pnSample(){var L=PN.k==='wd'?null:pnL();
   if(PN.k==='wd'){if(!isPaid())return '<p>'+lc('레벨을 시작하면 단어장을 만들 수 있어요','Con un nivel puedes hacer tu vocabulario')+'</p>';if(!WB.d)return '<p>'+(WB.err?t('netErr'):'…')+'</p>';var W=prWords();if(!W.length)return '<p>'+lc('위에서 주제를 골라 주세요','Elige un tema arriba')+'</p>';
-    var box=document.createElement('div');box.innerHTML=wbPages(W);var A=[].slice.call(box.children),n=A.length,m=dkMob()?2:3;return '<p><span>'+lc('이렇게 나와요','Así se verá')+'</span>'+(n>m?'<span>'+lc('뒤에 '+(n-m)+'장 더 있어요',(n-m)+' hojas más')+'</span>':'')+'</p><div class="png wd'+(WB.ps==='lt'?' lt':'')+'">'+A.slice(0,m).map(function(x){return x.outerHTML;}).join('')+'</div>';}
+    var box=document.createElement('div');box.innerHTML=wbPages(W);var A=[].slice.call(box.children),n=A.length,m=dkMob()?2:3;return '<p><span>'+lc('이렇게 나와요','Así se verá')+'</span>'+(n>m?'<span>'+lc('뒤에 '+(n-m)+'장 더 있어요',(n-m)+' hojas más')+'</span>':'')+'</p><div class="png wdp'+(WB.ps==='lt'?' lt':'')+'">'+A.slice(0,m).map(function(x){return x.outerHTML;}).join('')+'</div>';}
   if(!L)return '<p>'+t('locked')+'</p>';
   if(!pnFile(L))return '<p>'+t('pdfSoon')+'</p>';
   var k=pnKey(L),N=PN.n[k]||0;if(PN.er===k)return '<p>'+t('netErr')+' <button data-pnre>'+t('retry')+'</button></p>';if(!N)return '<p class="pdfw">'+lc('샘플 여는 중…','Abriendo la muestra…')+'</p>';
@@ -97,7 +104,7 @@ function vPrint(){if(!isPaid())return shell('print',lockPg(lc('인쇄하기는 �
   return shell('print','<section class="prnt" id="pn">'+pnIn()+'</section>');}
 function pnIn(){return '<div class="pnt" role="tablist" aria-label="'+lc('무엇을 인쇄할까요?','¿Qué quieres imprimir?')+'">'+pnTab('bk',lc('교재','Material'))+pnTab('wd',lc('단어장','Vocabulario'))+'</div>'+pnOpt()+'<div class="pns">'+pnSample()+'</div>'+pnFoot();}
 function pnDraw(){var e=document.getElementById('pn');if(!e)return;e.innerHTML=pnIn();pnZoom();}
-function pnZoom(){var g=document.querySelector('#pn .png.wd');if(g){var w=g.querySelector('.wbp');if(w)g.style.setProperty('--z',Math.min(.6,((g.clientWidth-(dkMob()?0:32))/(dkMob()?1:3))/(WB.ps==='lt'?816:794)).toFixed(3));}}
+function pnZoom(){var g=document.querySelector('#pn .png.wdp');if(g){var w=g.querySelector('.wbp');if(w)g.style.setProperty('--z',Math.min(.6,((g.clientWidth-(dkMob()?0:32))/(dkMob()?1:3))/(WB.ps==='lt'?816:794)).toFixed(3));}}
 window.addEventListener('resize',pnZoom);
 /* 샘플: 교재 화면과 같은 파일을 한 번만 받아 작은 그림으로. 창을 닫으면 사라짐(기기에 안 남김) */
 function pnImg(doc,n,w,q){return doc.getPage(n).then(function(p){var v=p.getViewport({scale:1}),vp=p.getViewport({scale:w/v.width}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);return p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){var u=c.toDataURL('image/jpeg',q);c.width=0;return u;});});}
@@ -121,6 +128,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   else if(d.pna!==undefined){var L=pnL(),k2=pnKey(L);if(pnPick(L).length){PN.off[k2]={};for(var i=1;i<=PN.n[k2];i++)PN.off[k2][i]=1;}else PN.off[k2]={};}
   else if(d.pn)PN.k=d.pn;else if(d.pni)PN.id=d.pni;else if(d.pnl){PN.lv=d.pnl;PN.id='';}else if(d.pnv){PR.wlv=d.pnv;PR.ws={};PN.wi=0;}
   else if(d.pns){var c=PR.wlv,s=(WBSET[c]||[])[+d.pns],on=prSetOn(c,+d.pns);s[2].forEach(function(g){if(on)delete PR.ws[c+':'+g];else PR.ws[c+':'+g]=1;});}
+  else if(d.pnz){WB.ps=d.pnz;try{localStorage.setItem('yl-wbps',d.pnz);}catch(x){}}
   else if(d.pny){WB.lay=d.pny;wbSave();}
   pnDraw();window.scrollTo(0,y);if(d.pn||d.pni||d.pnl||d.pnre!==undefined)pnLoad();});
 /* 2026-12-24 율미: 강의실 AI가 살아 있게. 학생이 하는 일(재생 · 멈춤 · 반 · 끝 · 교재 넘김 · 인쇄 · 앱 · 전체 화면 · 오래 멈춤 · 목표 달성 · 오래 공부 · 늦은 밤)에
