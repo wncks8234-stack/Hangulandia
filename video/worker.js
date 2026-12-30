@@ -10,7 +10,7 @@ const PARENTS = 'https://coreanayoolmi.com https://www.coreanayoolmi.com https:/
 const SB_URL = 'https://ycjnjjcmnxwsgclllzch.supabase.co', SB_KEY = 'sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM'; // 누구나 봐도 되는 공개 키
 const seen = new Map(); // 표 → { exp, ok } (이 기계 안에서만 잠깐 기억)
 
-const BOOK = /^book\/(LH|SS|GE)\/[A-Za-z0-9-]{1,60}\.pdf$/;
+const BOOK = /^book(?:put)?\/(LH|SS|GE)\/[A-Za-z0-9-]{1,60}\.pdf$/;
 async function ticketOk(env, t, vid) {
   if (!TKT.test(t) || !(VID.test(vid) || BOOK.test(vid))) return false;
   const k = t + '/' + vid, now = Date.now(), c = seen.get(k);
@@ -110,6 +110,14 @@ async function book(env, req, t, key) {
   const o = req.headers.get('origin') || '', okO = (PARENTS + (env.DEV_PARENTS ? ' ' + env.DEV_PARENTS : '')).split(' ').includes(o);
   const wrap = r => { if (okO) r.headers.set('access-control-allow-origin', o); r.headers.set('vary', 'origin'); return r; };
   if (!BOOK.test(key)) return wrap(no(404, 'not found'));
+  /* 넣기: 서버 함수 book-sync만(넣기 표 'bookput/…'는 서버만 만들 수 있음) */
+  if (req.method === 'PUT') {
+    if (!await ticketOk(env, t, key.replace(/^book\//, 'bookput/'))) return no(403, 'closed');
+    const b = await req.arrayBuffer();
+    if (b.byteLength > 40e6 || new TextDecoder().decode(b.slice(0, 5)) !== '%PDF-') return no(415, 'pdf only');
+    const o = await env.BUCKET.put(key, b, { httpMetadata: { contentType: 'application/pdf' } });
+    return new Response(JSON.stringify({ size: o.size }), { headers: { 'content-type': 'application/json' } });
+  }
   if (!await ticketOk(env, t, key)) return wrap(no(403, 'closed'));
   const f = await env.BUCKET.get(key);
   if (!f) return wrap(no(404, 'not found'));
@@ -118,8 +126,8 @@ async function book(env, req, t, key) {
 
 export default {
   async fetch(req, env, ctx) {
-    if (req.method !== 'GET' && req.method !== 'HEAD') return no(405, 'method');
     const u = new URL(req.url), p = u.pathname.split('/').slice(1);
+    if (req.method !== 'GET' && req.method !== 'HEAD' && !(req.method === 'PUT' && p[0] === 'b')) return no(405, 'method');
     try {
       if (p[0] === '_lib' && p.length === 2 && FILE.test(p[1])) return await file(env, ctx, req, '_lib/' + p[1], true);
       if (p[0] === 'e' && p.length === 2) {
