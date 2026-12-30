@@ -1,6 +1,6 @@
 /* ---------- demo data (?demo=1) ---------- */
 var DEMO_LESSONS=[["LH",1,"자음 · 모음","Consonantes y vocales",1],["LH",2,"쌍자음 · 복합 모음","Consonantes dobles y vocales compuestas",0],["LH",3,"받침 · 발음 규칙","Batchim y reglas de pronunciación",0],["LH",4,"실전 읽기 · 인사","Lectura real y saludos",0],["SS",1,"자기소개","Presentarte",1],["SS",2,"물건과 장소","Objetos y lugares",0],["SS",3,"날짜와 시간","Fecha y hora",0],["SS",4,"날씨와 옷","Clima y ropa",0],["SS",5,"기분과 몸 상태","Emociones y salud",0],["SS",6,"카페에서 주문하기","Pedir en un café",0],["SS",7,"과거와 미래","Pasado y futuro",0],["SS",8,"나의 꿈과 한국 여행","Mis sueños y viajar a Corea",0],["GE",1,"조사","Partículas",1],["GE",2,"동사 · 형용사 · 어미","Verbos, adjetivos y terminaciones",0],["GE",3,"관형사 · 수 · 부사","Modificadores, números y adverbios",0],["GE",4,"문장 성분","Partes de la oración",0],["GE",5,"이어 쓰기 · 관형형","Unir oraciones y forma adnominal",0],["GE",6,"높임","Cortesía",0],["GE",7,"시제 · 부정","Tiempos y negación",0],["GE",8,"사동 · 피동","Causativa y pasiva",0]];
-var DEMO_ST=null,DEMO_ONB=null;if(DEMO)LOC={LH:'MX$100',SS:'MX$200',GE:'MX$200'};
+var DEMO_ST=null,DEMO_ONB=null;if(DEMO)LOC={LH:'MX$100',SS:'MX$200',GE:'MX$400'};
 var DEXT=0;
 function demoRpc(n,b){
   if(n==='web_parts')return Promise.resolve(/[?&]parts=1/.test(location.search)?[{lesson:'LH-1',level:'LH',no:1,ready:true,open:true,parts:[{no:1,ko:'자음 모양과 이름',es:'Forma y nombre',s:0,e:310,book:'cons',recall:{ko:'기역은 어떤 글자예요?',es:'¿Cuál es 기역?',o:['ㄱ','ㄴ','ㄷ'],a:0}},{no:2,ko:'자음 소리',s:310,e:640,book:'cons'},{no:3,ko:'모음',s:640,e:1010,book:'vow'},{no:4,ko:'글자 만들기',s:1010,e:1500,book:'make'}]}]:[]);
