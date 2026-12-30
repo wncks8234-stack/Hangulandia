@@ -3,6 +3,7 @@ var DEMO_LESSONS=[["LH",1,"자음 · 모음","Consonantes y vocales",1],["LH",2,
 var DEMO_ST=null,DEMO_ONB=null;if(DEMO)LOC={LH:'MX$100',SS:'MX$200',GE:'MX$400'};
 var DEXT=0;
 function demoRpc(n,b){
+  if(n==='web_parts'&&/[?&]onb=1/.test(location.search))return Promise.resolve([[407,1267,1462,2071],[510,893,1567],[1002,1501,1912],[470,931,1575]].map(function(e,i){return {lesson:'LH-'+(i+1),level:'LH',no:i+1,ready:true,open:true,seen:[],parts:e.map(function(x,k){return {no:k+1,ko:'조각 '+(k+1),es:'Parte '+(k+1),s:k?e[k-1]:0,e:x};})};}));
   if(n==='web_parts')return Promise.resolve(/[?&]parts=1/.test(location.search)?[{lesson:'LH-1',level:'LH',no:1,ready:true,open:true,parts:[{no:1,ko:'자음 모양과 이름',es:'Forma y nombre',s:0,e:310,book:'cons',recall:{ko:'기역은 어떤 글자예요?',es:'¿Cuál es 기역?',o:['ㄱ','ㄴ','ㄷ'],a:0}},{no:2,ko:'자음 소리',s:310,e:640,book:'cons'},{no:3,ko:'모음',s:640,e:1010,book:'vow'},{no:4,ko:'글자 만들기',s:1010,e:1500,book:'make'}]}]:[]);
   if(n==='rain_board')return Promise.resolve({state:'ok',players:7,best:1840,me:{rank:4,n:1840,lv:1},reset:'2026-12-28T06:00:00Z',top:[['Valentina',5240,3],['Mateo',3310,2],['Camila',2650,1],[lang==='ko'?'나':'Yo',1840,1],['Diego',1420,0],['Sofi',620,0],['Leo',210,0]].map(function(x,i){return {nick:x[0],n:x[1],lv:x[2],rank:i+1,me:i===3};})});
   if(n==='rain_start')return Promise.resolve({ok:true,run:'demo'});
@@ -23,10 +24,11 @@ function demoRpc(n,b){
     var ls=DEMO_LESSONS.map(function(r){var id=r[0]+'-'+r[1];var own=!none&&(r[0]===DLV||DLOW.indexOf(r[0])>=0);
       var p=((alld&&r[0]===DLV)||(!none&&DLOW.indexOf(r[0])>=0))?{s:900,d:900,done:true,at:st}:id===DLV+'-1'&&!none?{s:900,d:900,done:true,at:st}:id===DLV+'-2'&&!none?{s:520,d:1000,done:false,at:new Date().toISOString()}:null;
       return {id:id,level:r[0],no:r[1],title_ko:r[2],title_es:r[3],minutes:r[0]==='LH'?16:null,free:!!r[4]&&r[0]==='LH',video:false,pdf:r[0]==='LH'?r[0]+'/'+id+'.pdf':null,open:own||(!!r[4]&&r[0]==='LH'),seconds:p?p.s:0,duration:p?p.d:null,done:p?p.done:false,seen_at:p?p.at:null};});
+    if(/[?&]onb=1/.test(location.search)&&!none){ls.forEach(function(x){x.seconds=0;x.duration=null;x.done=false;x.seen_at=null;x.video=x.level==='LH';});st=new Date().toISOString();end=new Date(Date.now()+(DLV==='LH'?50:100)*864e5).toISOString();}
     var td=new Date(),iso=function(d){return localISO(d);},days=[],pat=[1300,0,1150,1900,0,600,1250,1400,0,2000,1200,0,0,1300,1700,500,0,1250,1900,1200,0,1050];
     if(!none&&!/[?&]new=1/.test(location.search))for(var i=1;i<=pat.length;i++){var d=new Date(td);d.setDate(td.getDate()-i);if(pat[i-1])days.push({d:iso(d),s:pat[i-1]});}
     var g=new Date(td);g.setDate(td.getDate()+28);
-    var fresh=/[?&]new=1/.test(location.search),aiq=(location.search.match(/[?&]ai=(\w+)/)||[])[1];
+    var fresh=/[?&](new|onb)=1/.test(location.search),aiq=(location.search.match(/[?&]ai=(\w+)/)||[])[1];
     DEMO_ST=DEMO_ST||{ai:{ai:aiq?'ai_'+aiq:'ai_star',owned:aiq?['ai_star','ai_'+aiq]:['ai_star'],picked:!fresh},plan:fresh?{}:{goal:iso(g),min:20},days:days};
     return Promise.resolve({name:'Sofía',email:'sofia@example.com',lang:null,now:td.toISOString(),today:iso(td),ai:DEMO_ST.ai,plan:DEMO_ST.plan,days:DEMO_ST.days,purchases:none?[]:[{level:DLV,starts_at:st,ends_at:end,active:true,amount:DLV==='LH'?5:10,currency:'USD'}].map(function(p){if(DPK)p.pack=true;return p;}).concat(DLOW.map(function(l){return {level:l,starts_at:st,ends_at:new Date(Date.now()+(DLEFT+(DEXT?3:0)-(l==='LH'&&DLV==='GE'?73:DLEFT>50?40:0)-(l==='LH'&&DLV==='SS'&&DLEFT>50?33:0))*86400000).toISOString(),active:true};}),DPAST&&DLV!=='LH'?[{level:'LH',starts_at:'2026-10-01T00:00:00Z',ends_at:'2026-11-20T00:00:00Z',active:false}]:[]),lessons:ls,test:DEMO_ST.test||null,can:DEMO_ST.can||{LH:true,SS:!none,GE:false},gifts:DEMO_ST.gifts||[]});
   }

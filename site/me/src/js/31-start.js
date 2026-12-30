@@ -9,7 +9,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   var ov=onbView(parts[0]);
   $root.innerHTML=ov?ov:parts[0]==='ai'&&needOnboard()?shell('ai',vOnboard()):parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
   railShape();moSee();hbSee();if(parts[0]==='rain')rainOpen();else rainClose();
-  if(parts[0]==='ai'&&needOnboard())obEnter();
+  if(parts[0]==='ai'&&needOnboard())obEnter();setTimeout(ccUp,document.documentElement.classList.contains('crvt')?700:120);
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
   window.scrollTo(0,0);
@@ -56,8 +56,8 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='swacct'){clear();login(1);}
   else if(el.dataset.act==='rdadd')rdAdd();
   else if(el.dataset.act==='rdlater')rdLater();
-  else if(el.dataset.act==='stnext')stNext();
-  else if(el.dataset.act==='stskip'){ST1=2;moCls('mo-st',800);route();}
+  else if(el.dataset.act==='wlnext')wlNext();
+  else if(el.dataset.act==='wlskip')wlNext();
   else if(el.dataset.act==='inbx'){try{sessionStorage.setItem('yl-inb','x');}catch(e){}route();}
   else if(el.dataset.act==='mnav'){navOpen(!document.documentElement.classList.contains('mnav'));}
   else if(el.dataset.act==='mclose'){navOpen(false);}

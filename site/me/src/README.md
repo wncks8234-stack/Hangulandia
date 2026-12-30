@@ -13,6 +13,7 @@
 | 보기용 가짜 학생(?demo=1) | 03-demo-data | |
 | 홈 · AI가 하는 말 · 앱 정원 | 09-home-parts, 10-home | 11-home-ai-garden |
 | 처음 온 학생(무료 질문 · 안내) · 홈 화면 바로가기 | 30-first-visit | 12-help-free |
+| 결제한 학생 온보딩(열렸어요 → AI → 휴대폰 → 내 수업에서 해 보기). 보기 `&onb=1` | 33-welcome, AI 고르기는 07-ai-goal의 vOnboard | 16-welcome |
 | 화면 시작 · 바뀌는 움직임 · 주소 | 29-router, 31-start | 02-menu-lessons |
 | 메뉴 · 계정 · 탈퇴 | 08-menu-account | 02-menu-lessons, 09-account-help |
 | 오늘의 카드 | 32-daily-card | 10-daily-card |
