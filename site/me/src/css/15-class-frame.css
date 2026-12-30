@@ -110,7 +110,7 @@ body .crvx{display:none}
 @media (min-width:761px) and (max-width:1000px){.crsay b{font-size:18px}.crsay{flex-wrap:wrap;row-gap:0}.crsay .st{flex:1 1 0}.crsay .sg{flex-basis:100%;text-align:left;padding-left:110px}}
 @media (min-width:761px) and (max-width:1000px) and (min-height:521px){.crhm2 .cry .im{height:270px;padding:18px}.crhm2 .cry .bcv{height:auto;width:min(100%,165px)}.crhm2 .cry .tx{padding-bottom:52px}.crhm2 .cry b{white-space:normal;font-size:26px}.crhm2 .cry i{white-space:normal}.crhm2 .cry>em{left:22px;right:auto;bottom:18px}}
 /* 2026-12-29 15:54 사장님(시안 2번): 고른 카드는 진한 갈색으로 뒤집힘. 안 고른 카드는 그대로 점선 · 흰색 */
-.crhm2 .cry:not(.no){background:var(--ink);border-color:var(--ink)}.crhm2 .cry:not(.no) .im{background:#FFF6DC;border-radius:13px;margin:8px 8px 0}.crhm2 .cry:not(.no) b{color:#FFFBF3}.crhm2 .cry:not(.no) small,.crhm2 .cry:not(.no) i{color:#D9C9B4}.crhm2 .cry:not(.no)>em{color:#F9DC78}/* 16:00 사장님: 카드와 헷갈리지 않게 '입장하기'는 노랑 */.crhm2 .crgo:not(:disabled){background:#F9DC78;color:#3F3129}.crhm2 .cry.pop:not(.no){animation:crfl .4s ease-out}@keyframes crfl{from{background:#FFFDF6;border-color:#DCCDB9}}
+.crhm2 .cry:not(.no){background:var(--cc);border-color:var(--cc)}.crhm2 .cry:not(.no) .im{background:#FFFDF8;border-radius:13px;margin:8px 8px 0}.crhm2 .cry:not(.no) small,.crhm2 .cry:not(.no) i{color:#5C4E43}.crhm2 .cry:not(.no)>em{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}/* 16:00 사장님: 카드와 헷갈리지 않게 '입장하기'는 노랑 */.crhm2 .crgo:not(:disabled){background:#F9DC78;color:#3F3129}.crhm2 .cry.pop:not(.no){animation:crfl .4s ease-out}@keyframes crfl{from{background:#FFFDF6;border-color:#DCCDB9}}
 @media (max-width:760px) and (orientation:portrait){.crhm2 .cry:not(.no) .im{width:calc(46% - 8px);height:calc(100% - 16px);margin:8px 0 8px 8px}}@media (max-width:360px) and (orientation:portrait){.crhm2 .cry:not(.no) .im{width:calc(42% - 8px)}}
 @media (prefers-reduced-motion:reduce){.crhm2 .cry.pop:not(.no){animation:none}}
 /* 2026-12-29 15:00 사장님: 휴대폰에도 AI 안내. 카드 위에 낮은 한 줄 */
@@ -127,10 +127,10 @@ body .crvx{display:none}
 @media (prefers-reduced-motion:reduce){.hbr .fg i{animation:none}}
 @media (prefers-reduced-motion:reduce){.crsay *{animation:none!important}}
 /* 빈 카드: 흩어진 조각 · 펼친 교재 */
-.cry.no .im>svg{width:100%;height:100%;min-height:0;box-sizing:border-box;padding:4px 10px}.crpz.mix{overflow:visible}.crpz.mix .pc{transition:translate .5s ease}.crpz.mix .pc:nth-of-type(1){translate:-9px -8px;rotate:-2deg}.crpz.mix .pc:nth-of-type(2){translate:11px -5px;rotate:2.5deg}.crpz.mix .pc:nth-of-type(3){translate:-7px 9px;rotate:1.5deg}.crpz.mix .pc:nth-of-type(4){translate:10px 10px;rotate:-2deg}.crpz.mix .pc{transform-box:fill-box;transform-origin:center}
-.cry.no:hover .crpz.mix .pc{translate:0 0;rotate:0deg}
-.cry .im{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.cry .im .fan{position:relative;display:block;width:34%;max-width:150px;aspect-ratio:640/905}.cry .fan .bcv{position:absolute;inset:0;width:100%!important;height:100%!important;transform-origin:50% 130%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .4s ease}.fan .bcv img{border:1px solid #E6D9C4;border-radius:4px 9px 9px 4px;background:#FFF8E8}.cry.no .tx small:empty{display:none}
-@media (prefers-reduced-motion:reduce){.crpz.mix .pc,.fan .bcv{transition:none!important}}
+
+
+.cry .im{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.cry.no .tx small:empty{display:none}
+
 /* 2026-12-28 17:12 율미: 책갈피. 표지 위로 나온 리본에 보던 쪽 */
 .bcv .bkm{position:absolute;right:11cqw;top:-2.5cqw;width:13cqw;height:23cqw;font-style:normal;background:#E07A5F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:grid;place-items:start center}.bcv .bkm span{margin-top:4.5cqw;color:#FFFBF3;font:700 7.6cqw/1 'Noto Sans KR',sans-serif}
 .cry.no .tx{padding-bottom:22px}@media (max-width:760px) and (orientation:portrait){.crhm2 .cry.no .tx{padding-bottom:10px}.crhm2 .cry.no b{-webkit-line-clamp:3}}
@@ -217,3 +217,9 @@ body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118
 @media print{.ctpr{display:block;width:100vw;height:100vh;object-fit:contain;background:#FFFDF8}}
 .lp-soon{margin:18px 0 0;font-size:18px;font-weight:700;color:var(--ink);text-align:center}.pb-soon{flex:none;font-size:15px;font-weight:700;color:var(--sub);white-space:nowrap}
 @media (max-width:760px){.cert{min-height:min(56dvh,460px);padding:34px 18px 26px}.cert h1{font-size:min(40px,8.7vw)}.cert .certn{font-size:21px}.certi{height:180px}.cert-LH .certi{height:145px}}
+/* 2026-12-30 15:24 사장님: 고르기 전 = 점선 빈칸, 고른 뒤 = 색. 레벨마다 강의 색 · 교재 색 */
+.crys{--v:#FBE39A;--b:#CFE2F5}.crys.c-SS{--v:#D3E6BF;--b:#FBE9B5}.crys.c-GE{--v:#F8D0DB;--b:#DFD8F2}.cry[data-crt="v"]{--cc:var(--v)}.cry[data-crt="b"]{--cc:var(--b)}
+.crhm2 .cry.no{border:0;background:#FFFDF8}.crhm2 .cry.no .im{background:none;color:#C2A77F}.crhm2 .cry.no .hole{width:auto;height:100%;max-width:100%;max-height:150px;fill:none;stroke-linecap:round;stroke-linejoin:round}.hole .d{stroke:currentColor;stroke-width:2.2;stroke-dasharray:6 5}.hole .p{stroke:#8A6A1F;stroke-width:3.2}.crhm2 .cry.no:hover .hole .d{stroke:#8A6A1F}
+@media (min-width:761px) and (min-height:521px){.crhm2 .cry.no{justify-content:center;text-align:center}.crhm2 .cry.no .tx{margin-bottom:auto}}
+@media (max-width:760px) and (orientation:portrait){.crhm2 .cry.no .hole{max-height:96px}.crhm2 .cry.no .im{width:36%}}
+@media (max-height:520px) and (orientation:landscape){.crhm2 .cry.no .tx{align-self:center;padding-bottom:12px}}
