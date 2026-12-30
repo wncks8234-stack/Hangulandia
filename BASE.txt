@@ -1,0 +1,1 @@
+기준: app-live {"version": "20261230.0831-781de3d", "channel": "prod"} · site-live 98da16f9 · 2026-12-30 저녁
