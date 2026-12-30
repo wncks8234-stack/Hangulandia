@@ -36,7 +36,7 @@
 1. 둘러보기: 무료 강의(LH-1, is_free)가 열리는지, `_me/free/LH-sample.pdf`가 있는지.
 2. 결제: 최근 7일 `pay_tickets`(결제 창 열림) 수와 `pay_events` transaction.completed 수. 창은 열렸는데 알림이 0이면 회색. paddle-webhook 로그(`query_logs` edge-function)에서 401 · 500.
 3. 강의 열림: 결제 알림은 왔는데 `web_purchases`가 없는 결제(lights key pay_open), 'blocked' 이유.
-4. 강의 보기: 영상 연결 수(`web_lessons.bunny_video_id`), Vault의 Bunny 키 2개, `web_play_v2`가 not_ready를 돌려주는지.
+4. 강의 보기: 영상 연결 수(`web_lessons.bunny_video_id`, 'r2:'로 시작하면 Cloudflare R2 영상), `web_play_v2`가 not_ready를 돌려주는지. **2026-12-30 사장님: Bunny는 이제 안 써요.** 영상은 R2로만 틀어요. Vault에 Bunny 키가 없는 건 문제가 아니에요: 노랑으로 치지 않고, 사장님께 Bunny 키를 묻지 않아요. 'r2:'가 아닌 옛 Bunny 영상 번호가 남아 있으면 그 강의만 적어요.
 5. 진도 기록: 최근 7일 `web_progress` 저장 수, `watched_s`가 seconds보다 크게 튄 줄, `play_devices`에 30일 넘은 줄이 남았는지(있으면 노랑), 24시간에 기기 3개 넘는 계정 수(알림만, 막지 않음).
 6. 14일 환불: 환불됐는데 열려 있는 결제(refund_open), 50분 넘게 보고 환불된 결제(refund_over), 같은 학생 두 번 이상.
 7. 기간 끝: 3일 안에 끝나는 학생 수, 무료 연장을 레벨에서 두 번 쓴 학생(있으면 빨강 — 규칙 고장).
