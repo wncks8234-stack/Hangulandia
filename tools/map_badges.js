@@ -16,6 +16,6 @@ const srv = http.createServer((q, r) => { const f = path.join(OUT, decodeURIComp
   execFileSync('python3', ['-c', `import sys,glob,os
 from PIL import Image
 for f in glob.glob(sys.argv[1]+'/*.png'):
-    m=Image.open(f).convert('RGBA');m=m.crop(m.getbbox());m.thumbnail((112,112),Image.LANCZOS);m.save(os.path.join(sys.argv[2],'jr-f-'+os.path.basename(f)[:-4]+'.webp'),quality=88,method=6)`, TMP, path.join(R, 'assets/media')]);
+    m=Image.open(f).convert('RGBA');m=m.crop(m.getbbox());m.thumbnail((112,112),Image.LANCZOS);[m.save(q+os.path.basename(f)[:-4]+'.webp',quality=88,method=6) for q in sys.argv[2:]]`, TMP, path.join(R, 'assets/media/jr-f-'), path.join(R, 'site/me/img/ep/')]); /* 학생 화면 퍼즐도 같은 그림(12/30) */
   console.log(ids.length + '장');
 })();
