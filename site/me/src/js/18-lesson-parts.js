@@ -59,7 +59,7 @@ function segTick(L,t){if(ptOver(L,t))return;if(!SEG||SEG.id!==L.id){try{ptFree(L
 /* 다음에 볼 조각: 바로 뒤 → 없으면 아직 안 본 조각 */
 function segNx(L){var A=((ptOf(L.id)||{}).parts)||[],q=ptSeen(L.id);return A[A.indexOf(SEG.p)+1]||A.filter(function(p){return p.no!==SEG.no&&q.indexOf(p.no)<0&&!ptLk(L,p.no);})[0]||null;}
 /* 문제와 답이 영상 칸보다 길면 잘리던 것 → 칸 위에 떠서 필요한 만큼 길어짐 */
-function ptFit(){var o=document.querySelector('#player .ptend'),b=document.getElementById('player');if(!o||!b)return;o.style.cssText='';if(!fsOn()||o.scrollHeight<=o.clientHeight+1)return;var r=b.getBoundingClientRect();o.style.cssText='position:fixed;inset:auto;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;min-height:'+r.height+'px;max-height:'+Math.max(r.height,window.innerHeight-r.top-64)+'px;box-sizing:border-box;z-index:40';}
+function ptFit(){var o=document.querySelector('#player .ptend'),b=document.getElementById('player');if(!o||!b)return;o.style.cssText='';if(!fsOn()||o.scrollHeight<=o.clientHeight+1)return;var r=b.getBoundingClientRect();var H=window.innerHeight,pd=window.innerWidth>H?8:64,ne=o.scrollHeight+4,tp=Math.max(4,Math.min(r.top,H-pd-ne));o.style.cssText='position:fixed;inset:auto;left:'+r.left+'px;top:'+tp+'px;width:'+r.width+'px;min-height:'+r.height+'px;max-height:'+Math.max(r.height,H-tp-pd)+'px;box-sizing:border-box;z-index:40';}
 window.addEventListener('resize',function(){setTimeout(ptFit,60);});
 function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)return;var P=ptOf(L.id),A=(P&&P.parts)||[],nx=segNx(L),up=!nx&&!ptLim(L)?nextUp(L):null,R=SEG.p.recall,ko=lang==='ko';
   var bkn=SEG.p.book&&PTBN[SEG.p.book]?PTBN[SEG.p.book][ko?0:1]:'';
@@ -69,7 +69,7 @@ function segAfter(L){var box=document.getElementById('player');if(!box||!SEG)ret
   if(lk){h+='<p class="ptq">'+lc(lk+'분만 더 보면 이 조각을 다 봐요','Mira '+lk+' min más y terminas esta parte')+'</p>';R=null;go=go.replace(' hidden','');}
   if(R&&R.o&&R.o.length)h+='<p class="ptq0">'+lc('떠올려 봐요 · 점수는 없어요','Recuerda · sin puntos')+'</p><p class="ptq">'+esc(ko?R.ko:(R.es||R.ko))+'</p><div class="pto">'+R.o.map(function(o,i){return '<button data-ptr="'+i+'">'+esc(o)+'</button>';}).join('')+'</div><p class="ptf" aria-live="polite"></p>';
   else if(!lk)h+='<p class="ptq">'+lc('조각 하나 끝!','¡Parte terminada!')+'</p>';
-  var d=document.createElement('div');d.innerHTML=h+go+'</div>';box.appendChild(d.firstChild);if(up)CR.adv=crNextSet(L);ptFit();}
+  var d=document.createElement('div');d.innerHTML=h+go+'</div>';box.appendChild(d.firstChild);CR.adv=up?crNextSet(L):nx&&!lk&&!ptLk(L,nx.no)?{l:L.id,n:nx.no}:null;ptFit();}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-pt],[data-ptgo],[data-ptr]');if(!t)return;
   if(t.dataset.pt){var L=byId(t.dataset.pt);if(L&&L.open)segStart(L,+t.dataset.ptn);return;}
   var L2=SEG&&byId(SEG.id);if(!L2)return;

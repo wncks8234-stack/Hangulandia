@@ -50,14 +50,14 @@ function vStart(){
   else if(i===1){var W=[['dk-v',lc('강의를 봐요','Mira la clase'),lc('원하는 시간에, 몇 번이든','Cuando quieras, las veces que quieras')],['dk-b',lc('교재에 써 봐요','Escribe en tu material'),lc('화면으로 보거나 인쇄해요','En pantalla o impreso')],['dk-a',lc('앱에서 복습해요','Repasa en la app'),lc('배운 단어를 놀면서','Juega con las palabras que aprendiste')],
       nx?['lv-'+nx,lc(lvName(nx)+'으로 올라가요','Pasa a '+lvName(nx)),lc('다 배우면 다음 레벨로','Cuando termines, el siguiente nivel')]:['lv-GE',lc('수료증을 받아요','Recibe tu certificado'),lc('꽃잎까지 모두 마치면','Al completar Pétalo')]];
     body='<h1 class="hand">'+lc('앞으로의 여정이에요','Este es tu camino')+'</h1><ol class="on1-w">'+W.map(function(x){return '<li>'+img(x[0],'','')+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></li>';}).join('')+'</ol>';btn=lc('다음','Siguiente');}
-  else{body=img('hero-'+L.id,'','on1-h')+'<h1 class="hand">'+lc('오늘은 5분만 해요','Hoy, solo 5 minutos')+'</h1><p class="on1-p">'+esc(lvName(L.level)+' '+lc(L.no+'강','· Clase '+L.no)+' · '+title(L))+'</p><p class="on1-p">'+lc('멈춘 곳부터 언제든 이어서 봐요.','Después sigues donde te quedaste.')+'</p>';btn=lc('수업 시작하기','Empezar la clase');}
+  else{body=img('hero-'+L.id,'','on1-h')+'<h1 class="hand">'+lc('오늘은 첫 조각만 봐요','Hoy, solo la primera parte')+'</h1><p class="on1-p">'+esc(lvName(L.level)+' '+lc(L.no+'강','· Clase '+L.no)+' · '+title(L))+'</p><p class="on1-p">'+lc('멈춘 곳부터 언제든 이어서 봐요.','Después sigues donde te quedaste.')+'</p>';btn=lc('수업 시작하기','Empezar la clase');}
   if(appDev==='pc'){
     var pt='<span>'+(i+1)+' / 3</span>'+(i<2?'<button class="lk" data-act="stskip">'+lc('건너뛰기','Saltar')+'</button>':'<span></span>'),pb='<button class="pill" data-act="stnext">'+btn+'</button>';
     if(i===1)return onPc(pt,body.replace('on1-w','onp-w'),pb,'');
     var q=body.indexOf('<h1');return onPc(pt,body.slice(q).replace(/on1-p/g,'onp-p'),pb,i===0?img('ym-2','','y'):img('hero-'+L.id,'','h'));
   }
   return '<div class="on1">'+top+'<div class="on1-m">'+body+'</div><div class="on1-b"><button class="pill" data-act="stnext">'+btn+'</button></div></div>';}
-function stNext(){if(ST1<2){ST1++;moCls('mo-st',800);route();return;}var L=contLesson();ST1=0;onbMark('seen');location.hash='#/lesson/'+L.id;}
+function stNext(){if(ST1<2){ST1++;moCls('mo-st',800);route();return;}var L=contLesson();ST1=0;onbMark('seen');CRQ=L.id;location.hash='#/lesson/'+L.id;}
 /* 홈 위 한 줄: '나중에'를 누른 사람에게 다음 방문 때 한 번, 이틀 뒤 한 번 더. 그다음은 묻지 않아요 */
 function inBand(){
   if(SA&&!mine().length&&!lastEnded())return '<div class="inb"><p><b>'+lc('이 계정에는 수업이 없어요','Este correo no tiene cursos')+'</b><small>'+esc(S.email||'')+'</small></p><button class="lk" data-act="swacct">'+lc('다른 계정으로','Cambiar de cuenta')+'</button></div>';
