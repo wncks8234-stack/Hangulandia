@@ -247,7 +247,25 @@
           if (v && ((+v.level || 0) > m || (+v.place || 0) > m)) { v.level = Math.min(+v.level || 0, m); v.place = Math.min(+v.place || 0, m); LS.setItem('yoolmi-level', JSON.stringify(v)); ch = true; }
         } else LS.setItem('yoolmi-app-max', '0');
       }
+      if (startClass(r)) ch = true;
     } catch (e) {}
+    return ch;
+  }
+  /* 2026-12-30 09:51 사장님: 새싹부터 산 학생은 묻지 않고 새싹에서 시작. 씨앗은 에피소드만 보고 비법책은 안 받음.
+     판단은 여기 한 곳: 산 레벨 목록(enrollments, 끝난 것도 남아 있음)에 씨앗(LH)이 없으면 hl-nolh = 1. 화면은 window.__noLH()로 물음.
+     서버로 올라가지 않는 값이고, '씨앗을 마쳤음'(yoolmi-grad-LH) 같은 가짜 기록은 만들지 않음. 이미 씨앗을 하던 학생은 그대로 둠 */
+  function startClass(r) {
+    var LV = { LH: 0, SS: 1, GE: 2 }, low = 9, was = LS.getItem('hl-nolh') || '0', now = '0', ch = false;
+    (r.enrollments || []).forEach(function (e) { var i = e ? LV[e['class']] : null; if (i != null) low = Math.min(low, i); });
+    if (low > 0 && low < 9 && r.app_level >= low) {
+      var v = null, used = false; try { v = JSON.parse(LS.getItem('yoolmi-level') || 'null'); } catch (e) {}
+      if (!v || !(+v.level > 0)) {
+        for (var i = 0; i < LS.length; i++) if (/^yoolmi-(book-(?!story)|hw-LH|qwater-LH|qh-LH|trek-\d|wr-)/.test(LS.key(i) || '')) { used = true; break; }
+        if (!used) { v = v || {}; v.level = low; v.place = Math.max(+v.place || 0, low); LS.setItem('yoolmi-level', JSON.stringify(v)); ch = true; }
+      }
+      if (!used) now = '1';
+    }
+    if (was !== now) { LS.setItem('hl-nolh', now); ch = true; }
     return ch;
   }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }

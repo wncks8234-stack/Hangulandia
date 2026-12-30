@@ -262,7 +262,7 @@
   function seedHide() { var c = D.getElementById('hl-noseed'); if (get() === 'seed') { if (!c && D.head) { c = D.createElement('style'); c.id = 'hl-noseed'; c.textContent = 'img.plant-sway{opacity:0!important}'; D.head.appendChild(c); } } else if (c) c.remove(); }
   try { seedHide(); setInterval(seedHide, 400); } catch (e) {}
   /* 화면이 다 자리 잡을 때까지(들어오는 움직임이 끝날 때까지) 기다렸다가 심음 */
-  function lightSeed(plant, done) { var n = 0, p = ''; (function w() { var r = plant && plant.getBoundingClientRect(), s = r ? [r.left, r.top, r.width].map(Math.round).join() : ''; if (plant) plant.style.animation = 'none'; if (plant && n++ < 14 && (s !== p || n < 4)) { p = s; setTimeout(w, 130); return; } lightSeed1(plant, function () { set('home'); seedHide(); if (done) done(); }); })(); }
+  function lightSeed(plant, done) { var n = 0, p = ''; (function w() { var r = plant && plant.getBoundingClientRect(), s = r ? [r.left, r.top, r.width].map(Math.round).join() : ''; if (plant) plant.style.animation = 'none'; if (plant && n++ < 14 && (s !== p || n < 4)) { p = s; setTimeout(w, 130); return; } (W.__noLH && W.__noLH() ? function (p1, f) { levelGift('rain', p1, f); } : lightSeed1)(plant, function () { set('home'); seedHide(); if (done) done(); }); })(); }
   function lightSeed1(plant, done) {
     var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
@@ -288,12 +288,13 @@
   function levelGift(kind, plant, done) {
     var t2;
     if (kind === 'rain') {
+      var nw = W.__noLH && W.__noLH(); /* 12/30: 새싹부터 시작하는 학생은 심은 꽃이 없음 */
       t2 = ['봄비를 마신 땅에서 새싹이 돋았어요.\n이제 이 숲을 함께 되살려요!', 'La tierra bebió la lluvia y salió un brote. ¡Revivamos juntos este bosque!'];
       plantStage(plant, 'rgba(52,70,104,.5)', { i: ['soil-s', 'cloud1', 'cloud2', 'drop', 'splash', 'spr1', 'spr2', 'spr3'], t: t2 }, function (k) {
         var S = k.S, cx = k.cx, w = S * .7, top = Math.max(128, k.Y - S * .28), land = k.Y + S * .84;
         k.at(150, function () { k.put('soil-s', 'rise'); });
-        k.at(450, function () { k.say('심어 준 꽃 덕분에 잿빛 들판이 되살아났어요.', 'Gracias a tu flor, el campo de ceniza volvió a la vida.'); });
-        k.at(3300, function () { k.say('그 소식을 듣고,\n비구름이 마른 숲으로 달려왔어요.', 'Una nube oyó la noticia y corrió al bosque seco.'); });
+        k.at(450, function () { nw ? k.say('불이 지나간 숲이 바싹 말랐어요.', 'El fuego dejó seco el bosque.') : k.say('심어 준 꽃 덕분에 잿빛 들판이 되살아났어요.', 'Gracias a tu flor, el campo de ceniza volvió a la vida.'); });
+        k.at(3300, function () { nw ? k.say('숲을 돕고 싶어서\n비구름이 달려왔어요.', 'Una nube quiso ayudar\ny vino corriendo.') : k.say('그 소식을 듣고,\n비구름이 마른 숲으로 달려왔어요.', 'Una nube oyó la noticia y corrió al bosque seco.'); });
         k.at(5600, function () { k.say('“나도 도울래!” 아껴 둔 봄비를 뿌려 줘요.', '«¡Yo también ayudo!» Y regala su lluvia de primavera.'); });
         var sm = k.img('cloud1', w * .5, cx + S * .2, top - w * .16, 'opacity:0;z-index:3;');
         k.go(sm, [{ opacity: 0, transform: 'translateX(' + k.vw * .5 + 'px) scaleX(-1)' }, { opacity: .95, transform: 'translateX(0) scaleX(-1)' }], 1900, { delay: 3500, easing: 'cubic-bezier(.2,.7,.3,1)' });
