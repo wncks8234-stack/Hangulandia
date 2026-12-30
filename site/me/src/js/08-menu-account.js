@@ -62,7 +62,7 @@ function bmCancel(p){
   var ko=lang==='ko',d=BM.data;if(!d)return '';
   var r=(d.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active'&&x.refund_until&&new Date(x.refund_until)>Date.now();}).sort(function(x,y){return new Date(y.at)-new Date(x.at);})[0];
   if(!r)return '';
-  return '<a class="bmcan" href="https://paddle.net" target="_blank" rel="noopener"><span>'+(ko?'구매 취소(철회)':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+bmRfMin(p.level)+' →</small></a>';
+  return '<a class="bmcan" href="'+(hmIs(r)?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener"><span>'+(ko?'구매 취소(철회)':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+bmRfMin(p.level)+' →</small></a>';
 }
 function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();if(!BM.open)route();
   rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;if(!BM.open&&(!r||!r.ok))route();

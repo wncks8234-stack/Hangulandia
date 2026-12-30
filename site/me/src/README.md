@@ -21,7 +21,7 @@
 | 영상 재생 · 본 시간 저장 | 22-video-player | |
 | 강의 목록 · 레벨 | 11-class-list | 02-menu-lessons, 03-class-home |
 | AI 학습 플래너 | 05-ai-planner, 06-ai-tune, 07-ai-goal | 06-exam-ai, 08-ai-coach |
-| 결제 · 레벨 고르기 · 선물 | 14-billing, 17-payment, 24-gift | 04-test-gift-billing, 09-account-help |
+| 결제 · 레벨 고르기 · 선물 | 14-billing, 17-payment, 17-payment-oxxo(OXXO · 계좌이체), 24-gift | 04-test-gift-billing, 09-account-help |
 | 레벨 테스트 | 23-level-test | 04-test-gift-billing |
 | 시험 · 수료증 · 다음 레벨 | 26-level-up-exam | 06-exam-ai |
 | 인쇄하기 · 단어장 | 27-wordbook-print | |

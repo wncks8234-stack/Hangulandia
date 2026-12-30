@@ -14,7 +14,7 @@ begin
     r := r||'3='||(j->>'ok')||(select level||days||terms_ver||lang||gift from public.pay_consents where ticket=tk)||';';
     r := r||'4='||(public.pay_ticket_check('live','x1',u,'t_LH',tk,null)->>'ok')||';';
     j := public.pay_ticket_v2('LH', 'ana@example.com', '2026-12-26', 'ko'); r := r||'5='||(select gift from public.pay_consents where ticket=j->>'ticket')||';';
-    update public.pay_consents set agreed_at = now() - interval '2 days' where user_id = u;
+    update public.pay_consents set agreed_at = now() - interval '2 days' where user_id = u; update public.pay_tickets set expires_at = now() - interval '1 hour' where user_id = u and used_txn is null; -- 살아 있는 결제표의 동의는 남음(2026-12-30 OXXO)
     perform public.pay_ticket_v2('LH', null, '2026-12-26', 'es');
     r := r||'6='||(select count(*) from public.pay_consents where user_id=u)||exists(select 1 from public.pay_consents where ticket=tk)||';';
     begin perform public.admin_pay_consents(5); r := r||'7=no;'; exception when others then r := r||'7='||sqlerrm||';'; end;

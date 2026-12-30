@@ -32,6 +32,7 @@ js/14-billing.js
 js/15-admin.js
 js/16-admin-office.js
 js/17-payment.js
+js/17-payment-oxxo.js
 js/18-lesson-parts.js
 js/19-class-enter.js
 js/20-textbook.js

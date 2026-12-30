@@ -2,7 +2,7 @@
 function payCfg(){
   if(PAY.cfg)return Promise.resolve(PAY.cfg);
   if(DEMO)return Promise.resolve(PAY.cfg={env:null});
-  return rpc('pay_checkout_config').then(function(c){PAY.cfg=c||{env:null};var p=PAY.cfg.prices||{};
+  return Promise.all([rpc('pay_checkout_config'),hmLoad()]).then(function(z){var c=z[0];PAY.cfg=c||{env:null};var p=PAY.cfg.prices||{};
     ['LH','SS','GE','ALL'].forEach(function(l){if(p[l]){PRICE[l]=+p[l].usd;if(p[l].regular)PREG[l]=+p[l].regular;if(+p[l].days)PDAY[l]=+p[l].days;}});return PAY.cfg;}).catch(function(){return PAY.cfg={env:null};});
 }
 function payJs(){
@@ -14,7 +14,7 @@ function payInit(P,c){
   P.Initialize({token:c.token,eventCallback:function(ev){
     if(!ev)return;
     if(ev.name==='checkout.completed'){if(PAY.lv==='gift')giftWatch();else payWatch(PAY.lv);}
-    if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
+    if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+(PAY.lv!=='gift'&&hmOn(PAY.lv)?' <button class="lk" data-hm="oxxo" data-l="'+PAY.lv+'">'+lc('OXXO나 계좌이체로 내기','Pagar en OXXO o por transferencia')+' →</button>':'')+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
     if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll)m.hidden=true;}
   }});PAY.init=true;
 }
@@ -60,12 +60,13 @@ function bwClose(){var w=document.getElementById('bwm');if(!w)return;var b=w._b;
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-bwg]');if(g){var l=g.dataset.bwg;bwClose();buy(l,1);return;}if(e.target.closest&&e.target.closest('[data-bwx]'))bwClose();});
 document.addEventListener('keydown',function(e){var w=document.getElementById('bwm');if(!w)return;if(e.key==='Escape')bwClose();else if(e.key==='Tab'){var f=[].slice.call(w.querySelectorAll('button')),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
 window.addEventListener('hashchange',bwClose);
-function buy(l,ok){
+function buy(l,ok,card){
   if(PAY.busy)return;
   if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
   if(!ok&&bwNeed().length){bwOpen(l);return;}
-  payCfg().then(function(c){
+  Promise.all([payCfg(),PAY.hm?0:hmLoad()]).then(function(z){var c=z[0];
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
+    if(!card&&hmOn(l)){hmOpen(l,DEMO||!!(c&&c.token&&pr));return;}
     if(!c||!c.token||!pr||!uid){buyMsg(l,esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');return;}
     PAY.busy=true;buyMsg(l,esc(t('paying')));
     /* 결제표: 서버가 살 수 있는지 확인하고 줘요. 결제 알림 때 다시 확인해요. */

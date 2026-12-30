@@ -261,3 +261,5 @@ body.fsm .desk.mob{margin-top:0;padding:0 12px}
 @media (max-width:760px){.ntc small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;min-height:2.6em}.ntc{width:140px}
 .ntbody{gap:20px}.ntai{margin-top:0;font-size:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#fff;width:100%}.ntai .ntaif{width:28px;height:28px}
 .ntt0 b{font-size:13.5px}}
+/* 결제 방법 고르기 (2026-12-30) */
+.hmv{list-style:none;margin:0 0 10px;padding:0}.hmv li{border-bottom:1px solid var(--line)}.hmv .hmr{display:flex;align-items:center;gap:12px;width:100%;max-width:none;box-sizing:border-box;min-height:76px;padding:12px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.hmv span{flex:1;min-width:0}.hmv b{display:block;font-size:18px;line-height:1.4}.hmv small{display:block;margin-top:2px;font-size:15px;color:var(--sub)}.hmv i{font-style:normal;font-size:19px;color:var(--sub)}.hmr:hover b{text-decoration:underline;text-underline-offset:4px}
