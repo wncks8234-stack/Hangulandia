@@ -129,7 +129,7 @@ function vRoom(id){
     dTabs(L.id,null)+
     '<div class="rhd"><h2 class="hand">'+esc(title(L))+'</h2>'+
     '<p class="rmeta">'+[lmin(L)?t('mins',{m:lmin(L)}):'',bookPages(L)?(ko?'교재 ':'Material ')+bookPages(L):'',L.done?'<b class="ok">'+t('watched')+'</b>':(q?'<b>'+(ko?q+'% 들음':q+'% visto')+'</b>':''),L.open?'':t('locked')].filter(Boolean).join(' · ')+'</p><button class="fsb fsb2" data-dfull aria-pressed="false">'+fsLbl(false)+'</button></div>'+
-    (EXK[L.level]&&lvDone(L.level)&&!luCert(L.level)?'<p class="exnote">'+lc('강의를 모두 들었어요!','¡Terminaste todas las clases!')+' <a class="lk" href="'+(L.level==='SS'?'#/up':'#/exam/'+EXK[L.level].kind)+'">'+esc(L.level==='SS'?lc('꽃잎으로 올라가기','Subir a Pétalo'):exName(EXK[L.level].kind))+' →</a></p>':'')+
+    (EXK[L.level]&&lvDone(L.level)&&!luCert(L.level)?'<p class="exnote">'+lc('강의를 모두 들었어요!','¡Terminaste todas las clases!')+' <a class="lk" href="'+('#/exam/'+EXK[L.level].kind)+'">'+esc(L.level==='SS'?lc('꽃잎으로 올라가기','Subir a Pétalo'):exName(EXK[L.level].kind))+' →</a></p>':'')+
     /* 12/24 고양이: 다시 그릴 때마다 휴대폰에서 한순간 PC 창 모양(아래 독)으로 보이던 것 — 처음부터 휴대폰 모양으로 그려요 */
     '<div class="desk'+(dkMob()?' mob'+(window.innerWidth>window.innerHeight?' land':'')+(DK.mv?' vmini':''):'')+'" id="desk">'+
     order.map(function(k){var tl=dkName(k);

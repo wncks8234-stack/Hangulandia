@@ -5,7 +5,7 @@
 .tqo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .tqo button{border:1px solid var(--line2);background:#fff;border-radius:14px;padding:16px;font-size:19px;text-align:left;min-height:60px;color:var(--ink)}
 @media (hover:hover){.tqo button:hover{border-color:var(--ink)}}.tqo button.on{background:var(--yel2);border-color:var(--yel)}
-.upc{margin-top:14px;max-width:460px}.upo{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.upo>small{font-size:12px;font-weight:700;color:var(--sub)}.upo>b{font-size:18px}.upb{margin:4px 0}
+
 .exn{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.exn [aria-disabled=true]{opacity:.5}
 .cert{max-width:560px;margin:10px auto;border:2px solid var(--ink);border-radius:20px;padding:30px 24px;text-align:center;background:#FFFBF3}.cert small{color:var(--sub);letter-spacing:.08em}.cert h1{font-size:34px;margin:6px 0 10px}.certi{width:72px;height:72px}.certn{font-size:24px;font-weight:700;margin:14px 0 6px}.certs{font-size:22px;margin-top:18px}
 .tres{max-width:640px}.tres small{display:block;color:var(--sub);font-size:13px;margin-top:8px}.tri{width:64px;height:64px}

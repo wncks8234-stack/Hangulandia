@@ -183,7 +183,7 @@ var RA={open:false};
 function rmAIMsg(L){var ko=lang==='ko',q=pct(L),lv=L.level,ls=lessonsOf(lv),nx=ls.filter(function(x){return x.no===L.no+1;})[0];
   var today=Math.round(daySec(todayISO())/60),pk=todayPick(),goal=dGoal()?(dGoal().v||null):pk?Math.max(5,Math.round(baseMin(lv)*MULT[pk]/5)*5):null,m,a='';
   if(!L.open)return {m:lc(lvName(lv)+'을 시작하면 진도를 같이 챙겨 줄게요.','Cuando empieces '+lvName(lv)+', te acompaño con tu avance.'),a:'<a class="lk" href="#/billing">'+t('buy')+' →</a>'};
-  if(lvDone(lv)&&EXK[lv]&&!luCert(lv)){m=lc('강의를 모두 들었어요! 이제 '+exName(EXK[lv].kind)+'만 남았어요.','¡Terminaste todas las clases! Solo falta el examen.');a='<a class="lk" href="'+(lv==='SS'?'#/up':'#/exam/'+EXK[lv].kind)+'">'+lc('보러 가기','Ir')+' →</a>';}
+  if(lvDone(lv)&&EXK[lv]&&!luCert(lv)){m=lc('강의를 모두 들었어요! 이제 '+exName(EXK[lv].kind)+'만 남았어요.','¡Terminaste todas las clases! Solo falta el examen.');a='<a class="lk" href="'+('#/exam/'+EXK[lv].kind)+'">'+lc('보러 가기','Ir')+' →</a>';}
   else if(!L.done&&L.video){m=q?lc(L.no+'강을 '+q+'%까지 봤어요. 이어서 볼까요?','Vas en '+q+'% de la clase '+L.no+'. ¿Seguimos?'):lc('오늘은 '+L.no+'강부터 시작해요.','Hoy empezamos con la clase '+L.no+'.');}
   else if(!L.done&&!L.pdf){m=lc(L.no+'강 강의와 교재는 곧 올라와요.','La clase '+L.no+' y su material llegan pronto.');}
   else if(!L.done){m=lc(L.no+'강 영상은 곧 올라와요. 먼저 교재를 풀어 볼까요?','El video de la clase '+L.no+' llega pronto. ¿Empezamos con el material?');}

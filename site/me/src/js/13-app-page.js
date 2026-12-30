@@ -29,7 +29,7 @@ var PBI={vid:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cu
  ok:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
  gift:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18"/><path d="M12 9C10 5 6.5 5.5 7.5 8 8 9 12 9 12 9zM12 9c2-4 5.5-3.5 4.5-1-.5 1-4.5 1-4.5 1z"/></svg>'};
 function pbLock(l){
-  if(l==='GE')return {t:t('lockGE'),a:(LU&&LU.SS_UP&&LU.SS_UP.done?'<a class="lk" href="#/up">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+' →</a>':(luLoad(),'')),p:t('lockGEP')};
+  if(l==='GE')return {t:t('lockGE'),a:(LU&&LU.SS_UP&&LU.SS_UP.done?'<a class="lk" href="#/exam/SS_UP">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+' →</a>':(luLoad(),'')),p:t('lockGEP')};
   if(mine().some(function(p){return p.level==='LH';}))return {t:t('lockT'),a:'<a class="lk" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen de Semilla')+' →</a>',p:t('lockP')};
   return {t:t('lockT'),a:'<a class="lk" href="#/test" data-tr="1">'+(tdone()?t('testGo2'):t('testGo'))+' →</a>',p:t('lockP')};}
 function pbPrice(l,big){return '<b class="'+(big?'pb-amt hand':'')+'" data-amt="'+l+'">'+priceHtml(l,1)+'</b>';}

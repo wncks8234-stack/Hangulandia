@@ -271,4 +271,11 @@ a.hfcard:hover{transform:translateY(-2px)}
 .halb{display:flex;gap:12px;flex:none}.halb .lk{font-size:13px}
 
 .htd .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhai{font-size:13px}
-
+/* 2026-12-30 12:32 사장님(시안 1번): 시험지 첫 장. 들은 강은 답안지처럼 까맣게 */
+.kxf{max-width:560px;box-sizing:border-box;min-height:min(680px,calc(100dvh - 90px));display:flex;flex-direction:column;padding:34px 40px 32px;word-break:keep-all}.kxf .kxh{margin:0}.kxf .kxy{font-size:14px}.kxf .kxm{font-size:15px}
+.kxmid{margin:auto 0;padding:28px 0}.kxbg{margin:0;text-align:center;font-size:23px;font-weight:700;line-height:1.6}.kxcap{margin:18px 0 0;text-align:center;font-size:15px;color:#5E5046}
+.kxdot{list-style:none;margin:32px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,46px);gap:16px 20px;justify-content:center;font-size:17px;font-weight:700}.kxdot li{height:46px;box-sizing:border-box;border:1.5px solid #3F3129;border-radius:50%;display:grid;place-items:center}.kxdot .on{background:#3F3129;color:#fff}
+.kxf .kxn{border:0;padding:0;font-size:17px;line-height:1.6}.kxf .kxn b{font-size:19px;letter-spacing:.08em;margin-bottom:20px}.kxf .kxn ol{padding-left:24px;display:flex;flex-direction:column;gap:16px}
+.kxf>.pill{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:54px;font:700 18px 'Noto Sans KR',system-ui,sans-serif}.kxf>.pill svg{width:20px;height:20px}
+@media (max-width:760px){.kx,.cert{margin-top:22px}.kxf{min-height:calc(100dvh - 134px);padding:26px 22px 22px}.kxf .kxh h1{font-size:30px;letter-spacing:.16em;text-indent:.16em}.kxbg{font-size:21px}.kxdot{grid-template-columns:repeat(4,44px);gap:14px 16px}.kxdot li{height:44px}}
+@media (max-width:360px){.kxf{padding:20px 16px 16px}.kxmid{padding:20px 0}.kxdot{margin-top:24px}.kxf .kxn{font-size:16px}.kxf .kxn b{margin-bottom:14px}.kxf .kxn ol{gap:11px}}
