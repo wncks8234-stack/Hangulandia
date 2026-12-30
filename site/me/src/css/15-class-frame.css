@@ -214,5 +214,6 @@ body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118
 @media (max-width:900px) and (max-height:520px) and (orientation:landscape){.crhm2 .crys{width:100%}.crhm2 .cry .im{width:34%;padding:6px}.crhm2 .cry:not(.no) .im{width:calc(34% - 8px)}.crhm2 .cry .tx{min-width:0;flex:1;padding:12px 10px 34px 12px}.crhm2 .cry b{font-size:17.5px;line-height:1.2}.crhm2 .cry i{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.crhm2 .cry>em{left:calc(34% + 20px)}.crhm2 .cry .bcv{height:auto;width:min(100%,94px)}}
 /* 2026-12-30 14:51 사장님: 수료증 저장 · 인쇄 / 아직 안 여는 레벨 */
 .certb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin:20px 0 0}.certb .pill{min-height:50px;padding:0 26px;font-size:17px}.certb .lk{min-height:44px;font-size:16px}
-@media print{.ctpr{display:block;width:100vw;height:100vh;object-fit:contain;background:#FFFBF3}}
+@media print{.ctpr{display:block;width:100vw;height:100vh;object-fit:contain;background:#FFFDF8}}
 .lp-soon{margin:18px 0 0;font-size:18px;font-weight:700;color:var(--ink);text-align:center}.pb-soon{flex:none;font-size:15px;font-weight:700;color:var(--sub);white-space:nowrap}
+@media (max-width:760px){.cert{min-height:min(56dvh,460px);padding:34px 18px 26px}.cert h1{font-size:min(40px,8.7vw)}.cert .certn{font-size:21px}.certi{height:180px}.cert-LH .certi{height:145px}}

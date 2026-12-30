@@ -7,7 +7,7 @@
 @media (hover:hover){.tqo button:hover{border-color:var(--ink)}}.tqo button.on{background:var(--yel2);border-color:var(--yel)}
 
 .exn{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.exn [aria-disabled=true]{opacity:.5}
-.cert{max-width:560px;margin:10px auto;border:2px solid var(--ink);border-radius:20px;padding:30px 24px;text-align:center;background:#FFFBF3}.cert small{color:var(--sub);letter-spacing:.08em}.cert h1{font-size:34px;margin:6px 0 10px}.certi{width:72px;height:72px}.certn{font-size:24px;font-weight:700;margin:14px 0 6px}.certs{font-size:22px;margin-top:18px}
+.cert{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,680px);min-height:480px;margin:10px auto;border:1px solid #E6D9C4;border-radius:6px;padding:44px 24px 34px;text-align:center;background:#FFFDF8}.certi{display:block;height:200px;width:auto}.cert-LH .certi{height:165px}.cert h1{margin:26px 0 0;font-size:50px;line-height:1.15}.cert .certn{margin:16px 0 0;font-size:24px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.cert .sm{margin:6px 0 0}.cert .certs{margin:auto 0 0;padding-top:34px;font-size:20px;color:var(--sub)}
 .tres{max-width:640px}.tres small{display:block;color:var(--sub);font-size:13px;margin-top:8px}.tri{width:64px;height:64px}
 .tres .tbl{max-width:420px;margin:14px 0}.trb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
 .appseed{font-size:13px;line-height:1.55;color:var(--ink);background:var(--grn2);border-radius:10px;padding:8px 12px;margin:10px 0}

@@ -99,21 +99,19 @@ function vCert0(l){
   if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
   var c=luCert(l);if(!c){try{history.replaceState(null,'','#/exam/'+EXK[l].kind);}catch(e){}return vExam(EXK[l].kind);}/* 아직 없으면 빈 화면 대신 그 레벨 시험지로 */
   var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
-  return shell('home','<div class="cert"><small>Coreana Yoolmi</small><h1 class="hand">'+lc('수료증','Certificado')+'</h1>'+lvIcon(l,'certi')+
-    '<p class="certn">'+nm+'</p><p>'+ctLine(l)+'</p>'+
-    '<p class="sm">'+esc(d)+' · '+lc('시험','Examen')+'</p><p class="certs hand">율미 · Yoolmi</p></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
+  return shell('home','<div class="cert cert-'+l+'"><img class="certi" src="'+IMG+'done-'+l+'.webp" alt=""><h1 class="hand">'+ctT(l)+'</h1><p class="certn">'+nm+'</p><p class="sm">'+esc(d)+'</p><p class="certs hand">Coreana Yoolmi</p></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
     (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 이 수료증으로 들어갈 수 있어요.','Cuando abra Fruto, este certificado te dará acceso.')+'</p>':''));
 }
-/* 2026-12-30 14:51 사장님: 수료증 저장 · 인쇄. 화면의 수료증과 같은 모양을 가로 종이 비율(1754×1240)로 그림 */
+/* 2026-12-30 15:18 사장님: 수료증 대신 가벼운 '레벨 완료 종이'(시안 1번). 빈 종이에 그 레벨 식물 하나. 화면과 같은 모양을 저장 · 인쇄 그림(1754×1240)으로 */
+function ctT(l){return lc(lvName(l)+' 완료',lvName(l)+', completado');}
 function ctDraw(l){var W=1754,H=1240,cv=document.createElement('canvas'),x=cv.getContext('2d'),c=luCert(l),nm=String(S.name||S.email||''),NS="'Noto Sans KR',Inter,sans-serif",HF="'Yoolmi Hand','Noto Sans KR',sans-serif";cv.width=W;cv.height=H;
-  return Promise.all(["80px 'Yoolmi Hand'","700 60px 'Noto Sans KR'","400 40px 'Noto Sans KR'"].map(function(f){return document.fonts.load(f,'수료증가').catch(function(){});})).then(function(){return dcImg(IMG+'lv-'+l+'.webp');}).then(function(im){
-    var t=function(s,y,f,col){x.font=f;x.fillStyle=col;x.fillText(s,W/2,y);};
-    x.fillStyle='#FFFBF3';x.fillRect(0,0,W,H);x.strokeStyle='#3F3129';x.lineWidth=5;x.beginPath();if(x.roundRect)x.roundRect(46,46,W-92,H-92,44);else x.rect(46,46,W-92,H-92);x.stroke();x.textAlign='center';x.textBaseline='alphabetic';
-    t('Coreana Yoolmi',190,'400 34px '+NS,'#6B5D52');t(lc('수료증','Certificado'),320,'400 112px '+HF,'#3F3129');x.drawImage(im,W/2-105,372,210,210);
-    var fs=84;do{x.font='700 '+fs+'px '+NS;fs-=2;}while(x.measureText(nm).width>W-360&&fs>34);x.fillStyle='#3F3129';x.fillText(nm,W/2,720);
-    t(ctLine(l),805,'400 42px '+NS,'#3F3129');t(fmtDate(c.at)+' · '+lc('시험','Examen'),880,'400 32px '+NS,'#6B5D52');t('율미 · Yoolmi',1045,'400 74px '+HF,'#3F3129');return cv;});}
-function ctLine(l){return l==='LH'?lc('씨앗 레벨을 모두 마쳤어요.','Terminó el nivel Semilla.'):l==='SS'?lc('새싹 레벨을 모두 마쳤어요.','Terminó el nivel Brote.'):lc('꽃잎 레벨까지 모두 마쳤어요.','Terminó el nivel Pétalo.');}
-function ctSave(b){var l=b.dataset.cts;b.disabled=true;ctDraw(l).then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(bl){dcShow(bl,'coreanayoolmi-'+(lang==='ko'?'sulyojeung':'certificado')+'-'+LV[l].es.normalize('NFD').replace(/[^A-Za-z]/g,'').toLowerCase()+'.png',lc('내 수료증','Mi certificado'));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;});}
+  return Promise.all(["80px 'Yoolmi Hand'","600 60px 'Noto Sans KR'","400 40px 'Noto Sans KR'"].map(function(f){return document.fonts.load(f,'완료가').catch(function(){});})).then(function(){return dcImg(IMG+'done-'+l+'.webp');}).then(function(im){
+    var t=function(s,y,f,col){x.font=f;x.fillStyle=col;x.fillText(s,W/2,y);},ih=l==='LH'?350:430,iw=ih*im.width/im.height;
+    x.fillStyle='#FFFDF8';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='alphabetic';x.drawImage(im,W/2-iw/2,555-ih,iw,ih);
+    t(ctT(l),705,'400 116px '+HF,'#3F3129');
+    var fs=56;do{x.font='600 '+fs+'px '+NS;fs-=2;}while(x.measureText(nm).width>W-300&&fs>30);x.fillStyle='#3F3129';x.fillText(nm,W/2,815);
+    t(fmtDate(c.at),885,'400 34px '+NS,'#6B5D52');t('Coreana Yoolmi',1090,'400 42px '+HF,'#6B5D52');return cv;});}
+function ctSave(b){var l=b.dataset.cts;b.disabled=true;ctDraw(l).then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(bl){dcShow(bl,'coreanayoolmi-'+(lang==='ko'?'wanryo':'completado')+'-'+LV[l].es.normalize('NFD').replace(/[^A-Za-z]/g,'').toLowerCase()+'.png',ctT(l));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;});}
 function ctPrint(b){b.disabled=true;ctDraw(b.dataset.ctp).then(function(cv){return new Promise(function(ok){var el=document.getElementById('wbprint');if(!el){el=document.createElement('div');el.id='wbprint';document.body.appendChild(el);}
     var ps=document.getElementById('wbps');if(!ps){ps=document.createElement('style');ps.id='wbps';document.head.appendChild(ps);}var lt=wbPs0()==='lt';ps.textContent='@media print{@page{size:'+(lt?'letter':'A4')+' landscape;margin:0}}';
     var i=new Image();i.className='ctpr';i.alt='';i.onload=function(){el.innerHTML='';el.appendChild(i);document.documentElement.classList.add('wbprinting');setTimeout(function(){window.print();ok();},80);};i.src=cv.toDataURL('image/png');});}).catch(function(){toast(lc('다시 해 주세요','Inténtalo de nuevo'));}).then(function(){b.disabled=false;});}
