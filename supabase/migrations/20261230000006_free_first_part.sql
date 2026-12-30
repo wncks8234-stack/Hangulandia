@@ -1,4 +1,4 @@
--- 무료 = 씨앗 1강 전체 → 첫 조각만 (2026-12-30 사장님). **아직 적용 안 함.** 새 홈페이지를 올릴 때 같이.
+-- 무료 = 씨앗 1강 전체 → 첫 조각만 (2026-12-30 사장님). **12/30 18시쯤 적용함**(사장님 "서버만 적용").
 -- 차례: 이 파일 → video/worker.js 배포 → 홈페이지. 어느 하나만 먼저 올라가도 전처럼 전체를 틀어 줌(깨지지 않음).
 -- 되돌리기: update public.web_lessons set free_part = null where id = 'LH-1';
 alter table public.web_lessons add column if not exists free_part integer;
