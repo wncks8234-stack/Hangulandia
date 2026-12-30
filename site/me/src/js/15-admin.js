@@ -88,7 +88,7 @@ var OPSDEMO={at:new Date().toISOString(),level:'red',lights:[
   {lv:'yellow',key:'app_errors',n:4,text:'앱에서 최근 24시간 오류가 4번 났어요 (학생 2명)',todo:'한두 명이면 인터넷 끊김일 수 있어요. 같은 오류가 늘어나면 Claude에게 보여 줘요',items:[{msg:'save_state_v5: TypeError: Failed to fetch',n:3,u:2}]},
   {lv:'yellow',key:'no_video',n:19,text:'영상이 아직 없는 강의가 19개예요',todo:'영상을 올리고 강의에 연결해요'},
   ],
-  month:[{cur:'USD',sum:76.97,n:4},{cur:'MXN',sum:199,n:1}],pays:{ok:5,blocked:1,refunds:0},students:5,
+  month:[{cur:'USD',sum:30,n:4},{cur:'MXN',sum:100,n:1}],pays:{ok:5,blocked:1,refunds:0},students:5,
   ending:[{name:'Sofía',level:'LH',ends_at:new Date(Date.now()+2*864e5).toISOString()}],videos:{done:1,all:20},keys:{bunny:false,paddle:false}};
 function opsLoad(){if(OPS.busy)return;OPS.busy=1;OPS.err=0;(DEMO?Promise.resolve(OPSDEMO):rpc('admin_ops_status_v2',{})).then(function(r){OPS.d=r;OPS.busy=0;if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();}).catch(function(){OPS.busy=0;OPS.err=1;OPS.d={};if(/^#\/?admin/.test(location.hash)&&AD.tab==='ops')route();});}
 var OPSWORD={red:'바로 처리할 일이 있어요',yellow:'오늘 확인할 일이 있어요',green:'모두 정상이에요',grey:'확인이 안 되는 곳이 있어요'};
@@ -194,7 +194,7 @@ var OPSERR={no_key:'Paddle API 키가 아직 없어요. 아래 안내서 5번을
 function opsFix(txn,act){
   if(!txn){OPS.res=OPSERR.bad_txn;route();return;}
   OPS.fix[txn]='busy';OPS.res=act==='check'?'확인 중…':'';route();
-  var go=DEMO?Promise.resolve(act==='check'?{ok:true,paddle:{status:'completed',paid:true,amount:9.99,currency:'USD',env:'live'},state:{purchase:null}}:{ok:true,done:act}):api('/functions/v1/admin-repair',{action:act,txn:txn});
+  var go=DEMO?Promise.resolve(act==='check'?{ok:true,paddle:{status:'completed',paid:true,amount:5,currency:'USD',env:'live'},state:{purchase:null}}:{ok:true,done:act}):api('/functions/v1/admin-repair',{action:act,txn:txn});
   go.then(function(r){delete OPS.fix[txn];
     if(!r||!r.ok){OPS.res=OPSERR[r&&r.why]||'처리하지 못했어요.';}
     else if(act==='check'){var q=r.paddle||{},st=r.state||{},pu=st.purchase;OPS.res='Paddle: '+(q.paid?'결제 완료':'결제 안 끝남('+(q.status||'?')+')')+' · '+(q.currency==='USD'?'US$':(q.currency||'')+' ')+(q.amount||0)+(q.env==='sandbox'?' · 테스트':'')+'\n우리 기록: '+(pu?(pu.status==='active'?'강의 열림 ('+lvName(pu.level)+')':'강의 닫힘 ('+pu.status+')'):(st.gift?'선물 기록 있음':'강의 기록 없음'))+(q.paid&&!pu&&!st.gift?'\n→ 운영 현황에 빨간불이 있으면 \'수강권 복구\'를 눌러요.':'');}
