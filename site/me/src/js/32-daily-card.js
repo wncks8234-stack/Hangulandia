@@ -206,9 +206,9 @@ function dcRender(){var c=DC.cur,pc=DC.asp==='l',W=pc?1920:1080,H=pc?1080:1920,c
       if(e.k==='t'){var f=e.w*W;x.font=f+"px 'Yoolmi Hand',sans-serif";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=f*.14;x.strokeStyle='#fff';x.strokeText(e.s,0,0);x.fillStyle=e.c;x.fillText(e.s,0,0);x.restore();return;}
       return dcImg(e.s).then(function(im){var w=e.w*W,h=w*(im.naturalHeight||im.height)/(im.naturalWidth||im.width);x.drawImage(im,-w/2,-h/2,w,h);x.restore();});});},Promise.resolve()).then(function(){return cv;});});}
 function dcSave(b){b.disabled=true;var t0=b.textContent;b.textContent=lc('만드는 중…','Creando…');
-  dcRender().then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(blob){var c=DC.cur;dcShow(blob,'coreanayoolmi-card-'+String(DCO[c.t]+c.i+1).padStart(2,'0')+(DC.asp==='p'?'-phone':'-pc')+'.png',lc('완성한 카드','Tu carta'));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
+  dcRender().then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(blob){var c=DC.cur;dcSaved(blob,'coreanayoolmi-card-'+String(DCO[c.t]+c.i+1).padStart(2,'0')+(DC.asp==='p'?'-phone':'-pc')+'.png',lc('완성한 카드','Tu carta'));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
 /* 만든 그림을 내려받고 보여 줌(오늘의 카드 · 수료증) */
-function dcShow(blob,name,alt){
+function dcSaved(blob,name,alt){
     var url=URL.createObjectURL(blob),file=null;
     try{file=new File([blob],name,{type:'image/png'});}catch(e){}
     var share=file&&navigator.canShare&&navigator.canShare({files:[file]});

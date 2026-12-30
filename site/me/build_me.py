@@ -14,6 +14,14 @@ def source():
     have = {os.path.relpath(os.path.join(r, f), d) for r, _, fs in os.walk(d) for f in fs if f.endswith(('.html', '.css', '.js'))}
     if have != set(order):
         sys.exit('order.txt와 파일이 안 맞음: ' + ', '.join(sorted(have ^ set(order))))
+    # 2026-12-30: 모든 js가 한 함수 안에 이어 붙어서, 같은 이름의 함수가 둘이면 뒤의 것이 앞의 것을 덮음(오늘의 카드가 멈춘 까닭) → 겹치면 만들지 않음
+    seen, dup = {}, []
+    for n in order:
+        if n.endswith('.js'):
+            for f in re.findall(r'^(?:async )?function ([\w$]+)\s*\(', open(os.path.join(d, n), encoding='utf-8').read(), re.M):
+                if f in seen: dup.append(f'{f} ({seen[f]} · {n})')
+                seen[f] = n
+    if dup: sys.exit('같은 이름의 함수가 둘 있어요. 하나를 다른 이름으로: ' + ', '.join(dup))
     return ''.join(open(os.path.join(d, n), encoding='utf-8', newline='').read() for n in order)
 def build(out):
     src = source()
