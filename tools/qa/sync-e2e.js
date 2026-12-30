@@ -89,7 +89,7 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   const put = (p, o) => p.evaluate((o) => { const w = document.getElementById('hl-f').contentWindow; for (const k in o) { if (o[k] === null) w.localStorage.removeItem(k); else w.localStorage.setItem(k, o[k]); } }, o);
 
   // A: signed-in device with local progress -> first sync uploads it (and its carrots, no cap)
-  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-cafe': JSON.stringify({ coins: 30, cafeName: 'A' }), 'yoolmi-owned': '["hat"]', 'yoolmi-postcards': '["busan"]', 'yoolmi-wr-jaeum': '[0,1,2]', 'yoolmi-vkc-run-20200101': '6', 'yoolmi-tsn-geo': '{"a":1}' }));
+  const A = await device(Object.assign({}, BASE, { 'mock-session': '1', 'yoolmi-coins': '5', 'yoolmi-cafe': JSON.stringify({ coins: 30, cafeName: 'A' }), 'yoolmi-owned': '["hat"]', 'yoolmi-postcards': '["busan"]', 'yoolmi-wr-jaeum': '[0,1,2]', 'yoolmi-vkc-run-20200101': '6', 'yoolmi-tsn-geo': '{"a":1}', 'yoolmi-trek-1-1': '1', 'yoolmi-trek-to': '1-2' }));
   await A.p.goto(GO, { waitUntil: 'commit' }); await A.p.waitForTimeout(7000);
   await hide(A.p); await A.p.waitForTimeout(800);
   ok('first login uploads local progress', DB.state && DB.state['yoolmi-wr-jaeum'] === '[0,1,2]');
@@ -98,6 +98,8 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('owned items and postcards go to the wallet, not the record', DB.items['yoolmi-owned'] === '["hat"]' && DB.items['yoolmi-postcards'] === '["busan"]' && !('yoolmi-owned' in DB.state), JSON.stringify(DB.items));
   ok('old daily counters removed (data cleanup)', (await LS(A.p, 'yoolmi-vkc-run-20200101')) === null && !('yoolmi-vkc-run-20200101' in DB.state));
   ok('screen-position keys stay on the phone', !('yoolmi-tsn-geo' in DB.state) && (await LS(A.p, 'yoolmi-tsn-geo')) !== null);
+  /* 2026-12-30: 에피소드를 마친 기록은 계정에, 길 안내 자리(trek-to)는 폰에만 */
+  ok('finished episodes go to the account', DB.state['yoolmi-trek-1-1'] === '1' && !('yoolmi-trek-to' in DB.state));
   // A: only the changed key is sent; spending/earning carrots travels as a change
   await show(A.p); await A.p.waitForTimeout(4000); await hide(A.p); await A.p.waitForTimeout(800); await show(A.p); await A.p.waitForTimeout(600);  // let the home screen finish its own start-up writes
   await put(A.p, { 'yoolmi-coins': '12', 'yoolmi-paid': '1', 'yoolmi-wr-moeum': '[0]' });
@@ -127,17 +129,19 @@ const results = []; const ok = (name, cond, info) => { results.push([cond ? 'PAS
   ok('new device gets server carrots', (await LS(B.p, 'yoolmi-coins')) === '12');
   ok('new device gets wallet items', (await LS(B.p, 'yoolmi-owned')) === '["hat"]' && (await LS(B.p, 'yoolmi-postcards')) === '["busan"]');
   ok('new device gets wallet cafe coins', JSON.parse((await LS(B.p, 'yoolmi-cafe')) || '{}').coins === 25, await LS(B.p, 'yoolmi-cafe'));
+  ok('new device gets finished episodes', (await LS(B.p, 'yoolmi-trek-1-1')) === '1');
   ok('paid status comes from server enrollment', (await LS(B.p, 'yoolmi-paid')) === '1');
   ok('onboarding not repeated on new device', JSON.parse((await LS(B.p, 'yoolmi-auth')) || '{}').done === true);
 
   // A and B both play before syncing -> nothing is lost
-  await put(B.p, { 'yoolmi-tg-LH': '{"LH1a":["물","빵"],"LH1b":["우유"]}', 'yoolmi-tg-aff-LH-w1': '60', 'yoolmi-coins': '9', 'yoolmi-nick': 'Bea', 'yoolmi-cafe': JSON.stringify({ coins: 35, cafeName: 'A' }), 'yoolmi-postcards': '["busan","jeju"]' });
+  await put(B.p, { 'yoolmi-tg-LH': '{"LH1a":["물","빵"],"LH1b":["우유"]}', 'yoolmi-tg-aff-LH-w1': '60', 'yoolmi-coins': '9', 'yoolmi-nick': 'Bea', 'yoolmi-trek-1-2': '1', 'yoolmi-cafe': JSON.stringify({ coins: 35, cafeName: 'A' }), 'yoolmi-postcards': '["busan","jeju"]' });
   await hide(B.p); await B.p.waitForTimeout(800);
-  await put(A.p, { 'yoolmi-tg-LH': '{"LH1a":["물","사과"]}', 'yoolmi-tg-aff-LH-w1': '40', 'yoolmi-coins': '20', 'yoolmi-cafe': JSON.stringify({ coins: 20, cafeName: 'A' }), 'yoolmi-postcards': '["busan","daegu"]' });
+  await put(A.p, { 'yoolmi-trek-1-3': '1', 'yoolmi-tg-LH': '{"LH1a":["물","사과"]}', 'yoolmi-tg-aff-LH-w1': '40', 'yoolmi-coins': '20', 'yoolmi-cafe': JSON.stringify({ coins: 20, cafeName: 'A' }), 'yoolmi-postcards': '["busan","daegu"]' });
   await hide(A.p); await A.p.waitForTimeout(1200);
   let st = DB.state; let tg = JSON.parse(st['yoolmi-tg-LH']);
   ok('two phones: talk cards merged', JSON.stringify(tg) === JSON.stringify({ LH1a: ['물', '빵', '사과'], LH1b: ['우유'] }), st['yoolmi-tg-LH']);
   ok('two phones: affinity keeps the larger', st['yoolmi-tg-aff-LH-w1'] === '60', st['yoolmi-tg-aff-LH-w1']);
+  ok('two phones: episodes from both phones kept', ['1-1', '1-2', '1-3'].every((k) => st['yoolmi-trek-' + k] === '1'));
   ok('two phones: carrot changes add up', DB.carrots === 12 - 3 + 8, 'server=' + DB.carrots);
   ok('two phones: other keys keep the newest', st['yoolmi-nick'] === 'Bea');
   ok('two phones: postcards from both phones kept', JSON.stringify(JSON.parse(DB.items['yoolmi-postcards'])) === JSON.stringify(['busan', 'jeju', 'daegu']), DB.items['yoolmi-postcards']);
