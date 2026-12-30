@@ -12,7 +12,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 [hidden]{display:none!important}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#pop.go{animation:hlHold 1.7s linear!important}#cd.go{animation:hlHold .74s linear!important}#cd.sl{animation:hlHold 1.1s linear!important}.pt{animation:hlHold .9s linear forwards!important}.mean{animation:hlHold 1.5s linear forwards!important}#fx{animation:none!important}}@keyframes hlHold{0%,99%{opacity:1}100%{opacity:0}}
 </style></head><body>
 <div id="app">
 <style>
