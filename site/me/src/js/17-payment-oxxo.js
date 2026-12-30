@@ -2,7 +2,8 @@
    서버 pay_hotmart가 켜져 있고(처음에는 관리자에게만) 멕시코에 있는 학생에게만 고르는 창이 나와요. 꺼져 있으면 전처럼 바로 Paddle. */
 function hmMx(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}return /^(Mexico\/|America\/(Mexico_City|Tijuana|Ensenada|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Matamoros|Bahia_Banderas)$)/.test(z);}
 function hmLoad(){if(DEMO)return Promise.resolve(PAY.hm=/[?&]hm=1/.test(location.search)?['LH','SS','GE']:[]);
-  return rpc('pay_hotmart_open').then(function(a){PAY.hm=Array.isArray(a)?a:[];}).catch(function(){PAY.hm=[];/* 서버에 아직 없으면 카드만 */});}
+  /* 2026-12-31 토순이: 서버 파일 08 전에는 함수가 없어서 rpc()가 화면마다 오류 기록(PGRST202)을 남겼어요 → 조용히 묻는 api()로 */
+  return api('/rest/v1/rpc/pay_hotmart_open').then(function(a){PAY.hm=Array.isArray(a)?a:[];}).catch(function(){PAY.hm=[];/* 서버에 아직 없으면 카드만 */});}
 function hmOn(l){return (PAY.hm||[]).indexOf(l)>=0&&(DEMO||hmMx()||!!S.admin);}
 function hmIs(p){return /^Hotmart/.test(p&&p.card||'');}
 function hmPend(l){try{var o=JSON.parse(localStorage.getItem('yl-hm')||'null');return o&&o.l===l&&Date.now()-o.t<6*86400000&&!mine().some(function(p){return p.level===l;});}catch(e){return false;}}
