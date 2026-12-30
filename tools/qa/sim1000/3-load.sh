@@ -1,0 +1,3 @@
+P="psql -h /tmp/pg1k -p 5545 -U postgres -d sim -q"
+$P -v days=$2 -f /home/claude/fill.sql < /tmp/pg1k/in/$1.tsv 2>&1 | tail -3
+$P -At -F ' ' -c "select relname, pg_size_pretty(pg_total_relation_size(c.oid)), (select n_live_tup from pg_stat_user_tables t where t.relid=c.oid) from pg_class c where relnamespace='public'::regnamespace and relkind='r' order by pg_total_relation_size(c.oid) desc limit 9" -c "select 'TOTAL', pg_size_pretty(sum(pg_total_relation_size(c.oid))) from pg_class c where relnamespace='public'::regnamespace and relkind='r'" -c "select 'state avg raw/comp', avg(length(data::text))::int, avg(pg_column_size(data))::int, max(pg_column_size(data)) from user_state"

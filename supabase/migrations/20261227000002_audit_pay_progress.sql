@@ -1,3 +1,4 @@
+-- ★ 2026-12-30 확인: 실제 서버에 아직 없음. 그대로 넣지 말 것: 뒤에 바뀐 pay_grant · pay_gift · cafe_profile_save_v2(12/28)와 reset_or_delete_my_account(12/30, web_part_seen · web_notes도 지움)를 옛것으로 되돌림. 지금 서버 함수 위에 다시 맞춘 새 파일로 적용
 -- 2026-12-27 출시 감사에서 나온 결제 · 진도 구멍 (함수 안쪽만 바꿔요. 새 표 · 새 학생 데이터 없음)
 -- 시험: tools/qa/audit/server-attack.mjs (서버 사본 · 실제 서버 안 씀)
 
