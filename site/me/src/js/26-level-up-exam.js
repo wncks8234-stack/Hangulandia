@@ -99,16 +99,17 @@ function vCert0(l){
   if(!LU){luLoad();return shell('home','<p class="loading">…</p>');}
   var c=luCert(l);if(!c){try{history.replaceState(null,'','#/exam/'+EXK[l].kind);}catch(e){}return vExam(EXK[l].kind);}/* 아직 없으면 빈 화면 대신 그 레벨 시험지로 */
   var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
-  return shell('home','<div class="cert"><div class="certi"><img src="'+IMG+'done.webp" alt="" width="'+CTW+'" height="'+CTH+'"></div><div class="certx"><small>Coreana Yoolmi</small><h1 class="hand">'+esc(lvName(l))+'</h1><b>'+lc('레벨 완료','Nivel completado')+'</b><p class="certn">'+nm+'</p><p class="sm">'+esc(d)+'</p><p class="certs hand">율미 · Yoolmi</p></div></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
+  return shell('home','<div class="cert"><div class="certi" style="background:'+CTC[l]+'"><img src="'+IMG+'done.webp" alt="" width="'+CTW+'" height="'+CTH+'"></div><div class="certx"><small>Coreana Yoolmi</small><h1 class="hand">'+esc(lvName(l))+'</h1><b>'+lc('레벨 완료','Nivel completado')+'</b><p class="certn">'+nm+'</p><p class="sm">'+esc(d)+'</p><p class="certs hand">율미 · Yoolmi</p></div></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
     (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 꽃잎을 마친 학생은 바로 들어갈 수 있어요.','Cuando abra Fruto, podrás entrar por haber terminado Pétalo.')+'</p>':''));
 }
-/* 2026-12-30 15:47 사장님(새 시안 2번 '율미와 토순이'): 완료 종이는 세 레벨이 똑같은 한 가지, 레벨 이름만 바뀜. 화면과 같은 모양을 저장 · 인쇄 그림(1754×1240)으로 */
+/* 2026-12-30 15:47 사장님(새 시안 2번 '율미와 토순이'): 완료 종이는 세 레벨이 똑같은 한 가지, 레벨 이름과 왼쪽 색만 바뀜. 화면과 같은 모양을 저장 · 인쇄 그림(1754×1240)으로 */
+var CTC={LH:'#FBE7A6',SS:'#D6E8C6',GE:'#F8D3DD'};/* 15:51 사장님: 왼쪽 면은 레벨 색 */
 var CTW=745,CTH=652;
 function ctT(l){return lc(lvName(l)+' 레벨 완료','Nivel '+lvName(l)+' completado');}
 function ctDraw(l,lt){var W=1754,H=lt?1355:1240/* 레터는 세로가 더 긺 */,O=(H-1240)/2,X=918,cv=document.createElement('canvas'),x=cv.getContext('2d'),c=luCert(l),nm=String(S.name||S.email||''),NS="'Noto Sans KR',Inter,sans-serif",HF="'Yoolmi Hand','Noto Sans KR',sans-serif";cv.width=W;cv.height=H;
   return Promise.all(["80px 'Yoolmi Hand'","700 60px 'Noto Sans KR'","600 40px 'Noto Sans KR'","400 40px 'Noto Sans KR'"].map(function(f){return document.fonts.load(f,'완료가').catch(function(){});})).then(function(){return dcImg(IMG+'done.webp');}).then(function(im){
     var t=function(s,y,f,col){x.font=f;x.fillStyle=col;x.fillText(s,X,y+O);},iw=664,ih=iw*im.height/im.width;
-    x.fillStyle='#FFFDF8';x.fillRect(0,0,W,H);x.fillStyle='#FBE7A6';x.fillRect(0,0,806,H);x.drawImage(im,403-iw/2,H/2-ih/2+30,iw,ih);x.textBaseline='alphabetic';
+    x.fillStyle='#FFFDF8';x.fillRect(0,0,W,H);x.fillStyle=CTC[l];x.fillRect(0,0,806,H);x.drawImage(im,403-iw/2,H/2-ih/2+30,iw,ih);x.textBaseline='alphabetic';
     t('Coreana Yoolmi',182,'400 34px '+NS,'#6B5D52');t(lvName(l),500,'400 168px '+HF,'#3F3129');t(lc('레벨 완료','Nivel completado'),588,'600 46px '+NS,'#8A6A1F');
     var fs=56,L;do{x.font='700 '+fs+'px '+NS;L=dcWrap(x,nm,720);fs-=2;}while(L.length>2&&fs>30);x.fillStyle='#3F3129';L.slice(0,2).forEach(function(s,i){x.fillText(s,X,890+O-(L.length>1?1-i:0)*fs*1.25);});
     t(fmtDate(c.at),958,'400 34px '+NS,'#6B5D52');t('율미 · Yoolmi',1098,'400 50px '+HF,'#3F3129');return cv;});}
