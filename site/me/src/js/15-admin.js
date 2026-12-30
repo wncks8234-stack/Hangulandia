@@ -51,9 +51,10 @@ function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
 function vAdmin(){
   if(!S.admin)return shell('admin','<h1 class="hi hand">관리자 화면</h1><p class="prose">관리자 계정만 들어올 수 있어요.</p>');
   if(AD.list===null&&!AD.busy&&!AD.err)adLoad();
-  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="ops" aria-selected="'+(AD.tab==='ops')+'">운영 현황</button><button role="tab" data-adtab="of" aria-selected="'+(AD.tab==='of')+'">오피스</button><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button><button role="tab" data-adtab="lp" aria-selected="'+(AD.tab==='lp')+'">강의 조각</button></div>';
+  var tabs='<div class="adtab" role="tablist"><button role="tab" data-adtab="ops" aria-selected="'+(AD.tab==='ops')+'">운영 현황</button><button role="tab" data-adtab="st" aria-selected="'+(AD.tab==='st')+'">학생</button><button role="tab" data-adtab="pay" aria-selected="'+(AD.tab==='pay')+'">결제 구조</button><button role="tab" data-adtab="hm" aria-selected="'+(AD.tab==='hm')+'">홈 글</button><button role="tab" data-adtab="lp" aria-selected="'+(AD.tab==='lp')+'">강의 조각</button></div>';
+  /* 2026-12-30 사장님: 오피스 탭(반장 · 토순이 · 고양이 방 · 회의실 · 보고)은 관리자 화면에서 뺌. 보고는 따로 '보고 보는 앱'으로 */
+  if(AD.tab==='of')AD.tab='ops';
   if(AD.tab==='ops')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdOps());
-  if(AD.tab==='of')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdOffice());
   if(AD.tab==='hm')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdHome());
   if(AD.tab==='lp')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdParts());
   if(AD.tab==='pay')return shell('admin','<h1 class="hi hand">관리자 화면</h1>'+tabs+vAdPay());
