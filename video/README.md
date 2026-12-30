@@ -10,3 +10,9 @@
 - `pieces.py lh-2 --fill 160 2-1.mp4 2-2.mp4@0@383.5 2-2.mp4@383.5`: 조각마다 완전한 영상으로 변환. `p1.m3u8` · `p2.m3u8`… = 조각만, `master.m3u8` = 전체(같은 파일을 이어 보여 주는 목록이라 저장은 한 번만).
 - 조각 시작 · 끝 초는 `meta.json`의 `parts`. 강의에 연결할 때 `web_lesson_parts`의 start_s · end_s는 이 값을 정수로 내림(1.6초 안이면 같은 조각으로 알아봄).
 - `worker.js`: 바깥 화면이 조각을 알려 주면 그 조각 영상만 불러옴. 바깥에는 전체 기준 시각으로 알려서 진도 · 본 시간 셈은 그대로. `parts`가 없는 영상(1강 옛 영상)은 전처럼 전체 영상에서 그 자리만 보여 줌.
+
+## 교재 PDF (2026-12-30부터)
+- 원본은 지금처럼 Supabase 보관함 `textbooks/<레벨>/`에 올리고 `web_lessons.pdf_path`를 잇는다. 그다음 **함수 `book-sync`를 한 번 부르면** 연결된 교재가 모두 R2 `book/<레벨>/`로 복사된다(원본은 남음). 이름은 `LH-1-20261230.pdf`처럼 날짜를 붙여 새 이름으로(같은 이름이면 학생 폰에 옛것이 남음)
+- 부르는 법(Supabase SQL): `select net.http_post(url := '<프로젝트 주소>/functions/v1/book-sync', headers := jsonb_build_object('Content-Type','application/json','x-recon-secret',(select decrypted_secret from vault.decrypted_secrets where name='recon_secret')), body := '{}'::jsonb, timeout_milliseconds := 90000)` → `net._http_response`에서 `bytes`와 `r2`가 같은지 확인
+- 잊어도 학생 화면은 옛 길(Supabase)로 연다. 끄기 = `app_config.book_r2`를 false로
+- 지금 떠 있는 Worker = dev 028b0a1의 `video/worker.js`(12/30 12:01). 바로 앞 판은 Cloudflare 배포 목록의 2be9e0fa
