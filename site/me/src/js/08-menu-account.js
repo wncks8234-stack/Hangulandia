@@ -175,5 +175,5 @@ function shell(route,inner){
    '<div class="mscr" data-act="mclose" aria-hidden="true"></div></div>';
 }
 var IMG='/_me/img/';
-var BOOK={'LH-1':17,'LH-2':10,'LH-3':10,'LH-4':10};  /* 교재 쪽수 · 미리보기 그림이 있는 강의 */
+var BOOK={'LH-1':16,'LH-2':9,'LH-3':10,'LH-4':8};  /* 교재 쪽수 · 미리보기 그림이 있는 강의 */
 function img(n,alt,cls){return '<img src="'+IMG+n+'.webp" alt="'+esc(alt||'')+'" class="'+(cls||'')+'" loading="lazy" decoding="async">';}
