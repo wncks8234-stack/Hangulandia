@@ -8,7 +8,7 @@
 - **저녁 19:03 = 빠른 확인**(2~3분): `tools/agents/tosuni-quick.sql`을 그대로 실행 + `query_logs`로 지난 보고 뒤 edge function 401 · 500 + `git log --since` dev 커밋 수 + GitHub Actions(deploy-test · level-download) 실패.
   - 모두 0이고 8칸 색(서버실 판의 `flow`와 같은 계산)이 지난 보고와 같으면: status는 지난 보고 그대로, lines 2줄(흐름 줄 + "지난번과 같음 · 바뀐 것 0"), notes · ask는 지난 보고 그대로 넣고 끝.
   - 하나라도 0이 아니면 그 칸만 깊게 보고(필요하면 전체 점검), 무엇이 바뀌었는지 lines에 써요.
-- **레벨별 미리 받기 시험은 토순이가 돌리지 않아요.** GitHub Actions `level-download`(그림 · 소리 · 시작 화면 · 맵이 바뀐 커밋 + 매주 월요일)가 학생용 빌드로 `preload.js` · `preload-user.js`를 돌려요. 토순이는 최근 실행 결과(`gh api repos/wncks8234-stack/Hangulandia/actions/workflows/level-download.yml/runs?per_page=3`)만 읽어 보고해요. 실패면 노랑, 캡처는 그 실행의 artifact `level-download-shots`.
+- **레벨별 미리 받기 시험은 토순이가 돌리지 않아요.** GitHub Actions `level-download`(그림 · 소리 · 시작 화면 · 맵이 바뀐 커밋)가 학생용 빌드로 `preload.js` · `preload-user.js`를 돌려요. 토순이는 최근 실행 결과(`gh api repos/wncks8234-stack/Hangulandia/actions/workflows/level-download.yml/runs?per_page=3`)만 읽어 보고해요. 실패면 노랑, 캡처는 그 실행의 artifact `level-download-shots`.
 - 밤 20:47 '서버 매일 보고' 예약은 토순이로 합쳐서 꺼요.
 
 ## 사장님께 보여 주는 곳 = 서버실 판 (그림으로)

@@ -41,7 +41,7 @@ insert into public.agent_reports(agent,status,lines,notes,ask) values
 
 ## 앱 점검 때 꼭 (2026-12-27 20:43 사장님)
 레벨별 미리 받기가 잘 되는지, 학생 입장에서 잘 되는지를 앱을 점검할 때마다 봐요.
-- 2026-12-30부터 GitHub Actions `level-download`가 자동으로 해요(그림 · 소리 · 시작 화면 · 맵이 바뀐 dev 커밋 + 매주 월요일). 담당은 최근 실행 결과와 캡처(artifact `level-download-shots`)를 봐요.
+- 2026-12-30부터 GitHub Actions `level-download`가 자동으로 해요(그림 · 소리 · 시작 화면 · 맵이 바뀐 dev 커밋). 담당은 최근 실행 결과와 캡처(artifact `level-download-shots`)를 봐요.
 - 손으로 돌릴 때: `python3 tools/build.py --channel prod && SHOT=/tmp/start.png node tools/qa/preload.js && SHOT=<폴더> node tools/qa/preload-user.js` (약 14분. `preload.js`의 SHOT은 .png 파일 이름, `preload-user.js`는 폴더)
 
 ## 토순이 점검 바뀜 (2026-12-30 사장님)
