@@ -41,4 +41,10 @@ insert into public.agent_reports(agent,status,lines,notes,ask) values
 
 ## 앱 점검 때 꼭 (2026-12-27 20:43 사장님)
 레벨별 미리 받기가 잘 되는지, 학생 입장에서 잘 되는지를 앱을 점검할 때마다 봐요.
-`python3 tools/build.py --channel prod && node tools/qa/preload.js && node tools/qa/preload-user.js` (약 14분, `SHOT=<폴더>`로 화면도 꼭 눈으로 보기)
+- 2026-12-30부터 GitHub Actions `level-download`가 자동으로 해요(그림 · 소리 · 시작 화면 · 맵이 바뀐 dev 커밋 + 매주 월요일). 담당은 최근 실행 결과와 캡처(artifact `level-download-shots`)를 봐요.
+- 손으로 돌릴 때: `python3 tools/build.py --channel prod && SHOT=/tmp/start.png node tools/qa/preload.js && SHOT=<폴더> node tools/qa/preload-user.js` (약 14분. `preload.js`의 SHOT은 .png 파일 이름, `preload-user.js`는 폴더)
+
+## 토순이 점검 바뀜 (2026-12-30 사장님)
+- 아침 07:03 전체 점검, 저녁 19:03 빠른 확인(바뀐 것 없으면 "지난번과 같음"). 자세히는 tosuni.md '점검 방식'.
+- 사장님께 보여 주는 서버 그림판: [한글란디아 서버 매일 보고서](https://claude.ai/artifact/9oF1zHicyLuW4kJsHBHyhf). 회의 알림에 이 링크를 붙여요.
+- 날마다 쌓는 숫자는 GitHub `tools/agents/log/`에. 데이터베이스에 새로 쌓지 않아요.

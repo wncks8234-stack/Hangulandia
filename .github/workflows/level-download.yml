@@ -1,0 +1,70 @@
+# 학생용(prod) 빌드로 레벨별 미리 받기를 학생 입장에서 시험해요 (2026-12-30 사장님: 토순이 점검에서 빼서 코드가 바뀔 때만).
+# 그림 · 소리 · 영상 묶음이나 시작 화면이 바뀐 커밋에서만 돌아요. 시험판 배포(deploy-test)와 따로라서 실패해도 배포를 막지 않아요.
+# 결과: 이 실행의 요약(토순이가 읽음) + 화면 캡처(artifact "level-download-shots", 7일 보관).
+name: level-download
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'assets/**'
+      - 'src/shell/**'
+      - 'src/screens/Mapa.dc.html'
+      - 'tools/build.py'
+      - 'tools/media_packs.py'
+      - 'tools/qa/preload.js'
+      - 'tools/qa/preload-user.js'
+  schedule:
+    - cron: '17 20 * * 0'  # 매주 월요일 05:17(한국)에 한 번은 꼭
+  workflow_dispatch:
+concurrency:
+  group: level-download
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  preload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - name: Build (student channel)
+        run: python3 tools/build.py --channel prod | tee build.log
+      - name: Level download test
+        run: |
+          mkdir -p shots/user
+          set -o pipefail
+          SHOT=shots/start.png node tools/qa/preload.js 2>&1 | tee preload.log
+          SHOT=shots/user node tools/qa/preload-user.js 2>&1 | tee -a preload.log
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### 레벨별 미리 받기 (학생용 빌드)"
+            grep -E '^built|^미리 받기' build.log || true
+            echo
+            echo "- 통과: $(grep -cE '^\s*ok' preload.log 2>/dev/null || true)"
+            echo "- 실패: $(grep -cE '^\s*FAIL' preload.log 2>/dev/null || true)"
+            echo
+            echo '```'
+            grep -vE '^\s+at ' preload.log 2>/dev/null | grep -vE '^\s*ok' | tail -30 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: level-download-shots
+          path: shots/
+          retention-days: 7
