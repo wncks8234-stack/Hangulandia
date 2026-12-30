@@ -1,6 +1,10 @@
 name = "yoolmi-video"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+# 2026-12-30 12:17 사장님: 주소는 video.coreanayoolmi.com 하나. workers.dev 주소는 끔(방어 규칙을 걸 수 없음)
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "video.coreanayoolmi.com", custom_domain = true }]
 [vars]
 SB_URL = "https://ycjnjjcmnxwsgclllzch.supabase.co"
 SB_KEY = "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM"

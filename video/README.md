@@ -20,3 +20,8 @@
 ## 무료는 첫 조각만 (2026-12-30 사장님, **아직 서버 · 문지기에 올리지 않음**)
 - 차례: `supabase/migrations/20261230000006_free_first_part.sql` 적용 → `worker.js` 배포 → 홈페이지. SQL이 아직 없으면 새 `worker.js`는 전처럼 전체를 틀어요(깨지지 않음).
 - 무료 표(`web_video_tickets.part = 1`)로는 `p1` 파일 · 포스터 · 자막만 나가요. 조각이 나뉘지 않은 영상은 무료 표로 열리지 않아요.
+
+## 주소와 방어 (2026-12-30 12:17 사장님)
+- 주소는 `https://video.coreanayoolmi.com`(`app_config.video_host`). 옛 `yoolmi-video.wncks8234.workers.dev`는 끔. 되돌리기 = Cloudflare Worker `yoolmi-video` → 도메인에서 workers.dev를 켜고 `video_host`를 옛 주소로
+- Cloudflare 규칙 `video too fast`(도메인 → Security → Security rules): `/e/ /v/ /b/ /_lib/`를 한 IP가 10초에 60번 넘게 부르면 10초 막음(429). 무료 요금제는 규칙 1개 · 10초 단위만 됨. 영상 하나를 시작할 때 약 16번 부름. 강의실처럼 한 인터넷을 여럿이 쓰면 늘려야 할 수 있음
+- 무료 요금제의 하루 10만 번 한도는 남아 있음(소리 · 영상도 같이 셈). 판매 시작 때 월 5달러
