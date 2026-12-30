@@ -7,6 +7,8 @@ var DEMO=/[?&]demo=1/.test(location.search);
 var PRICE={LH:5,SS:10,GE:10,ALL:0},LOC={},PREG={LH:10,SS:19,GE:19},PDAY={LH:50,SS:100,GE:100,ALL:250};
 /* 세 레벨 묶음은 2월 초 꽃잎을 열 때 엶(2026-12-30 09:54 사장님). 가격을 정하고 true로 바꾸면 다시 보임 */
 var PACKON=false,LVS=['LH','SS','GE'].concat(PACKON?['ALL']:[]);
+/* 2026-12-30 14:51 사장님: 새싹 · 꽃잎은 결제를 닫아 둠. 여는 날은 사장님이 말씀하시면 그 레벨을 여기서 빼기(가격이 서버에 있어도 닫힘) */
+var LVOFF={SS:1,GE:1};
 var PAY={cfg:null,busy:false,lv:null,poll:0,init:false,loc:false};
 function priceHtml(l,reg){return LOC[l]?esc(LOC[l]):'US$'+PRICE[l]+(reg&&PREG[l]>PRICE[l]?' <s class="reg">US$'+PREG[l]+'</s>':'');}
 var LV={LH:{ko:'씨앗',es:'Semilla',c:'#FBE7A6'},SS:{ko:'새싹',es:'Brote',c:'#E3EFD9'},GE:{ko:'꽃잎',es:'Pétalo',c:'#F9DCE4'}};

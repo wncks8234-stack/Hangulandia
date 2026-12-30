@@ -206,16 +206,18 @@ function dcRender(){var c=DC.cur,pc=DC.asp==='l',W=pc?1920:1080,H=pc?1080:1920,c
       if(e.k==='t'){var f=e.w*W;x.font=f+"px 'Yoolmi Hand',sans-serif";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=f*.14;x.strokeStyle='#fff';x.strokeText(e.s,0,0);x.fillStyle=e.c;x.fillText(e.s,0,0);x.restore();return;}
       return dcImg(e.s).then(function(im){var w=e.w*W,h=w*(im.naturalHeight||im.height)/(im.naturalWidth||im.width);x.drawImage(im,-w/2,-h/2,w,h);x.restore();});});},Promise.resolve()).then(function(){return cv;});});}
 function dcSave(b){b.disabled=true;var t0=b.textContent;b.textContent=lc('만드는 중…','Creando…');
-  dcRender().then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(blob){
-    var c=DC.cur,name='coreanayoolmi-card-'+String(DCO[c.t]+c.i+1).padStart(2,'0')+(DC.asp==='p'?'-phone':'-pc')+'.png',url=URL.createObjectURL(blob),file=null;
+  dcRender().then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(blob){var c=DC.cur;dcShow(blob,'coreanayoolmi-card-'+String(DCO[c.t]+c.i+1).padStart(2,'0')+(DC.asp==='p'?'-phone':'-pc')+'.png',lc('완성한 카드','Tu carta'));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
+/* 만든 그림을 내려받고 보여 줌(오늘의 카드 · 수료증) */
+function dcShow(blob,name,alt){
+    var url=URL.createObjectURL(blob),file=null;
     try{file=new File([blob],name,{type:'image/png'});}catch(e){}
     var share=file&&navigator.canShare&&navigator.canShare({files:[file]});
     var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
     var rs=dc$('dcrs');if(!rs){rs=document.createElement('div');rs.id='dcrs';rs.className='dcrs';document.body.appendChild(rs);
       rs.addEventListener('click',function(e){var q=e.target.closest('[data-dcr]');if(!q)return;if(q.dataset.dcr==='x')rs.classList.remove('on');else if(q.dataset.dcr==='sh'&&rs._f)navigator.share({files:[rs._f]}).catch(function(){});});}
-    rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+lc('완성한 카드','Tu carta')+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','¡Listo! La imagen se guardó. En el móvil, búscala en la Galería, dentro de la carpeta Descargas. Si no aparece, mantén pulsada la imagen y elige Guardar.')+'</p>'+
+    rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+alt+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','¡Listo! La imagen se guardó. En el móvil, búscala en la Galería, dentro de la carpeta Descargas. Si no aparece, mantén pulsada la imagen y elige Guardar.')+'</p>'+
       '<div class="bt">'+(share?'<button class="ghost" data-dcr="sh">'+lc('공유 · 사진첩에 저장','Compartir o guardar en fotos')+'</button>':'')+'<button data-dcr="x">'+lc('닫기','Cerrar')+'</button></div>';
-    rs.classList.add('on');}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;b.textContent=t0;});}
+    rs.classList.add('on');}
 document.addEventListener('click',function(e){var es=e.target.closest('[data-dces]');if(es){dcEs();return;}var el=e.target.closest('.dc [data-dcd],.dc [data-dce],.dc [data-dcv],.dc [data-dcflip]');if(!el)return;if(el.dataset.dcflip){dcFlip(el);return;}
   if(el.dataset.dcd){dcDraw(el.dataset.dcd);return;}if(el.dataset.dcv){dcView();return;}if(el.dataset.dce)dcEdOpen();});
 addEventListener('resize',function(){var ed=dc$('dced');if(ed&&ed.classList.contains('on'))dcEdFit();else{var v=dc$('dcvw');if(v&&v.classList.contains('on'))dcFit(v.querySelector('.dcfr'));}});

@@ -13,7 +13,7 @@ function luCard(l){
   if(l!=='LH'&&l!=='SS'&&l!=='GE')return '';
   if(!LU){luLoad();return '';}
   var c=luCert(l);
-  if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 수료증 보기','Ver mi certificado de '+lvName(l))+'</a>'+(l!=='GE'?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
+  if(c)return '<p class="cl"><a class="pill" href="#/cert/'+l+'">'+lc(lvName(l)+' 수료증 보기','Ver mi certificado de '+lvName(l))+'</a>'+(l!=='GE'&&!LVOFF[EXK[l].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[l].next)+' 결제하러 가기','Pagar '+lvName(EXK[l].next))+' →</a>':'')+'</p>';
   if(l==='LH')return '<p class="cl"><a class="pill" href="#/exam/LH_FIN">'+lc('씨앗 수료 시험 보기','Hacer el examen final de Semilla')+'</a></p><p class="sm">'+lc('자음 · 모음, 받침, 기초 인사에서 12문제가 나오고, 8개 이상 맞히면 새싹이 열려요. 떨어지면 다시 볼 강의를 알려 드리고, 다음 날 다시 볼 수 있어요.','Son 12 preguntas de consonantes, vocales, batchim y saludos básicos. Con 8 aciertos se abre Brote. Si no apruebas, te decimos qué clase repasar y puedes repetirlo al día siguiente.')+'</p>';
   return l==='SS'?'<p class="cl"><a class="pill" href="#/exam/SS_UP">'+lc('꽃잎으로 올라가기','Subir a Pétalo')+'</a></p><p class="sm">'+lc('새싹 시험에 합격하면 꽃잎이 열려요.','Al aprobar el examen de Brote se abre Pétalo.')+'</p>'
     :'<p class="cl"><a class="pill" href="#/exam/GE_FIN">'+lc('꽃잎 수료 시험 보기','Hacer el examen final de Pétalo')+'</a></p>';
@@ -63,10 +63,10 @@ function vExam(kind){
       return '<li class="'+(bad?'x':'o')+'"><span class="kxmk" aria-label="'+(bad?lc('틀림','Incorrecta'):lc('맞음','Correcta'))+'"></span><b>'+(i+1)+'.</b> '+(q.stem?'<span class="kxst">'+esc(q.stem)+'</span>':'<span class="kxsa">'+esc(q.ask[ko?0:1])+(q.hint?' · '+esc(q.hint):'')+'</span>')+'<span class="kxan">'+(a!=null?NUMD[a]+' '+esc(q.op[a]||''):'')+'</span></li>';}).join('')+'</ol>';
     return shell('home','<div class="kx kxr">'+head()+'<div class="kxsc"><div><span class="hand kxpt">'+pts+lc('점','')+'</span><small>'+lc('맞힌 문항 ','Correctas ')+r.score+' / '+r.total+' · '+lc('합격 ','Aprobar: ')+r.need+'</small></div>'+(ok?'<span class="kxok'+(moLive('st',2600)?' run" style="'+moLive('st',2600):'')+'">'+lc('합격','APROBADO')+'</span>':'')+'</div>'+
       (ok?'<div class="kxgr'+(moLive('st',2600)?' run" style="'+moLive('st',2600):'')+'" aria-hidden="true"><img class="a" src="'+IMG+'lv-'+(isUp?lvX:'SS')+'.webp" alt=""><img class="b" src="'+IMG+'lv-'+(isUp?EXK[lvX].next:'GE')+'.webp" alt=""></div>':'')+
-      (ok?'<p class="kxp">'+(kind==='LH_FIN'?lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.'):isUp?lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.'):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p>'
+      (ok?'<p class="kxp">'+(kind==='LH_FIN'?(LVOFF.SS?lc('씨앗을 수료했어요. 새싹이 열리면 바로 시작할 수 있어요.','Terminaste Semilla. Cuando abra Brote, podrás empezar enseguida.'):lc('씨앗을 수료했어요. 이제 새싹을 들을 수 있어요.','Terminaste Semilla. Ya puedes tomar Brote.')):isUp?(LVOFF.GE?lc('새싹을 수료했어요. 꽃잎이 열리면 바로 시작할 수 있어요.','Terminaste Brote. Cuando abra Pétalo, podrás empezar enseguida.'):lc('새싹을 수료했어요. 이제 꽃잎을 들을 수 있어요.','Terminaste Brote. Ya puedes tomar Pétalo.')):lc('꽃잎까지 모두 마쳤어요. 정말 대단해요!','Terminaste todo hasta Pétalo. ¡Increíble!'))+'</p>'
         :'<p class="kxp">'+lc('아쉬워요. 내일 다시 볼 수 있어요. 내일은 다른 문제가 나와요.','Casi. Puedes repetirlo mañana, con otras preguntas.')+'</p>')+
       sheet+(ok?'':exReview(r))+
-      '<p class="kxgo">'+(ok?'<a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':''):'<a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a>')+'</p></div>');}
+      '<p class="kxgo">'+(ok?'<a class="pill" href="#/cert/'+lvX+'">'+lc('수료증 보기','Ver certificado')+'</a>'+(isUp&&!LVOFF[EXK[lvX].next]?' <a class="lk" href="#/billing">'+lc(lvName(EXK[lvX].next)+' 결제하러 가기','Pagar '+lvName(EXK[lvX].next))+' →</a>':''):'<a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a>')+'</p></div>');}
   if(EX.err){var m={not_done:lc('강의를 다 들어야 볼 수 있어요.','Primero termina todas las clases.'),tomorrow:lc('오늘은 이미 봤어요. 내일 다시 볼 수 있어요.','Hoy ya lo hiciste. Puedes repetirlo mañana.'),passed:lc('이미 합격했어요!','¡Ya aprobaste!')}[EX.err]||t('netErr');
     return shell('home','<div class="kx">'+head()+'<p class="kxp">'+esc(m)+'</p><p class="kxgo"><a class="pill" href="'+back+'">'+lc('돌아가기','Volver')+'</a></p></div>');}
   var d=EX.d,i=EX.i,q=d.qs[i],all=EX.a.filter(function(x){return x!=null;}).length;
@@ -100,10 +100,24 @@ function vCert0(l){
   var c=luCert(l);if(!c){try{history.replaceState(null,'','#/exam/'+EXK[l].kind);}catch(e){}return vExam(EXK[l].kind);}/* 아직 없으면 빈 화면 대신 그 레벨 시험지로 */
   var nm=esc(S.name||S.email||''),d=fmtDate(c.at);
   return shell('home','<div class="cert"><small>Coreana Yoolmi</small><h1 class="hand">'+lc('수료증','Certificado')+'</h1>'+lvIcon(l,'certi')+
-    '<p class="certn">'+nm+'</p><p>'+(l==='LH'?lc('씨앗 레벨을 모두 마쳤어요.','Terminó el nivel Semilla.'):l==='SS'?lc('새싹 레벨을 모두 마쳤어요.','Terminó el nivel Brote.'):lc('꽃잎 레벨까지 모두 마쳤어요.','Terminó el nivel Pétalo.'))+'</p>'+
-    '<p class="sm">'+esc(d)+' · '+lc('시험','Examen')+'</p><p class="certs hand">율미 · Yoolmi</p></div>'+
+    '<p class="certn">'+nm+'</p><p>'+ctLine(l)+'</p>'+
+    '<p class="sm">'+esc(d)+' · '+lc('시험','Examen')+'</p><p class="certs hand">율미 · Yoolmi</p></div><p class="certb"><button class="pill" data-cts="'+l+'">'+lc('그림으로 저장하기','Guardar imagen')+'</button><button class="lk" data-ctp="'+l+'">'+lc('인쇄하기','Imprimir')+'</button></p>'+
     (l==='GE'?'<p class="sm" style="text-align:center">'+lc('열매반이 열리면 이 수료증으로 들어갈 수 있어요.','Cuando abra Fruto, este certificado te dará acceso.')+'</p>':''));
 }
+/* 2026-12-30 14:51 사장님: 수료증 저장 · 인쇄. 화면의 수료증과 같은 모양을 가로 종이 비율(1754×1240)로 그림 */
+function ctDraw(l){var W=1754,H=1240,cv=document.createElement('canvas'),x=cv.getContext('2d'),c=luCert(l),nm=String(S.name||S.email||''),NS="'Noto Sans KR',Inter,sans-serif",HF="'Yoolmi Hand','Noto Sans KR',sans-serif";cv.width=W;cv.height=H;
+  return Promise.all(["80px 'Yoolmi Hand'","700 60px 'Noto Sans KR'","400 40px 'Noto Sans KR'"].map(function(f){return document.fonts.load(f,'수료증가').catch(function(){});})).then(function(){return dcImg(IMG+'lv-'+l+'.webp');}).then(function(im){
+    var t=function(s,y,f,col){x.font=f;x.fillStyle=col;x.fillText(s,W/2,y);};
+    x.fillStyle='#FFFBF3';x.fillRect(0,0,W,H);x.strokeStyle='#3F3129';x.lineWidth=5;x.beginPath();if(x.roundRect)x.roundRect(46,46,W-92,H-92,44);else x.rect(46,46,W-92,H-92);x.stroke();x.textAlign='center';x.textBaseline='alphabetic';
+    t('Coreana Yoolmi',190,'400 34px '+NS,'#6B5D52');t(lc('수료증','Certificado'),320,'400 112px '+HF,'#3F3129');x.drawImage(im,W/2-105,372,210,210);
+    var fs=84;do{x.font='700 '+fs+'px '+NS;fs-=2;}while(x.measureText(nm).width>W-360&&fs>34);x.fillStyle='#3F3129';x.fillText(nm,W/2,720);
+    t(ctLine(l),805,'400 42px '+NS,'#3F3129');t(fmtDate(c.at)+' · '+lc('시험','Examen'),880,'400 32px '+NS,'#6B5D52');t('율미 · Yoolmi',1045,'400 74px '+HF,'#3F3129');return cv;});}
+function ctLine(l){return l==='LH'?lc('씨앗 레벨을 모두 마쳤어요.','Terminó el nivel Semilla.'):l==='SS'?lc('새싹 레벨을 모두 마쳤어요.','Terminó el nivel Brote.'):lc('꽃잎 레벨까지 모두 마쳤어요.','Terminó el nivel Pétalo.');}
+function ctSave(b){var l=b.dataset.cts;b.disabled=true;ctDraw(l).then(function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});}).then(function(bl){dcShow(bl,'coreanayoolmi-'+(lang==='ko'?'sulyojeung':'certificado')+'-'+LV[l].es.normalize('NFD').replace(/[^A-Za-z]/g,'').toLowerCase()+'.png',lc('내 수료증','Mi certificado'));}).catch(function(){toast(lc('그림을 만들지 못했어요. 다시 해 주세요.','No pudimos crear la imagen. Inténtalo de nuevo.'));}).then(function(){b.disabled=false;});}
+function ctPrint(b){b.disabled=true;ctDraw(b.dataset.ctp).then(function(cv){return new Promise(function(ok){var el=document.getElementById('wbprint');if(!el){el=document.createElement('div');el.id='wbprint';document.body.appendChild(el);}
+    var ps=document.getElementById('wbps');if(!ps){ps=document.createElement('style');ps.id='wbps';document.head.appendChild(ps);}var lt=wbPs0()==='lt';ps.textContent='@media print{@page{size:'+(lt?'letter':'A4')+' landscape;margin:0}}';
+    var i=new Image();i.className='ctpr';i.alt='';i.onload=function(){el.innerHTML='';el.appendChild(i);document.documentElement.classList.add('wbprinting');setTimeout(function(){window.print();ok();},80);};i.src=cv.toDataURL('image/png');});}).catch(function(){toast(lc('다시 해 주세요','Inténtalo de nuevo'));}).then(function(){b.disabled=false;});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cts],[data-ctp]');if(b)(b.dataset.cts?ctSave:ctPrint)(b);});
 /* 강의 탭 줄: 강 1 … 강 n · 시험 (2026-12-23 율미 결정: 시험은 강의 탭 맨 끝) */
 function dTabs(curId,curLv){var ko=lang==='ko';
   return '<nav class="dtabs" aria-label="'+(ko?'강 고르기':'Elegir clase')+'">'+[((typeof byId==='function'&&byId(curId))||{}).level||curLevel()].map(/* 2026-12-24 율미: 강의실 탭은 지금 레벨의 강만 */function(l,li,all){return (all.length>1?'<span class="dlv">'+esc(lvName(l))+'</span>':'')+lessonsOf(l).map(function(x){var p=pct(x);

@@ -61,7 +61,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 document.addEventListener('keydown',function(e){var w=document.getElementById('bwm');if(!w)return;if(e.key==='Escape')bwClose();else if(e.key==='Tab'){var f=[].slice.call(w.querySelectorAll('button')),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
 window.addEventListener('hashchange',bwClose);
 function buy(l,ok,card){
-  if(PAY.busy)return;
+  if(PAY.busy)return;if(LVOFF[l]){toast(lc('곧 열려요','Muy pronto'));return;}
   if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
   if(!ok&&bwNeed().length){bwOpen(l);return;}
   Promise.all([payCfg(),PAY.hm?0:hmLoad()]).then(function(z){var c=z[0];
