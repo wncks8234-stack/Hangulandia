@@ -32,6 +32,7 @@
     + '#hl-onb .who{position:absolute;left:6px;width:148px;height:172px;display:flex;align-items:flex-end;justify-content:center;transition:top .35s ease,opacity .25s}'
     + '#hl-onb .who img{max-height:172px;max-width:148px;display:block;scale:-1 1}/* 12/24 사장님: 토순이가 오른쪽 말풍선을 마주 보게 */'
     + '#hl-onb .who img.pop{animation:hoP .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes hoP{0%{transform:scale(.7) translateY(12px);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}'
+    + '#hl-onb .who .ai2{will-change:transform}' /* 12/30: 동작 줄이기 폰에서 AI 둘레에 검은 네모가 생기던 것 */
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
     + '#hl-onb .who.me img{max-width:none;max-height:none;width:100%;height:100%;scale:none}#hl-onb .bub.me:before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:#FFFBF3;border:2px solid #8A766B;border-right:0;border-bottom:0;transform:rotate(45deg)}#hl-onb .bub.me.up:before{top:auto;bottom:-9px;transform:rotate(225deg)}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'

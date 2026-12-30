@@ -57,6 +57,7 @@ node tools/qa/preload.js               # level downloads: counts, offline, level
 node tools/qa/preload-user.js          # REQUIRED in every app check and before every release (owner 2026-12-27): a student of each level
                                        # walks through every screen and nothing may be fetched late; slow / cut-off / restarted / full phones (~14 min)
 node tools/qa/chaos.js                 # 출시 전: 학생이 겪는 사고(끊김, 서버 오류, 저장 공간 참, 깨진 기록, 시계, 마구 누르기, 이용 끝, 하다가 끄기). prod 빌드로. 고르기: chaos.js net,save
+node tools/qa/calm.js                  # test 빌드로: '동작 줄이기' 폰과 보통 폰에서 같은 버튼을 눌러 안 보이거나 안 눌리는 것 찾기. 새 연출은 '처음에 안 보였다가 나타나는' 글 · 버튼이 줄이기에서도 보이는지 꼭 확인
 HL_FORCE_AUTH=1 python3 tools/build.py && node tools/qa/sync-e2e.js
 ```
 
