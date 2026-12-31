@@ -58,7 +58,7 @@ function fsPut0(){fsPut();FS.keep=1;}
 /* ---------- 첫 조각을 마친 뒤: #/seed ---------- 배운 것 → 남은 조각 → 씨앗. 가격은 한 번 결제, 다그치는 말 · 시간 재촉 없음 */
 var SDG={d:['모음을 더하면 드라마 제목이 읽히기 시작해요','Con las vocales, los títulos de doramas empiezan a leerse'],v:['모음을 더하면 한국 간판이 읽히기 시작해요','Con las vocales, los letreros de Corea empiezan a leerse'],f:['모음을 더하면 한국 친구 이름이 읽히기 시작해요','Con las vocales, los nombres de tus amigos empiezan a leerse'],w:['모음을 더하면 한국어 낱말이 읽히기 시작해요','Con las vocales, las palabras empiezan a leerse']};
 function seedDone(){return !!(S&&!isPaid()&&(ptSeen('LH-1').indexOf(1)>=0));}
-function vSeed(){if(isPaid()||!seedDone())return vPick();payLocal();if(PT.d===null)ptLoad(function(){if(document.querySelector('.sd'))route();});
+function vSeed(){if(isPaid()||lastEnded()||!seedDone())return vPick();payLocal();if(PT.d===null)ptLoad(function(){if(document.querySelector('.sd'))route();});
   var c=wlCount('LH'),n=c.parts||0,f=fqGet()||{},k=lang==='ko'?0:1,pz='';
   for(var i=0;i<n;i++)pz+='<i'+(i?'':' class="on"')+' style="--i:'+i+'"></i>';
   return shell('billing','<div class="sd"><div class="sd-a"><p class="fs-k">'+lc('첫 조각을 마쳤어요','Terminaste tu primera parte')+'</p><h1 class="hand">'+lc('자음 소리를 배웠어요','Ya conoces el sonido de las consonantes')+'</h1><p class="fs-p">'+esc((SDG[f.w]||SDG.w)[k])+'</p>'+

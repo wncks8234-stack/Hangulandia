@@ -43,17 +43,6 @@ function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:
   rpc('my_app_progress').then(function(r){BM.app=r||{};bmDraw();}).catch(function(){});
   rpc('my_level_badges').then(function(r){var n=Object.keys(BADGE).length;BADGE=r||{};bmDraw();if(Object.keys(BADGE).length!==n)route();}).catch(function(){});}
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
-function bmExt(p){
-  /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 레벨마다 1번(12/24 밤 율미: 결제마다 → 레벨마다), 끝나기 7일 전부터. 끝나면 다시 결제 */
-  var ko=lang==='ko',n=p.level==='LH'?3:5,d=daysUp(p.ends_at);
-  if(d>365)return '';
-  var b=BM.data&&(BM.data.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active';}).sort(function(x,y){return new Date(y.ends_at)-new Date(x.ends_at);})[0];
-  if(!BM.data)return '';
-  var usedX=(BM.data.buys||[]).filter(function(x){return x.level===p.level&&x.extended_at;})[0];if(usedX)b=usedX;
-  if(b&&b.extended_at)return '<p class="bmext used">'+CI.ok+(ko?'무료 연장 '+(b.ext_days||n)+'일을 썼어요 · 다음은 다시 결제':'Ya usaste tu extensión gratis de '+(b.ext_days||n)+' días · después, vuelve a pagar')+'</p>';
-  if(d>7)return '<p class="bmext later">'+CI.clock+(ko?'끝나기 7일 전부터 무료로 '+n+'일 늘릴 수 있어요':'7 días antes del final podrás sumar '+n+' días gratis')+'</p>';
-  return '<button class="bmextb" data-act="ext" data-lv="'+p.level+'"'+(BM.busy?' disabled':'')+'><b>'+(ko?'무료로 '+n+'일 늘리기':'Sumar '+n+' días gratis')+'</b><small>'+(ko?'레벨마다 한 번만 쓸 수 있어요':'Una sola vez por nivel')+'</small></button>';
-}
 /* 2026-12-30 16:58 사장님: 우리만의 기준(14일 · 50분) 없이 Paddle 환불 정책을 따름. 신청 단추와 날짜(14일)만 보여 줌 */
 function bmCancel(p){
   /* 2026-12-24 율미 결정: 구매 취소(철회 · botón de arrepentimiento)는 이용 중 카드 안에 */
@@ -65,7 +54,7 @@ function bmCancel(p){
 function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();if(!BM.open)route();
   rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;if(!BM.open&&(!r||!r.ok))route();
     if(!r||!r.ok){toast(r&&r.why==='used'?(ko?'이미 무료 연장을 썼어요':'Ya usaste tu extensión'):r&&r.why==='early'?(ko?'끝나기 7일 전부터 쓸 수 있어요':'Disponible 7 días antes del final'):t('netErr'));bmDraw();return;}
-    toast(ko?r.days+'일 늘렸어요!':'¡Listo! Sumamos '+r.days+' días');
+    toast(ko?'강의와 교재를 '+r.days+'일 늘렸어요. 앱은 원래 날에 끝나요':'Sumamos '+r.days+' días de clases y material. La app termina en su fecha',4200);
     Promise.all([rpc('my_space'),rpc('my_payments')]).then(function(a){S=a[0];BM.data=a[1];PAYC.d=a[1];var o0=parseInt((document.querySelector('.pgdl b')||{}).textContent,10);route();bmDraw();var b1=document.querySelector('.pgdl b');if(b1&&o0)moRoll(b1,o0,parseInt(b1.textContent,10));});
   }).catch(function(){BM.busy=0;toast(t('netErr'));bmDraw();});}
 var BMRC={LH:{rc:['#C98A12','#E6B23A','#F0CF73'],tr:'#F5E8C4',ink:'#5A4214'},SS:{rc:['#4F7E3D','#86B36B','#B9D7A0'],tr:'#DDE9D2',ink:'#2F4526'},GE:{rc:['#BC4D67','#E2849A','#F0B6C4'],tr:'#F5DDE3',ink:'#5A2A35'}};
@@ -139,11 +128,11 @@ function bmBody(){
     var st=bmStat(p);
     return back+'<div class="bmdh">'+lvIcon(p.level,'bmni')+'<div><b>'+esc(lvName(p.level))+'</b></div></div>'+
       '<div class="bmdx">'+bmRings(p,st,true)+bmLegend(p,st)+'</div>'+
-      '<div class="bmact">'+bmExt(p)+bmCancel(p)+'</div>'+
+      '<div class="bmact">'+bmCancel(p)+'</div>'+
       '<p class="bmk"><span>'+(ko?'이 레벨 결제 내역':'Pagos de este nivel')+'</span></p>'+bmRows(p.level)+bmHelp();
   }
   var now=m.length?m.map(function(p){var st=bmStat(p);
-      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 기간 늘리기 · 구매 취소':'Ver detalles')+' →</span></div></button>';}).join('')
+      return '<button class="bmcard" data-act="bmlv" data-lv="'+p.level+'">'+bmRings(p,st)+'<div class="bmci"><span class="bmcn">'+lvIcon(p.level,'bmcl')+'<b>'+esc(lvName(p.level))+'</b></span>'+bmLegend(p,st)+'<span class="bmmore">'+(ko?'자세히 · 구매 취소':'Ver detalles')+' →</span></div></button>';}).join('')
     :'<div class="bmnow none"><div class="bmnt"><div><b>'+(ko?'열린 레벨이 없어요':'No tienes niveles abiertos')+'</b><small>'+(ko?'결제한 뒤 1~2분 안에 열려요':'Se abre 1–2 min después de pagar')+'</small></div></div></div>';
   return (m.length?'':bmShelf())+'<p class="bmk"><span>'+(ko?'지금 이용 중':'Ahora tienes')+'</span><a class="lk" href="#/billing" data-act="bmgo">'+(GIFTON?(ko?'다시 결제 · 선물':'Volver a pagar · Regalar'):(ko?'다시 결제':'Volver a pagar'))+' →</a></p>'+now+
     bmNext()+

@@ -46,7 +46,7 @@ function crLevels(L){
   ord.forEach(function(l){var p=all.filter(function(x){return x.level===l;})[0];if(p)it.push({l:l,p:p});else if(pk)it.push({l:l,lock:1});});
   var sh=function(iso){return lang==='ko'?fmtMD(iso)+'까지':'hasta el '+new Date(iso).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.','');};
   return '<nav class="crlv'+(it.length>1?' many n'+it.length:'')+'" aria-label="'+lc('레벨 고르기','Elegir nivel')+'">'+it.map(function(x){var on=x.l===L.level,d=x.p?daysTo(x.p.ends_at):0,c=x.l+(on?' on':''),s;
-    if(x.lock){c+=' off';s=lc('시험 합격하면','Tras el examen');}else if(!x.p.active){c+=' off';s=lc('끝났어요','Terminó');}else if(d<=7){c+=' hot';s=d?lc(d+'일 남음',d===1?'Queda 1 día':'Quedan '+d+' días'):lc('오늘까지','Termina hoy');}else s=d>3650?'':it.length>2&&dkMob()?(lang==='ko'?fmtMD(x.p.ends_at).replace('월 ','/').replace('일','')+'까지':sh(x.p.ends_at).replace('hasta el ','')):sh(x.p.ends_at);
+    if(x.lock){c+=' off';s=lc('시험 합격하면','Tras el examen');}else if(!x.p.active){c+=' off';s=lc('끝났어요','Terminó');}else if(d<=7){c+=' hot';s=lc(d+'일 남음',d===1?'Queda 1 día':'Quedan '+d+' días');}else s=d>3650?'':it.length>2&&dkMob()?(lang==='ko'?fmtMD(x.p.ends_at).replace('월 ','/').replace('일','')+'까지':sh(x.p.ends_at).replace('hasta el ','')):sh(x.p.ends_at);
     var g=lvGo(x.l),b=lvIcon(x.l,'')+'<p><b>'+esc(lvName(x.l))+'</b><small>'+esc(s)+'</small></p>';
     return on||it.length<2?'<span class="'+c+'"'+(on?' aria-current="true"':'')+'>'+b+'</span>':'<a class="'+c+'" href="#/lesson/'+esc(g?g.id:x.l+'-1')+'">'+b+'</a>';}).join('')+'</nav>';}
 /* ---------- 2026-12-28 14:55 율미: 들어가기 전에 조각 하나 · 교재 하나를 골라 놓고 '입장하기' ----------
@@ -171,7 +171,7 @@ function crLessons(L){var a=lessonsOf(L.level),full=lang==='ko'&&a.length<=4&&wi
 /* ---------- 2026-12-30 09:20 사장님: 강의 조각 ↔ 앱 에피소드(시안 1 '퍼즐 위의 친구') ----------
    앱 맵과 같은 표시: 했으면 노란 바탕에 색, 아직이면 그림자. 기록은 앱이 저장한 yoolmi-trek-번호를 읽기만 함(appSt). 새로 저장하는 것 없음
    에피소드 번호 = 조각의 교재(book) 차례. 1강은 앞의 두 조각이 1-1을 같이 쓰므로 친구는 그 교재의 마지막 조각에만 붙음. 앱을 못 쓰는 무료 학생에게는 안 보임 */
-function crEps(L){if(!isPaid()||!L.open)return null;var st=appSt();if(!st||APPST.er)return null;
+function crEps(L){if(!isPaid()||appShut()||!L.open)return null;var st=appSt();if(!st||APPST.er)return null;
   var P=ptOf(L.id),A=P&&P.ready?(P.parts||[]):[],B=[],o={},pre={LH:'',SS:'s',GE:'g'}[L.level];
   A.forEach(function(p){if(p.book&&B.indexOf(p.book)<0)B.push(p.book);});if(B.length>3)return null;
   A.forEach(function(p,i){if(!p.book)return;var id=pre+L.no+'-'+(B.indexOf(p.book)+1);o[p.no]={id:id,n:L.no+'-'+(B.indexOf(p.book)+1),ok:String(st['yoolmi-trek-'+id])==='1',last:!A.slice(i+1).some(function(q){return q.book===p.book;})};});return o;}

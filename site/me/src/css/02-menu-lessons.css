@@ -265,7 +265,6 @@ body:has(.aibg.dark) .main::after{background-image:linear-gradient(rgba(201,195,
 .adtab{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:0 0 16px;max-width:980px;overflow-x:auto;scrollbar-width:none}.adtab::-webkit-scrollbar{display:none}/* 12/24 고양이: 좁은 폰에서 탭 글자가 두 줄로 접히던 것 → 한 줄, 넘치면 옆으로 밀기 */.adtab button{flex:none;white-space:nowrap;padding:10px 2px;min-height:44px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}.adtab button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 .adh{font-size:16px;margin:26px 0 10px}
 .ax-how{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}
-.hend3{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}.hend3 svg{width:16px;height:16px;flex:none}.hend3 .lk{margin-left:auto;white-space:nowrap}
 .ofl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;counter-reset:of}
 .ofl-n{position:relative;padding:12px 18px 12px 0;border-top:2px solid #3FA66B;min-height:118px}.ofl-n.yellow{border-top-color:#E9B527}.ofl-n.red{border-top-color:#D9483B}.ofl-n.grey{border-top-color:#A7A29A}
 .ofl-n+.ofl-n{padding-left:14px}.ofl-n:nth-child(4n+1){padding-left:0}

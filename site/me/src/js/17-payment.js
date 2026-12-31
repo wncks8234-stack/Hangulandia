@@ -46,7 +46,7 @@ function bwOpen(l){var a=bwNeed().slice().sort(function(x,y){return LVORD[x.leve
     ne=bwEnd(same?same.ends_at:Date.now(),n),row=function(ic,b,d,sm,c){return '<li'+(c?' class="'+c+'"':'')+'>'+ic+'<p><b>'+b+'</b><span>'+d+'</span></p><em>'+sm+'</em></li>';},dl=function(d){return lc(d+'일',d===1?'1 día':d+' días');};
   var rows=oth.map(function(p){var d=daysTo(p.ends_at);return row(lvIcon(p.level,''),esc(lvName(p.level)),lc(fmtMD(p.ends_at)+'까지 그대로','Sigue hasta el '+fmtMD(p.ends_at)),lc(d+'일 남음',d===1?'Queda 1 día':'Quedan '+d+' días'));}).join('')+
     row(all?LV3():lvIcon(l,''),esc(all?lc('세 레벨','Los tres niveles'):nm),same?lc(fmtMD(same.ends_at)+' → '+fmtMD(ne)+'까지','Del '+fmtMD(same.ends_at)+' al '+fmtMD(ne)):lc('오늘부터 '+fmtMD(ne)+'까지','Desde hoy hasta el '+fmtMD(ne)),(same?'+':'')+dl(n),'nw '+(all?'':l));
-  var on=oth.map(function(p){return lvName(p.level);}),big=same?lc('지금 끝나는 날 뒤로 '+n+'일이 이어져요.','Los '+n+' días empiezan cuando termine tu acceso actual.')
+  var on=oth.map(function(p){return lvName(p.level);}),big=same?lc('지금 끝나는 날 뒤로 '+n+'일이 이어져요.'+(appShut()?' 앱도 바로 다시 열려요.':''),'Los '+n+' días empiezan cuando termine tu acceso actual.'+(appShut()?' La app se abre otra vez enseguida.':''))
       :oth.length===1?lc(on[0]+'의 남은 '+daysTo(oth[0].ends_at)+'일은 '+nm+'에 더해지지 않아요.','Los días que te quedan de '+on[0]+' no se suman a '+nm+'.')
       :lc('다른 레벨의 남은 날은 '+nm+'에 더해지지 않아요.','Los días que te quedan de otros niveles no se suman a '+nm+'.'),
     sub=same?(oth.length?lc('다른 레벨의 끝나는 날은 바뀌지 않아요.','Las fechas de tus otros niveles no cambian.'):''):all?lc('결제한 날부터 세 레벨을 같이 세요. 새싹과 꽃잎은 앞 레벨 시험에 합격하면 열려요.','Los tres niveles cuentan desde el día del pago. Brote y Pétalo se abren al aprobar el examen anterior.')

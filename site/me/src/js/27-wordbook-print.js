@@ -205,13 +205,13 @@ function rmAIMsg(L){var ko=lang==='ko',q=pct(L),lv=L.level,ls=lessonsOf(lv),nx=l
   else if(!L.done){m=lc(L.no+'강 영상은 곧 올라와요. 먼저 교재를 풀어 볼까요?','El video de la clase '+L.no+' llega pronto. ¿Empezamos con el material?');}
   else if(nx){m=lc(L.no+'강을 다 봤어요! 다음은 '+nx.no+'강이에요.','¡Terminaste la clase '+L.no+'! Sigue la clase '+nx.no+'.');a='<a class="lk" href="#/lesson/'+nx.id+'">'+lc(nx.no+'강 보기',' Ver clase '+nx.no)+' →</a>';}
   else m=lc(L.no+'강을 다 봤어요!','¡Terminaste la clase '+L.no+'!');
-  var g='';if(goal){g=today>=goal?lc('오늘 목표 '+goal+'분 달성! 앱에서 재밌게 복습해 볼까요?','¡Meta de hoy ('+goal+' min) cumplida! ¿Repasamos jugando en la app?'):lc('오늘 목표까지 '+(goal-today)+'분 남았어요.','Te faltan '+(goal-today)+' min para tu meta de hoy.');}
-  else if(L.done&&!nx)g=lc('앱에서 재밌게 복습해 볼까요?','¿Repasamos jugando en la app?');
+  var g='';if(goal){g=today>=goal?lc('오늘 목표 '+goal+'분 달성!'+(appShut()?'':' 앱에서 재밌게 복습해 볼까요?'),'¡Meta de hoy ('+goal+' min) cumplida!'+(appShut()?'':' ¿Repasamos jugando en la app?')):lc('오늘 목표까지 '+(goal-today)+'분 남았어요.','Te faltan '+(goal-today)+' min para tu meta de hoy.');}
+  else if(L.done&&!nx&&!appShut())g=lc('앱에서 재밌게 복습해 볼까요?','¿Repasamos jugando en la app?');
   return {m:m,g:g,a:a};}
 function rmAI(L){var ai=myAI(),r=rmAIMsg(L),ko=lang==='ko';
   /* 2026-12-24: 영상이 있는 강은 AI 말투 사전(YLAIM) 첫 마디로 — 코치·홈과 같은 말투. 영상 준비 중 같은 안내는 그대로 */
   try{if(L.open&&!(lvDone(L.level)&&EXK[L.level]&&!luCert(L.level))){var y=raiEnter(L);if(y)r.m=y;}}catch(x){}
   var list='';if(RA.open){var A=appToday(),cl=L;list='<div class="rai-l"><b>'+lc('오늘 할 일','Para hoy')+'</b><ul>'+todoList(cl,todayPick()||'mid').map(function(x){return '<li>'+x.ic+'<span>'+esc(x.b)+'<small>'+esc(x.s)+'</small></span>'+x.a+'</li>';}).join('')+
-    (A&&A.it&&A.it.length?'<li>'+img('tosuni-music','','tdi')+'<span>'+lc('앱 오늘 미션','Misión de hoy en la app')+'<small>'+(A.done?lc('다 했어요','listo'):lc('아직이에요','pendiente'))+'</small></span><a class="lk" href="#/app">'+lc('앱 열기','Abrir')+'</a></li>':'')+'</ul><a class="lk" href="#/ai">'+lc('목표 · 기록 자세히','Metas y registro')+' →</a></div>';}
+    (A&&A.it&&A.it.length&&!appShut()?'<li>'+img('tosuni-music','','tdi')+'<span>'+lc('앱 오늘 미션','Misión de hoy en la app')+'<small>'+(A.done?lc('다 했어요','listo'):lc('아직이에요','pendiente'))+'</small></span><a class="lk" href="#/app">'+lc('앱 열기','Abrir')+'</a></li>':'')+'</ul><a class="lk" href="#/ai">'+lc('목표 · 기록 자세히','Metas y registro')+' →</a></div>';}
   return '<div class="rai aitint'+(RA.open?' on':'')+'" style="'+aiBgCss(ai)+'"><button class="rai-b" data-rai="1" aria-expanded="'+RA.open+'">'+aiFace(ai,'rai-f')+'<span class="rai-t"><b>'+esc(r.m)+'</b>'+(r.g?'<small>'+esc(r.g)+'</small>':'')+'</span><i class="rai-c" aria-hidden="true"></i></button>'+(r.a?'<span class="rai-a">'+r.a+'</span>':'')+list+'</div>';}
 

@@ -182,7 +182,7 @@ var YLAIM=(function(){
   function dayN(){var p=todayISO().split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5);}
   function aik(){return (myAI().id||'ai_star').replace('ai_','');}
   /* 12/26: 맞지 않는 말은 빼고 골라요 — 값이 없는 자리, 낮에 하는 밤 이야기, 영상이 없을 때 영상 이야기, 많이 안 봤는데 '거의 다 봤어요' */
-  function fits(x,sit,V){var k=x[0],h=new Date().getHours(),lp=V.L&&V.L.duration?(V.L.seconds||0)/V.L.duration:0,has=function(w){return k.indexOf(w)>=0;};
+  function fits(x,sit,V){var k=x[0];if(appShut()&&/앱|텃밭|탐험|미션/.test(k))return false;var h=new Date().getHours(),lp=V.L&&V.L.duration?(V.L.seconds||0)/V.L.duration:0,has=function(w){return k.indexOf(w)>=0;};
     if(/\{날\}/.test(k)&&!V.date||/\{이름\}/.test(k)&&!V.name||/\{쪽\}/.test(k)&&!V.pg||/\{남쪽\}/.test(k)&&!V.left||/\{남은날\}/.test(k)&&!V.acc)return false;
     if(sit==='weak'&&/\{p\}/.test(k)&&!V.p)return false;
     if(sit==='lec'&&V.acc>0&&V.acc<=7&&/천천히/.test(k))return false;
@@ -235,7 +235,7 @@ var YLAIM=(function(){
       if(!o.n||td-o.d>2)return null;return V.ls.filter(function(x){return x.id===o.n&&!x.done&&!(x.seconds>0);})[0]||null;}catch(e){return null;}}
   function msgs(){var V=vars(),out=[],ds=lastDays(),td=todayISO(),dn=dayN(),firstRec='',DZ=dGoal(),H=null;try{H=homeIt();}catch(e){}
     var gap=isPaid()?awayDays():0,it=H?H.it:[],okN=it.filter(function(x){return x.ok;}).length,rest=it.length-okN,nx=it.filter(function(x){return !x.ok;})[0],hasV=!!(V.L&&V.L.video),noL=!!(hasV&&DZ&&!DZ.v);/* 오늘은 강의를 쉬는 날 */V.nx=nx?nx.h:'#/home';
-    var need=!!(H&&H.G&&H.G.need&&H.G.used),pn=H?Math.max(0,H.pn):0,allDone=it.length>0&&!rest;
+    var need=!!(!appShut()&&H&&H.G&&H.G.need&&H.G.used),pn=H?Math.max(0,H.pn):0,allDone=it.length>0&&!rest;
     var e=exp(V),gapLec=e==null?0:e-V.pw,ML=mLearn(V.lvk),exOk=lvDone(V.lvk)&&!(typeof luCert==='function'&&luCert(V.lvk));
     var DD=DGL||dgRec(),R=dgRemain(V.lvk),end=axEnd(),pe=isPaid()&&R.v+R.b>0&&!dgBad(DD)?dgEnd(DD):'',late=!!(pe&&V.goal&&isoN(pe)-isoN(V.goal)>2),room=pe&&end?isoN(end)-isoN(pe):0;late=late||room<0;V.late=late;
     /* 1. 가장 급한 것 */
@@ -244,7 +244,6 @@ var YLAIM=(function(){
     else if(allDone)F('done','done','done');
     else if(gap>=3)F(gap>=14?'back14':gap>=7?'back7':'back3','rev','rev');
     else if(exOk)F('exam','exam','exam');
-    else if(V.acc>0&&V.acc<=7&&R.v+R.b>0)F('endsoon','next','end');
     else if(rest===1&&it.length>1)F('left1','next','next');
     else if(okN>0)F('half','next','next');
     else if(DZ&&DZ.b&&pn>0&&pn<DZ.b){V.left=DZ.b-pn;F('bookpart','book','book');}
@@ -259,7 +258,7 @@ var YLAIM=(function(){
         if(ds.length===0||isoN(td)-isoN(ds.filter(function(x){return x<td;}).pop()||'2000-01-01')!==1)c=c.filter(function(x){return x!=='yest';});if(!(DZ&&DZ.b))c=c.filter(function(x){return x!=='dgoal'&&x!=='book';});}
       var k=one(c.length?c:['app']);F(k,{pace:'lec',novid:'book',dgoal:'book',book:'book',yest:'next',midway:'next',review:'rev',reto:'quiz',app:'app'}[k],{pace:'lec',novid:'book',dgoal:'book',book:'book',review:'rev',reto:'quiz',app:'app'}[k]);}
     if(!m1&&hasV&&!noL){var kl=V.L.seconds>0?'lec':'nextlec';F(kl,kl,'lec');}
-    if(!m1)F('app','app','app');
+    if(!m1||(appShut()&&m1.b.h==='#/app')){if(appShut())F('book','book','book');else F('app','app','app');}
     /* 시간대 · 특별한 날 첫마디: 1줄만 바꿈. 둘째 줄만으로도 뜻이 통하는 상황에서만 */
     var nw=new Date(),h=nw.getHours(),w=nw.getDay(),md=td.slice(5),kd=kday(),sp=md==='01-01'?'newyear':md==='12-30'||md==='12-31'?'yearend':/^(2027-02-07|2028-01-27|2029-02-13|2030-02-03|2031-01-23|2032-02-11)$/.test(kd)?'seol':/^(2027-09-15|2028-10-03|2029-09-22|2030-09-12|2031-10-01|2032-09-19)$/.test(kd)?'chuseok':kd.slice(5)==='10-09'?'hangul':'';
     var gk=sp||(h<5?'dawn':h<11?(w===1?'mon':w===0||w===6?'wkend':'morn'):h<14?'lunch':h>=21?'night':w===5&&h>=15?'fri':h>=18?'eve':w===0||w===6?'wkend':'');
@@ -268,7 +267,7 @@ var YLAIM=(function(){
     /* 2026-12-27 율미: 이번 주에 적게 했으면 정해진 말 대신, 기록을 보고 생각해서 말해요 */
     var tk=think(V,it,nx,okN,DZ);if(tk&&m1&&['pace','app','book','novid','yest','dgoal','weak','behind','review','reto','midway','water','back3'].indexOf(m1.k)>=0){m1.l1=tk[0];m1.l2=tk[1];m1.th=1;}
     /* 2026-12-27 율미: 앱과 이어진 것을 느끼게 — 앱에서 만난 첫날 / 앱 미션을 먼저 마친 날(하루 한 문장) */
-    if(m1&&isPaid()){if(meetWeb()){var mt=mtLine();m1.l1=mt[0];m1.l2=mt[1];m1.th=1;}
+    if(m1&&isPaid()&&!appShut()){if(meetWeb()){var mt=mtLine();m1.l1=mt[0];m1.l2=mt[1];m1.th=1;}
       else if(m1.k==='half'||m1.k==='left1'){var AT=appToday();if(AT&&AT.done&&AT.it.length&&it.some(function(x){return !x.ok&&x.k!=='a';})){var ad=appDid();m1.l1=ad[0];m1.l2=ad[1];m1.th=1;}}}
     if(m1)out.push(m1);
     /* 2·3. 나머지 공부 */
@@ -283,7 +282,6 @@ var YLAIM=(function(){
     /* 4. 기록 */
     var dl=axEnd()?isoN(axEnd())-isoN(td):99,m4=null;
     if(!exOk&&V.pw>=0.9)m4=mk('near',V,'left');
-    else if(gap>=3&&V.acc>0&&V.acc<=7&&R.v+R.b>0)m4=mk('endsoon',V,'left');
     else if(gap>=3&&plan().past)m4=mk('goalpast',V,'plan');
     else if(!V.dn&&V.lvk!=='LH'&&!(V.L.seconds>0))m4=mk('newlv',V,'nextlec');
     else if([3,7,14,21,30,50,100].indexOf(V.d)>=0)m4=mk('streak',V,'diary');
@@ -295,7 +293,7 @@ var YLAIM=(function(){
     var r5=['quiz','tip','card','quiz','korea','tip','ask'][dn%7];if(r5==='quiz'&&(firstRec==='done'||out.some(function(m){return m.k==='reto';})))r5='tip';
     out.push(mk(r5,V,{tip:'next',korea:'card'}[r5]||r5));
     if(out.filter(Boolean).length<5&&r5!=='tip')out.push(mk('tip',V,'next'));
-    return out.filter(Boolean).slice(0,5);}
+    return out.filter(function(m){return m&&!(appShut()&&m.b.h==='#/app');}).slice(0,5);}
   /* 이번 주(월~오늘) 공부한 날이 적을 때만: [본 기록, 생각한 결론] */
   function think(V,it,nx,okN,DZ){var dw=(new Date(todayISO()+'T00:00:00').getDay()+6)%7,n=V.wd,ko=V.ko;if(okN||!nx||!DZ||dw<2||n>(dw>=5?2:1)||daySec(todayISO()))return null;
     var X={b:[dgTxt('b',DZ.b||1),'leer '+dgTxt('b',DZ.b||1)+' del material'],a:['앱 '+dgTxt('a',Math.max(1,dgAppN())),'hacer '+dgTxt('a',Math.max(1,dgAppN()))+' en la app'],v:['강의 '+DZ.v+'분','ver '+DZ.v+' min de clase']}[nx.k];if(!X)return null;

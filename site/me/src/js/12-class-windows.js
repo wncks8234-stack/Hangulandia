@@ -19,8 +19,8 @@ function ntHow(L,k){var paid=isPaid(),mob=dkMob(),go=function(t){return '<button
     p=[lc('교재는 필요한 쪽만 골라서 뽑아요.','Del material, imprime solo las páginas que quieras.'),lc('단어장은 따라 쓰기 노트 · 그림 카드 · 시험지로 뽑아요.','El vocabulario sale como cuaderno, tarjetas o prueba.')];
     a=go(lc('들어가서 인쇄하기','Entrar e imprimir'));}
   else{h=lc('배운 단어를 놀이로 연습해요','Practica jugando lo que aprendiste');
-    p=paid?[lc('앱에 같은 구글 계정으로 들어가요.','Entra en la app con la misma cuenta de Google.'),lc('이 강의 단어는 ‘단어 탐험 '+L.no+'단계’에 있어요.','Las palabras de esta clase están en “Exploración de palabras · Etapa '+L.no+'”.')]:[lc('앱은 레벨 회원이 쓸 수 있어요.','La app es para estudiantes con un nivel.'),lc('레벨을 열면 같은 구글 계정으로 바로 들어가요.','Al abrir un nivel, entras con tu misma cuenta de Google.')];
-    a=paid?'<a class="ntb-g" href="#/app">'+lc('앱 열기','Abrir la app')+' →</a>':'<a class="ntb-g" href="#/billing">'+lc('레벨 보기','Ver niveles')+' →</a>';}
+    p=appShut()?[lc('앱은 끝났어요. 기록은 '+fmtMD(appKeep())+'까지 그대로 있어요.','La app terminó. Guardamos tu progreso hasta el '+fmtMD(appKeep())+'.')]:paid?[lc('앱에 같은 구글 계정으로 들어가요.','Entra en la app con la misma cuenta de Google.'),lc('이 강의 단어는 ‘단어 탐험 '+L.no+'단계’에 있어요.','Las palabras de esta clase están en “Exploración de palabras · Etapa '+L.no+'”.')]:[lc('앱은 레벨 회원이 쓸 수 있어요.','La app es para estudiantes con un nivel.'),lc('레벨을 열면 같은 구글 계정으로 바로 들어가요.','Al abrir un nivel, entras con tu misma cuenta de Google.')];
+    a=appShut()?'':paid?'<a class="ntb-g" href="#/app">'+lc('앱 열기','Abrir la app')+' →</a>':'<a class="ntb-g" href="#/billing">'+lc('레벨 보기','Ver niveles')+' →</a>';}
   return '<div class="ntb" role="status"><b>'+h+'</b>'+p.map(function(x){return '<p>'+x+'</p>';}).join('')+a+'</div>';}
 function ntHowPos(){var box=document.getElementById('ntapp'),b=document.querySelector('.nttiles .ntt.on');if(!box||box.hidden||!b)return;
   var pr=box.parentNode.getBoundingClientRect(),tr=b.parentNode.getBoundingClientRect(),br=b.getBoundingClientRect(),c=br.left+br.width/2,x=0;
@@ -48,7 +48,7 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
   var vt=!vid?soon:L.done?lc('다 봤어요','Ya la viste'):q?lc(rem+'분 남음','Quedan '+rem+' min'):lmin(L)?lc(lmin(L)+'분',lmin(L)+' min'):'';
   var bt=!L.pdf?soon:bn?lc(bn+'쪽',bn+' págs.'):'';
   var tile=function(k,nm,sm,act,pc,off){return '<button class="ntt'+(off?' off':'')+'" '+act+' aria-expanded="false"><span class="nti">'+img('dk-'+k,'','')+'</span>'+esc(nm)+'<small>'+esc(sm)+'</small>'+(pc>0?'<i class="zrm-g"><u style="width:'+pc+'%"></u></i>':'')+'</button>';};
-  var tiles=tile('v',dkName('v'),vt,'data-nti="v"',vid?(L.done?100:q||0):0,!vid)+tile('b',dkName('b'),bt,'data-nti="b"',0,!L.pdf)+tile('a',ko?'앱':'App',isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'),'data-appg="'+esc(L.id)+'"',0,false);
+  var tiles=tile('v',dkName('v'),vt,'data-nti="v"',vid?(L.done?100:q||0):0,!vid)+tile('b',dkName('b'),bt,'data-nti="b"',0,!L.pdf)+tile('a',ko?'앱':'App',appShut()?lc('끝났어요','Terminó'):isPaid()?lc('오늘 미션','Misión de hoy'):lc('레벨 회원','Con un nivel'),'data-appg="'+esc(L.id)+'"',0,false);
   var pkl=!op&&mine().some(function(p){return p.pack;})&&!(S.purchases||[]).some(function(p){return p.level===L.level;});
   var go=pkl?'<p class="nt2sb">'+lc('앞 레벨 시험에 합격하면 열려요','Se abre al aprobar el examen del nivel anterior')+'</p>':!op?'<a class="nt2go lock" href="#/billing">'+LOCKI+lc('레벨 열기','Desbloquear')+'</a>':vid||L.pdf?'<button class="nt2go alt" data-dfull'+(vid?'':' data-ntw="b"')+'>'+lc('학습 시작하기','Empezar a estudiar')+'</button>':'';
   var r={m:''};try{r=rmAIMsg(L);}catch(x){}

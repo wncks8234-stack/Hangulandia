@@ -64,7 +64,6 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='mnav'){navOpen(!document.documentElement.classList.contains('mnav'));}
   else if(el.dataset.act==='mclose'){navOpen(false);}
   else if(el.dataset.act==='logout'){navOpen(false,1);logout();}
-  else if(el.dataset.act==='billh')billOpen();
   else if(el.dataset.act==='bill'){if(/^#\/billing/.test(location.hash)){navOpen(false);route();}else if(!navGo('#/billing'))location.hash='#/billing';}
   else if(el.dataset.act==='bp'){if(BP.sel!==el.dataset.l){BP.sel=el.dataset.l;BP.mv=1;var by=scrollY;route();window.scrollTo(0,by);BP.mv=0;var bt=document.querySelector('.lp-t [aria-selected=true]');if(bt)bt.focus({preventScroll:true});}}
   else if(el.dataset.act==='bpmore'){BP.more=!el.parentNode.open;}

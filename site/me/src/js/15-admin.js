@@ -43,7 +43,7 @@ function adErrBox(){
   return h;
 }
 function adLog(id){adRescue(id);AD.lv=null;rpc('admin_level_info',{p_user:id}).then(function(r){AD.lv=r||{};if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.lv={err:1};});AD.log=null;rpc('admin_student_log',{p_user:id}).then(function(r){AD.log=r||[];if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.log=[];});}
-var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'당근 지폐',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',set_open:'바로 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
+var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'당근 지폐',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장(강의 · 교재)',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',set_open:'바로 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
 function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
   if(g.action==='set_access')s+=' · '+lvName(d.level)+' '+(d.close?'닫음':(d.ends+'까지'));
   else if(g.action==='adjust_carrots'||g.action==='adjust_cafe_coins')s+=' '+(d.delta>0?'+':'')+d.delta+(d.note?' · '+d.note:'');
@@ -146,7 +146,7 @@ function vAdOps(){
     (rows?'<ul class="adi">'+rows+'</ul>':'')+(OPS.res?'<p class="ops-res" role="status">'+OPS.res+'</p>':'')+adInbox();
   var sn=slow.length+(end.length?1:0);
   if(sn)h+=adF('slow','천천히 볼 것',sn+'개','<ul class="adi">'+slow.map(function(x){return '<li><div><b>'+esc(x.text)+'</b><small>'+esc(x.todo)+'</small>'+opsIt(x)+'</div></li>';}).join('')+
-    (end.length?'<li><div><b>3일 안에 끝나는 학생이 '+end.length+'명 있어요</b><small>'+end.map(function(e){return esc(e.name||'학생')+' '+lvName(e.level)+' '+adDate(e.ends_at);}).join(' · ')+'</small><small>학생 화면에 무료 연장 안내가 떠요</small></div></li>':'')+'</ul>');
+    (end.length?'<li><div><b>3일 안에 끝나는 학생이 '+end.length+'명 있어요</b><small>'+end.map(function(e){return esc(e.name||'학생')+' '+lvName(e.level)+' '+adDate(e.ends_at);}).join(' · ')+'</small><small>학생 홈에 끝나는 때와 무료 늘리기(강의 · 교재만, 앱은 그대로 끝남) 안내가 떠요</small></div></li>':'')+'</ul>');
   var M=(d.month||[]).length?d.month.map(function(x){return opsMoney([x]);}).join('<br>'):'0';
   return h+'<div class="adnm"><div><small>이번 달</small><b>'+M+'</b></div><div><small>30일 결제</small><b>'+(p.ok||0)+'건</b>'+(p.blocked||p.refunds?'<small>'+[p.blocked?'막힘 '+p.blocked:'',p.refunds?'환불 '+p.refunds:''].filter(Boolean).join(' · ')+'</small>':'')+'</div><div><small>공부 중</small><b>'+(d.students||0)+'명</b></div><div><small>영상</small><b>'+(v.done||0)+'/'+(v.all||20)+'</b></div></div>'+
     '<p class="sm adnt">이번 달은 환불을 빼고, Paddle 수수료를 빼기 전 금액이에요.</p>';
@@ -164,7 +164,7 @@ var OPSFLOW=[
  {k:'play',t:'강의 보기',s:'영상 · 교재 · 앱',w:'영상 올리기는 사장님',keys:['bunny_key','no_video','web_errors']},
  {k:'track',t:'진도 기록',s:'본 시간 · 진도 · 재생 기기',w:'자동'},
  {k:'refund',t:'환불',s:'Paddle 환불 정책을 따름',w:'Paddle · 막히면 닫기',keys:['refund_open','refund_over']},
- {k:'end',t:'기간 끝',s:'7일 전 무료 연장 · 3일 전 안내',w:'자동',keys:['ending']},
+ {k:'end',t:'기간 끝',s:'7일 전 무료 늘리기(강의 · 교재만) · 3일 전 홈 안내',w:'자동',keys:['ending']},
  {k:'next',t:'다음 레벨',s:'시험 합격 → 다음 레벨',w:'자동',keys:[]}];
 function opsFlow(d){
   var L=d.lights||[],rank={green:0,yellow:1,grey:2,red:3};

@@ -61,7 +61,7 @@ var CHQ=[
 
 /* 2026-12-29 사장님: 무료 회원에게는 가격 · 레벨 · 체험 이야기만, 레벨 회원에게는 쓰는 이야기만 */
 var CHPAID=['two','end','exam','fail','seed','addhome','lostic','bug','lost','device','carrot','rain','notes','cert','twice','receipt'],CHFREE=['zero','tryf','gets','lock','level','retest'];
-function chList(){var p=isPaid(),had=(S.purchases||[]).length>0;return CHQ.filter(function(q){if(!GIFTON&&(q[0]==='gift'||q[0]==='giftin')||LVOFF.SS&&(q[0]==='two'||q[0]==='seed'))return false;return p?CHFREE.indexOf(q[0])<0||(q[0]==='lock'&&!S.admin):CHPAID.indexOf(q[0])<0||(had&&['twice','receipt'].indexOf(q[0])>=0);});}
+function chList(){var p=isPaid(),had=(S.purchases||[]).length>0;return CHQ.filter(function(q){if(!GIFTON&&(q[0]==='gift'||q[0]==='giftin')||LVOFF.SS&&(q[0]==='two'||q[0]==='seed'))return false;return p?CHFREE.indexOf(q[0])<0||(q[0]==='lock'&&!S.admin):CHPAID.indexOf(q[0])<0||(had&&['twice','receipt','end','notes','cert'].indexOf(q[0])>=0);});}
 var CHG={ko:['결제','레벨','앱 · 오류','강의 · 계정'],es:['Pagos','Nivel','App y errores','Clases y cuenta']};
 function chAns(k){
   /* 2026-12-24 율미: 답은 짧게, 핵심만. 한두 문장 + 그림 카드 */
@@ -73,6 +73,7 @@ function chAns(k){
    tryf:['씨앗 1강 첫 조각(7분)과 교재 6쪽, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la primera parte de la clase 1 de Semilla (7 min), 6 páginas del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
    gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 30일, 새싹과 꽃잎은 60일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 30 días; Brote y Pétalo, 60.'],
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
+     :lastEnded()?[esc(endedT(lastEnded()))+'. 방금 다시 결제했다면 1~2분 뒤 새로고침해 주세요.',esc(endedT(lastEnded()))+'. Si acabas de pagar otra vez, recarga en 1–2 minutos.']
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
    card:['은행에서 해외 결제가 꺼져 있을 수 있어요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Puede que tu banco tenga desactivadas las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
    price:['내 나라 돈으로 보여요. 대부분 나라는 세금 포함이고, 미국 등 몇 나라는 결제할 때 세금이 더해져요.','Se muestra en tu moneda. En la mayoría de países ya incluye impuestos; en algunos, como EE. UU., se suman al pagar.'],
@@ -81,7 +82,7 @@ function chAns(k){
    refund:[T.ko.refund,T.es.refund],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
    two:['레벨마다 결제한 날부터 따로 세요. 씨앗이 20일 남았을 때 새싹을 사면 씨앗은 20일 뒤에 끝나고, 새싹은 오늘부터 60일이에요. 남은 20일은 새싹에 더해지지 않아요.','Cada nivel cuenta por separado desde el día que lo pagas, así que los días que te quedan de Semilla no se suman a Brote. Por ejemplo, si te quedan 20 días de Semilla y compras Brote hoy, Semilla termina en 20 días y Brote dura 60 días desde hoy.'],
-   end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
+   end:['끝나기 7일 전부터 결제 관리에서 강의와 교재를 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 앱은 늘어나지 않고 원래 날에 끝나요.','Desde 7 días antes puedes sumar una vez días gratis de clases y material (Semilla 3 · Brote y Pétalo 5). La app no se extiende.'],
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
    parent:['네! 만 18세 미만이면 보호자가 결제해요. 결제할 때 로그인은 꼭 학생 계정으로 해 주세요.','¡Sí! Si tienes menos de 18 años, paga tu madre, padre o tutor. Al pagar, entren siempre con la cuenta de quien va a estudiar.'],
@@ -168,6 +169,7 @@ function vSteps(a){return '<ol class="vst">'+a.map(function(x,i){return '<li><sp
 function vAcct(){return '<div class="vcard vacct">'+GLOGO+'<div><small>'+(lang==='ko'?'지금 로그인한 계정':'Cuenta actual')+'</small><b>'+esc(S.email||'')+'</b></div>'+CI.ok+'</div>';}
 function vLevels(){
   var ko=lang==='ko',m=mine();
+  var le=lastEnded();if(le)return '<div class="vcard vnone">'+CI.clock+'<div><b>'+esc(endedT(le))+'</b><small>'+endedP()+'</small></div></div>';
   if(!m.length)return '<div class="vcard vnone">'+CI.clock+'<div><b>'+(ko?'아직 결제 기록이 없어요':'Aún no hay pagos')+'</b><small>'+(ko?'확인까지 1~2분 걸릴 수 있어요':'La confirmación tarda 1–2 min')+'</small></div></div>';
   return m.map(function(p){var d=daysTo(p.ends_at),tot=mTotal(p.level),w=Math.max(4,Math.min(100,Math.round(d/tot*100)));
     return '<div class="vcard vlv">'+lvIcon(p.level,'vli')+'<div><b>'+esc(lvName(p.level))+' <em>'+(ko?'열림':'Abierto')+'</em></b><small>'+(ko?fmtDate(p.ends_at)+'까지 · '+t('daysLeft',{d:d}):'Hasta el '+fmtDate(p.ends_at)+' · '+t('daysLeft',{d:d}))+'</small><span class="bar"><i style="width:'+w+'%"></i></span></div></div>';}).join('');
@@ -186,7 +188,7 @@ function chVis(k){
   case 'nocard':return '<div class="vpm">'+['PayPal','Apple Pay','Google Pay',L('가족 카드','Tarjeta de un familiar')].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="bsm">'+L('가족 카드로 낼 때도 로그인은 내 계정으로 해요. 그래도 안 되면 저에게 알려 주세요.','Con tarjeta de un familiar, entra con tu propia cuenta. Si nada funciona, avísame.')+'</p>';
   case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안에 신청 (영수증 메일 · paddle.net)','Pídelo en 14 días (correo · paddle.net)')],[CI.ok,L('Paddle이 확인 · 환불되면 레벨이 닫혀요','Paddle lo revisa · si se devuelve, el nivel se cierra')]]);
   case 'receipt':return vSteps([[CI.wa,L('메일함에서 ‘Paddle’ 찾기','Busca “Paddle” en tu correo')],[CI.pay,L('없으면 paddle.net → 결제한 메일 넣기','Si no, paddle.net → escribe tu correo')]])+'<p class="bsm">'+L('판매는 해외 회사 Paddle이 맡아요. 그래서 멕시코 CFDI(factura)는 받기 어려울 수 있어요.','La venta la hace Paddle, una empresa extranjera, así que probablemente no podrás recibir una factura CFDI de México.')+'</p>';
-  case 'end':return vLevels()+vSteps([[CI.clock,L('끝나는 날 · 강의 · 교재 · 앱 닫힘','Al terminar se cierra todo')],[CI.lost,L('기록은 3개월 보관','Tu progreso se guarda 3 meses')],[CI.gift,L('끝나기 7일 전 · 무료로 한 번 늘리기','7 días antes · extensión gratis una vez')],[CI.pay,L('다시 결제하면 이어서','Vuelves a pagar y sigues')]]);
+  case 'end':return vLevels()+vSteps([[CI.clock,L('끝나는 날(한국 밤 12시) · 강의 · 교재 · 앱 닫힘','A medianoche de Corea se cierra todo')],[CI.lost,L('기록은 3개월 보관','Tu progreso se guarda 3 meses')],[CI.gift,L('끝나기 7일 전 · 강의와 교재만 무료로 늘리기','7 días antes · días gratis de clases y material')],[CI.pay,L('다시 결제하면 이어서','Vuelves a pagar y sigues')]]);
   case 'gift':return vSteps([[CI.level,L('선물은 씨앗','Se regala Semilla')],[GLOGO,L('받는 분 구글 메일 넣기','Escribe su correo de Google')],[CI.gift,L('그 메일로 로그인하면 열림','Se abre al entrar con ese correo')]]);
   case 'giftin':return vAcct()+vSteps([[CI.gift,L('선물 메일 확인 (보낸 분에게 물어봐요)','Pregunta a quien te regaló qué correo escribió')],[CI.refund,L('다르면 로그아웃 → 그 메일로 로그인','Si es otro, cierra sesión y entra con ese')]]);
   case 'parent':return vSteps([[GLOGO,L('학생 구글 계정으로 로그인','Entra con la cuenta del estudiante')],[CI.pay,L('결제 창에서 보호자 카드 · PayPal','En la ventana de pago, tarjeta o PayPal del adulto')],[CI.ok,L('학생 계정에 바로 열림','Se abre en la cuenta del estudiante')]])+'<p class="bsm">'+L('만 14세 미만은 아직 수업을 신청할 수 없어요.','Por ahora no aceptamos menores de 14 años.')+'</p>';

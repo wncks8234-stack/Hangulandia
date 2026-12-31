@@ -23,19 +23,19 @@ function todoList(L,k){
   var ap={ic:img('tosuni-music','','tdi'),b:(ko?'앱에서 '+L.no+'강 연습':'Practica la clase '+L.no+' en la app'),s:(ko?'앱 · 10~20분':'App · 10–20 min'),a:'<a class="lk" href="#/app">'+(ko?'앱 열기':'Abrir la app')+'</a>'};
   var DG=dGoal();if(DG){bk.s=(ko?'교재 · ':'Material · ')+dgTxt('b',DG.b);ap.s=(ko?'앱 · ':'App · ')+dgTxt('a',DG.a);
     var vd={ic:lvIcon(L.level,'tdi'),b:ko?L.no+'강 영상':'Video de la clase '+L.no,s:(ko?'강의 · ':'Clase · ')+dgTxt('v',DG.v),a:'<a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'};
-    if(DG.v&&L.video)out.push(vd);if(DG.b)out.push(bk);if(DG.a)out.push(ap);return tuneTodo(out,ko);}
+    if(DG.v&&L.video)out.push(vd);if(DG.b)out.push(bk);if(DG.a&&!appShut())out.push(ap);return tuneTodo(out,ko);}
   /* 영상이 아직 없으면(2026-12-23): 영상 칸 대신 교재와 앱으로 먼저 */
-  if(!L.video){out.push(bk);out.push(ap);return tuneTodo(out,ko);}
+  if(!L.video){out.push(bk);if(!appShut())out.push(ap);return tuneTodo(out,ko);}
   out.push({ic:lvIcon(L.level,'tdi'),b:ko?L.no+'강 영상'+(L.seconds&&!L.done?' 이어 보기':''):(L.seconds&&!L.done?'Sigue el video de la clase ':'Video de la clase ')+L.no,s:(ko?'강의 · ':'Clase · ')+t('mins',{m:r}),a:'<a class="pill" href="#/lesson/'+L.id+'">'+(L.seconds&&!L.done?t('cont'):t('start'))+'</a>'});
   if(k!=='low')out.push(bk);
-  if(k==='high')out.push(ap);
+  if(k==='high'&&!appShut())out.push(ap);
   return tuneTodo(out,ko);
 }
 function tuneTodo(out,ko){
   /* 2026-12-24: AI 튜닝 공부 스타일이 실제 할 일을 바꿈 — 복습형은 지난 단어, 도전형은 도전 퀴즈 (적용한 값 기준) */
   var st=(typeof TSAVED!=='undefined'&&TSAVED)?TSAVED.st:1;
   var PV=st===0?stPrev(contLesson()):null;if(PV)out.unshift({ic:bookThumb(PV).replace('class="bk"','class="bk tdi"'),b:ko?PV.no+'강 교재 1쪽 다시 보기':'Repasa 1 pág. de la clase '+PV.no,s:ko?'복습 · 5분':'Repaso · 5 min',a:'<a class="lk" href="#/lesson/'+PV.id+'">'+(ko?'열기':'Abrir')+'</a>'});
-  if(st===2)out.push({ic:img('ct-1','','tdi'),b:ko?'도전 · 퀴즈 한 판 더':'Reto: una partida más de quiz',s:(ko?'앱 · 퀴즈 텃밭 · 5분':'App · Huerto de quiz · 5 min'),a:'<a class="lk" href="#/app">'+(ko?'앱 열기':'Abrir la app')+'</a>'});
+  if(st===2&&!appShut())out.push({ic:img('ct-1','','tdi'),b:ko?'도전 · 퀴즈 한 판 더':'Reto: una partida más de quiz',s:(ko?'앱 · 퀴즈 텃밭 · 5분':'App · Huerto de quiz · 5 min'),a:'<a class="lk" href="#/app">'+(ko?'앱 열기':'Abrir la app')+'</a>'});
   return out;
 }
 function homeIntro(lv){
@@ -66,8 +66,6 @@ function weekRow(){
 }
 /* 2026-12-24 율미 결정: 학생 홈 = 오늘의 카드 + 진도 상황 + 오늘의 미션(AI 한마디)만. 율미 한마디 · 율미 추천 · 한국은 지금 · 이어 보기 칸은 뺌 */
 function vHome(){return vHome0();}
-/* 2026-12-24 밤 율미: 끝나기 3일 전 안내 (Gemini · ChatGPT 토론). 학생 홈 진도 카드 안에 한 줄 */
-function homeEnd3(end){if(!end)return '';var d=daysTo(end);if(d>3||d<1||d>365)return '';return '<p class="hend3">'+CI.clock+'<span>'+lc(d+'일 뒤 이용 기간이 끝나요','Tu acceso termina en '+d+(d===1?' día':' días'))+'</span><button class="lk" data-act="bill">'+lc('무료로 늘리기','Sumar días gratis')+' ›</button></p>';}
 /* 2026-12-29 사장님: 처음 들어오면 세 가지를 묻고 → 1일 카드 → 무료로 할 수 있는 것만(왼쪽 AI, 오른쪽 앱 소개 영상).
    답은 지금 이 기기에만 저장(yl-fq-계정). 서버 저장은 처리방침과 같이 정한 뒤에 */
 var FQ={i:0,a:[],busy:false};
@@ -87,13 +85,13 @@ function fqPick(b){if(FQ.busy)return;var v=b.dataset.fq,go=function(fn){var e=do
   setTimeout(function(){go(function(){FQ.busy=false;if(FQ.i<2){FQ.i++;var e=document.getElementById('fq');if(e)e.outerHTML=fqView();}else{fqPut({w:FQ.a[0],p:FQ.a[1],h:FQ.a[2]});FQ={i:0,a:[],busy:false};route();}});},axReduce()?0:380);}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fq]');if(b)fqPick(b);});
 var FQW={d:['드라마와 노래가 들리려면 한글부터예요','Para entender doramas, primero el hangul'],v:['한국 간판을 읽는 것부터 해 봐요','Empecemos por leer los letreros de Corea'],f:['첫인사를 읽는 것부터 해 봐요','Empecemos por leer tu primer saludo'],w:['한글부터 차근차근 시작해요','Paso a paso, empezando por el hangul']};
-function homeFree(){var a=myAI(),f=fqGet()||{},l1=byId('LH-1'),sn=!!(l1&&(l1.done||l1.seconds>0));
-  var T={l:['bf-book','#/lessons',lc('강의와 교재 맛보기','Clase y material'),sn],t:['bf-note','#/test',lc('레벨 테스트','Test de nivel'),!!S.test],r:['','#/rain',lc('단어 비 게임','Lluvia de palabras'),false]},o=f.r==='y'&&!S.test?['t','l','r']:['l','t','r'],sd=seedDone();if(sd)T.l=['bf-book','#/seed',lc('다음 조각 이어 가기','Seguir con la próxima parte'),true];if(!RAIN_ON)o=o.filter(function(k){return k!=='r';});
-  var hd=sd?lc('첫 조각을 마쳤어요. 다음은 모음이에요','Terminaste la primera parte. Ahora vienen las vocales'):sn?lc('좋은 시작이에요! 이어서 해 볼까요?','¡Buen comienzo! ¿Seguimos?'):o[0]==='r'?lc('게임부터 가볍게 해 볼까요? 강의와 교재도 체험할 수 있어요','¿Empezamos jugando? También puedes probar la clase y el material'):lc('강의와 교재를 미리 체험할 수 있어요. 한번 해 보세요!','Ya puedes probar la clase y el material. ¡Anímate!');
+function homeFree(){var a=myAI(),f=fqGet()||{},l1=byId('LH-1'),sn=!!(l1&&(l1.done||l1.seconds>0)),le=lastEnded();
+  var T={l:['bf-book','#/lessons',lc('강의와 교재 맛보기','Clase y material'),sn],t:['bf-note','#/test',lc('레벨 테스트','Test de nivel'),!!S.test],r:['','#/rain',lc('단어 비 게임','Lluvia de palabras'),false]},o=f.r==='y'&&!S.test?['t','l','r']:['l','t','r'],sd=!le&&seedDone();if(sd)T.l=['bf-book','#/seed',lc('다음 조각 이어 가기','Seguir con la próxima parte'),true];if(!RAIN_ON)o=o.filter(function(k){return k!=='r';});
+  var hd=le?lc('지금도 무료로 할 수 있는 것이 있어요','Esto sigue siendo gratis para ti'):sd?lc('첫 조각을 마쳤어요. 다음은 모음이에요','Terminaste la primera parte. Ahora vienen las vocales'):sn?lc('좋은 시작이에요! 이어서 해 볼까요?','¡Buen comienzo! ¿Seguimos?'):o[0]==='r'?lc('게임부터 가볍게 해 볼까요? 강의와 교재도 체험할 수 있어요','¿Empezamos jugando? También puedes probar la clase y el material'):lc('강의와 교재를 미리 체험할 수 있어요. 한번 해 보세요!','Ya puedes probar la clase y el material. ¡Anímate!');
   /* 카드를 뽑으면 AI가 한 번 말로 안내(유료 홈과 같은 움직임): 인사 → 무료로 할 수 있는 것 → 버튼 */
   var tz=7600;MO.hbL=tz+2600;MO.hbZ=tz;var el=MO.hb?Date.now()-MO.hb:0,st=axReduce()||!dcToday()?'':MO.hb&&el<MO.hbL?'live':moLs('yl-hb')!==kstISO()?'live wait':'';if(st==='live wait')MO.hb=0;
-  var s1=sn||S.test?lc('오늘도 이어서 해 봐요','Seguimos donde lo dejaste'):lc('처음 왔으면 이것부터 해 보세요','Si es tu primera vez, empieza por aquí'),s2=lc('강의 · 교재 · 레벨 테스트 · 게임이 무료예요','Clase, material, test y juego: todo gratis'),s3=lc('앱으로 뭘 하는지는 영상으로 볼 수 있어요','En el video verás qué se hace en la app');
-  return '<section class="hcard hmis2 hbr hfree '+st+'" id="hbr" data-ai="'+a.id+'"'+' style="--z:'+tz+'ms;--w1:'+tz+'ms'+(st==='live'?';--t:-'+el+'ms':'')+'"><span class="fg" aria-hidden="true"><i></i><i></i><i></i></span>'+(st?hbWave()+'<div class="zbi" aria-hidden="true"><div class="ps" style="--in:0ms;--o:3050ms"><b>'+hbWords(hbHi(a.id),.4)+'</b><span>'+hbWords(s1,1)+'</span></div><div class="ps" style="--in:3300ms;--o:'+(tz-250)+'ms"><b>'+hbWords(s2,.2)+'</b><p>'+hbWords(s3,1.7)+'</p></div></div>':'')+'<div class="zbh"><span class="zbb"><span class="zbm">'+aiFace(a)+'</span></span><div class="zbt"><small>'+esc(FQW[f.w]?FQW[f.w][lang==='ko'?0:1]:lc('처음 오셨네요! 이건 모두 무료예요','¡Hola! Todo esto es gratis'))+'</small><b>'+(st?hbWords(hd,tz/1000+.4):esc(hd))+'</b></div></div>'+
+  var s1=sn||S.test||le?lc('오늘도 이어서 해 봐요','Seguimos donde lo dejaste'):lc('처음 왔으면 이것부터 해 보세요','Si es tu primera vez, empieza por aquí'),s2=lc('강의 · 교재 · 레벨 테스트 · 게임이 무료예요','Clase, material, test y juego: todo gratis'),s3=lc('앱으로 뭘 하는지는 영상으로 볼 수 있어요','En el video verás qué se hace en la app');
+  return '<section class="hcard hmis2 hbr hfree '+st+'" id="hbr" data-ai="'+a.id+'"'+' style="--z:'+tz+'ms;--w1:'+tz+'ms'+(st==='live'?';--t:-'+el+'ms':'')+'"><span class="fg" aria-hidden="true"><i></i><i></i><i></i></span>'+(st?hbWave()+'<div class="zbi" aria-hidden="true"><div class="ps" style="--in:0ms;--o:3050ms"><b>'+hbWords(hbHi(a.id),.4)+'</b><span>'+hbWords(s1,1)+'</span></div><div class="ps" style="--in:3300ms;--o:'+(tz-250)+'ms"><b>'+hbWords(s2,.2)+'</b><p>'+hbWords(s3,1.7)+'</p></div></div>':'')+'<div class="zbh"><span class="zbb"><span class="zbm">'+aiFace(a)+'</span></span><div class="zbt"><small>'+esc(FQW[f.w]&&!le?FQW[f.w][lang==='ko'?0:1]:le?lc('다시 만나서 반가워요','Qué bueno verte de nuevo'):lc('처음 오셨네요! 이건 모두 무료예요','¡Hola! Todo esto es gratis'))+'</small><b>'+(st?hbWords(hd,tz/1000+.4):esc(hd))+'</b></div></div>'+
     '<div class="zbg" data-n="'+o.length+'">'+o.map(function(k,i){var x=T[k];return '<a style="--i:'+i+'" class="zbc'+(k!=='l'&&x[3]?' ok':'')+'" href="'+x[1]+'"><img class="zbo" src="'+(x[0]?IMG+x[0]+'.webp':'/_me/rain/a/p-TOS-0.webp')+'" alt=""><span class="zbn">'+esc(x[2])+'</span>'+(k!=='l'&&x[3]?'<span class="zbk" role="img" aria-label="'+lc('다 했어요','Hecho')+'"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.200 4.200L19 7"/></svg></span>':ZGO)+'</a>';}).join('')+'</div>'+
     '<p class="zbz">'+lc('레벨을 시작하면 모든 강의와 앱이 열려요','Con un nivel se abren todas las clases y la app')+' <a href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a></p></section>';}
 /* 앱 소개 영상: 실제 앱 화면 20초. 한 장면 5초씩, 오른쪽 글을 누르면 그 장면으로 */
@@ -125,6 +123,7 @@ function gardenState(){var st=appSt();if(!st)return null;var cls=plantCls(st),NW
   return {cls:cls,NW:NW,q:q,wc:wc,need:need,idx:idx,mx:mx,P:P,used:used,nick:g('yoolmi-plant-nick-'+cls)||''};}
 function kRo(w){var c=w.charCodeAt(w.length-1)-0xAC00;if(c<0||c>11171)return w+'로';var j=c%28;return w+(j===0||j===8?'로':'으로');}
 function homeGarden(){if(!mine().length)return '';var G=gardenState(),ko=lang==='ko';
+  if(appShut()&&G&&!G.used)return '';
   if(!G)return '<section class="hcard hgd" id="hgd" aria-busy="true"></section>';
   var cur=G.P[G.idx],nx=G.P[Math.min(G.mx,G.idx+1)],sat=(G.used?.78+.22*(G.idx/Math.max(1,G.mx)):1).toFixed(2),wet=G.used&&!G.need&&G.wc>0;
   var mg=moGarden(G,wet);
@@ -134,11 +133,12 @@ function homeGarden(){if(!mine().length)return '';var G=gardenState(),ko=lang===
   else if(G.idx>=G.mx){line=lc('다 자랐어요. 정말 잘했어요','¡Ya creció del todo! Lo hiciste muy bien');btn=lc('앱 열기','Abrir la app');}
   else if(G.need){line=lc(G.need+'강 숙제를 했어요. 물을 주면 '+kRo(nx[1])+' 자라요','Hiciste la tarea de la clase '+G.need+'. Riégala y '+(nx[2].charAt(0)==='¡'?'¡florecerá!':'será '+nx[2].toLowerCase()));btn=lc('앱에서 물 주기','Regar en la app');}
   else{var nq=Math.min(G.NW,G.q+1);line=lc(nq+'강 숙제를 하고 물을 주면 '+kRo(nx[1])+' 자라요','Haz la tarea de la clase '+nq+' y riégala: '+(nx[2].charAt(0)==='¡'?'¡florecerá!':'será '+nx[2].toLowerCase()));btn=lc('앱 열기','Abrir la app');}
+  if(appShut()){line=lc('앱은 끝났어요. 식물은 '+fmtMD(appKeep())+'까지 그대로 있어요','La app terminó. Guardamos tu planta hasta el '+fmtMD(appKeep()));btn='';}
   return '<section class="hcard hgd'+(mg?' gw'+(mg.up?'':' wo')+(mg.lv?' run':''):'')+'" id="hgd" style="--sat:'+sat+(mg&&mg.lv?';'+mg.lv:'')+'">'+
     '<div class="hgsc"><span class="hgbg" aria-hidden="true" style="background-image:url('+gdImg('land-'+G.cls)+')"></span><b class="hgt">'+lc('내 앱 정원','Mi jardín en la app')+'</b><span class="hgsh" aria-hidden="true"></span>'+
     (mg?'<span class="hgdp" aria-hidden="true"></span>'+(mg.up&&G.P[mg.from]?'<img class="hgp hgpv" width="360" height="360" src="'+gdImg(G.P[mg.from][0])+'" alt="">':''):'')+'<img class="hgp'+(G.used?'':' hgp0')+'" width="360" height="360" src="'+gdImg(G.used?cur[0]:G.P[0][0])+'" alt="'+(G.used?esc(ko?cur[1]:cur[2]):'')+'"></div>'+
     '<div class="hgft"><div class="hgn"><b>'+esc(G.used?G.nick||(ko?cur[1]:cur[2]):lc('첫 씨앗이 기다려요','Tu primera semilla te espera'))+'</b>'+(G.used&&G.nick?'<small>'+esc(ko?cur[1]:cur[2])+'</small>':'')+(wet?'<span class="hgok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'+lc('물 줬어요','Ya tiene agua')+'</span>':'')+'</div>'+
-    '<div class="hgr"><span>'+esc(line)+'</span>'+(wet?'':'<a class="pill hgb" href="#/app">'+esc(btn)+'</a>')+'</div></div></section>';}
+    '<div class="hgr"><span>'+esc(line)+'</span>'+(wet||!btn?'':'<a class="pill hgb" href="#/app">'+esc(btn)+'</a>')+'</div></div></section>';}
 /* 오늘 할 일: 강의 · 교재 · 앱 */
 function bkSeen(){try{return localStorage.getItem('yl-bk-'+todayISO())==='1';}catch(e){return false;}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dw="b"],[data-mt="b"],[data-pdf]');if(!b)return;try{localStorage.setItem('yl-bk-'+todayISO(),'1');}catch(x){}},true);
@@ -152,7 +152,8 @@ function homeIt(){var DG=dGoal(),wm=Math.floor(daySec(todayISO())/60),L=contLess
   /* 21:16: 교재 파일이 아직 없는 강(새싹 · 꽃잎)은 할 일로 시키지 않음 */
   if(L&&L.pdf&&DG&&DG.b)it.push({k:'b',ok:pn>=DG.b,t:lc(L.no+'강 교재 '+DG.b+'쪽','Material '+L.no+': '+dgTxt('b',DG.b))+(pn&&pn<DG.b?lc(' · 오늘 '+pn+'쪽',' · hoy '+pn):''),h:'#/lesson/'+L.id});
   else if(L&&L.pdf&&!DG)it.push({k:'b',ok:bkSeen(),t:lc(L.no+'강 교재 펼치기 · 10분','Abrir el material '+L.no+' · 10 min'),h:'#/lesson/'+L.id});
-  if(!DG||DG.a||(G&&G.need&&!LT))it.push({k:'a',ok:!!(A&&A.it&&A.it.length&&A.done),t:G&&G.need&&!LT?lc('앱에서 식물에 물 주기','Regar tu planta en la app'):DG?lc('앱 '+dgTxt('a',dgAppN()),'App: '+dgTxt('a',dgAppN())):lc('앱에서 오늘 미션 하기 · 10분','Hacer la misión de hoy en la app · 10 min'),h:'#/app'});
+  if(!appShut()&&(!DG||DG.a||(G&&G.need&&!LT)))it.push({k:'a',ok:!!(A&&A.it&&A.it.length&&A.done),t:G&&G.need&&!LT?lc('앱에서 식물에 물 주기','Regar tu planta en la app'):DG?lc('앱 '+dgTxt('a',dgAppN()),'App: '+dgTxt('a',dgAppN())):lc('앱에서 오늘 미션 하기 · 10분','Hacer la misión de hoy en la app · 10 min'),h:'#/app'});
+  if(!it.length&&appShut()&&L)it.push({k:'r',ok:daySec(td)>0||pgToday().length>0,t:lc(L.no+'강 다시 보기','Repasar la clase '+L.no),h:'#/lesson/'+L.id});
   if(!it.length)it.push({k:'a',ok:!!(A&&A.it&&A.it.length&&A.done),t:lc('앱에서 오늘 미션 하기','Hacer la misión de hoy en la app'),h:'#/app'});
   var vw=L&&!L.done&&(!L.video||!L.pdf)?'<p class="htw">'+(!L.pdf&&!L.video?lc(L.no+'강 강의와 교재는 올라오면 여기에 나와요','La clase '+L.no+' y su material aparecerán aquí'):!L.pdf?lc(L.no+'강 교재는 올라오면 여기에 나와요','El material de la clase '+L.no+' aparecerá aquí'):lc(L.no+'강 강의는 올라오면 여기에 나와요','La clase '+L.no+' en video aparecerá aquí'))+'</p>':'';
   return {it:it,vw:vw,LT:LT,pn:pn,L:L,G:G,c:c,end:end,lv:lv};}

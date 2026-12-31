@@ -56,9 +56,9 @@ function lecPlan(){var L=contLesson(),lv=curLevel(),R=dgRemain(lv),td=isoN(today
   return {v:v,st:st,n:n,due:R.v>0&&(today||(!last||td-last>=st)&&!wait)};}
 function lecTxt(P){return P.st===3?lc('사흘에 한 번 '+P.v+'분',P.v+' min cada 3 días'):P.st===2?lc('이틀에 한 번 '+P.v+'분',P.v+' min cada 2 días'):lc(P.v+'분',P.v+' min');}
 function dgDay(){var D=dgRec(),P=lecPlan();return {v:P.due?P.v:0,b:D.b,a:D.a};}
-function dGoal(){if(!isPaid())return null;var D=DGL||dgDay();return dgLight()?{v:0,b:0,a:D.a?1:0,light:1}:D;}
+function dGoal(){if(!isPaid())return null;var D=DGL||dgDay(),x=appShut();return dgLight()?{v:0,b:0,a:D.a&&!x?1:0,light:1}:x?Object.assign({},D,{a:0}):D;}
 /* 오늘 앱 미션 개수: 앱이 정한 칸 수와 내 목표 중 작은 쪽(앱을 열기 전에는 어제 기준일 수 있어서) */
-function dgAppN(){var D=dGoal(),A=appToday(),n=A&&A.it&&A.it.length?A.it.length:0;if(!D)return n||3;return DGL||D.light?(n?Math.min(n,D.a):D.a):(n||D.a);}
+function dgAppN(){if(appShut())return 0;var D=dGoal(),A=appToday(),n=A&&A.it&&A.it.length?A.it.length:0;if(!D)return n||3;return DGL||D.light?(n?Math.min(n,D.a):D.a):(n||D.a);}
 function dgRemain(lv){return lessonsOf(lv).reduce(function(o,L){if(!L.done){o.v+=L.duration?Math.max(0,(L.duration-(L.seconds||0))/60):(L.minutes||15);o.b+=BOOK[L.id]||10;}return o;},{v:0,b:0});}
 function dgDays(iso){return Math.max(1,Math.ceil((new Date(iso+'T00:00:00')-new Date(todayISO()+'T00:00:00'))/864e5)+1);}
 /* 새로 배우는 기간에 고르게 나눈 추천(2026-12-27: 적게 · 보통 · 많이 없앰) */
@@ -67,14 +67,14 @@ function dgRec(){var lv=curLevel(),R=dgRemain(lv),g=plan().goal,d=g?dgDays(g):mL
 function dgCur(){return TDD||DGL||dgRec();}
 function dgSame(a,b){return !!a&&!!b&&a.v===b.v&&a.b===b.b&&a.a===b.a;}
 function dgTxt(k,n){return k==='v'?lc(n+'분',n+' min'):k==='b'?lc(n+'쪽',n+(n===1?' pág.':' págs.')):lc('미션 '+n+'개',n+(n===1?' misión':' misiones'));}
-function dgAll(D){return ['v','b','a'].filter(function(k){return D[k];}).map(function(k){return ({v:lc('강의','clase'),b:lc('교재','material'),a:lc('앱','app')})[k]+' '+(k==='v'&&D.rec?lecTxt(lecPlan()):dgTxt(k,D[k]));}).join(' · ');}
+function dgAll(D){return ['v','b','a'].filter(function(k){return D[k]&&!(k==='a'&&appShut());}).map(function(k){return ({v:lc('강의','clase'),b:lc('교재','material'),a:lc('앱','app')})[k]+' '+(k==='v'&&D.rec?lecTxt(lecPlan()):dgTxt(k,D[k]));}).join(' · ');}
 function dgBad(D){var R=dgRemain(curLevel());return (R.v>0&&!D.v)||(R.b>0&&!D.b);}
 /* 강의를 다 보는 데 걸리는 날. 추천대로면 '며칠에 한 번'까지 셈 */
 function dgLecD(D,R){if(!D.v||!(R.v>0))return 0;if(D.rec){var P=lecPlan();return (P.n-1)*P.st+1;}return Math.ceil(R.v/D.v);}
 function dgEnd(D){var R=dgRemain(curLevel()),e=new Date(todayISO()+'T00:00:00');e.setDate(e.getDate()+Math.max(1,dgLecD(D,R),D.b?Math.ceil(R.b/D.b):0)-1);return localISO(e);}
 /* 이대로 하면 언제 끝나는지 + 목표 날짜와 비교 */
 function dgLine(D){var lv=curLevel(),R=dgRemain(lv),g=plan().goal,dv=dgLecD(D,R),en=axEnd(),db=D.b?Math.ceil(R.b/D.b):0;
-  if(R.v+R.b<=0)return lc('강의와 교재를 다 했어요. 앱으로 복습해요','Ya terminaste las clases y el material. Repasa en la app');
+  if(R.v+R.b<=0)return appShut()?lc('강의와 교재를 다 했어요. 교재로 복습해요','Ya terminaste todo. Repasa con el material'):lc('강의와 교재를 다 했어요. 앱으로 복습해요','Ya terminaste las clases y el material. Repasa en la app');
   if((R.v>0&&!D.v)||(R.b>0&&!D.b)){var w=!D.v?lc('강의','las clases'):lc('교재','el material');return lc(w+' 목표가 0이면 '+lvName(lv)+'을 끝까지 마칠 수 없어요','Sin '+(D.v?'el material':'las clases')+' no podrás terminar '+lvName(lv));}
   var n=Math.max(dv,db),e=new Date(todayISO()+'T00:00:00');e.setDate(e.getDate()+n-1);var iso=localISO(e);
   if(en&&iso>en)return lc('이대로 하면 이용 기간 안에 다 배우기는 어려워요','A este ritmo no alcanzas a ver todo');
@@ -99,7 +99,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   else fin();});
 function dgCard(){var D=dgCur(),CL=contLesson(),row=function(k,ic,lab,sm){return '<li><img src="'+IMG+ic+'.webp" alt=""><span><b>'+lab+'</b><small>'+sm+'</small></span><span class="dg-s"><button data-dgs="'+k+'-" aria-label="'+lab+' '+lc('줄이기','menos')+'"'+(D[k]<=0?' disabled':'')+'>−</button><output id="dg-'+k+'">'+(!D[k]?lc('안 함','Nada'):k==='v'&&D.rec?(function(P){return dgTxt('v',P.v)+(P.st>1?'<small style="display:block;font-size:12px;font-weight:400;line-height:1.3">'+(P.st===3?lc('사흘에 한 번','cada 3 días'):lc('이틀에 한 번','cada 2 días'))+'</small>':'');})(lecPlan()):dgTxt(k,D[k])+(k==='v'?'<small style="display:block;font-size:12px;font-weight:400;line-height:1.3">'+lc('매일','cada día')+'</small>':''))+'</output><button data-dgs="'+k+'+" aria-label="'+lab+' '+lc('늘리기','más')+'"'+(D[k]>=DGU[k].m?' disabled':'')+'>+</button></span></li>';};
   return '<div id="dgc"><small class="tn-k">'+lc('하루 목표','Meta diaria')+'</small>'+(DGL||TDD?(dgSame(D,dgRec())?'':'<button class="lk dg-r" data-dgp="mid">'+lc('추천대로 하기','Usar lo recomendado')+'</button>'):'')+
-    '<ul class="dg">'+row('v','dk-v',lc('강의','Clase'),CL&&!CL.video?lc('영상 준비 중','Video en camino'):lc('영상 보기','Ver el video'))+row('b','dk-b',lc('교재','Material'),lc('읽고 풀기','Leer y resolver'))+row('a','dk-a',lc('앱','App'),lc('하루 최대 3개','Máx. 3 al día'))+'</ul><p class="dg-l" aria-live="polite">'+esc(dgLine(D))+(dgAcc(D)?'<br>'+esc(dgAcc(D)):'')+'</p>'+'</div>';}
+    '<ul class="dg">'+row('v','dk-v',lc('강의','Clase'),CL&&!CL.video?lc('영상 준비 중','Video en camino'):lc('영상 보기','Ver el video'))+row('b','dk-b',lc('교재','Material'),lc('읽고 풀기','Leer y resolver'))+(appShut()?'':row('a','dk-a',lc('앱','App'),lc('하루 최대 3개','Máx. 3 al día')))+'</ul><p class="dg-l" aria-live="polite">'+esc(dgLine(D))+(dgAcc(D)?'<br>'+esc(dgAcc(D)):'')+'</p>'+'</div>';}
 function dgDraw(f){var e=document.getElementById('dgc');if(!e)return;e.outerHTML=dgCard();tuneBar();if(f){var b=document.querySelector(f);if(b&&!b.disabled)b.focus({preventScroll:true});}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dgs],[data-dgp]');if(!b||b.disabled)return;
   if(b.dataset.dgp){TDD=dgRec();dgDraw('[data-dgp="'+b.dataset.dgp+'"]');return;}

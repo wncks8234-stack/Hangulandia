@@ -17,7 +17,7 @@ var ZGO='<svg class="zbgo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l
 function hbCnt(id,n){n=Math.max(1,Math.min(4,n))-1;var k=['한','두','세','네'][n],c=['una cosa','dos cosas','tres cosas','cuatro cosas'][n];return lang==='ko'?({ai_bubble:'오늘은 '+k+' 개만 퐁퐁 하자!',ai_firefly:'오늘은 별 '+k+' 개만 같이 켜요',ai_ink:'오늘은 '+k+' 가지만 해 보시오'}[id]||'오늘은 '+k+' 가지만 같이 해요'):({ai_bubble:'¡Hoy solo '+c+', pop!',ai_firefly:'Hoy encendemos '+['una estrella','dos estrellas','tres estrellas','cuatro estrellas'][n],ai_ink:'Hoy solo le '+(n?'tocan ':'toca ')+c}[id]||'Hoy hacemos solo '+c);}
 /*__HLBAL__*/
 /* 2026-12-29 15:34 사장님: AI가 앱과 강의 · 교재의 균형을 계속 맞추는 말. 오늘 할 일에 있는 것만 권함. 골고루와 '앱은 씨앗부터'는 이틀에 한 번, 다른 날은 목표 말 */
-function hbBal(id,H,g){if(g.st===7||!window.HLBal||H.LT)return '';var st=appSt()||{},I={LH:0,SS:1,GE:2},V=['LH','SS','GE'],ko=lang==='ko',day=Math.floor(Date.parse(todayISO()+'T00:00:00Z')/864e5),has=function(k){return H.it.some(function(x){return x.k===k&&!x.ok;});},one=function(k){return String(st[k])==='1';},k='',a=I[plantCls(st)],l=I[H.lv];
+function hbBal(id,H,g){if(appShut()||g.st===7||!window.HLBal||H.LT)return '';var st=appSt()||{},I={LH:0,SS:1,GE:2},V=['LH','SS','GE'],ko=lang==='ko',day=Math.floor(Date.parse(todayISO()+'T00:00:00Z')/864e5),has=function(k){return H.it.some(function(x){return x.k===k&&!x.ok;});},one=function(k){return String(st[k])==='1';},k='',a=I[plantCls(st)],l=I[H.lv];
   if(a<l){if(has('a')&&day%2===0)k='low';}
   else{var L=H.L,lec=g.d+(L&&!L.done&&L.video&&L.duration?Math.min(.95,(L.seconds||0)/L.duration):0),hw=0,tk=0,i,j,pg=0,seen=0;for(i=1;i<=g.N;i++){if(hw===i-1&&one('yoolmi-hw-'+H.lv+'-w'+i))hw++;for(j=1;j<4;j++)if(one('yoolmi-trek-'+['','s','g'][l]+i+'-'+j))tk++;}
     var app=one('yoolmi-grad-'+H.lv)||a>l?g.N:Math.max(hw,tk/3),p=HLBal.pick(lec,app);
@@ -87,7 +87,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)hbSe
 function vHome0(){if(isPaid()){dgLoad();tuneLoad();}
   var lv=curLevel(),m=mine(),done=m.length&&lvDone(lv);
   if(fqNew()){HB.anim=false;return shell('home',fqView());}
-  var le=lastEnded(),note=le&&!m.length?'<div class="note">'+img('yoolmi-smile','','ny')+'<div><b>'+esc(endedT(le))+'</b><p>'+endedP()+'</p></div><a class="lk" href="#/billing">'+lc('이어서 하기','Seguir')+'</a></div>':'';
+  var le=lastEnded(),note=le&&!m.length?'<div class="note endn">'+img('yoolmi-smile','','ny')+'<div><b>'+esc(endedT(le))+'</b><p>'+endedP()+'</p></div><p class="endx"><a class="pill" href="#/pick">'+lc('이어서 배우기','Seguir aprendiendo')+'</a>'+(luCert(le.level)?'<a class="lk" href="#/cert/'+le.level+'">'+lc('완료 종이 보기','Ver mi logro')+'</a>':'')+'</p></div>':endNote();if(le&&!LU)luLoad();
   HB.anim=false;
   return shell('home',inBand()+homeDCard()+note+(done?celebrate(lv):'')+'<div class="hb3">'+(m.length?homeMis2()+homeGarden():homeFree()+homeApp())+'</div>');
 }
