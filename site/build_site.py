@@ -40,6 +40,7 @@ for h in sorted({x for p in pages.values() for x in re.findall(r'/_blob/([0-9a-f
     if not os.path.exists(src): sys.exit('그림 파일이 없음: site/blobs/' + h)
     shutil.copyfile(src, os.path.join(OUT, '_blob', h))
     headers.append(f'/_blob/{h}\n  Content-Type: {mime_of(open(src, "rb").read(400))}\n  Cache-Control: public, max-age=31536000, immutable\n')
+headers.append('/_p/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 open(os.path.join(OUT, '_headers'), 'w').write(
     '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n'
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n'

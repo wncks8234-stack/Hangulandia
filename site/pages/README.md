@@ -17,3 +17,6 @@
 - 보기: `python3 site/view.py` → `/tmp/site-view.png`(스페인어 · 한국어 × 폰 · 컴퓨터 첫 화면), `python3 site/view.py full` → 처음부터 끝까지
 - `frame/`은 화면 엔진 · 글꼴 · 기다리는 화면. 평소에는 읽지도 고치지도 않기
 - 만들기: `python3 site/build_site.py /tmp/site`
+
+## 빨리 열리게 (2026-12-31)
+es · ko 페이지의 그림 · 글꼴 · 엔진은 만들 때 `/_p/<내용 지문>.<확장자>` 파일로 저절로 나뉨(`build_pages.py`의 `split`). 원본을 고치는 방법은 전과 같음. 첫 화면(hero) 아래 `<img>`는 첫 화면이 나온 뒤에 받음(`data-late`). 손글씨 글꼴은 페이지에 있는 글자만 담으므로, 글을 고친 뒤에는 꼭 다시 만들 것
