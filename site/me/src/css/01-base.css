@@ -88,6 +88,7 @@ h2.st{font-size:15px;margin:28px 0 8px}
 .price>div{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
 .price .lv{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
 .price .amt{font-size:34px;margin:10px 0 2px}
+.amtx{white-space:nowrap;font-variant-numeric:tabular-nums}.amtx i{font-style:normal;font-size:.62em;font-weight:600;margin-right:.14em;opacity:.8}.amtx i.r{margin:0 0 0 .16em}.amtx small,.lp-w .amtx small,.li3 .amtx small{display:inline;font-size:.44em;font-weight:600;letter-spacing:.04em;margin:0 0 0 .4em;color:inherit;opacity:.76}/* 작은 금액은 돈 이름이 너무 작아지지 않게 */.li3 .li3p .amtx small{font-size:.7em}.pb-rt .amtx i,.pb-rt .amtx small,.pga .amtx i,.pga .amtx small,.bma .amtx i,.bma .amtx small,.bmnp .amtx i,.bmnp .amtx small{font-size:.82em}.lp-p .amtx,.sd-h .amtx{font-size:1.06em;letter-spacing:-.02em}
 .price .amt .reg{font-size:16px;color:var(--sub);font-family:inherit;margin-left:4px}
 .price p{margin:6px 0 14px;font-size:13px;color:var(--sub);line-height:1.55}
 .price .buymsg{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}

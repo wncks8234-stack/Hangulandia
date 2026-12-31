@@ -12,7 +12,11 @@ var LVOFF={SS:1,GE:1};
 /* 2026-12-30 17:13 사장님: 선물하기는 2월부터. 여는 법: true로 + 서버 app_config.sale_off에서 GIFT 빼기 */
 var GIFTON=false;
 var PAY={cfg:null,busy:false,lv:null,poll:0,init:false,loc:false};
-function priceHtml(l,reg){return LOC[l]?esc(LOC[l]):'US$'+PRICE[l]+(reg&&PREG[l]>PRICE[l]?' <s class="reg">US$'+PREG[l]+'</s>':'');}
+/* 금액 모양 하나로(2026-12-31 10:59 사장님): 숫자만 크게, 기호와 돈 이름은 작고 연하게. 'MXN $100' · 'US$5' · '5 €' 모두 [기호][숫자][돈 이름] */
+function amtHtml(x){var s=String(x).replace(/US\$/,'USD $').replace(/MX\$/,'MXN $'),c=(s.match(/\b[A-Z]{3}\b/)||[''])[0],r=c?s.replace(c,''):s,m=r.match(/\d(?:[\d.,\u00a0\u202f' ]*\d)?/);if(!m)return esc(x);
+  var a=r.slice(0,m.index).trim(),b=r.slice(m.index+m[0].length).trim();
+  return '<span class="amtx">'+(a?'<i>'+esc(a)+'</i>':'')+esc(m[0])+(b?'<i class="r">'+esc(b)+'</i>':'')+(c?'<small>'+c+'</small>':'')+'</span>';}
+function priceHtml(l,reg){return LOC[l]?amtHtml(LOC[l]):amtHtml('US$'+PRICE[l])+(reg&&PREG[l]>PRICE[l]?' <s class="reg">US$'+PREG[l]+'</s>':'');}
 var LV={LH:{ko:'씨앗',es:'Semilla',c:'#FBE7A6'},SS:{ko:'새싹',es:'Brote',c:'#E3EFD9'},GE:{ko:'꽃잎',es:'Pétalo',c:'#F9DCE4'}};
 var GLYPH={'LH-1':'ㄱ ㅏ','LH-2':'ㄲ ㅐ','LH-3':'받침','LH-4':'안녕'};
 var T={

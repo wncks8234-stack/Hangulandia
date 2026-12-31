@@ -29,7 +29,7 @@ function payLocal(){
     }).then(function(r){
       var li=r&&r.data&&r.data.details&&r.data.details.lineItems||[];
       ids.forEach(function(l){var x=li.filter(function(i){return i.price&&i.price.id===p[l].id;})[0];
-        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f.replace(/[.,]00(?!\d)/,'')/* 끝의 .00은 빼서 짧게(12/31) */+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&!/^(USD|EUR|KRW)$/.test(r.data.currencyCode)?' '+r.data.currencyCode:'');});
+        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f.replace(/[.,]00(?!\d)/,'')/* 끝의 .00은 빼서 짧게(12/31) */+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&!/^(EUR|KRW)$/.test(r.data.currencyCode)?' '+r.data.currencyCode:'');});
       document.querySelectorAll('[data-amt]').forEach(function(e){e.innerHTML=priceHtml(e.dataset.amt,1);});
       document.querySelectorAll('[data-reg]').forEach(function(e){e.hidden=true;});document.querySelectorAll('[data-tax]').forEach(function(e){e.hidden=false;});
       if(LOC.ALL&&/^#\/?(billing|pick|test)/.test(location.hash)&&!PAY.busy&&document.querySelector('.lp,.li3')){var sy=scrollY;route();window.scrollTo(0,sy);}

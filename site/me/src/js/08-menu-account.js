@@ -98,7 +98,7 @@ function bmRows(lv){
     var ttl=gv?(ko?'선물 · ':'Regalo · ')+name:gt?(ko?'선물 받음 · ':'Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');
     var rf=p.status==='refunded',cx=p.status==='canceled',st=rf?(ko?'환불됨':'Reembolsado'):cx?(ko?'끝남':'Cerrado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
-    return '<li class="'+(rf||cx?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small></div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
+    return '<li class="'+(rf||cx?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small></div><div class="bma"><b>'+(gt?'—':(p.amount==null?'':amtHtml(money(p.amount,p.currency))))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
 }
 function bmHelp(){var ko=lang==='ko';return '<div class="bmhelp"><a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+(ko?'영수증 다시 받기':'Recibo')+' (paddle.net) →</a><small>'+(ko?'영수증은 결제할 때 온 Paddle 메일에도 있어요':'El recibo también está en el correo de Paddle')+'</small></div>';}
 function bmNext(){
