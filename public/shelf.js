@@ -1,7 +1,7 @@
 /* 맵의 책장과 무전 (2026-12-27 사장님 확정). 쓰는 곳: Mapa
    HLShelf.open({ ko, at, tabs: [{ c, name, rows: [[{ id, t, on, read, nw, tip }]] }], radio: { t, nw, face, tip, go }, busy, book, sig })
      비법책 서가: 지금 맵의 레벨 책만, 레벨은 색으로만. 맨 위 칸 = 그 레벨 친구 한 사람의 무전(새싹 소피아 · 꽃잎 다니엘), 아래 칸 = 비법책(씨앗은 에피소드를 마치면, 나머지는 영상을 보면 열림). 수첩 · 나팔은 그 레벨 맵의 비법책 버튼 위에 있음
-   HLShelf.gift({ ko, c, names, bg, next }) 이야기를 마치면 비법책을 받는 화면
+   HLShelf.gift({ ko, c, names, bg }) 이야기를 마치면 비법책을 받는 화면
    HLShelf.ring({ ko, name, onAnswer }) 무전이 토순이 머리 위 약간 오른쪽에서 울림. 안 받으면 책장으로 들어감 → fly() */
 (() => {
   'use strict';
@@ -52,7 +52,7 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
 .mp-note>span:first-child img{height:40px!important}.mp-horn.mp-horn svg,.mp-horn.mp-horn img{height:43px;width:auto}
 .mp-shf b,.mp-note>span:last-child,.mp-horn>span:last-child{position:absolute;left:0;right:0;bottom:17px;text-align:center;font:700 15px/17px ${F}!important;text-shadow:none!important;color:#2B1D14!important;white-space:nowrap}
 .mp-horn>span:last-child{font-size:14px!important}
-.mp-shf>i{position:absolute;right:14px;bottom:66px;width:16px;height:16px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFFBF3;box-sizing:border-box;display:none}.mp-shf.nw>i{display:block}
+.mp-shf>i{position:absolute;right:14px;bottom:66px;width:16px;height:16px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFFBF3;box-sizing:border-box;display:none}.mp-shf.nw>i{display:block}.mp-shf.no .fn img{display:none!important}.mp-shf.no .fn:after{content:'?';font:700 32px/43px 'Yoolmi Hand',Fredoka,sans-serif;color:#E8B98E}.mp-shf.no>b{visibility:hidden}
 .mp-shf.of~.mp-note,.mp-shf.of~.mp-horn{opacity:0!important;pointer-events:none!important}
 .mp-chat{display:none!important}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
 #hl-gift{position:fixed;inset:0;z-index:420;overflow:hidden;color:#3F3129;font-family:${F};opacity:0;transition:opacity .4s ease;text-align:center}#hl-gift.on{opacity:1}
@@ -133,7 +133,7 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
   }
   /* 무전을 마친 뒤: 머리 위에서 책장으로 들어가는 모습만 */
   function fly() { const p = spot(); if (!p) return; const e = make('', false); put(e, p); setTimeout(() => away(e), 350); }
-  /* ---- 비법책 받기 (12/27 10:54 사장님) ---- 자물쇠 책이 내려와 풀리면 그 레벨 책이 됨. 돌려주는 값: 'open' 펼쳐 보기 · 'next' 다음 이야기 · 'map' 맵으로(책이 비법책 버튼으로 들어감) */
+  /* ---- 비법책 받기 (12/27 10:54 사장님) ---- 자물쇠 책이 내려와 풀리면 그 레벨 책이 됨. 돌려주는 값: 'open' 펼쳐 보기 · 'map' 맵으로(책이 비법책 버튼으로 들어감) */
   function gift(o) {
     return new Promise((done) => {
       const T = (a, b) => (o.ko ? a : b), n = o.names.length, list = o.names.slice(0, 3), g = D.createElement('div'), back = W.__hlBack; let end = false;
@@ -142,7 +142,7 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
       const cut = () => { const h = W.innerHeight, w = Math.min(W.innerWidth, 480); g.style.setProperty('--cut', h / w < 1.9 ? .13 : 0); }; cut();
       g.innerHTML = `<div class="wl"><i></i></div><div class="in"><div class="hd"><img src="${TOP(o.c)}" alt=""><b>${T('비법책', 'Libros secretos')}</b></div><div class="up"><h2>${n > 1 ? T(`비법책 ${n}권을 받았어요!`, `¡Recibiste ${n} libros secretos!`) : T('비법책을 받았어요!', '¡Recibiste un libro secreto!')}</h2><div class="bs${n > 1 ? ' m' : ''}" aria-hidden="true">${list.map(() => `<span class="bk"><img class="op" src="media/sh-b-${o.c}.webp" alt=""><img class="lk" src="media/sh-b-lock.webp" alt=""></span>`).join('')}</div></div>
         <div class="nm"><span></span></div><div class="dn"><div class="tx"><p>${T('배운 것이 이 안에 다 있어요.<br>맵의 ‘비법책’에서 언제든 꺼내 보세요.', 'Aquí está todo lo que aprendiste.<br>Búscalo cuando quieras en «Secretos», en el mapa.')}</p></div>
-        <div class="tx bt"><button type="button" data-r="open">${T('펼쳐 보기', 'Abrir el libro')}</button><button type="button" class="t" data-r="${o.next ? 'next' : 'map'}">${o.next ? T('다음 이야기', 'Siguiente episodio') : T('맵으로', 'Al mapa')}</button></div></div></div>`;
+        <div class="tx bt"><button type="button" data-r="open">${T('비법책 보기', 'Ver el libro')}</button><button type="button" class="t" data-r="map">${T('맵으로 가기', 'Ir al mapa')}</button></div></div></div>`;
       g.querySelector('.nm span').textContent = list.join(' · ') + (n > 3 ? ' …' : '');
       const fin = (r) => { if (end) return; end = true; W.__hlBack = back; D.removeEventListener('keydown', key, true); g.style.pointerEvents = 'none'; const fly = r === 'map' && !calm(); if (fly) { const b = g.querySelector('.bs').getBoundingClientRect(); g.style.setProperty('--fx', (W.innerWidth - 51 - b.left - b.width / 2) + 'px'); g.style.setProperty('--fy', (W.innerHeight - 132 - b.top - b.height / 2) + 'px'); g.classList.add('go'); sfx('paper'); } else g.classList.remove('on'); setTimeout(() => g.remove(), fly ? 800 : 450); done(r); };
       const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); fin('map'); } };
