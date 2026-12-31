@@ -32,7 +32,7 @@ function endNote(){var E=endNow();if(!E)return '';if(!ENDN.on){try{if(localStora
   var a=myAI(),T=ENDT[a.id]||ENDT.ai_star,k=lang==='ko'?0:1,l=E.p.level,ls=lessonsOf(l),lf=ls.filter(function(x){return !x.done;}),n=extN(l),u=E.k==='p'?extUsed(l):0;
   if(u===null&&!PAYC.ld)pgLoad();if(!lf.length&&!LU)luLoad();
   var nx=lf.filter(function(x){return x.seconds>0;})[0]||lf[0],w=lf.length?lf.length===1?'o':'m':luCert(l)?'z':'e',f=function(s){return s.replace('{L}',lvName(l)).replace('{W}',endW(E.p.ends_at)).replace('{A}',endW(new Date(appEnds()).toISOString())).replace('{n}',nx?nx.no:'');};
-  setTimeout(function(){var e=document.querySelector('.endn');if(!e||!e.offsetHeight||document.hidden)return;ENDN.on=1;try{localStorage.setItem(endKey(),todayISO());}catch(x){}},400);
+  setTimeout(function(){var e=document.querySelector('.endn');if(!e||!window.IntersectionObserver)return;/* 화면 안에 다 들어왔을 때만 본 것으로(오늘의 카드 아래에 가려 못 본 날은 다시 나옴) */var o=new IntersectionObserver(function(r){if(document.hidden||!r.some(function(x){return x.intersectionRatio>.9;}))return;o.disconnect();ENDN.on=1;try{localStorage.setItem(endKey(),todayISO());}catch(x){}},{threshold:[.95]});o.observe(e);},400);
   return '<div class="note endn">'+aiFace(a,'ny')+'<div><b>'+esc(f(T[E.k][k]))+'</b><p>'+esc(f(E.k==='x'?T.x2[k]:(E.k==='c'?T.c2[k]:'')+T[w][k]))+'</p></div>'+
     (u===false?'<p class="endx"><button class="lk" data-act="ext" data-lv="'+l+'"'+(BM.busy?' disabled':'')+'>'+lc('강의와 교재 '+n+'일 늘리기','Sumar '+n+' días de clases y material')+'</button><small>'+lc('무료예요. 앱은 늘어나지 않아요','Gratis. La app no se extiende')+'</small></p>':'')+'</div>';}
 /* 앱이 끝난 학생의 '앱 받기' 화면. 늘린 동안에는 강의로, 다 끝났으면 레벨로 */
