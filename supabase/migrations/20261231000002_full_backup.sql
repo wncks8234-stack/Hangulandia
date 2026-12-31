@@ -1,3 +1,4 @@
+-- 적용됨: 2026-12-31 11:25쯤 실제 서버
 -- 2026-12-31 11:13 사장님 "지금 다 작업해": 서버 전체(모든 표 · 로그인 계정 · 결제 · 함수)를 매일 새벽 Cloudflare R2 비공개 버킷 yoolmi-backup에.
 -- 길: cron → 함수 full-backup → (여기 backup_page로 읽음) → 문지기 yoolmi-backup(넣기만 됨, 읽기 길 없음) → R2. 30일 뒤 R2가 지움.
 -- 되살리기: backup/README.md. 비밀 값(Vault)은 사본에 넣지 않음.

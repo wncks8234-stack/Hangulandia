@@ -16,7 +16,7 @@ insert into web_study_days select u(i),current_date-g,1200 from s, generate_seri
 insert into web_part_seen select u(i),x.lesson_id,x.no,now() from s cross join web_lesson_parts x;
 insert into cafe_profiles(user_id,cafe_name,look,updated_at) select u(i),'Café '||i,jsonb_build_object('exp',i%3,'days',i%200,'shop',jsonb_build_object('open',i%3=0),'eq',(select jsonb_object_agg('s'||g,'theme'||g) from generate_series(1,25) g),'stock',(select jsonb_object_agg('m'||g,g) from generate_series(1,20) g)),now() from s;
 insert into cafe_weekly(user_id,week,correct) select u(i),cafe_week_start()-7*g,(random()*200)::int from s,generate_series(0,(:days/7)::int) g on conflict do nothing;
-insert into cafe_hearts select distinct u(i),u(1+((i*7+g*13+h*31)%1000)),current_date-g from s,generate_series(0,:days) g,generate_series(1,2) h where i<>1+((i*7+g*13+h*31)%1000) on conflict do nothing;
+insert into cafe_heart_pairs(from_id,to_id,n,last_day) select u(i),u(1+((i*7+g*13+h*31)%1000)),count(distinct g),max(current_date-g) from s,generate_series(0,:days) g,generate_series(1,2) h where i<>1+((i*7+g*13+h*31)%1000) group by 1,2 on conflict do nothing;
 insert into cafe_help(host,helper,day,served,coins,used,claimed) select u(1+(i*17+g*3)%1000),u(i),current_date-g,5,40,'{"a":1}',true from s,generate_series(0,(:days/3)::int) g where i<>1+(i*17+g*3)%1000 on conflict do nothing;
 insert into cafe_friends select least(u(i),u(1+(i+g*11)%1000)),greatest(u(i),u(1+(i+g*11)%1000)) from s,generate_series(1,4) g on conflict do nothing;
 insert into rain_scores(user_id,week,best,words,combo) select u(i),rain_week()-7*g,(random()*3000)::int,50,10 from s,generate_series(0,1) g; insert into rain_me(user_id,best) select u(i),3000 from s on conflict do nothing;
