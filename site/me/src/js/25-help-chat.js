@@ -15,6 +15,7 @@ var CHQ=[
  ['pay',0,'결제했는데 안 열려요','Pagué y no se abrió'],
  ['card',0,'카드 결제가 안 돼요','Mi tarjeta no pasa'],
  ['price',0,'가격이 얼마예요?','¿Cuánto cuesta?'],
+ ['auto',0,'매달 저절로 결제돼요?','¿Se cobra solo cada mes?'],
  ['twice',0,'결제가 두 번 됐어요','Me cobraron dos veces'],
  ['nocard',0,'카드가 없어요. 다른 방법이 있어요?','No tengo tarjeta. ¿Hay otra forma?'],
  ['refund',0,'환불하고 싶어요','Quiero un reembolso'],
@@ -24,8 +25,10 @@ var CHQ=[
  ['gift',0,'선물은 어떻게 해요?','¿Cómo regalo un nivel?'],
  ['giftin',0,'선물을 받았는데 안 열려요','Me regalaron un nivel y no se abre'],
  ['parent',0,'부모님이 대신 결제해도 돼요?','¿Mi mamá o mi papá pueden pagar por mí?'],
+ ['zero',1,'한글을 하나도 몰라도 돼요?','¿Puedo empezar sin saber nada de hangul?'],
  ['tryf',1,'무료로 뭘 해 볼 수 있어요?','¿Qué puedo probar gratis?'],
  ['gets',1,'레벨을 시작하면 뭐가 열려요?','¿Qué se abre con un nivel?'],
+ ['daily',1,'하루에 얼마나 공부해야 해요?','¿Cuánto tengo que estudiar al día?'],
  ['level',1,'내 레벨을 모르겠어요','No sé cuál es mi nivel'],
  ['lock',1,'새싹·꽃잎 결제가 잠겨 있어요','No puedo comprar Brote o Pétalo'],
  ['exam',1,'다음 레벨로 어떻게 올라가요?','¿Cómo paso al siguiente nivel?'],
@@ -57,13 +60,16 @@ var CHQ=[
 ];
 
 /* 2026-12-29 사장님: 무료 회원에게는 가격 · 레벨 · 체험 이야기만, 레벨 회원에게는 쓰는 이야기만 */
-var CHPAID=['two','end','exam','fail','seed','addhome','lostic','bug','lost','device','carrot','rain','notes','cert','twice','receipt'],CHFREE=['tryf','gets','lock','level','retest'];
+var CHPAID=['two','end','exam','fail','seed','addhome','lostic','bug','lost','device','carrot','rain','notes','cert','twice','receipt'],CHFREE=['zero','tryf','gets','lock','level','retest'];
 function chList(){var p=isPaid(),had=(S.purchases||[]).length>0;return CHQ.filter(function(q){if(!GIFTON&&(q[0]==='gift'||q[0]==='giftin')||LVOFF.SS&&(q[0]==='two'||q[0]==='seed'))return false;return p?CHFREE.indexOf(q[0])<0||(q[0]==='lock'&&!S.admin):CHPAID.indexOf(q[0])<0||(had&&['twice','receipt'].indexOf(q[0])>=0);});}
 var CHG={ko:['결제','레벨','앱 · 오류','강의 · 계정'],es:['Pagos','Nivel','App y errores','Clases y cuenta']};
 function chAns(k){
   /* 2026-12-24 율미: 답은 짧게, 핵심만. 한두 문장 + 그림 카드 */
   var ko=lang==='ko',m=mine(),em=esc(S.email||'');
   var A={
+   auto:['아니요, 한 번만 내요. 기간이 끝나도 저절로 결제되지 않아요. 더 공부하고 싶을 때만 다시 결제하면 돼요.','No, pagas una sola vez. Al terminar tu acceso no se cobra nada solo; vuelves a pagar únicamente si quieres seguir.'],
+   zero:['네! 씨앗은 ㄱ부터 하나씩 시작해요. 첫 조각(7분)은 무료니까 먼저 보고 정해도 돼요.','¡Sí! Semilla empieza desde la primera letra, ㄱ. La primera parte (7 min) es gratis: mírala y decide después.'],
+   daily:['앱으로 매일 10~20분이면 돼요. AI와 함께 공부량을 계획해 보세요.'+(isPaid()?'':' AI 학습 플래너와 앱은 레벨을 결제하면 열려요.'),'Con 10 a 20 minutos al día en la app es suficiente. Planifica con la IA cuánto estudiar.'+(isPaid()?'':' El planificador IA y la app se abren al pagar un nivel.')],
    tryf:['씨앗 1강 첫 조각(7분)과 교재 6쪽, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la primera parte de la clase 1 de Semilla (7 min), 6 páginas del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
    gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 50일, 새싹과 꽃잎은 100일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 50 días; Brote y Pétalo, 100.'],
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
@@ -116,7 +122,7 @@ function chAns(k){
 }
 function chLinks(k){
   var ko=lang==='ko',L=function(a,b){return ko?a:b;},bill='<button class="lk" data-act="bill">'+t('billing')+' →</button>',pad='<a class="lk" href="https://paddle.net" target="_blank" rel="noopener">paddle.net →</a>',shop='<a class="lk" href="#/billing">'+t('billT')+' →</a>';
-  return {tryf:'<a class="lk" href="#/home">'+L('무료로 해 보기','Probar gratis')+' →</a>',gets:shop,pay:'<a class="lk" href="#/lessons">'+L('강의 보러 가기','Ir a mis clases')+' →</a>',
+  return {auto:shop,zero:'<a class="lk" href="#/lessons">'+L('무료 강의 7분 보기','Ver 7 min gratis')+' →</a>',daily:isPaid()?'<a class="lk" href="#/ai">'+L('AI와 계획하기','Planificar con la IA')+' →</a>':shop,tryf:'<a class="lk" href="#/home">'+L('무료로 해 보기','Probar gratis')+' →</a>',gets:shop,pay:'<a class="lk" href="#/lessons">'+L('강의 보러 가기','Ir a mis clases')+' →</a>',
     card:shop,price:shop,twice:bill+pad,nocard:shop,
     refund:'<button class="lk" data-act="bill">'+L('신청할 수 있는 날짜','Hasta cuándo puedo pedirlo')+' →</button>'+pad,
     receipt:pad,parent:shop,share:!GIFTON?'':'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',end:bill,gift:'<a class="lk" href="#/billing">'+L('선물하기로 가기','Ir a Regalar')+' →</a>',
@@ -175,6 +181,7 @@ function chVis(k){
   case 'pay':return vLevels()+(m.length?'':vAcct());
   case 'card':return '<div class="vpm">'+['Visa · Mastercard','PayPal','Apple Pay','Google Pay'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+vSteps([[CI.pay,L('은행 앱 → 해외 · 온라인 결제 켜기','App del banco → activa compras internacionales')],[CI.refund,L('결제 창에서 다시 시도','Intenta otra vez')]]);
   case 'price':return vTrio(['LH','SS','GE'].map(function(l){return [lvIcon(l,'vimg'),esc(lvName(l)),priceHtml(l)+' · '+PDAY[l]+(ko?'일':' días')];}));
+  case 'auto':return vSteps([[CI.pay,L('한 번 결제','Un solo pago')],[CI.clock,L('씨앗 50일 · 새싹 · 꽃잎 100일','Semilla 50 días · Brote y Pétalo 100')],[CI.ok,L('끝나면 그대로 멈춤','Al terminar, no se cobra más')]]);
   case 'twice':return vSteps([[CI.pay,L('결제 관리에서 결제 내역 보기','Mira tu historial en Mis pagos')],[CI.refund,L('영수증 메일이나 paddle.net에서 하나 환불 신청','Pide el reembolso de uno desde el correo o paddle.net')]]);
   case 'nocard':return '<div class="vpm">'+['PayPal','Apple Pay','Google Pay',L('가족 카드','Tarjeta de un familiar')].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="bsm">'+L('가족 카드로 낼 때도 로그인은 내 계정으로 해요. 그래도 안 되면 저에게 알려 주세요.','Con tarjeta de un familiar, entra con tu propia cuenta. Si nada funciona, avísame.')+'</p>';
   case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안에 신청 (영수증 메일 · paddle.net)','Pídelo en 14 días (correo · paddle.net)')],[CI.ok,L('Paddle이 확인 · 환불되면 레벨이 닫혀요','Paddle lo revisa · si se devuelve, el nivel se cierra')]]);
@@ -250,7 +257,7 @@ function vHelp(){
         body+=yo('<p>'+L('많이 묻는 질문이에요.','Esto es lo que más me preguntan.')+'</p>'+ql(sh).replace('</ul>',(all.length>4&&!CH.more?row('chmore',L('더 보기','Ver más')+' ('+(all.length-4)+')'):'')+row('chother',other)+'</ul>'));}}
     if(k){body+=me(chQ(k),'<button class="chz-x" data-act="chqx">'+L('다른 질문','Otra pregunta')+'</button>');
       if(CH.typing)body+=yo('<span class="btyp" aria-label="'+L('답을 쓰는 중','Escribiendo')+'"><i></i><i></i><i></i></span>');
-      else{var sp=k==='refund'?[chAns(k),'']:chSplit(chAns(k)),te=chTech(k),yes=te?L('해결됐어요','Ya funciona'):L('알겠어요','Me quedó claro'),no=te?L('아직 안 돼요','Sigue sin funcionar'):L('더 물어보고 싶어요','Todavía tengo dudas');
+      else{var sp=k==='refund'||k==='daily'||k==='auto'?[chAns(k),'']:chSplit(chAns(k)),te=chTech(k),yes=te?L('해결됐어요','Ya funciona'):L('알겠어요','Me quedó claro'),no=te?L('아직 안 돼요','Sigue sin funcionar'):L('더 물어보고 싶어요','Todavía tengo dudas');
         body+=yo('<p class="chal">'+sp[0]+'</p><div class="cbv">'+chVis(k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+L('자세히 보기','Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(k)?'<p class="chl">'+chLinks(k)+'</p>':'')+
           (CH.ok||CH.wa?'':'<ul class="chl2 chfb">'+row('chok',yes)+row('chno',no)+'</ul>'),'chz-ans');
         if(CH.ok)body+=me(yes)+yo('<p>'+L('다행이에요! 또 궁금한 게 있으면 골라 주세요.','¡Qué bueno! Si tienes otra duda, elígela aquí.')+'</p>'+ql(chNext(k).slice(0,2)));
