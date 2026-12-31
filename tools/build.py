@@ -193,6 +193,14 @@ def pack_images():
     return hashlib.sha1(text.encode()).hexdigest()[:10], size
 
 
+def file_sum(name, version):
+    with open(os.path.join(OUT, name), 'rb') as f:
+        b = f.read()
+    if name.endswith(('.html', '.js', '.webmanifest')):
+        b = b.replace(version.encode(), b'__HL_VER__')
+    return hashlib.sha256(b).hexdigest()[:20]
+
+
 def git_rev():
     r = subprocess.run(['git', 'rev-parse', '--short=7', 'HEAD'], cwd=ROOT, text=True, capture_output=True)
     return r.stdout.strip() or 'local'
@@ -258,6 +266,8 @@ def main():
     media_version, media_size = media_packs.pack(os.path.join(ASSETS, 'media'), os.path.join(OUT, 'packs'), SRC, read(OUT, 'Mapa.dc.html'))
     saved = [''] + sorted(f for f in os.listdir(OUT)
                           if f.endswith(('.js', '.png', '.webmanifest', '.dc.html')) or f == 'index.html')
+    # 파일마다 내용의 지문(판 번호는 빼고): 업데이트 때 안 바뀐 파일은 다시 받지 않게(sw.js keep)
+    saved = {f: file_sum(f or 'index.html', version) for f in saved}
     write('sw.js', read(SRC, 'shell', 'sw.js').replace('__PACK_VER__', pack_version).replace('__MEDIA_VER__', media_version).replace('__HL_VER__', version)
           .replace('__FILES__', json.dumps(saved)))
     write('version.json', json.dumps({'version': version, 'channel': a.channel}))

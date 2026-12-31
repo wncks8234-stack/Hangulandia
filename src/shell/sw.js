@@ -1,6 +1,6 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
 const V='__PACK_VER__';const MV='__MEDIA_VER__';const MC='hl-media';const APP='__HL_VER__';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
-const B=new URL(self.registration.scope).pathname;const SHELL=__FILES__.map(x=>B+x);
+const B=new URL(self.registration.scope).pathname;const SUM=__FILES__;/* file -> sum of its content without the version */const SHELL=Object.keys(SUM).map(x=>B+x);
 /* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' (everyone) 's' (sprout) 'g' (petal) = fetched on the start screen after sign-in, only the student's own level ('get'), 'x' = only when asked for.
    A file is saved picture by picture and then marked done, so a download that was cut off goes on where it stopped. */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -33,11 +33,20 @@ async function carryMedia(c,os){try{if(!os.length)return;const best=new Map(),ha
 async function carry(c,idx){const os=(await olds()).reverse();if(!os.length)return;
  try{await pool(idx.packs.filter(p=>p.g!=='x'),4,async pk=>{for(const e of pk.items){const k=blob(e.id);if(await c.match(k))continue;for(const o of os){const r=await o.match(k);if(r){await c.put(k,r);break;}}}});}catch(x){}
  await carryMedia(c,os.reverse());}
+/* 2026-12-31 an update fetches only the pages and scripts that changed. Each saved file keeps the sum of its content (x-hl-h, only when it really is what this build expects) and the version written in it (x-hl-v).
+   The same sum in an older cache: take that copy and write the new version in. No label or anything odd: fetch it as before */
+const isText=u=>/\.(html|js|webmanifest)$|\/$/.test(u);
+const label=(r,body,h)=>{const d=new Headers(r.headers);d.delete('content-encoding');d.delete('content-length');d.delete('x-hl-h');if(h){d.set('x-hl-h',h);d.set('x-hl-v',APP);}return new Response(body,{headers:d});};
+async function stamp(u,r){const b=await r.arrayBuffer();let h='';try{const n=isText(u)?new TextEncoder().encode(new TextDecoder().decode(b).split(APP).join('__HL_'+'VER__')):b;
+  h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',n))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);}catch(x){}return label(r,b,h===SUM[u.slice(B.length)]?h:'');}
+async function keep(p,u,os){try{const h=SUM[u.slice(B.length)];for(const [o,k] of [...os.map(o=>[o,u]),...(u===B+'index.html'?[[p,B]]:[])]){const r=await o.match(k);if(!r||r.headers.get('x-hl-h')!==h)continue;const v=r.headers.get('x-hl-v');if(!v)continue;
+  await p.put(u,label(r,isText(u)?(await r.text()).split(v).join(APP):await r.blob(),h));return true;}}catch(x){}return false;}
 async function unpack(){const c=await caches.open(CACHE),p=await caches.open(PAGES),W=110000;/* a page counts as about its compressed size */
  let done=0,total=0,last=0;const on=n=>{done+=n;const t=Date.now();if(total&&t-last>200){last=t;tell({hl:'progress',done:Math.round(done),total});}};
  const ok=await c.match(blob('__packs_ok__'));let base=[];if(!ok){const idx=await index(c);await carry(c,idx);base=idx.packs.filter(k=>k.g==='0');}
  total=base.reduce((a,k)=>a+k.n,0)+SHELL.length*W;
- const page=async u=>{if(!(await p.match(u)))for(let k=0;;k++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),90000);try{const r=await fetch(new Request(u,{cache:'no-store'}),{signal:ac.signal});if(!r.ok)throw new Error('http '+r.status);await p.put(u,r);break;}catch(x){if(k>=2)throw x;await wait(1500+k*2500);}finally{clearTimeout(t);}}on(W);};
+ const os=[];for(const k of (await caches.keys()).reverse())if(k!==PAGES&&k.indexOf('hl-pages-')===0)os.push(await caches.open(k));
+ const page=async u=>{if(!(await p.match(u))&&!(await keep(p,u,os)))for(let k=0;;k++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),90000);try{const r=await fetch(new Request(u,{cache:'no-store'}),{signal:ac.signal});if(!r.ok)throw new Error('http '+r.status);await p.put(u,await stamp(u,r));break;}catch(x){if(k>=2)throw x;await wait(1500+k*2500);}finally{clearTimeout(t);}}on(W);};
  await Promise.all([pool(base,3,k=>piece(c,k,on)),pool(SHELL,2,page)]);
  if(!ok)await c.put(blob('__packs_ok__'),new Response('1'));}
 /* 2026-12-27 media/ (sounds, cafe, adventures, music, film) in big packs too (tools/media_packs.py). A pack is kept whole under its content name in MC and files are cut out of it when asked, so thousands of small sounds do not need thousands of saves; an update fetches only the packs that changed. */
