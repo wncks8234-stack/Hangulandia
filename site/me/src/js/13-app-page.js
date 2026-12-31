@@ -5,6 +5,15 @@ function appTell(btn){var pc=appDev==='pc',w=document.createElement('div');w.cla
   var x=function(){w.remove();if(btn&&btn.isConnected)btn.focus();};w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#/app"]');if(!a||e.defaultPrevented||!isPaid()||!a.closest('.htd,.hbr,.hgd,.ntb,.aim,.ax,.rai,.htodo,.hmis,.hmis2,.nxup')||!appUsed())return;
   e.preventDefault();e.stopPropagation();if(appDev==='and'){var w=window.open(APP_GO,'_blank','noopener');return;}appTell(a);},true);
+/* 2026-12-31 10:50 사장님: '앱 받기'가 앱을 켜면 절대 안 됨. 안드로이드는 앱이 이미 깔려 있으면 앱 주소를 누를 때 앱이 켜지므로, 먼저 깔려 있는지 물어보고(크롬 공식 기능) 깔려 있으면 가지 않고 알려만 줘요.
+   이어 주는 곳: me.webmanifest의 related_applications ↔ 앱 주소의 /.well-known/assetlinks.json */
+function appIs(){var n=navigator;if(DEMO)return Promise.resolve(/[?&]inst=1/.test(location.search));if(appDev!=='and'||!n.getInstalledRelatedApps)return Promise.resolve(false);
+  return Promise.race([n.getInstalledRelatedApps().then(function(a){return !!(a&&a.length);}),new Promise(function(ok){setTimeout(function(){ok(false);},1500);})]).catch(function(){return false;});}
+function appHave(btn){var w=document.createElement('div');w.className='tnm apg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.innerHTML='<div class="tnm-c"><img class="apg-i" src="'+IMG+'app-ic.webp" alt="" style="border-radius:22%"><b class="tnm-t">'+lc('이미 설치돼 있어요','Ya está instalada')+'</b><p class="tnm-s">'+lc('홈 화면이나 앱 목록에서 이 아이콘을 눌러 열어요. 새로 설치하려면 아이콘을 길게 눌러 지운 뒤 다시 눌러 주세요.','Ábrela con este ícono, en tu pantalla de inicio o en la lista de apps. Para instalarla de nuevo, elimínala primero.')+'</p><div class="tnm-b"><button class="pill" data-tnmx="1">'+lc('알겠어요','Entendido')+'</button></div></div>';
+  document.body.appendChild(w);w.querySelector('.pill').focus();var x=function(){w.remove();if(btn&&btn.isConnected)btn.focus();};w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/app?d="]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute('href'),nw=a.target==='_blank';
+  appIs().then(function(y){if(y){appHave(a);return;}if(nw){var w=window.open(h,'_blank','noopener');}else location.href=h;});},true);
 function vApp(){
   if(!isPaid())return shell('app','<div class="apfree">'+homeApp()+'<p class="lkp-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/lessons">'+lc('무료 강의 7분 먼저 보기','Ver primero 7 min gratis')+'</a></p></div>');
   var ko=lang==='ko',G=GUIDE[appTab][lang],fill=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
