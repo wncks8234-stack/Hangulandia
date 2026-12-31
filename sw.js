@@ -1,5 +1,5 @@
 // Hangulandia asset service worker: unpacks asset packs into Cache Storage and serves /_blob/<id>
-const V='0d0acd4aa6';const MV='0835977672';const MC='hl-media';const APP='20261231.0513-1a86e64';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
+const V='0d0acd4aa6';const MV='2c289a3004';const MC='hl-media';const APP='20261231.0521-ec3cf30';const CACHE='hl-assets-'+V;const PAGES='hl-pages-'+V+'-'+APP;
 const B=new URL(self.registration.scope).pathname;const SHELL=["", "Cafe.dc.html", "Carta.dc.html", "Main.dc.html", "Mapa.dc.html", "Nivel.dc.html", "Quiz.dc.html", "act.js", "balance.js", "common.js", "data-questions.js", "data-recall.js", "data-voice.js", "data-words.js", "daydone.js", "farm.js", "film.js", "grow.js", "heroes.js", "hl-core.js", "icon-192.png", "icon-512.png", "index.html", "install.js", "keyboard.js", "lab.js", "lap.js", "levelup.js", "live.js", "manifest.webmanifest", "mission.js", "motion.js", "onb.js", "plan.js", "recall.js", "replant.js", "shelf.js", "shell.js", "support.js", "tour.js", "trek-es.js", "trek-ge.js", "trek-ss.js", "trek.js", "vgrp.js", "voice.js", "water.js"].map(x=>B+x);
 /* 2026-12-27 packs come in small files, in groups (tools/build.py pack_images): g '0' = needed before the first screen, 'm' (everyone) 's' (sprout) 'g' (petal) = fetched on the start screen after sign-in, only the student's own level ('get'), 'x' = only when asked for.
    A file is saved picture by picture and then marked done, so a download that was cut off goes on where it stopped. */
@@ -63,7 +63,7 @@ self.addEventListener('message',e=>{const d=e.data||{};if(d.hl==='claim'){e.wait
  e.waitUntil((async()=>{let a;try{const q=d.n?BUSY||(BUSY=get(lv,d.n).finally(()=>{BUSY=null;})):get(lv,0);a=await q;}catch(x){a={left:-1,full:!!x&&x.name==='QuotaExceededError'};if(x&&x.gone)self.registration.update().catch(()=>{});}
   if(e.source)e.source.postMessage(Object.assign({hl:'get',lv,n:d.n|0},a));})());});
 self.addEventListener('install',e=>{e.waitUntil((async()=>{await unpack();self.skipWaiting();})());});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES&&k!==MC)await caches.delete(k);await self.clients.claim();})());});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES&&k!==MC&&k!=='hl-film'/* 이야기 영상: shell.js가 다 보면 지움 */)await caches.delete(k);await self.clients.claim();})());});
 /* a picture that is not saved yet (still to come, storage cleared): read just that one from its pack file and save it */
 const FB=new Map();
 async function blobFallback(path){const id=path.slice(blob('').length);if(!id||id.indexOf('__')===0)return null;let j=FB.get(id);if(!j){j=one(id).finally(()=>FB.delete(id));FB.set(id,j);}const r=await j;return r&&r.clone();}
