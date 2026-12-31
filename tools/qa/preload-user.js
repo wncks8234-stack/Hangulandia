@@ -32,7 +32,8 @@ async function phone(b, o) {
   p.fr = async () => (await p.$('#hl-f')).contentFrame();
   return p;
 }
-const media = (a) => [...new Set(a.filter((x) => /^(media|packs)\//.test(x) && !/^packs\/(m|p)-[^#]+$/.test(x) && !/\.json$/.test(x)))];
+// 이야기 영상(mp4)은 묶음에 없고 볼 때가 되면 받아요(2026-12-31 사장님, 68f16f84) → '그때 받은 파일'에서 뺌
+const media = (a) => [...new Set(a.filter((x) => /^(media|packs)\//.test(x) && !/^packs\/(m|p)-[^#]+$/.test(x) && !/\.json$/.test(x) && !/^media\/[^/]+\.mp4$/.test(x)))];
 const shot = async (p, n) => { if (process.env.SHOT) await p.screenshot({ path: path.join(process.env.SHOT, n + '.png') }); };
 const CASES = {
   async level(b, lv) {
