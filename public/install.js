@@ -29,8 +29,11 @@
      예외: 자동 점검(webdriver)과 내 컴퓨터 시험 주소(localhost). ?gate=1 이면 거기서도 막는 화면을 볼 수 있어요. */
   var __u = navigator.userAgent || '', __touch = (navigator.maxTouchPoints || 0) > 1;
   var __mob = /Android|iPhone|iPad|iPod/i.test(__u) || (__touch && (navigator.platform === 'MacIntel' || (/Linux/i.test(navigator.platform || '') && !/CrOS/i.test(__u))));
-  if (standalone && __mob) return;
-  if (!/[?&]gate=1/.test(location.search) && (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
+  /* 2026-12-31 10:50 사장님: 설치 단추(주소 끝 ?d=and)를 눌렀는데 이미 깔린 앱이 켜지면 안 됨. 크롬이 링크를 앱으로 넘겨 버린 경우, 앱을 시작하지 않고 '이미 설치돼 있어요'만.
+     삼성 인터넷은 홈 화면 추가가 지금 주소(?d=and)를 그대로 저장할 수 있어서 뺌 */
+  var __have = standalone && __mob && /[?&]d=and/.test(location.search) && !/SamsungBrowser/i.test(__u);
+  if (standalone && __mob && !__have) return;
+  if (!__have && !/[?&]gate=1/.test(location.search) && (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
   /* ---------- 2026-12-23 율미 결정: QR·학생 공간 '앱 받기'로 오면 앱 화면 대신 설치 화면을 먼저 ----------
      안드로이드 크롬·엣지·삼성: 설치 버튼 → 폰의 설치 창. 다른 브라우저·카톡·인스타: 크롬으로 넘김.
      아이폰 사파리: 공유 → 홈 화면에 추가 → 추가 안내(설치 끝은 알 수 없어서 '다 했어요'). 카톡: 사파리로 넘김. 인스타 등: ··· → 외부 브라우저.
@@ -52,12 +55,19 @@
     var gKo = (gls('yoolmi-lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'es')) === 'ko';
     /* 설치한 앱에서 구글로 나갔다가 탭으로 돌아온 경우(태블릿): 로그인은 뒤에서 마치고, 아이콘으로 돌아가라고 안내 */
     var gBack = gls('hl-auth-from-app') === '1', gOauth = /[?&]code=/.test(location.search) || !!gls('hl-auth-pending');
-    var gDeferred = null, gState = gBack ? 'back' : 'start', gEl = null, gTimer = 0;
+    /* 2026-12-31 10:52 사장님: 설치 전에 용량 · 시간을 알리고 정말 할지 묻기. 학생 화면에서 이미 물었으면(ok=1) 다시 묻지 않음 */
+    var gYes = /[?&]ok=1/.test(location.search), gAsk = false;
+    /* ob=1: 학생 화면의 처음 안내에서 옴. 설치하는 동안 그쪽에서 홈 화면 링크 이야기가 이어지므로 돌아가는 단추를 둠 */
+    var gOb = /[?&]ob=1/.test(location.search);
+    var toMe = function(){ return gOb ? '<button type="button" class="hg-pill" data-g="me">' + G.toMe + '</button>' : ''; };
+    var gDeferred = null, gState = __have ? 'have' : gBack ? 'back' : 'start', gEl = null, gTimer = 0;
     var GK = {
       title: '한글란디아를 앱으로 설치해요', sub: '홈 화면에 토순이 아이콘이 생기고, 앱처럼 전체 화면으로 열려요. 무료예요.',
+      askT: '정말 앱을 설치할까요?', askA: '용량 약 120MB', askB: '와이파이로 1~4분', askS: '처음 열 때 한 번만 받아요', askY: '설치하기', askN: '나중에', toMe: '수업 화면으로 돌아가기',
       install: '앱 설치하기', again: '다시 설치하기', waiting: '설치 준비 중…',
       ok: '설치됐어요!', okSub: '홈 화면의 토순이 아이콘으로 열어 주세요. 로그인은 앱 안에서 구글로 해요.',
       manualT: '설치 창이 안 뜨면 이렇게 해요', ifNot: '안 열리면 이렇게 해요', and1: '오른쪽 위 ⋮ 메뉴를 눌러요', and2: '‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러요', and3: '‘설치’를 누르면 끝!',
+      have: '이미 설치돼 있어요', haveSub: '다음부터는 홈 화면이나 앱 목록의 토순이 아이콘으로 열어요. 새로 설치하고 싶으면 아이콘을 길게 눌러 지운 뒤 다시 설치해 주세요.', haveGo: '앱 시작하기',
       already: '이미 설치했다면 홈 화면에서 토순이 아이콘을 찾아 열어요.',
       sam1: '아래쪽 ≡ 메뉴를 눌러요', sam2: '‘페이지 추가’ → ‘홈 화면’을 눌러요',
       toChrome: '크롬으로 열기', toChromeSub: '이 브라우저에서는 설치가 안 돼요. 크롬으로 열면 버튼 한 번으로 설치할 수 있어요.',
@@ -71,12 +81,14 @@
       oldIOS: '이 아이폰에서는 사파리에서만 설치할 수 있어요. 주소를 복사해 사파리에 붙여 넣어 주세요.',
       copy: '주소 복사', copied: '복사했어요! 브라우저 주소창에 붙여 넣어요.',
       pc: '휴대폰으로 설치해요', pcSub: '한글란디아는 휴대폰 앱이에요. 휴대폰 카메라로 coreanayoolmi.com/me 의 QR을 찍거나, 휴대폰에서 이 주소를 열어 주세요.',
-      back: '앱에서 이어서 해요', backSub: '이 창은 닫고, 홈 화면의 토순이 아이콘을 눌러 주세요.', backNo: '아이콘이 없어요', wifi: '처음 열 때 그림을 받아요. 와이파이에서 열면 빨라요.'
+      back: '앱에서 이어서 해요', backSub: '이 창은 닫고, 홈 화면의 토순이 아이콘을 눌러 주세요.', backNo: '아이콘이 없어요', wifi: '처음 열 때 그림과 소리 약 120MB를 받아요. 와이파이로 1~4분쯤 걸려요.'
     }, GE = {
       title: 'Instala Hangulandia como app', sub: 'Tendrás el ícono de Tosuni en tu pantalla de inicio y se abrirá a pantalla completa. Es gratis.',
+      askT: '¿Quieres instalar la app?', askA: 'Unos 120 MB', askB: '1 a 4 min con wifi', askS: 'Se descarga una sola vez, al abrirla', askY: 'Instalar', askN: 'Más tarde', toMe: 'Volver a mi clase',
       install: 'Instalar app', again: 'Instalar otra vez', waiting: 'Preparando la instalación…',
       ok: '¡Listo, ya está instalada!', okSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio. Inicia sesión con Google dentro de la app.',
-      manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a pantalla de inicio”', and3: 'Toca “Instalar”. ¡Listo!',
+      manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a la pantalla principal”', and3: 'Toca “Instalar”. ¡Listo!',
+      have: 'Ya está instalada', haveSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio o en la lista de apps. Si quieres instalarla de nuevo, mantén presionado el ícono, elimínala y vuelve a instalarla.', haveGo: 'Abrir la app',
       already: 'Si ya la instalaste, búscala en tu pantalla de inicio con el ícono de Tosuni.',
       sam1: 'Toca el menú ≡ abajo', sam2: 'Toca “Agregar página” → “Pantalla de inicio”',
       toChrome: 'Abrir en Chrome', toChromeSub: 'En este navegador no se puede instalar. En Chrome se instala con un solo botón.',
@@ -90,7 +102,7 @@
       oldIOS: 'En este iPhone solo se puede instalar desde Safari. Copia la dirección y pégala en Safari.',
       copy: 'Copiar dirección', copied: '¡Copiada! Pégala en la barra del navegador.',
       pc: 'Instálala en tu celular', pcSub: 'Hangulandia es una app para celular. Escanea el código QR de coreanayoolmi.com/me con la cámara o abre esta dirección en tu celular.',
-      back: 'Sigue en la app', backSub: 'Cierra esta ventana y toca el ícono de Tosuni en tu pantalla de inicio.', backNo: 'No tengo el ícono', wifi: 'La primera vez descarga las imágenes. Con wifi es más rápido.'
+      back: 'Sigue en la app', backSub: 'Cierra esta ventana y toca el ícono de Tosuni en tu pantalla de inicio.', backNo: 'No tengo el ícono', wifi: 'La primera vez descarga unos 120 MB de dibujos y sonidos: de 1 a 4 minutos con wifi.'
     };
     var G = gKo ? GK : GE;
     var gURL = 'https://coreanayoolmi.com/app' + (gAnd ? '?d=and' : gIOS ? '?d=ios' : '');
@@ -112,7 +124,8 @@
       '#hl-gate ol{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:10px}#hl-gate li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EFE6D8;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}' +
       '#hl-gate li .hg-n{flex:none;width:26px;height:26px;border-radius:50%;background:#FBE7A6;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}#hl-gate li small{display:block;font-size:12px;color:#8A7B70}#hl-gate .hg-gi{width:22px;height:22px;flex:none}' +
       '#hl-gate .hg-st{font-size:13px;font-weight:700;color:#6B5D52;margin:16px 0 4px}#hl-gate .hg-note{font-size:13px;line-height:1.55;background:#E3EFD9;border-radius:12px;padding:10px 12px;margin:8px 0}' +
-      '#hl-gate .hg-sm{font-size:13px;line-height:1.55;color:#6B5D52;margin:6px 0;text-align:center}#hl-gate .hg-ok{text-align:center;margin:8px 0 6px}#hl-gate .hg-gok{width:56px;height:56px}#hl-gate .hg-ok b{display:block;font-size:20px;margin-top:6px}' +
+      '#hl-gate .hg-sm{font-size:13px;line-height:1.55;color:#6B5D52;margin:6px 0;text-align:center;word-break:keep-all}#hl-gate .hg-ok{text-align:center;margin:8px 0 6px}#hl-gate .hg-gok{width:56px;height:56px}#hl-gate .hg-ok b{display:block;font-size:20px;margin-top:6px}' +
+      '#hl-gate .hg-aq{display:flex;justify-content:center;gap:22px;margin:6px 0;font-size:16px}' +
       '#hl-gate .hg-sp{flex:1}#hl-gate.ios .hg-w{padding-bottom:calc(56px + env(safe-area-inset-bottom))}#hl-gate .hg-skip{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#82601C;font-weight:700;min-height:44px;cursor:pointer}#hl-gate .hg-nc{margin:2px auto 6px;min-height:0;padding:13px 8px;text-align:center;text-decoration:underline;text-underline-offset:4px}' +
       '#hl-gate .hg-ar{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:18px solid #F4D36B;animation:hlb 1s ease-in-out infinite}' +
       '#hl-gate .hg-ar.top{bottom:auto;top:calc(4px + env(safe-area-inset-top));left:auto;right:18px;transform:none;border-top:0;border-bottom:18px solid #F4D36B}' +
@@ -122,13 +135,15 @@
     /* 2026-12-30 12:05 사장님: 크롬이 없는 폰은 '크롬으로 열기'를 눌러도 같은 화면으로 돌아와 막혔어요 → 플레이 스토어의 크롬으로 */
     var noChrome = function(){ return '<a class="hg-skip hg-nc" href="https://play.google.com/store/apps/details?id=com.android.chrome">' + G.noChrome + '</a>'; };
     function body(){
+      if (gState === 'have') return '<div class="hg-ok">' + CHECK + '<b>' + G.have + '</b></div><p class="hg-sm">' + G.haveSub + '</p><button type="button" class="hg-pill hg-pill2" data-g="open">' + G.haveGo + '</button>';
       if (gState === 'back' && (gAnd || gIOS)) return '';
-      if (gState === 'ok') return '<div class="hg-ok">' + CHECK + '<b>' + G.ok + '</b></div><p class="hg-sm">' + G.okSub + '</p>';
-      if (gState === 'iosok') return '<div class="hg-ok">' + CHECK + '<b>' + G.iosOk + '</b></div><p class="hg-sm">' + G.iosOkSub + '</p>';
+      if (gState === 'ok') return '<div class="hg-ok">' + CHECK + '<b>' + G.ok + '</b></div><p class="hg-sm">' + G.okSub + '</p>' + toMe();
+      if (gState === 'iosok') return '<div class="hg-ok">' + CHECK + '<b>' + G.iosOk + '</b></div><p class="hg-sm">' + G.iosOkSub + '</p>' + toMe();
       /* 안드로이드 */
       if (gAnd) {
         if (gKakao) return '<a class="hg-pill" href="' + kakaoOut + '">' + G.toChrome + '</a><p class="hg-sm">' + G.inSub + '</p><p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' + copyBtn();
         if (gInApp || (!gChromeA && !gSam)) return '<a class="hg-pill" href="' + intentChrome + '">' + G.toChrome + '</a><p class="hg-sm">' + (gInApp ? G.inSub : G.toChromeSub) + '</p>' + noChrome() + (gInApp ? '<p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' : '') + copyBtn();
+        if (gAsk && gDeferred) return '<p class="hg-aq"><b>' + G.askA + '</b><b>' + G.askB + '</b></p><p class="hg-sm">' + G.askS + '</p><button type="button" class="hg-pill" data-g="yes">' + G.askY + '</button><button type="button" class="hg-skip hg-nc" data-g="no">' + G.askN + '</button>';
         var top = gDeferred ? '<button type="button" class="hg-pill" data-g="go">' + (gState === 'again' ? G.again : G.install) + '</button>'
           : '<button type="button" class="hg-pill" disabled>' + G.waiting + '</button>';
         var man = gState === 'manual' || gState === 'again' ? '<p class="hg-st">' + G.manualT + '</p><ol>' + (gSam ? li(1, '', G.sam1) + li(2, PLUS, G.sam2) : li(1, DOTS, G.and1) + li(2, PLUS, G.and2) + li(3, '', G.and3)) + '</ol><p class="hg-sm">' + G.already + '</p>' + (gSam ? '<a class="hg-pill hg-pill2" href="' + intentChrome + '">' + G.toChrome + '</a>' + noChrome() : '') : '';
@@ -141,7 +156,7 @@
         if (gInApp) return '<p class="hg-note">' + G.inSub + '</p><ol>' + li(1, '', G.igT) + '</ol>' + copyBtn();
         if (gCriOS && gIOSv < 16.4 || (!gSafari && !gCriOS)) return '<p class="hg-note">' + G.oldIOS + '</p>' + copyBtn();
         var s1 = gCriOS ? G.ios1c : gIPad ? G.ios1p : G.ios1;
-        return '<ol>' + li(1, SHARE, s1, gCriOS ? '' : G.ios1n) + li(2, PLUS, G.ios2, G.ios2n) + li(3, '', G.ios3) + '</ol><p class="hg-note">' + G.iosNote + '</p>' +
+        return '<ol>' + li(1, SHARE, s1, gCriOS ? '' : G.ios1n) + li(2, PLUS, G.ios2, G.ios2n) + li(3, '', G.ios3) + '</ol><p class="hg-note">' + G.iosNote + '</p><p class="hg-sm">' + G.wifi + '</p>' +
           '<button type="button" class="hg-pill" data-g="iosdone">' + G.iosDone + '</button>' + (gCriOS || gIPad ? '<i class="hg-ar top"></i>' : '<i class="hg-ar"></i>');
       }
       /* 컴퓨터 */
@@ -159,7 +174,7 @@
       }
       var isPC = !gAnd && !gIOS;
       gEl.innerHTML = '<div class="hg-w"><div class="hg-tp"><button type="button" data-g="ko" class="' + (gKo ? 'on' : '') + '">한국어</button><button type="button" data-g="es" class="' + (gKo ? '' : 'on') + '">Español</button></div>' +
-        '<div class="hg-hd"><img src="icon-192.png" alt=""><h1>' + (isPC ? G.pc : gState === 'back' ? G.back : G.title) + '</h1>' + (isPC ? '' : gState === 'back' ? '<p>' + G.backSub + '</p>' : '<p>' + G.sub + '</p>') + '</div>' + body() +
+        '<div class="hg-hd"><img src="icon-192.png" alt=""><h1>' + (isPC ? G.pc : gState === 'have' ? 'HANGULANDIA' : gState === 'back' ? G.back : gAsk && gDeferred ? G.askT : G.title) + '</h1>' + (isPC || gState === 'have' || (gAsk && gDeferred) ? '' : gState === 'back' ? '<p>' + G.backSub + '</p>' : '<p>' + G.sub + '</p>') + '</div>' + body() +
         '<div class="hg-sp"></div>' + (gState === 'back' ? '<button type="button" class="hg-skip" data-g="backno">' + G.backNo + '</button>' : '') + '</div>';
       gEl.setAttribute('aria-label', G.title);
     }
@@ -170,14 +185,18 @@
       var b = e.target.closest('[data-g]'); if (!b) return; var k = b.getAttribute('data-g');
       if (k === 'ko' || k === 'es') { e.preventDefault(); gKo = k === 'ko'; G = gKo ? GK : GE; gls('yoolmi-lang', k); draw(); return; }
       if (k === 'backno') { e.preventDefault(); gState = 'start'; draw(); arm(); return; }
+      if (k === 'open') { e.preventDefault(); location.replace(location.pathname); return; }
       if (k === 'copy') { e.preventDefault(); var done = function(){ var m = gEl && gEl.querySelector('[data-g="cmsg"]'); if (m) m.hidden = false; };
         try { navigator.clipboard.writeText(gURL).then(done, function(){ window.prompt(G.copy, gURL); }); } catch (x) { window.prompt(G.copy, gURL); } return; }
       if (k === 'iosdone') { e.preventDefault(); gState = 'iosok'; gls('hl-inst-hide', String(Date.now() + 30 * 86400000)); draw(); return; }
-      if (k === 'go') { e.preventDefault(); if (!gDeferred) return; var d = gDeferred; gDeferred = null;
+      if (k === 'me') { e.preventDefault(); try { window.close(); } catch (x) {} setTimeout(function(){ location.href = 'https://coreanayoolmi.com/me'; }, 400); return; }
+      if (k === 'no') { e.preventDefault(); gAsk = false; draw(); return; }
+      if (k === 'go' && !gYes && gDeferred) { e.preventDefault(); gAsk = true; draw(); return; }
+      if (k === 'go' || k === 'yes') { e.preventDefault(); if (!gDeferred) return; gYes = true; gAsk = false; var d = gDeferred; gDeferred = null;
         d.prompt(); d.userChoice.then(function(r){ if (r && r.outcome === 'accepted') { gState = 'ok'; gls('hl-inst-hide', String(Date.now() + 365 * 86400000)); } else { gState = 'again'; } draw(); }).catch(function(){ gState = 'manual'; draw(); });
         draw(); return; }
     }
-    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); gDeferred = e; if (gState !== 'again' && gState !== 'ok' && gState !== 'back') gState = 'start'; clearTimeout(gTimer); draw(); });
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); gDeferred = e; if (gState !== 'again' && gState !== 'ok' && gState !== 'back' && gState !== 'have') gState = 'start'; clearTimeout(gTimer); draw(); });
     window.addEventListener('appinstalled', function(){ gState = 'ok'; gls('hl-inst-hide', String(Date.now() + 365 * 86400000)); draw(); });
     var gStart = function(){ draw(); arm(); quiet(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gStart); else gStart();

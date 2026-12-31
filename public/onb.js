@@ -200,9 +200,9 @@
     ov.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation(); var now = Date.now(); if (busy || now < lock) return; lock = now + 400;
       var s = ST[i];
-      if (s.tap) {
+      if (s.tap && R) { /* 12/31: 누를 곳이 화면에 없으면(R 없음) 아무 데나 눌러도 넘어감. 전에는 여기서 멈춤 */
         var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, x = (e.clientX - o.left) / z, y = (e.clientY - o.top) / z;
-        if (!R || x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
+        if (x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
         var el = s.t && s.t(); if (i >= ST.length - 1) { fin(false, el); return; }
         try { if (el) { FWD = 1; el.click(); } } catch (x2) {} FWD = 0; go(i + 1); return;
       }
@@ -357,7 +357,7 @@
   var NB = 0, NBT = 0;
   D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '토순이 안내를 먼저 따라가 봐요' : 'Primero sigue a Tosuni'); } catch (x) {} }, true);
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
-  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var HA = W.parent.__hlAuth; if (HA && HA.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return true; /* 12/29: 회원이 아니면 안내 화면 위에 아무 안내도 안 띄움 */ } catch (e) {} try { if (D.getElementById('hl-grow') || D.getElementById('hl-trek') || (W.HLFarm && W.HLFarm.on)) return true; /* 12/28: 텃밭에서 문제를 푸는데 '챕터 1 밭 수확 완료' 안내가 문제를 덮던 것 */ /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
+  function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var HA = W.parent.__hlAuth; if (HA && HA.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return true; /* 12/29: 회원이 아니면 안내 화면 위에 아무 안내도 안 띄움 */ } catch (e) {} try { if (D.getElementById('hl-grow') || D.getElementById('hl-lvup') || D.getElementById('hl-trek') || (W.HLFarm && W.HLFarm.on)) return true; /* 12/28: 텃밭에서 문제를 푸는데 '챕터 1 밭 수확 완료' 안내가 문제를 덮던 것 */ /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
   function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story|ch|pc|write|home', vil: 'vil', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
   /* 12/29 사장님 첫 안내: 씨앗(seed) → 홈 AI(home: 오늘의 미션 · 물 주기) → 맵(map) → 단어 캠프(words) → 마을(town) → 홈 마무리(end) → done.

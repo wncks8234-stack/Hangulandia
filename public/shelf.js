@@ -41,7 +41,8 @@
 #hl-shelf .tp{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;max-width:84%;box-sizing:border-box;background:#FFFBF3;color:#3F3129;border:2px solid ${LN};border-radius:16px;padding:11px 18px;font-size:17px;line-height:1.35;text-align:center;word-break:keep-all;opacity:0;transition:opacity .2s ease;pointer-events:none}#hl-shelf .tp.on{opacity:1}
 @media (max-width:350px){#hl-ring span{left:34%;font-size:14px}}
 /* 12/29 17:57 사장님: 오른쪽 아이템은 나무 진열장(시안 3). 18:30 코드로 그린 상자는 별로 → 챗GPT 그림(sh-cab1 한 칸 · sh-cab2 두 칸, art/shelf/cabinet.py). 늘 두 칸이고, 도구(수첩 · 나팔)를 아직 안 받았으면 위 칸은 ?(12/30 10:16 사장님) */
-.mp-shf,.mp-note.mp-note,.mp-horn.mp-horn{position:absolute;right:6px!important;bottom:80px!important;z-index:31;width:96px;height:70px;box-sizing:border-box;padding:0!important;gap:0!important;border:0;background:none;color:#2B1D14;font-family:${F};cursor:pointer;display:block;transform:none!important;text-decoration:none;transition:opacity .35s;-webkit-tap-highlight-color:transparent}
+.mp-shf,.mp-note.mp-note,.mp-horn.mp-horn{position:absolute;right:6px!important;bottom:80px!important;z-index:31;width:96px;height:70px;box-sizing:border-box;padding:0!important;gap:0!important;border:0;background:none;color:#2B1D14;font-family:${F};cursor:pointer;display:block;transform:scale(.8)!important;transform-origin:100% 100%!important;text-decoration:none;transition:opacity .35s;-webkit-tap-highlight-color:transparent}/* 2026-12-31 사장님: 기와집 전체를 0.8배로. 위 칸(수첩 · 나팔 · ?)도 같은 점을 기준으로 줄어야 칸이 맞음 */
+.mp-note.mp-note,.mp-horn.mp-horn,.mp-qm{transform:scale(.8)!important;transform-origin:100% calc(100% + 70px)!important}
 .mp-note.mp-note,.mp-horn.mp-horn{bottom:150px!important;height:88px;z-index:32!important}
 .mp-shf:before,.mp-shf:after{content:'';position:absolute;left:0;bottom:0;width:96px;height:191px;background:url(media/sh-cab2.webp) 0 0/100% 100%;pointer-events:none;z-index:-1}.mp-shf:after{left:4px;bottom:-4px;width:88px;height:11px;border-radius:50%;background:rgba(70,38,16,.2);z-index:-2}
 .mp-qm{position:absolute;right:6px;bottom:150px;z-index:32;width:96px;height:88px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s}.mp-qm span{position:absolute;left:0;right:0;bottom:36px;height:43px;display:flex;align-items:center;justify-content:center;font:700 34px/1 ${F};color:#E9C48F}
@@ -49,8 +50,8 @@ body.mp-zLH:has(.mp-note:not(.lk)) .mp-qm,body.mp-zSS:has(.mp-horn:not(.lk)) .mp
 .mp-shf .fn,.mp-note>span:first-child,.mp-horn>span:first-child{position:absolute!important;left:0;bottom:36px;width:96px!important;height:46px!important;display:flex!important;align-items:flex-end;justify-content:center}
 .mp-shf .fn img{height:43px;width:auto;display:none}body.mp-zLH .mp-shf .fn img:nth-child(3),body.mp-zSS .mp-shf .fn img:nth-child(2),body:not(.mp-zLH):not(.mp-zSS) .mp-shf .fn img:nth-child(1){display:block}
 .mp-note>span:first-child img{height:40px!important}.mp-horn.mp-horn svg,.mp-horn.mp-horn img{height:43px;width:auto}
-.mp-shf b,.mp-note>span:last-child,.mp-horn>span:last-child{position:absolute;left:0;right:0;bottom:17px;text-align:center;font:700 14.5px/17px ${F}!important;text-shadow:none!important;color:#2B1D14!important;white-space:nowrap}
-.mp-horn>span:last-child{font-size:13px!important}
+.mp-shf b,.mp-note>span:last-child,.mp-horn>span:last-child{position:absolute;left:0;right:0;bottom:17px;text-align:center;font:700 15px/17px ${F}!important;text-shadow:none!important;color:#2B1D14!important;white-space:nowrap}
+.mp-horn>span:last-child{font-size:14px!important}
 .mp-shf>i{position:absolute;right:14px;bottom:66px;width:16px;height:16px;border-radius:50%;background:#EE7F4B;border:2.5px solid #FFFBF3;box-sizing:border-box;display:none}.mp-shf.nw>i{display:block}
 .mp-shf.of~.mp-note,.mp-shf.of~.mp-horn{opacity:0!important;pointer-events:none!important}
 .mp-chat{display:none!important}body:has(.mp-sheet) .mp-shf,html[data-lb] .mp-shf,.mp-shf.of{opacity:0!important;pointer-events:none!important}
