@@ -14,7 +14,7 @@ const URL0 = 'http://localhost:' + PORT + '/Hangulandia/?note=1';
   while (Date.now() - t0 < 540000) {
     const s = await see(); if (s.onb === 'done' && seq.length) break;
     if (/rdy/.test(s.sp || '') && !/in/.test(s.sp)) await p.evaluate(() => document.querySelector('#hl-sp').click()).catch(() => {});
-    else if (s.st) await p.evaluate(() => { document.querySelector('#hl-story').click(); [...document.querySelectorAll('#hl-story button')].filter((b) => /건너|Saltar/.test(b.textContent) && b.style.display !== 'none').forEach((b) => b.click()); }).catch(() => {});
+    else if (s.st) { const fk = await p.evaluate(() => { const o = document.querySelector('#hl-story'); return o ? o.getAttribute('data-film') || '인트로' : ''; }).catch(() => ''); if (fk && !seq.includes('이야기 ' + fk)) seq.push('이야기 ' + fk); await p.waitForTimeout(1200); await p.evaluate(() => { document.querySelector('#hl-story').click(); [...document.querySelectorAll('#hl-story button')].filter((b) => /건너|Saltar/.test(b.textContent) && b.style.display !== 'none').forEach((b) => b.click()); }).catch(() => {}); }
     else if (s.ai) { await p.waitForTimeout(700); await p.evaluate(() => { document.querySelector('#hl-aipick .o:nth-child(' + (1 + Math.floor(Math.random() * 4)) + ')').click(); document.querySelector('#hl-aipick .go').click(); }).catch(() => {}); }
     else if (s.film) { seq.push('영화'); await p.waitForTimeout(500); await p.evaluate(() => document.querySelector('#hl-f').contentDocument.querySelector('.fs').click()).catch(() => {}); await p.waitForTimeout(900); }
     else if (s.x) { await p.waitForTimeout(650);
@@ -25,6 +25,6 @@ const URL0 = 'http://localhost:' + PORT + '/Hangulandia/?note=1';
     await p.waitForTimeout(250);
   }
   seq.forEach((x, i) => console.log('     ' + (i + 1) + '. ' + x.replace(/\n/g, ' '))); await p.waitForTimeout(3000); const s = await see(), L = await p.evaluate(() => { const o = {}; ['yoolmi-app-onb', 'yoolmi-onb-map', 'yoolmi-onb-vil', 'yoolmi-tent', 'yoolmi-lpart', 'yoolmi-book-cons'].forEach((k) => { o[k] = localStorage.getItem(k); }); return o; });
-  ok('끝까지 감 ' + ((Date.now() - t0) / 1000).toFixed(0) + '초', s.onb === 'done', JSON.stringify(L)); ok('마지막은 맵', /Mapa/.test(s.u || ''), s.u); ok('건너뛰기 없음', !skip); ok('영상을 틀지 않음', !vids && !L['yoolmi-lpart'] && !L['yoolmi-book-cons']); ok('말풍선 넘침 없음', !over); ok('오류 없음', !er.length, er.slice(0, 2).join(' | '));
+  ok('끝까지 감 ' + ((Date.now() - t0) / 1000).toFixed(0) + '초', s.onb === 'done', JSON.stringify(L)); ok('마지막은 맵', /Mapa/.test(s.u || ''), s.u); ok('건너뛰기 없음', !skip); ok('이야기 셋이 제자리에', ['map', 'word', 'vil'].every((k) => seq.includes('이야기 ' + k))); ok('영상을 틀지 않음', !vids && !L['yoolmi-lpart'] && !L['yoolmi-book-cons']); ok('말풍선 넘침 없음', !over); ok('오류 없음', !er.length, er.slice(0, 2).join(' | '));
   if (SHOT) await p.screenshot({ path: `${SHOT}/99.png` }); await b.close(); srv.close(); if (bad.length) { console.log('TOUR FAILED'); process.exit(1); } console.log('tour ok'); process.exit(0);
 })();

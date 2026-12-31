@@ -106,7 +106,8 @@ def groups(src, page, names):
 
 
 def pack(media, out, src, page):
-    names = sorted(f for f in os.listdir(media) if re.search(r'\.(webp|png|jpg|svg|mp3|m4a|mp4|woff2?)$', f))
+    # 영상(mp4)은 묶음에 넣지 않음: 볼 때가 되면 껍데기(shell.js filmWarm)가 받아 두었다가 다 보면 지움 (2026-12-31 사장님)
+    names = sorted(f for f in os.listdir(media) if re.search(r'\.(webp|png|jpg|svg|mp3|m4a|woff2?)$', f))
     group = groups(src, page, names)
     index, size = [], {}
     os.makedirs(out, exist_ok=True)

@@ -31,7 +31,7 @@ const packs = JSON.parse(fs.readFileSync(path.join(OUT, 'packs', 'media.json')))
   await p.touchscreen.tap(195, 670); await p.waitForTimeout(7000);
   const get = (n, rg) => p.evaluate(async ([n, rg]) => { try { const r = await fetch('media/' + n, rg ? { headers: { range: rg } } : {}); return { st: r.status, n: (await r.arrayBuffer()).byteLength, t: r.headers.get('content-type'), cr: r.headers.get('content-range') }; } catch (e) { return { st: 0 }; } }, [n, rg]);
   const size = (n) => fs.statSync(path.join(OUT, 'media', n)).size; down = true;
-  for (const n of [one('c', /^cf-.*webp/), one('c', /^ss-/), one('c', /^vs-/), one('c', /^act-/), 'bgm-calm.m4a', 'intro4.mp4']) { const r = await get(n); ok('인터넷 없이 ' + n, r.st === 200 && r.n === size(n)); }
+  for (const n of [one('c', /^cf-.*webp/), one('c', /^ss-/), one('c', /^vs-/), one('c', /^act-/), 'bgm-calm.m4a']) { const r = await get(n); ok('인터넷 없이 ' + n, r.st === 200 && r.n === size(n)); }
   const rg = await get('bgm-calm.m4a', 'bytes=100-299'); ok('소리 가운데부터 읽기', rg.st === 206 && rg.n === 200 && rg.cr === 'bytes 100-299/' + size('bgm-calm.m4a'));
   /* 배포 서버의 크로미움은 m4a를 못 풀어서 mp3로 */ ok('인터넷 없이 소리 재생', await p.evaluate(() => new Promise((r) => { const a = new Audio('media/ss-0002.mp3'); a.oncanplaythrough = () => r(true); a.onerror = () => r(false); a.load(); setTimeout(() => r('안 됨'), 5000); })) === true);
   ok('받지 않은 새싹 소리는 인터넷이 없으면 없음', (await get(one('s', /^ss-/))).st === 0); down = false; ok('인터넷이 있으면 하나씩 받음', (await get(one('s', /^ss-/))).st === 200);
