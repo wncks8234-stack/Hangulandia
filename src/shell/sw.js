@@ -63,7 +63,7 @@ self.addEventListener('message',e=>{const d=e.data||{};if(d.hl==='claim'){e.wait
  e.waitUntil((async()=>{let a;try{const q=d.n?BUSY||(BUSY=get(lv,d.n).finally(()=>{BUSY=null;})):get(lv,0);a=await q;}catch(x){a={left:-1,full:!!x&&x.name==='QuotaExceededError'};if(x&&x.gone)self.registration.update().catch(()=>{});}
   if(e.source)e.source.postMessage(Object.assign({hl:'get',lv,n:d.n|0},a));})());});
 self.addEventListener('install',e=>{e.waitUntil((async()=>{await unpack();self.skipWaiting();})());});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES&&k!==MC)await caches.delete(k);await self.clients.claim();})());});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{await carryMedia(await caches.open(CACHE),await olds());for(const k of await caches.keys())if(k!==CACHE&&k!==PAGES&&k!==MC&&k!=='hl-film'/* 이야기 영상: shell.js가 다 보면 지움 */)await caches.delete(k);await self.clients.claim();})());});
 /* a picture that is not saved yet (still to come, storage cleared): read just that one from its pack file and save it */
 const FB=new Map();
 async function blobFallback(path){const id=path.slice(blob('').length);if(!id||id.indexOf('__')===0)return null;let j=FB.get(id);if(!j){j=one(id).finally(()=>FB.delete(id));FB.set(id,j);}const r=await j;return r&&r.clone();}
