@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20261231.0654-702872a', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20261231.0702-d27da7b', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -272,6 +272,9 @@
     return ch;
   }
   function frameShown() { var f = document.getElementById('hl-f'); return !!(f && f.getAttribute('src')); }
+  function onMain() { try { return /Main\.dc/.test(document.getElementById('hl-f').contentWindow.location.href); } catch (e) { return true; } }
+  /* 이용 기간이 끝났는데 다른 화면이면 새로 읽지 않고 홈의 끝난 화면으로 */
+  function shut() { if (LS.getItem('yoolmi-paid') !== '0' || onMain() || !window.__hlGo) return false; try { window.__hlDropCache && window.__hlDropCache(); window.__hlGo('Main.dc.html'); return true; } catch (e) { return false; } }
   function reloadFrame() { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} var f = document.getElementById('hl-f'); try { if (f && f.contentWindow) f.contentWindow.location.reload(); } catch (e) {} }
   function prune() {
     /* daily counters ('…-d20261213') are only read for today: drop the ones older than yesterday (owner 2026-12-13 데이터 정리). 'qok-d' days stay: the report counts study days. */
@@ -342,8 +345,10 @@
     if (typeof r.paid === 'boolean') { if (LS.getItem('yoolmi-paid') !== (r.paid ? '1' : '0')) changed = true; LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); }   /* 12/29: 회원 여부가 바뀌면 화면도 바로 바뀌게 */
     /* 2026-12-25: 기간이 끝난 학생에게 끝난 날을 보여 줌(이 기기에만, 서버로 안 올라감) */
     try { var el = ''; if (r.paid === false) (r.enrollments || []).forEach(function (e) { if (e && e.ends_on && e.ends_on > el) el = e.ends_on; }); if (el !== (LS.getItem('hl-acct-end') || '')) { if (el) LS.setItem('hl-acct-end', el); else LS.removeItem('hl-acct-end'); changed = true; } } catch (e) {}
+    /* 12/31: 무료 연장은 강의 · 교재만. 앱이 끝난 화면에서 '강의는 언제까지'를 말할 때 씀 */
+    try { var we = r.web_ends_on || ''; if (we !== (LS.getItem('hl-web-end') || '')) { if (we) LS.setItem('hl-web-end', we); else LS.removeItem('hl-web-end'); if (r.paid === false) changed = true; } } catch (e) {}
     if (applyClass(r)) changed = true;
-    if (changed && frameShown()) reloadFrame();
+    if (changed && frameShown() && !shut()) reloadFrame();
     flushErr();
   }
   /* 2026-12-25: 저장은 됐는데 답이 끊기면 같은 저장을 다시 보냄 → 당근 · 코인이 두 번 계산되던 것. 답을 받을 때까지 번호와 바뀐 양을 기억했다가 똑같이 다시 보냄(save_state_v5가 같은 번호는 한 번만 셈) */
@@ -380,7 +385,7 @@
       if (r.state_at) LS.setItem('hl-sync-ts', r.state_at);
       if (typeof r.carrots === 'number') setCoins(r.carrots, coinsNow() - sentC);
       if (typeof r.cafe_coins === 'number' && setCafe(r.cafe_coins, cafeDuring)) { if (!cafeDuring) { var b2 = getBase() || {}; b2['yoolmi-cafe'] = LS.getItem('yoolmi-cafe'); setBase(b2); } }
-      if (typeof r.paid === 'boolean') { var pd = LS.getItem('yoolmi-paid'); LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); if (pd === '1' && !r.paid && frameShown()) reloadFrame(); }
+      if (typeof r.paid === 'boolean') { var pd = LS.getItem('yoolmi-paid'); LS.setItem('yoolmi-paid', r.paid ? '1' : '0'); if (pd === '1' && !r.paid && frameShown()) { if (onMain()) reloadFrame(); else { try { window.__hlDropCache && window.__hlDropCache(); } catch (e) {} } } /* 12/31: 퀴즈 · 쓰기 도중에 기간이 끝나면 하던 것은 마치게 두고, 다른 화면으로 갈 때 끝난 화면으로(shell의 barred) */ }
       LS.removeItem('hl-sync-op');   /* 맨 끝에: 폰 저장 공간이 꽉 차 중간에 멈춰도 같은 번호로 다시 보내 당근이 두 번 더해지지 않게(2026-12-30) */
       if (coinsNow() !== coinsBase() || cafeDelta()) soon();
     }).then(null, function (e) { pushing = null; retryLater(e); });
