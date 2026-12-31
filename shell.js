@@ -125,8 +125,37 @@ noZoom(document);
   }
   var ov = null, vid = null;
   var onDone = null;
-  function introClose(){ if (!ov) return; try { LS.removeItem('yoolmi-intro-try'); } catch(e){} var sft = ov.getAttribute('data-soft') === '1'; if (sft) { ov.style.transition = 'opacity .7s ease'; } ov.style.opacity = '0'; var o = ov; ov = null; setTimeout(function(){ try { vid.pause(); } catch(e){} o.remove(); }, sft ? 760 : 260); var cb = onDone; onDone = null; if (cb) { try { cb(); } catch(e){} } if (ari && !ari.paused) { ariStop(); } setTimeout(function(){ if (!ov && isOn()) start(); }, 700); }
+  function introClose(){ if (!ov) return; try { LS.removeItem('yoolmi-intro-try'); } catch(e){} var sft = ov.getAttribute('data-soft') === '1'; if (sft) { ov.style.transition = 'opacity .7s ease'; } ov.style.opacity = '0'; var o = ov, v0 = vid; ov = null; setTimeout(function(){ try { v0.pause(); if (v0.__u) URL.revokeObjectURL(v0.__u); } catch(e){} o.remove(); }, sft ? 760 : 260); var cb = onDone; onDone = null; if (cb) { try { cb(); } catch(e){} } if (ari && !ari.paused) { ariStop(); } setTimeout(function(){ if (!ov && isOn()) start(); }, 700); }
   var introWait = null;
+  /* 2026-12-31 13:09 · 13:34 사장님: 장소마다 처음 갈 때 이야기 애니를 하나씩(홍보 영상의 애니 부분만, 건너뛰기 있음).
+     맵 = 앱 인트로 다시, 단어 = 빈 배낭, 마을 = 밤에만 켜지는 연구소, 카페 = 주인 없는 주스, 여행 = 첫 비행기.
+     영상은 묶음(packs)에 넣지 않음: 갈 때가 되면 미리 받아 두었다가(캐시 hl-film) 다 보면 지움 → 폰에 남는 용량 0. 본 기록 yoolmi-film */
+  var FILM = { map: 'intro4', word: 'story-word', vil: 'story-village', cafe: 'story-cafe', trip: 'story-trip' }, FC = 'hl-film', filmBusy = {};
+  function filmUrl(nm){ return new URL('media/' + nm + '.mp4', location.href).href; }
+  function filmSeen(){ var o = null; try { o = JSON.parse(LS.getItem('yoolmi-film') || 'null'); } catch(e){}
+    if (!o || typeof o !== 'object') { /* 이 기능 전에 첫 안내를 마친 학생: 이미 다닌 곳은 다시 막지 않음 */ var g = function(k){ try { return LS.getItem(k); } catch(e){ return null; } }, on = g('yoolmi-app-onb'), old = on === 'done' || (!on && !!g('yoolmi-story')) ? 1 : 0, cd = 0; try { var cj = JSON.parse(g('yoolmi-cafe') || 'null'); cd = cj && ((cj.days || cj.day || 0) > 0) ? 1 : 0; } catch(e){}
+      o = { map: old, word: old, vil: old, cafe: cd, trip: g('yoolmi-trip') ? 1 : 0 }; if (filmPaid()) try { LS.setItem('yoolmi-film', JSON.stringify(o)); } catch(e){} }
+    return o; }
+  function filmMark(k){ var o = filmSeen(); o[k] = 1; try { LS.setItem('yoolmi-film', JSON.stringify(o)); } catch(e){} }
+  /* 받아 둔 것이 있으면 그것으로 재생(끊김 없음), 없으면 주소로 바로 재생 */
+  function filmUse(v, nm){ if (!W.caches) return; v.__w = 1; var go = function(b){ if (v !== vid || !ov) return; v.__w = 0; if (b) { var u = URL.createObjectURL(b); v.__u = u; v.src = u; } else v.src = filmUrl(nm); if (v.__k) v.__k(); }, done = false, one = function(b){ if (done) return; done = true; go(b); };
+    caches.open(FC).then(function(c){ return c.match(filmUrl(nm)); }).then(function(r){ return r ? r.blob() : null; }).then(one, function(){ one(null); }); setTimeout(function(){ one(null); }, 1500); }
+  function filmWarm(k){ var nm = FILM[k]; if (!W.caches || !nm || filmBusy[nm]) return; filmBusy[nm] = 1; var u = filmUrl(nm);
+    caches.open(FC).then(function(c){ return c.match(u).then(function(h){ if (h) return; return fetch(u, { cache: 'no-store' }).then(function(r){ if (r.status !== 200) throw 0; return r.blob(); }).then(function(b){ return c.put(u, new Response(b, { headers: { 'content-type': 'video/mp4', 'content-length': String(b.size) } })); }); }); }).catch(function(){ setTimeout(function(){ filmBusy[nm] = 0; }, 20000); }); }
+  /* 다 본 영상 지우기. 인트로(intro4)는 맵에서 한 번 더 쓰므로 그때까지 둠 */
+  function filmTidy(){ if (!W.caches) return; var o = filmSeen(), keep = {}; for (var k in FILM) if (!o[k]) keep[filmUrl(FILM[k])] = 1; caches.open(FC).then(function(c){ return c.keys().then(function(q){ q.forEach(function(r){ if (!keep[r.url]) c.delete(r); }); }); }).catch(function(){}); for (var j in FILM) if (o[j]) filmBusy[FILM[j]] = 0; }
+  function filmPaid(){ try { var A = W.__hlAuth; return !(A && A.enabled && LS.getItem('yoolmi-paid') !== '1'); } catch(e){ return false; } }
+  function filmCafe(){ try { var fr = document.getElementById('hl-f'); return fr.contentWindow.HLOnb.cafeOpen(); } catch(e){ return false; } }
+  /* 주소 → 어느 이야기. 카페는 가게 앞(tab=1, 세로 화면)에서만 */
+  function filmOf(u){ u = String(u || ''); return /Mapa\.dc\.html/.test(u) ? 'map' : /Quiz\.dc\.html#words/.test(u) ? 'word' : /Quiz\.dc\.html/.test(u) ? 'vil' : /Cafe\.dc\.html\?(.*&)?tab=1/.test(u) ? 'cafe' : ''; }
+  function filmGo(k, after){ if (!k || ov || !filmPaid() || filmSeen()[k] || navigator.onLine === false && !filmBusy[FILM[k]] || (W.__hlIsOffline && W.__hlIsOffline()) || document.getElementById('hl-sp') || document.getElementById('hl-aipick') || (k === 'cafe' && !filmCafe())) return false;
+    introPlay(LS.getItem('yoolmi-lang') === 'es' ? 'es' : 'ko', { film: k, soft: true, closable: true, onDone: function(){ filmMark(k); filmTidy(); filmNext(); if (after) after(); } }); return !!ov; }
+  /* 다음에 볼 것 미리 받기: 첫 안내 차례(맵 → 단어 → 마을)는 하나씩, 카페 · 여행은 문이 열린 뒤에 */
+  function filmNext(){ if (!filmPaid() || document.hidden) return; var o = filmSeen(), st = ''; try { st = LS.getItem('yoolmi-app-onb') || ''; } catch(e){}
+    if (!o.map) { filmWarm('map'); if (st !== 'map') return; } if (!o.word) { filmWarm('word'); return; } if (!o.vil) { filmWarm('vil'); return; }
+    if (!o.cafe && filmCafe()) filmWarm('cafe'); if (!o.trip) { try { var m = document.getElementById('hl-f').contentWindow; if (/Main/.test(m.location.pathname) && m.__hlTripOpen && m.__hlTripOpen()) filmWarm('trip'); } catch(e){} } }
+  setTimeout(function(){ filmTidy(); filmNext(); }, 1500); setInterval(filmNext, 5000);
+  W.__hlFilm = { go: filmGo, seen: filmSeen, of: filmOf };
   function introPlay(lang, opt){
     opt = opt || {};
     if (ov) return;
@@ -134,7 +163,8 @@ noZoom(document);
     /* owner 2026-12-24 점검: 새 학생은 시작 화면이 걷힌 뒤 이야기 영상 전에 홈이 1~2초 보였음 → 이야기가 올 때까지 크림색으로 덮어 둠 */
     if (opt.soft && !document.getElementById('hl-icov')) { var cv = document.createElement('div'); cv.id = 'hl-icov'; cv.style.cssText = 'position:fixed;inset:0;z-index:9;background:#FCF6E8;pointer-events:none;transition:opacity .4s ease'; document.body.appendChild(cv); setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) c.remove(); }, 20000); }
     if (document.getElementById('hl-sp')) { if (!introWait) introWait = setInterval(function(){ if (!document.getElementById('hl-sp')) { clearInterval(introWait); introWait = null; setTimeout(function(){ introPlay(lang, opt); }, 150); } }, 200); return; }
-    var tries = 0; try { tries = +(LS.getItem('yoolmi-intro-try') || 0); LS.setItem('yoolmi-intro-try', String(tries + 1)); } catch(e){}
+    var fk = opt.film || '', nm = FILM[fk] || 'intro4';
+    var tries = 0; if (!fk) try { tries = +(LS.getItem('yoolmi-intro-try') || 0); LS.setItem('yoolmi-intro-try', String(tries + 1)); } catch(e){}
     var es = lang === 'es';
     /* one video file (sound effects only) + Arirang played in sync, whatever the music setting:
        this is exactly the old music-off file's soundtrack, so only one video needs to ship */
@@ -143,11 +173,11 @@ noZoom(document);
     { if (P) { var s0 = P.src, g0 = P.g; save(false); clearInterval(saveT); saveT = null; P = null; try { g0.gain.cancelScheduledValues(ac.currentTime); g0.gain.setValueAtTime(Math.max(0.0001, g0.gain.value), ac.currentTime); g0.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4); s0.stop(ac.currentTime + 0.45); } catch(e){} } }
     ov = document.createElement('div'); ov.id = 'hl-story'; /* 2026-12-26: 이 이름이 없어서 영상이 나오는 동안 뒤에서 AI 안내가 같이 시작되던 것 */
     setTimeout(function(){ var c = document.getElementById('hl-icov'); if (c) { c.style.opacity = '0'; setTimeout(function(){ c.remove(); }, 450); } }, 1200);
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글란디아 이야기');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', es ? 'Historia de Hangulandia' : '한글란디아 이야기'); if (fk) ov.setAttribute('data-film', fk);
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center';
     vid = document.createElement('video');
     /* 12/26 사장님: 앱 인트로 = 홍보 영상 1편(끝의 광고 카드만 뺌). 음악과 자막은 영상 안에 있음 */
-    vid.src = 'media/intro4.mp4'; vid.poster = 'media/intro4-poster.jpg';
+    if (!W.caches) vid.src = 'media/' + nm + '.mp4'; if (!fk) vid.poster = 'media/intro4-poster.jpg'; filmUse(vid, nm);
     vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', ''); vid.autoplay = !(+opt.pre > 0); vid.preload = 'auto';
     vid.style.cssText = 'position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent';
     /* plain black bars above and below the 9:16 video; the status bar goes black too and comes back when the intro closes */
@@ -227,7 +257,7 @@ noZoom(document);
     }
     var muteStart = function(){ vid.muted = true; snd.style.display = 'flex'; var q = vid.play(); if (q && q.catch) q.catch(function(){}); };
     var unlocked = false; try { unlocked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch(e){}
-    var kick = function(){ if (!ov) return; if (!unlocked && opt.auto) { muteStart(); } else { var pr = vid.play(); if (pr && pr.catch) pr.catch(muteStart); } };
+    var kick = function(){ if (!ov) return; if (vid.__w) { vid.__k = kick; return; } if (!unlocked && opt.auto) { muteStart(); } else { var pr = vid.play(); if (pr && pr.catch) pr.catch(muteStart); } };
     if (PRE) setTimeout(kick, PRE); else kick();
     ov.addEventListener('click', function(){ if (vid.paused && !held) { var q = vid.play(); if (q && q.catch) q.catch(function(){}); } });
   }
@@ -464,7 +494,7 @@ noZoom(document);
     try { W.__hlTsnRender && W.__hlTsnRender(); } catch(e){} }
   /* 2026-12-29 사장님: 회원이 아니면(또는 확인 전이면) 홈의 안내 화면 말고는 못 감 */
   function barred(){ try { return !!(W.__hlAuth && W.__hlAuth.enabled) && W.localStorage.getItem('yoolmi-paid') !== '1'; } catch(e){ return false; } }
-  function show(u){ if (barred() && !/Main\.dc\.html/.test(String(u || ''))) u = 'Main.dc.html'; var U = abs(u); if (!U) return; W.__hlNavT = Date.now(); var k = keyOf(U); want = k; var cur = F(), fr = frames[k];
+  function show(u){ if (barred() && !/Main\.dc\.html/.test(String(u || ''))) u = 'Main.dc.html'; var U = abs(u); if (!U) return; W.__hlNavT = Date.now(); var k = keyOf(U); want = k; try { filmGo(filmOf(U.href)); } catch(e){} var cur = F(), fr = frames[k];
     if (fr && !fr.isConnected) { delete frames[k]; fr = null; }
     if (fr && fr.__ready && sameDoc(fr, U) && k !== 'misc') { touch(k); swapTo(fr); return; }
     if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }
