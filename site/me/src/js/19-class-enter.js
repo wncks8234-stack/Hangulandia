@@ -89,7 +89,7 @@ function crSay(L,g,nx){var a=myAI(),T=(CRS[a.id]||CRS.ai_star)[lang==='ko'?0:1],
 function crHole(k){var d=' class="d" d="';return '<svg class="hole" viewBox="0 0 100 100" aria-hidden="true">'+(k==='v'?'<path'+d+'M14 28h23c5 0 2-5 2-8a10 10 0 0 1 20 0c0 3-3 8 2 8h21v22c0 5-5 2-8 2a10 10 0 0 0 0 20c3 0 8-3 8 2v18H14z"/><path class="p" d="M46 51v18M37 60h18"/>':'<path'+d+'M24 10h48a7 7 0 0 1 7 7v66a7 7 0 0 1-7 7H24zM35 10v80"/><path class="p" d="M57 41v18M48 50h18"/>')+'</svg>';}
 /* 2026-12-30 12:48 사장님: 시험 화면이 저절로 뜨지 않게. 강의를 다 들으면 이 버튼이 켜지고, 학생이 눌러야 시험지로 감 */
 function crExam(L){var l=L.level,A=lessonsOf(l),m=A.filter(function(x){return !x.done;}).length;if(!EXK[l]||!isPaid()||!A.length)return '';
-  if(m&&!S.admin)return '<button class="crxm" aria-disabled="true" data-crxm="'+m+'">'+LOCKI+lc('시험 보기','Examen')+'</button>';
+  if(m&&!S.exam_open/* 관리자 화면의 '시험 바로 열기'. 12/31 12:48 사장님: 관리자라고 늘 열려 있던 것은 뺌 */)return '<button class="crxm" aria-disabled="true" data-crxm="'+m+'">'+LOCKI+lc('시험 보기','Examen')+'</button>';
   if(!LU)luLoad();return luCert(l)?'<a class="crxm on" href="#/cert/'+l+'">'+lc('완료 종이','Mi logro')+'</a>':'<a class="crxm on" href="#/exam/'+EXK[l].kind+'">'+lc('시험 보기','Examen')+'</a>';}
 function exLeft(m){return ['한','두','세','네','다섯','여섯','일곱','여덟'][m-1]||m;}
 function crReady(L){nbList(function(){var e=document.getElementById('crhome'),x=byId(BD.id);if(e&&x&&!fsOn())e.innerHTML=crReady(x);});var g=crGot(L),dn=g.p&&g.p.no&&ptSeen(g.l.id).indexOf(g.p.no)>=0,nx=null;if(dn){var A=crParts(g.l);A.forEach(function(p,i){if(p.no===g.p.no)nx=A.slice(i+1).concat(A.slice(0,i)).filter(function(q){return ptSeen(g.l.id).indexOf(q.no)<0;})[0]||null;});}if(nx&&ptLk(g.l,nx.no))nx=null;

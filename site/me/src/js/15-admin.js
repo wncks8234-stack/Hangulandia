@@ -43,12 +43,13 @@ function adErrBox(){
   return h;
 }
 function adLog(id){adRescue(id);AD.lv=null;rpc('admin_level_info',{p_user:id}).then(function(r){AD.lv=r||{};if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.lv={err:1};});AD.log=null;rpc('admin_student_log',{p_user:id}).then(function(r){AD.log=r||[];if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.log=[];});}
-var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'당근 지폐',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
+var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'당근 지폐',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',set_open:'바로 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
 function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
   if(g.action==='set_access')s+=' · '+lvName(d.level)+' '+(d.close?'닫음':(d.ends+'까지'));
   else if(g.action==='adjust_carrots'||g.action==='adjust_cafe_coins')s+=' '+(d.delta>0?'+':'')+d.delta+(d.note?' · '+d.note:'');
   else if(g.action==='state_restore')s+=' · '+(d.kind==='before'?'바뀌기 전 기록으로':d.day+' 기록으로');
   else if(g.action==='bulk_extend')s+=' · '+lvName(d.level)+' +'+d.days+'일'+(d.note?' · '+d.note:'');
+  else if(g.action==='set_open')s=(d.key==='ch'?'앱 챕터 모두 열기':'시험 바로 열기')+' '+(d.on?'켬':'끔');
   else if(d.level)s+=' · '+lvName(d.level);
   return s;}
 /* 2026-12-31 사장님: "정신 사나워" → 탭 셋(오늘 · 학생 · 도구). 매일 보는 것만 '오늘'에, 가끔 쓰는 것은 '도구'에 한 줄씩. 눌러야 펼쳐져요 */

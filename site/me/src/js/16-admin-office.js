@@ -202,13 +202,20 @@ function adMine(l,end,fresh){(DEMO?Promise.resolve(null):rpc('my_space')).then(f
     route();}).catch(function(){});}
 /* 당근 · 당근 지폐(카페 돈, 12/31 12:42 사장님): 몇 개인지 쓰고 주기 · 빼기 */
 function adGive(id,k,n,v,im){return '<form class="adk2" data-adk="'+id+'" data-k="'+k+'"><img src="'+im+'" alt=""><div class="adl-t"><b>'+n+'</b><small>'+(+v||0).toLocaleString('ko')+(k==='c'?'개':'')+'</small></div><input type="number" name="n" min="1" max="99999" inputmode="numeric" placeholder="50" aria-label="'+n+' 수"><button class="lk" type="submit" value="1">주기</button><button class="lk" type="submit" value="-1">빼기</button></form>';}
+/* 12/31 12:48 사장님: 강의 · 미션과 상관없이 앱 챕터와 시험을 여는 스위치. 산 레벨 안에서만, 공부 기록은 그대로(서버 student_open) */
+function adOp(x,k,n,s){var o=!!(x.open&&x.open[k]);return '<div class="adl"><div class="adl-t"><b>'+n+'</b><small>'+s+'</small></div><button class="adsw" role="switch" aria-checked="'+o+'" aria-label="'+n+'" data-adop="'+k+'" data-adon="'+(o?0:1)+'"></button></div>';}
+function adOpen2(uid,k,on){if(AD.sb)return;AD.sb=1;var x=(AD.list||[]).filter(function(y){return y.id===uid;})[0];
+  rpc('admin_set_open',{p_user:uid,p_key:k,p_on:on}).then(function(r){AD.sb=0;if(r&&r.ok===false){toast('저장하지 못했어요');return;}
+    if(x){x.open=x.open||{};x.open[k]=on;}if(k==='exam'&&adMe(uid))S.exam_open=on;
+    toast((k==='ch'?'앱 챕터를 ':'시험을 ')+(on?'열었어요':'원래대로 했어요'));route();adLog(uid);
+  }).catch(function(){AD.sb=0;toast(t('netErr'));});}
 function adDetail(x){
   var rows=LVS.map(function(l){return adLvRow(x,l);}).join('');
   var log=AD.log===null?'<p class="sm">불러오는 중…</p>':(AD.log.length?'<ul class="adg">'+AD.log.map(function(g){return '<li><span>'+adDate(g.at)+'</span>'+esc(adLogTxt(g))+'<small>'+esc(String(g.by||'').split('@')[0])+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 기록이 없어요.</p>');
   var bn=AD.bk&&AD.bk.list?AD.bk.list.length:0,c=(AD.lv&&AD.lv.can)||{},can=['SS','GE'].filter(function(l){return c[l];}).map(lvName).join(' · ');
   return '<h1 class="hi hand">'+esc(x.name||String(x.email||'').split('@')[0])+'</h1><p class="adme">'+esc(x.email||'')+'<br>'+[x.country?esc(x.country):'','가입 '+adDate(x.joined),'최근 '+(x.last_seen?adDate(x.last_seen):'-'),'마친 강의 '+x.lessons_done].filter(Boolean).join(' · ')+'</p>'+adApp(x)+(x.role==='admin'&&adMe(x.id)?'<p class="adp ad-me">켜고 끄면 이 계정의 학생 화면이 그대로 바뀌어요. 모두 끄면 결제 전 화면이에요.</p>':'')+'<div class="adls">'+rows+'</div>'+
     adGive(x.id,'c','당근',x.carrots,'/_me/rain/a/carrot.webp')+adGive(x.id,'b','당근 지폐',x.coins,IMG+'nw/bill.webp')+
-    '<div class="adfs">'+
+    '<div class="adls adls2">'+adOp(x,'ch','앱 챕터 모두 열기','강의와 미션을 안 해도 모든 에피소드')+adOp(x,'exam','시험 바로 열기','강의를 다 안 들어도')+'</div><div class="adfs">'+
     (x.staff?'':adF('u2','레벨 허락',AD.lv?(can?can+' 살 수 있어요':'없어요'):'',adLvBox(x)))+
     adF('u4','앱 기록 되돌리기',AD.bk?(bn?'사본 '+bn+'개':'사본 없음'):'',adRescueBox(x))+
     adF('u5','겪은 오류',AD.er?(AD.er.length?AD.er.length+'가지':'없음'):'',adErrBox())+

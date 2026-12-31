@@ -132,5 +132,5 @@ body:has(.aibg.dark) .rail .rbg path{fill:#141230}
 .adl input,.adk2 input{height:44px;border:0;border-bottom:1px solid var(--line2);background:none;font:inherit;font-size:16px;color:var(--ink);padding:0 2px;border-radius:0}.adl input{width:136px}.adk2 input{width:64px;text-align:center}
 .adsw{flex:none;width:52px;height:44px;position:relative}.adsw::before{content:'';position:absolute;left:3px;top:8px;width:46px;height:28px;border-radius:99px;background:#DDD3C6;transition:background .2s}.adsw::after{content:'';position:absolute;left:6px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .adsw[aria-checked=true]::before{background:#8DAE72}.adsw[aria-checked=true]::after{transform:translateX(18px)}
-.adl-q{display:flex;gap:18px}.adl-q .red{color:#A6473C}.ad-me{margin:12px 0 0}.adk2+.adfs{margin-top:0;border-top:0}.adk2 .lk{padding:0 4px}
+.adl-q{display:flex;gap:18px}.adl-q .red{color:#A6473C}.ad-me{margin:12px 0 0}.adk2+.adls2,.adls2+.adfs{margin-top:0;border-top:0}.adk2 .lk{padding:0 4px}
 @media (max-width:350px){.adl,.adk2{gap:8px}.adl input{width:122px;font-size:14px}.adl>img{width:26px;height:26px}}

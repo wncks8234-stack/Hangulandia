@@ -248,6 +248,8 @@
           if (v && ((+v.level || 0) > m || (+v.place || 0) > m)) { v.level = Math.min(+v.level || 0, m); v.place = Math.min(+v.place || 0, m); LS.setItem('yoolmi-level', JSON.stringify(v)); ch = true; }
         } else LS.setItem('yoolmi-app-max', '0');
       }
+      /* 12/31 사장님: 관리자 화면의 '앱 챕터 모두 열기'. 산 레벨 안의 챕터를 강의 · 미션 없이 엶(Mapa의 __openCh). 기록은 만들지 않음 */
+      var oc = r.open_ch ? '1' : '0'; if ((LS.getItem('hl-opench') || '0') !== oc) { LS.setItem('hl-opench', oc); ch = true; }
       if (startClass(r)) ch = true;
     } catch (e) {}
     return ch;

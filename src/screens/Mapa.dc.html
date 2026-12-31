@@ -410,8 +410,9 @@ ORDER.forEach((c, ci) => {
  list.forEach((x, i) => { const n = i + 1; y -= GAP; const px = XS[idx % 4]; idx++; pts.push([px, y]); allN++; (CNs[c] = CNs[c] || []).push({ x: px, y: y });
   let done = false, open = false; if (cs === 'done') { done = true; open = true; } else if (cs === 'cur') { done = this.ls('yoolmi-hw-' + c + '-w' + n) === '1'; open = n === 1 || this.ls('yoolmi-hw-' + c + '-w' + (n - 1)) === '1'; }
   if (c !== my && !done) open = false;
+  const oc = window.__openCh(c); if (oc) open = true;
   const nl0 = c === 'LH' && window.__noLH(); if (nl0) { /* 12/30: 새싹부터 시작한 학생의 씨앗 들판은 모두 열려 있고, 에피소드 3개를 해야 되살아남(하지 않은 것을 마친 것처럼 보이지 않게) */ done = [1, 2, 3].every((k) => this.tkDone(n + '-' + k)); open = true; }
-  const stLock = !nl0 && c === 'LH' && n === 1 && !done && !this.bkRead('story'); if (stLock) W.__mpStLock = true;
+  const stLock = !nl0 && !oc && c === 'LH' && n === 1 && !done && !this.bkRead('story'); if (stLock) W.__mpStLock = true;
   if (done) doneN++;
   const isCur = cs === 'cur' && open && !done && !stLock && c === my && !grad(my) && !nodes.some((q) => q.cur);
   if (isCur) curLbl = NM[c][ko ? 0 : 1] + ' · ' + (ko ? '챕터 ' : 'Capítulo ') + n;
