@@ -54,5 +54,5 @@
   window.addEventListener('pagehide', stop); document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
   /* 사장님 규칙: 한국어는 늘 녹음. 녹음이 다 들어온 빌드에서는 폰의 기계 음성을 아예 쓰지 않음 */
   if (!PEND) try { window.speechSynthesis.speak = function () {}; } catch (e) {}
-  window.hlVo = { f: f, ids: ids, words: words, say: say, typed: typed, list: go, play: play, stop: stop, pend: PEND, v: V };
+  window.hlVo = { f: f, ids: ids, words: words, say: say, typed: typed, list: go, play: play, stop: stop, quiet: QUIET /* 소리 깨울 때 쓰는 무음 */, pend: PEND, v: V };
 })();
