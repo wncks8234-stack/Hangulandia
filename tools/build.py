@@ -30,7 +30,7 @@ SCREENS = {
     'Main': ['vgrp', 'plan', 'balance', 'water', 'daydone', 'grow', 'levelup', 'nudge', 'recall', 'replant', 'keyboard', 'data-words'],
     'Mapa': ['film', 'act', 'trek-es', 'trek', 'trek-ss', 'trek-ge', 'heroes', 'shelf', 'live', 'recall'],
     'Quiz': ['vgrp', 'farm', 'keyboard', 'data-words', 'data-questions'],
-    'Carta': ['keyboard'],
+    'Carta': ['keyboard', 'nudge'],
     'Nivel': ['replant'],
 }
 # 여러 화면이 함께 읽는 자료: 파일 이름 → (전역 이름, 자료)
