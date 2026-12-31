@@ -47,11 +47,12 @@
   function go(L, end) { if (!L.length) { stop(); return false; } if (away()) return true; return L.length > 1 ? seq(L, end) : play(L[0], end); }
   function say(t, end) { return go(ids(t), end); }
   function typed(t, end) { return go(words(t, true), end); }
-  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; a.src = 'media/ss-0002.mp3?v=' + V; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
+  var QUIET = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA' + new Array(267).join('gICA') + 'gA=='; /* 0.1초 무음 */
+  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; /* 12/31 사장님: 첫 누름에 '쌍기역'이 들리던 것 → 진짜 녹음 대신 소리 없는 파일로 깨움 */ a.src = QUIET; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
   ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, { capture: true, passive: true }); });
   /* 화면을 떠나거나 앱을 가리면 바로 멈춤 */
   window.addEventListener('pagehide', stop); document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
   /* 사장님 규칙: 한국어는 늘 녹음. 녹음이 다 들어온 빌드에서는 폰의 기계 음성을 아예 쓰지 않음 */
   if (!PEND) try { window.speechSynthesis.speak = function () {}; } catch (e) {}
-  window.hlVo = { f: f, ids: ids, words: words, say: say, typed: typed, list: go, play: play, stop: stop, pend: PEND, v: V };
+  window.hlVo = { f: f, ids: ids, words: words, say: say, typed: typed, list: go, play: play, stop: stop, quiet: QUIET /* 소리 깨울 때 쓰는 무음 */, pend: PEND, v: V };
 })();
