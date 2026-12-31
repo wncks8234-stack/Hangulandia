@@ -5,7 +5,7 @@
   'use strict';
   const W = window, D = document, LS = W.localStorage, LV = ['LH', 'SS', 'GE'];
   const PIC = { LH: '_blob/ac8967e28804e2453ade18d0b4a3519c', SS: '_blob/b42436a7b7c33add3de79dc663624ea7', GE: '_blob/7994f798d76e67ac2a35f4bd1663109b' };
-  const TOP = { LH: '_blob/491e34eb8ee8eae460d2f26a3e1f6d1c', SS: '_blob/995a3c6baf0345def06ae6315c2b8095', GE: '_blob/1534a6bd7afcaa75f6cc703612f27f53' }; /* 다 자란 모습 */
+  const TOP = { LH: '_blob/370b8ec310d4bdd602dfea6c7ec75f9a', SS: '_blob/995a3c6baf0345def06ae6315c2b8095', GE: '_blob/1534a6bd7afcaa75f6cc703612f27f53' }; /* 다 자란 모습 */
   const NM = { LH: ['씨앗', 'Semilla'], SS: ['새싹', 'Brote'], GE: ['꽃잎', 'Pétalo'] }, CH = { LH: 4, SS: 8, GE: 8 };
   const AI = { /* 첫 장: 내 AI의 말투로 */
     star: [['{p} 끝까지 키웠어요!', '한 번 더 심으면\n헷갈렸던 문제부터 다시 만나요.'], ['¡{p} del todo!', 'Si la plantas otra vez, empezamos por lo que más te costó.']],
