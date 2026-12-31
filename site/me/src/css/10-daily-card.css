@@ -38,12 +38,9 @@
 .dcm:disabled{cursor:default}
 .dcmi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .dcmf{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.dcmb{display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
-.dcmb::before{content:'';position:absolute;left:0;right:0;bottom:0;height:19%;background:inherit;z-index:1}
-/* 2026-12-26 율미: 카드 뒷면 = 조각보(응원) · 문살(표현) · 단청(여행) */
-.dcmb svg{position:absolute;inset:0;width:100%;height:100%}
-.dcmb b{position:relative;z-index:2;font:700 13px 'Noto Sans KR',sans-serif}
-.dcm[data-t=A] .dcmb{background:#F4D36B}.dcm[data-t=B] .dcmb{background:#A9D69A}.dcm[data-t=D] .dcmb{background:#F2B8C6}
+/* 2026-12-31 사장님: 카드 뒷면 = 손으로 만든 재료를 스캔한 그림(img/dc/back-A · B · D). 이름은 카드 아래 */
+.dcmb{background:#EFE6D8}.dcmb img{width:100%;height:100%;object-fit:cover;display:block}
+.dcm{position:relative}.dcnm{position:absolute;left:-6px;right:-6px;top:calc(100% + 10px);font:700 15px/1.35 'Noto Sans KR',sans-serif;transition:opacity .2s}.dc3{padding-bottom:38px}.dc3.go .dcnm{opacity:0}
 .dcmfr{transform:rotateY(180deg);background:#FBF6EE}
 .dcmfr img{width:100%;height:100%;object-fit:cover;display:block}
 .dc3.go .dcm:not(.pk){opacity:.25}
