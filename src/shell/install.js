@@ -57,10 +57,13 @@
     var gBack = gls('hl-auth-from-app') === '1', gOauth = /[?&]code=/.test(location.search) || !!gls('hl-auth-pending');
     /* 2026-12-31 10:52 사장님: 설치 전에 용량 · 시간을 알리고 정말 할지 묻기. 학생 화면에서 이미 물었으면(ok=1) 다시 묻지 않음 */
     var gYes = /[?&]ok=1/.test(location.search), gAsk = false;
+    /* ob=1: 학생 화면의 처음 안내에서 옴. 설치하는 동안 그쪽에서 홈 화면 링크 이야기가 이어지므로 돌아가는 단추를 둠 */
+    var gOb = /[?&]ob=1/.test(location.search);
+    var toMe = function(){ return gOb ? '<button type="button" class="hg-pill" data-g="me">' + G.toMe + '</button>' : ''; };
     var gDeferred = null, gState = __have ? 'have' : gBack ? 'back' : 'start', gEl = null, gTimer = 0;
     var GK = {
       title: '한글란디아를 앱으로 설치해요', sub: '홈 화면에 토순이 아이콘이 생기고, 앱처럼 전체 화면으로 열려요. 무료예요.',
-      askT: '정말 앱을 설치할까요?', askA: '용량 약 120MB', askB: '와이파이로 1~4분', askS: '처음 열 때 한 번만 받아요', askY: '설치하기', askN: '나중에',
+      askT: '정말 앱을 설치할까요?', askA: '용량 약 120MB', askB: '와이파이로 1~4분', askS: '처음 열 때 한 번만 받아요', askY: '설치하기', askN: '나중에', toMe: '수업 화면으로 돌아가기',
       install: '앱 설치하기', again: '다시 설치하기', waiting: '설치 준비 중…',
       ok: '설치됐어요!', okSub: '홈 화면의 토순이 아이콘으로 열어 주세요. 로그인은 앱 안에서 구글로 해요.',
       manualT: '설치 창이 안 뜨면 이렇게 해요', ifNot: '안 열리면 이렇게 해요', and1: '오른쪽 위 ⋮ 메뉴를 눌러요', and2: '‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러요', and3: '‘설치’를 누르면 끝!',
@@ -81,7 +84,7 @@
       back: '앱에서 이어서 해요', backSub: '이 창은 닫고, 홈 화면의 토순이 아이콘을 눌러 주세요.', backNo: '아이콘이 없어요', wifi: '처음 열 때 그림과 소리 약 120MB를 받아요. 와이파이로 1~4분쯤 걸려요.'
     }, GE = {
       title: 'Instala Hangulandia como app', sub: 'Tendrás el ícono de Tosuni en tu pantalla de inicio y se abrirá a pantalla completa. Es gratis.',
-      askT: '¿Quieres instalar la app?', askA: 'Unos 120 MB', askB: '1 a 4 min con wifi', askS: 'Se descarga una sola vez, al abrirla', askY: 'Instalar', askN: 'Más tarde',
+      askT: '¿Quieres instalar la app?', askA: 'Unos 120 MB', askB: '1 a 4 min con wifi', askS: 'Se descarga una sola vez, al abrirla', askY: 'Instalar', askN: 'Más tarde', toMe: 'Volver a mi clase',
       install: 'Instalar app', again: 'Instalar otra vez', waiting: 'Preparando la instalación…',
       ok: '¡Listo, ya está instalada!', okSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio. Inicia sesión con Google dentro de la app.',
       manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a pantalla de inicio”', and3: 'Toca “Instalar”. ¡Listo!',
@@ -134,8 +137,8 @@
     function body(){
       if (gState === 'have') return '<div class="hg-ok">' + CHECK + '<b>' + G.have + '</b></div><p class="hg-sm">' + G.haveSub + '</p><button type="button" class="hg-pill hg-pill2" data-g="open">' + G.haveGo + '</button>';
       if (gState === 'back' && (gAnd || gIOS)) return '';
-      if (gState === 'ok') return '<div class="hg-ok">' + CHECK + '<b>' + G.ok + '</b></div><p class="hg-sm">' + G.okSub + '</p>';
-      if (gState === 'iosok') return '<div class="hg-ok">' + CHECK + '<b>' + G.iosOk + '</b></div><p class="hg-sm">' + G.iosOkSub + '</p>';
+      if (gState === 'ok') return '<div class="hg-ok">' + CHECK + '<b>' + G.ok + '</b></div><p class="hg-sm">' + G.okSub + '</p>' + toMe();
+      if (gState === 'iosok') return '<div class="hg-ok">' + CHECK + '<b>' + G.iosOk + '</b></div><p class="hg-sm">' + G.iosOkSub + '</p>' + toMe();
       /* 안드로이드 */
       if (gAnd) {
         if (gKakao) return '<a class="hg-pill" href="' + kakaoOut + '">' + G.toChrome + '</a><p class="hg-sm">' + G.inSub + '</p><p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' + copyBtn();
@@ -186,6 +189,7 @@
       if (k === 'copy') { e.preventDefault(); var done = function(){ var m = gEl && gEl.querySelector('[data-g="cmsg"]'); if (m) m.hidden = false; };
         try { navigator.clipboard.writeText(gURL).then(done, function(){ window.prompt(G.copy, gURL); }); } catch (x) { window.prompt(G.copy, gURL); } return; }
       if (k === 'iosdone') { e.preventDefault(); gState = 'iosok'; gls('hl-inst-hide', String(Date.now() + 30 * 86400000)); draw(); return; }
+      if (k === 'me') { e.preventDefault(); try { window.close(); } catch (x) {} setTimeout(function(){ location.href = 'https://coreanayoolmi.com/me'; }, 400); return; }
       if (k === 'no') { e.preventDefault(); gAsk = false; draw(); return; }
       if (k === 'go' && !gYes && gDeferred) { e.preventDefault(); gAsk = true; draw(); return; }
       if (k === 'go' || k === 'yes') { e.preventDefault(); if (!gDeferred) return; gYes = true; gAsk = false; var d = gDeferred; gDeferred = null;

@@ -55,9 +55,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.pick!==undefined){if(!el.dataset.pick){S.plan=Object.assign({},S.plan,{pick:null});route();return;}var pk0=el.dataset.pick;savePlan({pick:pk0},function(){HB.anim=true;route();});return;}
   if(el.dataset.act==='login'){login();}
   else if(el.dataset.act==='swacct'){clear();login(1);}
-  else if(el.dataset.act==='rdadd')rdAdd();
   else if(el.dataset.act==='rdback')rdWebOk();
-  else if(el.dataset.act==='rdapp')rdApp();
   else if(el.dataset.act==='rdlater')rdLater();
   else if(el.dataset.act==='wlnext')wlNext();
   else if(el.dataset.act==='wlskip')wlNext();

@@ -201,3 +201,6 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 @keyframes chf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes chg{from{background-size:0 100%;color:var(--mute);border-color:var(--line2)}to{background-size:100% 100%;color:#fff;border-color:#1E8549}}
 @keyframes chn{0%{transform:none;background:#EFE8DD;color:#A79A8E}35%{transform:rotate(-14deg) scale(1.1)}70%{transform:rotate(8deg) scale(1.04)}100%{transform:none;background:#1E8549;color:#fff}}
+/* 2026-12-31 온보딩 마지막: 앱을 설치하는 동안 홈페이지 링크(새 로고 + 순서) */
+.on1-lk{display:flex;align-items:center;gap:14px}.on1-lk img{width:56px;height:56px;border-radius:13px;flex:none}.on1-lk h1{margin:0;font-size:25px;line-height:1.3;word-break:keep-all}.on1-lp{margin:14px 0 6px;font-size:15px;line-height:1.5;color:var(--sub);word-break:keep-all}a.on1-s{display:block;text-align:center}
+@media (max-width:350px){.on1-lk h1{font-size:21px}.on1-lk img{width:46px;height:46px}}
