@@ -2050,6 +2050,8 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 /* 12/31 사장님: 10명 시연에서 나온 것(교재는 디지털 · 30일 · 구글 로그인 알리기) */
 .hero-cue small,.mbar small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:12px;line-height:1.35;font-weight:500;letter-spacing:0;opacity:.82}.hero-cue span,.mbar span{text-align:left;line-height:1.25}
 .pk-fg{margin:0;flex:none;width:min(540px,52%)}.pk-fg .pk-ph{display:block;width:100%}@media (max-width:860px){.pk-fg{width:100%}}.pk-fg figcaption{margin-top:8px;font:400 13px/1.5 'Noto Sans KR',sans-serif;color:#6F6055;text-align:center}
+/* 값이 긴 돈(페소)은 옆에 자리가 없으면 설명이 값 아래로 내려감 */
+.pk-i .pk-pr{display:flex;flex-wrap:wrap}.pk-i .pk-pr .pr-t{flex:0 0 100%}.pk-i .pk-pr>span:last-child{flex:1 1 168px}@media (min-width:861px){.pk-i .pk-pr>span:last-child{flex-basis:240px}}
 .pk-i .pk-pr>span u{text-decoration:none;display:block;font-size:16px;font-weight:700;color:#3F3129}
 .pk-i ul.inc li small{display:block;margin-top:1px;font-size:14px;font-weight:400;color:#6B5D52}
 .vs2{display:flex;flex-direction:column;gap:6px;align-items:center}.vs2 .vs1{font-size:clamp(29px,3.4vw,42px)}.vs1-s{margin:0;font:400 17px/1.5 'Noto Sans KR',sans-serif;color:#6B5D52;text-align:center}.vs1-s b{color:#3F3129}
