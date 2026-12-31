@@ -1,1 +1,1 @@
-기준: app-live {"version": "20261231.0739-16efc8c", "channel": "prod"} · site-live 952b8145 · 2026-12-31 저녁
+기준: app-live {"version": "20261231.1649-781de3d", "channel": "prod"} · site-live 952b8145 · 2027-01-01 아침
