@@ -60,11 +60,11 @@ with open(os.path.join(OUT, '_headers'), 'a') as _h:
              '\n/_me/rain/a/*\n  Cache-Control: public, max-age=604800\n'
              '\n/_me/pdfjs/*\n  Content-Type: text/javascript; charset=utf-8\n  Cache-Control: public, max-age=604800\n')
 
-# 탭 아이콘(파비콘) · 홈 화면 아이콘: 말풍선에서 나온 윙크 토순이 (2026-12-31 20:32 사장님, 큰 원본 brand/logo-mark.png) (Pillow 필요)
+# 탭 아이콘(파비콘) · 홈 화면 아이콘: 노란 네모에서 손 흔드는 율미 (2027-01-01 00:58 사장님, 큰 원본 brand/logo-mark.png) (Pillow 필요)
 def make_favicons(out):
     from PIL import Image
     im = Image.open(os.path.join(HERE, 'brand', 'icon-home-512.png')).convert('RGBA')
-    tb = Image.open(os.path.join(HERE, 'brand', 'icon-tab-512.png')).convert('RGBA')  # 탭은 작아서 바탕 없이 말풍선을 꽉 채운 판
+    tb = Image.open(os.path.join(HERE, 'brand', 'icon-tab-512.png')).convert('RGBA')  # 탭은 작아서 얼굴만 크게 자른 판
     def tab(n): return tb.resize((n, n), Image.LANCZOS)
     im.convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(out, 'apple-touch-icon.png'))  # 폰이 모서리를 깎으므로 네모
     tab(32).save(os.path.join(out, 'favicon-32.png'))
