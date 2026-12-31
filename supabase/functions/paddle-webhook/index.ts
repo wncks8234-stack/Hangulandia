@@ -4,6 +4,9 @@
 //   PADDLE_WEBHOOK_SECRET (실제), PADDLE_WEBHOOK_SECRET_SANDBOX (테스트)
 // - 결제 완료(transaction.completed) → pay_grant (선물이면 pay_gift), 환불·차지백 승인(adjustment.*) → pay_refund
 // - 2026-12-23: 결제 완료 때 먼저 결제표(ticket)를 확인해요(pay_ticket_check). 맞지 않으면 레벨을 열지 않고 pay_block으로 남겨요.
+// - 2026-12-31 11:36 사장님: 실제(live) 결제 · 환불 알림은 서명이 맞아도 Paddle에 직접 다시 물어보고, Paddle이 답한 내용으로만 처리해요.
+//   알림 비밀 키가 새어도 가짜 알림으로 레벨을 열거나 닫을 수 없어요. 물어볼 키 = Vault paddle_api_key(거래 · 조정 읽기, 만료 2027-12-31).
+//   Paddle이 답을 못 하면 500 → Paddle이 3일 동안 다시 보내요.
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SECRETS: [string, string | undefined][] = [
@@ -51,6 +54,27 @@ const ZERO_DEC = new Set(["JPY", "KRW", "CLP", "VND", "ISK"]);
 function money(v: unknown, cur: string) {
   const n = Number(v ?? 0);
   return ZERO_DEC.has(cur) ? n : n / 100;
+}
+// Paddle에 직접 물어보기. 없는 거래면 null, 답을 못 받으면 오류(→ 500, 다시 보냄)
+const API = "https://api.paddle.com";
+async function askPaddle(path: string) {
+  const key = JSON.parse((await rpc("ops_paddle_key", { p_env: "live" })) || "null");
+  if (!key) throw new Error("paddle_api_key 없음");
+  const r = await fetch(API + path, { headers: { Authorization: "Bearer " + key }, signal: AbortSignal.timeout(8000) });
+  if (r.status === 404 || r.status === 400) return null;
+  if (!r.ok) throw new Error("paddle " + r.status);
+  return (await r.json()).data ?? null;
+}
+async function realTxn(d: any) {
+  if (!/^txn_[a-z0-9]{8,40}$/.test(String(d.id ?? ""))) return null;
+  const t = await askPaddle("/transactions/" + d.id);
+  return t && t.id === d.id && t.status === "completed" ? { ...t, address: t.address ?? d.address } : null;
+}
+async function realAdj(d: any) {
+  if (!/^adj_[a-z0-9]{8,40}$/.test(String(d.id ?? ""))) return null;
+  const l = await askPaddle("/adjustments?id=" + d.id);
+  const a = Array.isArray(l) ? l.find((x: any) => x.id === d.id) : null;
+  return a && a.status === "approved" ? a : null;
 }
 // 저장은 필요한 것만 (이메일·주소·카드 정보는 저장하지 않아요)
 // 2026-12-24 율미 승인: 결제 관리 창에 보일 카드 종류와 끝 4자리만 짧게 만들어요 ("Visa ···4242", "PayPal").
@@ -103,8 +127,14 @@ Deno.serve(async (req) => {
   try { ev = JSON.parse(body); } catch { return new Response("bad json", { status: 400 }); }
   const type: string = ev.event_type ?? "";
   const id: string = ev.event_id ?? ev.notification_id ?? crypto.randomUUID();
-  const d = ev.data ?? {};
+  let d = ev.data ?? {};
   try {
+    const isAdj = (type === "adjustment.created" || type === "adjustment.updated") && d.status === "approved";
+    if (env === "live" && (type === "transaction.completed" || isAdj)) {
+      const real = isAdj ? await realAdj(d) : await realTxn(d);
+      if (!real) { console.error("Paddle에 없는 알림", type, String(d.id).slice(0, 40)); return new Response("not confirmed", { status: 409 }); }
+      d = real; ev = { ...ev, data: real };
+    }
     if (type === "transaction.completed") {
       const cur = d.currency_code ?? "USD";
       const price = d.items?.[0]?.price?.id ?? d.items?.[0]?.price_id ?? null;
@@ -141,7 +171,7 @@ Deno.serve(async (req) => {
       await saveCard(d);
       return new Response(out, { headers: { "Content-Type": "application/json" } });
     }
-    if ((type === "adjustment.created" || type === "adjustment.updated") && d.status === "approved" && (REVOKE.has(d.action) || LOOK.has(d.action))) {
+    if (isAdj && (REVOKE.has(d.action) || LOOK.has(d.action))) {
       const args = { p_event_id: id, p_event_type: type, p_env: env, p_txn: d.transaction_id, p_payload: slim(ev) };
       if (LOOK.has(d.action) || (d.action === "refund" && !isFull(d))) {
         await rpc("pay_flag", args);
