@@ -1,6 +1,6 @@
 function lvIcon(l,cls){return img('lv-'+l,'',cls||'lvi');}
 function bookThumb(L){return BOOK[L.id]?img('book-'+L.id,(lang==='ko'?'교재 미리보기':'Vista previa del material'),'bk'):'<span class="bk bk0">'+img('book','')+'</span>';}
-function bookPages(L){if(L&&L.level==='LH'&&S&&!isPaid())return lang==='ko'?'6쪽 맛보기':'Muestra 6 pág.';var n=BOOK[L.id];return n?(lang==='ko'?n+'쪽':n+' pág.'):'';}
+function bookPages(L){if(bkSmp(L))return lang==='ko'?'6쪽 맛보기':'Muestra 6 pág.';var n=BOOK[L.id];return n?(lang==='ko'?n+'쪽':n+' pág.'):'';}
 function cover(L,big){
   return '<span class="cv lv-'+L.level+'">'+lvIcon(L.level,'cvi')+(big?'':'<span class="cvn">'+esc(lvName(L.level))+' · '+t('lessonN',{n:L.no})+'</span>')+
    '<span class="gl hand">'+esc(GLYPH[L.id]||L.no)+'</span>'+(big?'':'<span class="cvt">'+esc(title(L))+'</span>')+'</span>';

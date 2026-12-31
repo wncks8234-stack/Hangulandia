@@ -86,18 +86,23 @@ function bookGet(path,cb){var key='https://book.local/'+path;
         if(c)c.keys().then(function(ks){var lv=path.replace(/-\d{8}\.pdf$/,'');ks.forEach(function(q){if(q.url!==key&&q.url.indexOf('https://book.local/'+lv+'-')===0)c.delete(q);});return c.put(key,new Response(b.slice(0),{headers:{'content-type':'application/pdf'}}));}).catch(function(){});
         return b;},function(e){logErr('book r2 '+path+': '+(e&&e.message||e));return bookOld(path).then(function(r){return bufProg(r,cb);});});});});});}
 function bookBuf(L,smp,el){return smp?fetch('/_me/free/LH-sample.pdf').then(function(r){return bufProg(r,pdfWait(el));}):bookGet(L.pdf,pdfWait(el));}
+/* 2026-12-31 사장님: 맛보기인지는 '무엇이든 산 학생'이 아니라 씨앗이 열려 있는지로 봄(새싹만 산 학생도 씨앗 교재는 맛보기 6쪽). 서버 web_pdf_allowed와 같은 기준 */
+function bkSmp(L){return !!(S&&L&&L.level==='LH'&&!mine().some(function(p){return p.level==='LH'||p.pack;}));}
+/* 잠긴 교재(화면을 켜 둔 사이에 이용이 끝남 등)는 오류가 아님: 기록하지 않고 여는 길을 보여 줌 */
+function bkErr(L,e,btn){if(e&&e.message==='locked'){var n=lvName(L.level);return esc(lc('이 교재는 '+n+'을 결제하면 열려요','Este material se abre con '+n))+'<br><br><a class="pill" href="#/billing">'+esc(lc(n+' 보기','Ver '+n))+'</a>';}
+  logErr('book '+L.id+': '+(e&&e.message||e));return t('netErr')+' <button class="lk" '+btn+'="'+esc(L.id)+'">'+t('retry')+'</button>';}
 function mountBook(L){
   var el=document.getElementById('bkpane');if(!el)return;var tok=++bookTok;
   if(!L.open){el.innerHTML='<p class="bkmsg">'+t('locked')+'</p>';return;}
   if(!L.pdf){el.innerHTML='<p class="bkmsg">'+t('pdfSoon')+'</p>';return;}
   /* 2026-12-24 율미 결정: 결제 전에는 씨앗 교재 맛보기 6쪽만(공개 파일 _me/free/LH-sample.pdf). 전체 교재는 서버가 결제한 학생에게만 줘요 */
-  var smp=!isPaid()&&L.level==='LH';
+  var smp=bkSmp(L);
   if(DEMO&&!smp){el.innerHTML='<p class="bkmsg">'+(lang==='ko'?'미리보기에서는 교재가 열리지 않아요':'En la vista previa el material no se abre')+'</p>';return;}
   el.innerHTML='<p class="bkmsg pdfw">'+(lang==='ko'?'교재 여는 중…':'Abriendo el material…')+'</p>';Promise.all([bookBuf(L,smp,el),pdfjs()])
    .then(function(a){if(tok!==bookTok)return;return a[1].getDocument({data:new Uint8Array(a[0])}).promise.then(function(doc){
      if(tok!==bookTok)return;BookView(el,pdfSrc(doc));
      if(smp){var ko=lang==='ko';el.insertAdjacentHTML('beforeend','<div class="bksmp">'+lvIcon('LH','')+'<div><b>'+(ko?'맛보기는 6쪽까지예요':'La muestra llega hasta la página 6')+'</b><small>'+(ko?'씨앗을 결제하면 교재 전체(43쪽)와 따라 쓰기 과제가 열려요':'Con Semilla se abre el material completo (43 páginas) y las tareas')+'</small></div><a class="pill" href="#/billing">'+(ko?'씨앗 보기':'Ver Semilla')+'</a></div>');}});})
-   .catch(function(e){if(tok!==bookTok)return;logErr('book '+L.id+': '+(e&&e.message||e));el.innerHTML='<p class="bkmsg msgerr">'+t('netErr')+' <button class="lk" data-act="bkretry" data-id="'+esc(L.id)+'">'+t('retry')+'</button></p>';});
+   .catch(function(e){if(tok!==bookTok)return;el.innerHTML='<p class="bkmsg msgerr">'+bkErr(L,e,'data-act="bkretry" data-id')+'</p>';});
 }
 /* 2026-12-21 율미 결정(카드 시안 1): 강의·교재 = 2×2 카드 → 누르면 강의실. 강의/교재를 따로 켜고 끔 */
 var RM={m:'vb'};

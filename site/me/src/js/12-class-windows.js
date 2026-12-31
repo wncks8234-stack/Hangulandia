@@ -44,7 +44,7 @@ function ntabPage(L,q){var ko=lang==='ko',vid=!!L.video,rem=L.duration?Math.max(
   var op=L.open,LV=/^(LH|SS|GE)$/.test(L.level)?L.level:'LH',all=lessonsOf(L.level),dn=all.filter(function(x){return x.done;}).length;
   var way='<ol class="zrm-y" aria-label="'+esc(lc(n+'강 중 '+dn+'강을 마쳤어요',dn+' de '+n+' clases hechas'))+'">'+all.map(function(x){var c=x.done?'on':x.id===L.id?'nw':'';if(x.id===L.id)c+=' me';return '<li class="'+c+'"'+(x.id===L.id?' aria-current="step"':'')+'>'+(x.open&&x.id!==L.id?'<a href="#/lesson/'+esc(x.id)+'" aria-label="'+esc(t('lessonN',{n:x.no})+' · '+title(x))+'">':'')+'<i>'+(x.done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18.500 8"/></svg>':x.no)+'</i>'+(x.open&&x.id!==L.id?'</a>':'')+'</li>';}).join('')+'</ol>';
   /* 12/27 22:13 사장님: 교재는 어디까지 봤는지 저장하지 않음. 진도는 강의만 */
-  var bn=!isPaid()&&L.level==='LH'?6:(BOOK[L.id]||0),soon=lc('곧 올라와요','Muy pronto');
+  var bn=bkSmp(L)?6:(BOOK[L.id]||0),soon=lc('곧 올라와요','Muy pronto');
   var vt=!vid?soon:L.done?lc('다 봤어요','Ya la viste'):q?lc(rem+'분 남음','Quedan '+rem+' min'):lmin(L)?lc(lmin(L)+'분',lmin(L)+' min'):'';
   var bt=!L.pdf?soon:bn?lc(bn+'쪽',bn+' págs.'):'';
   var tile=function(k,nm,sm,act,pc,off){return '<button class="ntt'+(off?' off':'')+'" '+act+' aria-expanded="false"><span class="nti">'+img('dk-'+k,'','')+'</span>'+esc(nm)+'<small>'+esc(sm)+'</small>'+(pc>0?'<i class="zrm-g"><u style="width:'+pc+'%"></u></i>':'')+'</button>';};
