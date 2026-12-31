@@ -2124,7 +2124,7 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .n6-w3 ul{list-style:none;margin:clamp(26px,3.4vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}.n6-w3 li{display:flex;flex-direction:column;align-items:center}.n6-w3 li img{height:190px;width:auto;margin-bottom:18px}.n6-w3 li b{font-size:20px;line-height:1.4}.n6-w3 li span{margin-top:6px;font-size:19px;line-height:1.6;color:#6B5D52;text-wrap:balance}
 /* 움직임: 보일 때 한 번. data-m은 동작 줄이기가 아닐 때만 붙음 */
 @keyframes n6Up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes n6Pop{from{opacity:0;scale:.3}60%{opacity:1;scale:1.07}to{opacity:1;scale:1}}@keyframes n6Line{from{transform:scaleX(0)}to{transform:none}}@keyframes n6Way{0%,100%{rotate:-2deg}50%{rotate:2deg}}
-.n6-pro[data-m=w] .c,.n6-pro[data-m=w] .n6-30 i,.n6-pro[data-m=w] .n6-30 img:last-child,.n6-au[data-m=w] .m,.n6-pg[data-m=w] li,.n6-gr[data-m=w] li,.n6-w2 [data-m=w] li{opacity:0}
+.n6-pro[data-m=w] .c,.n6-pro[data-m=w] .n6-30 i,.n6-pro[data-m=w] .n6-30 img:last-child,.n6-au[data-m=w] .m,.n6-pg[data-m=w] li,.n6-gr[data-m=w] li,.n6-w2 [data-m=w] li{opacity:.01}
 .n6-pro[data-m=go] .c{animation:n6Pop .7s ease-out both;transform-origin:50% 100%}.n6-pro[data-m=go] .n6-30 i{animation:n6Pop .3s ease-out calc(.5s + var(--i)*.06s) both}.n6-pro[data-m=go] .n6-30 img:last-child{animation:n6Pop .6s ease-out 2.3s both}
 .n6-au[data-m=go] .m{animation:n6Up .7s ease-out .35s both}.n6-cur[data-m=go] .n6-lp li{animation:n6Up .55s ease-out calc(var(--i)*.08s) both}.n6-pg[data-m=go] li{animation:n6Pop .5s ease-out calc(var(--i)*.12s) both}
 .n6-gr[data-m=go] li{animation:n6Pop .7s ease-out calc(.2s + var(--i)*.5s) both;transform-origin:50% 90%}.n6-gr[data-m=go] li img{animation:n6Way 4.5s ease-in-out calc(3s + var(--i)*.3s) infinite}
@@ -2151,4 +2151,5 @@ html body .pg:not(#x#y#z#w),html body .pg *:not(#x#y#z#w){font-family:'Yoolmi Ha
 #h-faq summary{font-size:20px!important}#h-faq .fq-a p{font-size:19px!important;line-height:1.6!important}#h-book .gs5 li,#h-book .gs5-t,#h-book .gs5-h{font-size:19px!important}
 @media (max-width:640px){.n6-fn{grid-template-columns:1fr 1fr;gap:24px 0}.n6-fn li{padding:2px 8px}.n6-fn li:nth-child(odd){border-left:0}.n6-fn b{font-size:22px}}
 /*@es*/@media (max-width:640px){.n6-lp ol{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}}@media (max-width:1100px){.n6-pg span{font-size:15px;hyphens:auto}}
+:is(#h-open,#h-class,#h-levels,#h-porq)>.pk-hd{margin-top:0!important;margin-bottom:clamp(6px,1.4vw,18px)!important}/* 제목 간격을 재는 옛 코드(ko.js의 eq)가 움직이는 그림 때문에 겹치게 하지 않도록 고정 */
 /* ===== :n6 ===== */
