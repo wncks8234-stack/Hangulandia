@@ -47,6 +47,7 @@ def build(out):
     shutil.copytree(os.path.join(HERE, 'rain'), os.path.join(out, '_me', 'rain'), dirs_exist_ok=True)  # 2026-12-26 율미: 단어 비(내 식물 지키기). 원본 src/rain
     shutil.copy(os.path.join(HERE, 'pdfjs-LICENSE.txt'), os.path.join(out, '_me', 'pdfjs-LICENSE.txt'))
     shutil.copy(os.path.join(HERE, 'me.webmanifest'), os.path.join(out, '_me', 'me.webmanifest'))  # 2026-12-25 홈 화면 바로가기(학생 공간)
+    shutil.copy(os.path.join(HERE, 'voc-mid.json'), os.path.join(out, '_me', 'voc-mid.json'))  # 중급 단어(꽃잎, tools/vocmid)
     shutil.copy(os.path.join(HERE, 'voc.json'), os.path.join(out, '_me', 'voc.json'))  # 단어장 만들기: 앱 단어 탐험 단어(src/data/quiz/words.json)
     return name
 if __name__ == '__main__':
