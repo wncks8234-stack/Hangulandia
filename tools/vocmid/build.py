@@ -42,6 +42,9 @@ def es(x):
     return r
 # 12/31 14:10 사장님 '단어 다시 한번 검토': 6,141개를 모두 읽고 고친 뜻(fix.tsv)과 뺀 말(drop.txt)
 FIX=dict(l.rstrip('\n').split('\t') for l in open('fix.tsv',encoding='utf-8') if '\t' in l)
+# 사전 분류가 어색한 말은 묶음을 직접 정함(말 → 묶음 이름)
+MOVE={'문장':'말하기','공주':'나라 일','국기':'나라 일','교장':'학교','담임':'학교','냉탕':'여가','박스':'생활 용품','세차':'길에서','세일':'사고팔기','녹':'집의 구석구석','뒷주머니':'옷','개인택시':'탈것','굽':'신발과 장신구','농어':'동물','과수원':'식물','매점':'학교','원장':'직업','도배':'집안일','수도':'집의 구석구석','꿈속':'날마다 하는 일','흠':'소리','저울':'그릇과 도구'}
+NAME={k:(i,j) for i,(a,b,s) in enumerate(T) for j,(k,e,cs) in enumerate(s)}
 DROP=set(open('drop.txt',encoding='utf-8').read().split())
 plain=lambda t:re.sub(r'[^a-z]','',t.lower())
 B={};why=collections.Counter()
@@ -68,7 +71,7 @@ for x in M:
         o=B[w]
         if w not in FIX and len(o['e'])+len(e)<=34 and e.lower() not in o['e'].lower():o['e']+='; '+e
         continue
-    B[w]={'w':w,'e':e,'r':r0,'c':MAP[c],'k':c}
+    B[w]={'w':w,'e':e,'r':r0,'c':NAME[MOVE[w]] if w in MOVE else MAP[c],'k':c}
 G=collections.defaultdict(list)
 for o in B.values():G[o['c']].append(o)
 out=[];N=0;SZ=48
