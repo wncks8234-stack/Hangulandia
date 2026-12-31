@@ -351,7 +351,7 @@
     var st = get(), KO = ko(), early = st === 'seed' || st === 'home';
     var isW = /Quiz\.dc\.html#words/.test(href), isV = !isW && /Quiz\.dc\.html(\?|$|#(?!words))/.test(href), isC = /Cafe\.dc\.html/.test(href) && !/lab=1/.test(href);
     if (early && (isW || isV || isC)) return KO ? '첫 이야기부터 보고 가요' : 'Primero, tu primera historia';
-    if (isC && !cafeOpen()) return !labOpen() ? (KO ? '카페는 강의 1-3을 본 뒤에 열 수 있어요' : 'Podrás abrir el café después de la clase 1-3') : labMet() ? (KO ? '연구소에서 첫 주스를 만들면 카페가 열려요' : 'Haz tu primer jugo en el laboratorio y se abre el café') : (KO ? '마을에 먼저 들러 봐요. 카페를 열 준비가 됐어요' : 'Pasa primero por el pueblo: ya casi abres tu café');
+    if (isC && !cafeOpen()) return !labOpen() ? (KO ? '강의나 에피소드 1-3을 본 뒤에 열 수 있어요' : 'El café se abre después de la clase o el episodio 1-3') : labMet() ? (KO ? '연구소에서 첫 주스를 만들면 카페가 열려요' : 'Haz tu primer jugo en el laboratorio y se abre el café') : (KO ? '마을에 먼저 들러 봐요. 카페를 열 준비가 됐어요' : 'Pasa primero por el pueblo: ya casi abres tu café');
     return '';
   }
   D.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; var m = gate(a.getAttribute('href') || ''); if (!m) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(m); } catch (x) {} }, true);
