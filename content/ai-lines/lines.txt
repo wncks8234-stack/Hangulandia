@@ -10,7 +10,7 @@ bubble | 둥실~ 오늘은 {과목} 차례! / 딱 조금만 하고 놀자 | ¡Yu
 bubble | {과목} 친구가 기다려! / 오늘 먼저 놀아 주자 | ¡Te espera {materia}! / Juguemos primero con eso
 bubble | {과목} 방울이 떠 있어 / 오늘 하나 터뜨려 볼래? | Flota una burbuja {de_materia} / ¿La reventamos hoy?
 firefly | {과목은} 지금 {p}%까지 왔어요 / 오늘은 {과목}부터 해 봐요 | Ya llevas el {p}% {de_materia} / Hoy empecemos por {materia}
-firefly | {과목은} 천천히 채워도 괜찮아요 / 오늘은 {과목} 하나만 해요 | No hay prisa con {materia} / Hoy haz solo un poco {de_materia}
+firefly | {과목은} 조금씩 채우면 돼요 / 오늘은 {과목} 하나만 해요 | Vayamos llenando {materia} / Hoy haz solo un poco {de_materia}
 firefly | 오늘은 {과목} 별부터 / 조금씩 천천히 해요 | Hoy, primero {materia} / Poquito a poco
 firefly | 다른 건 고르게 잘 가고 있어요 / 오늘은 {과목}에 5분만 써요 | Lo demás va muy parejo / Hoy dale 5 minutos {a_materia}
 ink | 어제까지 {과목은} {p}%이오 / 오늘은 {과목}부터 하시오 | Hasta ayer llevaba el {p}% {de_materia} / Hoy empiece por {materia}
@@ -42,11 +42,11 @@ star | 생각보다 빨리 자라고 있어요 / 오늘은 복습 하나면 충�
 star | 여유가 생겼어요 / 좋아하는 것부터 골라 해요 | Tienes un respiro / Elige lo que más te guste
 bubble | 우와, 목표보다 빨라! / 오늘은 가볍게 놀자 | ¡Vas más rápido que tu meta! / Hoy algo ligerito
 bubble | 와, 벌써 여기까지! / 복습 하나만 톡 하자 | ¡Guau, ya llegaste aquí! / Solo un repasito
-bubble | 저금해 둔 방울이 많아! / 오늘은 노는 날로 할까? | ¡Tienes burbujas ahorradas! / ¿Hoy es día de juego?
+bubble | 저금해 둔 방울이 많아! / 오늘은 복습 놀이 어때? | ¡Tienes burbujas ahorradas! / ¿Jugamos a repasar hoy?
 firefly | 별이 길보다 먼저 떴어요 / 오늘은 복습만 해도 돼요 | Tus estrellas van adelantadas / Hoy basta con repasar
 firefly | 조금 앞서 걷고 있어요 / 지난 강을 한 번 더 봐요 | Vas un poquito adelante / Repasemos la clase anterior
 firefly | 미리 해 둔 덕분에 여유가 있어요 / 오늘은 가볍게 복습해요 | Gracias a lo que adelantaste, hay calma / Hoy, un repaso ligero
-ink | 계획보다 앞서 있소 / 오늘은 쉬어 가도 좋소 | Va por delante del plan / Hoy puede descansar un poco
+ink | 계획보다 앞서 있소 / 오늘은 복습만 해도 좋소 | Va por delante del plan / Hoy basta con repasar
 ink | 걸음이 빠르구려 / 익힌 것 하나만 되짚어 보시오 | Avanza rápido / Repase solo una cosa
 ink | 곳간이 넉넉하구려 / 오늘은 익힌 글을 즐기시오 | Tiene el granero lleno / Hoy disfrute lo aprendido
 
@@ -379,13 +379,13 @@ ink | 늦게 익은 열매가 달다 하였소 / 새 목표를 적어 보시오 
 
 ## behind
 star | 남은 날에 맞춰 다시 나눠 볼까요? / 하루에 할 양을 살펴봐요 | ¿Repartimos lo que falta en tus días? / Mira cuánto haces al día
-star | 천천히 가도 끝까지 가면 돼요 / 하루에 할 양을 편하게 맞춰요 | Despacio también se llega / Ajusta lo de cada día a tu gusto
+star | 조금씩 나누면 가벼워져요 / 하루에 할 양을 맞춰 봐요 | Repartido se hace más ligero / Ajusta lo de cada día
 bubble | 남은 방울을 다시 나눠 볼까? / 하루에 몇 개씩 할지 보자 | ¿Repartimos las burbujas que faltan? / Veamos cuántas al día
 bubble | 계획도 말랑말랑해도 돼 / 네 속도에 톡 맞추자 | ¡Los planes también son flexibles! / Ajustémoslo a tu ritmo
 firefly | 남은 길을 다시 나눠 봐요 / 하루에 할 양을 살펴봐요 | Repartamos el camino que queda / Mira cuánto haces al día
 firefly | 내 속도에 맞추면 돼요 / 하루 양을 편하게 맞춰요 | Puedes ir a tu propio ritmo / Ajusta la cantidad diaria a tu gusto
 ink | 계획을 고치는 것도 지혜요 / 하루 분량을 살피시오 | Corregir el plan también es sabiduría / Revise la cantidad diaria
-ink | 걸음에 길을 맞추시오 / 무리할 것 없소 | Ajuste el camino a su paso / No hace falta forzarse
+ink | 남은 길을 고루 나누시오 / 하루 몫이 가벼워지오 | Reparta lo que falta / Cada día pesará menos
 
 ## endsoon
 star | 이용 기간이 {남은날} 남았어요 / 중요한 것부터 같이 봐요 | Te {quedan} de acceso / Veamos primero lo importante
@@ -393,18 +393,18 @@ star | 남은 시간도 알차게 써요 / 오늘은 이것 하나 먼저예요 
 bubble | 아직 {남은날} 남았어! / 제일 재밌는 것부터 하자! | ¡Todavía {quedan}! / ¡Primero lo más divertido!
 bubble | 마지막까지 같이 가자! / 제일 중요한 것부터 하나 | ¡Vamos juntos hasta el final! / Primero, lo más importante
 firefly | 이용 기간이 {남은날} 남았어요 / 꼭 보고 싶은 강부터 봐요 | Te {quedan} de acceso / Empieza por la clase que más quieras ver
-firefly | 아직 시간이 남았어요 / 하루에 하나씩 봐요 | Aún queda tiempo / Ve una cosa al día
+firefly | 남은 날도 곁에 있을게요 / 하루에 하나씩 봐요 | Sigo contigo estos días / Ve una cosa al día
 ink | 기한이 {남은날} 남았소 / 중한 것부터 보시오 | Le {quedan} de acceso / Empiece por lo esencial
 ink | 마무리에 정성을 들일 때요 / 하루 한 가지면 되오 | Es momento de cerrar con esmero / Basta una cosa al día
 
 ## enough
-star | 이용 기간이 넉넉해요 / 지금 속도면 충분히 마쳐요 | Tienes acceso de sobra / A este ritmo terminas bien
-star | 서두르지 않아도 돼요 / 이용 기간은 {남은날} 남았어요 | No hay prisa / Te {quedan} de acceso
-bubble | 이용 기간 부자네! / 천천히 놀아도 다 해 | ¡Te queda mucho tiempo! / Con calma, sí terminas
-bubble | 아직 {남은날}이나 있어! / 느긋하게 둥실둥실 | ¡Todavía {quedan}! / Con calma, flotando
-firefly | 이용 기간은 아직 넉넉해요 / 천천히 고르게 가요 | Aún te queda bastante acceso / Despacio y parejo
-firefly | 이용 기간이 {남은날} 남았어요 / 지금 속도로 해도 충분해요 | Te {quedan} de acceso / A este ritmo te alcanza
-ink | 기한이 넉넉하오 / 이 걸음이면 무난히 닿소 | El plazo es amplio / A este paso llegará sin apuro
+star | 복습할 날도 남아 있어요 / 이대로면 기간 안에 다 봐요 | Te quedan días para repasar / Así alcanzas a ver todo a tiempo
+star | 이용 기간이 {남은날} 남았어요 / 하루에 하나씩이면 돼요 | Te {quedan} de acceso / Con una cosa al día alcanza
+bubble | 아직 날이 있어! / 이대로면 복습하며 놀 날도 남아! | ¡Aún hay tiempo! / ¡Quedarán días para repasar jugando!
+bubble | 아직 {남은날} 남았어! / 하루에 하나씩 둥실둥실 | ¡Todavía {quedan}! / Una cosita al día, flotando
+firefly | 다시 볼 날도 남아 있어요 / 하루에 하나씩 이어 가요 | Quedan días para repasar / Sigamos, una cosa al día
+firefly | 이용 기간이 {남은날} 남았어요 / 오늘 할 것 하나만 켜요 | Te {quedan} de acceso / Hoy, una sola luz a la vez
+ink | 되짚을 날도 남아 있소 / 이대로면 기한 안에 닿겠소 | Le quedan días para repasar / Así llegará dentro del plazo
 ink | 이용 기한은 {남은날} 남았소 / 하루 한 획씩 쌓으시오 | Le {quedan} de acceso / Sume un trazo cada día
 
 ## half

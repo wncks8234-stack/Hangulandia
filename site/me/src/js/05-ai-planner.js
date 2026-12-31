@@ -16,10 +16,11 @@ function aiCss(a){return 'background:'+a.c1+';border-color:'+a.c2+';color:'+a.in
 /* 2026-12-27 율미: '몇 주 만에 끝내기'를 없앰. 목표 날짜 = 이용 기간(씨앗 30일 · 새싹 · 꽃잎 60일)과 배우는 방법으로 정해지는 '새로 배우기를 마치는 날' */
 function plan(){return Object.assign({},S.plan||{},{goal:mGoal(),past:''});}
 /* 12/31 기간 30 · 60 · 60일에 맞춤. 앱 plan.js의 챕터 날수(6.5 · 6 · 5.7)와 같은 셈 */
-var MLEARN={LH:[26,24,20],SS:[56,52,45],GE:[56,52,45]};
+var MLEARN={LH:[26,24,14],SS:[56,52,26],GE:[56,52,26]};
 /* 실제로 산 기간(시작 ~ 끝, 한국 날짜). 전에 50일로 산 학생과 무료로 늘린 학생도 제 날수로 셈. 끝이 아주 먼 계정 · 묶음은 기본 기간 */
 function mTotal(lv){var b=lv==='LH'?30:60,p=mine().filter(function(x){return x.level===lv;})[0],n=p&&!p.pack&&p.starts_at&&p.ends_at?kstN(new Date(p.ends_at))-kstN(new Date(p.starts_at)):0;return n>=3&&n<=b*2+10?n:b;}
-function mLearn(lv,st){var T=mTotal(lv);return Math.max(1,Math.min(T-1,Math.round((MLEARN[lv]||MLEARN.SS)[st==null?mSt():st]*T/(lv==='LH'?30:60))));}
+/* '먼저'는 강의를 날마다 한 조각씩이라 산 기간과 상관없이 같은 날에 끝남. 나머지는 산 기간에 맞춰 늘림 */
+function mLearn(lv,st){var T=mTotal(lv),k=st==null?mSt():st,m=(MLEARN[lv]||MLEARN.SS)[k];return Math.max(1,Math.min(T-1,k===2?m:Math.round(m*T/(lv==='LH'?30:60))));}
 /* 남은 강의를 몇 번에 나눠 보나: 한 번에 한 조각(조각을 모르면 15분) */
 function lecLeft(lv){return lessonsOf(lv).reduce(function(a,L){if(L.done)return a;var P=ptOf(L.id),w=L.duration?Math.max(0,L.duration-(L.seconds||0))/60:L.minutes||15,q;if(P&&P.ready&&(P.parts||[]).length){q=ptSeen(L.id);return a+Math.max(1,P.parts.filter(function(x){return q.indexOf(x.no)<0;}).length);}return a+Math.ceil(w/15);},0);}
 function mSt(){return typeof TUNE!=='undefined'&&TUNE&&[0,1,2].indexOf(TUNE.st)>=0?TUNE.st:1;}
