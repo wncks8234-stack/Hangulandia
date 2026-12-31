@@ -2491,7 +2491,7 @@ const tableWait=()=>Math.max(0,nTables()-2)*4;
     if(anim===i||anim==='all'){slotEl[i].forEach(e=>{e.classList.remove('new');void e.offsetWidth;e.classList.add('new')})}}
    const m=markEl[i];m.className=t||!S.inShop?'':(i<nSlots()?'slotmark':'lockmark');m.textContent=!t&&S.inShop&&i>=nSlots()?'넓히기':'';});}
  /* 12/17 토순이 옷: 대기·따르기·쟁반 그림을 고른 옷으로 */
-const TNEW=new Set(CW.world.tosNew||[]),TFB={back1:'pour',back2:'pour',sad:'idle',tray0:'tray'};/* 12/22 새 동작(뒷모습·실망·빈 쟁반)은 그림이 있는 옷만, 없으면 비슷한 동작으로 */const tSrc=p=>{const o=S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth];if(!o)return `media/cf-t_${p}.webp`;if(TFB[p]&&!TNEW.has(o))return `media/cf-t_${TFB[p]}-${o}.webp`;return `media/cf-t_${p}-${o}.webp`};
+const TNEW=new Set(CW.world.tosNew||[]),TFB={back1:'pour',back2:'pour',sad:'idle',tray0:'tray'};/* 12/22 새 동작(뒷모습·실망·빈 쟁반)은 그림이 있는 옷만, 없으면 비슷한 동작으로 */const tSrc=p=>{const o=S.eq&&S.eq.cloth&&XP.cloth[S.eq.cloth];if(!o)return `media/cf-t_${p}.webp`;if(p==='back2')p='back1';/* 옷 입은 뒷모습은 두 단계가 같은 그림 */if(TFB[p]&&!TNEW.has(o))return `media/cf-t_${TFB[p]}-${o}.webp`;return `media/cf-t_${p}-${o}.webp`};
 const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,TCH);
  /* 12/20 방 규칙: 걷는 동안에도 매 순간 발 위치(y)로 앞뒤를 정함. 시작·끝 중 큰 값으로 두면 테이블·손님 앞에 겹쳐 보였음 */
  (function dz(){try{const H=room.clientHeight||1;room.querySelectorAll('.sp.walk,.sp.tw').forEach(e=>{if(e._zfix)return;const y=parseFloat(getComputedStyle(e).top)/H*100;if(y>0)e.style.zIndex=Math.round(y)*3+5})}catch(z){}/* 12/27: 다른 화면에 가 있어 방이 안 보이면 쉬어요(배터리). 돌아오면 0.5초 안에 다시 */if(!innerWidth||!room.getClientRects().length)setTimeout(dz,500);else requestAnimationFrame(dz)})();
