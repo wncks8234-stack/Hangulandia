@@ -123,3 +123,4 @@ body:has(.aibg.dark) .rail .rbg path{fill:#141230}
 .adw .chip{border:0;background:none;border-radius:0;padding:0 2px;margin-right:12px;min-height:44px;font-size:14px;font-weight:500;color:var(--gold)}.adw .chip.adx{color:#A6473C}
 .adw .adlv:first-of-type{border-top:0}.adw .adlva{gap:4px}.adw .adk{align-items:center}.adw .ops-fix{max-width:none;align-items:center}.adw .ops-fix .lk{border:0}.adw .ops-g{margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--sub)}
 .adw .rs-f .chip{margin:0}.adw .rs-q .lk{margin-right:4px}
+.adw .adpl{flex-wrap:wrap}
