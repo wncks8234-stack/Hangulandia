@@ -78,7 +78,7 @@ var FQQ=[
 function fqKey(){return 'yl-fq-'+(myUid()||'guest');}
 function fqGet(){try{return JSON.parse(localStorage.getItem(fqKey())||'null');}catch(e){return null;}}
 function fqPut(v){try{localStorage.setItem(fqKey(),JSON.stringify(v));}catch(e){}}
-function fqNew(){return !isPaid()&&!lastEnded()&&!fqGet();}
+function fqNew(){return !isPaid()&&!lastEnded()&&!wasPaid()&&!fqGet();}
 function fqView(){var a=myAI(),q=FQQ[FQ.i],k=lang==='ko'?0:1;
   return '<section class="ax-ask fq nx" id="fq"><div class="ax-orbw"><span class="ax-orb big"><i class="ax-ring" aria-hidden="true"></i>'+aiFace(a,'')+'</span></div>'+(FQ.i?'':'<small class="ax-tt">'+lc('반가워요! 세 가지만 물어볼게요','¡Hola! Solo tres preguntas')+'</small>')+'<h2 class="ax-q">'+esc(q[0][k])+'</h2><div class="ax-opts">'+q[1].map(function(o,i){return '<button data-fq="'+o[0]+'" style="--i:'+(i+1)+'"><b>'+esc(o[k+1])+'</b></button>';}).join('')+'</div><div class="fqd" aria-label="'+(FQ.i+1)+' / 3">'+FQQ.map(function(_,i){return '<i'+(i===FQ.i?' class="on"':'')+'></i>';}).join('')+'</div><button class="lk" data-fq="">'+lc('건너뛰기','Saltar')+'</button></section>';}
 function fqPick(b){if(FQ.busy)return;var v=b.dataset.fq,go=function(fn){var e=document.getElementById('fq');if(!e||axReduce()){fn();return;}e.classList.remove('nx');e.classList.add('bye');setTimeout(fn,230);};

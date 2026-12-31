@@ -35,7 +35,7 @@ var AIC={phone:'<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="
  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  q:'<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17h.01"/></svg>'};
 var BM={open:0,data:null,err:0,del:0,busy:0,done:'',lv:''},PAYC={ld:0,d:null};
-function money(a,c){if(a==null)return '';var n=+a,v=n%1?n.toFixed(2):String(n);c=c||'USD';return c==='USD'?'US$'+v:v+' '+c;}
+function money(a,c){if(a==null)return '';var n=+a,v=n%1?n.toFixed(2):String(n);c=c||'USD';if(n>=1000)try{v=n.toLocaleString(navigator.language||'es');}catch(e){}return c==='USD'?'US$'+v:v+' '+c;}
 function fmtDT(iso){var d=new Date(iso),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);return fmtDate(iso)+' · '+hm;}
 function fmtMD(iso){var d=new Date(iso);return lang==='ko'?(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long'});}
 function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:'',lv:''};bmDraw();
@@ -60,7 +60,7 @@ function bmCancel(p){
   var ko=lang==='ko',d=BM.data;if(!d)return '';
   var r=(d.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active'&&x.refund_until&&new Date(x.refund_until)>Date.now();}).sort(function(x,y){return new Date(y.at)-new Date(x.at);})[0];
   if(!r)return '';
-  return '<a class="bmcan" href="'+(hmIs(r)?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener"><span>'+(ko?'환불 신청':'Botón de arrepentimiento')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+' →</small></a>';
+  return '<a class="bmcan" href="'+(hmIs(r)?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener"><span>'+(ko?'환불 신청':'Pedir reembolso')+'</span><small>'+(ko?fmtMD(r.refund_until)+'까지':'Botón de arrepentimiento · hasta el '+new Date(r.refund_until).toLocaleDateString('es',{day:'numeric',month:'short'}).replace('.',''))+' →</small></a>'+(hmIs(r)?'':'<p class="sm pgen">'+PGEN()+'</p>');
 }
 function bmExtGo(l){var ko=lang==='ko';BM.busy=1;bmDraw();if(!BM.open)route();
   rpc('extend_my_access',{p_level:l}).then(function(r){BM.busy=0;if(!BM.open&&(!r||!r.ok))route();
@@ -97,8 +97,8 @@ function bmRows(lv){
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+(ko?days+'일':days+' días')+(p.ext_days?' <span class="bmx3">'+(ko?'+ 무료 '+p.ext_days+'일':'+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?(ko?'선물 · ':'Regalo · ')+name:gt?(ko?'선물 받음 · ':'Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');
-    var rf=p.status==='refunded',st=rf?(ko?'환불됨':'Reembolsado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
-    return '<li class="'+(rf?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small></div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
+    var rf=p.status==='refunded',cx=p.status==='canceled',st=rf?(ko?'환불됨':'Reembolsado'):cx?(ko?'끝남':'Cerrado'):gv&&p.status==='waiting'?(ko?'받기 전':'Sin abrir'):'';
+    return '<li class="'+(rf||cx?'off':'')+'"><span class="bmic'+(gv||gt?' g':'')+'">'+(gv||gt?CI.gift:CI.pay)+'</span><div class="bmt"><b>'+ttl+'</b><small>'+sub+'</small></div><div class="bma"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em class="bms'+(rf?' rf':' wt')+'">'+st+'</em>':'')+'</div></li>';}).join('')+'</ul>';
 }
 function bmHelp(){var ko=lang==='ko';return '<div class="bmhelp"><a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+(ko?'영수증 다시 받기':'Recibo')+' (paddle.net) →</a><small>'+(ko?'영수증은 결제할 때 온 Paddle 메일에도 있어요':'El recibo también está en el correo de Paddle')+'</small></div>';}
 function bmNext(){

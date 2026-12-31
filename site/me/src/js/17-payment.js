@@ -7,15 +7,15 @@ function payCfg(){
 }
 function payJs(){
   if(window.Paddle)return Promise.resolve(window.Paddle);
-  return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=function(){ok(window.Paddle);};s.onerror=no;document.head.appendChild(s);});
+  return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=function(){window.Paddle?ok(window.Paddle):no();};s.onerror=no;document.head.appendChild(s);});
 }
 function payInit(P,c){
   if(PAY.init)return;if(c.env==='sandbox')P.Environment.set('sandbox');
   P.Initialize({token:c.token,eventCallback:function(ev){
     if(!ev)return;
     if(ev.name==='checkout.completed'){if(PAY.lv==='gift')giftWatch();else payWatch(PAY.lv);}
-    if(ev.name==='checkout.payment.failed'){buyMsg(PAY.lv,esc(t('payHelp'))+(PAY.lv!=='gift'&&hmOn(PAY.lv)?' <button class="lk" data-hm="oxxo" data-l="'+PAY.lv+'">'+lc('OXXO나 계좌이체로 내기','Pagar en OXXO o por transferencia')+' →</button>':'')+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
-    if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll)m.hidden=true;}
+    if(ev.name==='checkout.payment.failed'){PAY.fail=1;buyMsg(PAY.lv,'<b>'+lc('결제가 되지 않았어요.','El pago no se completó.')+'</b> '+esc(t('payHelp'))+(PAY.lv!=='gift'&&hmOn(PAY.lv)?' <button class="lk" data-hm="oxxo" data-l="'+PAY.lv+'">'+lc('OXXO나 계좌이체로 내기','Pagar en OXXO o por transferencia')+' →</button>':'')+' <a class="lk" href="#/help">'+t('help')+' →</a>');}
+    if(ev.name==='checkout.closed'){PAY.busy=false;var m=document.getElementById('buy-'+PAY.lv);if(m&&!PAY.poll){if(PAY.fail)m.scrollIntoView({block:'center',behavior:'smooth'});/* 카드가 거절된 뒤 창을 닫으면 안내를 남겨 둠(12/31) */else m.hidden=true;}}
   }});PAY.init=true;
 }
 /* 학생 나라 가격: 위치는 Paddle.js가 IP로 알아봐요. 세금이 들어간 최종 금액(total)을 보여 줘요. */
@@ -29,7 +29,7 @@ function payLocal(){
     }).then(function(r){
       var li=r&&r.data&&r.data.details&&r.data.details.lineItems||[];
       ids.forEach(function(l){var x=li.filter(function(i){return i.price&&i.price.id===p[l].id;})[0];
-        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&r.data.currencyCode!=='USD'?' '+r.data.currencyCode:'');});
+        var f=x&&x.formattedTotals&&x.formattedTotals.total;if(f)LOC[l]=f.replace(/[.,]00(?!\d)/,'')/* 끝의 .00은 빼서 짧게(12/31) */+(r.data.currencyCode&&!/[A-Za-z]/.test(f)&&!/^(USD|EUR|KRW)$/.test(r.data.currencyCode)?' '+r.data.currencyCode:'');});
       document.querySelectorAll('[data-amt]').forEach(function(e){e.innerHTML=priceHtml(e.dataset.amt,1);});
       document.querySelectorAll('[data-reg]').forEach(function(e){e.hidden=true;});document.querySelectorAll('[data-tax]').forEach(function(e){e.hidden=false;});
       if(LOC.ALL&&/^#\/?(billing|pick|test)/.test(location.hash)&&!PAY.busy&&document.querySelector('.lp,.li3')){var sy=scrollY;route();window.scrollTo(0,sy);}
@@ -64,32 +64,50 @@ function buy(l,ok,card){
   if(PAY.busy)return;if(LVOFF[l]){toast(lc('곧 열려요','Muy pronto'));return;}
   if(!canBuy(l)&&!mine().some(function(p){return p.level===l;})){TS={i:0,a:[],res:null,busy:false};location.hash='#/test';return;}
   if(!payOpen(l)){buyMsg(l,paySoon(l));return;}
+  if(payHeld(l)){payWatch(l);return;}
   if(!ok&&bwNeed().length){bwOpen(l);return;}
   Promise.all([payCfg(),PAY.hm?0:hmLoad()]).then(function(z){var c=z[0];
     var pr=c&&c.prices&&c.prices[l],uid=myUid();
     if(!card&&hmOn(l)){hmOpen(l,DEMO||!!(c&&c.token&&pr));return;}
     if(!c||!c.token||!pr||!uid){buyMsg(l,paySoon(l));return;}
-    PAY.busy=true;buyMsg(l,esc(t('paying')));
+    PAY.busy=true;PAY.fail=0;buyMsg(l,esc(t('paying')));
     /* 결제표: 서버가 살 수 있는지 확인하고 줘요. 결제 알림 때 다시 확인해요. */
     Promise.all([payJs(),rpc('pay_ticket_v2',{p_level:l,p_gift_to:null,p_terms:TERMSV,p_lang:lang})]).then(function(a){var P=a[0],tk=a[1]||{};
       if(!tk.ok){PAY.busy=false;S.can=S.can||{};S.can[l]=false;route();toast(t('payNo'));return;}
       payInit(P,c);PAY.lv=l;
       P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
         customData:{user_id:uid,level:l,ticket:tk.ticket},
-        settings:{displayMode:'overlay',theme:'light',locale:lang==='ko'?'ko':'es',allowLogout:false}});
-    }).catch(function(){PAY.busy=false;buyMsg(l,esc(t('payErr'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');});
+        settings:{displayMode:'overlay',theme:'light',locale:lang==='ko'?'ko':'es',allowLogout:false,showAddDiscounts:false}});
+    }).catch(function(){PAY.busy=false;buyMsg(l,(window.Paddle?esc(t('payErr')):'<b>'+lc('결제 창이 막혔어요.','Algo bloqueó la ventana de pago.')+'</b> '+lc('광고 차단기를 끄고 새로고침하거나 다른 브라우저로 열어 보세요. 세금까지 더한 값은 결제 창에 나와요.','Desactiva tu bloqueador de anuncios y recarga la página, o prueba con otro navegador. El total con impuestos aparece en la ventana de pago.'))+' <a class="lk" href="#/help">'+t('help')+' →</a>');});
   });
 }
+/* 2026-12-31 사장님 "네가 고쳐": 돈은 냈는데 늦게 열릴 때 두 번 결제하지 않게. 결제가 끝난 때를 이 기기에 30분 적어 두고, 열릴 때까지 '결제하기'를 잠그고 계속 확인 */
+function payHeld(l){try{var o=JSON.parse(localStorage.getItem('yl-payw')||'null');if(!o||o.l!==l||o.u!==myUid()||Date.now()-o.t>=18e5)return false;if(payEnd(S,l)!==o.h){payHold(0);return false;}/* 그사이 열렸음 */return true;}catch(e){return false;}}
+function payHold(l){try{l?localStorage.setItem('yl-payw',JSON.stringify({l:l,u:myUid(),t:Date.now(),h:payEnd(S,l)})):localStorage.removeItem('yl-payw');}catch(e){}}
+function payLockUi(l){[].forEach.call(document.querySelectorAll('[data-buy="'+l+'"]'),function(b){b.disabled=true;});}
+function payEnd(j,l){return payOwn(j,l).map(function(p){return p.ends_at;}).sort().pop()||'';}
+function payOwn(j,l){return (j.purchases||[]).filter(function(p){return p.active&&(l==='ALL'?p.pack:p.level===l);});}
 function payWatch(l){
-  var n=0;PAY.poll=1;buyMsg(l,esc(t('payWait')));
+  var n=0,my=PAY.wid=(PAY.wid||0)+1,had=payEnd(S,l),late=function(){return payHeld(l)&&PAY.t0&&Date.now()-PAY.t0>45e3;};
+  if(!payHeld(l))payHold(l);if(!PAY.t0)PAY.t0=Date.now();PAY.poll=1;payLockUi(l);buyMsg(l,esc(t(late()?'payLate':'payWait')));
   (function tick(){
-    n++;rpc('my_space').then(function(j){
-      var ac=(j.purchases||[]).filter(function(p){return p.active&&(l==='ALL'?p.pack:p.level===l);}),ok=ac.length;if(ok&&l==='ALL')l=ac[0].level;
-      if(ok){var ad=S.admin;S=j;S.admin=ad;PAY.poll=0;PAY.busy=false;try{window.Paddle.Checkout.close();}catch(e){}RD={lv:l,steps:0,done:0};location.hash='#/ready';route();return;}
-      if(n<30)setTimeout(tick,2000);else{PAY.poll=0;PAY.busy=false;buyMsg(l,esc(t('payLate')));}
-    }).catch(function(){if(n<30)setTimeout(tick,3000);});
+    if(my!==PAY.wid)return;n++;rpc('my_space').then(function(j){
+      if(my!==PAY.wid)return;var ac=payOwn(j,l),ok=ac.length&&payEnd(j,l)!==had;if(ok&&l==='ALL')l=ac[0].level;
+      if(ok){var ad=S.admin;S=j;S.admin=ad;PAY.poll=0;PAY.busy=false;PAY.t0=0;payHold(0);try{window.Paddle.Checkout.close();}catch(e){}RD={lv:l,steps:0,done:0};location.hash='#/ready';route();return;}
+      again();
+    }).catch(again);
+    function again(){if(my!==PAY.wid)return;if(!payHeld(l)){PAY.poll=0;PAY.busy=false;PAY.t0=0;return;}
+      if(late()){PAY.busy=false;payLockUi(l);var m=document.getElementById('buy-'+l);if(m&&m.dataset.w!=='late'){m.dataset.w='late';m.hidden=false;m.innerHTML=esc(t('payLate'))+' <a class="lk" href="#/help">'+t('help')+' →</a>';}}
+      setTimeout(tick,n<30?2000:10000);}
   })();
 }
+/* 2026-12-31: 다른 곳에서 환불 · 결제가 끝난 뒤 열어 둔 창으로 돌아오면(1분 넘게 떠났을 때) 이용권이 달라졌는지 보고, 달라졌을 때만 화면을 다시 그림 */
+var ACC={t:Date.now()};
+function accSig(j){return (j.purchases||[]).filter(function(p){return p.active;}).map(function(p){return p.level+p.ends_at;}).sort().join();}
+function accCheck(){if(DEMO||document.hidden||!BOOTED||!S||PAY.busy||PAY.poll||Date.now()-ACC.t<6e4)return;ACC.t=Date.now();
+  rpc('my_space').then(function(j){if(!S||PAY.poll||accSig(j)===accSig(S))return;var less=mine().length>(j.purchases||[]).filter(function(p){return p.active;}).length,ad=S.admin;S=j;S.admin=ad;PAYC.ld=0;PAYC.d=null;
+    if(less)location.hash='#/pick';route();}).catch(function(){});}
+document.addEventListener('visibilitychange',accCheck);window.addEventListener('focus',accCheck);setInterval(accCheck,6e5);
 function legal(){return '<p class="sm" style="margin-top:18px"><a class="lk" href="/privacy'+(lang==='es'?'#es':'')+'">'+t('legal')+'</a> · <a class="lk" href="/terms'+(lang==='es'?'#es':'')+'">'+t('terms')+'</a></p>';}
 /* 2026-12-25 출시 점검 P0-1: 인스타 · 틱톡 · 페북 앱 안 브라우저는 구글이 로그인을 막아요(403 disallowed_useragent). 먼저 Chrome · Safari로 열도록 안내 */
 var INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|KAKAOTALK|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|; wv\)/i.test(navigator.userAgent),IOSD=/iPhone|iPad|iPod/.test(navigator.userAgent);

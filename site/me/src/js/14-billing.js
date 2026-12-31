@@ -3,17 +3,25 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
   var a=(D.buys||[]).concat(D.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="sm">'+lc('아직 결제 내역이 없어요','Aún no hay pagos')+'</p>';
   return '<ul class="pgl">'+a.map(function(p){
-    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||50,rf=p.status==='refunded';
+    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||50,rf=p.status==='refunded',cx=p.status==='canceled';
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+lc(days+'일',days+' días')+(p.ext_days?' <span class="pgx">'+lc('+ 무료 '+p.ext_days+'일','+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?lc('선물 · ','Regalo · ')+name+(p.to?' <span class="pgto">→ '+esc(p.to)+'</span>':''):gt?lc('선물 받음 · ','Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'');
-    var st=rf?lc('환불됨','Reembolsado'):gv&&p.status==='waiting'?lc('받기 전','Sin abrir'):'';
-    var can=!rf&&!gt&&p.refund_until&&new Date(p.refund_until)>Date.now();
+    var st=rf?lc('환불됨','Reembolsado'):cx?lc('끝남','Cerrado'):gv&&p.status==='waiting'?lc('받기 전','Sin abrir'):'';
+    var can=!rf&&!cx&&!gt&&p.refund_until&&new Date(p.refund_until)>Date.now();
     var hm=hmIs(p),more='<div class="pgm">'+(gt?'<small class="sm">'+lc('선물로 받은 레벨이에요. 영수증과 환불은 선물한 사람에게 있어요.','Este nivel fue un regalo. El recibo y el reembolso los tiene quien te lo regaló.')+'</small>':hm?'<small class="sm">'+lc('영수증은 결제할 때 온 Hotmart 메일에 있어요','El recibo está en el correo de Hotmart')+'</small>':'<a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+lc('영수증 다시 받기','Volver a recibir el recibo')+' (paddle.net) →</a>')+
-      (can?'<a class="pgcan" href="'+(hm?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener">'+lc('환불 신청','Botón de arrepentimiento')+'<small>'+lc(fmtMD(p.refund_until)+'까지','Hasta el '+fmtMD(p.refund_until))+'</small></a>':
+      (can?'<a class="pgcan" href="'+(hm?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener">'+lc('환불 신청','Pedir reembolso')+'<small>'+lc(fmtMD(p.refund_until)+'까지','Botón de arrepentimiento · hasta el '+fmtMD(p.refund_until))+'</small></a>'+(hm?'':'<small class="sm pgen">'+PGEN()+'</small>'):
         (gt?'':'<small class="sm">'+(rf?lc('환불이 끝났어요','Ya se reembolsó'):lc('환불 신청 기간(14일)이 지났어요. 결제 오류나 두 번 결제는 지금도 '+(hm?'Hotmart':'paddle.net')+'에서 신청할 수 있어요.','Pasó el plazo de 14 días. Si fue un error de cobro o un pago doble, aún puedes pedirlo en '+(hm?'Hotmart':'paddle.net')+'.'))+'</small>'))+'</div>';
-    return '<li class="'+(rf?'off':'')+'"><details><summary><span class="pgt"><b>'+ttl+'</b><small>'+sub+'</small></span><span class="pga"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em>'+st+'</em>':'')+'</span><i class="pgch" aria-hidden="true"></i></summary>'+more+'</details></li>';}).join('')+'</ul>'+
+    return '<li class="'+(rf||cx?'off':'')+'"><details><summary><span class="pgt"><b>'+ttl+'</b><small>'+sub+'</small></span><span class="pga"><b>'+(gt?'—':esc(money(p.amount,p.currency)))+'</b>'+(st?'<em>'+st+'</em>':'')+'</span><i class="pgch" aria-hidden="true"></i></summary>'+more+'</details></li>';}).join('')+'</ul>'+
     '<p class="sm pgnote">'+lc('줄을 누르면 영수증 · 환불 신청이 나와요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver el recibo o pedir el reembolso. El recibo también está en el correo de Paddle.')+'</p>';}
+/* 신청 화면(paddle.net)이 영어라 누를 단추를 미리 알려 줌 (12/31) */
+function PGEN(){return lc('영어 화면이 열려요. ‘Look up my purchase’를 누르세요.','La página está en inglés: toca «Look up my purchase».');}
+/* 2026-12-31: 산 적이 있는데 지금은 닫힌 학생(환불 등). my_space는 이용 중인 것만 주므로 결제 확인 기록(ONB.ready)으로 앎 → 처음 온 학생처럼 묻지 않고, 결제 내역을 계속 보여 줌 */
+function wasPaid(){return !!(S&&!S.admin&&!isPaid()&&ONB&&ONB.ready);}
+function pgPast(){if(!wasPaid()||lastEnded())return '';pgLoad();var a=PAYC.d&&PAYC.d.buys||[],r=a.filter(function(p){return p.status==='refunded';}).sort(function(x,y){return new Date(y.at)-new Date(x.at);})[0];
+  if(PAYC.d&&!PAYC.d.err&&!a.length)return '';
+  return (r?'<p class="li3n pgrf"><b>'+esc(lc(lvName(r.level)+' 환불이 끝났어요','Reembolsamos '+lvName(r.level)))+'</b>'+lc('그래서 강의와 앱이 닫혔어요. 다시 배우고 싶으면 언제든 결제할 수 있어요.','Por eso se cerraron tus clases y la app. Puedes volver cuando quieras.')+'</p>':'');}
+function pgPastList(){return !wasPaid()||lastEnded()||(PAYC.d&&!PAYC.d.err&&!(PAYC.d.buys||[]).length)?'':'<section class="pgpast"><h2 class="hand">'+lc('결제 내역','Mis pagos')+'</h2>'+pgRows()+'</section>';}
 function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){return p.level===l;})[0];},ORD=['LH','SS','GE'],la=lvLeft('ALL');
   var top=Math.max.apply(null,m.map(function(p){return ORD.indexOf(p.level);}).concat([0]));
   return '<p class="sm pgnote">'+lc('레벨마다 결제한 날부터 따로 시작해요. 지금 레벨은 원래 끝나는 날까지 볼 수 있어요.','Cada nivel empieza el día que lo pagas. Tu nivel actual sigue abierto hasta su fecha.')+'</p><div class="pb-rows pglv">'+
@@ -29,7 +37,7 @@ function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
   if(PG.tab==='pay')h+=pgRows();
   else if(PG.tab==='lv')h+=pgLevels()+'<p class="sm pb-tl">'+(ts?t('testWas',{l:esc(lvName(ts.level))})+' <a class="lk" href="#/test" data-tr="1">'+t('testAgain')+' →</a>':lc('한글을 이미 잘 읽나요?','¿Ya lees hangul muy bien?')+' <a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>')+'</p>';
   else h+=giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','');
-  h+='</div><details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'</summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+legal();
+  h+='</div><details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'<i class="pgch" aria-hidden="true"></i></summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+legal();
   return shell('billing',h);}
 /* 2026-12-26 사장님: 결제 전 = 레벨 안내(#/billing) → 레벨 고르기(#/pick, 시안 2) · 레벨 테스트를 보면 추천 레벨과 받는 것 안내.
    테스트를 안 보면 씨앗만, 테스트에서 새싹 기준이 나오면 새싹, 꽃잎은 새싹 시험 합격으로만. 250일 패키지(ALL)는 누구나 */
@@ -72,10 +80,10 @@ function payOpen(l){var c=PAY.cfg;if(LVOFF[l]||l==='ALL'&&!PACKON)return false;r
 /* 2026-12-30 23:53 사장님: 실제 결제가 아직 안 이어졌어도 '결제하기'는 보이고, 누르면 여는 날을 알려 줌(#buy-레벨 자리) */
 function paySoon(l){return kstISO()<'2027-01-01'&&l==='LH'?esc(lc('씨앗은 1월 1일에 열려요. 그날 다시 와서 결제해 주세요.','Semilla abre el 1 de enero. Vuelve ese día para pagar.')):esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>';}
 function lvSoon(s){return '<p class="lp-n lp-soon">'+lc(lvName(s)+'은 곧 열려요','Muy pronto abrimos '+lvName(s))+'</p>';}
-function lvBuy(s){if(LVOFF[s])return lvSoon(s);return '<button class="pill lp-go" data-buy="'+s+'">'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status"'+(hmPend(s)?'>'+hmWaitT():' hidden>')+'</p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>'+(s==='ALL'?'':'<p class="lp-n lp-e">'+lc('기간은 레벨마다 결제한 날부터 따로 세요. 두 레벨을 함께 사면 기간도 같이 지나가요.','Cada nivel cuenta desde el día que lo pagas. Si compras dos juntos, sus días corren al mismo tiempo.')+'</p>')+termsLine();}
+function lvBuy(s){if(LVOFF[s])return lvSoon(s);var hd=payHeld(s);if(hd&&!PAY.poll)setTimeout(function(){if(document.getElementById('buy-'+s)&&!PAY.poll){PAY.t0=PAY.t0||1;payWatch(s);}},0);return '<button class="pill lp-go" data-buy="'+s+'"'+(hd?' disabled':'')+'>'+lc('결제하기','Pagar')+'</button><p class="buymsg" id="buy-'+s+'" role="status"'+(hmPend(s)?'>'+hmWaitT():' hidden>')+'</p><p class="lp-n lp-e">'+esc(S.email||'')+' <button class="lk" data-act="swacct">'+lc('계정 바꾸기','Cambiar cuenta')+'</button></p>'+(s==='ALL'?'':'<p class="lp-n lp-e">'+lc('기간은 레벨마다 결제한 날부터 따로 세요. 두 레벨을 함께 사면 기간도 같이 지나가요.','Cada nivel cuenta desde el día que lo pagas. Si compras dos juntos, sus días corren al mismo tiempo.')+'</p>')+termsLine();}
 function lvHead(s){var sv=s==='ALL'&&lvSave(),lf=lvLeft(s);return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+(lf?lc(lf+'일 + '+PDAY[s]+'일',lf+' + '+PDAY[s]+' días'):lc(PDAY[s]+'일 동안',PDAY[s]+' días'))+'</small></h2><div class="lp-pr">'+(sv?'<s>'+esc(sv.sum)+'</s>':'')+'<b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div></div>';}
 function lvPanel(rec){var s=BP.sel||(LVOFF[rec]?'LH':rec)||'LH',ok=canBuy(s);/* 추천 레벨이 아직 닫혀 있으면 살 수 있는 씨앗부터 보임(12/31) */
-  var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+(l===rec?'<em>'+lc('추천','Para ti')+'</em>':'')+(l==='ALL'?LV3():lvIcon(l,''))+'<span>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</span></button>';};
+  var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+(l===rec&&!LVOFF[l]?'<em>'+lc('추천','Para ti')+'</em>':'')+(l==='ALL'?LV3():lvIcon(l,''))+'<span>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</span></button>';};
   return '<section class="lp lp-'+s+(BP.mv?' mv':'')+'">'+lvShot(s)+
     '<div class="lp-t" role="tablist">'+LVS.map(tab).join('')+'</div><div class="lp-b">'+lvHead(s)+lvGets(s)+lvMore(s)+(s==='ALL'?'<p class="lp-n">'+lc('새싹과 꽃잎은 시험에 합격하면 열려요','Brote y Pétalo se abren al aprobar cada examen')+'</p>':'')+(ok||LVOFF[s]?lvBuy(s):lvLocked(s))+'</div></section>';}
 function lvLocked(l){var ge=l==='GE',td=tdone();
@@ -85,13 +93,15 @@ function lvIntro(){var row=function(l){return '<li><button data-act="bpgo" data-
   return '<h1 class="hi hand lvh1">'+lc('씨앗에서 꽃잎까지','De Semilla a Pétalo')+'</h1><div class="li-w"><ol class="li3">'+LVS.map(row).join('')+'</ol>'+
     '<div class="li-q"><h2 class="li3q hand">'+lc('한글, 읽을 수 있어요?','¿Ya lees hangul?')+'</h2><div class="li3b"><button class="pill" data-act="bpgo" data-l="LH">'+lc('처음이에요','No, empiezo de cero')+'</button><a class="pill ghost" href="#/test" data-tr="1">'+lc('읽을 수 있어요','Sí, ya leo')+'</a></div>'+
     '<p class="li3a"><a class="lk" href="#/lesson/LH-1">'+lc('첫 강의 7분 무료로 보기','Ver 7 min de la clase 1 gratis')+'</a></p></div></div>';}
-function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('결제 도움말','Ayuda con el pago')+'</summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p>'+legal()+'</details>'+
+function lvFoot(gift){return '<div class="lvft"><details class="pb-help"><summary>'+lc('결제 도움말','Ayuda con el pago')+'<i class="pgch" aria-hidden="true"></i></summary><p>'+t('refund')+'</p><p>'+t('taxNote')+'</p><p>'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p>'+legal()+'</details>'+
   (gift&&GIFTON?'<details class="pb-help"'+(GF.done||GF.to?' open':'')+'><summary>'+t('giftT')+'</summary>'+giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','')+'</details>':'')+'</div>';}
 function vPick(){if(mine().length)return vBillPaid();payLocal();var le=lastEnded();
-  return shell('billing','<h1 class="hi hand lvh1">'+lc('어디서 시작할까요?','¿Por dónde empiezas?')+'</h1>'+(le?'<p class="li3n"><b>'+esc(endedT(le))+'</b>'+endedP()+'</p>':'')+lvPanel(lvRec())+(le?'<p class="lp-n"><button class="lk" data-act="billh">'+lc('결제 내역','Mis pagos')+'</button></p>':'')+lvFoot(1));}
+  return shell('billing','<h1 class="hi hand lvh1">'+lc('어디서 시작할까요?','¿Por dónde empiezas?')+'</h1>'+(le?'<p class="li3n"><b>'+esc(endedT(le))+'</b>'+endedP()+'</p>':pgPast()||lvRecOff())+lvPanel(lvRec())+(le?'<p class="lp-n"><button class="lk" data-act="billh">'+lc('결제 내역','Mis pagos')+'</button></p>':'')+pgPastList()+lvFoot(1));}
+/* 추천 레벨이 아직 안 열렸으면 배지 대신 까닭을 한 번 말함 (12/31) */
+function lvRecOff(){var r=lvRec();return r&&LVOFF[r]?'<p class="li3n"><b>'+esc(lc('레벨 테스트 결과는 '+lvName(r)+'이에요','Tu test dice: '+lvName(r)))+'</b>'+esc(lc(lvName(r)+'은 곧 열려요. 기다리는 동안 씨앗으로 발음을 다져도 좋아요.',lvName(r)+' abre muy pronto. Mientras tanto, Semilla te sirve para afinar la pronunciación.'))+'</p>':'';}
 function vBilling(){
   if(mine().length)return vBillPaid();
   payLocal();
-  if((S.test||lastEnded())&&!/levels/.test(location.hash))return vPick();
+  if((S.test||lastEnded()||wasPaid())&&!/levels/.test(location.hash))return vPick();
   return shell('billing',lvIntro()+lvFoot(1));
 }

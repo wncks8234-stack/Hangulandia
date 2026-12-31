@@ -30,7 +30,7 @@ function giftBuy(to){if(!GIFTON)return;
       payInit(P,c);PAY.lv='gift';PAY.gift={to:to,lv:l,n:(S.gifts||[]).length};
       P.Checkout.open({items:[{priceId:pr.id,quantity:1}],customer:S.email?{email:S.email}:undefined,
         customData:{user_id:uid,level:l,gift_to:to,ticket:tk.ticket},
-        settings:{displayMode:'overlay',theme:'light',locale:lang==='ko'?'ko':'es',allowLogout:false}});
+        settings:{displayMode:'overlay',theme:'light',locale:lang==='ko'?'ko':'es',allowLogout:false,showAddDiscounts:false}});
     }).catch(function(){PAY.busy=false;buyMsg('gift',esc(t('payErr')));});
   });
 }
