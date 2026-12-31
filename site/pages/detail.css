@@ -2052,3 +2052,5 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pk-fg{margin:0;flex:none;width:min(540px,52%)}.pk-fg .pk-ph{display:block;width:100%}@media (max-width:860px){.pk-fg{width:100%}}.pk-fg figcaption{margin-top:8px;font:400 13px/1.5 'Noto Sans KR',sans-serif;color:#6F6055;text-align:center}
 .pk-i .pk-pr>span u{text-decoration:none;display:block;font-size:16px;font-weight:700;color:#3F3129}
 .pk-i ul.inc li small{display:block;margin-top:1px;font-size:14px;font-weight:400;color:#6B5D52}
+.vs2{display:flex;flex-direction:column;gap:6px;align-items:center}.vs2 .vs1{font-size:clamp(29px,3.4vw,42px)}.vs1-s{margin:0;font:400 17px/1.5 'Noto Sans KR',sans-serif;color:#6B5D52;text-align:center}.vs1-s b{color:#3F3129}
+.vs1-s b{white-space:nowrap}
