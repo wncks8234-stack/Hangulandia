@@ -109,7 +109,7 @@ function chAns(k){
    video:(m.length?['와이파이를 확인하고 새로고침해 봐요. 그래도 안 되면 크롬이나 사파리 최신 버전으로 열어 주세요.','Revisa tu wifi y recarga. Si sigue igual, abre en Chrome o Safari actualizados.']
      :['지금은 열린 레벨이 없어서 1강 첫 조각(7분)만 볼 수 있어요. 첫 조각도 안 나오면 새로고침해 보고, 그래도 안 되면 알려 주세요.','Ahora solo puedes ver la primera parte de la clase 1 (7 min), porque no tienes un nivel abierto. Si tampoco carga, recarga la página; si sigue igual, avísame.']),
    pdf:!isPaid()?['지금은 씨앗 교재 6쪽을 무료로 볼 수 있어요. ‘내 수업’에서 교재를 고르고 ‘입장하기’를 눌러요. 전체 교재와 인쇄는 레벨을 결제하면 열려요.','Gratis puedes ver 6 páginas del material de Semilla: en “Mi clase”, elige el material y entra. El material completo y la impresión se abren al pagar el nivel.']
-     :['‘내 수업’에서 교재를 고르고 ‘입장하기’를 누르면 열려요. 인쇄는 왼쪽 메뉴 ‘인쇄하기’에서 해요. 파일로 내려받을 수는 없어요.','En “Mi clase”, elige tu material y entra. Para imprimir, ve a “Imprimir” en el menú. No se descarga como archivo.'],
+     :['‘내 수업’에서 교재를 고르고 ‘입장하기’를 누르면 열려요. 인쇄는 왼쪽 메뉴 ‘인쇄하기’에서 해요. 교재는 파일로 내려받을 수 없고, 단어장은 휴대폰에서 PDF로 저장돼요.','En “Mi clase”, elige tu material y entra. Para imprimir, ve a “Imprimir” en el menú. El material no se descarga como archivo; el vocabulario sí se guarda en PDF desde el celular.'],
    notes:['저절로 저장돼서 같은 계정이면 어느 기기에서나 보여요. 이용 기간이 끝나도 3개월 동안 보관하고, 그 안에 다시 결제하면 그대로 보여요.','Se guardan solas y las ves en cualquier dispositivo con tu cuenta. Al terminar tu acceso las guardamos 3 meses; si vuelves a pagar en ese plazo, estarán ahí.'],
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],
    cert:['레벨 시험에 합격하면 학생 공간에 완료 종이가 생겨요. 그림으로 저장하거나 인쇄할 수 있어요.','Al aprobar el examen, tu hoja de logro aparece en tu espacio. Puedes guardarla como imagen o imprimirla.'],

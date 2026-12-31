@@ -62,7 +62,7 @@ window.addEventListener('afterprint',function(){document.documentElement.classLi
 
 /* 2026-12-28 17:37 사장님: 인쇄하기는 한 화면. 위에 교재 · 단어장, 아래에 샘플, 맨 아래 '바로 인쇄하기'. 창은 안 띄움.
    단어장은 한 화면에 질문 하나(2026-12-30 11:25 사장님): 주제 그림 → 종이 → 미리보기와 인쇄. 주제는 한 번에 하나. 뽑은 기록은 남기지 않음(11:32 사장님)
-   둘 다 파일로 받는 길은 없고 그 자리에서 뽑기만 함. 강의 PPT는 교재와 거의 같아서 뺌(2026-12-30 사장님) */
+   교재는 파일로 받는 길 없이 인쇄만. 단어장은 컴퓨터에서 인쇄, 휴대폰에서 PDF로 저장(12/31 14:17 사장님, 27-wordbook-pdf.js). 강의 PPT는 교재와 거의 같아서 뺌(2026-12-30 사장님) */
 var PR={ws:{},wlv:''},PN={k:'bk',id:'',off:{},th:{},n:{},busy:'',er:'',q:1,tp:0,mv:''};
 /* 주제마다 보여 줄 단어 넷(WBSET 차례). 첫 단어의 그림이 주제 그림 */
 var WBTP={LH:['비 나 코 소','아버지 어머니 아기 친구','다섯 일곱 월요일 오전','바나나 우유 포도 만두','가방 우산 피아노 방','고양이 얼굴 나무 바다'],
@@ -78,7 +78,7 @@ function mdSet(){var g=WB.md&&WB.md[PN.mg];return g&&g[2][PN.tp]||null;}
 function mdSrc(){return lc('단어와 뜻: 국립국어원 한국어기초사전','Palabras: Basic Korean Dictionary, Instituto Nacional de la Lengua Coreana')+' · CC BY-SA 2.0 KR';}
 function mdPick(mv){if(!WB.md){if(!WB.me)mdLoad();return '<p class="wdq-m">'+(WB.me?t('netErr')+' <button data-pnq="md">'+t('retry')+'</button>':'…')+'</p>';}
   var g=PN.mg==null?null:WB.md[PN.mg],R=g?g[2]:WB.md;
-  return (g?'<button class="wdq-b" data-pnmg="" aria-label="'+lc('다른 주제 고르기','Elegir otro tema')+'">'+CRB+'<span>'+esc(lc(g[0],g[1]))+'</span></button>':'')+'<h1 class="hand">'+(g?lc('어떤 묶음을 뽑을까요?','¿Qué grupo imprimimos?'):lc('어떤 단어를 뽑을까요?','¿Qué palabras imprimimos?'))+'</h1><div class="wdq-t">'+R.map(function(x,i){var n=g?x[2].length:x[2].reduce(function(a,y){return a+y[2].length;},0);
+  return (g?'<button class="wdq-b" data-pnmg="" aria-label="'+lc('다른 주제 고르기','Elegir otro tema')+'">'+CRB+'<span>'+esc(lc(g[0],g[1]))+'</span></button>':'')+'<h1 class="hand">'+(g?lc('어떤 묶음을 뽑을까요?',dkMob()?'¿Qué grupo quieres?':'¿Qué grupo imprimimos?'):lc('어떤 단어를 뽑을까요?',dkMob()?'¿Qué palabras quieres?':'¿Qué palabras imprimimos?'))+'</h1><div class="wdq-t">'+R.map(function(x,i){var n=g?x[2].length:x[2].reduce(function(a,y){return a+y[2].length;},0);
     return '<button '+(g?'data-pns':'data-pnmg')+'="'+i+'"><b>'+esc(lc(x[0],x[1]))+'</b><small>'+lc(n+'개',n+' palabras')+'</small></button>';}).join('')+'</div><p class="wdq-o"><a href="https://krdict.korean.go.kr" target="_blank" rel="noopener">'+mdSrc()+'</a></p>';}
 function prWords(){var W=[];if(!WB.d||!isPaid())return W;if(PR.wlv==='MD'){var ms=mdSet();return ms?ms[2].map(function(w){return {w:w,g:ms,c:'MD'};}):W;}['LH','SS','GE'].forEach(function(c){(WB.d[c]||[]).forEach(function(g,gi){if(PR.ws[c+':'+gi])g[5].forEach(function(w){W.push({w:w,g:g,c:c});});});});return W;}
 /* 주제 i의 단어 넷. 이름이 바뀌어 못 찾으면 그 주제의 앞 단어로 */
@@ -108,8 +108,8 @@ function pnSample(){var L=pnL();
   return '<p><span>'+lc('빼고 싶은 쪽을 누르세요','Toca las páginas que no quieras')+'</span>'+'<button data-pna>'+(P.length?lc('모두 빼기','Quitar todas'):lc('모두 넣기','Poner todas'))+'</button>'+'</p><div class="png">'+h+'</div>';}
 function pnCount(){var L=pnL();return L&&pnFile(L)?pnPick(L).length:0;}
 function pnFoot(){var n=pnCount(),soon=!pnFile(pnL());
-  return '<div class="pnf"><b>'+(n?lc(n+'장',n===1?'1 hoja':n+' hojas'):'')+'</b><button class="pill" data-pngo'+(n&&!PN.busy?'':' disabled')+'>'+(PN.busy||(soon?lc('곧 올라와요','Muy pronto'):pnLab()))+'</button></div>';}
-function pnLab(){if(PN.k!=='wd')return lc('바로 인쇄하기','Imprimir ahora');var n=wbPgN(prWords());return lc(n+'장 인쇄하기',n===1?'Imprimir 1 hoja':'Imprimir '+n+' hojas');}
+  return '<div class="pnf"><b>'+(n?lc(n+'장',n===1?'1 hoja':n+' hojas'):'')+(!soon&&dkMob()?'<small>'+lc('교재는 인쇄만 돼요','El material solo se imprime')+'</small>':'')+'</b><button class="pill" data-pngo'+(n&&!PN.busy?'':' disabled')+'>'+(PN.busy||(soon?lc('곧 올라와요','Muy pronto'):pnLab()))+'</button></div>';}
+function pnLab(){if(PN.k!=='wd')return lc('바로 인쇄하기','Imprimir ahora');var n=wbPgN(prWords());if(wpOn())return lc('PDF로 저장','Guardar en PDF')+' · '+lc(n+'장',n===1?'1 hoja':n+' hojas');return lc(n+'장 인쇄하기',n===1?'Imprimir 1 hoja':'Imprimir '+n+' hojas');}
 /* ---------- 단어장: 한 화면에 질문 하나 ---------- */
 var WDL=[['tbl','따라 쓰기','Escritura'],['card','카드','Tarjetas'],['test','시험지','Prueba']];
 /* 12/31 13:51 사장님: 그림 있이 · 없이. 고른 것은 이 기기에 기억(yl-wbni) */
@@ -122,12 +122,12 @@ function wdIn(){if(!WB.d)return '<p class="wdq-m">'+(WB.err?t('netErr')+' <butto
   var lv=prLvs();if(!lv.length)return '';if(lv.indexOf(PR.wlv)<0){PR.wlv=lv.indexOf(curLevel())>=0?curLevel():lv[0];PN.q=1;}
   var c=PR.wlv,md=c==='MD',S0=WBSET[c]||[],mv=PN.mv;PN.mv='';WB.opt.img=md||wbNi()?0:1;if(!md&&!S0[PN.tp])PN.tp=0;if(md&&!mdSet())PN.q=1;
   if(PN.q===1)return '<div class="wdq '+(mv||'')+'">'+(lv.length>1?'<div class="pnr wdq-l">'+lv.map(function(l){return pnBtn('data-pnv="'+l+'"',l===c,esc(wdLv(l)));}).join('')+'</div>':'')+(md?mdPick(mv)+'</div>':
-    '<h1 class="hand">'+lc('어떤 단어를 뽑을까요?','¿Qué palabras imprimimos?')+'</h1><div class="wdq-g n'+S0.length+'">'+S0.map(function(x,i){var F=wdFour(c,i);return '<button data-pns="'+i+'">'+(F[0]?wdImg(F[0],''):'')+'<b>'+esc(lc(x[0],x[1]))+'</b></button>';}).join('')+'</div></div>');
+    '<h1 class="hand">'+lc('어떤 단어를 뽑을까요?',dkMob()?'¿Qué palabras quieres?':'¿Qué palabras imprimimos?')+'</h1><div class="wdq-g n'+S0.length+'">'+S0.map(function(x,i){var F=wdFour(c,i);return '<button data-pns="'+i+'">'+(F[0]?wdImg(F[0],''):'')+'<b>'+esc(lc(x[0],x[1]))+'</b></button>';}).join('')+'</div></div>');
   var F=md?mdSet()[2].slice(0,4):wdFour(c,PN.tp),S1=md?mdSet():S0[PN.tp],nm=lc(S1[0],S1[1]),ly=WDL.filter(function(x){return x[0]===WB.lay;})[0]||WDL[0];
   var back='<button class="wdq-b" data-pnq="'+(PN.q-1)+'" aria-label="'+(PN.q===2?lc('단어 다시 고르기','Elegir otras palabras'):lc('종이 다시 고르기','Elegir otra hoja'))+'">'+CRB+(F[0]&&!md?wdImg(F[0],''):'')+'<span>'+esc(nm)+(PN.q===3?' · '+lc(ly[1],ly[2]):'')+'</span></button>';
   if(PN.q===2)return '<div class="wdq '+(mv||'')+'">'+back+'<h1 class="hand">'+lc('어떤 종이로 뽑을까요?','¿Qué hoja quieres?')+'</h1>'+wdPic()+'<div class="wdq-c">'+WDL.map(function(x){return '<button data-pny="'+x[0]+'">'+wdMini(x[0],F)+'<b>'+lc(x[1],x[2])+'</b></button>';}).join('')+'</div></div>';
   var box=document.createElement('div');box.innerHTML=wbPages(prWords());
-  return '<div class="wdq '+(mv||'')+'">'+back+'<div class="wdq-v"><div class="wdq-s'+(WB.ps==='lt'?' lt':'')+'" aria-hidden="true">'+(box.firstChild?box.firstChild.outerHTML:'')+'</div><div class="wdq-r"><h1 class="hand">'+lc('이대로 뽑을까요?','¿Imprimimos así?')+'</h1>'+wdPic()+pnPaper()+'<button class="pill" data-pngo'+(PN.busy?' disabled':'')+'>'+(PN.busy||pnLab())+'</button></div></div></div>';}
+  return '<div class="wdq '+(mv||'')+'">'+back+'<div class="wdq-v"><div class="wdq-s'+(WB.ps==='lt'?' lt':'')+'" aria-hidden="true">'+(box.firstChild?box.firstChild.outerHTML:'')+'</div><div class="wdq-r"><h1 class="hand">'+(dkMob()?lc('이대로 저장할까요?','¿Lo guardamos así?'):lc('이대로 뽑을까요?','¿Imprimimos así?'))+'</h1>'+wdPic()+pnPaper()+'<button class="pill" data-pngo'+(PN.busy?' disabled':'')+'>'+(PN.busy||pnLab())+'</button></div></div></div>';}
 function vPrint(){if(!isPaid())return shell('print',lockPg(lc('인쇄하기는 레벨을 시작하면 열려요','Imprimir se abre con un nivel'),[lc('교재를 원하는 쪽만','El material, solo las páginas que quieras'),lc('그림 단어장과 시험지','Vocabulario con imágenes y pruebas')]));
   if(!WB.d&&!WB.err){WB.after=pnDraw;wbLoad();}WB.opt=JSON.parse(JSON.stringify(WBDEF.opt));if(WB.lay!=='card'&&WB.lay!=='test')WB.lay='tbl';PN.q=1;PN.mv='up';setTimeout(pnLoad,0);
   return shell('print','<section class="prnt" id="pn">'+pnIn()+'</section>');}
@@ -152,7 +152,7 @@ function pnGo(){if(PN.busy||!isPaid())return;var el=document.getElementById('wbp
     if(!left)return go();var one=function(){if(--left<=0)go();};ims.forEach(function(im){if(im.complete)one();else{im.onload=one;im.onerror=one;}});setTimeout(go,8000);
   }).catch(function(e){say('');logErr('print go: '+(e&&e.message||e));toast(t('netErr'));});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pn button');if(!b||b.disabled)return;var d=b.dataset,y=window.scrollY;
-  if(d.pngo!==undefined){pnGo();return;}if(PN.busy)return;
+  if(d.pngo!==undefined){if(wpOn())wpGo();else pnGo();return;}if(PN.busy)return;
   if(d.pnp){var k=pnKey(pnL()),o=PN.off[k]=PN.off[k]||{};if(o[d.pnp])delete o[d.pnp];else o[d.pnp]=1;}
   else if(d.pna!==undefined){var L=pnL(),k2=pnKey(L);if(pnPick(L).length){PN.off[k2]={};for(var i=1;i<=PN.n[k2];i++)PN.off[k2][i]=1;}else PN.off[k2]={};}
   else if(d.pn){PN.k=d.pn;PN.q=1;PN.mv='up';}else if(d.pni)PN.id=d.pni;else if(d.pnl){PN.lv=d.pnl;PN.id='';}else if(d.pnv){PR.wlv=d.pnv;PN.tp=0;PN.mg=null;PN.mv='up';}

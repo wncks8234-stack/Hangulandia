@@ -45,6 +45,7 @@ js/24-gift.js
 js/25-help-chat.js
 js/26-level-up-exam.js
 js/27-wordbook-print.js
+js/27-wordbook-pdf.js
 js/28-notice.js
 js/29-router.js
 js/30-first-visit.js
