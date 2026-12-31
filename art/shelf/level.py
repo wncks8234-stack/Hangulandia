@@ -14,3 +14,8 @@ for lv, c in (('LH', (246, 214, 124)), ('GE', (248, 206, 204))):
     Image.fromarray(np.clip(o, 0, 255).astype('uint8'), 'RGBA').save(M + f'sh-top-{lv}.webp', quality=92, method=6)
 r = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sh-radio-src.webp')).convert('RGBA'); f, t = r.crop((0, 60, 201, 321)), r.crop((250, 0, 575, 321))
 o = Image.new('RGBA', (201 + 34 + 325, 321)); o.paste(f, (0, 60)); o.paste(t, (235, 0)); o.save(M + 'sh-radio1.webp', quality=92, method=6); print(green, o.size)
+# 2026-12-31 15:00 사장님: 지붕 아래 연꽃을 지움. 옆 판의 색을 줄마다 이어 채움
+for n in ('', '-LH', '-GE'):
+    a = np.asarray(Image.open(M + f'sh-top{n}.webp').convert('RGBA')).astype(float).copy(); L, Q = a[:, 368:392].mean(1), a[:, 612:636].mean(1)
+    for x in range(392, 612): t = (x - 392) / 220; a[236:345, x] = (L * (1 - t) + Q * t)[236:345]
+    Image.fromarray(np.clip(a, 0, 255).astype('uint8'), 'RGBA').save(M + f'sh-top{n}.webp', quality=92, method=6)
