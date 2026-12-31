@@ -3,6 +3,8 @@ do $t$
 declare u uuid; r text := ''; w text; x text;
 begin
   begin
+    -- 이 시험은 계산 방법만 봄. 날수는 시험용으로 50 · 100 · 100 · 250을 쓰고 끝나면 되돌아감(실제는 12/31부터 30 · 60 · 60 · 150)
+    execute $x$ create or replace function public.level_days(p_level text) returns integer language sql immutable set search_path to 'public' as $q$ select case p_level when 'LH' then 50 when 'SS' then 100 when 'GE' then 100 when 'ALL' then 250 end $q$ $x$;
     insert into public.pay_prices (price_id, env, level, months, usd) values ('t_LH','live','LH',1,9),('t_SS','live','SS',2,9),('t_GE','live','GE',2,9),('t_ALL','live','ALL',6,9);
     create function pg_temp.nu() returns uuid language plpgsql as $f$ declare i uuid := gen_random_uuid(); begin
       insert into auth.users (id, email) values (i, 'zz-test-'||i||'@example.com'); insert into public.profiles (id) values (i) on conflict do nothing;
