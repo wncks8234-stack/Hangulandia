@@ -40,8 +40,9 @@ def es(x):
     r=out[0]
     if len(out)>1 and len(r)+len(out[1])<=30 and not set(re.split(r'[ ,]+',out[1]))&set(re.split(r'[ ,]+',r)):r+='; '+out[1]
     return r
-# 사전의 뜻이 어색하거나 틀려 직접 고친 것
-FIX={'고등어':'caballa','후텁지근하다':'bochornoso, sofocante','구속':'detención, arresto','끼치다':'causar, ocasionar','감상회':'encuentro para ver o escuchar arte','칩':'chip; ficha','부주의':'descuido, negligencia','구분':'división, distinción','의류':'ropa, prendas','학용품':'útiles escolares','엠티':'viaje de grupo (universidad)','들어서다':'entrar; comenzar','벗어지다':'salirse, desprenderse','앞두다':'tener por delante','드라이':'secado con secador','계획도':'plano, esquema','목격담':'relato de un testigo','동창':'compañero de escuela','죽':'gachas de arroz (juk)'}
+# 12/31 14:10 사장님 '단어 다시 한번 검토': 6,141개를 모두 읽고 고친 뜻(fix.tsv)과 뺀 말(drop.txt)
+FIX=dict(l.rstrip('\n').split('\t') for l in open('fix.tsv',encoding='utf-8') if '\t' in l)
+DROP=set(open('drop.txt',encoding='utf-8').read().split())
 plain=lambda t:re.sub(r'[^a-z]','',t.lower())
 B={};why=collections.Counter()
 for x in M:
@@ -52,6 +53,7 @@ for x in M:
     m=re.match(r'(.+?)(하다|되다|시키다|받다|당하다)$',w)
     if m and m[1] in noun:why['명사+하다']+=1;continue
     if len(w)>=3 and w.endswith('적'):why['-적']+=1;continue
+    if w in DROP:why['뺀 말']+=1;continue
     if BAD.search(w) and w not in KEEP:why['안 맞음']+=1;continue
     r0=rr(w,(x['pr'] or [''])[0],x['pos'] not in('동사','형용사','부사'))
     e=FIX.get(w) or es(x)
