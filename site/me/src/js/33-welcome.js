@@ -11,7 +11,7 @@ function wlN(){var a=['open'];if(needOnboard()||WL.ai)a.push('ai');a.push('icon'
 function wlTop(k){if(!wlFirst())return '<span></span>';var a=wlN(),i=a.indexOf(k)+1;return '<span>'+i+' / '+a.length+'</span><button class="lk" data-act="wlskip">'+lc('건너뛰기','Saltar')+'</button>';}
 function wlOut(){try{localStorage.removeItem('yl-rdapp');}catch(e){}wlEnd(1);}
 function wlView(){var s=wlStep();if(!s&&wlFirst()&&mine().length)setTimeout(function(){if(!wlStep()&&wlFirst())wlEnd();},0);/* 남은 단계가 없으면(아이콘으로 연 창에서 AI가 마지막일 때) 바로 끝맺음 */if(s==='open')return wlOpen();if(s==='ai'){WL.ai=1;setTimeout(function(){if(document.getElementById('ob1')&&!document.querySelector('#ob1.ready'))obEnter();},0);
-    return '<div class="on1 wla"><div class="on1-t">'+wlTop('ai')+'</div>'+vOnboard().replace(/<p class="ob1p">[^<]*<\/p>/,'<p class="ob1p">'+lc('매일 오늘 할 공부를 정해 주고, 수업에서도 곁에 있어요. 눌러서 인사를 들어 보세요.','Cada día te dice qué estudiar y te acompaña en clase. Toca una y te saluda.')+'</p>')+'</div>';}
+    return '<div class="on1 wla"><div class="on1-t">'+wlTop('ai')+'</div>'+vOnboard().replace(/<p class="ob1p">[^<]*<\/p>/,'<p class="ob1p">'+lc('매일 오늘 할 공부를 정해 주고, 수업에서도 곁에 있어요. 눌러서 인사를 들어 보세요.','Te dice qué estudiar cada día. Toca una y te saluda.')+'</p>')+'</div>';}
   if(s==='icon')return vAppIn();return '';}
 /* 이 레벨의 조각 수(영상이 있는 강의의 조각을 다 알 때만)와 교재 쪽수 */
 function wlCount(lv){var A=lessonsOf(lv),n=0,ok=A.length>0,pg=0;A.forEach(function(L){var P=ptOf(L.id),k=P&&P.ready?(P.parts||[]).length:0;if(!k)ok=false;n+=k;pg+=L.pdf?BOOK[L.id]||0:0;});return {les:A.length,parts:ok?n:0,pg:pg};}

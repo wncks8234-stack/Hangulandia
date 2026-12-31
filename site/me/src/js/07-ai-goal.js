@@ -191,7 +191,10 @@ function railPath(W,H,cy){var k=W/2;if(cy==null)return 'M'+k+' 0A'+k+' '+k+' 0 0
   return o+'A'+R+' '+R+' 0 0 0 '+n(x1)+' '+n(y1)+end;}
 /* 가로 기둥: 세로 모양을 대각선으로 뒤집어 그려요(볼록이 아래로) */
 function railSwap(d){return d.replace(/([MAV])([^MAVZ]*)/g,function(m,c,a){var n=a.trim().split(/[ ,]+/).map(Number);if(c==='M')return 'M'+n[1]+' '+n[0];if(c==='V')return 'H'+n[0];return 'A'+n[1]+' '+n[0]+' '+n[2]+' '+n[3]+' '+(1-n[4])+' '+n[6]+' '+n[5];});}
-function railShape(){var r=document.querySelector('.rail');if(!r||!r.offsetWidth)return;var W=r.clientWidth,H=r.clientHeight,a=r.querySelector('a.on'),pa=r.querySelector('.rbg path'),sv=r.querySelector('.rbg');if(!pa)return;
+function railShape(){var r=document.querySelector('.rail');if(!r)return;
+  /* 12/31: 조각·교재 고르기처럼 메뉴가 숨은 사이에 다시 그려지면 모양이 깨진 채 나와서, 다시 보일 때 한 번 더 맞춤 */
+  if(window.ResizeObserver&&!r._ro){r._ro=new ResizeObserver(function(){railShape();});r._ro.observe(r);}
+  if(!r.offsetWidth)return;var W=r.clientWidth,H=r.clientHeight,a=r.querySelector('a.on'),pa=r.querySelector('.rbg path'),sv=r.querySelector('.rbg');if(!pa)return;
   if(W>H){railGlide(r);return;}
   RAILH=H;
   var cy=null;if(a){var ra=a.getBoundingClientRect(),rb=r.getBoundingClientRect();cy=ra.top-rb.top+ra.height/2;}sv.setAttribute('viewBox','0 0 '+W+' '+H);pa.setAttribute('d',railPath(W,H,cy));}
