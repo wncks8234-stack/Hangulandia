@@ -128,7 +128,7 @@ noZoom(document);
   function introClose(){ if (!ov) return; try { LS.removeItem('yoolmi-intro-try'); } catch(e){} var sft = ov.getAttribute('data-soft') === '1'; if (sft) { ov.style.transition = 'opacity .7s ease'; } ov.style.opacity = '0'; var o = ov, v0 = vid; ov = null; setTimeout(function(){ try { v0.pause(); if (v0.__u) URL.revokeObjectURL(v0.__u); } catch(e){} o.remove(); }, sft ? 760 : 260); var cb = onDone; onDone = null; if (cb) { try { cb(); } catch(e){} } if (ari && !ari.paused) { ariStop(); } setTimeout(function(){ if (!ov && isOn()) start(); }, 700); }
   var introWait = null;
   /* 2026-12-31 13:09 · 13:34 사장님: 장소마다 처음 갈 때 이야기 애니를 하나씩(홍보 영상의 애니 부분만, 건너뛰기 있음).
-     맵 = 앱 인트로 다시, 단어 = 빈 배낭, 마을 = 밤에만 켜지는 연구소, 카페 = 주인 없는 주스, 여행 = 첫 비행기.
+     맵 = 앱 인트로 다시, 단어 = 빈 배낭, 마을 = 당근이 주스가 되기까지, 카페 = 주인 없는 주스, 여행 = 첫 비행기.
      영상은 묶음(packs)에 넣지 않음: 갈 때가 되면 미리 받아 두었다가(캐시 hl-film) 다 보면 지움 → 폰에 남는 용량 0. 본 기록 yoolmi-film */
   var FILM = { map: 'intro4', word: 'story-word', vil: 'story-village', cafe: 'story-cafe', trip: 'story-trip' }, FC = 'hl-film', filmBusy = {};
   function filmUrl(nm){ return new URL('media/' + nm + '.mp4', location.href).href; }
