@@ -170,3 +170,16 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .tgc button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:46px;padding:10px 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tgc button+button{border-top:1px solid rgba(75,46,31,.08)}.tgc button b{font-weight:700}.tgc button small{color:#7a5c4a;font-size:.86em;text-align:right}.tgc .tgk{color:#7a5c4a;font-size:.9em}
 .tgc button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}
+
+/* 2026-12-31 사장님: 질문하기 시안 4. 무늬 없이 조용한 채팅, 아래 칸은 필요할 때만 초록 */
+.chz.chz4{background:#F4ECDF;border:0;gap:0;padding:0;border-radius:20px;overflow:clip}
+.chz4 .chz-hd{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:14px 18px;border:0}.chz4 .chz-hd>div{align-items:flex-start}.chz4 .chz-hd b{font-size:17px}.chz4 .chz-hd .chav{width:52px;height:52px}
+.chz4 .chz-b{padding:18px 18px 26px!important;min-height:330px;gap:14px}
+.chz4 .ba .bab{border:0;border-radius:4px 18px 18px 18px;max-width:100%}.chz4 .bq p{background:#E3EFD9;color:var(--ink);border-radius:18px 4px 18px 18px}
+.chl2{list-style:none;margin:10px 0 -4px;padding:0}.chl2 li{border-top:1px solid var(--line)}.chl2 button{width:100%;min-height:46px;padding:9px 0;text-align:left;font-size:15px;line-height:1.45;color:var(--gold);font-weight:500;word-break:keep-all}.chfb{margin-top:16px}
+.chw{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FDFAF4;color:var(--mute);font-size:15px;text-decoration:none}
+.chw span{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;padding:6px 18px;border:1px solid var(--line2);border-radius:23px;background:#fff;line-height:1.35}
+.chw-i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#EFE8DD;color:#A79A8E}.chw-i svg{width:21px;height:21px;color:inherit;stroke:currentColor}
+.chw.on span{background:#1E8549;border-color:#1E8549;color:#fff;font-weight:700}.chw.on .chw-i{background:#1E8549;color:#fff}
+.chz-un{max-width:760px;margin:18px auto 0}.chz-un .chz-k{margin:18px 0 0}.chz-un .chl2{margin:4px 0 0}.chz-un .chl2 button{color:var(--ink);font-weight:400}
+@media (max-width:760px){.chz4 .chz-b{padding:16px 14px 22px!important}.chz4 .chz-hd{padding:12px 14px}}

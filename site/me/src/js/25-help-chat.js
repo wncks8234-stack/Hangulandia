@@ -220,35 +220,42 @@ function chNext(k){var a=chList().filter(function(q){return q[1]===(CH.tp||0);})
 function chPick(k){
   /* 채팅 느낌: 내 질문 말풍선 → 율미 '•••' → 미리 써 둔 답. 새 대화를 쌓지 않고 한 번에 한 질문만 보여요 */
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  CH.sel=k;CH.typing=red?0:1;route();chSee();
+  CH.sel=k;CH.wa=0;CH.ok=0;CH.typing=red?0:1;route();chSee();
   if(!red)setTimeout(function(){if(CH.sel!==k)return;CH.typing=0;if(location.hash.indexOf('help')>=0){route();chSee();}},650);
 }
 function chSee(){setTimeout(function(){var q=document.querySelectorAll('.chz .bq');var a=q[q.length-1];if(!a)return;var r=a.getBoundingClientRect(),bar=document.querySelector('.rail'),off=bar&&bar.offsetWidth?bar.getBoundingClientRect().bottom+12:20;if(r.top>innerHeight*.5||r.top<off){var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:scrollY+r.top-off,behavior:red?'auto':'smooth'});}},40);}
+/* 2026-12-31 사장님(시안 4): 고르기만 하는 채팅. 아래 칸은 모양만이고, 율미가 직접 답해야 할 때만 초록 WhatsApp 버튼으로 켜져요
+   CH.wa 1 = 아직 안 됨 · 2 = 목록에 없는 질문, CH.ok = 해결됨. 오류 · 결제 막힘(chTech)은 답과 함께 바로 켜짐 */
+function chWaUrl(){var k=CH.sel;if(CH.typing)return '';if(CH.wa===2)return waLink('','');if(!k||CH.ok)return '';return chTech(k)?chReport(k):CH.wa?waLink(chQ(k),''):'';}
+function chWaBar(){
+  var ko=lang==='ko',u=chWaUrl(),ic='<i class="chw-i">'+CI.wa+'</i>';
+  return u?'<a class="chw on" href="'+u+'" target="_blank" rel="noopener"><span>'+(ko?'WhatsApp으로 율미에게 보내기':'Escribir por WhatsApp')+'</span>'+ic+'</a>'
+    :'<div class="chw" aria-hidden="true"><span>'+(ko?'질문을 골라 주세요':'Elige una pregunta')+'</span>'+ic+'</div>';
+}
 function vHelp(){
-  /* 2026-12-25 율미 결정(시안 3): 율미와 대화하는 느낌. 누르기만 해요(직접 쓰는 칸 없음). 답은 미리 써 둔 것만, 목록에 없으면 WhatsApp */
-  var ko=lang==='ko',tp=CH.tp,k=CH.sel,av='<span class="chav">'+img('yoolmi-smile','')+'</span>';
-  var yo=function(html,cls){return '<div class="ba'+(cls?' '+cls:'')+'"><div class="bab">'+html+'</div></div>';};/* 2026-12-25 율미: 캐릭터는 위에만, 말풍선마다 반복하지 않음 */
-  var me=function(t){return '<div class="bq"><p>'+esc(t)+'</p></div>';};
-  var chip=function(q){return '<button class="chz-c'+(q[0]===k?' on':'')+'" data-ch="'+q[0]+'"'+(q[0]===k?' aria-current="true"':'')+'>'+esc(q[ko?2:3])+'</button>';};
-  var hi=(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':'')+(ko?'무엇이 궁금해요? 아래에서 골라 주세요.':'¿Qué necesitas? Elige abajo.');
-  var body=yo('<p>'+hi+'</p>');
-  /* 2026-12-25 율미: 버튼을 줄여요 — 고른 것은 접고, 질문은 말풍선 안 글자 목록(처음 4개 + 더 보기) */
-  var ql=function(arr){return '<ol class="chz-ol">'+arr.map(function(q){return '<li><button data-ch="'+q[0]+'">'+esc(q[ko?2:3])+'</button></li>';}).join('')+'</ol>';};
-  if(tp==null)body+='<div class="chz-r">'+CHG[lang].map(function(g,gi){return '<button class="chz-c chz-t" data-act="chtp" data-tp="'+gi+'">'+CI[CHTI[gi]]+'<span>'+esc(g)+'</span></button>';}).join('')+'</div>';
-  else{body+='<div class="bq"><p>'+esc(CHG[lang][tp])+'</p><button class="chz-x" data-act="chtpx">'+(ko?'주제 바꾸기':'Cambiar tema')+'</button></div>';
-    if(!k){var all=chList().filter(function(q){return q[1]===tp;}),sh=CH.more?all:all.slice(0,4);
-      body+=yo('<p>'+(ko?esc(CHG[lang][tp])+'에서 많이 묻는 거예요.':'Lo que más preguntan sobre '+esc(CHG[lang][tp]).toLowerCase()+':')+'</p>'+ql(sh)+(all.length>4&&!CH.more?'<button class="chz-more" data-act="chmore">'+(ko?'더 보기 ('+(all.length-4)+')':'Ver más ('+(all.length-4)+')')+'</button>':''));}}
-  if(k){body+='<div class="bq"><p>'+esc(chQ(k))+'</p><button class="chz-x" data-act="chqx">'+(ko?'다른 질문':'Otra pregunta')+'</button></div>';
-    if(CH.typing)body+=yo('<span class="btyp" aria-label="'+(ko?'답을 쓰는 중':'Escribiendo')+'"><i></i><i></i><i></i></span>');
-    else{var sp=chSplit(chAns(k));
-      body+=yo('<p class="chal">'+sp[0]+'</p><div class="cbv">'+chVis(k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+(ko?'자세히 보기':'Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(k)?'<p class="chl">'+chLinks(k)+'</p>':'')+
-        (chTech(k)?'<div class="chrep"><a class="chsend" href="'+chReport(k)+'" target="_blank" rel="noopener">'+CI.wa+'<span>'+(ko?'오류 바로 알려 주기':'Avisar del error')+'</span></a><small>'+(ko?'화면 캡처를 같이 보내 주면 더 빨라요.':'Una captura de pantalla ayuda mucho.')+'</small></div>':''),'chz-ans');
-      body+=yo('<p>'+(ko?'이것도 궁금해요?':'¿También te preguntas…?')+'</p>'+ql(chNext(k).slice(0,2)),'chz-sm');}
-  }
-  var all='<details class="chz-all"><summary>'+(ko?'모든 질문 보기':'Ver todas las preguntas')+'</summary>'+CHG[lang].map(function(g,gi){return '<p class="chz-k">'+esc(g)+'</p>'+ql(chList().filter(function(q){return q[1]===gi;}));}).join('')+'</details>';
-  var foot='<div class="chz-ft">'+all+'<p class="chz-wa">'+(ko?'목록에 답이 없으면':'¿No está tu duda?')+' <a class="lk" href="'+waLink(k?chQ(k):'','')+'" target="_blank" rel="noopener">'+CI.wa+(ko?'WhatsApp으로 율미 선생님께':'Pregúntale a Yoolmi por WhatsApp')+'</a> <small><i class="dt">· </i>'+t('ch48')+'</small></p></div>';
-  var box='<div class="chz"><div class="chz-hd">'+av+'<div><b>'+(ko?'율미 선생님':'Profe Yoolmi')+'</b><small>'+(ko?'자동 답변이에요 · 직접 묻고 싶으면 WhatsApp':'Respuestas automáticas · para preguntar directo, WhatsApp')+'</small></div></div>'+
-    '<div class="chbody chz-b" aria-live="polite">'+body+'</div>'+foot+'</div>';
-  return shell('help',box+legal());
+  var ko=lang==='ko',tp=CH.tp,k=CH.sel,L=function(a,b){return ko?a:b;};
+  var yo=function(html,cls){return '<div class="ba'+(cls?' '+cls:'')+'"><div class="bab">'+html+'</div></div>';};
+  var me=function(txt,x){return '<div class="bq"><p>'+esc(txt)+'</p>'+(x||'')+'</div>';};
+  var ql=function(arr){return '<ul class="chl2">'+arr.map(function(q){return '<li><button data-ch="'+q[0]+'">'+esc(q[ko?2:3])+'</button></li>';}).join('')+'</ul>';};
+  var row=function(act,txt,x){return '<li><button data-act="'+act+'"'+(x||'')+'>'+esc(txt)+'</button></li>';};
+  var other=L('다른 걸 묻고 싶어요','Tengo otra pregunta'),send='<p>'+L('아래 초록 버튼을 누르면 WhatsApp이 열려요. 화면 캡처도 거기서 보내면 돼요.','Toca el botón verde y se abre WhatsApp. Ahí también puedes mandarme una captura.')+'</p>';
+  var body=yo('<p>'+(S.name?esc(ko?S.name+', 안녕하세요!':'¡Hola, '+S.name+'!')+' ':L('안녕하세요! ','¡Hola! '))+L('지금은 막 문을 연 때라 작은 불편도 큰 도움이 돼요. 무엇이 궁금해요?','Estamos empezando, así que cada detalle que me cuentes ayuda mucho. ¿Qué necesitas?')+'</p>'+
+    (tp==null&&!k&&CH.wa!==2?'<ul class="chl2">'+CHG[lang].map(function(g,gi){return row('chtp',g,' data-tp="'+gi+'"');}).join('')+row('chother',other)+'</ul>':''));
+  if(CH.wa===2)body+=me(other,'<button class="chz-x" data-act="chtpx">'+L('처음으로','Volver al inicio')+'</button>')+yo('<p>'+L('좋아요, 제가 직접 답할게요.','Claro, te respondo yo.')+'</p>'+send);
+  else{
+    if(tp!=null){body+=me(CHG[lang][tp],'<button class="chz-x" data-act="chtpx">'+L('주제 바꾸기','Cambiar tema')+'</button>');
+      if(!k){var all=chList().filter(function(q){return q[1]===tp;}),sh=CH.more?all:all.slice(0,4);
+        body+=yo('<p>'+L('많이 묻는 질문이에요.','Esto es lo que más me preguntan.')+'</p>'+ql(sh).replace('</ul>',(all.length>4&&!CH.more?row('chmore',L('더 보기','Ver más')+' ('+(all.length-4)+')'):'')+row('chother',other)+'</ul>'));}}
+    if(k){body+=me(chQ(k),'<button class="chz-x" data-act="chqx">'+L('다른 질문','Otra pregunta')+'</button>');
+      if(CH.typing)body+=yo('<span class="btyp" aria-label="'+L('답을 쓰는 중','Escribiendo')+'"><i></i><i></i><i></i></span>');
+      else{var sp=chSplit(chAns(k)),te=chTech(k),yes=te?L('해결됐어요','Ya funciona'):L('알겠어요','Me quedó claro'),no=te?L('아직 안 돼요','Sigue sin funcionar'):L('더 물어보고 싶어요','Todavía tengo dudas');
+        body+=yo('<p class="chal">'+sp[0]+'</p><div class="cbv">'+chVis(k)+'</div>'+(sp[1]?'<details class="cbm"><summary>'+L('자세히 보기','Ver más')+'</summary><p>'+sp[1]+'</p></details>':'')+(chLinks(k)?'<p class="chl">'+chLinks(k)+'</p>':'')+
+          (CH.ok||CH.wa?'':'<ul class="chl2 chfb">'+row('chok',yes)+row('chno',no)+'</ul>'),'chz-ans');
+        if(CH.ok)body+=me(yes)+yo('<p>'+L('다행이에요! 또 궁금한 게 있으면 골라 주세요.','¡Qué bueno! Si tienes otra duda, elígela aquí.')+'</p>'+ql(chNext(k).slice(0,2)));
+        else if(CH.wa)body+=me(no)+yo('<p>'+L('그럼 제가 직접 볼게요.','Entonces lo reviso yo.')+'</p>'+send);}
+    }}
+  var rest='<div class="chz-un"><details class="chz-all"><summary>'+L('모든 질문 보기','Ver todas las preguntas')+'</summary>'+CHG[lang].map(function(g,gi){return '<p class="chz-k">'+esc(g)+'</p>'+ql(chList().filter(function(q){return q[1]===gi;}));}).join('')+'</details></div>';
+  return shell('help','<div class="chz chz4"><div class="chz-hd"><span class="chav">'+img('yoolmi-smile','')+'</span><div><b>'+L('율미 선생님','Profe Yoolmi')+'</b><small>'+L('자동 답변 · WhatsApp은 보통 48시간 안에','Respuestas automáticas · WhatsApp: unas 48 h')+'</small></div></div>'+
+    '<div class="chbody chz-b" aria-live="polite">'+body+'</div>'+chWaBar()+'</div>'+rest+legal());
 }
 

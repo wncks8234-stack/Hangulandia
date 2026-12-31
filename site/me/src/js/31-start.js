@@ -88,9 +88,12 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='del'){BM.del=1;bmDraw();}
   else if(el.dataset.act==='deln'){billClose();}
   else if(el.dataset.act==='delgo'){delGo();}
-  else if(el.dataset.act==='chtp'){var nt=+el.dataset.tp;if(CH.tp!==nt)CH.sel=null;CH.tp=nt;CH.more=0;route();chSee();}
-  else if(el.dataset.act==='chtpx'){CH.tp=null;CH.sel=null;CH.more=0;route();}
-  else if(el.dataset.act==='chqx'){CH.sel=null;route();chSee();}
+  else if(el.dataset.act==='chother'){CH.sel=null;CH.wa=2;CH.ok=0;route();chSee();}
+  else if(el.dataset.act==='chok'){CH.ok=1;route();chSee();}
+  else if(el.dataset.act==='chno'){CH.wa=1;route();chSee();}
+  else if(el.dataset.act==='chtp'){var nt=+el.dataset.tp;CH.wa=0;CH.ok=0;if(CH.tp!==nt)CH.sel=null;CH.tp=nt;CH.more=0;route();chSee();}
+  else if(el.dataset.act==='chtpx'){CH.tp=null;CH.wa=0;CH.ok=0;CH.sel=null;CH.more=0;route();}
+  else if(el.dataset.act==='chqx'){CH.sel=null;CH.wa=0;CH.ok=0;route();chSee();}
   else if(el.dataset.act==='chmore'){CH.more=1;route();}
   else if(el.dataset.act==='chask'){CH.ask=1;route();var q=document.getElementById('chq');if(q){q.focus();q.scrollIntoView({block:'center'});}}
   else if(el.dataset.lang){lang=el.dataset.lang;try{localStorage.setItem(LANGK,lang);}catch(x){}S?route():boot();}
