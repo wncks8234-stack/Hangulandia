@@ -58,7 +58,7 @@ document.addEventListener('click',function(e){
   else if(el.dataset.act==='rdback')rdWebOk();
   else if(el.dataset.act==='rdlater')rdLater();
   else if(el.dataset.act==='wlnext')wlNext();
-  else if(el.dataset.act==='wlskip')wlNext();
+  else if(el.dataset.act==='wlskip')wlOut();
   else if(el.dataset.act==='inbx'){try{sessionStorage.setItem('yl-inb','x');}catch(e){}route();}
   else if(el.dataset.act==='mnav'){navOpen(!document.documentElement.classList.contains('mnav'));}
   else if(el.dataset.act==='mclose'){navOpen(false);}

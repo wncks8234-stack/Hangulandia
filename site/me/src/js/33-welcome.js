@@ -7,16 +7,31 @@ function wlFresh(){return !!(mine().length&&(RD.lv||(ONB&&!ONB.ready)));}
 function wlFirst(){return !!(ONB&&!ONB.seen);}
 function wlStep(){if(!mine().length)return '';if(wlFresh())return 'open';if(!wlFirst())return '';if(needOnboard()&&!WL.sk)return 'ai';return 'icon';}
 function wlN(){var a=['open'];if(needOnboard()||WL.ai)a.push('ai');a.push('icon');return a;}
-function wlTop(k,skip){if(!wlFirst())return '<span></span>';var a=wlN(),i=a.indexOf(k)+1;return '<span>'+i+' / '+a.length+'</span>'+(skip?'<button class="lk" data-act="wlskip">'+lc('건너뛰기','Saltar')+'</button>':'');}
+/* 건너뛰기(12/31 11:32 사장님) = 온보딩을 모두 닫고 바로 내 수업. 말풍선 안내도 안 나옴. AI는 플래너에 처음 들어갈 때 고름 */
+function wlTop(k){if(!wlFirst())return '<span></span>';var a=wlN(),i=a.indexOf(k)+1;return '<span>'+i+' / '+a.length+'</span><button class="lk" data-act="wlskip">'+lc('건너뛰기','Saltar')+'</button>';}
+function wlOut(){try{localStorage.removeItem('yl-rdapp');}catch(e){}wlEnd(1);}
 function wlView(){var s=wlStep();if(!s&&wlFirst()&&mine().length)setTimeout(function(){if(!wlStep()&&wlFirst())wlEnd();},0);/* 남은 단계가 없으면(아이콘으로 연 창에서 AI가 마지막일 때) 바로 끝맺음 */if(s==='open')return wlOpen();if(s==='ai'){WL.ai=1;setTimeout(function(){if(document.getElementById('ob1')&&!document.querySelector('#ob1.ready'))obEnter();},0);
-    return '<div class="on1 wla"><div class="on1-t">'+wlTop('ai',1)+'</div>'+vOnboard().replace(/<p class="ob1p">[^<]*<\/p>/,'<p class="ob1p">'+lc('매일 오늘 할 공부를 정해 주고, 수업에서도 곁에 있어요. 눌러서 인사를 들어 보세요.','Cada día te dice qué estudiar y te acompaña en clase. Toca una y te saluda.')+'</p>')+'</div>';}
+    return '<div class="on1 wla"><div class="on1-t">'+wlTop('ai')+'</div>'+vOnboard().replace(/<p class="ob1p">[^<]*<\/p>/,'<p class="ob1p">'+lc('매일 오늘 할 공부를 정해 주고, 수업에서도 곁에 있어요. 눌러서 인사를 들어 보세요.','Cada día te dice qué estudiar y te acompaña en clase. Toca una y te saluda.')+'</p>')+'</div>';}
   if(s==='icon')return vAppIn();return '';}
 /* 이 레벨의 조각 수(영상이 있는 강의의 조각을 다 알 때만)와 교재 쪽수 */
 function wlCount(lv){var A=lessonsOf(lv),n=0,ok=A.length>0,pg=0;A.forEach(function(L){var P=ptOf(L.id),k=P&&P.ready?(P.parts||[]).length:0;if(!k)ok=false;n+=k;pg+=L.pdf?BOOK[L.id]||0:0;});return {les:A.length,parts:ok?n:0,pg:pg};}
+/* 2026-12-31 11:32 사장님: 새싹 · 꽃잎은 앱과 메뉴를 이미 쓰던 학생이 많으니, 그 레벨에서 새로 열리는 것만. 앱에 실제로 있는 것(맵 · 무전 친구 · 단어 캠프 · 카페)이라 앱이 바뀌면 여기도 고칠 것. 그림 img/nw/ */
+function wlNew(lv){var X={SS:[['map-SS',lc('산을 오르는 새 맵','Mapa nuevo: la montaña'),lc('꼭대기까지 한 칸씩 올라가요','Sube paso a paso hasta la cima')],
+    ['pal-SS',lc('무전 친구 소피아','Sofía, tu amiga por radio'),lc('한국어로 이야기를 나눠요','Conversa con ella en coreano')],
+    ['camp-SS',lc('새 단어 14주제','14 temas de palabras nuevas'),lc('나무집 단어 캠프에서 모아요','Júntalas en la casa del árbol')],
+    ['cafe',lc('더 넓은 카페','Un café más grande'),lc('자리가 늘면 손님도 늘어요','Más mesas, más clientes')]],
+  GE:[['map-GE',lc('하늘을 나는 새 맵','Mapa nuevo: el cielo'),lc('열기구를 타고 하늘 섬으로 가요','Viaja en globo a las islas del cielo')],
+    ['pal-GE',lc('무전 친구 다니엘','Daniel, tu amigo por radio'),lc('한국어로 이야기를 나눠요','Conversa con él en coreano')],
+    ['camp-GE',lc('새 단어 18주제','18 temas de palabras nuevas'),lc('꽃집 단어 캠프에서 모아요','Júntalas en la casa de pétalos')],
+    ['cafe',lc('소문난 카페','Tu café se hace famoso'),lc('새 테마로 꾸밀 수 있어요','Decóralo con temas nuevos')]]}[lv];
+  if(!X)return '';
+  var low=lv==='SS'?'LH':'SS',had=!wlFirst()||lessonsOf(low).some(function(x){return x.seconds>0;});
+  return '<div class="wl-w"><b class="wl-wt">'+lc('앱에 새로 열려요','Lo nuevo en la app')+'</b><ul class="wl-l nw">'+X.map(function(x){return '<li><img src="'+IMG+'nw/'+x[0]+'.webp" alt=""><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>';}).join('')+'</ul>'+
+    (had?'<p class="wl-wn">'+lc('앱에서 '+lvName(low)+'을 마치면 이어서 열려요','Se abre en la app al terminar '+lvName(low))+'</p>':'')+'</div>';}
 function wlOpen(){
   if(PT.d===null)ptLoad(function(){if(document.querySelector('.wlo'))route();});
-  var lv=RD.lv||curLevel(),end=endOf(lv),first=wlFirst(),c=wlCount(lv),d=PDAY[lv],p=mine().filter(function(x){return x.level===lv;})[0],nm=S.name?String(S.name).split(' ')[0]:'',gift=first&&!RD.lv&&ONB&&ONB.gift,free=first&&lv==='LH',P=PASSBG[lv]||PASSBG.LH,ink=(BMRC[lv]||BMRC.LH).ink,left=end?daysTo(end):0,L=lvName(lv);
-  var head='<p class="wl-k">'+(gift?lc('선물이 도착했어요','Te llegó un regalo'):lc('결제가 잘 끝났어요','Tu pago está listo'))+'</p><h1 class="hand">'+esc(first?lc((nm?nm+', ':'')+L+'이 열렸어요','¡'+(nm?nm+', ya':'Ya')+' tienes '+L+'!'):lc(L+' 이용권이에요','Tu acceso a '+L))+'</h1>';
+  var lv=RD.lv||curLevel(),end=endOf(lv),first=wlFirst(),c=wlCount(lv),d=PDAY[lv],p=mine().filter(function(x){return x.level===lv;})[0],nm=S.name?String(S.name).split(' ')[0]:'',gift=first&&!RD.lv&&ONB&&ONB.gift,free=first&&lv==='LH',P=PASSBG[lv]||PASSBG.LH,ink=(BMRC[lv]||BMRC.LH).ink,left=end?daysTo(end):0,L=lvName(lv),nwl=lv!=='LH'&&!lessonsOf(lv).some(function(x){return x.seconds>0;});
+  var head='<p class="wl-k">'+(gift?lc('선물이 도착했어요','Te llegó un regalo'):lc('결제가 잘 끝났어요','Tu pago está listo'))+'</p><h1 class="hand">'+esc(first||nwl?lc((nm?nm+', ':'')+L+'이 열렸어요','¡'+(nm?nm+', ya':'Ya')+' tienes '+L+'!'):lc(L+' 이용권이에요','Tu acceso a '+L))+'</h1>';
   var pass='<div class="wl-p" style="background:linear-gradient(135deg,'+P[0]+','+P[1]+');color:'+ink+'"><span class="wl-pn">'+lvIcon(lv,'')+'<span><b>'+esc(L)+'</b>'+(end&&left<=3650?'<small>'+lc(fmtMD(end)+'까지','Hasta el '+new Date(end).toLocaleDateString('es',{day:'numeric',month:'long'}))+'</small>':'')+'</span></span>'+(left>0&&left<=3650?'<span class="wl-pd"><b data-wlc="'+left+'">'+left+'</b><small>'+lc('일',left===1?'día':'días')+'</small></span>':'')+'</div>';
   var num=function(n,from,u,k){return n?'<li><small>'+k+'</small><b><span data-wlc="'+n+'" data-f="'+from+'">'+n+'</span><i>'+u+'</i></b>'+(free&&from?'<small class="wl-f">'+lc('무료일 때 '+from+u,'Antes: '+from)+'</small>':'')+'</li>':'';};
   var nums='<ul class="wl-n">'+(c.parts?num(c.parts,1,lc('조각',' partes'),lc('영상 강의','Clases en video')):num(c.les,0,lc('강',' clases'),lc('영상 강의','Clases en video')))+num(c.pg,6,lc('쪽',' págs.'),lc('교재','Material'))+'</ul>';
@@ -27,9 +42,11 @@ function wlOpen(){
     row(railSvg('print'),lc('인쇄하기','Imprimir'),lc('교재와 단어장을 종이로 뽑아요','Tu material y tus fichas, en papel'))+
     row(AIC.phone,lc('학습 앱','La app'),lc('휴대폰에서 놀면서 복습해요','Repasa jugando en tu celular'))+
     row(pic.test,lc('레벨 시험','Examen del nivel'),lc('강의를 다 들으면 열리고, 합격하면 완료 종이를 받아요','Se abre al ver todas las clases. Si apruebas, recibes tu hoja de logro'))+'</ul>';
+  /* 같은 레벨을 다시 산 학생에게는 새로 열리는 것이 없음 */
+  if(lv!=='LH')news=nwl?wlNew(lv):'';else if(!first)news='';
   if(!WL.ct){WL.ct=1;setTimeout(wlRoll,0);}
   var btn='<button class="pill" data-act="wlnext">'+(first?lc('다음','Siguiente'):lc('내 수업으로 가기','Ir a mi clase'))+'</button>',an=MO.wl&&Date.now()-MO.wl>2600?'':' an';if(!MO.wl)MO.wl=Date.now();
-  return '<div class="wlo'+an+(first?'':' again')+'"><div class="on1-t">'+wlTop('open')+'</div><div class="wl-m"><div class="wl-a">'+head+pass+'</div><div class="wl-b">'+nums+(first?news:'')+'</div></div><div class="on1-b">'+btn+'</div></div>';}
+  return '<div class="wlo'+an+(first||news?'':' again')+'"><div class="on1-t">'+wlTop('open')+'</div><div class="wl-m"><div class="wl-a">'+head+pass+'</div><div class="wl-b">'+nums+news+'</div></div><div class="on1-b">'+btn+'</div></div>';}
 /* 숫자가 무료 때 값에서 올라감(한 번) */
 function wlRoll(){if(axReduce()||document.hidden)return;var t0=Date.now(),D=1100;(function f(){var k=Math.max(0,Math.min(1,(Date.now()-t0-450)/D)),e=1-Math.pow(1-k,3),q=document.querySelectorAll('.wlo [data-wlc]');if(!q.length)return;
   [].forEach.call(q,function(x){var n=+x.dataset.wlc,a=+x.dataset.f||0;x.textContent=Math.round(a+(n-a)*e);});if(k<1)requestAnimationFrame(f);})();}
@@ -39,7 +56,7 @@ function wlNext(){var s=wlStep();
   if(!wlStep()){wlEnd();return;}
   moCls('mo-st',800);if(/^#\/?start/.test(location.hash))route();else location.hash='#/start';}
 /* 끝: 내 수업에서 직접 해 보기로 */
-function wlEnd(){var f=wlFirst();if(ONB&&!ONB.ready)onbMark('ready');if(f){onbMark('seen');ccPend();}RD={lv:null,steps:0,done:0};try{sessionStorage.setItem('yl-inb','x');}catch(e){}if(/^#\/?lessons/.test(location.hash))route();else location.hash='#/lessons';}
+function wlEnd(skip){var f=wlFirst();if(ONB&&!ONB.ready)onbMark('ready');if(f){onbMark('seen');if(skip!==1)ccPend();}RD={lv:null,steps:0,done:0};try{sessionStorage.setItem('yl-inb','x');}catch(e){}if(/^#\/?lessons/.test(location.hash))route();else location.hash='#/lessons';}
 
 /* ---------- 내 수업에서 직접 해 보기: 조각 → 교재 → 입장. 실제 단추를 눌러야 넘어감. 이미 골라 둔 것이 있으면 '다음' ---------- */
 var CC={st:0,h:{},el:null};

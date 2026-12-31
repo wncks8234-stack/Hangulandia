@@ -27,7 +27,7 @@ var APP_QR1='<svg class="qr" role="img" aria-label="QR coreanayoolmi.com/app" vi
 function rdAc(b){return '<p class="on1-ac">'+(b||lc('앱에서도 이 구글 계정으로 들어가요','En la app, entra con esta misma cuenta'))+'<b>'+esc(S.email||'')+'</b></p>';}
 function vAppIn(){
   if(!SA&&(RD.steps||rdKeep()))return vReady();
-  var T=wlTop('icon'),h='<h1 class="hand">'+lc('이제 앱을 설치해요','Ahora instala la app')+'</h1>',go='<button class="lk" data-act="rdlater">'+lc('나중에','Más tarde')+'</button>';
+  var T=wlTop('icon'),h='<h1 class="hand">'+lc('이제 앱을 설치해요','Ahora instala la app')+'</h1>',go='<button class="lk" data-act="rdlater">'+(curLevel()==='LH'?lc('나중에','Más tarde'):lc('이미 있어요','Ya la tengo'))+'</button>';/* 새싹 · 꽃잎은 앱이 이미 있을 수 있음 */
   if(appDev==='pc')return onPc(T,h+'<p class="onp-p">'+lc('강의는 여기서, 복습은 휴대폰 앱에서 해요.','Las clases, aquí. El repaso, en la app de tu celular.')+'</p><p class="onp-ac">'+lc('앱에서도 이 구글 계정으로 들어가요','En la app, entra con esta misma cuenta')+'<br><b>'+esc(S.email||'')+'</b></p>',
     '<button class="pill" data-act="rdlater">'+lc('다음','Siguiente')+'</button>','<div class="onp-q">'+APP_QR1+'<p>'+lc('휴대폰 카메라로 찍으면<br>설치 화면이 열려요','Escanéalo con tu celular<br>y se abre la instalación')+'</p></div>','r');
   var ins='<a class="pill" href="/app?d='+appDev+'" target="_blank" rel="noopener" data-act="rdapp">'+lc('앱 설치하기','Instalar la app')+'</a>';
