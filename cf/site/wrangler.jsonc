@@ -8,7 +8,8 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // 소리 · 영상만 worker.js를 거침(아이폰은 조각으로 받아야 재생함). /_blob/74a2…는 율미 인사 영상
-    "run_worker_first": ["/_me/*.mp4", "/_me/*.mp3", "/_blob/74a26e3cf6ca62be60b4478188688448"]
+    // 소리 · 영상만 worker.js를 거침(아이폰은 조각으로 받아야 재생함). /_blob/74a2…는 율미 인사 영상, 나머지 넷은 상세 페이지 앱 칸 영상(스 · 한)
+    "run_worker_first": ["/_me/*.mp4", "/_me/*.mp3", "/_blob/74a26e3cf6ca62be60b4478188688448",
+      "/_blob/e102815031e9a1dfa867edb4c1ede7a7", "/_blob/22d02d89a1d9823bb84199a700366fac", "/_blob/2f3435f1abc04a9e0c8916927957f38a", "/_blob/b579befe28107b12f8b73aa97f13ebb9"]
   }
 }
