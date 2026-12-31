@@ -22,7 +22,7 @@ function mGoal(st){if(!isPaid())return '';var lv=curLevel(),T=mTotal(lv),L=(MLEA
   if(!end||far>T+40){d.setDate(d.getDate()+L-1);return localISO(d);} /* 끝나는 날이 아주 먼 계정(관리자 등)은 오늘부터 셈 */
   d=new Date(end+'T00:00:00');d.setDate(d.getDate()-(T-L));var g=localISO(d);return dgDays(g)>=3&&g>t0?g:(end>=t0?end:'');}
 /* 50일 중 며칠째: 이용권이 시작한 날부터 */
-function mDay(){var lv=curLevel(),T=mTotal(lv),end=axEnd();if(!end||!isPaid())return null;var left=dgDays(end)-1;if(left>T+40||left<0)return null;T=Math.max(T,left);return {n:Math.min(T,Math.max(1,T-left+1)),T:T,left:left,end:end};}
+function mDay(){var lv=curLevel(),T=mTotal(lv),end=axEnd();if(!end||!isPaid())return null;var en=endOf(lv),left=kstN(new Date(en))-kstN(Date.now());if(left>T+40||left<0)return null;T=Math.max(T,left);return {n:Math.min(T,Math.max(1,T-left+1)),T:T,left:left,end:end};}
 function todayKey(){var d=String(S.today||'').replace(/-/g,'');return d||localISO(new Date()).replace(/-/g,'');}
 function todayPick(){var p=plan().pick;return p&&p.d===todayKey()?p.v:null;}
 function daySec(iso){var a=(S.days||[]).filter(function(x){return x.d===iso;});return a.length?a[0].s:0;}

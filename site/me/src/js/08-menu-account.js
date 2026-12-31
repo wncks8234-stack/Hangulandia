@@ -45,7 +45,7 @@ function billOpen(){navOpen(false);BM={open:1,data:null,err:0,del:0,busy:0,done:
 function billClose(){BM.open=0;var w=document.getElementById('bm');if(w)w.remove();document.documentElement.classList.remove('bmon');}
 function bmExt(p){
   /* 2026-12-24 율미 결정: 무료 기간 늘리기. 씨앗 +3일 · 새싹 · 꽃잎 +5일, 레벨마다 1번(12/24 밤 율미: 결제마다 → 레벨마다), 끝나기 7일 전부터. 끝나면 다시 결제 */
-  var ko=lang==='ko',n=p.level==='LH'?3:5,d=daysTo(p.ends_at);
+  var ko=lang==='ko',n=p.level==='LH'?3:5,d=daysUp(p.ends_at);
   if(d>365)return '';
   var b=BM.data&&(BM.data.buys||[]).filter(function(x){return x.level===p.level&&x.status==='active';}).sort(function(x,y){return new Date(y.ends_at)-new Date(x.ends_at);})[0];
   if(!BM.data)return '';

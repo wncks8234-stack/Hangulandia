@@ -69,7 +69,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function lvName(l){return LV[l]?LV[l][lang]:l;}
 function title(L){return lang==='ko'?L.title_ko:L.title_es;}
 function fmtDate(iso){var d=new Date(iso);return lang==='ko'?d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});}
-function daysTo(iso){return Math.max(0,Math.ceil((new Date(iso)-Date.now())/86400000));}
+/* 2026-12-31 14:27 사장님: 남은 날은 한국 날짜로 셈(이용권이 한국 자정에 끝남). 산 날 바로 50일, 다음 날 49일. 전에는 올림이라 산 날에 51일로 보였음. 마지막 날은 1 */
+function kstN(t){return Math.floor((+t+324e5)/864e5);}
+function daysTo(iso){var e=+new Date(iso),n=Date.now();return e<=n?0:Math.max(1,kstN(e)-kstN(n));}
+/* 서버와 시각까지 맞춰야 하는 것(끝나기 7일 전부터 연장 · 다시 결제)은 올림 그대로 */
+function daysUp(iso){return Math.max(0,Math.ceil((new Date(iso)-Date.now())/86400000));}
 var $root=document.getElementById('root');
 /* 2026-12-26 율미: 관리자 공지(app_config 'notice', 로그인 없이 읽음). 앱의 hl-core.js도 같은 글을 보여요 */
 var NTC=null,NTCt=0;

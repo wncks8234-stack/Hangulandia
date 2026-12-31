@@ -54,7 +54,7 @@ var PASSBG={LH:['#FFE9B0','#F2C866'],SS:['#E3F0D3','#AFD08F'],GE:['#FBE2E8','#ED
 function pgLoad(){if(PAYC.ld)return;PAYC.ld=1;
   rpc('my_payments').then(function(r){PAYC.d=r||{buys:[],gifts:[]};BM.data=PAYC.d;if(/^#\/(billing|pick)/.test(location.hash))route();}).catch(function(){PAYC.d={buys:[],gifts:[],err:1};if(/^#\/(billing|pick)/.test(location.hash))route();});
 }
-function pgExt(p){var n=p.level==='LH'?3:5,d=daysTo(p.ends_at),D=PAYC.d;
+function pgExt(p){var n=p.level==='LH'?3:5,d=daysUp(p.ends_at),D=PAYC.d;
   if(d>365||!D)return '';
   var used=(D.buys||[]).filter(function(x){return x.level===p.level&&x.extended_at;})[0];
   if(used)return '<span class="pgb off">'+lc('무료 '+(used.ext_days||n)+'일 늘리기를 썼어요','Ya usaste los '+(used.ext_days||n)+' días gratis')+'</span>';
