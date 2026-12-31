@@ -33,7 +33,7 @@ function ptAll(id){var P=ptOf(id),L=byId(id),q=(P&&P.seen)||[];if(!L||L.done||!P
 function ptMark(id,no){var a=ptSeen(id);if(a.indexOf(no)<0){a.push(no);try{localStorage.setItem('yl-pt-'+id,JSON.stringify(a));}catch(e){}}var P=ptOf(id);if(P){P.seen=P.seen||[];if(P.seen.indexOf(no)<0)P.seen.push(no);ptAll(id);}rpc('web_part_seen_mark',{p_lesson:id,p_no:no}).catch(function(){});}
 /* 2026-12-30 10:18 사장님: 무료는 1강 전체가 아니라 첫 조각(1-1강)만. ptLim = 이 학생이 이 강에서 볼 수 있는 조각 수(0 = 제한 없음), ptLk = 잠긴 조각인지(0번 = 전체 보기).
    여기는 화면만 막음. 진짜 막는 것은 서버 표(web_video_tickets.part)와 문지기(video/worker.js) */
-function ptLim(L){return L&&L.free&&!S.admin&&!mine().some(function(p){return p.level===L.level||p.pack;})?(L.free_part||1):0;}
+function ptLim(L){return L&&L.free&&!mine().some(function(p){return p.level===L.level||p.pack;})?(L.free_part||1):0;}
 function ptLk(L,no){var m=ptLim(L);return !!m&&(!no||no>m);}
 function ptOver(L,t){var m=ptLim(L),P=m&&ptOf(L.id),p=P&&(P.parts||[])[m-1];if(!p||t<=p.e+1)return false;try{curPl.pause();curPl.setCurrentTime(SEG?SEG.s:p.s);}catch(e){}return true;}
 function ptMin(p){return Math.max(1,Math.round((p.e-p.s)/60));}

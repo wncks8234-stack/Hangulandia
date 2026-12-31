@@ -40,8 +40,8 @@ document.addEventListener('click',function(e){
   if(el.dataset.adbk){var bi=+el.dataset.adbk,bu=AD.sel;if(!el.dataset.go){AD.bkq=bi;route();return;}if(AD.bkb)return;AD.bkb=1;
     rpc('admin_backup_restore',{p_id:bi,p_user:bu}).then(function(r){AD.bkb=0;toast(r&&r.ok?'되돌렸어요':'그 사본은 이미 지워졌어요');adLoad();adLog(bu);}).catch(function(){AD.bkb=0;toast(t('netErr'));});return;}
   if(el.dataset.ads){AD.sel=AD.sel===el.dataset.ads?null:el.dataset.ads;AD.close=null;AD.op={};if(el.dataset.adst)AD.tab='st';if(AD.sel)adLog(AD.sel);route();scrollTo(0,0);return;}
-  if(el.dataset.adclose){AD.close=AD.sel+el.dataset.adclose;route();return;}
-  if(el.dataset.adset){var lv0=el.dataset.adset,en=el.dataset.adend;if(el.dataset.adpick){var di=document.querySelector('[data-addate="'+lv0+'"]');en=di&&di.value;if(!en){toast('날짜를 골라 주세요');return;}}adSet(AD.sel,lv0,en);return;}
+  if(el.dataset.adclose!==undefined){AD.close=el.dataset.adclose?AD.sel+el.dataset.adclose:null;route();return;}
+  if(el.dataset.adset){adSet(AD.sel,el.dataset.adset,el.dataset.adend);return;}
   if(el.dataset.rt){rmSet(el.dataset.rt);return;}
   if(el.dataset.bv){if(el.dataset.sel)BD.id=el.dataset.sel;BD.v=el.dataset.bv;pgSwap(route,0);return;}
   if(el.dataset.dev){appTab=el.dataset.dev;route();return;}
@@ -108,8 +108,8 @@ document.addEventListener('submit',function(e){var f=e.target;
   if(f.dataset.chf){e.preventDefault();var q=f.q.value.trim();window.open(waLink(CH.sel?chQ(CH.sel):'',q),'_blank','noopener');return;}
   if(f.dataset.gf){e.preventDefault();giftBuy(f.to.value);return;}
   if(f.dataset.adq!==undefined){e.preventDefault();AD.q=f.q.value.trim();AD.sel=null;adLoad();return;}
-  if(f.dataset.adk){e.preventDefault();var n=parseInt(f.n.value,10),note=f.note.value.trim(),uid=f.dataset.adk;if(!n||!note)return;
-    rpc('admin_adjust_carrots',{p_user:uid,p_delta:n,p_note:note}).then(function(){toast('당근을 바꿨어요');adLoad();adLog(uid);}).catch(function(){toast(t('netErr'));});}
+  if(f.dataset.adk){e.preventDefault();var sg=e.submitter&&e.submitter.value==='-1'?-1:1,n=sg*Math.abs(parseInt(f.n.value||'0',10)),note=sg>0?'관리자가 줌':'관리자가 뺌',uid=f.dataset.adk;if(!n){f.n.focus();return;}if(f.dataset.b)return;f.dataset.b=1;
+    var bl=f.dataset.k==='b';rpc(bl?'admin_adjust_cafe_coins':'admin_adjust_carrots',{p_user:uid,p_delta:n,p_note:note}).then(function(){toast((bl?'당근 지폐 '+Math.abs(n)+'을 ':'당근 '+Math.abs(n)+'개를 ')+(n>0?'줬어요':'뺐어요'));f.reset();delete f.dataset.b;adLoad();adLog(uid);}).catch(function(){delete f.dataset.b;toast(t('netErr'));});}
 });
 window.addEventListener('online',function(){document.querySelectorAll('[data-act=plretry],[data-act=bkretry],[data-act=pgretry]').forEach(function(b){b.click();});});
 window.addEventListener('hashchange',function(){navOpen(false);if(typeof BM!=='undefined'&&BM.open)billClose();});/* 2026-12-25: 다른 화면으로 가면 결제 관리 창도 닫힘 */

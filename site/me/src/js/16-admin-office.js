@@ -182,19 +182,34 @@ function vAdPay(T){
   if(T==='pay')return top+'<h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who;
   return top+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list+'<h2 class="adh">약관 동의 기록</h2>'+((AD.cons||[]).length?'<ul class="adg">'+AD.cons.map(function(x){var d=new Date(x.at);return '<li><span>'+adDate(x.at)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Seoul'})+'</span>'+(x.level==='ALL'?'세 레벨':lvName(x.level))+' '+x.days+'일'+(x.gift?' · 선물':'')+' · '+esc(x.email||'')+'<small>약관 '+esc(x.terms)+' · '+(x.lang==='es'?'스페인어':'한국어')+' 화면 · '+esc(x.txn||'')+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요. 결제하면 동의한 시각이 여기 남아요.</p>');
 }
+/* 2026-12-31 12:38 사장님: 레벨은 켜기 · 끄기와 '언제까지' 두 가지만. 켜면 산 날처럼 50 · 100 · 100일(PDAY), 날짜를 바꾸면 바로 저장. 학생을 끌 때만 한 번 더 물음 */
+function adPlus(n){var d=new Date(Date.now()+9*3600000);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function adLvRow(x,l){var o=adOpen(x,l),v=x.levels[l],ask=AD.close===x.id+l,n=o?Math.round((Date.parse(kstDay(v.ends_at))-Date.parse(adPlus(0)))/864e5):0;
+  return '<div class="adl'+(o?' on':'')+'">'+lvIcon(l,'')+'<div class="adl-t"><b>'+lvName(l)+'</b><small>'+(o?(n>3650?'계속':n?n+'일 남음':'오늘까지'):'꺼짐')+'</small></div>'+
+    (ask?'<span class="adl-q"><button class="lk red" data-adset="'+l+'" data-adend="">끄기</button><button class="lk" data-adclose="">취소</button></span>':
+      (o?'<input type="date" value="'+adKDate(v.ends_at)+'" min="'+adPlus(0)+'" max="2099-12-31" data-addate="'+l+'" aria-label="'+lvName(l)+' 언제까지">':'')+
+      '<button class="adsw" role="switch" aria-checked="'+o+'" aria-label="'+lvName(l)+'" '+(o?(x.role==='admin'?'data-adset="'+l+'" data-adend=""':'data-adclose="'+l+'"'):'data-adset="'+l+'" data-adend="'+adPlus(PDAY[l])+'"')+'></button>')+'</div>';}
+var ADDT=0;
+document.addEventListener('change',function(e){var i=e.target;if(!i||!i.dataset||!i.dataset.addate||!i.closest('.adl'))return;clearTimeout(ADDT);var u=AD.sel;
+  /* 컴퓨터에서 연도를 치는 동안에는 0002년 같은 값이 지나가므로 잠깐 기다렸다가, 오늘 뒤 날짜만 저장 */
+  ADDT=setTimeout(function(){var v=i.value;if(!v||v<adPlus(0)||v>'2099-12-31'){toast('오늘부터 2099년까지 고를 수 있어요');return;}if(AD.sel===u)adSet(u,i.dataset.addate,v);},900);});
+/* 우리 계정이면 지금 화면에도 바로. 새로 켰을 때는 결제 직후 화면(온보딩)부터 다시 볼 수 있게 이 기기에 표시 */
+function adMe(uid){return DEMO?uid==='me':uid===myUid();}
+function adOnb(l){try{if(l)localStorage.setItem('yl-adonb',l);var k=localStorage.getItem('yl-adonb');if(!k||!ONB||!mine().some(function(p){return p.level===k;}))return;ONB.ready=false;ONB.seen=mine().length>1;WL.sk=0;}catch(e){}}
+function adMine(l,end,fresh){(DEMO?Promise.resolve(null):rpc('my_space')).then(function(j){var ad=S.admin;
+    if(j){S=j;S.admin=ad;}else{S.purchases=(S.purchases||[]).filter(function(p){return p.level!==l;});if(end)S.purchases.push({level:l,active:true,starts_at:new Date().toISOString(),ends_at:end+'T14:59:59Z'});S.purchases.sort(function(a,b){return LVORD[b.level]-LVORD[a.level];});S.lessons.forEach(function(x){x.open=x.free||mine().some(function(p){return p.level===x.level;});});}
+    PAYC.ld=0;PAYC.d=null;PT.d=null;if(fresh)adOnb(l);else if(!end)try{localStorage.removeItem('yl-adonb');}catch(e){}
+    route();}).catch(function(){});}
+/* 당근 · 당근 지폐(카페 돈, 12/31 12:42 사장님): 몇 개인지 쓰고 주기 · 빼기 */
+function adGive(id,k,n,v,im){return '<form class="adk2" data-adk="'+id+'" data-k="'+k+'"><img src="'+im+'" alt=""><div class="adl-t"><b>'+n+'</b><small>'+(+v||0).toLocaleString('ko')+(k==='c'?'개':'')+'</small></div><input type="number" name="n" min="1" max="99999" inputmode="numeric" placeholder="50" aria-label="'+n+' 수"><button class="lk" type="submit" value="1">주기</button><button class="lk" type="submit" value="-1">빼기</button></form>';}
 function adDetail(x){
-  var plus=function(base,m,days){var d=new Date(base.getTime()+9*3600000);if(days)d.setUTCDate(d.getUTCDate()+days);else d.setUTCMonth(d.getUTCMonth()+m);return d.toISOString().slice(0,10);};
-  var rows=LVS.map(function(l){var o=adOpen(x,l),v=x.levels[l],base=o?new Date(v.ends_at):new Date(),cur=o?adKDate(v.ends_at):'',close=AD.close===x.id+l;
-    return '<div class="adlv">'+lvIcon(l,'lvi')+'<div class="adlvt"><b>'+lvName(l)+'</b><small>'+(o?(x.staff?'운영자 계정 · 항상 열림':adEnd(x,l)):'닫혀 있어요')+'</small></div>'+
-      (x.staff?'':'<div class="adlva"><button class="chip" data-adset="'+l+'" data-adend="'+plus(base,0,PDAY[l])+'">+'+PDAY[l]+'일</button>'+[3,6,12].map(function(m){return '<button class="chip" data-adset="'+l+'" data-adend="'+plus(base,m)+'">+'+m+'개월</button>';}).join('')+
-      '<input type="date" value="'+cur+'" data-addate="'+l+'" aria-label="'+lvName(l)+' 끝나는 날"><button class="chip" data-adset="'+l+'" data-adpick="1">날짜로 저장</button>'+
-      (o?(close?'<button class="chip adx" data-adset="'+l+'" data-adend="">정말 닫을까요?</button>':'<button class="lk" data-adclose="'+l+'">닫기</button>'):'')+'</div>')+'</div>';}).join('');
+  var rows=LVS.map(function(l){return adLvRow(x,l);}).join('');
   var log=AD.log===null?'<p class="sm">불러오는 중…</p>':(AD.log.length?'<ul class="adg">'+AD.log.map(function(g){return '<li><span>'+adDate(g.at)+'</span>'+esc(adLogTxt(g))+'<small>'+esc(String(g.by||'').split('@')[0])+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 기록이 없어요.</p>');
-  var on=LVS.filter(function(l){return adOpen(x,l);}).map(function(l){return lvName(l)+' '+adEnd(x,l);}).join(' · '),bn=AD.bk&&AD.bk.list?AD.bk.list.length:0,c=(AD.lv&&AD.lv.can)||{},can=['SS','GE'].filter(function(l){return c[l];}).map(lvName).join(' · ');
-  return '<h1 class="hi hand">'+esc(x.name||String(x.email||'').split('@')[0])+'</h1><p class="adme">'+esc(x.email||'')+'<br>'+[x.country?esc(x.country):'','가입 '+adDate(x.joined),'최근 '+(x.last_seen?adDate(x.last_seen):'-'),'마친 강의 '+x.lessons_done].filter(Boolean).join(' · ')+'</p>'+adApp(x)+'<div class="adfs">'+
-    adF('u1','이용 기간',on||'닫혀 있어요','<p class="adp">학생 화면과 앱이 함께 열리고 닫혀요. 더하는 기간은 지금 끝나는 날부터 세요.</p>'+rows)+
+  var bn=AD.bk&&AD.bk.list?AD.bk.list.length:0,c=(AD.lv&&AD.lv.can)||{},can=['SS','GE'].filter(function(l){return c[l];}).map(lvName).join(' · ');
+  return '<h1 class="hi hand">'+esc(x.name||String(x.email||'').split('@')[0])+'</h1><p class="adme">'+esc(x.email||'')+'<br>'+[x.country?esc(x.country):'','가입 '+adDate(x.joined),'최근 '+(x.last_seen?adDate(x.last_seen):'-'),'마친 강의 '+x.lessons_done].filter(Boolean).join(' · ')+'</p>'+adApp(x)+(x.role==='admin'&&adMe(x.id)?'<p class="adp ad-me">켜고 끄면 이 계정의 학생 화면이 그대로 바뀌어요. 모두 끄면 결제 전 화면이에요.</p>':'')+'<div class="adls">'+rows+'</div>'+
+    adGive(x.id,'c','당근',x.carrots,'/_me/rain/a/carrot.webp')+adGive(x.id,'b','당근 지폐',x.coins,IMG+'nw/bill.webp')+
+    '<div class="adfs">'+
     (x.staff?'':adF('u2','레벨 허락',AD.lv?(can?can+' 살 수 있어요':'없어요'):'',adLvBox(x)))+
-    adF('u3','당근 주기 · 빼기','당근 '+x.carrots+' · 코인 '+x.coins,'<form class="adk" data-adk="'+x.id+'"><input type="number" name="n" placeholder="예: 50 또는 -20" required aria-label="당근 수"><input type="text" name="note" placeholder="이유 (꼭 적기)" required aria-label="이유"><button class="lk" type="submit">적용</button></form>')+
     adF('u4','앱 기록 되돌리기',AD.bk?(bn?'사본 '+bn+'개':'사본 없음'):'',adRescueBox(x))+
     adF('u5','겪은 오류',AD.er?(AD.er.length?AD.er.length+'가지':'없음'):'',adErrBox())+
     adF('u6','변경 기록',AD.log?(AD.log.length?AD.log.length+'건':'없음'):'',log)+'</div>';
@@ -216,9 +231,11 @@ function adUnlock(uid,l,on){
     toast(on?(l==='SS'?'새싹 결제를 열었어요':'꽃잎 합격을 기록했어요'):'취소했어요');adLog(uid);
   }).catch(function(){toast(t('netErr'));});
 }
-function adSet(uid,l,end){
-  rpc('admin_set_access',{p_user:uid,p_level:l,p_ends:end||null,p_note:null}).then(function(r){
+function adSet(uid,l,end){var x=(AD.list||[]).filter(function(y){return y.id===uid;})[0],was=!!(x&&adOpen(x,l));
+  if(AD.sb)return;AD.sb=1;
+  rpc('admin_set_access',{p_user:uid,p_level:l,p_ends:end||null,p_note:null}).then(function(r){AD.sb=0;
     if(r&&r.ok===false){toast('저장하지 못했어요');return;}
-    AD.close=null;toast(end?lvName(l)+' '+end+'까지 열었어요':lvName(l)+' 닫았어요');adLoad();adLog(uid);
-  }).catch(function(){toast(t('netErr'));});
+    AD.close=null;if(x&&x.levels)x.levels[l]={ends_at:end?end+'T14:59:59Z':null};toast(lvName(l)+(end?(was?' '+end.replace(/-/g,'.')+'까지로 바꿨어요':'을 켰어요'):'을 껐어요'));route();adLoad();adLog(uid);
+    if(adMe(uid))adMine(l,end,!!end&&!was);
+  }).catch(function(){AD.sb=0;toast(t('netErr'));route();});
 }

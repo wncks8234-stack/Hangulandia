@@ -2,7 +2,7 @@
 var S=null;
 function mine(){return (S.purchases||[]).filter(function(p){return p.active;});}
 /* 2026-12-25: 이용 기간이 끝난 학생이 '아직 산 레벨이 없어요'로 보이던 것 → 마지막에 끝난 레벨과 날짜를 알려 줘요 */
-function lastEnded(){if(mine().length)return null;var n=Date.now();return (S.purchases||[]).filter(function(p){return new Date(p.ends_at)<=n;}).sort(function(a,b){return new Date(b.ends_at)-new Date(a.ends_at);})[0]||null;}
+function lastEnded(){if(mine().length||S.admin)return null;/* 관리자가 모두 끄면 '끝난 학생'이 아니라 처음 온 학생처럼 */var n=Date.now();return (S.purchases||[]).filter(function(p){return new Date(p.ends_at)<=n;}).sort(function(a,b){return new Date(b.ends_at)-new Date(a.ends_at);})[0]||null;}
 function endedT(e){return lc(lvName(e.level)+' 이용이 '+fmtMD(e.ends_at)+'에 끝났어요','Tu acceso a '+lvName(e.level)+' terminó el '+fmtMD(e.ends_at));}
 function endedP(){return lc('공부 기록과 교재에 적은 메모는 3개월 동안 그대로 있어요. 다시 결제하면 하던 곳부터 이어져요.','Guardamos tu progreso y tus notas del material 3 meses. Si vuelves a pagar, sigues donde lo dejaste.');}
 function curLevel(){var m=mine();return m.length?m[0].level:'LH';}

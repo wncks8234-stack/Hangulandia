@@ -2,7 +2,7 @@
 var AD={q:'',list:null,busy:false,sel:null,log:null,lv:null,err:'',close:null,tab:'ops',pay:null};
 var LVS=['LH','SS','GE'];
 function adDate(iso){if(!iso)return '';var d=new Date(iso);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();}
-function adKDate(iso){var d=new Date(new Date(iso).getTime()+9*3600000);return localISO(d);}
+function adKDate(iso){return kstDay(iso);}/* 12/31: 한국에서 열면 하루 밀리던 것 고침 */
 function adOpen(x,l){var v=x.levels&&x.levels[l];return !!(v&&v.ends_at&&new Date(v.ends_at)>new Date());}
 function adEnd(x,l){var v=x.levels[l];return new Date(v.ends_at).getFullYear()>=2090?'무기한':adDate(v.ends_at)+'까지';}
 /* 2026-12-26 율미: 학생마다 앱 상태 한 줄. 마지막 날은 앱이 날마다 남기는 날짜 기준(홈페이지 접속은 안 셈). 못 불러오면 줄을 숨겨요 */
@@ -14,7 +14,7 @@ function adApp(x){
   var w=a.lv?lvName(a.lv)+' 챕터 '+a.ch:lvName(a.fin)+' 마침';
   return '<span class="ada">앱 · '+w+' · '+(n==null?'막 시작했어요':n>=7?'<b>'+n+'일째 안 들어옴</b>':n===0?'오늘 접속':n===1?'어제 접속':n+'일 전 접속')+'</span>';
 }
-function adLoad(){adAppLoad();AD.busy=true;AD.err='';rpc('admin_students',{p_q:AD.q||null}).then(function(r){AD.list=r||[];AD.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(e){AD.busy=false;AD.err=String(e&&e.message||e);if(/^#\/?admin/.test(location.hash))route();});}
+function adLoad(){adAppLoad();AD.busy=true;AD.err='';rpc('admin_students',{p_q:AD.q||null}).then(function(r){AD.list=(r||[]).slice().sort(function(a,b){return (b.role==='admin')-(a.role==='admin');});AD.busy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(e){AD.busy=false;AD.err=String(e&&e.message||e);if(/^#\/?admin/.test(location.hash))route();});}
 /* 2026-12-26 율미: 앱 기록 사본(7일)으로 되돌리기 + 그 학생이 겪은 오류 */
 function adRescue(id){AD.bk=null;AD.er=null;AD.bkq=null;
   rpc('admin_backup_list',{p_user:id}).then(function(r){if(AD.sel!==id)return;AD.bk=r||{};if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.bk={err:1};if(AD.sel===id)route();});
@@ -43,7 +43,7 @@ function adErrBox(){
   return h;
 }
 function adLog(id){adRescue(id);AD.lv=null;rpc('admin_level_info',{p_user:id}).then(function(r){AD.lv=r||{};if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.lv={err:1};});AD.log=null;rpc('admin_student_log',{p_user:id}).then(function(r){AD.log=r||[];if(AD.sel===id&&/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.log=[];});}
-var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'카페 코인',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
+var ADACT={set_access:'이용 기간',grant_package:'패키지 열기',adjust_carrots:'당근',adjust_cafe_coins:'당근 지폐',set_enrollment:'앱 수강',self_reset:'학생이 기록 초기화',app_reset:'학생이 앱 기록 지움',state_restore:'공부 기록 되돌림',bulk_extend:'한 번에 늘리기',free_extend:'무료 연장',notice:'공지',paddle_paid:'Paddle 결제',paddle_blocked:'막힌 결제',unlock_level:'레벨 열기',paddle_refund:'Paddle 환불',paddle_gift:'Paddle 선물'};
 function adLogTxt(g){var d=g.detail||{},s=ADACT[g.action]||g.action;
   if(g.action==='set_access')s+=' · '+lvName(d.level)+' '+(d.close?'닫음':(d.ends+'까지'));
   else if(g.action==='adjust_carrots'||g.action==='adjust_cafe_coins')s+=' '+(d.delta>0?'+':'')+d.delta+(d.note?' · '+d.note:'');
