@@ -88,12 +88,14 @@
         ko ? '알겠어요' : 'Entendido', () => sure(from));
     };
 
-    /* 산 레벨이 새싹 · 꽃잎이면 어디서부터 할지 고름. 남은 날이 두 달이 안 되면 지금 레벨을 권함 */
+    /* 산 레벨이 새싹 · 꽃잎이면 어디서부터 할지 고름. 남은 날에 들어가는 가장 앞 레벨을 권함(챕터 하나 = 꼭 필요한 것만 해도 닷새). 어느 것도 안 들어가면 할 수 있는 만큼(12/31 이용 기간 30 · 60일) */
     const where = () => {
       if (!i) { what('LH'); return; }
       const w = (c) => { const n = LV.slice(LV.indexOf(c), i + 1).reduce((a, x) => a + CH[x], 0), ch = ko ? '챕터 ' + n + '개' : n + ' capítulos';
         return '<button type="button" class="way" data-c="' + c + '">' + (ko ? NM[c][0] + '부터' : 'Desde ' + NM[c][1]) + '<small>' + (c === 'LH' ? (ko ? '글자와 소리부터 차근차근' : 'Letras y sonidos, paso a paso') : c === me ? (ko ? NM[c][0] + '만 한 번 더' : 'Solo ' + NM[c][1] + ', una vez más') : (ko ? '새싹과 꽃잎을 다시' : 'Brote y Pétalo otra vez')) + ' · ' + ch + '</small></button>'; };
-      const b = S.page('<div class="pap wide"><h2>' + (ko ? '어디서부터 다시 심을까요?' : '¿Desde dónde volvemos a plantar?') + '</h2>' + (days < 0 ? '' : '<div class="sub">' + (ko ? '이용 기간이 ' + days + '일 남았어요.' + (days < 60 ? '\n' + NM[me][0] + '부터 하면 알맞아요.' : '') : 'Te queda' + (days > 1 ? 'n ' + days + ' días' : ' 1 día') + ' de acceso.' + (days < 60 ? '\nMejor desde ' + NM[me][1] + '.' : '')) + '</div>') + '<div class="ways">' + LV.slice(W.__noLH && W.__noLH() ? 1 : 0, i + 1).map(w).join('') + '</div></div>');
+      const LS2 = LV.slice(W.__noLH && W.__noLH() ? 1 : 0, i + 1), fit = LS2.find((c) => days >= 5 * LV.slice(LV.indexOf(c), i + 1).reduce((a, x) => a + CH[x], 0));
+      const tip = days < 0 || fit === LS2[0] ? '' : '\n' + (fit ? (ko ? NM[fit][0] + '부터 하면 알맞아요.' : 'Mejor desde ' + NM[fit][1] + '.') : ko ? NM[me][0] + '부터 할 수 있는 만큼 키워 봐요.' : 'Empieza desde ' + NM[me][1] + ' y llega hasta donde puedas.');
+      const b = S.page('<div class="pap wide"><h2>' + (ko ? '어디서부터 다시 심을까요?' : '¿Desde dónde volvemos a plantar?') + '</h2>' + (days < 0 ? '' : '<div class="sub">' + (ko ? '이용 기간이 ' + days + '일 남았어요.' : 'Te queda' + (days > 1 ? 'n ' + days + ' días' : ' 1 día') + ' de acceso.') + tip + '</div>') + '<div class="ways">' + LS2.map(w).join('') + '</div></div>');
       b.querySelectorAll('.way').forEach((x) => { x.onclick = () => what(x.dataset.c); });
     };
 
