@@ -13,15 +13,16 @@ function myAI(){return aiOf((S.ai&&S.ai.ai)||'ai_star');}
 function aiLine(a,k,o){var s=a[k][lang];if(o)for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s;}
 function aiCss(a){return 'background:'+a.c1+';border-color:'+a.c2+';color:'+a.ink;}
 /* 2026-12-26 율미: 목표 날짜가 지나면 그 날짜로 계산하지 않아요(추천이 하루 40분 · 10쪽으로 뛰던 것). past = 지난 날짜 */
-/* 2026-12-27 율미: '몇 주 만에 끝내기'를 없앰. 목표 날짜 = 이용 기간(씨앗 50일 · 새싹 · 꽃잎 100일)과 배우는 방법으로 정해지는 '새로 배우기를 마치는 날' */
+/* 2026-12-27 율미: '몇 주 만에 끝내기'를 없앰. 목표 날짜 = 이용 기간(씨앗 30일 · 새싹 · 꽃잎 60일)과 배우는 방법으로 정해지는 '새로 배우기를 마치는 날' */
 function plan(){return Object.assign({},S.plan||{},{goal:mGoal(),past:''});}
-var MLEARN={LH:[44,40,24],SS:[96,88,56],GE:[96,88,56]};
-function mTotal(lv){return lv==='LH'?50:100;}
+/* 12/31 기간 30 · 60 · 60일에 맞춤. 앱 plan.js의 챕터 날수(6.5 · 6 · 5.7)와 같은 셈 */
+var MLEARN={LH:[26,24,20],SS:[56,52,45],GE:[56,52,45]};
+function mTotal(lv){return lv==='LH'?30:60;}
 function mSt(){return typeof TUNE!=='undefined'&&TUNE&&[0,1,2].indexOf(TUNE.st)>=0?TUNE.st:1;}
 function mGoal(st){if(!isPaid())return '';var lv=curLevel(),T=mTotal(lv),L=(MLEARN[lv]||MLEARN.SS)[st==null?mSt():st],t0=todayISO(),end=axEnd(),far=end?dgDays(end)-1:0,d=new Date(t0+'T00:00:00');
   if(!end||far>T+40){d.setDate(d.getDate()+L-1);return localISO(d);} /* 끝나는 날이 아주 먼 계정(관리자 등)은 오늘부터 셈 */
   d=new Date(end+'T00:00:00');d.setDate(d.getDate()-(T-L));var g=localISO(d);return dgDays(g)>=3&&g>t0?g:(end>=t0?end:'');}
-/* 50일 중 며칠째: 이용권이 시작한 날부터 */
+/* 30일 중 며칠째: 이용권이 시작한 날부터 */
 function mDay(){var lv=curLevel(),T=mTotal(lv),end=axEnd();if(!end||!isPaid())return null;var en=endOf(lv),left=kstN(new Date(en))-kstN(Date.now());if(left>T+40||left<0)return null;T=Math.max(T,left);return {n:Math.min(T,Math.max(1,T-left+1)),T:T,left:left,end:end};}
 function todayKey(){var d=String(S.today||'').replace(/-/g,'');return d||localISO(new Date()).replace(/-/g,'');}
 function todayPick(){var p=plan().pick;return p&&p.d===todayKey()?p.v:null;}

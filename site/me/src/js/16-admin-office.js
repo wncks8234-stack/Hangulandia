@@ -172,7 +172,7 @@ function vAdPay(T){
     return '<tr><th>'+c[0]+' <small>세금 '+Math.round(c[1]*100)+'%</small></th><td>−'+a[0]+'</td><td>−'+a[1]+'</td><td><b>'+a[2]+'</b></td><td>−'+b[0]+'</td><td>−'+b[1]+'</td><td><b>'+b[2]+'</b></td></tr>';}).join('');
   var money='<div class="pyt"><table><thead><tr><th></th><th colspan="3">씨앗 US$5</th><th colspan="3">새싹 · 꽃잎 US$10</th></tr><tr><th></th><th>세금</th><th>수수료</th><th>받는 돈</th><th>세금</th><th>수수료</th><th>받는 돈</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<p class="sm">달러 기준(멕시코는 100 · 200페소로 받아서 거의 같아요) · 가격에 세금이 들어 있어요(미국 등은 세금을 따로 붙여요) · 수수료는 건마다 5% + 0.5달러 · 세금은 Paddle이 학생 나라(한국 국세청, 멕시코 SAT 등)에 대신 내요</p>';
-  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 50일 · 새싹 · 꽃잎 100일 · 세 레벨 패키지 250일)</li><li>레벨마다 산 날부터 따로 세기 (같은 레벨을 다시 사면 이어서)</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
+  var who='<div class="pyw"><div><h3>자동으로 되는 것</h3><ul><li>결제 확인과 레벨 열기 (씨앗 30일 · 새싹 · 꽃잎 60일)</li><li>레벨마다 산 날부터 따로 세기 (같은 레벨을 다시 사면 이어서)</li><li>환불되면 기간 닫기</li><li>학생 나라 세금 계산 · 신고 · 납부</li></ul></div>'+
     '<div><h3>사장님이 하는 것</h3><ul><li>환불 요청이 오면 Paddle에서 환불 누르기</li><li>정산 받은 돈의 한국 세금 신고 (종합소득세)</li><li>결제가 안 된다는 학생 연락 답하기 (WhatsApp)</li></ul></div></div>';
   var P=AD.pay,list;
   if(P===null)list='<p class="sm">불러오는 중…</p>';
@@ -182,7 +182,7 @@ function vAdPay(T){
   if(T==='pay')return top+'<h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who;
   return top+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list+'<h2 class="adh">약관 동의 기록</h2>'+((AD.cons||[]).length?'<ul class="adg">'+AD.cons.map(function(x){var d=new Date(x.at);return '<li><span>'+adDate(x.at)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Seoul'})+'</span>'+(x.level==='ALL'?'세 레벨':lvName(x.level))+' '+x.days+'일'+(x.gift?' · 선물':'')+' · '+esc(x.email||'')+'<small>약관 '+esc(x.terms)+' · '+(x.lang==='es'?'스페인어':'한국어')+' 화면 · '+esc(x.txn||'')+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요. 결제하면 동의한 시각이 여기 남아요.</p>');
 }
-/* 2026-12-31 12:38 사장님: 레벨은 켜기 · 끄기와 '언제까지' 두 가지만. 켜면 산 날처럼 50 · 100 · 100일(PDAY), 날짜를 바꾸면 바로 저장. 학생을 끌 때만 한 번 더 물음 */
+/* 2026-12-31 12:38 사장님: 레벨은 켜기 · 끄기와 '언제까지' 두 가지만. 켜면 산 날처럼 30 · 60 · 60일(PDAY), 날짜를 바꾸면 바로 저장. 학생을 끌 때만 한 번 더 물음 */
 function adPlus(n){var d=new Date(Date.now()+9*3600000);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 function adLvRow(x,l){var o=adOpen(x,l),v=x.levels[l],ask=AD.close===x.id+l,n=o?Math.round((Date.parse(kstDay(v.ends_at))-Date.parse(adPlus(0)))/864e5):0;
   return '<div class="adl'+(o?' on':'')+'">'+lvIcon(l,'')+'<div class="adl-t"><b>'+lvName(l)+'</b><small>'+(o?(n>3650?'계속':n?n+'일 남음':'오늘까지'):'꺼짐')+'</small></div>'+

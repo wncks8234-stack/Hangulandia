@@ -2047,7 +2047,7 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pk-i ul.inc{list-style:none;margin:22px 0 0;padding:0;display:block}.pk-i ul.inc li{display:block;padding:11px 0;border-top:1px solid #DDD8C4;font-size:17px;line-height:1.4;font-weight:600;color:#3F3129}
 .lv3.lv1{margin-top:4px;gap:14px}.lv3.lv1 li strong,.lv3.lv1 li b{font-size:17px}
 @media (max-width:760px){.pk-i{width:100%}.pk-i ul.inc{margin-top:18px}.pk-i ul.inc li{font-size:16px;padding:10px 0}}
-/* 12/31 사장님: 10명 시연에서 나온 것(교재는 디지털 · 50일 · 구글 로그인 알리기) */
+/* 12/31 사장님: 10명 시연에서 나온 것(교재는 디지털 · 30일 · 구글 로그인 알리기) */
 .hero-cue small,.mbar small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:12px;line-height:1.35;font-weight:500;letter-spacing:0;opacity:.82}.hero-cue span,.mbar span{text-align:left;line-height:1.25}
 .pk-fg{margin:0;flex:none;width:min(540px,52%)}.pk-fg .pk-ph{display:block;width:100%}@media (max-width:860px){.pk-fg{width:100%}}.pk-fg figcaption{margin-top:8px;font:400 13px/1.5 'Noto Sans KR',sans-serif;color:#6F6055;text-align:center}
 .pk-i .pk-pr>span u{text-decoration:none;display:block;font-size:16px;font-weight:700;color:#3F3129}

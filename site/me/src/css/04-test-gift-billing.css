@@ -124,5 +124,5 @@
 .pb-lk svg{width:18px;height:18px;color:var(--mute)}.pb-row .buymsg{width:100%;margin:0}
 .pb-tl{margin:12px 0 0}.pb-help{max-width:560px;margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}.pb-help summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sub);min-height:44px;display:flex;align-items:center}
 @media (max-width:760px){.pb-h{font-size:26px}.pb-amt{font-size:34px}}
-/* 12/31: 좁은 폰에서 '$200 MXN · 100 días'가 두 줄로 갈리지 않게 */
+/* 12/31: 좁은 폰에서 '$200 MXN · 60 días'가 두 줄로 갈리지 않게 */
 @media(max-width:380px){.pglv .pb-row{padding:14px 12px;gap:10px}.pglv .pb-rt>span{font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}}

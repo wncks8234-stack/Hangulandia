@@ -71,7 +71,7 @@ function chAns(k){
    zero:['네! 씨앗은 ㄱ부터 하나씩 시작해요. 첫 조각(7분)은 무료니까 먼저 보고 정해도 돼요.','¡Sí! Semilla empieza desde la primera letra, ㄱ. La primera parte (7 min) es gratis: mírala y decide después.'],
    daily:['앱으로 매일 10~20분을 권해요. 공부량은 AI와 함께 정해 보세요.'+(isPaid()?'':' AI 학습 플래너와 앱은 레벨을 결제하면 열려요.'),'Te recomiendo de 10 a 20 minutos al día en la app. Con la IA puedes planificar cuánto estudiar.'+(isPaid()?'':' El planificador IA y la app se abren al pagar un nivel.')],
    tryf:['씨앗 1강 첫 조각(7분)과 교재 6쪽, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la primera parte de la clase 1 de Semilla (7 min), 6 páginas del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
-   gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 50일, 새싹과 꽃잎은 100일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 50 días; Brote y Pétalo, 100.'],
+   gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 30일, 새싹과 꽃잎은 60일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 30 días; Brote y Pétalo, 60.'],
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
    card:['은행에서 해외 결제가 꺼져 있을 수 있어요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Puede que tu banco tenga desactivadas las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
@@ -80,7 +80,7 @@ function chAns(k){
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
    refund:[T.ko.refund,T.es.refund],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
-   two:['레벨마다 결제한 날부터 따로 세요. 씨앗이 20일 남았을 때 새싹을 사면 씨앗은 20일 뒤에 끝나고, 새싹은 오늘부터 100일이에요. 남은 20일은 새싹에 더해지지 않아요.','Cada nivel cuenta por separado desde el día que lo pagas, así que los días que te quedan de Semilla no se suman a Brote. Por ejemplo, si te quedan 20 días de Semilla y compras Brote hoy, Semilla termina en 20 días y Brote dura 100 días desde hoy.'],
+   two:['레벨마다 결제한 날부터 따로 세요. 씨앗이 20일 남았을 때 새싹을 사면 씨앗은 20일 뒤에 끝나고, 새싹은 오늘부터 60일이에요. 남은 20일은 새싹에 더해지지 않아요.','Cada nivel cuenta por separado desde el día que lo pagas, así que los días que te quedan de Semilla no se suman a Brote. Por ejemplo, si te quedan 20 días de Semilla y compras Brote hoy, Semilla termina en 20 días y Brote dura 60 días desde hoy.'],
    end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
@@ -169,7 +169,7 @@ function vAcct(){return '<div class="vcard vacct">'+GLOGO+'<div><small>'+(lang==
 function vLevels(){
   var ko=lang==='ko',m=mine();
   if(!m.length)return '<div class="vcard vnone">'+CI.clock+'<div><b>'+(ko?'아직 결제 기록이 없어요':'Aún no hay pagos')+'</b><small>'+(ko?'확인까지 1~2분 걸릴 수 있어요':'La confirmación tarda 1–2 min')+'</small></div></div>';
-  return m.map(function(p){var d=daysTo(p.ends_at),tot=PDAY[p.level]||50,w=Math.max(4,Math.min(100,Math.round(d/tot*100)));
+  return m.map(function(p){var d=daysTo(p.ends_at),tot=PDAY[p.level]||30,w=Math.max(4,Math.min(100,Math.round(d/tot*100)));
     return '<div class="vcard vlv">'+lvIcon(p.level,'vli')+'<div><b>'+esc(lvName(p.level))+' <em>'+(ko?'열림':'Abierto')+'</em></b><small>'+(ko?fmtDate(p.ends_at)+'까지 · '+t('daysLeft',{d:d}):'Hasta el '+fmtDate(p.ends_at)+' · '+t('daysLeft',{d:d}))+'</small><span class="bar"><i style="width:'+w+'%"></i></span></div></div>';}).join('');
 }
 function vPic(n,b,sm){return '<div class="vcard">'+img(n,'','vli vpic')+'<div><b>'+b+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div></div>';}
@@ -181,7 +181,7 @@ function chVis(k){
   case 'pay':return vLevels()+(m.length?'':vAcct());
   case 'card':return '<div class="vpm">'+['Visa · Mastercard','PayPal','Apple Pay','Google Pay'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+vSteps([[CI.pay,L('은행 앱 → 해외 · 온라인 결제 켜기','App del banco → activa compras internacionales')],[CI.refund,L('결제 창에서 다시 시도','Intenta otra vez')]]);
   case 'price':return vTrio(['LH','SS','GE'].map(function(l){return [lvIcon(l,'vimg'),esc(lvName(l)),priceHtml(l)+' · '+PDAY[l]+(ko?'일':' días')];}));
-  case 'auto':return vSteps([[CI.pay,L('한 번 결제','Un solo pago')],[CI.clock,L('씨앗 50일 · 새싹 · 꽃잎 100일','Semilla 50 días · Brote y Pétalo 100')],[CI.ok,L('끝나면 그대로 멈춤','Al terminar, no se cobra más')]]);
+  case 'auto':return vSteps([[CI.pay,L('한 번 결제','Un solo pago')],[CI.clock,L('씨앗 30일 · 새싹 · 꽃잎 60일','Semilla 30 días · Brote y Pétalo 60')],[CI.ok,L('끝나면 그대로 멈춤','Al terminar, no se cobra más')]]);
   case 'twice':return vSteps([[CI.pay,L('결제 관리에서 결제 내역 보기','Mira tu historial en Mis pagos')],[CI.refund,L('영수증 메일이나 paddle.net에서 하나 환불 신청','Pide el reembolso de uno desde el correo o paddle.net')]]);
   case 'nocard':return '<div class="vpm">'+['PayPal','Apple Pay','Google Pay',L('가족 카드','Tarjeta de un familiar')].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="bsm">'+L('가족 카드로 낼 때도 로그인은 내 계정으로 해요. 그래도 안 되면 저에게 알려 주세요.','Con tarjeta de un familiar, entra con tu propia cuenta. Si nada funciona, avísame.')+'</p>';
   case 'refund':return vSteps([[CI.pay,L('결제한 날','Día del pago')],[CI.clock,L('14일 안에 신청 (영수증 메일 · paddle.net)','Pídelo en 14 días (correo · paddle.net)')],[CI.ok,L('Paddle이 확인 · 환불되면 레벨이 닫혀요','Paddle lo revisa · si se devuelve, el nivel se cierra')]]);

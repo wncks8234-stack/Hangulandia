@@ -16,5 +16,5 @@
 
 ## 상품 글(스페인어)
 - 이름: Semilla · Aprende a leer hangul con Yoolmi
-- 소개: Aprende a leer y escribir coreano desde cero, en español. 4 clases grabadas, 4 libros en PDF y la app Hangulandia para practicar cada día. Tienes 50 días de acceso desde tu pago.
+- 소개: Aprende a leer y escribir coreano desde cero, en español. 4 clases grabadas, 4 libros en PDF y la app Hangulandia para practicar cada día. Tienes 30 días de acceso desde tu pago.
 - 어디서 공부: Después de pagar, entra en coreanayoolmi.com/me con tu cuenta de Google. Tu nivel se abre solo.

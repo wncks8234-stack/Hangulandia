@@ -39,7 +39,7 @@ function crPuzzle(L,A,seen,sel,mob){
     if(p&&i===sel){o+='';top='<path class="hi" d="'+d+'"/>'+(mob||ptLk(L,p.no)?'':'<path class="pl" d="M'+((x0+x1)/2-10)+' '+((y0+y1)/2-19)+'v38l32 -19z"/>')+top;}
   });});
   return '<svg class="crpz" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(lc('조각 고르기','Elegir parte'))+'"><defs><filter id="crg"><feColorMatrix type="saturate" values="0.12"/></filter>'+df+'</defs>'+o+top+'</svg>';}
-/* 위 줄: 산 레벨만. 하나면 이름과 날짜, 둘부터 고르기. 250일 패키지는 셋 다 보이고 아직 안 열린 레벨은 '시험 합격하면' */
+/* 위 줄: 산 레벨만. 하나면 이름과 날짜, 둘부터 고르기. 세 레벨 묶음는 셋 다 보이고 아직 안 열린 레벨은 '시험 합격하면' */
 function crLevels(L){
   var all=(S.purchases||[]).slice(),act=mine(),pk=act.some(function(p){return p.pack;}),ord=['LH','SS','GE'],it=[];
   if(!act.length)return '<div class="crlv"><span class="on">'+lvIcon(L.level,'')+'<p><b>'+esc(lvName(L.level))+'</b><small>'+(L.open&&!isPaid()?lc('무료 체험','Prueba gratis'):'')+'</small></p></span></div>';

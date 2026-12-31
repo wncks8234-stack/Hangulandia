@@ -3,7 +3,7 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
   var a=(D.buys||[]).concat(D.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="sm">'+lc('아직 결제 내역이 없어요','Aún no hay pagos')+'</p>';
   return '<ul class="pgl">'+a.map(function(p){
-    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||50,rf=p.status==='refunded',cx=p.status==='canceled';
+    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||30,rf=p.status==='refunded',cx=p.status==='canceled';
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+lc(days+'일',days+' días')+(p.ext_days?' <span class="pgx">'+lc('+ 무료 '+p.ext_days+'일','+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?lc('선물 · ','Regalo · ')+name+(p.to?' <span class="pgto">→ '+esc(p.to)+'</span>':''):gt?lc('선물 받음 · ','Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'');
@@ -28,7 +28,7 @@ function pgLevels(){var m=mine(),own=function(l){return m.filter(function(p){ret
   /* 먼저 끝난 아래 레벨은 다시 살 수 있게 (2026-12-28 레벨마다 따로 끝남) */ORD.filter(function(l,i){return i>=top||(S.purchases||[]).some(function(p){return p.level===l&&(!p.active||daysUp(p.ends_at)<=7);});}).map(function(l){var o=own(l),ed=!o&&(S.purchases||[]).some(function(p){return p.level===l;}),ok=canBuy(l)||!!o,k=ok?null:pbLock(l),dd=PDAY[l],lf=lvLeft(l);
     var side=LVOFF[l]?'<span class="pb-soon">'+lc('곧 열려요','Muy pronto')+'</span>':ok?'<button class="pgbuy" data-buy="'+l+'">'+lc('결제하기','Pagar')+'</button>':'<span class="pb-lk">'+PBI.lock+'</span>';
     var sm=o?lc('이용 중이에요','Lo tienes activo'):ed&&ok&&!lf?lc('끝났어요','Terminó'):k?esc(k.t)+(k.a?' · '+k.a:''):lf?lc('남은 날과 더해 '+(lf+dd)+'일','En total '+(lf+dd)+' días'):t('what'+l);
-    return '<div class="pb-row'+(ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+'</b><span><span data-amt="'+l+'">'+priceHtml(l)+'</span> · '+lc(dd+'일',dd+' días')+'</span><small>'+sm+'</small></div>'+side+(ok?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+(!PACKON?'':'<div class="pb-row"><span class="pb-ri3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span><div class="pb-rt"><b>'+lc('세 레벨 한꺼번에','Los tres niveles')+'</b><span><span data-amt="ALL">'+priceHtml('ALL')+'</span> · '+lc('250일','250 días')+'</span><small>'+(la?lc('남은 날과 더해 '+(la+250)+'일','En total '+(la+250)+' días'):'')+'</small></div>'+(payOpen('ALL')?'<button class="pgbuy" data-buy="ALL">'+lc('결제하기','Pagar')+'</button>':'')+'<p class="buymsg" id="buy-ALL" role="status" hidden></p></div>')+'</div>'+termsLine();}
+    return '<div class="pb-row'+(ok?'':' off')+'">'+lvIcon(l,'pb-ri')+'<div class="pb-rt"><b>'+esc(lvName(l))+'</b><span><span data-amt="'+l+'">'+priceHtml(l)+'</span> · '+lc(dd+'일',dd+' días')+'</span><small>'+sm+'</small></div>'+side+(ok?'<p class="buymsg" id="buy-'+l+'" role="status" hidden></p>':'')+'</div>';}).join('')+(!PACKON?'':'<div class="pb-row"><span class="pb-ri3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span><div class="pb-rt"><b>'+lc('세 레벨 한꺼번에','Los tres niveles')+'</b><span><span data-amt="ALL">'+priceHtml('ALL')+'</span> · '+lc(PDAY.ALL+'일',PDAY.ALL+' días')+'</span><small>'+(la?lc('남은 날과 더해 '+(la+PDAY.ALL)+'일','En total '+(la+PDAY.ALL)+' días'):'')+'</small></div>'+(payOpen('ALL')?'<button class="pgbuy" data-buy="ALL">'+lc('결제하기','Pagar')+'</button>':'')+'<p class="buymsg" id="buy-ALL" role="status" hidden></p></div>')+'</div>'+termsLine();}
 function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
   var tb=[['pay',lc('결제 내역','Pagos')],['lv',lc('레벨 결제','Niveles')]].concat(GIFTON?[['gift',lc('선물하기','Regalar')]]:[]);
   if(!tb.some(function(x){return x[0]===PG.tab;}))PG.tab='pay';
@@ -40,12 +40,12 @@ function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
   h+='</div><details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'<i class="pgch" aria-hidden="true"></i></summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+legal();
   return shell('billing',h);}
 /* 2026-12-26 사장님: 결제 전 = 레벨 안내(#/billing) → 레벨 고르기(#/pick, 시안 2) · 레벨 테스트를 보면 추천 레벨과 받는 것 안내.
-   테스트를 안 보면 씨앗만, 테스트에서 새싹 기준이 나오면 새싹, 꽃잎은 새싹 시험 합격으로만. 250일 패키지(ALL)는 누구나 */
+   테스트를 안 보면 씨앗만, 테스트에서 새싹 기준이 나오면 새싹, 꽃잎은 새싹 시험 합격으로만. 세 레벨 묶음(ALL)는 누구나 */
 var BP={sel:null},LVW={LH:['한글을 읽고 써요','Lee y escribe'],SS:['한국어로 말해요','Habla en coreano'],GE:['문장을 길게 말해요','Arma frases largas'],ALL:['세 레벨 한꺼번에','Los tres juntos']};
 function kstDay(d){return new Date(new Date(d).getTime()+32400000).toISOString().slice(0,10);}
 function tdone(){return !S.admin&&!!(S.test&&S.test.at&&kstDay(S.test.at)===kstDay(Date.now()));}
 function lvRec(){var le=lastEnded();if(S.test&&S.test.best==='SS'&&canBuy('SS')&&!(le&&le.level==='GE'))return 'SS';if(le&&canBuy(le.level))return le.level;return S.test?'LH':null;}
-/* 2026-12-28 13:58 사장님: 레벨마다 산 날부터 씨앗 50일 · 새싹 100일 · 꽃잎 100일, 다음 레벨에 남은 날을 더하지 않음. 이용 중인 같은 레벨을 다시 살 때만 그 남은 날에 이어짐 (서버 pay_base_v2와 같은 셈) */
+/* 2026-12-28 13:58 사장님: 레벨마다 산 날부터 씨앗 30일 · 새싹 60일 · 꽃잎 60일, 다음 레벨에 남은 날을 더하지 않음. 이용 중인 같은 레벨을 다시 살 때만 그 남은 날에 이어짐 (서버 pay_base_v2와 같은 셈) */
 function lvLeft(l){var a=mine().filter(function(p){return p.pack||p.level===l;}).map(function(p){return daysTo(p.ends_at);}).filter(function(d){return d<3650;});return a.length?Math.max.apply(null,a):0;}
 /* 2026-12-26 15:35 사장님 '가독성' → 토론 뒤: 글자 16px 이상, 한 레벨에 한 줄 설명, 화면마다 할 일 하나, 가격과 버튼이 첫 화면에 */
 function amtNum(s){var m=String(s).match(/\d[\d.,\u00a0\u202f' ]*\d|\d/);if(!m)return null;var d=/[.,]\d\d$/.test(m[0])?2:0;return {v:+m[0].replace(/\D/g,'')/(d?100:1),d:d,k:m[0],c:d?m[0].slice(-3,-2):''};}

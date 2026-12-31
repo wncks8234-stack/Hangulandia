@@ -85,7 +85,7 @@ function tuneDef(){try{if(localStorage.getItem('yl-tune')||!TSAVED||Math.abs(TUN
   var d={ai_firefly:[.7,.42],ai_ink:[.3,.6]}[myAI().id]||[.7,.6];if(Math.abs(d[0]-TUNE.x)+Math.abs(d[1]-TUNE.y)<.001)return;TUNE=Object.assign({},TUNE,{x:d[0],y:d[1]});TSAVED=Object.assign({},TSAVED,{x:d[0],y:d[1]});}
 function tuneZone(x,y){if(Math.abs(x-.5)<.17&&Math.abs(y-.5)<.17)return 'mid';return (x>=.5?'w':'c')+(y>=.5?'l':'s');}
 var TZ={wl:['수다쟁이 응원단장','Animadora parlanchina'],ws:['다정한 단짝','Amiga cariñosa'],cl:['꼼꼼한 교수님','Profesora detallista'],cs:['쿨한 코치','Coach directa'],mid:['균형 잡힌 선생님','Maestra equilibrada']};
-/* 2026-12-27 율미: 공부 스타일 → 50일(100일)을 보내는 방법 세 가지. st 0 · 1 · 2, 앱과 같은 값(yoolmi-tune.st) */
+/* 2026-12-27 율미: 공부 스타일 → 30일(60일)을 보내는 방법 세 가지. st 0 · 1 · 2, 앱과 같은 값(yoolmi-tune.st) */
 var TST=[['천천히 곱씹기','Despacio y a fondo'],['골고루','Un poco de todo'],['먼저 배우고 다지기','Primero aprender, luego repasar']];
 var TSTD=[['이해하며 한 걸음씩','Paso a paso'],['배우고 복습하고','Aprender y repasar'],['복습은 나중에','El repaso, al final']];
 var TSD=TST.map(function(x,i){return [x[0],x[1],TSTD[i][0],TSTD[i][1]];});

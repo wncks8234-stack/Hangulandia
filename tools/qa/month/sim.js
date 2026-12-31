@@ -11,7 +11,7 @@ async function call(uid, fn, args = {}) { calls++; const T = sigs[fn]; if (!T) t
     const r = await q.query(`select public.${fn}(${ks.map((k, i) => `${k} => $${i + 1}::${T[k]}`).join(',')}) v`, vals); await q.query('commit'); return r.rows[0].v; } catch (e) { await q.query('rollback'); throw e; } }
 const one = async (s, a) => (await q.query(s, a)).rows[0]; const all = async (s, a) => (await q.query(s, a)).rows;
 const kd = (t) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10); const addD = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
-const LD = { LH: 50, SS: 100, GE: 100 }, NW = { LH: 4, SS: 8, GE: 8 }, NEXT = { LH: 'SS', SS: 'GE' };
+const LD = { LH: 30, SS: 60, GE: 60 }, NW = { LH: 4, SS: 8, GE: 8 }, NEXT = { LH: 'SS', SS: 'GE' };
 // 학생: tz(시간), h(접속 시각, 현지), app/web(하루 분), on(d) 접속하는 날, p 정답률
 const daily = () => true, wk = (tz) => (d, s) => { const w = new Date(T0 + d * DAY).getUTCDay(); return w; };
 const dow = (d) => (new Date(Date.UTC(2026, 11, 27) + d * DAY)).getUTCDay(); // 0일=12/27 일요일

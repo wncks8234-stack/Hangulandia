@@ -2,9 +2,9 @@ var SB='https://ycjnjjcmnxwsgclllzch.supabase.co';
 var KEY='__PUBKEY__';
 var AUTH='yl-auth', LANGK='yoolmi-web-lang';
 var DEMO=/[?&]demo=1/.test(location.search);
-/* 2026-12-23 율미 결정: 학생 나라 돈 · 그 나라 세금 방식(Paddle tax_mode=location). 기준 세금 포함 씨앗 5달러 50일, 새싹 10달러 · 꽃잎 20달러(할인 없음, 17:12 사장님) 100일, 정가 10 · 20 · 20달러(16:56 사장님), 멕시코 100 · 200페소(2026-12-30 09:58 사장님).
+/* 2026-12-23 율미 결정: 학생 나라 돈 · 그 나라 세금 방식(Paddle tax_mode=location). 기준 세금 포함 씨앗 5달러 30일, 새싹 10달러 · 꽃잎 20달러(할인 없음, 17:12 사장님) 60일, 정가 10 · 20 · 20달러(16:56 사장님), 멕시코 100 · 200페소(2026-12-30 09:58 사장님).
    화면은 Paddle.PricePreview로 학생 나라 가격(LOC)을 보여 주고, 안 되면 서버 pay_prices의 달러 값을 써요. */
-var PRICE={LH:5,SS:10,GE:20,ALL:0},LOC={},PREG={LH:10,SS:20,GE:20},PDAY={LH:50,SS:100,GE:100,ALL:250};
+var PRICE={LH:5,SS:10,GE:20,ALL:0},LOC={},PREG={LH:10,SS:20,GE:20},PDAY={LH:30,SS:60,GE:60,ALL:150};/* 12/31 14:33 사장님 최종 확정: 씨앗 30일 · 새싹 60일 · 꽃잎 60일(가격은 그대로). 서버 level_days와 같게 */
 /* 세 레벨 묶음은 2월 초 꽃잎을 열 때 엶(2026-12-30 09:54 사장님). 가격을 정하고 true로 바꾸면 다시 보임 */
 var PACKON=false,LVS=['LH','SS','GE'].concat(PACKON?['ALL']:[]);
 /* 2026-12-30 14:51 사장님: 새싹 · 꽃잎은 결제를 닫아 둠. 여는 날은 사장님이 말씀하시면 그 레벨을 여기서 빼기(가격이 서버에 있어도 닫힘) */
@@ -69,7 +69,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function lvName(l){return LV[l]?LV[l][lang]:l;}
 function title(L){return lang==='ko'?L.title_ko:L.title_es;}
 function fmtDate(iso){var d=new Date(iso);return lang==='ko'?d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});}
-/* 2026-12-31 14:27 사장님: 남은 날은 한국 날짜로 셈(이용권이 한국 자정에 끝남). 산 날 바로 50일, 다음 날 49일. 전에는 올림이라 산 날에 51일로 보였음. 마지막 날은 1 */
+/* 2026-12-31 14:27 사장님: 남은 날은 한국 날짜로 셈(이용권이 한국 자정에 끝남). 산 날 바로 30일, 다음 날 29일. 전에는 올림이라 산 날에 하루 많게 보였음. 마지막 날은 1 */
 function kstN(t){return Math.floor((+t+324e5)/864e5);}
 function daysTo(iso){var e=+new Date(iso),n=Date.now();return e<=n?0:Math.max(1,kstN(e)-kstN(n));}
 /* 서버와 시각까지 맞춰야 하는 것(끝나기 7일 전부터 연장 · 다시 결제)은 올림 그대로 */
