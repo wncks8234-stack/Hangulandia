@@ -91,6 +91,7 @@
 .hs .ry.nw{animation:hsO .8s cubic-bezier(.2,.8,.3,1) 1.65s both}@keyframes hsO{from{transform:scale(.1);opacity:0}to{transform:none;opacity:1}}
 .hs .in{animation:hsI .4s ease 2.25s both}
 .hs.en .mn .fg{animation:hsP .6s cubic-bezier(.3,1.5,.5,1) 1.15s both}.hs.en .sd .fg{animation:hsP .5s cubic-bezier(.3,1.5,.5,1) 1.45s both}.hs.en .sd~.sd .fg{animation-delay:1.65s}.hs.en .rc{animation:hsH .4s ease 1.5s both}@keyframes hsI{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.hs .sd.un .fg{filter:brightness(0) opacity(.3)}/* 12/31: 아직 안 만난 친구는 그림자(맵 카드 배지와 같은 규칙) */
 .hs .lb{display:block;margin-top:5px;font-size:19px;font-weight:700;line-height:1.15;word-break:keep-all}
 .hs .bb{display:inline-block;margin-top:5px;padding:7px 14px;border:1.6px solid #6E4B33;border-radius:16px;background:#FFFBF3;font-size:18px;font-weight:700;line-height:1.2;word-break:keep-all}
 .mp-sheet.mp-sheet.mp-sheet.mp-sheet .hs .go.go{padding:0 22px!important;border-radius:999px!important;background:#F4D36B!important;font-size:25px!important;font-weight:700!important;line-height:1.1;white-space:nowrap}
@@ -133,7 +134,7 @@ body:has(.hs) #jr-ui .jrt{scale:.86}@media (max-height:700px){body:has(.hs) #jr-
     const by = fy - 12 - bh, sp = Math.max(40, Math.min(by - 8 - G.a, 96)), sy = G.a + Math.max(0, (by - 8 - G.a - sp) * .6);
     let s = '';
     if (T.v === 1) { const R = Math.min(G.w * .56, fh0 * 1.15), y = fy + fh / 2; s += `<div class="rc" style="left:${G.cx - G.w / 2}px;right:auto;width:${G.w}px;height:${G.b}px"><svg class="ry ${T.nw ? 'nw' : ''}" style="${box(G.w / 2, y - R, R * 2, R * 2)}" viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="hsg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF0AE" stop-opacity="0"/></radialGradient></defs><circle r="82" fill="url(#hsg)"/></svg></div>`; }
-    let n = 0; d.it.forEach((x, i) => { if (i === d.i) return; const w = Math.min(G.w * .2, 84) * (arOf(H[x.key], x.v) < .95 ? .72 : 1), hh = w / arOf(H[x.key], x.v), X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
+    let n = 0; d.it.forEach((x, i) => { if (i === d.i) return; const w = Math.min(G.w * .2, 84) * (arOf(H[x.key], x.v) < .95 ? .72 : 1), hh = w / arOf(H[x.key], x.v), X = G.cx + (n++ ? 1 : -1) * G.w * .385; s += `<button type="button" class="hb sd${x.v === 1 ? ' un' : ''}" data-i="${i}" aria-label="${esc(x.a)}" style="${box(X, G.b - fh0 * .52 - hh * .5, w, hh)}"><span class="fg"></span></button>`; });
     s += `<button type="button" class="hb mn ${T.nw === 1 ? 'nw' : T.nw ? 'nw2' : T.v === 1 ? 'on' : ''}" data-hero="1" aria-label="${esc(T.a)}" style="${box(G.cx, fy, fw, fh)}"><span class="fg"></span></button>`;
     const L = d.lec || {}, tag = L.href ? `a href="${esc(L.href)}" target="_blank" rel="noopener"` : 'button type="button"', end = L.href ? 'a' : 'button';
     const nw = T.nw === 1, at = `style="left:50%;transform:translateX(-50%);top:${by}px;height:${bh}px!important;line-height:${bh}px"`, wk = cut(T.key) ? 1.22 : 1.1, w = sp * wk;
