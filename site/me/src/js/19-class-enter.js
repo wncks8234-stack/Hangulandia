@@ -115,7 +115,7 @@ var CRE=0,CRH=0;/* CRH: 저절로 보여 주는 동안은, 가만히 있는 마�
 function crEx(v){clearTimeout(CRE);var c=document.body.classList;c.toggle('crex',!!v&&c.contains('crv')&&!dkMob()&&!CDR);}
 function crExOff(ms){clearTimeout(CRE);CRE=setTimeout(function(){crEx(0);},ms);}
 (function(){var D=document,ex=function(){return D.body.classList.contains('crex');},id=function(e,k){return e.target&&e.target.id===k;},ms=function(e){return e.pointerType==='mouse';};
-  D.addEventListener('pointerover',function(e){if(!D.body.classList.contains('crv'))return;if(ms(e)&&id(e,'crhot')){if(!CRH)crEx(1);return;}if(!ex())return;if(e.target.closest&&e.target.closest('.crhm'))clearTimeout(CRE);else if(ms(e)&&id(e,'crshd'))crExOff(180);});
+  D.addEventListener('pointerover',function(e){if(!D.body.classList.contains('crv'))return;if(ms(e)&&id(e,'crhot')){if(!CRH)crEx(1);return;}if(!ex())return;if(e.target.closest&&e.target.closest('.crhm')){if(!CRH)clearTimeout(CRE);/* 저절로 보여 주는 동안 버튼이 마우스 밑으로 와도 닫히게(12/31) */}else if(ms(e)&&id(e,'crshd'))crExOff(180);});
   D.addEventListener('click',function(e){if(id(e,'crshd'))crEx(0);else if(id(e,'crhot')&&!ex())setTimeout(function(){crEx(1);},0);});
   /* 창 모드에서 마우스가 빠르게 화면 아래로 빠져나갈 때 */
   D.documentElement.addEventListener('mouseleave',function(e){if(D.body.classList.contains('crv')&&e.clientY>=window.innerHeight-2){crEx(1);crExOff(2600);}});

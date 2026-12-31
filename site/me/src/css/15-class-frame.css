@@ -20,7 +20,7 @@ body.fsm.crv.crnb:not(.crmo) .crpn{display:flex!important}
  body.fsm.crv:not(.crbig):not(.crbo) .crab{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px 0;flex:none}
  .crab button,.crmb .crbv{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:#FBE7A6;color:var(--ink);font-size:16px;font-weight:700;white-space:nowrap}.crab button:first-child{background:#F3EADC}.crab svg,.crbv svg{width:21px;height:21px;flex:none}
  /* 같이 볼 때는 교재 머리 줄을 접어 교재가 더 보이게. 표시 · 다른 교재는 '교재 크게'에서 */
- body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.rdt,body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.mkt{display:none}
+ 
  body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{margin:10px 8px 0!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}
  body.fsm.crv:not(.crbig):not(.crbo) .rdp{top:10px}
  /* 교재 크게 */
@@ -86,7 +86,7 @@ body .crvx{display:none}
  body.fsm.crv .desk .dwin[data-k="v"]{display:flex!important;grid-column:1!important;grid-row:1!important;align-self:center!important}
  body.fsm.crv .desk .dwin[data-k="v"]>.dbd{display:flex!important;flex-direction:column!important;justify-content:center!important;padding:0 0 0 12px!important;gap:0;height:100dvh!important;box-sizing:border-box}body.fsm.crv:not(.crvw):not(.crbig) .desk .dbd>.player{margin:auto 0!important}body.fsm.crv .dbd>.player{width:100%!important;max-height:calc(100dvh - 20px)!important;border-radius:12px!important;overflow:hidden}body.fsm.crv .crsb,body.fsm.crv .crab{display:none!important}
  body.fsm.crv:not(.crbf):not(.crbo):not(.crbig) .desk .dwin[data-k="b"]{display:flex!important;grid-column:2!important;grid-row:1!important;margin:10px calc(10px + env(safe-area-inset-right)) 0 22px!important;border-bottom:0!important;border-radius:14px 14px 0 0!important}
- body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.rdt,body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda)>.mkt{display:none}body.fsm.crv:not(.crbig):not(.crbo) .rdp{top:10px}
+ body.fsm.crv:not(.crbig):not(.crbo) .rdp{top:10px}
  body.fsm.crv:not(.crbig):not(.crbo) .desk>.crdv{display:block!important;position:absolute;z-index:20;top:0;bottom:0;left:var(--crw,55%);width:22px;touch-action:none}
  .crdv::after{content:'';position:absolute;top:50%;left:8px;width:6px;height:52px;margin-top:-26px;border-radius:9px;background:#D9C7B0}.crdg .crdv::after{background:#E0A93A}
  body.fsm.crv.crbig .desk,body.fsm.crv.crbo .desk,body.fsm.crv.crbig .desk.mob.land,body.fsm.crv.crbo .desk.mob.land{grid-template-columns:minmax(0,1fr)!important}
@@ -232,3 +232,11 @@ body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118
  body.fsm.crv.crbig .crmb .crpp{flex:none}body.fsm.crv.crbig .crmb .dl{margin-left:auto}body.fsm.crv.crbig .crmb .dv{margin-left:0;font-size:0;gap:0;width:46px;padding:0;flex:none}}
 @media (max-width:360px) and (orientation:portrait){.crmb .dl{width:38px}.crmb .dx span{display:none}body.fsm.crv.crbig .crmb{gap:4px}body.fsm.crv.crbig .crmb .dx{flex:none}body.fsm.crv.crbig .crmb .db .o2 svg{display:none}}
 @media (max-height:520px) and (orientation:landscape){.crmb .crpp{order:2}.crmb .dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:56px;min-height:48px;font-size:12.5px;line-height:1.15;color:var(--sub)}.crmb .dl svg{width:23px;height:23px}}
+/* 2026-12-31 13:07 사장님 "밑줄 · 메모가 왜 안 돼": 휴대폰에서 영상과 교재를 같이 볼 때는 '표시하기'가 숨어 있었음 → 교재 오른쪽 아래 연필. 누르면 형광펜 · 펜 · 메모 줄이 열림 */
+.mkb svg{display:none}
+@media (max-width:760px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda):not(.mko)>.rdt{position:absolute;z-index:6;right:12px;bottom:12px;min-height:0;padding:0;background:none}
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda):not(.mko)>.rdt>:not(.mkb){display:none!important}
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda):not(.mko)>.rdt .mkb{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:#FBE7A6}
+ body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda):not(.mko)>.rdt .mkb svg{display:block;width:27px;height:27px}body.fsm.crv:not(.crbig):not(.crbo) .bkpane:has(.rda):not(.mko)>.rdt .mkb span{display:none}
+}
