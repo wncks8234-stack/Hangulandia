@@ -59,21 +59,16 @@ with open(os.path.join(OUT, '_headers'), 'a') as _h:
              '\n/_me/rain/a/*\n  Cache-Control: public, max-age=604800\n'
              '\n/_me/pdfjs/*\n  Content-Type: text/javascript; charset=utf-8\n  Cache-Control: public, max-age=604800\n')
 
-# 탭 아이콘(파비콘): 토순이 얼굴. blobs/의 토순이 그림에서 만들어요 (Pillow 필요)
-FAV_SRC = os.path.join(HERE, 'blobs', '8e150f0461a7f077d1d8513d6d69c049')
+# 탭 아이콘(파비콘) · 홈 화면 아이콘: 귀가 난 ㅎ (2026-12-31 사장님, 원본 brand/icon-home.svg) (Pillow 필요)
 def make_favicons(out):
     from PIL import Image, ImageDraw
-    im = Image.open(FAV_SRC).convert('RGBA'); im = im.crop(im.getbbox()); W, H = im.size
-    side = int(H * 0.66); x0 = max(0, int(W * 0.5 - side / 2) + int(W * 0.02))
-    face = im.crop((x0, 0, min(W, x0 + side), side))
-    def icon(n):
-        S = n * 4; bg = Image.new('RGBA', (S, S), (0, 0, 0, 0))
-        ImageDraw.Draw(bg).rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * 0.24), fill=(251, 231, 166, 255))
-        bg.alpha_composite(face.resize((int(S * 0.92), int(S * 0.92)), Image.LANCZOS), (int(S * 0.04), int(S * 0.07)))
-        return bg.resize((n, n), Image.LANCZOS)
-    icon(180).save(os.path.join(out, 'apple-touch-icon.png'))
-    icon(32).save(os.path.join(out, 'favicon-32.png'))
-    icon(48).save(os.path.join(out, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+    im = Image.open(os.path.join(HERE, 'brand', 'icon-home-512.png')).convert('RGBA')
+    def tab(n):  # 탭은 모서리를 둥글게
+        m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 511, 511), radius=122, fill=255)
+        c = im.copy(); c.putalpha(m); return c.resize((n, n), Image.LANCZOS)
+    im.convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(out, 'apple-touch-icon.png'))  # 폰이 모서리를 깎으므로 네모
+    tab(32).save(os.path.join(out, 'favicon-32.png'))
+    tab(48).save(os.path.join(out, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
 make_favicons(OUT)
 
 # 없는 주소로 들어왔을 때 보여 주는 안내 화면 (Cloudflare Pages가 404.html을 자동으로 써요)
