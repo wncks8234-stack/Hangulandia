@@ -88,7 +88,7 @@ function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<di
     li(lc('계정','Cuenta'),lc('한 사람만 쓸 수 있어요.','Es para una sola persona.'))+'</dl></details>';}
 /* 16:53 사장님: 결제할 때 약관 동의 기록(서버 pay_consents). 약관을 고치면 이 날짜도 같이 바꾸기. 동의 문장은 결제 버튼이 있는 곳마다 보여야 함 */
 var TERMSV='2027-01-01';
-function termsLine(){return '<p class="lp-n lp-e">'+lc('결제하면 <a class="lk" href="/terms">이용약관</a>에 동의하는 거예요. 만 18세 미만이면 보호자가 결제해요.','Al pagar aceptas <span style="white-space:nowrap">los <a class="lk" href="/terms#es">términos</a>.</span> Si tienes menos de 18 años, paga tu madre, padre o tutor.')+'</p>';}
+function termsLine(){return '<p class="lp-n lp-e">'+lc('결제하면 <a class="lk" href="/terms">이용약관</a>과 <a class="lk" href="/terms#ko-4">환불 정책</a>에 동의하는 거예요. 만 18세 미만이면 보호자가 결제해요.','Al pagar aceptas los <a class="lk" href="/terms#es">términos</a> y la <span style="white-space:nowrap"><a class="lk" href="/terms#es-4">política de reembolso</a>.</span> Si tienes menos de 18 años, paga tu madre, padre o tutor.')+'</p>';}
 /* 2026-12-27 출시 감사: 결제가 아직 안 열렸으면(서버 pay_checkout_config가 비어 있음) 누를 수 없는 '결제하기' 대신 먼저 알려 줘요. 결제가 열리면 저절로 버튼이 나와요 */
 function payOpen(l){var c=PAY.cfg;if(LVOFF[l]||l==='ALL'&&!PACKON)return false;return DEMO?!/[?&]shut=1/.test(location.search):!c||!!(c.token&&c.prices&&c.prices[l])||hmOn(l);}
 /* 2026-12-30 23:53 사장님: 실제 결제가 아직 안 이어졌어도 '결제하기'는 보이고, 누르면 여는 날을 알려 줌(#buy-레벨 자리) */
