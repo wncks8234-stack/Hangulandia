@@ -177,7 +177,7 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .chz4 .chz-b{padding:18px 18px 26px!important;min-height:330px;gap:14px}
 .chz4 .ba .bab{border:0;border-radius:4px 18px 18px 18px;max-width:100%}.chz4 .bq p{background:#E3EFD9;color:var(--ink);border-radius:18px 4px 18px 18px}
 .chl2{list-style:none;margin:10px 0 -4px;padding:0}.chl2 li{border-top:1px solid var(--line)}.chl2 button{width:100%;min-height:46px;padding:9px 0;text-align:left;font-size:15px;line-height:1.45;color:var(--gold);font-weight:500;word-break:keep-all}.chfb{margin-top:16px}
-.chw{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FDFAF4;color:var(--mute);font-size:15px;text-decoration:none}
+.chw.on{position:sticky;bottom:0;z-index:2}.chw{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FDFAF4;color:var(--mute);font-size:15px;text-decoration:none}
 .chw span{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;padding:6px 18px;border:1px solid var(--line2);border-radius:23px;background:#fff;line-height:1.35}
 .chw-i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#EFE8DD;color:#A79A8E}.chw-i svg{width:21px;height:21px;color:inherit;stroke:currentColor}
 .chw.on span{background:#1E8549;border-color:#1E8549;color:#fff;font-weight:700}.chw.on .chw-i{background:#1E8549;color:#fff}
