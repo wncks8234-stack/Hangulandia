@@ -28,6 +28,8 @@ function wlNew(lv){var X={SS:[['map-SS',lc('산을 오르는 새 맵','Mapa nuev
   var low=lv==='SS'?'LH':'SS',had=!wlFirst()||lessonsOf(low).some(function(x){return x.seconds>0;});
   return '<div class="wl-w"><b class="wl-wt">'+lc('앱에 새로 열려요','Lo nuevo en la app')+'</b><ul class="wl-l nw">'+X.map(function(x){return '<li><img src="'+IMG+'nw/'+x[0]+'.webp" alt=""><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>';}).join('')+'</ul>'+
     (had?'<p class="wl-wn">'+lc('앱에서 '+lvName(low)+'을 마치면 이어서 열려요','Se abre en la app al terminar '+lvName(low))+'</p>':'')+'</div>';}
+/* 꽃잎에서만 주는 중급 단어장(12/31 14:45 사장님 "특별한 제공 서비스, 온보딩에 꼭 강조"). 그림 없는 단어장이라 여기도 글자만. 개수는 voc-mid.json(5,783개)이 줄면 같이 고칠 것 */
+function wlMid(){return '<div class="wl-s"><small>'+lc('꽃잎 학생에게만 드려요','Solo para estudiantes de Pétalo')+'</small><b class="hand">'+lc('중급 단어장','Vocabulario intermedio')+'</b><p>'+lc('<strong>5,700개</strong> 넘는 단어를 주제별로 골라 써 봐요. 컴퓨터에서는 인쇄, 휴대폰에서는 PDF로.','Más de <strong>5700 palabras</strong> por temas. Imprímelas en la computadora o guárdalas en PDF en el celular.')+'</p></div>';}
 function wlOpen(){
   if(PT.d===null)ptLoad(function(){if(document.querySelector('.wlo'))route();});
   var lv=RD.lv||curLevel(),end=endOf(lv),first=wlFirst(),c=wlCount(lv),d=PDAY[lv],p=mine().filter(function(x){return x.level===lv;})[0],nm=S.name?String(S.name).split(' ')[0]:'',gift=first&&!RD.lv&&ONB&&ONB.gift,free=first&&lv==='LH',P=PASSBG[lv]||PASSBG.LH,ink=(BMRC[lv]||BMRC.LH).ink,left=end?daysTo(end):0,L=lvName(lv),nwl=lv!=='LH'&&!lessonsOf(lv).some(function(x){return x.seconds>0;});
@@ -41,7 +43,7 @@ function wlOpen(){
   if(lv!=='LH')news=nwl?wlNew(lv):'';else if(!first)news='';
   if(!WL.ct){WL.ct=1;setTimeout(wlRoll,0);}
   var btn='<button class="pill" data-act="wlnext">'+(first?lc('다음','Siguiente'):lc('내 수업으로 가기','Ir a mi clase'))+'</button>',an=MO.wl&&Date.now()-MO.wl>2600?'':' an';if(!MO.wl)MO.wl=Date.now();
-  return '<div class="wlo'+an+(first||news?'':' again')+'"><div class="on1-t">'+wlTop('open')+'</div><div class="wl-m"><div class="wl-a">'+head+pass+'</div><div class="wl-b">'+nums+news+'</div></div><div class="on1-b">'+btn+'</div></div>';}
+  return '<div class="wlo'+an+(first||news?'':' again')+'"><div class="on1-t">'+wlTop('open')+'</div><div class="wl-m"><div class="wl-a">'+head+pass+(lv==='GE'&&nwl?wlMid():'')+'</div><div class="wl-b">'+nums+news+'</div></div><div class="on1-b">'+btn+'</div></div>';}
 /* 숫자가 무료 때 값에서 올라감(한 번) */
 function wlRoll(){if(axReduce()||document.hidden)return;var t0=Date.now(),D=1100;(function f(){var k=Math.max(0,Math.min(1,(Date.now()-t0-450)/D)),e=1-Math.pow(1-k,3),q=document.querySelectorAll('.wlo [data-wlc]');if(!q.length)return;
   [].forEach.call(q,function(x){var n=+x.dataset.wlc,a=+x.dataset.f||0;x.textContent=Math.round(a+(n-a)*e);});if(k<1)requestAnimationFrame(f);})();}

@@ -54,3 +54,9 @@
 @media (prefers-reduced-motion:reduce){.wlo.an .wl-g li{animation:none}}
 
 .ob1n{position:relative;z-index:1;margin:18px auto 0;max-width:340px;text-align:center;font-size:13px;line-height:1.5;color:var(--sub);word-break:keep-all}
+/* 2026-12-31 14:45 꽃잎에서만: 중급 단어장. 이용권 카드 바로 아래 */
+.wl-s{margin:22px 0 0}.wl-s small{display:block;font-size:15px;font-weight:700;color:#A8425F}.wl-s b.hand{display:block;font-size:32px;font-weight:400;line-height:1.3;margin:2px 0 4px}.wl-s p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}.wl-s strong{font-size:22px;font-weight:800;color:var(--ink)}
+.wlo.an .wl-s{animation:moUp .6s .35s both}
+@media (min-width:900px) and (min-height:521px){.wl-s{margin-top:32px}.wl-s small{font-size:16px}.wl-s b.hand{font-size:38px}.wl-s p{font-size:17px}.wl-s strong{font-size:26px}}
+@media (max-width:360px){.wl-s{margin-top:18px}.wl-s b.hand{font-size:27px}}
+@media (max-height:520px) and (min-width:600px){.wl-s{margin-top:12px}.wl-s small{font-size:13px}.wl-s b.hand{font-size:21px;margin:0}.wl-s p{font-size:14px;line-height:1.4}.wl-s strong{font-size:16px}}
