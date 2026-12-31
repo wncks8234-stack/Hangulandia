@@ -10,7 +10,8 @@ var ME_QR='<svg class="qr" role="img" aria-label="QR coreanayoolmi.com/me" viewB
 function mkMe(d,i){var h=mk(d,i).replace(/coreanayoolmi\.com\/app/g,'coreanayoolmi.com/me').replace(/HANGULANDIA/g,'Yoolmi').replace(/HANGUL…/g,'Yoolmi').replace(/app-ic\.webp/g,'me-icon-192.png');
   if(d==='ios')h=h.replace('fill="#A9D69A"','fill="#D9CFC2"').replace('cx="128" cy="135"','cx="120" cy="135"');
   else if(i===4){var L=INSTLAB[lang],n=0;h=h.split('>'+L.inst+'<').join('>\u0001<').replace(/\u0001/g,function(){return n++?L.add:lc('바로가기 만들기','Crear acceso directo');});}
-  return h;}
+  /* 휴대폰 그림을 통째로 그리면 길어서 '다 했어요'가 화면 밖으로 밀림 → 누를 곳만(12/31 11:47 사장님) */
+  return h.replace('viewBox="0 0 150 300"','viewBox="0 '+(d==='and'?[0,0,172]:[192,140,38])[i-2]+' 150 116"');}
 function inSteps(){var a=appDev==='and',f=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
   var S3=a?[[lc('오른쪽 위 {dots} 를 눌러요','Toca {dots} arriba a la derecha'),lc('크롬 메뉴예요.','Es el menú de Chrome.'),2],
     [lc('‘홈 화면에 추가’를 눌러요','Toca “Agregar a la pantalla principal”'),lc('목록 가운데쯤 있어요.','Está a mitad de la lista.'),3],
@@ -39,7 +40,7 @@ function vReady(){
       sub=lc('설치가 아니라 링크예요. 누르면 수업이 열려요.','No es otra app, solo un enlace: lo tocas y entras a tu clase.');
     if(appDev==='pc')return onPc(T,h1+'<p class="onp-p">'+sub+'</p><p class="onp-ac">'+lc('컴퓨터로 올 때는','Desde la compu')+'<br><b>coreanayoolmi.com/me</b></p>','<button class="pill" data-act="rdlater">'+lc('내 수업으로 가기','Ir a mi clase')+'</button>',
       '<div class="onp-q">'+ME_QR+'<p>'+lc('휴대폰으로 찍고<br>홈 화면에 링크를 둬요','Escanéalo con tu celular<br>y guarda el enlace')+'</p></div>','r');
-    return '<div class="on1" data-r="1"><div class="on1-t">'+T+'</div><div class="on1-m" style="justify-content:flex-start"><div class="on1-lk"><img src="'+IMG+'me-icon-192.png" alt="">'+h1+'</div><p class="on1-lp">'+sub+'</p>'+inSteps()+'</div><div class="on1-b"><button class="pill" data-act="rdback">'+lc('다 했어요','Listo')+'</button><button class="lk" data-act="rdlater">'+lc('나중에','Más tarde')+'</button>'+
+    return '<div class="on1" data-r="1"><div class="on1-t">'+T+'</div><div class="on1-m" style="justify-content:flex-start"><div class="on1-lk"><img src="'+IMG+'me-icon-192.png" alt="">'+h1+'</div><p class="on1-lp">'+sub+'</p>'+inSteps()+'</div><div class="on1-b"><button class="pill" data-act="rdback">'+lc('다 했어요','Listo')+'</button>'+
       (D?'<a class="on1-s" href="/app?d='+appDev+'" target="_blank" rel="noopener" data-act="rdapp">'+lc('앱 설치 화면 다시 열기','Abrir otra vez la instalación')+'</a>':'')+'</div></div>';}
   if(appDev==='pc'&&!SA)return onPc('<span class="hand">Coreana Yoolmi</span>','<h1 class="hand">'+lc('휴대폰에서도 이어서 배워요','Sigue también en tu celular')+'</h1><p class="onp-ac">'+lc('컴퓨터와 휴대폰 모두 이 구글 계정으로 들어와요','En la compu y en el celular, entra con esta cuenta')+'<br><b>'+esc(S.email||'')+'</b></p>'+
     '<p class="onp-ac">'+lc('다음에 컴퓨터로 올 때','Para volver desde la compu')+'<br><b>coreanayoolmi.com/me</b></p>','<button class="pill" data-act="rdlater">'+lc('닫기','Cerrar')+'</button>',

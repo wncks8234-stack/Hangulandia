@@ -87,7 +87,7 @@
       askT: '¿Quieres instalar la app?', askA: 'Unos 120 MB', askB: '1 a 4 min con wifi', askS: 'Se descarga una sola vez, al abrirla', askY: 'Instalar', askN: 'Más tarde', toMe: 'Volver a mi clase',
       install: 'Instalar app', again: 'Instalar otra vez', waiting: 'Preparando la instalación…',
       ok: '¡Listo, ya está instalada!', okSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio. Inicia sesión con Google dentro de la app.',
-      manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a pantalla de inicio”', and3: 'Toca “Instalar”. ¡Listo!',
+      manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a la pantalla principal”', and3: 'Toca “Instalar”. ¡Listo!',
       have: 'Ya está instalada', haveSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio o en la lista de apps. Si quieres instalarla de nuevo, mantén presionado el ícono, elimínala y vuelve a instalarla.', haveGo: 'Abrir la app',
       already: 'Si ya la instalaste, búscala en tu pantalla de inicio con el ícono de Tosuni.',
       sam1: 'Toca el menú ≡ abajo', sam2: 'Toca “Agregar página” → “Pantalla de inicio”',

@@ -35,13 +35,8 @@ function wlOpen(){
   var pass='<div class="wl-p" style="background:linear-gradient(135deg,'+P[0]+','+P[1]+');color:'+ink+'"><span class="wl-pn">'+lvIcon(lv,'')+'<span><b>'+esc(L)+'</b>'+(end&&left<=3650?'<small>'+lc(fmtMD(end)+'까지','Hasta el '+new Date(end).toLocaleDateString('es',{day:'numeric',month:'long'}))+'</small>':'')+'</span></span>'+(left>0&&left<=3650?'<span class="wl-pd"><b data-wlc="'+left+'">'+left+'</b><small>'+lc('일',left===1?'día':'días')+'</small></span>':'')+'</div>';
   var num=function(n,from,u,k){return n?'<li><small>'+k+'</small><b><span data-wlc="'+n+'" data-f="'+from+'">'+n+'</span><i>'+u+'</i></b>'+(free&&from?'<small class="wl-f">'+lc('무료일 때 '+from+u,'Antes: '+from)+'</small>':'')+'</li>':'';};
   var nums='<ul class="wl-n">'+(c.parts?num(c.parts,1,lc('조각',' partes'),lc('영상 강의','Clases en video')):num(c.les,0,lc('강',' clases'),lc('영상 강의','Clases en video')))+num(c.pg,6,lc('쪽',' págs.'),lc('교재','Material'))+'</ul>';
-  var pic={test:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h9l3.500 3.500V20.500H6z"/><path d="M9.200 13.200l2 2 3.800-4.200"/></svg>'};
-  var row=function(ic,b,s){return '<li>'+ic+'<span><b>'+b+'</b><small>'+s+'</small></span></li>';};
-  var news='<ul class="wl-l" aria-label="'+lc('새로 열린 것','Lo nuevo')+'">'+
-    row(railSvg('ai'),lc('AI 학습 플래너','Planificador IA'),lc('오늘 무엇을 할지 매일 정해 줘요','Cada día te dice qué estudiar'))+
-    row(railSvg('print'),lc('인쇄하기','Imprimir'),lc('교재와 단어장을 종이로 뽑아요','Tu material y tus fichas, en papel'))+
-    row(AIC.phone,lc('학습 앱','La app'),lc('휴대폰에서 놀면서 복습해요','Repasa jugando en tu celular'))+
-    row(pic.test,lc('레벨 시험','Examen del nivel'),lc('강의를 다 들으면 열리고, 합격하면 완료 종이를 받아요','Se abre al ver todas las clases. Si apruebas, recibes tu hoja de logro'))+'</ul>';
+  /* 글을 빼고 그림과 이름만(12/31 11:47 사장님) */
+  var news='<ul class="wl-g" aria-label="'+lc('새로 열린 것','Lo nuevo')+'">'+[['ai-star',lc('AI 학습 플래너','Planificador IA')],['dk-p',lc('인쇄하기','Imprimir')],['app-ic',lc('학습 앱','La app')],['done',lc('시험 · 완료 종이','Examen y logro')]].map(function(x){return '<li><img src="'+IMG+x[0]+'.webp" alt=""><b>'+x[1]+'</b></li>';}).join('')+'</ul>';
   /* 같은 레벨을 다시 산 학생에게는 새로 열리는 것이 없음 */
   if(lv!=='LH')news=nwl?wlNew(lv):'';else if(!first)news='';
   if(!WL.ct){WL.ct=1;setTimeout(wlRoll,0);}

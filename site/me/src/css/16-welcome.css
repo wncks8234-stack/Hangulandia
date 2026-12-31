@@ -45,3 +45,10 @@
 .wl-w{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line2)}.wl-wt{font-size:15px;font-weight:700;color:var(--sub)}.wl-l.nw{margin:4px 0 0;padding:0;border:0}.wl-l.nw li{padding:8px 0}.wl-l.nw img{width:52px;height:52px;object-fit:contain;flex:none}.wl-l.nw li:first-child img{object-fit:cover;border-radius:14px}.wl-wn{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 @media (max-height:520px) and (min-width:600px){.wl-w{margin-top:8px;padding-top:6px}.wl-l.nw img{width:38px;height:38px}.wl-l.nw li{padding:3px 0}}
 @media (max-width:360px){.wl-pn b{font-size:20px;white-space:nowrap}.wl-pn{gap:10px}.wl-pn img{width:38px;height:38px}.wl-pd b{font-size:36px}}
+
+/* 2026-12-31 씨앗: 새로 열린 것 = 그림과 이름만 */
+.wl-g{list-style:none;margin:22px 0 0;padding:24px 0 0;border-top:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}.wl-g li{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.wl-g img{height:72px;width:auto;border-radius:16px}.wl-g b{font-size:16px;font-weight:700;line-height:1.3;word-break:keep-all}
+.wlo.an .wl-g li{animation:moUp .45s .85s both}.wlo.an .wl-g li:nth-child(2){animation-delay:1s}.wlo.an .wl-g li:nth-child(3){animation-delay:1.15s}.wlo.an .wl-g li:nth-child(4){animation-delay:1.3s}
+@media (max-width:360px){.wl-g{gap:16px 10px;padding-top:16px;margin-top:16px}.wl-g img{height:54px}.wl-g b{font-size:14.5px}}
+@media (max-height:520px) and (min-width:600px){.wl-g{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;padding-top:12px}.wl-g img{height:48px}.wl-g b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.wlo.an .wl-g li{animation:none}}

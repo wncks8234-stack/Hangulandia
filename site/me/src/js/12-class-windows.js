@@ -217,8 +217,8 @@ var FAQ={ko:[
   ['Quiero borrarla','Mantén presionado el ícono y toca “Eliminar” (iPhone) o “Desinstalar” (Android).']]};
 
 /* 단계별 화면 그림 (실제 화면을 단순하게 그린 것, 노란 동그라미 = 누를 곳) */
-var INSTLAB={ko:{addr:'앱 주소',ahs:'홈 화면에 추가',inst:'설치',cancel:'취소',newtab:'새 탭',bm:'북마크',hist:'방문 기록',set:'설정',share:'공유',copy:'복사',rl:'읽기 목록에 추가',add:'추가',webapp:'웹 앱으로 열기',instq:'앱을 설치할까요?',browser:'크롬',safari:'사파리'},
- es:{addr:'Dirección',ahs:'Agregar a inicio',inst:'Instalar',cancel:'Cancelar',newtab:'Nueva pestaña',bm:'Favoritos',hist:'Historial',set:'Configuración',share:'Compartir',copy:'Copiar',rl:'Lista de lectura',add:'Agregar',webapp:'Abrir como app web',instq:'¿Instalar la app?',browser:'Chrome',safari:'Safari'}};
+var INSTLAB={ko:{addr:'앱 주소',ahs:'홈 화면에 추가',ahsA:'홈 화면에 추가',inst:'설치',cancel:'취소',newtab:'새 탭',bm:'북마크',hist:'방문 기록',set:'설정',share:'공유',copy:'복사',rl:'읽기 목록에 추가',add:'추가',webapp:'웹 앱으로 열기',instq:'앱을 설치할까요?',browser:'크롬',safari:'사파리'},
+ es:{addr:'Dirección',ahs:'Agregar a inicio',ahsA:'Agregar a la pantalla principal',inst:'Instalar',cancel:'Cancelar',newtab:'Nueva pestaña',bm:'Favoritos',hist:'Historial',set:'Configuración',share:'Compartir',copy:'Copiar',rl:'Lista de lectura',add:'Agregar',webapp:'Abrir como app web',instq:'¿Instalar la app?',browser:'Chrome',safari:'Safari'}};
 function mk(dev,i){
   var L=INSTLAB[lang],o=[],W=150,H=300,AD='coreanayoolmi.com/app',Y='#F4D36B',INK='#3F3129',G='#B9ADA2',LN='#E6DCCD';
   function r(x,y,w,h,f,rx,st){o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+f+'"'+(st?' stroke="'+st+'"':'')+'/>');}
@@ -233,7 +233,7 @@ function mk(dev,i){
     else if(i===5){homeScr(null,'',0,1);appIcon(45,90,1);}
     else{r(0,0,W,30,'#fff',18);r(8,9,112,14,'#F0EBE4',7);tx(14,19,AD,7,i===1?INK:G);o.push('<circle cx="137" cy="12" r="1.6" fill="'+INK+'"/><circle cx="137" cy="16" r="1.6" fill="'+INK+'"/><circle cx="137" cy="20" r="1.6" fill="'+INK+'"/>');page(40);
       if(i===1)o.push('<rect x="5" y="6" width="118" height="20" rx="10" fill="none" stroke="'+Y+'" stroke-width="3"/>');if(i===2)hl(137,16,9);
-      if(i===3){r(52,6,94,112,'#fff',6,LN);[L.newtab,L.bm,L.hist,L.ahs,L.set].forEach(function(t2,k){tx(60,24+k*20,t2,7,INK,k===3);});o.push('<rect x="54" y="70" width="90" height="16" rx="8" fill="none" stroke="'+Y+'" stroke-width="3"/>');}
+      if(i===3){var mx=lang==='es'?24:52;r(mx,6,146-mx,112,'#fff',6,LN);[L.newtab,L.bm,L.hist,L.ahsA,L.set].forEach(function(t2,k){tx(mx+7,24+k*20,t2,7,INK,k===3);});o.push('<rect x="'+(mx+2)+'" y="74" width="'+(142-mx)+'" height="16" rx="8" fill="none" stroke="'+Y+'" stroke-width="3"/>');}
       if(i===4){r(0,0,W,H,'rgba(63,49,41,.35)',18);r(10,180,130,100,'#fff',10);tx(20,200,L.inst,9,INK,1);appIcon(20,210);tx(58,228,'HANGULANDIA',7,INK,1);tx(70,268,L.cancel,7,G,0,'middle');tx(115,268,L.inst,8,INK,1,'middle');o.push('<rect x="95" y="257" width="40" height="16" rx="8" fill="none" stroke="'+Y+'" stroke-width="3"/>');}}
   }else if(dev==='ios'){
     if(i===0){homeScr('<circle cx="X" cy="Y" r="11" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M X Y l5 -5 l-2 7 z" fill="'+INK+'"/>',L.safari,1);}
@@ -242,7 +242,7 @@ function mk(dev,i){
       o.push('<g fill="none" stroke="'+INK+'" stroke-width="1.6" stroke-linecap="round"><path d="M75 '+(H-16)+'v-8M72 '+(H-21)+'l3-3 3 3"/><path d="M70 '+(H-19)+'h-1v8h12v-8h-1"/></g><circle cx="120" cy="'+(H-15)+'" r="1.4" fill="'+INK+'"/><circle cx="125" cy="'+(H-15)+'" r="1.4" fill="'+INK+'"/><circle cx="130" cy="'+(H-15)+'" r="1.4" fill="'+INK+'"/>');
       if(i===1)o.push('<rect x="7" y="'+(H-43)+'" width="136" height="22" rx="11" fill="none" stroke="'+Y+'" stroke-width="3"/>');if(i===2){hl(75,H-15,10);}
       if(i===3){r(0,130,W,H-130,'#fff',16,LN);tx(75,148,L.share,8,INK,1,'middle');[L.copy,L.rl,L.ahs].forEach(function(t2,k){r(10,160+k*26,130,20,'#F7F2EA',6);tx(18,173+k*26,t2,7,INK,k===2);});o.push('<rect x="8" y="210" width="134" height="24" rx="8" fill="none" stroke="'+Y+'" stroke-width="3"/>');}
-      if(i===4){r(0,40,W,H-40,'#fff',16,LN);tx(16,60,L.cancel,7,G);tx(134,60,L.add,8,INK,1,'end');o.push('<rect x="112" y="50" width="30" height="15" rx="7" fill="none" stroke="'+Y+'" stroke-width="3"/>');appIcon(14,76);r(52,80,88,16,'#F7F2EA',5);tx(56,91,'HANGULANDIA',7,INK,1);r(10,124,130,22,'#F7F2EA',6);tx(16,138,L.webapp,7,INK);r(114,129,20,12,'#A9D69A',6);o.push('<circle cx="128" cy="135" r="5" fill="#fff"/>');}}
+      if(i===4){r(0,40,W,H-40,'#fff',16,LN);tx(16,60,L.cancel,7,G);tx(134,60,L.add,8,INK,1,'end');o.push('<rect x="'+(lang==='es'?98:112)+'" y="50" width="'+(lang==='es'?44:30)+'" height="15" rx="7" fill="none" stroke="'+Y+'" stroke-width="3"/>');appIcon(14,76);r(52,80,88,16,'#F7F2EA',5);tx(56,91,'HANGULANDIA',7,INK,1);r(10,124,130,22,'#F7F2EA',6);tx(16,138,L.webapp,7,INK);r(114,129,20,12,'#A9D69A',6);o.push('<circle cx="128" cy="135" r="5" fill="#fff"/>');}}
   }else{
     var PW=150,PH=110;o=[];r(0,0,PW,PH,'#FBF9F5',8,G);r(0,0,PW,20,'#fff',8);r(6,5,110,11,'#F0EBE4',5);tx(10,13,L.addr,6,G);
     o.push('<g fill="none" stroke="'+INK+'" stroke-width="1.2"><rect x="104" y="7" width="9" height="6" rx="1"/><path d="M108.5 8.5v3M107 10.5l1.5 1.5 1.5-1.5"/></g><circle cx="140" cy="8" r="1.1" fill="'+INK+'"/><circle cx="140" cy="11" r="1.1" fill="'+INK+'"/><circle cx="140" cy="14" r="1.1" fill="'+INK+'"/>');
