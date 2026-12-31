@@ -1,16 +1,16 @@
 /* ---------- 2026-12-30 18:16 사장님: 결제한 학생 온보딩 ----------
-   ① 열렸어요(이용권 · 늘어난 것 · 새 메뉴) → ② AI 고르기(js/07의 vOnboard 그대로) → ③ 휴대폰(홈 화면 추가 · QR, js/30의 vReady) → '내 수업'에서 직접 해 보기(cc)
+   ① 열렸어요(이용권 · 늘어난 것 · 새 메뉴) → ② AI 고르기(js/07의 vOnboard 그대로) → ③ 앱 설치(js/30의 vAppIn, PC는 QR) → '내 수업'에서 직접 해 보기(cc)
    무료 학생에게는 안 나옴. 다시 결제하거나 다른 레벨을 산 학생은 ①만.
    기록: 서버 web_onboard의 ready = ①을 봄, seen = 끝까지 봄(새 기록 없음). 해 보기는 이 기기에만(yl-cch) */
-var WL={ic:0,sk:0,ct:0};
+var WL={sk:0,ct:0};
 function wlFresh(){return !!(mine().length&&(RD.lv||(ONB&&!ONB.ready)));}
 function wlFirst(){return !!(ONB&&!ONB.seen);}
-function wlStep(){if(!mine().length)return '';if(wlFresh())return 'open';if(!wlFirst())return '';if(needOnboard()&&!WL.sk)return 'ai';return SA||ONB.icon?'':'icon';}
-function wlN(){var a=['open'];if(needOnboard()||WL.ai)a.push('ai');if(!SA&&!(ONB&&ONB.icon&&!WL.ic))a.push('icon');return a;}
+function wlStep(){if(!mine().length)return '';if(wlFresh())return 'open';if(!wlFirst())return '';if(needOnboard()&&!WL.sk)return 'ai';return 'icon';}
+function wlN(){var a=['open'];if(needOnboard()||WL.ai)a.push('ai');a.push('icon');return a;}
 function wlTop(k,skip){if(!wlFirst())return '<span></span>';var a=wlN(),i=a.indexOf(k)+1;return '<span>'+i+' / '+a.length+'</span>'+(skip?'<button class="lk" data-act="wlskip">'+lc('건너뛰기','Saltar')+'</button>':'');}
 function wlView(){var s=wlStep();if(!s&&wlFirst()&&mine().length)setTimeout(function(){if(!wlStep()&&wlFirst())wlEnd();},0);/* 남은 단계가 없으면(아이콘으로 연 창에서 AI가 마지막일 때) 바로 끝맺음 */if(s==='open')return wlOpen();if(s==='ai'){WL.ai=1;setTimeout(function(){if(document.getElementById('ob1')&&!document.querySelector('#ob1.ready'))obEnter();},0);
     return '<div class="on1 wla"><div class="on1-t">'+wlTop('ai',1)+'</div>'+vOnboard().replace(/<p class="ob1p">[^<]*<\/p>/,'<p class="ob1p">'+lc('매일 오늘 할 공부를 정해 주고, 수업에서도 곁에 있어요. 눌러서 인사를 들어 보세요.','Cada día te dice qué estudiar y te acompaña en clase. Toca una y te saluda.')+'</p>')+'</div>';}
-  if(s==='icon'){WL.ic=1;return vReady();}return '';}
+  if(s==='icon')return vAppIn();return '';}
 /* 이 레벨의 조각 수(영상이 있는 강의의 조각을 다 알 때만)와 교재 쪽수 */
 function wlCount(lv){var A=lessonsOf(lv),n=0,ok=A.length>0,pg=0;A.forEach(function(L){var P=ptOf(L.id),k=P&&P.ready?(P.parts||[]).length:0;if(!k)ok=false;n+=k;pg+=L.pdf?BOOK[L.id]||0:0;});return {les:A.length,parts:ok?n:0,pg:pg};}
 function wlOpen(){

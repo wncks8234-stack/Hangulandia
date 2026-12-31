@@ -64,6 +64,7 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .on1-m{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
 .on1 h1{font-size:34px;line-height:1.25;margin:0 0 10px}.on1 .on1-p{font-size:18px;line-height:1.6;color:var(--sub);margin:0}
 .on1-b{display:flex;flex-direction:column;align-items:center;gap:4px}.on1-b .pill{width:100%;min-height:54px;font-size:18px;text-align:center;display:flex;align-items:center;justify-content:center}.on1-b .lk{padding:14px;font-size:16px}
+.on1-s{background:none;border:0;padding:12px 8px;margin-top:6px;font:inherit;font-size:14px;line-height:1.45;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .on1-y{width:150px;height:auto;margin:0 0 22px}
 .on1-ic{display:flex;align-items:center;gap:16px;margin:28px 0 0}.on1-ic img{width:68px;height:68px;border-radius:16px;flex:none}.on1-ic p{margin:0;font-size:17px;line-height:1.5}
 .on1-ac{margin:24px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.on1-ac b{display:block;color:var(--ink);font-size:16px}

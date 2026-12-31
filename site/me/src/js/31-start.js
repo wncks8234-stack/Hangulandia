@@ -55,6 +55,8 @@ document.addEventListener('click',function(e){
   if(el.dataset.act==='login'){login();}
   else if(el.dataset.act==='swacct'){clear();login(1);}
   else if(el.dataset.act==='rdadd')rdAdd();
+  else if(el.dataset.act==='rdback')rdWebOk();
+  else if(el.dataset.act==='rdapp')rdApp();
   else if(el.dataset.act==='rdlater')rdLater();
   else if(el.dataset.act==='wlnext')wlNext();
   else if(el.dataset.act==='wlskip')wlNext();
