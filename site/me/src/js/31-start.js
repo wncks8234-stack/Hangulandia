@@ -18,7 +18,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-act],[data-adbk],[data-ntx],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axtr],[data-tng],[data-tnp],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr],[data-obre]');if(!el)return;
+  var el=e.target.closest('[data-act],[data-adin],[data-adbk],[data-ntx],[data-ofr],[data-ofm],[data-ofms],[data-ofc],[data-ofx],[data-ofxa],[data-ofxo],[data-ofxmo],[data-ofxe],[data-ofxq],[data-ofxc],[data-ofxd],[data-ofxu],[data-axo],[data-axtr],[data-tng],[data-tnp],[data-axx],[data-axe],[data-axg],[data-axp],[data-axok],[data-lang],[data-lv],[data-pdf],[data-buy],[data-ai],[data-ob],[data-obmin],[data-goal],[data-min],[data-pick],[data-dev],[data-copy],[data-bv],[data-rt],[data-ads],[data-adul],[data-rai],[data-hae],[data-hai],[data-hah],[data-har],[data-xa],[data-xn],[data-xs],[data-xgo],[data-xj],[data-wbl],[data-wbg],[data-wba],[data-wbo],[data-wby],[data-wbp],[data-wbx],[data-wbw],[data-wbs],[data-wbr],[data-wbk],[data-adset],[data-adclose],[data-adtab],[data-ta],[data-tb],[data-tr],[data-gl],[data-ch],[data-chy],[data-chn],[data-chr],[data-obre]');if(!el)return;
   if(el.dataset.ofr||el.dataset.ofm||el.dataset.ofms||el.dataset.ofc||el.dataset.ofx||el.dataset.ofxa!==undefined||el.dataset.ofxo||el.dataset.ofxmo||el.dataset.ofxe||el.dataset.ofxq||el.dataset.ofxc||el.dataset.ofxd||el.dataset.ofxu){ofClick(el);return;}
   if((el.dataset.tng||el.dataset.tnp||el.dataset.axtr||el.dataset.axo||el.dataset.axx||el.dataset.axe||el.dataset.axg||el.dataset.axp||el.dataset.axok)&&axClick(el))return;
   if(el.dataset.ta!==undefined){testAnswer(+el.dataset.ta);return;}
@@ -26,7 +26,8 @@ document.addEventListener('click',function(e){
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
   if(el.dataset.gl){var gi=document.getElementById('gto');if(gi)GF.to=gi.value;GF.lv=el.dataset.gl;route();var gf=document.querySelector('.gform');if(gf)gf.scrollIntoView({block:'center'});return;}
   if(el.dataset.ch){chPick(el.dataset.ch);return;}
-  if(el.dataset.adtab){AD.tab=el.dataset.adtab;if(AD.tab==='ops')OPS.d=null;if(AD.tab==='pay')AD.pay=null;route();return;}
+  if(el.dataset.adtab){AD.tab=el.dataset.adtab;AD.sel=null;OPS.res='';if(AD.tab==='ops')OPS.d=null;if(AD.tab==='pay'||AD.tab==='pl')AD.pay=null;route();scrollTo(0,0);return;}
+  if(el.dataset.adin){INB=(INB||[]).filter(function(m){return String(m.id)!==el.dataset.adin;});toast('처리함으로 옮겼어요');route();return;}
   if(el.dataset.xa){exAnswer(+el.dataset.xa);return;}
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}
   if(el.dataset.xs){exSubmit();return;}
@@ -38,7 +39,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.ntx){try{localStorage.setItem('yl-notice-x',el.dataset.ntx);}catch(_){}ylNotice(0);return;}
   if(el.dataset.adbk){var bi=+el.dataset.adbk,bu=AD.sel;if(!el.dataset.go){AD.bkq=bi;route();return;}if(AD.bkb)return;AD.bkb=1;
     rpc('admin_backup_restore',{p_id:bi,p_user:bu}).then(function(r){AD.bkb=0;toast(r&&r.ok?'되돌렸어요':'그 사본은 이미 지워졌어요');adLoad();adLog(bu);}).catch(function(){AD.bkb=0;toast(t('netErr'));});return;}
-  if(el.dataset.ads){AD.sel=AD.sel===el.dataset.ads?null:el.dataset.ads;AD.close=null;if(AD.sel)adLog(AD.sel);route();return;}
+  if(el.dataset.ads){AD.sel=AD.sel===el.dataset.ads?null:el.dataset.ads;AD.close=null;AD.op={};if(el.dataset.adst)AD.tab='st';if(AD.sel)adLog(AD.sel);route();scrollTo(0,0);return;}
   if(el.dataset.adclose){AD.close=AD.sel+el.dataset.adclose;route();return;}
   if(el.dataset.adset){var lv0=el.dataset.adset,en=el.dataset.adend;if(el.dataset.adpick){var di=document.querySelector('[data-addate="'+lv0+'"]');en=di&&di.value;if(!en){toast('날짜를 골라 주세요');return;}}adSet(AD.sel,lv0,en);return;}
   if(el.dataset.rt){rmSet(el.dataset.rt);return;}

@@ -98,3 +98,28 @@ body:has(.aibg.dark) .rail .rbg path{fill:#141230}
 
 .tbl.more li>a{display:flex;align-items:center;justify-content:space-between;width:100%;color:inherit;text-decoration:none}.tbl.more li{align-items:center}
 
+
+/* 2026-12-31 사장님: 관리자 화면을 차분하게. 한 줄씩, 눌러야 펼쳐짐 */
+.adw{max-width:680px;margin:0 auto}.adh0{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.adw .adtab{gap:24px;border:0;margin:0 0 20px}.adw .adtab button{font-size:16px}
+.adw .adh{font-size:13px;font-weight:500;color:var(--mute);margin:34px 0 2px}.adw h1.hi{margin:4px 0 14px}
+.adw .lk{font-size:14px;font-weight:500;white-space:nowrap;min-height:44px;padding:0 2px}.adw .lk:disabled{opacity:.5}
+.adw .ops-dot{width:9px;height:9px}.adw .ops-dot.red{background:#C95B4A}.adw .ops-dot.yellow{background:#E0A93A}.adw .ops-dot.green{background:#9DB98A}
+.adp{font-size:13px;line-height:1.6;color:var(--sub);margin:0 0 12px;word-break:keep-all}.adct{margin:0 0 4px}
+.adbkb{font-size:14px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.adbkb::before,.adrw::after,.adf>summary::after,.ads button::after{content:'';flex:none;width:7px;height:7px;border:solid #B9AB9D;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.adbkb::before{transform:rotate(-135deg)}
+.adtd{display:flex;align-items:center;gap:10px}.adtd b{font-size:19px;font-weight:500}.adtd .lk{margin-left:auto;color:var(--mute);font-size:13px;font-weight:400}
+.adi{list-style:none;margin:0;padding:0}.adi li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.adi li:last-child{border-bottom:0}
+.adi li>div,.adim{flex:1;min-width:0;text-align:left}.adi b{display:block;font-size:15px;font-weight:500;line-height:1.45;word-break:keep-all}.adi small{font-size:13px;line-height:1.5;margin-top:2px;overflow-wrap:anywhere}.adi li>small{max-width:38%;text-align:right;margin:0}
+.adw .ops-it{margin:8px 0 0}.adw .ops-it li{display:block;padding:6px 0;border:0;font-size:13px}.adw .ops-it li>small{max-width:none;text-align:left}
+.adrw,.ads button,.adf>summary{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 2px;text-align:left;font-size:15px;color:var(--ink);cursor:pointer}
+.adrw,.adf,.ads li{border-bottom:1px solid var(--line)}.adrw>span,.adf>summary>span,.adsn{flex:1;min-width:0}.adrw small,.adf>summary small{font-size:13px;text-align:right;max-width:58%}
+.adf>summary{list-style:none}.adf>summary::-webkit-details-marker{display:none}.adf>summary::after{transform:rotate(135deg)}.adf[open]>summary::after{transform:rotate(-45deg)}.adfb{padding:2px 2px 18px}
+.adnm{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin:30px 0 0}.adnm b{display:block;font-size:19px;font-weight:500;line-height:1.35;margin-top:2px}.adnt{margin:10px 0 0}
+.adw .adq{max-width:none;align-items:center;margin:0 0 14px}
+.ads{list-style:none;margin:0;padding:0}.ads button{min-height:64px}.adsn>b{display:block;font-size:15px;font-weight:500}.adsn em{font-style:normal;font-weight:400;font-size:12px;color:var(--mute);margin-left:8px}
+.adsl{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;color:var(--sub)}.adsl i{font-style:normal;display:flex;align-items:center;gap:6px;white-space:nowrap}.adsl u{width:9px;height:9px;border-radius:3px}
+.adw .ada b{font-weight:500}.adme{font-size:13px;color:var(--sub);line-height:1.7;margin:0 0 4px;overflow-wrap:anywhere}.adfs{margin-top:18px;border-top:1px solid var(--line)}
+.adw .chip{border:0;background:none;border-radius:0;padding:0 2px;margin-right:12px;min-height:44px;font-size:14px;font-weight:500;color:var(--gold)}.adw .chip.adx{color:#A6473C}
+.adw .adlv:first-of-type{border-top:0}.adw .adlva{gap:4px}.adw .adk{align-items:center}.adw .ops-fix{max-width:none;align-items:center}.adw .ops-fix .lk{border:0}.adw .ops-g{margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--sub)}
+.adw .rs-f .chip{margin:0}.adw .rs-q .lk{margin-right:4px}

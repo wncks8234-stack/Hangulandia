@@ -157,7 +157,7 @@ function ofClick(el){
   if(el.dataset.ofm){var m=el.dataset.ofm==='1';ofGo(function(){OF.meet=m;OF.say='';});if(m)ofMeetStart();else{clearInterval(OFT.timer);OFT.timer=null;}return;}
   if(el.dataset.ofc){var k=el.dataset.ofc;OF.say=OF.say===k?'':k;route();}
 }
-function vAdPay(){
+function vAdPay(T){
   if(AD.pay===null&&!AD.payBusy){AD.payBusy=true;payCfg().then(function(){return Promise.all([rpc('admin_pay_list',{p_limit:30}),rpc('admin_pay_blocked',{p_limit:30}).catch(function(){return [];}),rpc('admin_pay_consents',{p_limit:50}).catch(function(){return [];})]);}).then(function(a){var r=a[0];AD.blk=a[1]||[];AD.cons=a[2]||[];AD.pay=r||[];AD.payBusy=false;if(/^#\/?admin/.test(location.hash))route();}).catch(function(){AD.pay=[];AD.payBusy=false;AD.payErr=1;if(/^#\/?admin/.test(location.hash))route();});}
   var env=PAY.cfg&&PAY.cfg.env,st=env==='live'?'<b class="ok">실제 결제 중</b>':env==='sandbox'?'<b>테스트 모드</b> · 관리자 계정에만 결제창이 떠요':'<b>결제 꺼짐</b> · 학생에게는 "질문하기로 알려 주세요"가 보여요';
   var S5=[['학생','결제 화면에서 구매하기','카드 · PayPal · 애플페이 · 구글페이'],
@@ -178,7 +178,9 @@ function vAdPay(){
   if(P===null)list='<p class="sm">불러오는 중…</p>';
   else if(!P.length)list='<p class="sm">'+(AD.payErr?'불러오지 못했어요. 새로고침해 주세요.':'아직 결제가 없어요.')+'</p>';
   else list='<ul class="adg">'+P.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+lvName(x.level)+' · US$'+(+x.amount).toFixed(2)+' · '+esc(String(x.email||'').split('@')[0])+(x.env==='sandbox'?' · 테스트':'')+'<small>'+(x.status==='refunded'?'환불됨':x.status==='active'?adKDate(x.ends_at)+'까지':esc(x.status))+'</small></li>';}).join('')+'</ul>';
-  return '<p class="sm" style="margin:0 0 18px">지금 상태: '+st+'</p><h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list+'<h2 class="adh">약관 동의 기록</h2>'+((AD.cons||[]).length?'<ul class="adg">'+AD.cons.map(function(x){var d=new Date(x.at);return '<li><span>'+adDate(x.at)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Seoul'})+'</span>'+(x.level==='ALL'?'세 레벨':lvName(x.level))+' '+x.days+'일'+(x.gift?' · 선물':'')+' · '+esc(x.email||'')+'<small>약관 '+esc(x.terms)+' · '+(x.lang==='es'?'스페인어':'한국어')+' 화면 · '+esc(x.txn||'')+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요. 결제하면 동의한 시각이 여기 남아요.</p>');
+  var top='<p class="adp">지금 상태: '+st+'</p>';
+  if(T==='pay')return top+'<h2 class="adh">결제가 되면</h2>'+flow+refund+'<h2 class="adh">한 건에 받는 돈</h2>'+money+who;
+  return top+(AD.blk&&AD.blk.length?'<h2 class="adh">막힌 결제 · 환불해 주세요</h2><p class="sm">결제는 됐지만 살 수 없는 레벨이라 열지 않았어요. Paddle → 거래에서 이 거래를 찾아 환불해 주세요.</p><ul class="adg">'+AD.blk.map(function(x){return '<li><span>'+adDate(x.at)+'</span>'+esc(lvName(x.level||'')||'?')+' · '+esc(String(x.email||'').split('@')[0])+' · '+esc(x.txn_id||'')+(x.env==='sandbox'?' · 테스트':'')+'<small>'+esc(x.why||'')+'</small></li>';}).join('')+'</ul>':'')+'<h2 class="adh">최근 결제</h2>'+list+'<h2 class="adh">약관 동의 기록</h2>'+((AD.cons||[]).length?'<ul class="adg">'+AD.cons.map(function(x){var d=new Date(x.at);return '<li><span>'+adDate(x.at)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Seoul'})+'</span>'+(x.level==='ALL'?'세 레벨':lvName(x.level))+' '+x.days+'일'+(x.gift?' · 선물':'')+' · '+esc(x.email||'')+'<small>약관 '+esc(x.terms)+' · '+(x.lang==='es'?'스페인어':'한국어')+' 화면 · '+esc(x.txn||'')+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요. 결제하면 동의한 시각이 여기 남아요.</p>');
 }
 function adDetail(x){
   var plus=function(base,m){var d=new Date(base.getTime()+9*3600000);d.setUTCMonth(d.getUTCMonth()+m);return localISO(d);};
@@ -188,21 +190,23 @@ function adDetail(x){
       '<input type="date" value="'+cur+'" data-addate="'+l+'" aria-label="'+lvName(l)+' 끝나는 날"><button class="chip" data-adset="'+l+'" data-adpick="1">날짜로 저장</button>'+
       (o?(close?'<button class="chip adx" data-adset="'+l+'" data-adend="">정말 닫을까요?</button>':'<button class="lk" data-adclose="'+l+'">닫기</button>'):'')+'</div>')+'</div>';}).join('');
   var log=AD.log===null?'<p class="sm">불러오는 중…</p>':(AD.log.length?'<ul class="adg">'+AD.log.map(function(g){return '<li><span>'+adDate(g.at)+'</span>'+esc(adLogTxt(g))+'<small>'+esc(String(g.by||'').split('@')[0])+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 기록이 없어요.</p>');
-  return '<div class="add"><div class="adst"><span>나라 <b>'+esc(x.country||'-')+'</b></span><span>마친 강의 <b>'+x.lessons_done+'</b></span><span>당근 <b>'+x.carrots+'</b></span><span>카페 코인 <b>'+x.coins+'</b></span></div>'+
-    '<h3>레벨 이용 기간</h3><p class="sm">홈페이지 학생 공간과 앱이 함께 열리고 닫혀요. +개월은 지금 끝나는 날(없으면 오늘)부터 더해요.</p>'+rows+
-    adLvBox(x)+
-    '<h3>당근 주기 · 빼기</h3><form class="adk" data-adk="'+x.id+'"><input type="number" name="n" placeholder="예: 50 또는 -20" required aria-label="당근 수"><input type="text" name="note" placeholder="이유 (꼭 적기)" required aria-label="이유"><button class="chip" type="submit">적용</button></form>'+
-    adRescueBox(x)+
-    '<h3>변경 기록</h3>'+log+'</div>';
+  var on=LVS.filter(function(l){return adOpen(x,l);}).map(function(l){return lvName(l)+' '+adEnd(x,l);}).join(' · '),bn=AD.bk&&AD.bk.list?AD.bk.list.length:0,c=(AD.lv&&AD.lv.can)||{},can=['SS','GE'].filter(function(l){return c[l];}).map(lvName).join(' · ');
+  return '<h1 class="hi hand">'+esc(x.name||String(x.email||'').split('@')[0])+'</h1><p class="adme">'+esc(x.email||'')+'<br>'+[x.country?esc(x.country):'','가입 '+adDate(x.joined),'최근 '+(x.last_seen?adDate(x.last_seen):'-'),'마친 강의 '+x.lessons_done].filter(Boolean).join(' · ')+'</p>'+adApp(x)+'<div class="adfs">'+
+    adF('u1','이용 기간',on||'닫혀 있어요','<p class="adp">학생 화면과 앱이 함께 열리고 닫혀요. 더하는 기간은 지금 끝나는 날부터 세요.</p>'+rows)+
+    (x.staff?'':adF('u2','레벨 허락',AD.lv?(can?can+' 살 수 있어요':'없어요'):'',adLvBox(x)))+
+    adF('u3','당근 주기 · 빼기','당근 '+x.carrots+' · 코인 '+x.coins,'<form class="adk" data-adk="'+x.id+'"><input type="number" name="n" placeholder="예: 50 또는 -20" required aria-label="당근 수"><input type="text" name="note" placeholder="이유 (꼭 적기)" required aria-label="이유"><button class="lk" type="submit">적용</button></form>')+
+    adF('u4','앱 기록 되돌리기',AD.bk?(bn?'사본 '+bn+'개':'사본 없음'):'',adRescueBox(x))+
+    adF('u5','겪은 오류',AD.er?(AD.er.length?AD.er.length+'가지':'없음'):'',adErrBox())+
+    adF('u6','변경 기록',AD.log?(AD.log.length?AD.log.length+'건':'없음'):'',log)+'</div>';
 }
 function adLvBox(x){
   var v=AD.lv;if(x.staff)return '';
-  if(!v)return '<h3>레벨 테스트 · 구매 허락</h3><p class="sm">불러오는 중…</p>';
+  if(!v)return '<p class="sm">불러오는 중…</p>';
   var tt=v.test,u=v.unlocks||{},c=v.can||{};
   var test=tt?'레벨 테스트: <b>'+lvName(tt.best)+'</b> (한글 '+tt.h+'/6 · 생활 표현 '+tt.l+'/7 · 문법 '+tt.g+'/12 · '+tt.tries+'번)':'레벨 테스트: 아직 안 봤어요';
   var row=function(l,on,lbl,off){return '<div class="adlv">'+lvIcon(l,'lvi')+'<div class="adlvt"><b>'+lbl+'</b><small>'+(c[l]?'살 수 있어요':'아직 못 사요')+'</small></div><div class="adlva">'+
     (on?'<button class="chip" data-adul="'+l+'" data-adon="0">'+off+'</button>':'<button class="chip" data-adul="'+l+'" data-adon="1">'+lbl+'</button>')+'</div></div>';};
-  return '<h3>레벨 테스트 · 구매 허락</h3><p class="sm">'+test+'</p>'+
+  return '<p class="adp">'+test+'</p>'+
     row('SS',u.SS&&u.SS.on,'새싹 결제 열기','새싹 허락 취소')+
     row('GE',u.GE&&u.GE.on,'꽃잎 올라가기 합격','꽃잎 합격 취소');
 }
