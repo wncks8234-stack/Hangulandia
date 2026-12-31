@@ -1,6 +1,6 @@
 function vAI(){if(!isPaid())return shell('ai',lockPg(lc('AI 학습 플래너는 레벨을 시작하면 열려요','El planificador IA se abre con un nivel'),[lc('AI 4개 중 하나를 골라요','Elige una de las 4 IAs'),lc('성격과 말투, 학습 목표를 맞춰요','Ajusta su personalidad y tu meta'),lc('매일 오늘 할 일을 알려 줘요','Cada día te dice qué hacer')]));
   GLD={};tuneDef();try{if(TFIRST&&!localStorage.getItem('yl-tf')){var tf=new Date();localStorage.setItem('yl-tf',tf.getFullYear()+'-'+tf.getMonth()+'-'+tf.getDate());}}catch(e){}
-  setTimeout(function(){aiGlide(true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){aiGlide(true);});},0);if(isPaid()){tuneLoad();dgLoad();}tvGo();
+  setTimeout(function(){aiGlide(true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){aiGlide(true);});},0);if(isPaid()){tuneLoad();dgLoad();if(PT.d===null)ptLoad(function(){dgDraw();});}tvGo();
   var a=myAI(),p=plan(),pk=todayPick(),lv=curLevel(),b=baseMin(lv),ko=lang==='ko',dark=a.id==='ai_firefly';
   var mm=function(k,base){return Math.max(5,Math.round((base||b)*MULT[k]/5)*5);};
   if(isPaid()&&TNO&&!AX.seen){AX.chat='how';AX.seen=true;}
@@ -48,12 +48,12 @@ function isoN(iso){var p=String(iso).slice(0,10).split('-');return Math.round(Da
 function comeRate(){var rn=null;try{rn=JSON.parse((appSt()||{})['yoolmi-rnd-'+curLevel()]||'null');}catch(e){}var sp=rn&&rn.c&&rn.d?rn.d-rn.s+1:0;return sp>3?Math.min(1,rn.c/sp):1;}
 function dgLight(){return isPaid()&&awayDays()>=3&&comeRate()>=.5;}
 /* 2026-12-27 율미: 앱과 같은 계획. 강의는 천천히 사흘 · 골고루 이틀 · 먼저 하루에 한 조각(15분). 앱이 아직 앞 챕터를 연습 중이면 다음 강은 기다림. 날이 모자라면 더 자주, 더 많이 */
-function lecPlan(){var L=contLesson(),lv=curLevel(),R=dgRemain(lv),td=isoN(todayISO()),g=plan().goal,d=g?dgDays(g):40,rn=null;
+function lecPlan(){var L=contLesson(),lv=curLevel(),R=dgRemain(lv),td=isoN(todayISO()),g=plan().goal,d=g?dgDays(g):mLearn(lv),end=axEnd(),rn=null;
   try{rn=JSON.parse((appSt()||{})['yoolmi-rnd-'+lv]||'null');}catch(e){}
-  var days=Math.max(1,Math.round(d*comeRate())),n=Math.max(1,Math.ceil(R.v/15)),st=Math.max(1,Math.min([3,2,1][mSt()],Math.floor(days/n))),v=15;/* 하루 최대 강의 한 조각(앱 dayFit과 같음, 12/27 사장님) */
+  var days=Math.max(1,Math.round(d*comeRate())),n=Math.max(1,lecLeft(lv)),st=end&&daysTo(endOf(lv))<=7?1/* 끝나기 7일 전부터는 미루지 않음 */:Math.max(1,Math.min([3,2,1][mSt()],n>1?Math.floor((days-1)/(n-1)):days)),v=15;/* 하루 최대 강의 한 조각(앱 dayFit과 같음, 12/27 사장님) */
   var last=(S.days||[]).reduce(function(a,x){var k=x.s>0?isoN(x.d):0;return k<td&&k>a?k:a;},0),today=daySec(todayISO())>0;
-  var wait=!!(L&&rn&&rn.n&&L.level===lv&&L.no>rn.n&&!(L.seconds>0)&&td-rn.s<=14);
-  return {v:v,st:st,due:R.v>0&&(today||(!last||td-last>=st)&&!wait)};}
+  var wait=!!(L&&rn&&rn.n&&L.level===lv&&L.no>rn.n&&!(L.seconds>0)&&td-rn.s<=8&&st>1);/* 한 챕터가 7일 남짓이라 8일까지만 */
+  return {v:v,st:st,n:n,due:R.v>0&&(today||(!last||td-last>=st)&&!wait)};}
 function lecTxt(P){return P.st===3?lc('사흘에 한 번 '+P.v+'분',P.v+' min cada 3 días'):P.st===2?lc('이틀에 한 번 '+P.v+'분',P.v+' min cada 2 días'):lc(P.v+'분',P.v+' min');}
 function dgDay(){var D=dgRec(),P=lecPlan();return {v:P.due?P.v:0,b:D.b,a:D.a};}
 function dGoal(){if(!isPaid())return null;var D=DGL||dgDay();return dgLight()?{v:0,b:0,a:D.a?1:0,light:1}:D;}
@@ -62,30 +62,34 @@ function dgAppN(){var D=dGoal(),A=appToday(),n=A&&A.it&&A.it.length?A.it.length:
 function dgRemain(lv){return lessonsOf(lv).reduce(function(o,L){if(!L.done){o.v+=L.duration?Math.max(0,(L.duration-(L.seconds||0))/60):(L.minutes||15);o.b+=BOOK[L.id]||10;}return o;},{v:0,b:0});}
 function dgDays(iso){return Math.max(1,Math.ceil((new Date(iso+'T00:00:00')-new Date(todayISO()+'T00:00:00'))/864e5)+1);}
 /* 새로 배우는 기간에 고르게 나눈 추천(2026-12-27: 적게 · 보통 · 많이 없앰) */
-function dgRec(){var R=dgRemain(curLevel()),g=plan().goal,d=g?dgDays(g):40;
-  return {v:Math.min(60,Math.max(5,Math.ceil(R.v/d/5)*5)),b:Math.min(10,Math.max(1,Math.ceil(R.b/d))),a:3,rec:1};} /* 앱 기본이 3칸 */
+function dgRec(){var lv=curLevel(),R=dgRemain(lv),g=plan().goal,d=g?dgDays(g):mLearn(lv);
+  return {v:[15,10,5][lecPlan().st-1],b:Math.min(6,Math.max(1,Math.ceil(R.b/d))),a:3,rec:1};}/* 하루에 많아도 강의 한 조각 · 교재 6쪽. v는 날마다로 나눈 평균 */ /* 앱 기본이 3칸 */
 function dgCur(){return TDD||DGL||dgRec();}
 function dgSame(a,b){return !!a&&!!b&&a.v===b.v&&a.b===b.b&&a.a===b.a;}
 function dgTxt(k,n){return k==='v'?lc(n+'분',n+' min'):k==='b'?lc(n+'쪽',n+(n===1?' pág.':' págs.')):lc('미션 '+n+'개',n+(n===1?' misión':' misiones'));}
 function dgAll(D){return ['v','b','a'].filter(function(k){return D[k];}).map(function(k){return ({v:lc('강의','clase'),b:lc('교재','material'),a:lc('앱','app')})[k]+' '+(k==='v'&&D.rec?lecTxt(lecPlan()):dgTxt(k,D[k]));}).join(' · ');}
 function dgBad(D){var R=dgRemain(curLevel());return (R.v>0&&!D.v)||(R.b>0&&!D.b);}
-function dgEnd(D){var R=dgRemain(curLevel()),e=new Date(todayISO()+'T00:00:00');e.setDate(e.getDate()+Math.max(1,D.v?Math.ceil(R.v/D.v):0,D.b?Math.ceil(R.b/D.b):0)-1);return localISO(e);}
+/* 강의를 다 보는 데 걸리는 날. 추천대로면 '며칠에 한 번'까지 셈 */
+function dgLecD(D,R){if(!D.v||!(R.v>0))return 0;if(D.rec){var P=lecPlan();return (P.n-1)*P.st+1;}return Math.ceil(R.v/D.v);}
+function dgEnd(D){var R=dgRemain(curLevel()),e=new Date(todayISO()+'T00:00:00');e.setDate(e.getDate()+Math.max(1,dgLecD(D,R),D.b?Math.ceil(R.b/D.b):0)-1);return localISO(e);}
 /* 이대로 하면 언제 끝나는지 + 목표 날짜와 비교 */
-function dgLine(D){var lv=curLevel(),R=dgRemain(lv),g=plan().goal,dv=D.v?Math.ceil(R.v/D.v):0,db=D.b?Math.ceil(R.b/D.b):0;
+function dgLine(D){var lv=curLevel(),R=dgRemain(lv),g=plan().goal,dv=dgLecD(D,R),en=axEnd(),db=D.b?Math.ceil(R.b/D.b):0;
   if(R.v+R.b<=0)return lc('강의와 교재를 다 했어요. 앱으로 복습해요','Ya terminaste las clases y el material. Repasa en la app');
   if((R.v>0&&!D.v)||(R.b>0&&!D.b)){var w=!D.v?lc('강의','las clases'):lc('교재','el material');return lc(w+' 목표가 0이면 '+lvName(lv)+'을 끝까지 마칠 수 없어요','Sin '+(D.v?'el material':'las clases')+' no podrás terminar '+lvName(lv));}
   var n=Math.max(dv,db),e=new Date(todayISO()+'T00:00:00');e.setDate(e.getDate()+n-1);var iso=localISO(e);
+  if(en&&iso>en)return lc('이대로 하면 이용 기간 안에 다 배우기는 어려워요','A este ritmo no alcanzas a ver todo');
+  if(en&&isoN(en)-isoN(iso)<3)return lc('이대로 하면 새로 배우기는 '+fmtShort(iso)+'쯤 끝나요','Así terminas lo nuevo hacia el '+fmtShort(iso));
   return lc('이대로 하면 새로 배우기는 '+fmtShort(iso)+'쯤 끝나고, 그다음은 복습이에요','Así terminas lo nuevo hacia el '+fmtShort(iso)+' y luego toca repasar');}
 /* 이용 기간이 얼마나 남았고, 지금 속도로 충분한지 */
 function dgAcc(D){var end=axEnd(),R=dgRemain(curLevel());if(!end||R.v+R.b<=0)return '';var n=daysTo(endOf(curLevel()));if(n<1||n>400)return '';
   var a=lc('이용 기간은 '+n+'일 남았어요','Te '+(n===1?'queda 1 día':'quedan '+n+' días')+' de acceso');if(dgBad(D))return a;
-  if(dgEnd({v:DGU.v.m,b:DGU.b.m})>end)return a+lc('. 꼭 보고 싶은 강부터 먼저 봐요','. Empieza por las clases que más te interesan');
+  if(dgEnd({v:30,b:8})>end)return a+lc('. 꼭 보고 싶은 강부터 봐요','. Empieza por las clases que más te interesan');
   return a+(dgEnd(D)<=end&&isoN(end)-isoN(dgEnd(D))<3?lc('. 새로 배우기는 끝나지만 복습할 날이 거의 없어요','. Alcanzas a ver todo, pero casi sin días para repasar'):dgEnd(D)<=end?lc('. 지금 속도면 충분해요','. A este ritmo te alcanza bien'):lc('. 끝까지 보려면 하루 목표를 조금 늘려요','. Para terminar, sube un poco tu meta diaria'));}
 /* 쉬고 와서 목표가 빠듯할 때만, 한 번만 물어요: 조금 더 하기 / 목표 늦추기 / 그대로 */
 function tgKey(){try{var a=awayDays();if(a>=3)localStorage.setItem('yl-back',todayISO());var b=localStorage.getItem('yl-back');if(!b||isoN(todayISO())-isoN(b)>6||localStorage.getItem('yl-tight')===b)return '';return b;}catch(e){return '';}}
 function tgCalc(){if(!isPaid()||!tgKey())return null;var g=plan().goal,D=DGL||dgRec(),R=dgRemain(curLevel());if(!g||R.v+R.b<=0||dgBad(D))return null;var e=dgEnd(D);if(e<=g)return null;
   var d=Math.max(1,dgDays(g)-(dgLight()?1:0)),N={v:Math.max(D.v,Math.ceil(R.v/d/5)*5),b:Math.max(D.b,Math.ceil(R.b/d)),a:D.a},end=axEnd(),w=Math.max(1,Math.ceil((isoN(e)-isoN(g)+(dgLight()?1:0))/7)),x=new Date(g+'T00:00:00');x.setDate(x.getDate()+w*7);
-  var o={D:D,N:N.v<=DGU.v.m&&N.b<=DGU.b.m&&!dgSame(N,D)?N:null,w:w,g:localISO(x)};if(end&&o.g>end)o.g=e<=end&&end>g?end:'';o.end=o.g&&o.g===end;return o.N?o:null;}
+  var o={D:D,N:N.v<=30&&N.b<=8&&!dgSame(N,D)?N:null,w:w,g:localISO(x)};if(end&&o.g>end)o.g=e<=end&&end>g?end:'';o.end=o.g&&o.g===end;return o.N?o:null;}
 function tgCard(){var T=tgCalc();if(!T)return '';var ch=T.N?['v','b'].filter(function(k){return T.N[k]!==T.D[k];}).map(function(k){return (k==='v'?lc('강의 ','clase '):lc('교재 ','material '))+dgTxt(k,T.N[k]);}).join(' · '):'';
   return '<div class="tgc" id="tgc"><p>'+lc('남은 계획을 어떻게 할까요?','¿Cómo seguimos con tu plan?')+'</p>'+
     (T.N?'<button data-tg="more"><b>'+(T.N.b>T.D.b+1||T.N.v>T.D.v+10?lc('하루에 조금 더 하기','Hacer algo más cada día'):lc('조금 더 하기','Hacer un poco más'))+'</b><small>'+esc(lc('하루 ','Al día: ')+ch)+'</small></button>':'')+

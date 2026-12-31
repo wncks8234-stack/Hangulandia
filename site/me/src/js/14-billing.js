@@ -3,7 +3,7 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
   var a=(D.buys||[]).concat(D.gifts||[]).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="sm">'+lc('아직 결제 내역이 없어요','Aún no hay pagos')+'</p>';
   return '<ul class="pgl">'+a.map(function(p){
-    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||30,rf=p.status==='refunded',cx=p.status==='canceled';
+    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=payDays(p,D.buys),rf=p.status==='refunded',cx=p.status==='canceled';
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+lc(days+'일',days+' días')+(p.ext_days?' <span class="pgx">'+lc('+ 무료 '+p.ext_days+'일','+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?lc('선물 · ','Regalo · ')+name+(p.to?' <span class="pgto">→ '+esc(p.to)+'</span>':''):gt?lc('선물 받음 · ','Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'');

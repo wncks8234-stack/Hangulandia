@@ -17,11 +17,18 @@ function aiCss(a){return 'background:'+a.c1+';border-color:'+a.c2+';color:'+a.in
 function plan(){return Object.assign({},S.plan||{},{goal:mGoal(),past:''});}
 /* 12/31 기간 30 · 60 · 60일에 맞춤. 앱 plan.js의 챕터 날수(6.5 · 6 · 5.7)와 같은 셈 */
 var MLEARN={LH:[26,24,20],SS:[56,52,45],GE:[56,52,45]};
-function mTotal(lv){return lv==='LH'?30:60;}
+/* 실제로 산 기간(시작 ~ 끝, 한국 날짜). 전에 50일로 산 학생과 무료로 늘린 학생도 제 날수로 셈. 끝이 아주 먼 계정 · 묶음은 기본 기간 */
+function mTotal(lv){var b=lv==='LH'?30:60,p=mine().filter(function(x){return x.level===lv;})[0],n=p&&!p.pack&&p.starts_at&&p.ends_at?kstN(new Date(p.ends_at))-kstN(new Date(p.starts_at)):0;return n>=3&&n<=b*2+10?n:b;}
+function mLearn(lv,st){var T=mTotal(lv);return Math.max(1,Math.min(T-1,Math.round((MLEARN[lv]||MLEARN.SS)[st==null?mSt():st]*T/(lv==='LH'?30:60))));}
+/* 남은 강의를 몇 번에 나눠 보나: 한 번에 한 조각(조각을 모르면 15분) */
+function lecLeft(lv){return lessonsOf(lv).reduce(function(a,L){if(L.done)return a;var P=ptOf(L.id),w=L.duration?Math.max(0,L.duration-(L.seconds||0))/60:L.minutes||15,q;if(P&&P.ready&&(P.parts||[]).length){q=ptSeen(L.id);return a+Math.max(1,P.parts.filter(function(x){return q.indexOf(x.no)<0;}).length);}return a+Math.ceil(w/15);},0);}
 function mSt(){return typeof TUNE!=='undefined'&&TUNE&&[0,1,2].indexOf(TUNE.st)>=0?TUNE.st:1;}
-function mGoal(st){if(!isPaid())return '';var lv=curLevel(),T=mTotal(lv),L=(MLEARN[lv]||MLEARN.SS)[st==null?mSt():st],t0=todayISO(),end=axEnd(),far=end?dgDays(end)-1:0,d=new Date(t0+'T00:00:00');
+function mGoal(st){if(!isPaid())return '';var lv=curLevel(),T=mTotal(lv),L=mLearn(lv,st),t0=todayISO(),end=axEnd(),far=end?dgDays(end)-1:0,d=new Date(t0+'T00:00:00');
   if(!end||far>T+40){d.setDate(d.getDate()+L-1);return localISO(d);} /* 끝나는 날이 아주 먼 계정(관리자 등)은 오늘부터 셈 */
-  d=new Date(end+'T00:00:00');d.setDate(d.getDate()-(T-L));var g=localISO(d);return dgDays(g)>=3&&g>t0?g:(end>=t0?end:'');}
+  d=new Date(end+'T00:00:00');d.setDate(d.getDate()-(T-L));var g=localISO(d);if(end<t0)return '';
+  /* 밀렸거나 배우는 날이 지났으면 몰아서 시키지 않고, 하루 한 조각 · 4쪽으로 끝나는 날까지 늦춤(이용 기간 안에서만) */
+  var R=dgRemain(lv),q=Math.max(lecLeft(lv),Math.ceil(R.b/4));if(q){d=new Date(t0+'T00:00:00');d.setDate(d.getDate()+q-1);d=localISO(d);if(d>g)g=d;}
+  return g<t0||g>end?end:g;}
 /* 30일 중 며칠째: 이용권이 시작한 날부터 */
 function mDay(){var lv=curLevel(),T=mTotal(lv),end=axEnd();if(!end||!isPaid())return null;var en=endOf(lv),left=kstN(new Date(en))-kstN(Date.now());if(left>T+40||left<0)return null;T=Math.max(T,left);return {n:Math.min(T,Math.max(1,T-left+1)),T:T,left:left,end:end};}
 function todayKey(){var d=String(S.today||'').replace(/-/g,'');return d||localISO(new Date()).replace(/-/g,'');}
@@ -36,7 +43,7 @@ function lmin(L){return L.duration?Math.max(1,Math.round(L.duration/60)):(L.minu
 function remainMin(lv){return lessonsOf(lv).reduce(function(a,L){if(L.done)return a;var v=L.minutes||15,w=L.duration?Math.max(0,(L.duration-L.seconds)/60):v;return a+w+10+20;},0);}
 var MULT={low:0.6,mid:1,high:1.5};
 function avgMin(lv,g){var r=remainMin(lv),d=Math.max(1,Math.ceil((new Date(g+'T00:00:00')-new Date(todayISO()+'T00:00:00'))/86400000)+1);return Math.max(5,Math.ceil(r/d/5)*5);}
-function baseMin(lv){var g=plan().goal;return Math.max(10,g?avgMin(lv,g):(plan().min||20));}
+function baseMin(lv){var g=plan().goal;return Math.max(10,Math.min(60,g?avgMin(lv,g):(plan().min||20)));}
 function finishFor(lv,m){var r=remainMin(lv);if(!r)return null;var n=Math.ceil(r/Math.max(5,m));var d=new Date(todayISO()+'T00:00:00');d.setDate(d.getDate()+n-1);return localISO(d);}
 function fmtShort(iso){var d=new Date(iso+'T00:00:00');return lang==='ko'?(d.getMonth()+1)+'월 '+d.getDate()+'일':d.toLocaleDateString('es',{day:'numeric',month:'short'});}
 /* 2026-12-25 율미: AI가 나올 때는 늘 그 AI의 색 배경(빛)도 같이 나와요. 큰 무대(ax-orb · 시작 화면 · AI 고르기)는 이미 배경이 있어서 그림만 */

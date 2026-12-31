@@ -1,8 +1,8 @@
 /* st 9 첫 사흘 · 10 진도 줄: 다 마침 */
 /* 지금까지와 목표: st 3 목표대로 · 4 앞섬 · 5 남은 날에 다시 나눔 · 6 하나씩 · 7 다 배움 */
 function hbGo(H){var lv=H.lv,ls=lessonsOf(lv),N=ls.length,d=H.c[0],D=mDay(),L=H.L,st=6,r=D?Math.max(1,D.T-D.n+1):0;
-  var now=d+(L&&!L.done&&L.video&&L.duration?Math.min(.95,(L.seconds||0)/L.duration):0),ln=(MLEARN[lv]||MLEARN.SS)[mSt()],ex=D?Math.min(1,(D.n-1)/ln)*N:0;
-  if(N&&d>=N)st=7;else if(D&&!d&&D.n<=3)st=9;else if(D&&now>=ex+.6)st=4;else if(D&&now>=ex-.6)st=3;else if(D&&L&&L.video&&!DGL)st=5;
+  var now=d+(L&&!L.done&&L.video&&L.duration?Math.min(.95,(L.seconds||0)/L.duration):0),ln=mLearn(lv),ex=D?Math.min(1,(D.n-1)/ln)*N:0;
+  if(N&&d>=N)st=7;else if(D&&!d&&D.n<=3)st=9;else if(D&&now>=ex+.6)st=4;else if(D&&now>=ex-.6)st=3;else if(D&&L&&L.video&&!DGL&&r>1&&dgEnd(dgRec())<=axEnd())st=5;
   return {N:N,d:d,D:D,st:st,r:r};}
 function hbBar(g,big){var s='';for(var i=0;i<g.N;i++)s+='<i class="'+(i<g.d?'on':i===g.d?'nw':'')+'" style="--j:'+i+'"></i>';
   return '<div class="zbd'+(big?' big':'')+'" role="img" aria-label="'+g.N+lc('강 중 ',' clases: ')+g.d+lc('강 마침',' hechas')+'"><span class="zbr">'+s+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4.500c5-3 7 2.500 13 0v9c-6 2.500-8-3-13 0"/></svg></span><span class="zby"><span>'+(big?'':esc(lvName(curLevel()))+' '+g.d+' / '+g.N+lc('강','')+(g.D?' · ':''))+(g.D?lc(g.D.T+'일 중 '+g.D.n+'일째',(big?'Día ':'día ')+g.D.n+' de '+g.D.T):big?g.d+' / '+g.N:'')+'</span>'+(g.D?'<span>'+lc('목표 '+fmtShort(g.D.end),'Meta: '+fmtShort(g.D.end))+'</span>':'')+'</span></div>';}

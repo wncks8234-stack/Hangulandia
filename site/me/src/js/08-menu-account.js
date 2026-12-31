@@ -93,7 +93,7 @@ function bmRows(lv){
   var a=(d.buys||[]).concat(d.gifts||[]).filter(function(x){return !lv||(x.level===lv&&x.kind!=='gave_gift');}).sort(function(x,y){return new Date(y.at)-new Date(x.at);});
   if(!a.length)return '<p class="bmempty">'+(ko?'아직 결제 내역이 없어요':'Aún no hay pagos')+'</p>';
   return '<ul class="bml">'+a.map(function(p){
-    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=+p.days||PDAY[p.level]||30;
+    var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=payDays(p,(BM.data&&BM.data.buys)||[]);
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+(ko?days+'일':days+' días')+(p.ext_days?' <span class="bmx3">'+(ko?'+ 무료 '+p.ext_days+'일':'+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?(ko?'선물 · ':'Regalo · ')+name:gt?(ko?'선물 받음 · ':'Regalo recibido · ')+name:name;
     var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'')+(gv&&p.to?' · '+esc(p.to):'');

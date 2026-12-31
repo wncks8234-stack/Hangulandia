@@ -169,7 +169,7 @@ function vAcct(){return '<div class="vcard vacct">'+GLOGO+'<div><small>'+(lang==
 function vLevels(){
   var ko=lang==='ko',m=mine();
   if(!m.length)return '<div class="vcard vnone">'+CI.clock+'<div><b>'+(ko?'아직 결제 기록이 없어요':'Aún no hay pagos')+'</b><small>'+(ko?'확인까지 1~2분 걸릴 수 있어요':'La confirmación tarda 1–2 min')+'</small></div></div>';
-  return m.map(function(p){var d=daysTo(p.ends_at),tot=PDAY[p.level]||30,w=Math.max(4,Math.min(100,Math.round(d/tot*100)));
+  return m.map(function(p){var d=daysTo(p.ends_at),tot=mTotal(p.level),w=Math.max(4,Math.min(100,Math.round(d/tot*100)));
     return '<div class="vcard vlv">'+lvIcon(p.level,'vli')+'<div><b>'+esc(lvName(p.level))+' <em>'+(ko?'열림':'Abierto')+'</em></b><small>'+(ko?fmtDate(p.ends_at)+'까지 · '+t('daysLeft',{d:d}):'Hasta el '+fmtDate(p.ends_at)+' · '+t('daysLeft',{d:d}))+'</small><span class="bar"><i style="width:'+w+'%"></i></span></div></div>';}).join('');
 }
 function vPic(n,b,sm){return '<div class="vcard">'+img(n,'','vli vpic')+'<div><b>'+b+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div></div>';}

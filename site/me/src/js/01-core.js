@@ -73,6 +73,9 @@ function fmtDate(iso){var d=new Date(iso);return lang==='ko'?d.getFullYear()+'�
 function kstN(t){return Math.floor((+t+324e5)/864e5);}
 function daysTo(iso){var e=+new Date(iso),n=Date.now();return e<=n?0:Math.max(1,kstN(e)-kstN(n));}
 /* 서버와 시각까지 맞춰야 하는 것(끝나기 7일 전부터 연장 · 다시 결제)은 올림 그대로 */
+/* 결제 한 건의 날수. 서버의 days는 지금 파는 기간이라, 전에 50일로 산 결제는 시작 ~ 끝으로 셈. 같은 레벨을 또 산 기록이 있으면 이어진 날이 섞여서 서버 값 그대로 */
+function payDays(p,all){var o=+p.days||PDAY[p.level]||30,n=p.starts_at&&p.ends_at?kstN(new Date(p.ends_at))-kstN(new Date(p.starts_at))-(+p.ext_days||0):0;
+  return p.kind==='buy'&&!p.pack&&p.status==='active'&&n>=7&&n<=150&&(all||[]).filter(function(x){return x.level===p.level;}).length===1?n:o;}
 function daysUp(iso){return Math.max(0,Math.ceil((new Date(iso)-Date.now())/86400000));}
 var $root=document.getElementById('root');
 /* 2026-12-26 율미: 관리자 공지(app_config 'notice', 로그인 없이 읽음). 앱의 hl-core.js도 같은 글을 보여요 */
