@@ -126,3 +126,8 @@
 @media (max-width:760px){.pb-h{font-size:26px}.pb-amt{font-size:34px}}
 /* 12/31: 좁은 폰에서 '$200 MXN · 60 días'가 두 줄로 갈리지 않게 */
 @media(max-width:380px){.pglv .pb-row{padding:14px 12px;gap:10px}.pglv .pb-rt>span{font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}}
+/* 2026-12-31 14:54 꽃잎에서만: 중급 단어장 */
+.lp-v{margin:18px 0 0;line-height:1.4;word-break:keep-all}.lp-v small{display:block;font-size:15px;font-weight:700;color:#A8425F!important}.lp-v b{display:block;font-size:18px;font-weight:700;color:var(--ink)}.pglv .lp-v{margin:8px 0 0}.pglv .lp-v small{font-size:14px}.pglv .pb-rt .lp-v b{font-size:15.5px}.pglv .pb-row.off .lp-v{opacity:1}
+@media (max-width:760px){.lp-b>.lp-v{text-align:center;margin:16px 0 4px}}
+.lp-v span{display:block;font-size:16px;color:var(--sub)}.pglv .pb-rt .lp-v span{font-size:15px}
+@media (max-width:360px){.pglv .pb-rt>span,.pglv .pb-rt>span *{white-space:normal}}
