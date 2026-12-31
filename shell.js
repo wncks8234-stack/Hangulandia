@@ -390,9 +390,11 @@ noZoom(document);
     setInterval(function(){ if (off || document.hidden || !navigator.onLine) return; ping(function(ok){ fails = ok ? 0 : fails + 1; if (fails >= 2) show(); }); }, 45000);
   })();
   /* back gesture / back button: close what is open, then go home, then ask once before leaving */
-  var hlArmed = false, hlBye = 0;
-  function hlArm(){ if (hlArmed) return; try { history.pushState({ hlTrap: 1 }, '', location.href); hlArmed = true; } catch(e){} }
-  document.addEventListener('pointerdown', hlArm, true);
+  /* 12/31 23:41 사장님: 뒤로 밀면 앱이 통째로 나가던 것. 크롬은 손을 대지 않은 채 쌓은 기록을 건너뛰어서, 화면을 만지지 않고 두 번 밀면 나갔음 → 기록을 여섯 칸 쌓아 두고, 손을 댈 때마다 다시 채움 */
+  var HLN = 6, hlD = 0, hlTop = 0, hlBye = 0; try { hlD = hlTop = (history.state && history.state.hlTrap) | 0; } catch(e){}
+  function hlArm(){ if (hlD >= HLN || Date.now() - hlBye < 3000) return; try { while (hlD < HLN) { history.pushState({ hlTrap: hlD + 1 }, '', location.href); hlD++; } hlTop = hlD; } catch(e){} }
+  function hlWire(d){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(function(ev){ d.addEventListener(ev, hlArm, { capture: true, passive: true }); }); }
+  hlWire(document);
   function hlVis(e){ var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; var v = e.ownerDocument.defaultView; if (r.bottom < 0 || r.top > v.innerHeight || r.right < 0 || r.left > v.innerWidth) return false; var x = Math.min(v.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(v.innerHeight - 1, Math.max(0, r.top + r.height / 2)); var t = e.ownerDocument.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e)); }
   var HL_BK = /^(닫기|뒤로|홈으로|홈으로 나가기|채팅 목록으로|단계 선택으로|.+ 닫기|Cerrar.*|Atrás|Volver.*|Salir al inicio|일시정지|Pausa|Pausar|그만하기|Salir)$/;
   /* 12/22 사장님: 뒤로 가기 확인 창 (앱 공통 모양, 버튼 그림자 없음) */
@@ -433,12 +435,15 @@ noZoom(document);
     var dm = [].slice.call(d.querySelectorAll('[data-hl-back]')).filter(function(e){ var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).pop();
     if (dm) { setTimeout(function(){ dm.click(); }, 30); return true; }
     var nm = ''; try { nm = w.location.pathname.split('/').pop(); } catch(e){}
-    if (nm && nm !== 'Main.dc.html') { hlBackAnim = Date.now(); show('Main.dc.html'); return 'nav'; }
+    if (nm && nm !== 'Main.dc.html') { hlBackAnim = Date.now(); show(hlTrail.pop() || 'Main.dc.html', true); return 'nav'; }
     return false;
   }
   
   /* one screen change: step back onto the base entry first, so both entries always hold the same screen */
   var hlLoadArm = false, hlBackAnim = 0;
+  /* 12/31 사장님: 뒤로 밀면 늘 홈이 아니라 바로 전 화면으로. 홈에 오면 지나온 길을 비움. 카페 · 채팅(열 방이 없으면 맵으로 보냄)처럼 돌아갈 자리가 아닌 화면은 적지 않음 */
+  var hlTrail = [];
+  function hlStep(U, back){ try { if (/Main\.dc\.html/.test(U.pathname)) { hlTrail = []; return; } if (back) return; var L = F().contentWindow.location, n = L.pathname.split('/').pop(), me = n + (n === 'Quiz.dc.html' && L.hash === '#words' ? '#words' : ''), to = keyOf(U); if (hlTrail[hlTrail.length - 1] === to) { hlTrail.pop(); return; } if (me !== to && POOL[n] && n !== 'Main.dc.html' && n !== 'Carta.dc.html') { hlTrail = hlTrail.filter(function(x){ return x !== me && x !== to; }); hlTrail.push(me); } } catch(e){} }
   /* Screen pool (owner 2026-12-06: switching tabs must not stutter). The main tabs stay loaded in their own
      frames; switching shows the kept frame at once. A screen that is not loaded yet loads behind the current
      one and swaps in only when ready, so there is never a blank or half-drawn screen. The visible frame always
@@ -504,7 +509,7 @@ noZoom(document);
     try { W.__hlTsnRender && W.__hlTsnRender(); } catch(e){} }
   /* 2026-12-29 사장님: 회원이 아니면(또는 확인 전이면) 홈의 안내 화면 말고는 못 감 */
   function barred(){ try { return !!(W.__hlAuth && W.__hlAuth.enabled) && W.localStorage.getItem('yoolmi-paid') !== '1'; } catch(e){ return false; } }
-  function show(u){ if (barred() && !/Main\.dc\.html/.test(String(u || ''))) u = 'Main.dc.html'; var U = abs(u); if (!U) return; W.__hlNavT = Date.now(); var k = keyOf(U); want = k; try { filmGo(filmOf(U.href)); } catch(e){} var cur = F(), fr = frames[k];
+  function show(u, bk){ if (barred() && !/Main\.dc\.html/.test(String(u || ''))) u = 'Main.dc.html'; var U = abs(u); if (!U) return; hlStep(U, bk); W.__hlNavT = Date.now(); var k = keyOf(U); want = k; try { filmGo(filmOf(U.href)); } catch(e){} var cur = F(), fr = frames[k];
     if (fr && !fr.isConnected) { delete frames[k]; fr = null; }
     if (fr && fr.__ready && sameDoc(fr, U) && k !== 'misc') { touch(k); swapTo(fr); return; }
     if (!fr) { fr = (!cur || !cur.__key) ? cur : mkFrame(); frames[k] = fr; fr.__key = k; }
@@ -666,8 +671,8 @@ noZoom(document);
   setTimeout(hlFont, 1500); setTimeout(hlFont, 6000);
   W.__hlGo = function(u){ /* 12/22 사장님: 뒤로 가기가 엉뚱한 화면으로 가던 것 → 화면 이동은 기록을 건드리지 않음(location.replace) */ if (u === '#trip') { /* 여행은 화면이 아니라 홈의 비행기 */ show('Main.dc.html'); var n = 0, tk = setInterval(function(){ var b = null; try { var w = F().contentWindow; b = /Main/.test(w.location.pathname) && w.document.querySelector('[data-tour="trip"]'); } catch(e){} if (b) b.click(); if (b || ++n > 25) clearInterval(tk); }, 200); return; } show(u); };
   W.addEventListener('popstate', function(){
-    if (!hlArmed) return; hlArmed = false;
-    var spB = document.getElementById('hl-sp'); if (spB && !spB.classList.contains('out')) { history.back(); return; }
+    var hlWas = hlD; hlD = (history.state && history.state.hlTrap) | 0; if (hlD >= hlWas || Date.now() - hlBye < 3000) return;
+    var spB = document.getElementById('hl-sp'); if (spB && !spB.classList.contains('out')) { if (hlD) history.go(-hlD); return; }
     if (document.getElementById('hl-off')) { hlArm(); return; } /* 인터넷 끊김 화면에서는 그대로 */
     var ask = document.getElementById('hl-ask'); if (ask) { ask.__no && ask.__no(); hlArm(); return; }
     /* 2026-12-26: 이야기 영상 중 뒤로 가기 → '앱을 종료할까요? 오늘 남은 할 일' 대신 영상을 멈추고 건너뛸지 물음 */
@@ -683,7 +688,7 @@ noZoom(document);
     if (TL && TL.left && TL.left.length) sub = (es ? 'Hoy te falta: ' : '오늘 남은 할 일: ') + TL.left.slice(0, 3).map(function(r){ var x = es ? r.t + ' (' + r.n + ')' : r.t + ' ' + r.n + ((UN[r.k] || ['개'])[0]); return x.length > 24 ? x : x.replace(/ /g, '\u00a0'); /* 한 가지 일은 줄 사이에서 끊기지 않게 */ }).join(', ');
     else if (TL && (TL.ok || (TL.left && !TL.left.length))) sub = es ? '¡Terminaste todo lo de hoy! ¡Buen trabajo!' : '오늘 할 일을 다 했어요. 수고했어요!';
     var obS = LS.getItem('yoolmi-app-onb'); if ((obS && obS !== 'done') || !LS.getItem('yoolmi-story')) sub = es ? 'La próxima vez seguirás desde aquí.' : '다음에 여기서 이어서 할 수 있어요.'; /* 2026-12-26: 첫 안내 중인 학생에게 남은 할 일을 말하던 것 */
-    hlAsk(es ? '¿Cerramos la app?' : '앱을 종료할까요?', sub, es ? 'Cerrar' : '종료', es ? 'Seguir' : '더 할래요', function(){ hlBye = Date.now(); try { sessionStorage.setItem('hl-bye', String(hlBye)); } catch(e){} try { var n = history.length - 1; if (n > 0) history.go(-n); else history.back(); } catch(e){} setTimeout(function(){ try { W.close(); } catch(e){} }, 300); }, function(){ hlArm(); }, (TL && TL.ai) || 'ai_star');
+    hlAsk(es ? '¿Cerramos la app?' : '앱을 종료할까요?', sub, es ? 'Cerrar' : '종료', es ? 'Seguir' : '더 할래요', function(){ hlBye = Date.now(); try { sessionStorage.setItem('hl-bye', String(hlBye)); } catch(e){} try { var n = history.length - 1 - Math.max(0, hlTop - hlD) /* 앞에 남은 칸은 빼고 */; if (n > 0) history.go(-n); else history.back(); } catch(e){} setTimeout(function(){ try { W.close(); } catch(e){} }, 300); }, function(){ hlArm(); }, (TL && TL.ai) || 'ai_star');
   });
   /* frame management */
   var f = F(); f.__key = null;
@@ -695,7 +700,7 @@ noZoom(document);
       /* links that leave the site open at the top level instead of inside the frame */
       d.addEventListener('pointerdown', tap, true);
       d.addEventListener('pointerdown', gesture, true);
-      d.addEventListener('pointerdown', hlArm, true);
+      hlWire(d);
       /* links between screens go through the pool so back never walks through old screens */
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a || ev.defaultPrevented) return;

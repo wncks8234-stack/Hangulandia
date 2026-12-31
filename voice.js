@@ -47,7 +47,8 @@
   function go(L, end) { if (!L.length) { stop(); return false; } if (away()) return true; return L.length > 1 ? seq(L, end) : play(L[0], end); }
   function say(t, end) { return go(ids(t), end); }
   function typed(t, end) { return go(words(t, true), end); }
-  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; a.src = 'media/ss-0002.mp3?v=' + V; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
+  var QUIET = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA' + new Array(267).join('gICA') + 'gA=='; /* 0.1초 무음 */
+  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; /* 12/31 사장님: 첫 누름에 '쌍기역'이 들리던 것 → 진짜 녹음 대신 소리 없는 파일로 깨움 */ a.src = QUIET; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
   ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, { capture: true, passive: true }); });
   /* 화면을 떠나거나 앱을 가리면 바로 멈춤 */
   window.addEventListener('pagehide', stop); document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
