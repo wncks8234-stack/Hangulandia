@@ -2138,9 +2138,9 @@ const Q3=(()=>{
  const shape=()=>{let s;if(typeof window!=='undefined'&&window.__q3s&&window.__q3s.length)return window.__q3s.shift();/* 점검용 */for(let n=0;n<20;n++){const r=Math.random();s=r<.6?'pick':r<.8?'err':'order';if(s!==last||(s==='pick'&&run<3))break}run=s===last?run+1:1;last=s;return s};
  const make=(k,x,s)=>{const G={ju:J,ck:K,ca:C}[k],o=(G[s]&&G[s](x))||(s==='err'&&G.pick(x))||(s==='order'&&k==='ck'&&x[1].length<2&&G.pick(x))||(k==='ca'&&C.order(x))||base(k,x);return Object.assign({type:'build',shape:s,say:SAY[k][0],sayEs:SAY[k][1]},o,k==='ju'&&x[4]==='rare'?{rare:1}:null)};
  return {make,shape,cand,key,near,_:{J,K,C,rude,near2,boot}}})();
+function makeQ(m,want){const k=m.id.slice(0,2),q=drawQ(k,m.d,want);return Object.assign(Q3.make(k,q.x,want==='first'&&k==='ju'?['pick','pick','order'][FQ++%3]:Q3.shape()),{at:q.at,key:q.key})}
 window.__q3ok=x=>KN.know(1)>0||!/[ㄲㄸㅃㅆㅉㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ]/.test(x);
 /* want 'first' = 첫 영업(12/31 사장님: 자음 · 모음 · 한 글자만 아는 학생도 할 수 있게): 듣고 고르기 → 고르기 → 듣고 글자 만들기 */let FQ=0;
-function makeQ(m,want){const k=m.id.slice(0,2),q=drawQ(k,m.d,want);return Object.assign(Q3.make(k,q.x,want==='first'&&k==='ju'?['pick','pick','order'][FQ++%3]:Q3.shape()),{at:q.at,key:q.key})}
 const hasNew=m=>{return KN.next()>=0&&['E','H'].some(x=>window.__QB.at[m.id.slice(0,2)+x].includes(KN.next()))};
 const GUESTS=[{k:'sq',name:'다람쥐 학생',coin:3,t:0,r:1},{k:'duck',name:'오리 우체부',coin:3,t:0},{k:'panda',name:'판다 학생',coin:3,t:0},{k:'ham',name:'햄스터 꼬마',coin:3,t:0},
  {k:'dg',name:'강아지 손님',coin:5,t:1},{k:'peng',name:'펭귄 회사원',coin:5,t:1},{k:'fox',name:'여우 화가',coin:5,t:1},{k:'cat',name:'고양이 할머니',coin:5,t:1},
