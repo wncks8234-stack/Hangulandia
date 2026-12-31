@@ -226,3 +226,9 @@ body.fsm.crv.crvo.crnb:not(.crmo) .dbd>.player{width:min(100%,calc((100dvh - 118
 @media (max-height:520px) and (orientation:landscape){.crhm2 .cry.no .tx{align-self:center;padding-bottom:12px}}
 .rfl{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
 .lp-b .buymsg{text-align:center;font-size:16px;line-height:1.55;font-weight:500;margin:14px 0 6px;text-wrap:pretty}.lp-b .buymsg b{font-weight:700}.buymsg .lk{font-size:inherit;min-height:0;padding:0}.pgpast .sm{font-size:15px;line-height:1.6}
+/* 2026-12-31 12:51 사장님: 가로 모드 버튼. 세운 화면에서는 그림만, 눕힌 화면에서는 '세로'. 교재 크게에서는 자리가 좁아 '영상'도 그림만 */
+.crmb .dl{display:none;order:1}.crmb .dv,.crmb .db{order:3}
+@media (max-width:760px) and (orientation:portrait){.crmb .dl{display:grid;place-items:center;width:44px;height:44px;flex:none}.crmb .dl span{display:none}.crmb .dl svg{width:25px;height:25px}
+ body.fsm.crv.crbig .crmb .crpp{flex:none}body.fsm.crv.crbig .crmb .dl{margin-left:auto}body.fsm.crv.crbig .crmb .dv{margin-left:0;font-size:0;gap:0;width:46px;padding:0;flex:none}}
+@media (max-width:360px) and (orientation:portrait){.crmb .dl{width:38px}.crmb .dx span{display:none}body.fsm.crv.crbig .crmb{gap:4px}body.fsm.crv.crbig .crmb .dx{flex:none}body.fsm.crv.crbig .crmb .db .o2 svg{display:none}}
+@media (max-height:520px) and (orientation:landscape){.crmb .crpp{order:2}.crmb .dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:56px;min-height:48px;font-size:12.5px;line-height:1.15;color:var(--sub)}.crmb .dl svg{width:23px;height:23px}}

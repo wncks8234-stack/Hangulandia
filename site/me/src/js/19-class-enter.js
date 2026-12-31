@@ -122,6 +122,13 @@ function crExOff(ms){clearTimeout(CRE);CRE=setTimeout(function(){crEx(0);},ms);}
   D.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.crhm')&&e.target.matches(':focus-visible'))crEx(1);});
   D.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.crhm'))crExOff(200);});})();
 function crExHint(){try{if(dkMob()||axReduce()||localStorage.getItem('yl-exh'))return;localStorage.setItem('yl-exh','1');}catch(e){return;}setTimeout(function(){if(CR.v==='play'&&fsOn()){CRH=1;crEx(1);crExOff(1900);setTimeout(function(){CRH=0;},2500);}},1500);}
+/* 2026-12-31 12:51 사장님: 휴대폰 수업 화면의 가로 모드 버튼. 안드로이드는 누르면 화면이 돌아가고(전체 화면일 때만 됨), 아이폰은 웹에서 돌릴 수 없어 돌리는 법을 알려 줌. 나가면 풀림 */
+var CRROT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2.2"/><path d="M7 7.5A6 6 0 0 1 17.6 6M18 2.6V6.2h-3.6"/></svg>';
+function crTurn(){var land=window.innerWidth>window.innerHeight,o=screen.orientation,d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen,
+    tip=function(){toast(land?lc('휴대폰을 세로로 돌려 주세요','Pon el celular en vertical'):lc('화면 회전 잠금을 끄고 휴대폰을 옆으로 돌려 주세요','Quita el bloqueo de rotación y gira el celular'));};
+  if(!o||!o.lock||!f){tip();return;}
+  Promise.resolve(document.fullscreenElement?0:f.call(d)).then(function(){return o.lock(land?'portrait':'landscape');}).catch(tip);}
+function crUnturn(){try{screen.orientation.unlock();}catch(e){}}
 function crOut(){if(CR.v==='play'&&fsOn())crDoor(1,crHome);else crHome();}
 function crRect(e){if(!e||!e.getBoundingClientRect)return null;var r=e.getBoundingClientRect();return r.width>4?r:null;}
 function crFly(k,f){if(!f||axReduce())return;var m=document.querySelector('#crhome [data-crt="'+k+'"] .im');m=m&&(m.querySelector('.bcv,svg,img')||m);var t=crRect(m);if(!t||!m.animate)return;var z=Math.min(3,Math.max(f.width/t.width,.5)),c=m.closest('.cry');if(c)c.style.zIndex=3;
@@ -225,13 +232,14 @@ function crFull(L){var t=0;try{t=+localStorage.getItem('yl-full-'+L.id)||0;}catc
 var crFt=0;function crFullTick(L,t){if(SEG||CR.v!=='play'||Date.now()-crFt<5000)return;crFt=Date.now();try{localStorage.setItem('yl-full-'+L.id,Math.floor(t));}catch(e){}}
 function crTick(t){CR.t=t;var b=document.querySelectorAll('#crsb [data-crs]');[].forEach.call(b,function(x){var a=+x.dataset.crs,e=+x.dataset.e,on=t>=a-.5&&t<e-.5,d=t>=e-.5;if(x.classList.contains('on')!==on)x.classList.toggle('on',on);if(x.classList.contains('dn')!==d)x.classList.toggle('dn',d);x.querySelector('u').style.width=on?Math.max(0,Math.min(100,(t-a)/(e-a)*100)).toFixed(1)+'%':'0';});}
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.crpz [data-cp]')){e.preventDefault();e.target.closest('[data-cp]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],[data-crw],[data-crbg],[data-crvw],[data-crpp],[data-cre],[data-crn],[data-crxm],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp],[data-crgo],[data-crall],[data-crbook],[data-cro],[data-crback],[data-crs],[data-crw],[data-crbg],[data-crvw],[data-crpp],[data-cre],[data-crn],[data-crxm],[data-crrot],#crx');if(!b)return;var L=byId(BD.id);if(!L)return;var c=document.body.classList;
   if(b.dataset.cro!==undefined){crDoor(1,function(){fsSet(false);});return;}
   if(b.dataset.crxm){var em=+b.dataset.crxm;toast(lc(exLeft(em)+' 강만 더 들으면 시험을 볼 수 있어요',em>1?'Te faltan '+em+' clases para el examen':'Te falta 1 clase para el examen'));return;}
   if(b.dataset.cre!==undefined){crDoor(0,crEnter);return;}
   if(b.dataset.crn!==undefined){crChoose(L,{n:+b.dataset.crn},'v');return;}
   if(b.dataset.crback!==undefined){crOut();return;}
   if(b.dataset.crpp!==undefined){try{c.contains('vplay')?curPl.pause():curPl.play();}catch(x){}return;}
+  if(b.dataset.crrot!==undefined){crTurn();return;}
   if(b.dataset.crvw!==undefined){c.toggle('crvw');return;}
   if(c.contains('crvo')&&(b.id==='crx'||b.dataset.crbg!==undefined)){/* 영상만 보다가 교재도 같이: 이 강 교재를 지금 조각 쪽으로 */CR.ab=L.id;RDR.pt='';crOpenBook(L);return;}
   if(b.dataset.crbg!==undefined){CR.big=!CR.big;if(!CR.big&&MK.on){mkList(false);mkClose();MK.on=false;MK.tool='';mkBar();}c.toggle('crbig',CR.big);crTop();return;}
