@@ -165,7 +165,7 @@
       if (s.enter) { try { runIn(who, fx, s.enter); } catch (e) {} }
       lastC = s.c;
       if (clean) { try { clean(); } catch (e) {} clean = null; } fx.innerHTML = '';
-      place(); requestAnimationFrame(place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); ov._pt1 = setTimeout(place, 450); ov._pt2 = setTimeout(place, 1000);
+      place(); requestAnimationFrame(place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); ov._pt1 = setTimeout(place, 450); ov._pt2 = setTimeout(place, 1000); clearInterval(ov._ptI); ov._ptI = setInterval(function () { /* 그림이 늦게 떠 자리가 밀리면 동그라미도 따라감 */ try { if (!ov.isConnected) { clearInterval(ov._ptI); return; } var s1 = ST[i], q = !busy && s1 && s1.t ? rectOf(ov, s1.t()) : null; if (q && (!R || Math.abs(q.top - R.top) > 6 || Math.abs(q.left - R.left) > 6)) place(); } catch (e) {} }, 500);
       if (s.anim) { try { clean = s.anim(fx, R, ov) || null; } catch (e) {} }
     }
     /* 2026-12-26: 안내 중에 앱을 끄면 다음에 하던 말부터 (전에는 늘 첫 말부터) */
@@ -183,7 +183,7 @@
     function fin(skipped, el) {
       COOL = Date.now() + 3500; if (KEY) try { ls().removeItem(KEY); } catch (e) {}
       if (clean) { try { clean(); } catch (e) {} clean = null; }
-      W.removeEventListener('resize', place); clearTimeout(ov._pt1); clearTimeout(ov._pt2); busy = true;
+      W.removeEventListener('resize', place); clearTimeout(ov._pt1); clearInterval(ov._ptI); clearTimeout(ov._pt2); busy = true;
       /* 2026-12-27: 말을 마친 AI는 홈의 자기 자리로 날아가 앉음 */
       var land = home && !skipped && !el && lastC === 'ai' && !ST[i].sit && !(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (land) { if (sk) sk.style.display = 'none'; bub.style.opacity = '0'; hole.style.opacity = '0'; land = !!sit(true); }
