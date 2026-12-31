@@ -402,3 +402,5 @@ body:has(.ax-st3) .main{overflow:clip}
 .main:has(#dc3) .dcgate{color:#6B5D52}.main:has(#dc3) .dch small{color:#6B5D52}
 @media (max-width:760px){.main:has(#dc3){background-image:url(/_me/img/dc/wall-h.webp);background-position:center top;min-height:100svh}}
 @media (max-width:360px){.apq{gap:16px}.apq dd{font-size:15px}}
+/* 2026-12-31 14:21 사장님: 하루 양을 늘 펼쳐 두고, 컴퓨터에서는 오른쪽 칸이 왼쪽 AI 칸과 같은 높이가 되게 채움 */
+@media (min-width:1000px){.ax-st3 .ax-hero{grid-template-rows:1fr}.ax-st3 .ax-hero>.ax-tune{align-self:stretch;display:flex;flex-direction:column}.ax-st3 .ax-tune.in .tn-wrap{flex:1;align-items:stretch}.ax-st3 .ax-tune.in .tn-side,.ax-st3 .ax-tune.in .tn-goal,.mth-x,#dgc{display:flex;flex-direction:column}.ax-st3 .ax-tune.in .tn-goal,.mth-x,#dgc{flex:1}#dgc>.lk{align-self:flex-start}.mth-x{margin-top:0}.ax-st3 #dgc>.tn-k{margin-top:10px!important}.dg{max-width:none;flex:1;display:flex;flex-direction:column}.dg li{flex:1}}

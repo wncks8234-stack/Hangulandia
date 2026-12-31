@@ -25,7 +25,7 @@ function vAI(){if(!isPaid())return shell('ai',lockPg(lc('AI 학습 플래너는 
     /* 2026-12-24 율미: '트레이너 바꾸기'는 맨 위가 아니라 튜닝 칸 아래로 */
     var trs='<div class="ax-trw"><button class="lk ax-trb" data-axtr="1" aria-expanded="'+!!AX.tr+'">'+lc('AI 바꾸기','Cambiar de IA')+' ›</button>'+(AX.tr?'<div class="ax-ais n'+own.length+'">'+ais+'</div>'+(own.length<AIS.length?'<p class="ax-more">'+lc('다른 AI는 앱 상점에서 당근으로 데려올 수 있어요','Puedes traer otras IA desde la tienda de la app con zanahorias')+'</p>':''):'')+'</div>';
     var gl='<div class="tn-goal"><p class="dg-l mth-l" id="mthl">'+esc(mLine(TUNE.st))+'</p>'+(mDayLine()?'<p class="dg-l mth-d">'+esc(mDayLine())+'</p>':'')+
-      '<details class="mth-x"'+(AX.dx?' open':'')+'><summary>'+lc('하루 양 정하기','Cuánto hacer al día')+'</summary>'+dgCard()+'</details></div>';
+      /* 2026-12-31 14:21 사장님: 하루 양은 접지 않고 늘 펼쳐 둠(양옆 높이가 맞게) */'<div class="mth-x">'+dgCard()+'</div></div>';
     h='<div class="ax-st3">'+hero.replace(/<\/section>$/,tuneCard(gl,1)+tuneApplyBar()+trs+'<p class="ax-how">'+lc('미리 만든 학습 규칙으로 추천해요','Recomienda con reglas de estudio ya preparadas')+'</p></section>')+'</div>';
   }
   var out='<div class="ax'+(dark?' dark':'')+(AX.anim&&!axReduce()?' in':'')+'" style="'+cssv+';--tg:'+tuneGlow(TUNE.x)+';--tc1:'+tuneMist(TUNE.x,0)+';--tc2:'+tuneMist(TUNE.x,1)+';--tb:'+(5.5-TUNE.y*3.5).toFixed(2)+'s">'+h+'</div>';AX.anim=false;
@@ -133,7 +133,6 @@ function axClick(el){
   if(el.dataset.axok){el.disabled=true;TUNE.st=AX.p;tuneSave();cfgKeep();axGo(function(){AX.chat=null;AX.p=null;AX.anim=true;route();});return true;}
   return false;
 }
-document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('mth-x'))AX.dx=e.target.open;},true);
 function vMore(){
   var ko=lang==='ko',r=function(h,ic,tx,act){return '<li><'+(act?'button data-act="'+act+'"':'a href="'+h+'"')+' class="mrow">'+ic+'<span class="t">'+tx+'</span><span class="lk">→</span></'+(act?'button':'a')+'></li>';};
   return shell('more','<h1 class="hi hand">'+t('more')+'</h1><div class="macct">'+acctCard()+'</div><ul class="tbl more">'+
