@@ -113,6 +113,11 @@ unused = [f for f in kinds if f not in used]
 need(not unused, '안 쓰는 그림 %d개 (assets/opt와 meta.json에서 지울 것): %s' % (len(unused), unused[:3]))
 missing = {f for f in re.findall(r'_blob/([0-9a-f]{32})', used) if f not in kinds}
 need(not missing, '없는 그림을 부름: %s' % sorted(missing)[:3])
+# 이름이 통째로 적힌 media 파일이 정말 있는지 (12/31 옛 그림을 지우면서. 이름을 이어 붙여 부르는 것은 여기서 못 봄 → 시험 앱에서 404를 볼 것)
+have = set(os.listdir(os.path.join(ROOT, 'assets', 'media')))
+gone = {f for f in re.findall(r'(?<![\w.-])media/([\w-]+\.(?:webp|mp3|m4a|mp4|woff2?))', used) if f not in have}
+gone |= {f + '.webp' for f in re.findall(r"['\"`]((?:ms|ep|act|film|tk-g)-[\w-]*\w)['\"`]", used) if f + '.webp' not in have}
+need(not gone, '없는 media 파일을 부름: %s' % sorted(gone)[:5])
 
 if problems:
     print('CHECK FAILED')
