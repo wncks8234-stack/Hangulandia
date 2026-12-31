@@ -2054,3 +2054,10 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .pk-i ul.inc li small{display:block;margin-top:1px;font-size:14px;font-weight:400;color:#6B5D52}
 .vs2{display:flex;flex-direction:column;gap:6px;align-items:center}.vs2 .vs1{font-size:clamp(29px,3.4vw,42px)}.vs1-s{margin:0;font:400 17px/1.5 'Noto Sans KR',sans-serif;color:#6B5D52;text-align:center}.vs1-s b{color:#3F3129}
 .vs1-s b{white-space:nowrap}
+/* 01 교재 = 가까이 들여다보기(12/31 12:26 사장님, 시안 2번) */
+.bkz-a{width:40%}.bkz-w{position:relative;flex:1;min-width:0;max-width:430px;aspect-ratio:700/990;overflow:hidden;border-radius:18px;border:1px solid #E6DED3;background:#FFFDF6}.bkz-w .bkz-p{position:absolute;inset:0;transform-origin:0 0}.st3-m.bkz .bkz-p img{width:100%;height:100%;border:0;border-radius:0}
+.bkz-p svg{position:absolute;inset:0;width:100%;height:100%}.bkz-p path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}.bkz-p .hl{stroke-width:19;mix-blend-mode:multiply;opacity:.85}.bkz-p .pn{stroke:#3E6FB0;stroke-width:3.4}
+.bkz-w[data-m] path{stroke-dashoffset:1.02;visibility:hidden}.bkz-w[data-m=go] path{animation:bkzD var(--u) cubic-bezier(.45,.05,.35,1) var(--a) forwards}.bkz-w[data-m=go] .bkz-p{animation:bkzC 7.4s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes bkzD{from{stroke-dashoffset:1.02;visibility:visible}to{stroke-dashoffset:0;visibility:visible}}
+@keyframes bkzC{0.00%{transform:translate(0.00%,0.00%) scale(1)}6.76%{transform:translate(0.00%,0.00%) scale(1)}17.57%{transform:translate(-75.71%,-24.75%) scale(2)}28.38%{transform:translate(-75.71%,-24.75%) scale(2)}35.14%{transform:translate(-25.43%,-27.78%) scale(2)}43.24%{transform:translate(-25.43%,-27.78%) scale(2)}54.05%{transform:translate(-25.94%,-94.00%) scale(1.94)}87.84%{transform:translate(-25.94%,-94.00%) scale(1.94)}98.65%{transform:translate(0.00%,0.00%) scale(1)}100.00%{transform:translate(0.00%,0.00%) scale(1)}}
+@media (max-width:860px){.bkz-a{display:none!important}.bkz-w{flex:none;width:100%;max-width:420px}}
