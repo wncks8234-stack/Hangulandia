@@ -299,7 +299,7 @@ function vHelp(){
     }}
   var rest='<div class="chz-un"><details class="chz-all"><summary>'+L('모든 질문 보기','Ver todas las preguntas')+'</summary>'+CHG[lang].map(function(g,gi){return '<p class="chz-k">'+esc(g)+'</p>'+ql(chList().filter(function(q){return q[1]===gi;}));}).join('')+'</details></div>';
   CH.pv=now;CH.pl=tp==null&&!k&&CH.wa!==2?1:0;var on=chWaUrl()?1:0,bar=chWaBar();if(on&&!(shell._r==='help'&&CH.on))bar=bar.replace('chw on','chw on nw').replace('<span>','<span style="--d:'+(nn*.16).toFixed(2)+'s">');CH.on=on;
-  return shell('help','<div class="chz chz4"><div class="chz-hd"><span class="chav">'+img('yoolmi-smile','')+'</span><div><b>'+L('율미','Yoolmi')+'</b><small>'+L('자동 답변 · WhatsApp은 보통 24시간 안에','Respuestas automáticas · WhatsApp: 24 h')+'</small></div></div>'+
+  return shell('help','<div class="chz chz4"><div class="chz-hd"><span class="chav">'+img('yoolmi-smile','')+'</span><div><b>'+L('율미','Yoolmi')+'</b><small>'+L('<i>자동 답변</i> · <i>WhatsApp은 보통 24시간 안에</i>','<i>Respuestas automáticas</i> · <i>WhatsApp: 24 h</i>')+'</small></div></div>'+
     '<div class="chbody chz-b" aria-live="polite">'+body+'</div>'+bar+'</div>'+rest+legal());
 }
 

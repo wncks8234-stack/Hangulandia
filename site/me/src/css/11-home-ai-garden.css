@@ -378,7 +378,7 @@ body:has(.ax-st3) .main{overflow:clip}
 .chz-all summary{font-weight:600;color:var(--sub)}
 
 .chz{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.chz-hd{display:flex;gap:14px;align-items:center}.chz-hd .chav{width:60px;height:60px}.chz-hd b{font-size:20px}.chz-hd small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.chz-hd{display:flex;gap:14px;align-items:center}.chz-hd .chav{width:60px;height:60px}.chz-hd b{font-size:20px}.chz-hd small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.chz-hd small i{font-style:normal;white-space:nowrap}
 .chz .chav{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#FFE9C9;display:inline-block}.chz .chav img{width:100%;height:100%;object-fit:cover}
 .chz-b{display:flex;flex-direction:column;gap:12px;background:none!important;border:0!important;padding:0!important;max-height:none!important;overflow:visible!important}
 .chz .ba{display:flex;gap:10px;align-items:flex-start;max-width:min(600px,100%)}.chz .ba .bab{background:#fff;border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:12px 16px;font-size:15.5px;line-height:1.6}
