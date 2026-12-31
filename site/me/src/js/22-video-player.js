@@ -24,7 +24,7 @@ function hookProgress(f,L){
       pl.getDuration&&pl.getDuration(function(d){dur=Math.floor(+d||0)||dur;});
       pl.on('timeupdate',function(d){if(!f.isConnected)return;var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);if(fsOn()){crTick(+d.seconds||0);crFullTick(L,+d.seconds||0);}raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
       pl.on('play',function(){document.body.classList.add('vplay');raiVid('play',L);});
-      pl.on('pause',function(){if(!f.isConnected)return;document.body.classList.remove('vplay');raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);});});
+      pl.on('pause',function(){if(!f.isConnected)return;document.body.classList.remove('vplay');raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);try{segStop(L,+s||0);}catch(x){}});});
       pl.on('ended',function(){raiVid('ended',L);push(L,dur,dur);if(!SEG)try{showNext(L);}catch(x){}});
     });
   }
