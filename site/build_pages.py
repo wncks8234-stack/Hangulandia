@@ -1,4 +1,4 @@
-"""상세 페이지(es · ko)와 처리방침 · 약관 만들기: site/pages/의 원본 → 한 파일짜리 페이지 4개. 설명은 site/pages/README.md"""
+"""상세 페이지(es · ko)와 처리방침 · 약관 만들기: site/pages/의 원본 → 페이지 4개(es · ko의 그림 · 글꼴 · 엔진은 _p/ 파일로 따로). 설명은 site/pages/README.md"""
 import base64, hashlib, html, io, json, os, re, sys, uuid
 from fontTools import subset
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages')
