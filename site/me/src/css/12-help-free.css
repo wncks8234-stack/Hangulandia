@@ -183,3 +183,21 @@ body.fsm .rai-mob .rai-b{background:#FFFBF3;border:1.5px solid #D9CBB6;border-ra
 .chw.on span{background:#1E8549;border-color:#1E8549;color:#fff;font-weight:700}.chw.on .chw-i{background:#1E8549;color:#fff}
 .chz-un{max-width:760px;margin:18px auto 0}.chz-un .chz-k{margin:18px 0 0}.chz-un .chl2{margin:4px 0 0}.chz-un .chl2 button{color:var(--ink);font-weight:400}
 @media (max-width:760px){.chz4 .chz-b{padding:16px 14px 22px!important}.chz4 .chz-hd{padding:12px 14px}}
+
+/* 움직임(12/31 11:18): 새 말풍선만 차례로 · 고를 줄은 하나씩 · 초록은 왼쪽에서 차오르고 아이콘이 한 번 끄덕 */
+.chz4 .ba,.chz4 .bq{animation:none}
+@media (prefers-reduced-motion:no-preference){
+.chz4 .ba.nw{animation:chl .42s cubic-bezier(.2,.8,.25,1) var(--d,0s) both;transform-origin:0 0}
+.chz4 .bq.nw{animation:chr .34s cubic-bezier(.2,.8,.25,1) var(--d,0s) both;transform-origin:100% 0}
+.chz4 .ba.nw .chl2 li,.chz4 .ba.nw .vst li,.chz4 .nr li{animation:chf .3s ease-out calc(var(--d,0s) + .06s + var(--i,0)*.05s) both}
+.chz4 li:nth-child(2){--i:1}.chz4 li:nth-child(3){--i:2}.chz4 li:nth-child(4){--i:3}.chz4 li:nth-child(5){--i:4}.chz4 li:nth-child(n+6){--i:5}
+.chz4 .chl2 button{transition:padding-left .2s ease}.chz4 .chl2 button:active{padding-left:6px}
+.chw.on.nw span{animation:chg .55s cubic-bezier(.3,.7,.2,1) calc(var(--d,0s) + .1s) both;background:linear-gradient(#1E8549,#1E8549) 0 0/100% 100% no-repeat #fff}
+.chw.on.nw .chw-i{animation:chn .6s ease-out .62s both}
+.chw.on:active span,.chw.on:active .chw-i{opacity:.86}
+}
+@keyframes chl{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes chr{from{opacity:0;transform:translate(14px,4px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes chf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes chg{from{background-size:0 100%;color:var(--mute);border-color:var(--line2)}to{background-size:100% 100%;color:#fff;border-color:#1E8549}}
+@keyframes chn{0%{transform:none;background:#EFE8DD;color:#A79A8E}35%{transform:rotate(-14deg) scale(1.1)}70%{transform:rotate(8deg) scale(1.04)}100%{transform:none;background:#1E8549;color:#fff}}
