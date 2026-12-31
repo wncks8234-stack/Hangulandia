@@ -854,7 +854,7 @@ noZoom(document);
     var inn = document.createElement('div'); inn.className = 'in';
     w.appendChild(inn); document.body.appendChild(w); return { w: w, inn: inn };
   };
-  /* 2026-12-27 율미: 이야기 마지막 장면(새벽 들판) 위에 AI 넷이 떠 있고, 함께 갈 하나를 고름. 배우는 방법은 첫날 끝에 물음(__hlAskHow) */
+  /* 2026-12-27 율미: 이야기 마지막 장면(새벽 들판) 위에 AI 넷이 떠 있고, 함께 갈 하나를 고름. 배우는 방법은 앱에서 묻지도 바꾸지도 않음(2026-12-31 16:50 사장님). 홈페이지 AI 학습 플래너에서 고른 값(yoolmi-tune.st)을 따르고, 없으면 골고루 */
   var show = function(){
     if (document.getElementById('hl-aipick')) return;
     var ko = LS.getItem('yoolmi-lang') !== 'es', sel = null, B = box(), w = B.w, inn = B.inn;
@@ -879,17 +879,6 @@ noZoom(document);
     try { old = fr.contentWindow.document; fr.contentWindow.location.reload(); } catch(e){}
     var out = function(){ if (w.__orb) w.__orb[0].animate([{ transform: 'translate(' + w.__orb[1] + 'px,' + w.__orb[2] + 'px) scale(' + w.__orb[3] + ')', opacity: 1 }, { transform: 'translate(' + w.__orb[1] + 'px,' + (w.__orb[2] - 46) + 'px) scale(' + w.__orb[3] * .72 + ')', opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'both' }); w.style.transition = 'opacity 1s ease'; w.style.opacity = '0'; setTimeout(function(){ w.remove(); }, 1020); };
     (function look(){ var ok = false; try { var d = document.getElementById('hl-f').contentWindow.document; ok = d !== old && d.readyState === 'complete' && !!d.querySelector('img.plant-sway'); } catch(e){} var n = Date.now() - t0; if ((ok && n > (rm ? 0 : 1250)) || n > 7000) { setTimeout(out, 350); return; } setTimeout(look, 90); })(); };
-  var how = function(w, inn, id, cb){
-    var ko = LS.getItem('yoolmi-lang') !== 'es', a = AIS.filter(function(x){ return x.id === id; })[0] || AIS[0], st = 1, nl = LS.getItem('hl-nolh') === '1', T = nl ? 60 : 30, KL = nl ? '새싹' : '씨앗'; /* 씨앗 30일. 새싹부터 산 학생은 새싹 60일 */
-    var es50 = T + '\u00a0días de ' + (nl ? 'Brote' : 'Semilla') + '?', Y = { ai_star: [[KL + ' ' + T + '일을 어떻게 보내고 싶어요?', '고른 방법에 맞춰 하루에 할 일을 나눠 드릴게요.', '홈페이지에서 강의를 볼 때도 제가 곁에 있을게요.'], ['¿Cómo quieres vivir tus ' + es50, 'Reparto lo de cada día según lo que elijas.', 'También estaré contigo en las clases de la web.']], ai_bubble: [[KL + ' ' + T + '일을 어떻게 보내고 싶어?', '퐁! 네가 고른 대로 하루에 할 일을 나눠 줄게.', '홈페이지에서 강의를 볼 때도 내가 곁에 있을게.'], ['¿Cómo quieres vivir tus ' + es50, '¡Pop! Reparto lo de cada día como elijas.', '¡También estaré contigo en las clases de la web!']], ai_firefly: [[KL + ' ' + T + '일을 어떻게 걸어 볼까요?', '고른 길을 따라 하루에 할 일을 비춰 줄게요.', '홈페이지에서 강의를 볼 때도 조용히 곁에 있을게요.'], ['¿Cómo quieres recorrer tus ' + es50, 'Iluminaré lo de cada día según tu camino.', 'También te alumbraré en las clases de la web.']], ai_ink: [[KL + ' ' + T + '일을 어찌 보내고 싶으시오?', '고른 방법대로 하루에 할 일을 나누어 드리리다.', '홈페이지에서 강의를 볼 때도 곁에 있겠소.'], ['¿Cómo desea vivir sus ' + es50, 'Repartiré lo de cada día según su elección.', 'También le acompañaré en las clases de la web.']] }[a.id][ko ? 0 : 1];
-    inn.innerHTML = '<img class="me" alt="" src="' + a.img + '"><h1>' + Y[0] + '</h1><p>' + Y[1] + '</p><div class="m"></div><button class="go" type="button">' + (ko ? '이렇게 할게요' : 'Hagámoslo así') + '</button><small>' + Y[2] + '<br>' + (ko ? '언제든 바꿀 수 있어요.' : id === 'ai_ink' ? 'Puede cambiarlo cuando quiera.' : 'Puedes cambiarlo cuando quieras.') + '</small>';
-    var g = inn.querySelector('.m');
-    MT.forEach(function(x, i){ var b = document.createElement('button'); b.type = 'button'; b.className = 'c l' + (i === st ? ' on' : ''); b.setAttribute('aria-pressed', i === st); b.innerHTML = '<b>' + (ko ? x[0] : x[1]) + (i === 1 ? ' <i>' + (ko ? '추천' : 'Recomendado') + '</i>' : '') + '</b><span>' + (ko ? x[2] : x[3]) + '</span>'; b.onclick = function(){ st = i; [].forEach.call(g.children, function(y){ y.classList.toggle('on', y === b); y.setAttribute('aria-pressed', y === b); }); try { if (window.__hlSfx) window.__hlSfx('tap'); } catch(e){} }; g.appendChild(b); });
-    inn.querySelector('.go').onclick = function(){ var v = J('yoolmi-tune', null) || { x: 0.7, y: 0.6 }; v.st = st; LS.setItem('yoolmi-tune', JSON.stringify(v)); if (cb) { keep(); w.remove(); cb(); } else done(w); };
-    w.scrollTop = 0;
-  };
-  /* 첫날 끝: 내 정원을 배경으로 방법을 물음(Main onbGrown의 eve) */
-  window.__hlAskHow = function(cb){ if (tune()) { cb(); return; } var B = box(); B.w.className = 'eve'; try { var f = document.getElementById('hl-f').contentWindow, c = f.getComputedStyle(f.document.querySelector('.gm')); B.w.style.backgroundImage = c.backgroundImage; } catch(e){} how(B.w, B.inn, aiId(), cb); };
   /* 2026-12-29 10:55 사장님: 언어는 맨 처음(index.html askLang)에 물음. 이야기 영상 뒤에는 AI 고르기, 홈페이지에서 고른 학생은 지금 성격을 말해 주고 이대로 갈지 → 씨앗 심기. (브라우저 등으로 언어를 안 물은 폰만 여기서 물음)
      성격은 학생 공간과 같은 값(yoolmi-tune x 차분0~다정1 · y 짧게0~길게1), 이름과 예문도 학생 공간(TZD · TV)과 같음 */
   var TZ = {wl:['말이 많고, 늘 신나게 응원해 줘요','Habla mucho y siempre te anima'],ws:['짧고 다정하게 말해요','Habla poco y con cariño'],cl:['차분하고 자세하게 설명해요','Explica con calma y en detalle'],cs:['할 일만 딱 짚어 줘요','Va directo a lo que toca'],mid:['그때그때 알맞게 말해요','Habla lo justo según el momento']};

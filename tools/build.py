@@ -31,7 +31,7 @@ SCREENS = {
     'Mapa': ['film', 'act', 'trek-es', 'trek', 'trek-ss', 'trek-ge', 'heroes', 'shelf', 'live', 'recall'],
     'Quiz': ['vgrp', 'farm', 'keyboard', 'data-words', 'data-questions'],
     'Carta': ['keyboard', 'nudge'],
-    'Nivel': ['replant'],
+    'Nivel': ['replant', 'nudge'],
 }
 # 여러 화면이 함께 읽는 자료: 파일 이름 → (전역 이름, 자료)
 DATA_FILES = {
