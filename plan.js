@@ -1,5 +1,5 @@
 /* AI 학습 플래너의 다섯 단계 (사장님 승인 2026-12-28 00:04, 쓰는 곳: Main)
-   배우기는 30일(새싹 · 꽃잎 60일) 정도로 잡고, 남는 날은 복습과 빠진 날에 쓴다. 그 사이 빈틈은 미션의 내용과 양으로 메운다.
+   이용 기간은 씨앗 30일 · 새싹 · 꽃잎 60일(2026-12-31 14:33 사장님). 배우기는 24일(새싹 · 꽃잎 50일) 정도로 잡고, 남는 날은 복습과 빠진 날에 쓴다. 그 사이 빈틈은 미션의 내용과 양으로 메운다.
    단계  1 여유: 다 배우고도 나흘 넘게(남은 챕터마다 하루씩) 남음. 사이에 복습 날  2 제때  3 핵심: 꼭 필요한 연습만  4 강의 먼저: 연습은 아주 조금  5 강의 끝까지: 남은 강의가 올 수 있는 날보다 많음
    필요한 양은 챕터 도중에 늘지 않는다(단계 숫자는 커지기만 함). 새 챕터는 다시 처음부터 정한다. 단계는 하루에 한 번, 그날 처음 열 때만 바뀐다.
    저장: yoolmi-step-레벨 {챕터: 단계(3~5만)}
@@ -16,7 +16,7 @@
 
   /* c 몇째 챕터 · c1 이 챕터에서 며칠째 온 날 · dl 남은 기간(오늘 포함, 모르면 null) · rate 요즘 오는 비율 · lec 레벨에 남은 강의 */
   function calc(o) {
-    const B = { slow: 9, mix: 7.5, first: 6 }[o.st] || 7.5, rest = o.NW - o.n + 1; let D = B, come = 999, spare = 0;
+    const B = { slow: 6.5, mix: 6, first: 5.7 }[o.st] || 6, rest = o.NW - o.n + 1; let D = B, come = 999, spare = 0;
     if (o.dl != null) { come = Math.max(1, (o.dl - (o.dl > 14 ? 4 : o.dl > 7 ? 2 : 0)) * o.rate); D = Math.min(B, (come + o.c1 - 1) / rest); spare = come - (B * rest - o.c1 + 1); }
     const left = Math.max(1, D < B - .5 ? Math.floor(D - o.c1 + 1.1) : Math.round(D - o.c1 + 1)); /* 빠듯하면 하루 여유를 두고 */
     return { step: o.lec > come ? 5 : D < 4.3 ? 4 : D < 5.6 ? 3 : spare >= Math.max(4, rest) ? 1 : 2, left: left, L: Math.max(1, o.c1 - 1 + left), late: D < B - .5 || o.c1 > B, come: come, spare: spare, D: D };
