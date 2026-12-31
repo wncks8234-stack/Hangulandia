@@ -200,9 +200,9 @@
     ov.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation(); var now = Date.now(); if (busy || now < lock) return; lock = now + 400;
       var s = ST[i];
-      if (s.tap) {
+      if (s.tap && R) { /* 12/31: 누를 곳이 화면에 없으면(R 없음) 아무 데나 눌러도 넘어감. 전에는 여기서 멈춤 */
         var o = ov.getBoundingClientRect(), z = (o.width / (ov.offsetWidth || o.width)) || 1, x = (e.clientX - o.left) / z, y = (e.clientY - o.top) / z;
-        if (!R || x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
+        if (x < R.left - 8 || x > R.right + 8 || y < R.top - 8 || y > R.bottom + 8) return;
         var el = s.t && s.t(); if (i >= ST.length - 1) { fin(false, el); return; }
         try { if (el) { FWD = 1; el.click(); } } catch (x2) {} FWD = 0; go(i + 1); return;
       }
