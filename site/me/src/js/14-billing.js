@@ -56,8 +56,20 @@ var LV3=function(){return '<span class="l3">'+lvIcon('LH','')+lvIcon('SS','')+lv
 /* 15:50 사장님 "글자가 너무 많아, AI 같지 않게": 설명 줄 없이 그림 · 숫자만. 환불 · 세금은 '결제 도움말' 안에 */
 /* 16:00 사장님: 강의 · 교재 · 앱은 실사로(책상 사진 rd-*.webp, 만드는 법 art/real-desk). 강의는 '4강 × 50분'처럼 */
 /* 2026-12-31 11:08 사장님 "글이 너무 많은 느낌": 받는 것 세 가지는 그림(강의 = 재생 아이콘 11:10 사장님 · 그 레벨 교재 표지 · 앱 로고)과 짧은 말 하나씩. 길이 · 앱 범위는 '자세히 보기'에 있음 */
-function lvGets(s){var n=s==='ALL'?S.lessons.length:lessonsOf(s).length,it=function(g,a,c){return '<li><span class="lp-i'+(c||'')+'">'+g+'</span><b>'+a+'</b></li>';};
-  return '<ul class="lp-l">'+it('<svg viewBox="0 0 66 66" aria-hidden="true" style="background:'+(LV[s]||LV.LH).c+'"><rect x="13" y="17" width="40" height="28" rx="6"/><path class="f" d="M29 25.500v11l9-5.500z"/><path d="M25 52h16"/></svg>',lc('강의 '+n+'개',n+' clases'),' v')+it(img('book-'+(s==='ALL'?'LH':s)+'-cover','',''),lc('교재 '+n+'권',n+' libros'))+it(img('app-ic','',''),lc('앱','App'),' a')+'</ul>';}
+function lvGets(s){var n=s==='ALL'?S.lessons.length:lessonsOf(s).length,k=0,it=function(g,a,c){return '<li'+(k++===LSP.i?' class="on"':'')+'><span class="lp-i'+(c||'')+'">'+g+'</span><b>'+a+'</b></li>';};
+  return '<ul class="lp-l">'+it('<svg viewBox="0 0 66 66" aria-hidden="true" style="background:'+(LV[s]||LV.LH).c+'"><rect x="13" y="17" width="40" height="28" rx="6"/><path class="f" d="M29 25.500v11l9-5.500z"/><path d="M25 52h16"/></svg>',lc('강의 '+n+'개',n+' clases'),' v')+it(img('book-'+(s==='ALL'?'LH':s)+'-cover','',''),lc('교재 '+n+'권',n+' libros'))+it(img('app-ic','',''),lc('앱','App'),' a')+'</ul><div class="lp-c">'+lvSay(s).map(function(x,i){return '<p'+(i===LSP.i?' class="on"':'')+'>'+x+'</p>';}).join('')+'</div>';}
+/* 2026-12-31 11:24 사장님: 휴대폰에서는 그림이 하나씩 부드럽게 커지고 그 아래 말이 같이 바뀜(3.6초씩). 그림을 누르면 거기서 멈춤. 움직임을 줄인 폰은 누를 때만. 글은 사실만(조각 · 형광펜과 메모 · 인쇄 · 식물) */
+var LSP={i:0,t:0,stop:false};
+function lvSay(s){return [
+  lc('율미가 차근차근 알려 줘요.<br>짧은 조각이라 조금씩 볼 수 있어요.','Yoolmi te enseña paso a paso.<br>Cada clase viene en partes cortas.'),
+  lc('강의와 같은 순서로 나와요.<br>칠하고, 적고, 인쇄해서 써요.','Siguen el orden de las clases.<br>Subraya, anota o imprime.'),
+  s==='LH'?lc('배운 글자를 게임으로 연습해요.<br>배울수록 내 식물이 자라요.','Practica las letras con juegos.<br>Tu planta crece mientras aprendes.'):lc('배운 말을 게임으로 연습해요.<br>배울수록 내 식물이 자라요.','Practica lo que aprendes con juegos.<br>Tu planta crece mientras aprendes.')];}
+function lvSpin(i){LSP.i=i;LSP.t=Date.now();[].forEach.call(document.querySelectorAll('.lp-l li,.lp-c p'),function(e){var p=e.parentNode;e.classList.toggle('on',[].indexOf.call(p.children,e)===i);});}
+setInterval(function(){var u=document.querySelector('.lp-l');if(!u){LSP.i=0;LSP.t=0;LSP.stop=false;return;}
+  if(LSP.stop||document.hidden||!matchMedia('(max-width:760px) and (prefers-reduced-motion:no-preference)').matches)return;
+  var r=u.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(!LSP.t)LSP.t=Date.now();else if(Date.now()-LSP.t>=3600)lvSpin((LSP.i+1)%3);},200);
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.lp-l li');if(l&&matchMedia('(max-width:760px)').matches){LSP.stop=true;lvSpin([].indexOf.call(l.parentNode.children,l));}});
 /* 16:47 사장님: 받는 것과 안 받는 것을 분명히(나중에 딴 말이 없게). 펼쳐 보는 '자세히 보기'. 규칙이 바뀌면 여기 · 약관 · 질문하기를 같이 고치기 */
 function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<div><dt>'+h+'</dt><dd>'+b+'</dd></div>';},
   ls=function(l){return '<ol>'+lessonsOf(l).map(function(x){return '<li>'+esc(title(x))+'</li>';}).join('')+'</ol>';};
