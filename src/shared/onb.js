@@ -3,7 +3,7 @@
      step: { t: () => element|null, c: 'ai'|'exp'|'farm'|'lab'|'bar', p: 'hi'|'point'|'talk'|'wow'|'joy'|'think',
              k: koText, e: esText, tap: true (사용자가 조명 안을 눌러야 넘어감, 그 요소를 눌러 줌),
              anim: (layer, rect) => cleanup, pre: fn, wait: ms }
-     opt:  { prog: 0..4 (말풍선 아래 '첫 여행' 점 5개), onEnd(skipped) }
+     opt:  { key: 껐다 켜도 하던 말부터, noSkip, onEnd(skipped) }
    HLOnb.get() / set(v) : 진행 단계 (yoolmi-app-onb)
    HLOnb.lightSeed(plantEl, done) : 별빛 → 별씨 → 씨앗
    HLOnb.walkIn(el, delay) : 마을 토순이가 옆에서 걸어 나옴 */
@@ -12,7 +12,10 @@
   var W = window, D = document, K = 'yoolmi-app-onb', COOL = 0, FWD = 0;
   function ls() { try { return W.localStorage; } catch (e) { return null; } }
   function ko() { try { return (W.localStorage.getItem('yoolmi-lang') || 'ko') !== 'es'; } catch (e) { return true; } }
-  function get() { var l = ls(); return l ? (l.getItem(K) || '') : 'done'; }
+  /* 12/31: 새 첫 안내 = 씨앗(seed) → 홈(home) → 맵(map) → 끝(done). 옛 안내의 단계에 멈춘 학생은 끝난 것으로 옮기고, 다음 한마디는 그 일이 생길 때 */
+  var OLD = { words: 1, town: 1, end: 1, wrap: 1, story: 1, book: 1, vil: 1, farm: 1, farm2: 1, lab: 1 };
+  function get() { var l = ls(), g = l ? (l.getItem(K) || '') : 'done'; if (OLD[g]) { finish(); return 'done'; } return g; }
+  function finish() { var l = ls(); if (!l) return; ['main', 'map', 'quiz', 'tip-water'].forEach(function (k) { l.setItem('yoolmi-tour-' + k, 'done'); }); l.setItem('yoolmi-tour', 'done'); l.removeItem('yoolmi-onb-flow'); l.removeItem('yoolmi-plant-anim'); pset('map', 'home'); if (!pget('vil')) pset('vil', 'vil'); if (!pget('farm')) pset('farm', 'farm'); ['home', 'mp-story', 'mp-ch', 'mp-ss', 'tent', 'vil'].forEach(function (k) { l.removeItem('yoolmi-onb-at-' + k); }); l.setItem(K, 'done'); try { W.parent.__ndgCold = 1; W.parent.__ndgWant = null; } catch (e) {} /* 첫날 이 자리에서는 AI가 한마디씩 직접 말함 */ }
   /* 12/24 사장님: 첫 온보딩은 홈 둘러보기만. 맵·마을·텃밭은 처음 들어갈 때 그곳 안내(장소마다 따로 기록) */
   function pget(pl) { var l = ls(); return l ? (l.getItem('yoolmi-onb-' + pl) || '') : 'done'; }
   function pset(pl, v) { var l = ls(); if (l) l.setItem('yoolmi-onb-' + pl, v); }
@@ -22,7 +25,6 @@
   var SHRINK = { 'farm-rest': .82, 'farm-think': .8, 'farm-wow': .86 };
   function src(c, p) { if (c === 'bar') return 'media/cf-sr-' + (BARP[p] || 'wave') + '.webp'; return 'media/onb-' + c + '-' + (p || 'hi') + '.webp'; }
   ['exp', 'farm', 'lab'].forEach(function (c) { ['hi', 'point', 'talk', 'wow', 'joy', 'think'].forEach(function (p) { var im = new Image(); im.src = src(c, p); }); });
-  var PROG = [['씨앗', 'Semilla'], ['물', 'Agua'], ['책', 'Libro'], ['퀴즈', 'Quiz'], ['연구', 'Lab']];
   var AISVG = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="#F2A65A"/><circle cx="19.5" cy="4.5" r="1.8" fill="#9BD3A8"/></svg>';
   var CSS = '#hl-onb{position:fixed;inset:0;z-index:2147483001;touch-action:none;font-family:"Yoolmi Hand",Fredoka,"Noto Sans KR",sans-serif;color:#3F3129;opacity:0;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}'
     + '#hl-onb .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 200vmax rgba(40,28,22,.58);transition:all .35s ease;pointer-events:none}'
@@ -36,22 +38,17 @@
     + '#hl-onb .who .ai{width:76px;height:76px;margin-bottom:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE0B8,#F6B8B0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,214,140,.8);animation:hoF 2.4s ease-in-out infinite}@keyframes hoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
     + '#hl-onb .who.me img{max-width:none;max-height:none;width:100%;height:100%;scale:none}#hl-onb .bub.me:before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:#FFFBF3;border:2px solid #8A766B;border-right:0;border-bottom:0;transform:rotate(45deg)}#hl-onb .bub.me.up:before{top:auto;bottom:-9px;transform:rotate(225deg)}'
     + '#hl-onb .bub{position:absolute;left:150px;right:12px;max-width:300px;background:#FFFBF3;border:2px solid #8A766B;border-radius:20px;padding:11px 14px 12px;box-sizing:border-box;transition:top .35s ease,opacity .25s}'
+    + '#hl-onb .bub[class*=ai-]{left:122px}#hl-onb.es .bub:not(.me){left:140px;right:10px;padding-left:12px;padding-right:12px}#hl-onb.es .bub[class*=ai-]{left:122px}#hl-onb.es .bub .x{font-size:16px}' /* 12/31: 말은 두 줄까지. 스페인어는 길어서 칸을 조금 넓힘 */
     + '#hl-onb .bub .n{font-size:12.5px;font-weight:700;color:#A08B7C;margin-bottom:3px}'
     + '#hl-onb .bub .x{font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:pre-line;text-wrap:pretty}'
     + '#hl-onb .bub .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:6px}'
     + '#hl-onb .bub .h{font-size:13px;color:#A08B7C;font-weight:700;margin-left:auto;text-align:right}'
-    + '#hl-onb .pg{display:flex;align-items:center;gap:5px;flex:none}'
-    + '#hl-onb .pg i{width:7px;height:7px;border-radius:50%;border:1.5px solid #CDBFB0;background:transparent;box-sizing:border-box}'
-    + '#hl-onb .pg i.d{background:#7CC28D;border-color:#7CC28D}'
-    + '#hl-onb .pg i.n{width:10px;height:10px;background:#F4C84E;border-color:#C9A13A}'
-    + '#hl-onb .pg i.go{animation:hoD .9s ease .35s both}@keyframes hoD{0%{background:transparent;border-color:#CDBFB0;transform:scale(1)}45%{transform:scale(1.9);background:#FFE58A;border-color:#F4C84E;box-shadow:0 0 10px 3px rgba(255,214,120,.9)}100%{background:#7CC28D;border-color:#7CC28D;transform:scale(1)}}'
-    + '#hl-onb .pg b{font-size:12px;color:#8A766B;margin-left:2px}'
     + '#hl-onb .who .ai2{width:96px;height:96px;margin-bottom:26px;display:flex;align-items:center;justify-content:center;animation:hoF 2.4s ease-in-out infinite}'
     + '#hl-onb .who .ai.sk-bubble{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.2) 30%,transparent 60%),conic-gradient(from 0deg,rgba(255,170,220,.6),rgba(170,220,255,.6),rgba(200,255,220,.6),rgba(255,230,160,.6),rgba(255,170,220,.6))}'
     + '#hl-onb .who .ai.sk-firefly{background:radial-gradient(circle,#4B4380,#1E1B4B)}#hl-onb .who .ai.sk-ink{background:radial-gradient(circle,#5A524C,#2F2A27)}'
     + '#hl-onb .bub.ai-star{background:radial-gradient(120% 70% at 85% 0%,#FFE3BE 0,rgba(255,227,190,0) 60%),#FFF8EC;border-color:#E9B57C}#hl-onb .bub.ai-star .n{color:#C07A2C}'
     + '#hl-onb .bub.ai-bubble{background:linear-gradient(160deg,#F4ECFF 0,#E9F7FB 55%,#FFF4FA 100%);border-color:#A99BD6}#hl-onb .bub.ai-bubble .n{color:#8A5AAE}'
-    + '#hl-onb .bub.ai-firefly{background:radial-gradient(90% 60% at 80% 0%,#3B3F78 0,rgba(59,63,120,0) 70%),linear-gradient(180deg,#262A52,#1E2240);border-color:#4B4380;color:#F3EEDC}#hl-onb .bub.ai-firefly .n{color:#E8C24A}#hl-onb .bub.ai-firefly .h,#hl-onb .bub.ai-firefly .pg b{color:#BDB6E6}#hl-onb .bub.ai-firefly .pg i{border-color:rgba(243,238,220,.45)}'
+    + '#hl-onb .bub.ai-firefly{background:radial-gradient(90% 60% at 80% 0%,#3B3F78 0,rgba(59,63,120,0) 70%),linear-gradient(180deg,#262A52,#1E2240);border-color:#4B4380;color:#F3EEDC}#hl-onb .bub.ai-firefly .n{color:#E8C24A}#hl-onb .bub.ai-firefly .h{color:#BDB6E6}'
     + '#hl-onb .bub.ai-ink{background:radial-gradient(60% 45% at 100% 0%,rgba(46,39,36,.16) 0,rgba(46,39,36,.06) 45%,rgba(46,39,36,0) 70%),radial-gradient(40% 30% at 0% 100%,rgba(62,156,134,.12) 0,rgba(62,156,134,0) 70%),#FBF7EE;border-color:#5A524C}#hl-onb .bub.ai-ink .n{color:#2F7E6C}#hl-onb .bub.ai-ink:after{content:"";position:absolute;right:12px;top:12px;width:11px;height:11px;border-radius:2px;background:rgba(196,72,58,.65)}'
     + '#hl-onb .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
     + '@media (orientation:portrait){#hl-onb{left:max(0px,calc(50% - 195px));right:max(0px,calc(50% - 195px))}}/* 12/30 고양이: 세운 태블릿(iPad Mini · Air)에서 토순이 · 건너뛰기가 가운데 폰 화면 밖 검은 곳에 나오던 것 → 안내 판을 390 틀 안으로. 폰(390 이하)은 그대로, 가로(카페)도 그대로 */';
@@ -104,11 +101,9 @@
   setInterval(function () { try { var o = D.getElementById('hl-onb'); if (o && hiddenFrame()) o.remove(); } catch (e) {} }, 1000);
   function coach(ST, opt) {
     opt = opt || {}; var KO = ko(); if (hiddenFrame()) return;
-    var old = D.getElementById('hl-onb'); if (old) old.remove();
-    var ov = D.createElement('div'); ov.id = 'hl-onb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    var pg = '';
-    if (opt.prog != null) { var P = Math.min(opt.prog, 5), L0 = ls(), PS = +((L0 && L0.getItem('yoolmi-onb-pg')) || 0), NEW = P > PS; if (NEW && L0) L0.setItem('yoolmi-onb-pg', String(P)); pg = '<div class="pg" aria-label="' + (KO ? '한글란디아 첫 여행 ' : 'Primer viaje ') + (Math.min(P, 4) + 1) + '/5">' + PROG.map(function (w, k) { return '<i class="' + (k < P ? 'd' + (k === P - 1 && NEW ? ' go' : '') : k === P ? 'n' : '') + '"></i>'; }).join('') + (P < 5 ? '<b>' + (KO ? PROG[P][0] : PROG[P][1]) + '</b>' : '') + '</div>'; }
-    ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="f">' + pg + '<div class="h"></div></div></div>';
+    var old = D.getElementById('hl-onb'); if (old) old.remove(); try { W.HLNudge.hide(); } catch (e) {} /* 미션 말풍선과 겹쳐 말하지 않게 */
+    var ov = D.createElement('div'); ov.id = 'hl-onb'; if (!KO) ov.className = 'es'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<style>' + CSS + '</style><div class="hole"><span class="ring"></span></div><div class="fx"></div>' + (opt.noSkip ? '' : '<button type="button" class="sk">' + (KO ? '건너뛰기' : 'Saltar') + '</button>') + '<div class="who"></div><div class="bub"><div class="n"></div><div class="x"></div><div class="f"><div class="h"></div></div></div>';
     D.body.appendChild(ov);
     var hole = ov.querySelector('.hole'), who = ov.querySelector('.who'), bub = ov.querySelector('.bub'), fx = ov.querySelector('.fx');
     ['touchmove', 'wheel'].forEach(function (ev) { ov.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
@@ -265,7 +260,7 @@
   /* 화면이 다 자리 잡을 때까지(들어오는 움직임이 끝날 때까지) 기다렸다가 심음 */
   function lightSeed(plant, done) { var n = 0, p = ''; (function w() { var r = plant && plant.getBoundingClientRect(), s = r ? [r.left, r.top, r.width].map(Math.round).join() : ''; if (plant) plant.style.animation = 'none'; if (plant && n++ < 14 && (s !== p || n < 4)) { p = s; setTimeout(w, 130); return; } (W.__noLH && W.__noLH() ? function (p1, f) { levelGift('rain', p1, f); } : lightSeed1)(plant, function () { set('home'); seedHide(); if (done) done(); }); })(); }
   function lightSeed1(plant, done) {
-    var t2 = ['별이 들판에 내려와 씨앗이 되었어요.\n이제 함께 키워 봐요!', 'La estrella bajó al campo y se hizo semilla.\n¡Ahora cuidémosla juntos!'];
+    var t2 = ['별이 들판에 내려와\n작은 씨앗이 되었어요.', 'La estrella bajó al campo\ny se hizo semilla.'];
     plantStage(plant, 'rgba(24,26,58,.72)', { i: ['soil', 'star', 'seed1', 'seed2'], t: t2 }, function (k) {
       var S = k.S, cx = k.cx, B = S * .36, ty = Math.max(150, k.Y - S * .22);
       k.at(150, function () { k.put('soil', 'rise'); });
@@ -353,23 +348,22 @@
   function labMet() { try { var l = W.localStorage; if (l.getItem('yoolmi-onb-in-l') === '1' || cafeOpen()) return true; var R = JSON.parse(l.getItem('yoolmi-cafe-rec') || 'null') || {}; if (Object.keys(R).some(function (id) { return R[id] && (R[id].q || 0) > 0; })) return true;
     for (var i = 0; i < l.length; i++) if (/^yoolmi-(hw|qwater|grad)-(LH|SS|GE)/.test(l.key(i)) && l.getItem(l.key(i)) === '1') return true; return !!(W.HLLap && W.HLLap.was('yoolmi-hw-LH-w1') === '1'); } catch (e) { return true; } }
   function gate(href) {
-    var st = get(), KO = ko(), early = ['seed', 'home', 'story', 'book'].indexOf(st) >= 0;
+    var st = get(), KO = ko(), early = st === 'seed' || st === 'home';
     var isW = /Quiz\.dc\.html#words/.test(href), isV = !isW && /Quiz\.dc\.html(\?|$|#(?!words))/.test(href), isC = /Cafe\.dc\.html/.test(href) && !/lab=1/.test(href);
-    if (early && (isW || isV || isC)) return st === 'book' ? (KO ? '책 1권을 먼저 읽어 주세요' : 'Primero lee un libro') : (KO ? '한글의 역사를 먼저 봐 주세요' : 'Primero mira la historia del hangul');
+    if (early && (isW || isV || isC)) return KO ? '첫 이야기부터 보고 가요' : 'Primero, tu primera historia';
     if (isC && !cafeOpen()) return !labOpen() ? (KO ? '카페는 강의 1-3을 본 뒤에 열 수 있어요' : 'Podrás abrir el café después de la clase 1-3') : labMet() ? (KO ? '연구소에서 첫 주스를 만들면 카페가 열려요' : 'Haz tu primer jugo en el laboratorio y se abre el café') : (KO ? '마을에 먼저 들러 봐요. 카페를 열 준비가 됐어요' : 'Pasa primero por el pueblo: ya casi abres tu café');
     return '';
   }
   D.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; var m = gate(a.getAttribute('href') || ''); if (!m) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(m); } catch (x) {} }, true);
   /* 12/24 사장님: 첫 온보딩 중에는 토순이·AI가 가리키는 것만 눌림. 안내 말풍선이 잠깐 사라진 사이(화면 넘어갈 때)에도 아래 탭으로 다른 곳에 가지 않게 막음. 같은 자리에서 6번 넘게 누르면(안내가 안 뜨는 버그일 수도) 풀어 줌 */
   var NB = 0, NBT = 0;
-  D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '토순이 안내를 먼저 따라가 봐요' : 'Primero sigue a Tosuni'); } catch (x) {} }, true);
+  D.addEventListener('click', function (e) { try { var st = get(); if (!st || st === 'done' || FWD) return; if (D.getElementById('hl-onb')) return; var a = e.target && e.target.closest ? e.target.closest('nav a[href], nav button') : null; if (!a) return; if (Date.now() - NBT > 20000) NB = 0; NBT = Date.now(); if (++NB > 6) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(ko() ? '반짝이는 곳부터 가 봐요' : 'Primero, donde brilla'); } catch (x) {} }, true);
   /* 화면이 보일 때 1.5초마다 다시 확인 (iframe 화면은 떠난 뒤에도 남아 있으므로) */
   function blocked() { /* 껍데기(index)의 시작 화면·이야기 영상이 떠 있으면 기다림 */ try { var HA = W.parent.__hlAuth; if (HA && HA.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return true; /* 12/29: 회원이 아니면 안내 화면 위에 아무 안내도 안 띄움 */ } catch (e) {} try { if (D.getElementById('hl-grow') || D.getElementById('hl-lvup') || D.getElementById('hl-trek') || (W.HLFarm && W.HLFarm.on)) return true; /* 12/28: 텃밭에서 문제를 푸는데 '챕터 1 밭 수확 완료' 안내가 문제를 덮던 것 */ /* 성장 기록을 보는 동안에는 안내가 덮지 않음 */ var P = W.parent && W.parent !== W ? W.parent.document : D; if (P.getElementById('hl-sp') || P.getElementById('hl-story') || P.getElementById('hl-aipick')) return true; if (P !== D && get() === 'seed' && ls() && ls().getItem('yoolmi-ai-pick') !== '1') return true; if (P !== D && W.parent.__hlMeetWait && W.parent.__hlMeetWait()) return true; /* 12/27: 홈페이지에서 고른 AI가 맞이한 뒤 */ /* 12/22: AI를 먼저 고른 뒤 빛의 씨앗 */ var f = W.frameElement; if (f && !(f.offsetWidth > 0)) return true; } catch (e) {} return false; }
   function tick(fn) { setInterval(function () { try { if (!(W.innerWidth > 0) || D.hidden || blocked() || D.getElementById('hl-onb') || D.getElementById('hl-seed') || Date.now() < COOL) return; var st = get(); if ((!st || st === 'done') && !pend()) return; fn(); } catch (e) {} }, 1500); }
   function pend() { /* 장소 첫 방문 안내가 남아 있음 */ var P = { map: 'story|ch|pc|write|home', vil: 'vil', farm: 'farm' }; for (var k in P) { if (new RegExp('^(' + P[k] + ')$').test(pget(k))) return true; } return false; }
-  /* 12/29 사장님 첫 안내: 씨앗(seed) → 홈 AI(home: 오늘의 미션 · 물 주기) → 맵(map) → 단어 캠프(words) → 마을(town) → 홈 마무리(end) → done.
-     건너뛰기 없음. 앱을 껐다 켜거나 다른 화면으로 가도 지금 단계의 화면으로 데려가 이어서 함 */
-  var PAGE = { seed: 'Main.dc.html', home: 'Main.dc.html', map: 'Mapa.dc.html', words: 'Quiz.dc.html#words', town: 'Quiz.dc.html', end: 'Main.dc.html' }, RT = 0;
+  /* 첫 안내: 씨앗(seed) → 홈 AI(home) → 맵(map) → done. 건너뛰기 없음. 앱을 껐다 켜거나 다른 화면으로 가도 지금 단계의 화면으로 데려가 이어서 함 */
+  var PAGE = { seed: 'Main.dc.html', home: 'Main.dc.html', map: 'Mapa.dc.html' }, RT = 0;
   function here() { var n = location.pathname.split('/').pop(); return n + (n === 'Quiz.dc.html' && location.hash === '#words' ? '#words' : ''); }
   function route() { try { var p = PAGE[get()], P = W.parent; if (!p || P === W || !P.__hlGo || p === here() || D.hidden || hiddenFrame() || Date.now() - RT < 2500 || W.frameElement.id !== 'hl-f') return; var A = P.__hlAuth; if (A && A.enabled && W.localStorage.getItem('yoolmi-paid') !== '1') return; var q = P.document, sp = q.getElementById('hl-sp'); if ((sp && !sp.classList.contains('out')) || q.getElementById('hl-story') || q.getElementById('hl-aipick') || q.getElementById('hl-off')) return; if (D.getElementById('hl-onb') || D.getElementById('hl-seed') || D.getElementById('hl-film')) return; RT = Date.now(); P.__hlGo(p); } catch (e) {} }
   setInterval(route, 700);
@@ -378,6 +372,10 @@
   /* 자라면서 열리는 것: 새 온보딩을 마친 사람에게만, 하나씩 한 번 */
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
-  function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; (function (t) { coach(typeof t.steps === 'function' ? t.steps() : t.steps, { noSkip: !t.skip, onEnd: function (sk) { mark(t.id); /* 12/28: 시작할 때 적어서, 말하는 도중 앱을 끄면 다시는 안 나오던 것 → 다 들은 뒤에 적음 */ if (t.end) t.end(sk); } }); })(it); return true; } return false; }
-  W.HLOnb = { next: next, touring: touring, pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, labOpen: labOpen, labMet: labMet, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
+  function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; (function (t) { coach(typeof t.steps === 'function' ? t.steps() : t.steps, { noSkip: !t.skip, key: 'g-' + t.id, onEnd: function (sk) { mark(t.id); /* 12/28: 시작할 때 적어서, 말하는 도중 앱을 끄면 다시는 안 나오던 것 → 다 들은 뒤에 적음 */ if (t.end) t.end(sk); } }); })(it); return true; } return false; }
+  /* 12/31 17:46 사장님 '모순이 생기면 안 돼': 아직 만나지 않았거나 받지 않은 것은 안 보임. 여행 = 공항이 열린 뒤, 가게 = 첫 당근이 생긴 뒤 */
+  function hideNew() { try { var l = ls(), p = here(), h = D.documentElement.classList; if (!l) return; if (!D.getElementById('hl-new-css')) { var c = D.createElement('style'); c.id = 'hl-new-css'; c.textContent = '.n-trip [data-tour="trip"],.n-shop [data-tour="shop"]{display:none!important}'; (D.head || D.documentElement).appendChild(c); }
+    if (p === 'Main.dc.html') { h.toggle('n-trip', !(W.__hlTripOpen && W.__hlTripOpen()) || (W.__noLH && W.__noLH() && l.getItem('yoolmi-qwater-SS-w1') !== '1' && !l.getItem('yoolmi-trip')) /* 새싹부터 시작한 학생: 첫 물을 준 뒤 여행 이야기를 들음 */); if (+(l.getItem('yoolmi-coins') || 0) > 0 && !seen('shop')) mark('shop'); h.toggle('n-shop', !(seen('shop') || (JSON.parse(l.getItem('yoolmi-owned') || '[]') || []).length > 1 || l.getItem('yoolmi-hw-LH-w1') === '1')); } } catch (e) {} }
+  hideNew(); setInterval(hideNew, 600);
+  W.HLOnb = { finish: finish, next: next, touring: touring, pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, labOpen: labOpen, labMet: labMet, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
 })();
