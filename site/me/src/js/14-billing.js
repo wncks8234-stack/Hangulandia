@@ -13,7 +13,7 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
       (can?'<a class="pgcan" href="'+(hm?'https://refund.hotmart.com':'https://paddle.net')+'" target="_blank" rel="noopener">'+lc('환불 신청','Pedir reembolso')+'<small>'+lc(fmtMD(p.refund_until)+'까지','Botón de arrepentimiento · hasta el '+fmtMD(p.refund_until))+'</small></a>'+(hm?'':'<small class="sm pgen">'+PGEN()+'</small>'):
         (gt?'':'<small class="sm">'+(rf?lc('환불이 끝났어요','Ya se reembolsó'):lc('환불 신청 기간(14일)이 지났어요. 결제 오류나 두 번 결제는 지금도 '+(hm?'Hotmart':'paddle.net')+'에서 신청할 수 있어요.','Pasó el plazo de 14 días. Si fue un error de cobro o un pago doble, aún puedes pedirlo en '+(hm?'Hotmart':'paddle.net')+'.'))+'</small>'))+'</div>';
     return '<li class="'+(rf||cx?'off':'')+'"><details><summary><span class="pgt"><b>'+ttl+'</b><small>'+sub+'</small></span><span class="pga"><b>'+(gt?'—':(p.amount==null?'':amtHtml(money(p.amount,p.currency))))+'</b>'+(st?'<em>'+st+'</em>':'')+'</span><i class="pgch" aria-hidden="true"></i></summary>'+more+'</details></li>';}).join('')+'</ul>'+
-    '<p class="sm pgnote">'+lc('줄을 누르면 영수증 · 환불 신청이 나와요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver el recibo o pedir el reembolso. El recibo también está en el correo de Paddle.')+'</p>';}
+    '<p class="sm pgnote">'+lc('줄을 누르면 자세히 볼 수 있어요. 영수증은 결제할 때 온 Paddle 메일에도 있어요.','Toca un pago para ver los detalles. El recibo también está en el correo de Paddle.')+'</p>';}
 /* 신청 화면(paddle.net)이 영어라 누를 단추를 미리 알려 줌 (12/31) */
 function PGEN(){return lc('영어 화면이 열려요. ‘Look up my purchase’를 누르세요.','La página está en inglés: toca «Look up my purchase».');}
 /* 2026-12-31: 산 적이 있는데 지금은 닫힌 학생(환불 등). my_space는 이용 중인 것만 주므로 결제 확인 기록(ONB.ready)으로 앎 → 처음 온 학생처럼 묻지 않고, 결제 내역을 계속 보여 줌 */
@@ -37,7 +37,7 @@ function vBillPaid(){var m=mine(),ts=S.test;pgLoad();payLocal();
   if(PG.tab==='pay')h+=pgRows();
   else if(PG.tab==='lv')h+=pgLevels()+'<p class="sm pb-tl">'+(ts?t('testWas',{l:esc(lvName(ts.level))})+' <a class="lk" href="#/test" data-tr="1">'+t('testAgain')+' →</a>':lc('한글을 이미 잘 읽나요?','¿Ya lees hangul muy bien?')+' <a class="lk" href="#/test" data-tr="1">'+t('testGo')+' →</a>')+'</p>';
   else h+=giftBox().replace('<h2 class="st">'+t('giftT')+'</h2>','');
-  h+='</div><details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금 · 환불','Si el pago no funciona · impuestos · reembolsos')+'<i class="pgch" aria-hidden="true"></i></summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+legal();
+  h+='</div><details class="pb-help"><summary>'+lc('결제가 안 될 때 · 세금','Si el pago no funciona · impuestos')+'<i class="pgch" aria-hidden="true"></i></summary><p class="sm">'+t('payHelp')+' <a class="lk" href="#/help">'+t('help')+' →</a></p><p class="sm">'+t('taxNote')+'</p><p class="sm">'+t('refund')+'</p></details>'+legal();
   return shell('billing',h);}
 /* 2026-12-26 사장님: 결제 전 = 레벨 안내(#/billing) → 레벨 고르기(#/pick, 시안 2) · 레벨 테스트를 보면 추천 레벨과 받는 것 안내.
    테스트를 안 보면 씨앗만, 테스트에서 새싹 기준이 나오면 새싹, 꽃잎은 새싹 시험 합격으로만. 세 레벨 묶음(ALL)는 누구나 */
@@ -85,7 +85,6 @@ function lvMore(s){var all=s==='ALL',top=all?'GE':s,li=function(h,b){return '<di
     li(lc('기간','Acceso'),lc('결제한 날부터 '+PDAY[s]+'일이에요. 끝나면 강의와 앱이 닫혀요.',PDAY[s]+' días desde el pago. Al terminar, se cierran las clases y la app.')+(all?'':' '+lc('끝나기 7일 전부터 강의와 교재를 무료로 '+extN(s)+'일, 한 번 늘릴 수 있어요. 앱은 늘어나지 않아요.','Desde 7 días antes puedes sumar una vez '+extN(s)+' días gratis de clases y material. La app no se extiende.'))+(lvLeft(s)?' '+lc('이용 중인 같은 레벨을 다시 사면 끝나는 날 뒤로 이어져요.','Si ya lo tienes, los días siguen después de tu fecha final.'):'')+(all?'':' '+lc('기간은 레벨마다 따로 세고, 다른 레벨의 남은 날은 더해지지 않아요.','Cada nivel cuenta por separado y los días que te quedan de otro nivel no se suman.')))+
     (all?li(lc('다음 레벨','Siguiente nivel'),lc('새싹과 꽃잎 강의는 앞 레벨 시험에 합격하면 열려요.','Las clases de Brote y Pétalo se abren al aprobar el examen del nivel anterior.')):
       s==='GE'?'':li(lc('다음 레벨','Siguiente nivel'),lc((s==='LH'?'새싹':'꽃잎')+'은 들어 있지 않아요. 시험에 합격한 뒤 따로 사요.',(s==='LH'?'Brote':'Pétalo')+' no está incluido. Se compra aparte al aprobar el examen.')))+
-    li(lc('환불','Reembolso'),t('refund'))+
     li(lc('계정','Cuenta'),lc('한 사람만 쓸 수 있어요.','Es para una sola persona.'))+'</dl></details>';}
 /* 16:53 사장님: 결제할 때 약관 동의 기록(서버 pay_consents). 약관을 고치면 이 날짜도 같이 바꾸기. 동의 문장은 결제 버튼이 있는 곳마다 보여야 함 */
 var TERMSV='2027-01-01';
@@ -95,9 +94,9 @@ function payOpen(l){var c=PAY.cfg;if(LVOFF[l]||l==='ALL'&&!PACKON)return false;r
 /* 2026-12-30 23:53 사장님: 실제 결제가 아직 안 이어졌어도 '결제하기'는 보이고, 누르면 여는 날을 알려 줌(#buy-레벨 자리) */
 function paySoon(l){return kstISO()<'2027-01-01'&&l==='LH'?esc(lc('씨앗은 1월 1일에 열려요. 그날 다시 와서 결제해 주세요.','Semilla abre el 1 de enero. Vuelve ese día para pagar.')):esc(t('buySoon'))+' <a class="lk" href="#/help">'+t('help')+' →</a>';}
 function lvSoon(s){return '<p class="lp-n lp-soon">'+lc(lvName(s)+'은 곧 열려요','Muy pronto abrimos '+lvName(s))+'</p>';}
-/* 2026-12-31 11:40 사장님: 결제 직전에 망설이는 두 가지(저절로 또 결제되나 · 환불)는 버튼 바로 아래, 내는 방법은 맨 아래 한 줄. 환불 문구가 바뀌면 여기도 */
+/* 2026-12-31 11:40 사장님: 결제 직전에 망설이는 것(저절로 또 결제되나)은 버튼 바로 아래, 내는 방법은 맨 아래 한 줄. 환불은 여기 적지 않음(12/31 16:51 사장님: 환불 정책에만) */
 function lvSure(){var ck='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return '<ul class="lp-k"><li>'+ck+'<span>'+lc('한 번만 결제해요. 저절로 다시 결제되지 않아요.','Un solo pago, sin renovación automática.')+'</span></li><li>'+ck+'<span>'+lc('유료 강의를 보기 전이면 14일 안에 전액 돌려드려요.','Reembolso del 100% en 14 días si todavía no has visto clases de pago.')+'</span></li>'+(arTz()?'<li>'+ck+'<span>'+lc('아르헨티나: 강의를 봤어도 결제한 날부터 10일 안에는 취소할 수 있어요.','Argentina: tienes 10 días corridos para arrepentirte, aunque ya hayas visto clases.')+'</span></li>':'')+'</ul>';}
+  return '<ul class="lp-k"><li>'+ck+'<span>'+lc('한 번만 결제해요. 저절로 다시 결제되지 않아요.','Un solo pago, sin renovación automática.')+'</span></li>'+(arTz()?'<li>'+ck+'<span>'+lc('아르헨티나: 강의를 봤어도 결제한 날부터 10일 안에는 취소할 수 있어요.','Argentina: tienes 10 días corridos para arrepentirte, aunque ya hayas visto clases.')+'</span></li>':'')+'</ul>';}
 /* 2026-12-31 11:55 사장님: 아르헨티나 학생에게는 약관 5번의 10일 철회를 결제 버튼 바로 아래에서도 알림(기기 시간대로 앎). 보기 &ar=1 */
 function arTz(){if(DEMO&&/[?&]ar=1/.test(location.search))return true;try{return /^America\/(Argentina\/|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');}catch(e){return false;}}
 function lvWays(){return '<p class="lp-n lp-y">'+lc('카드 · PayPal · Apple Pay · Google Pay<br>결제는 Paddle이 안전하게 처리해요','Tarjeta · PayPal · Apple Pay · Google Pay<br>Paddle procesa tu pago de forma segura')+'</p>';}
