@@ -1,0 +1,22 @@
+// 이용 기간이 끝나는 흐름: 끝나기 4 · 3 · 2 · 1일 전, 마지막 날, 끝난 뒤(연장함 / 안 함 / 3개월 지남). 서버 없이 시계만 옮김
+// usage: python3 tools/build.py --channel test && LANGS=ko,es TZN=America/Mexico_City node tools/qa/endflow.js   그림 /tmp/endflow/*.png
+const fs = require('fs'), path = require('path'), src = fs.readFileSync(path.join(__dirname, 'nextday.js'), 'utf8');
+const SEED = eval('(' + src.match(/const SEED = ([\s\S]*?);\nconst SEE/)[1] + ')');
+const http = require('http'), OUT = process.env.OUT || path.join(__dirname, '../../.build/out'), { chromium } = require('playwright'), PORT = 8813, ORG = `http://localhost:${PORT}/Hangulandia/`, SH = '/tmp/endflow/', TZN = process.env.TZN || 'America/Mexico_City'; fs.mkdirSync(SH, { recursive: true });
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { const f = path.join(OUT, decodeURIComponent(q.url.split('?')[0]).replace('/Hangulandia/', '') || 'index.html'); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(PORT);
+const END = '2027-01-31', E0 = Date.parse(END + 'T00:00:00+09:00') + 864e5, H = 36e5;
+(async () => { const b = await chromium.launch({ args: ['--no-sandbox'] }); let bad = 0;
+  for (const lang of (process.env.LANGS || 'ko').split(',')) for (const wd of (process.env.WD || '390').split(',')) {
+    const c = await b.newContext({ viewport: { width: +wd, height: +wd < 370 ? 640 : 844 }, hasTouch: true, isMobile: true, timezoneId: TZN }); await c.route((u) => u.hostname !== 'localhost', (r) => r.abort());
+    await c.addInitScript(() => { const D = Date, N = D.now.bind(D), O = () => +(localStorage.getItem('sim-off') || 0); function F(...a) { return new.target ? (a.length ? new D(...a) : new D(N() + O())) : new D(N() + O()).toString(); } F.prototype = D.prototype; F.now = () => N() + O(); F.UTC = D.UTC; F.parse = D.parse; window.Date = F; });
+    const p = await c.newPage(); p.on('pageerror', (e) => { bad++; console.log('오류', e.message.slice(0, 200)); }); const F = () => p.frames().find((f) => f !== p.mainFrame() && /Main\.dc/.test(f.url()));
+    await p.goto(ORG + 'version.json'); await p.evaluate(SEED, [lang, END]);
+    const open = async (t) => { await p.evaluate((o) => localStorage.setItem('sim-off', String(o)), t - Date.now()); await p.goto(ORG + '?t=' + t, { waitUntil: 'commit' }); for (let i = 0, up = 0; i < 80; i++) { await p.waitForTimeout(400); if (await p.evaluate(() => { const x = document.getElementById('hl-sp'); return x && !x.classList.contains('out') ? 1 : 0; }).catch(() => 1)) { await p.touchscreen.tap(+wd / 2, 450); continue; } if (F() && await F().evaluate(() => !!document.querySelector('.plant-sway')).catch(() => 0)) if (++up > 3) break; } };
+    const shot = async (n, sel) => { const r = await F().evaluate((q) => { const e = document.querySelector(q); return e ? e.innerText.replace(/\n+/g, ' | ') : '(없음)'; }, sel); await p.screenshot({ path: `${SH}${lang}-${wd}-${n}.png` }); console.log(`[${lang} ${wd} ${n}]`, r); };
+    /* 멕시코 저녁 7시(= 끝나기 k일 + 14시간 전)에 켬 */
+    for (const [n, h] of [['1-4일전', 4 * 24 + 14], ['2-3일전', 2 * 24 + 14], ['3-2일전', 24 + 14], ['4-1일전', 14], ['5-마지막날', 2]]) { await open(E0 - h * H); await p.waitForTimeout(4200); await shot(n, '#hl-ndg.on'); }
+    await open(E0 - 1.5 * H); await p.waitForTimeout(4200); await shot('6-같은날 다시', '#hl-ndg.on');
+    const over = async (n, web, exp) => { await p.evaluate(([w, x]) => { localStorage.setItem('yoolmi-paid', '0'); localStorage.setItem('hl-acct-end', '2027-01-31'); w ? localStorage.setItem('hl-web-end', w) : localStorage.removeItem('hl-web-end'); x ? localStorage.setItem('yoolmi-acct-expired', '1') : 0; window.__hlAuth = Object.assign({}, window.__hlAuth, { enabled: true, user: () => ({ id: 'x' }), memberCode: () => 'AB12CD34' }); }, [web, exp]); await F().evaluate(() => window.__hlMain.forceUpdate()); await p.waitForTimeout(900); await shot(n, '.pop-in'); };
+    await p.evaluate((o) => localStorage.setItem('sim-off', String(o)), E0 + 5 * H - Date.now()); await over('7-끝남 연장함', '2027-02-03', 0); await over('8-끝남', '', 0); await over('9-3개월 뒤', '', 1); await c.close(); }
+  console.log('오류', bad); await b.close(); srv.close(); process.exit(bad ? 1 : 0); })();
