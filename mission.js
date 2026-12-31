@@ -20,5 +20,7 @@
   const rec = (s) => { const o = get('yoolmi-wrn-' + s, {}); return o && typeof o === 'object' ? o : {}; }, got = (s) => { const a = get('yoolmi-wr-' + s, []); return Array.isArray(a) ? a : []; };
   const wn = (s, i) => Math.max(got(s).indexOf(i) >= 0 ? 1 : 0, (rec(s)[i] || [0])[0]), today = (s, i) => (rec(s)[i] || [0, 0])[1] === day();
   function wrote(s, i) { if (today(s, i)) return; const o = rec(s); o[i] = [Math.max((o[i] || [0])[0], got(s).indexOf(i) >= 0 && !o[i] ? 1 : 0) + 1, day()]; LS.setItem('yoolmi-wrn-' + s, JSON.stringify(o)); }
-  W.HLMis = { t, cur, add, biz, wn, today, wrote, R };
+  /* 수첩을 받았는지: 에피소드 1-2에서 여우가 줌(전에 받은 학생 · 챕터 1을 마친 학생 · 새싹부터는 있음). 맵 진열장과 같은 규칙 */
+  const note = () => (+(get('yoolmi-level', {}) || {}).level || 0) > 0 || ['yoolmi-trek-1-2', 'yoolmi-note-ob', 'yoolmi-hw-LH-w1'].some((k) => LS.getItem(k) === '1');
+  W.HLMis = { note, t, cur, add, biz, wn, today, wrote, R };
 })();

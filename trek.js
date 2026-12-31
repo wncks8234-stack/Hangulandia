@@ -1,5 +1,5 @@
 /* 한글란디아 에피소드 (맵에서 열림, 2026-12-27 사장님 확정). 조각 하나를 보면 이야기 하나가 열린다.
-   HLTrek.open(id, { ko, next, onDone, gift, book, onClose })   id = '1-1' … '4-3' (씨앗)   HLTrek.BK = 비법책 → 이야기 번호
+   HLTrek.open(id, { ko, onDone, gift, hasBook, book, onClose })   id = '1-1' … '4-3' (씨앗)   HLTrek.BK = 비법책 → 이야기 번호
    시나리오: Docs "맵 이야기 시나리오". 이 파일은 무대(그림 · 말풍선 · 손동작)와 씨앗 이야기 12개.
    규칙: 점수 · X · "틀렸어요" 없음. 두 번 안 맞으면 맞는 조각이 흔들려 알려 준다. 한국어 소리는 녹음(hlVo)만, 없으면 발음 표기만. */
 (() => {
@@ -228,13 +228,13 @@
       await Promise.all([S.wait(560), late(Promise.all(who.map(W.HLAct.load).concat([...box.querySelectorAll('.bg img')].map((m) => (m.decode ? m.decode().catch(() => {}) : 0)))), 4000)]);
       const warm = D.createElement('div'); warm.setAttribute('aria-hidden', 'true'); warm.style.cssText = 'position:absolute;left:0;bottom:0;z-index:1;opacity:.01;pointer-events:none'; warm.innerHTML = who.map((n) => `act-${n}`).concat('jr-' + lv + '-r' + sky).map((n) => `<i style="position:absolute;width:3px;height:3px;background:url(media/${n}.webp) 0 0/auto"></i>`).join(''); st.appendChild(warm); setTimeout(() => warm.remove(), 2500);
       await S.wait(260);
-      await EP[id](S);
+      await EP[id](S); if (over) return; /* 12/31 17:50 사장님: 중간에 나가면 마친 것도, 받는 것도 없음 */
       S.hush(); if (o.onDone) o.onDone(id);
-      const nx = o.next && o.next();
       const g = o.gift && W.HLShelf && o.gift(id); // 처음 마쳤을 때만 비법책을 받음
-      if (g) { const r = await W.HLShelf.gift({ ko, c: g.c, names: g.names, bg: lv + '-r' + sky, next: !!nx }); close(); if (r === 'next') setTimeout(() => open(nx, o), 560); else if (r === 'open') setTimeout(() => o.book(id), 560); return; }
-      const i = await S.choose((nx ? [{ t: T('다음 이야기', 'Siguiente') }] : []).concat([{ t: T('맵으로', 'Al mapa'), cls: nx ? 't' : '' }]));
-      close(); if (nx && i === 0) setTimeout(() => open(nx, o), 560);
+      if (g) { const r = await W.HLShelf.gift({ ko, c: g.c, names: g.names, bg: lv + '-r' + sky }); close(); if (r === 'open') setTimeout(() => o.book(id), 560); return; }
+      /* 12/31 17:50 사장님: 끝나면 '비법책 보기 · 맵으로 가기' 두 가지. '다음 이야기' 버튼은 뺌 */
+      const bk = o.hasBook && o.hasBook(id), i = await S.choose((bk ? [{ t: T('비법책 보기', 'Ver el libro') }] : []).concat([{ t: T('맵으로 가기', 'Ir al mapa'), cls: bk ? 't' : '' }]));
+      close(); if (bk && i === 0) setTimeout(() => o.book(id), 560);
     })();
   }
 
