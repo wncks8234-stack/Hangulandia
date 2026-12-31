@@ -11,8 +11,8 @@
   const get = (k, d) => { try { const v = JSON.parse(LS.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const day = () => { const z = W.__hlD(); return Math.round(Date.UTC(z.getUTCFullYear(), z.getUTCMonth(), z.getUTCDate()) / 864e5); };
   const NW = (c) => (c === 'LH' ? 4 : 8), I = (k) => parseInt(LS.getItem(k) || '0', 10) || 0;
-  /* 씨앗은 배운 만큼 하나씩 열림: 연구소 2챕터(한 글자 주스) → 여행 3챕터 → 카페 4챕터. 새싹 · 꽃잎은 모두 */
-  const t = (c, n) => (c === 'LH' ? { trek: 3, rain: 3, lab: [0, 1, 2, 2][n - 1], biz: n >= 4 ? 2 : 0, trip: n >= 3 ? 1 : 0 } : { trek: 3, rain: c === 'SS' ? 5 : 6, lab: 3, biz: 2, trip: 1 });
+  /* 씨앗: 연구소와 카페는 1챕터 셋째 날부터(12/31 사장님, 여는 조건은 onb.js labOpen · cafeOpen), 여행은 3챕터부터. 새싹 · 꽃잎은 모두 */
+  const t = (c, n) => (c === 'LH' ? { trek: 3, rain: 3, lab: [1, 1, 2, 2][n - 1], biz: [1, 1, 1, 2][n - 1], trip: n >= 3 ? 1 : 0 } : { trek: 3, rain: c === 'SS' ? 5 : 6, lab: 3, biz: 2, trip: 1 });
   const cur = () => { const c = LV[Math.max(0, Math.min(2, +(get('yoolmi-level', {}) || {}).level || 0))]; let n = 1; while (n < NW(c) && LS.getItem('yoolmi-hw-' + c + '-w' + n) === '1') n++; return [c, n]; };
   const key = (c, n, k) => 'yoolmi-wm-' + c + '-w' + n + '-' + k;
   const add = (k) => { try { const q = cur(), x = key(q[0], q[1], k); LS.setItem(x, String(I(x) + 1)); } catch (e) {} };
