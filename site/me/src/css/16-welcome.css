@@ -52,3 +52,5 @@
 @media (max-width:360px){.wl-g{gap:16px 10px;padding-top:16px;margin-top:16px}.wl-g img{height:54px}.wl-g b{font-size:14.5px}}
 @media (max-height:520px) and (min-width:600px){.wl-g{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;padding-top:12px}.wl-g img{height:48px}.wl-g b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.wlo.an .wl-g li{animation:none}}
+
+.ob1n{position:relative;z-index:1;margin:18px auto 0;max-width:340px;text-align:center;font-size:13px;line-height:1.5;color:var(--sub);word-break:keep-all}

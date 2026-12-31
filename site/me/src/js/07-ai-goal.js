@@ -150,7 +150,9 @@ function vOnboard(){
     var orbs=AIS.map(function(a){var on=OB.ai===a.id,tn=TONE[a.id]||['',''];return '<button class="obo-i'+(on?' on':'')+'" data-ai="'+a.id+'" aria-pressed="'+on+'" style="'+aiBgCss(a)+';--a3:'+a.c3+'"><span class="ax-orb"><i class="ax-ring" aria-hidden="true"></i>'+aiFace(a,'')+'</span><b class="hand">'+esc(a[lang])+'</b><small>'+esc(lang==='ko'?tn[0]:tn[1])+'</small></button>';}).join('');
     h='<div class="ob ob1'+(sel?' picked':'')+'" id="ob1"'+(sel?' style="'+aiBgCss(sel)+'"':'')+'><i class="ob1bg" aria-hidden="true"></i><h1 class="hand">'+lc('함께 공부할 AI를 골라요','Elige la IA que estudiará contigo')+'</h1><p class="ob1p">'+lc('누르면 인사해요. 나중에 언제든 바꿀 수 있어요.','Toca una y te saluda. Puedes cambiarla cuando quieras.')+'</p>'+
       '<div class="obo">'+orbs+'</div><div class="obsay" id="obsay" aria-live="polite">'+(sel?'<b class="hand">'+esc(aiLine(sel,'intro'))+'</b><p>'+esc(aiLine(sel,'me'))+'</p>':'')+'</div>'+
-      '<p class="ob-b ob1b"><button class="lk" data-obre'+(sel?'':' hidden')+'>'+lc('다른 AI 보기','Ver otras')+'</button><button class="pill" data-ob="next"'+(sel?'':' disabled')+'>'+lc('이 AI와 시작하기','Empezar con esta IA')+'</button></p></div>';
+      '<p class="ob-b ob1b"><button class="lk" data-obre'+(sel?'':' hidden')+'>'+lc('다른 AI 보기','Ver otras')+'</button><button class="pill" data-ob="next"'+(sel?'':' disabled')+'>'+lc('이 AI와 시작하기','Empezar con esta IA')+'</button></p>'+
+      /* 2026-12-31 11:55 사장님: 고르는 화면에서도 알림. 사람이나 대화형 AI로 오해하지 않게 */
+      '<p class="ob1n">'+lc('추천과 말은 미리 만들어 둔 학습 규칙과 문장이에요','Sus consejos y frases salen de reglas de estudio ya preparadas')+'</p></div>';
   }
   return '<div class="obw">'+h+'</div>';
 }

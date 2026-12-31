@@ -69,14 +69,14 @@ function chAns(k){
   var A={
    auto:['아니요, 한 번만 내요. 기간이 끝나도 저절로 결제되지 않아요. 더 공부하고 싶을 때만 다시 결제하면 돼요.','No, pagas una sola vez. Al terminar tu acceso no se cobra nada solo; vuelves a pagar únicamente si quieres seguir.'],
    zero:['네! 씨앗은 ㄱ부터 하나씩 시작해요. 첫 조각(7분)은 무료니까 먼저 보고 정해도 돼요.','¡Sí! Semilla empieza desde la primera letra, ㄱ. La primera parte (7 min) es gratis: mírala y decide después.'],
-   daily:['앱으로 매일 10~20분이면 돼요. AI와 함께 공부량을 계획해 보세요.'+(isPaid()?'':' AI 학습 플래너와 앱은 레벨을 결제하면 열려요.'),'Con 10 a 20 minutos al día en la app es suficiente. Planifica con la IA cuánto estudiar.'+(isPaid()?'':' El planificador IA y la app se abren al pagar un nivel.')],
+   daily:['앱으로 매일 10~20분을 권해요. 공부량은 AI와 함께 정해 보세요.'+(isPaid()?'':' AI 학습 플래너와 앱은 레벨을 결제하면 열려요.'),'Te recomiendo de 10 a 20 minutos al día en la app. Con la IA puedes planificar cuánto estudiar.'+(isPaid()?'':' El planificador IA y la app se abren al pagar un nivel.')],
    tryf:['씨앗 1강 첫 조각(7분)과 교재 6쪽, 레벨 테스트, 하루 한 장 카드, 단어 비 게임을 무료로 할 수 있어요.','Gratis tienes la primera parte de la clase 1 de Semilla (7 min), 6 páginas del material, el test de nivel, una carta al día y el juego Lluvia de palabras.'],
    gets:['그 레벨의 모든 강의와 교재, 인쇄하기, AI 학습 플래너, 앱이 열려요. 씨앗은 50일, 새싹과 꽃잎은 100일이에요.','Se abren todas las clases y el material del nivel, la impresión, el planificador IA y la app. Semilla dura 50 días; Brote y Pétalo, 100.'],
    pay:m.length?['확인했어요! 지금 '+esc(lvList())+' 열려 있어요.','¡Listo! Tienes abierto '+esc(lvList())+'.']
      :['아직 이 계정에는 결제가 안 보여요. 1~2분 뒤 새로고침하고, 결제한 구글 계정인지 확인해 주세요.','Aún no veo tu pago en esta cuenta. Recarga en 1–2 minutos y revisa que sea la cuenta con la que pagaste.'],
-   card:['대부분 은행이 해외 결제를 막아서 그래요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Casi siempre tu banco bloquea las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
+   card:['은행에서 해외 결제가 꺼져 있을 수 있어요. 은행 앱에서 해외 · 온라인 결제를 켜거나 PayPal로 해 보세요.','Puede que tu banco tenga desactivadas las compras internacionales. Actívalas en la app del banco o paga con PayPal.'],
    price:['내 나라 돈으로 보여요. 대부분 나라는 세금 포함이고, 미국 등 몇 나라는 결제할 때 세금이 더해져요.','Se muestra en tu moneda. En la mayoría de países ya incluye impuestos; en algunos, como EE. UU., se suman al pagar.'],
-   twice:['걱정 마요. 결제 관리에서 두 번 결제됐는지 확인하고, paddle.net에서 하나를 환불 신청해요. 두 번 결제는 언제든 돌려드려요.','Tranquilidad: revisa en Mis pagos si se cobró dos veces y pide el reembolso de uno en paddle.net. Un cobro doble siempre se devuelve.'],
+   twice:['걱정 마요. 결제 관리에서 두 번 결제됐는지 확인하고, paddle.net에서 하나를 환불 신청해요. 두 번 결제는 언제든 돌려드려요.','No te preocupes: revisa en Mis pagos si se cobró dos veces y pide el reembolso de uno en paddle.net. Un cobro doble siempre se devuelve.'],
    nocard:['OXXO나 계좌이체는 아직 안 돼요. 대신 이 방법으로 결제할 수 있어요.','Todavía no aceptamos OXXO ni transferencia. Puedes pagar de estas formas.'],
    refund:[T.ko.refund,T.es.refund],
    receipt:['영수증은 결제할 때 온 Paddle 메일에 있어요. 메일이 없으면 paddle.net에서 다시 받을 수 있어요.','Tu recibo está en el correo de Paddle que te llegó al pagar. Si no lo encuentras, pídelo en paddle.net.'],
@@ -84,15 +84,15 @@ function chAns(k){
    end:['끝나기 7일 전부터 결제 관리에서 무료로 한 번 늘릴 수 있어요(씨앗 3일 · 새싹 · 꽃잎 5일). 그 뒤에는 다시 결제하면 이어서 해요.','7 días antes del final puedes sumar días gratis una vez en Mis pagos (Semilla 3 · Brote y Pétalo 5). Después, vuelve a pagar y sigues donde ibas.'],
    gift:['‘레벨 · 선물’ 맨 아래에서 받는 분의 구글 메일을 넣고 씨앗을 결제하면 돼요.','En “Niveles y regalos”, hasta abajo, escribe el correo de Google de esa persona y paga Semilla.'],
    giftin:['선물은 보낸 분이 적은 구글 메일로 들어와야 열려요. 지금은 '+em+'로 들어와 있어요.','El regalo se abre con el correo de Google que escribió quien te lo dio. Ahora estás con '+em+'.'],
-   parent:['네! 만 14~17세는 보호자가 결제해도 돼요. 결제할 때 로그인은 꼭 학생 계정으로 해 주세요.','¡Sí! Si tienes de 14 a 17 años, tu madre, padre o tutor puede pagar. Al pagar, entra siempre con la cuenta del estudiante.'],
+   parent:['네! 만 18세 미만이면 보호자가 결제해요. 결제할 때 로그인은 꼭 학생 계정으로 해 주세요.','¡Sí! Si tienes menos de 18 años, paga tu madre, padre o tutor. Al pagar, entren siempre con la cuenta de quien va a estudiar.'],
    share:['계정은 한 사람에 하나예요. 같이 쓰면 진도와 시험 기록이 섞여요.'+(GIFTON?' 가족에게는 씨앗을 선물할 수 있어요.':''),'Cada cuenta es para una sola persona: si la comparten, se mezclan el avance y los exámenes.'+(GIFTON?' A tu familia puedes regalarle Semilla.':'')],
    level:S.test?['지난 테스트 결과는 ‘'+esc(lvName(S.test.level))+'’이에요.','Tu último test dio “'+esc(lvName(S.test.level))+'”.']
      :['처음이라면 씨앗부터 추천해요. 한글을 잘 읽으면 레벨 테스트를 봐요.','Si es tu primera vez, empieza por Semilla. Si ya lees hangul, haz el test de nivel.'],
    lock:LVOFF.SS||LVOFF.GE?[(LVOFF.SS?'새싹과 꽃잎은 아직 준비하고 있어요. 곧 열려요. 열리면 ':'꽃잎은 아직 준비하고 있어요. 곧 열려요. ')+'새싹은 씨앗 시험이나 레벨 테스트에, 꽃잎은 새싹 시험에 합격하면 살 수 있어요.',(LVOFF.SS?'Todavía estamos preparando Brote y Pétalo. Abrimos muy pronto. Cuando abran, ':'Todavía estamos preparando Pétalo. Abrimos muy pronto. ')+'Brote se compra al aprobar el examen de Semilla o el test de nivel, y Pétalo, al aprobar el de Brote.']:['새싹은 씨앗 시험이나 레벨 테스트에, 꽃잎은 새싹 시험에 합격하면 열려요.','Brote se abre al aprobar el examen de Semilla o el test de nivel; Pétalo, al aprobar el de Brote.'],
    exam:['레벨 강의를 다 들으면 ‘내 수업’의 ‘시험 보기’가 켜져요. 합격하면 다음 레벨을 살 수 있어요.','Al terminar todas las clases de tu nivel, en “Mi clase” se activa el botón del examen. Si apruebas, puedes comprar el siguiente nivel.'],
-   fail:['괜찮아요! 내일 다시 볼 수 있고, 횟수 제한도 없어요.','¡Tranquilidad! Puedes repetirlo mañana, sin límite de intentos.'],
+   fail:['괜찮아요! 내일 다시 볼 수 있고, 횟수 제한도 없어요.','No te preocupes. Puedes repetirlo mañana, sin límite de intentos.'],
    retest:['네, 레벨 테스트는 하루에 한 번씩 다시 볼 수 있어요.','Sí, puedes repetir el test una vez al día.'],
-   seed:['일부러 그래요. 앱은 모두 씨앗부터 기초를 다지고, 강의 · 교재는 산 레벨부터 열려요.','Es a propósito: en la app todos empiezan en Semilla; las clases y el material se abren desde tu nivel.'],
+   seed:['씨앗을 산 적이 있으면 앱은 하던 씨앗부터 이어지고, 씨앗을 마치면 새싹이 열려요. 새싹부터 처음 샀다면 앱도 새싹부터 시작해요. 그런데도 씨앗부터 나오면 알려 주세요.','Si antes compraste Semilla, la app sigue donde ibas y Brote se abre al terminarla. Si Brote es tu primer nivel, la app también empieza en Brote. Si no es así, avísame.'],
    install:isPaid()?['‘앱 받기’에서 순서대로 하면 돼요. 안드로이드는 크롬, 아이폰은 사파리에서 해요. 약 120MB라 와이파이가 좋아요.','Sigue los pasos en “Descargar la app”: en Android con Chrome y en iPhone con Safari. Pesa unos 120 MB, mejor con wifi.']
      :['앱은 레벨을 결제하면 열려요. 그다음 ‘앱 받기’에서 순서대로 설치하면 돼요.','La app se abre al pagar un nivel. Después la instalas con los pasos de “Descargar la app”.'],
    bug:['불편하게 해서 미안해요. 아래 순서대로 해 보고, 그래도 안 되면 바로 알려 주세요.','Perdón por la molestia. Prueba estos pasos y, si sigue igual, avísame.'],
@@ -114,7 +114,7 @@ function chAns(k){
    live:['라이브 수업은 없어요. 녹화 강의 + 교재 + 앱으로 내 속도대로 공부해요.','No hay clases en vivo: estudias a tu ritmo con clases grabadas, material y app.'],
    cert:['레벨 시험에 합격하면 학생 공간에 완료 종이가 생겨요. 그림으로 저장하거나 인쇄할 수 있어요.','Al aprobar el examen, tu hoja de logro aparece en tu espacio. Puedes guardarla como imagen o imprimirla.'],
    acct:['결제와 기록은 계정마다 따로예요. 로그아웃하고 결제한 계정으로 다시 들어와 주세요.','Los pagos y el progreso van por cuenta. Cierra sesión y entra con la cuenta con la que pagaste.'],
-   name:['이름은 구글 계정의 이름을 써요. 나에게만 보여요. 앱에서 다른 학생에게는 카페 이름이 보여요.','Usamos el nombre de tu cuenta de Google y solo lo ves tú. En la app, los demás ven el nombre de tu café.'],
+   name:['이름은 구글 계정의 이름을 써요. 다른 학생에게는 보이지 않고, 앱에서는 카페 이름이 보여요.','Usamos el nombre de tu cuenta de Google. Los demás estudiantes no lo ven: en la app aparece el nombre de tu café.'],
    langq:['바로 여기서 바꿀 수 있어요.','Puedes cambiarlo aquí mismo.'],
    delete:['‘결제 관리’ 창 맨 아래 ‘계정 탈퇴’에서 할 수 있어요.','En la ventana “Mis pagos”, hasta abajo, toca “Borrar cuenta”.']
   }[k];

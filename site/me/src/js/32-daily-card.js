@@ -50,7 +50,7 @@ function dcBanner(c,x){var rr=(DCD.rr&&DCD.rr[c.t]&&DCD.rr[c.t][c.i])||'',e=Stri
   return '<div class="dcbn" data-t="'+c.t+'"><img class="dcbni" src="'+DCIMG+c.t+(c.i+1)+'-b.webp" alt=""><div class="dcbnt"><small>'+lc(DCN[c.t][0],DCN[c.t][1])+' · '+dcNo(c)+'</small>'+
     '<b style="font-family:'+DCF[c.t]+",'Yoolmi Hand',sans-serif\">"+dcSegs(x.b).map(esc).join('<br>')+'</b>'+(x.a?'<span class="dcbna">'+esc(x.a)+'</span>':'')+(rr?'<span class="dcbnr">'+esc(rr)+'</span>':'')+
     '<span class="dcbne"><b>'+esc(e[0])+'</b>'+(e[1]?'<em>'+esc(e[1])+'</em>':'')+'</span>'+
-    '<span class="dcbnl"><button class="lk" data-dcbes="1" aria-pressed="false">'+lc('스페인어로 보기','Ver en español')+'</button><small>'+lc('내일 또 새 카드를 뽑아요 · 꾸미기는 휴대폰에서','Mañana sacas otra · Decórala desde el móvil')+'</small></span></div></div>';}
+    '<span class="dcbnl"><button class="lk" data-dcbes="1" aria-pressed="false">'+lc('스페인어로 보기','Ver en español')+'</button><small>'+lc('내일 또 새 카드를 뽑아요 · 꾸미기는 휴대폰에서','Mañana sacas otra · Decórala desde tu celular')+'</small></span></div></div>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dcbes]');if(!b)return;var bn=b.closest('.dcbn');var on=!bn.classList.contains('es');bn.classList.toggle('es',on);b.setAttribute('aria-pressed',on);b.textContent=on?lc('한국어만 보기','Ver solo coreano'):lc('스페인어로 보기','Ver en español');});
 function dcBack(c){var x=dcTxt(c),e=String(x.p).split(' · ');
   return '<div class="dcbi"><small><span>'+DCN[c.t][1]+'</span><span>'+dcNo(c)+'</span></small><b>'+esc(e[0])+'</b>'+(e[1]?'<em>'+esc(e[1])+'</em>':'')+
@@ -104,7 +104,7 @@ function dcView(){var c=dcToday();if(!c)return;var v=dc$('dcvw');
     v.addEventListener('click',function(e){var q=e.target.closest('[data-dcvx],[data-dce]');if(q&&q.dataset.dce){dcViewClose();dcEdOpen();return;}if(q||e.target===v)dcViewClose();});
     v.addEventListener('keydown',function(e){if(e.key==='Escape')dcViewClose();});}
   v.setAttribute('role','dialog');v.setAttribute('aria-label',lc('오늘의 카드','Carta del día'));
-  v.innerHTML='<div class="dcvb"><div class="dcc"><div class="dcf dcfr">'+dcFront(c)+'</div></div><div class="dca"><button class="pill dcmo" data-dce="1">'+lc('꾸미고 저장하기','Decorar y guardar')+'</button>'+'<button class="lk dces" data-dces="1">'+(DC.es?lc('한국어로 보기','Ver en coreano'):lc('스페인어로 보기','Ver en español'))+'</button>'+'<small class="dcpo">'+lc('꾸미기와 저장은 휴대폰에서 할 수 있어요','Puedes decorarla y guardarla desde el móvil')+'</small><button class="lk" data-dcvx="1">'+lc('닫기','Cerrar')+'</button></div></div>';
+  v.innerHTML='<div class="dcvb"><div class="dcc"><div class="dcf dcfr">'+dcFront(c)+'</div></div><div class="dca"><button class="pill dcmo" data-dce="1">'+lc('꾸미고 저장하기','Decorar y guardar')+'</button>'+'<button class="lk dces" data-dces="1">'+(DC.es?lc('한국어로 보기','Ver en coreano'):lc('스페인어로 보기','Ver en español'))+'</button>'+'<small class="dcpo">'+lc('꾸미기와 저장은 휴대폰에서 할 수 있어요','Puedes decorarla y guardarla desde tu celular')+'</small><button class="lk" data-dcvx="1">'+lc('닫기','Cerrar')+'</button></div></div>';
   v.classList.add('on');document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){dcFit(v.querySelector('.dcfr'));var b=v.querySelector('[data-dcvx]');if(b)b.focus();});}
 function dcEs(){var c=dcToday();if(!c)return;DC.es=!DC.es;
   [].forEach.call(document.querySelectorAll('.dc .dcfr,#dcvw .dcfr'),function(f){var l=f.querySelector('.dcl');if(l){var tmp=document.createElement('div');tmp.innerHTML=dcLab(c);l.replaceWith(tmp.firstChild);}dcFit(f);});
@@ -133,9 +133,9 @@ function dcEdOpen(){DC.es=false;var c=dcToday();if(!c||matchMedia('(min-width:76
    '<div class="dctb" role="tablist"><button class="on" data-dcp="dps">'+lc('스티커','Stickers')+'</button><button data-dcp="dpt">'+lc('글자','Texto')+'</button></div>'+
    '<div class="dcpn on" id="dps"><div class="dcsg">'+DCST.map(function(s,i){return '<button data-dcs="'+i+'" aria-label="'+lc('스티커 ','Sticker ')+(i+1)+'"><img src="'+s+'" alt=""></button>';}).join('')+'</div></div>'+
    '<div class="dcpn" id="dpt"><div class="dcch">'+DCPRE.map(function(p,i){return '<button data-dcw="'+esc(p)+'">'+esc(p)+(lang==='ko'?'':'<small class="dcwes">'+esc(DCPRE_ES[i])+'</small>')+'</button>';}).join('')+'</div>'+
-   '<div class="dcti"><input id="dcti" maxlength="20" placeholder="'+lc('한국어로 써 보세요','Escribe en coreano')+'"><button data-dcx="tadd">'+lc('넣기','Añadir')+'</button></div>'+
+   '<div class="dcti"><input id="dcti" maxlength="20" placeholder="'+lc('한국어로 써 보세요','Escribe en coreano')+'"><button data-dcx="tadd">'+lc('넣기','Agregar')+'</button></div>'+
    '<div class="dccl">'+lc('글자 색','Color')+DCCOL.map(function(c,i){return '<button data-dcc="'+c+'" class="'+(c===DC.col?'on':'')+'" style="background:'+c+'" aria-label="'+lc('색 ','Color ')+(i+1)+'"></button>';}).join('')+'</div></div>'+
-   '<div class="dcpn" id="dpz"><div class="dcsz"><button data-dca="p" class="'+(DC.asp==='p'?'on':'')+'"><i style="width:18px;height:32px"></i>'+lc('휴대폰 배경','Fondo de móvil')+'</button><button data-dca="l" class="'+(DC.asp==='l'?'on':'')+'"><i style="width:34px;height:20px"></i>'+lc('PC 배경','Fondo de PC')+'</button></div></div></div>';
+   '<div class="dcpn" id="dpz"><div class="dcsz"><button data-dca="p" class="'+(DC.asp==='p'?'on':'')+'"><i style="width:18px;height:32px"></i>'+lc('휴대폰 배경','Fondo de celular')+'</button><button data-dca="l" class="'+(DC.asp==='l'?'on':'')+'"><i style="width:34px;height:20px"></i>'+lc('PC 배경','Fondo de PC')+'</button></div></div></div>';
   ed.classList.add('on');document.documentElement.style.overflow='hidden';dcStWire();dcEdFit();}
 function dcEdClose(){var ed=dc$('dced');if(ed)ed.classList.remove('on');document.documentElement.style.overflow='';}
 function dcEdFit(){var w=dc$('dcew'),st=dc$('dcst');if(!w||!st)return;var W=w.clientWidth-24,H=w.clientHeight-12,r=DC.asp==='p'?9/16:16/9,sw=W,sh=W/r;if(sh>H){sh=H;sw=H*r;}
@@ -214,7 +214,7 @@ function dcSaved(blob,name,alt){
     var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
     var rs=dc$('dcrs');if(!rs){rs=document.createElement('div');rs.id='dcrs';rs.className='dcrs';document.body.appendChild(rs);
       rs.addEventListener('click',function(e){var q=e.target.closest('[data-dcr]');if(!q)return;if(q.dataset.dcr==='x')rs.classList.remove('on');else if(q.dataset.dcr==='sh'&&rs._f)navigator.share({files:[rs._f]}).catch(function(){});});}
-    rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+alt+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','¡Listo! La imagen se guardó. En el móvil, búscala en la Galería, dentro de la carpeta Descargas. Si no aparece, mantén pulsada la imagen y elige Guardar.')+'</p>'+
+    rs._f=file;rs.innerHTML='<img src="'+url+'" alt="'+alt+'"><p>'+lc('그림을 저장했어요. 휴대폰은 갤러리(사진첩)의 다운로드에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장해요.','¡Listo! La imagen se guardó. En el celular, búscala en la Galería, dentro de la carpeta Descargas. Si no aparece, mantén presionada la imagen y elige Guardar.')+'</p>'+
       '<div class="bt">'+(share?'<button class="ghost" data-dcr="sh">'+lc('공유 · 사진첩에 저장','Compartir o guardar en fotos')+'</button>':'')+'<button data-dcr="x">'+lc('닫기','Cerrar')+'</button></div>';
     rs.classList.add('on');}
 document.addEventListener('click',function(e){var es=e.target.closest('[data-dces]');if(es){dcEs();return;}var el=e.target.closest('.dc [data-dcd],.dc [data-dce],.dc [data-dcv],.dc [data-dcflip]');if(!el)return;if(el.dataset.dcflip){dcFlip(el);return;}

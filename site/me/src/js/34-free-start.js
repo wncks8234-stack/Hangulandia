@@ -9,7 +9,7 @@ var FSW={
  v:{w:'버스',m:['길을 다니는 큰 차','bus'],p:[['ㅂ','b','ㅓ','eo','ㅗ','o','버','beo'],['ㅅ','s','ㅡ','eu','ㅣ','i','스','seu']],x:[['호텔','hotel'],['바다','mar']]},
  f:{w:'커피',m:['따뜻하고 쓴 마실 것','café'],p:[['ㅋ','k','ㅓ','eo','ㅏ','a','커','keo'],['ㅍ','p','ㅣ','i','ㅜ','u','피','pi']],x:[['물','agua'],['친구','amigo']]},
  w:{w:'메모',m:['짧게 적어 둔 글','memo, nota'],p:[['ㅁ','m','ㅔ','e','ㅏ','a','메','me'],['ㅁ','m','ㅗ','o','ㅣ','i','모','mo']],x:[['시계','reloj'],['책','libro']]}};
-var FSG={d:['드라마 제목을 스스로 읽는 날까지, 한글부터예요','Leer tú el título de un dorama empieza por aquí'],v:['한국에 가면 이 글자가 버스마다 보여요','En Corea vas a ver estas letras por todas partes'],f:['한국 친구와 카페에 가면 메뉴에 있는 말이에요','Está en el menú de cualquier cafetería de Corea'],w:['공책에 처음 적을 한국어가 생겼어요','Ya tienes tu primera palabra para el cuaderno']};
+var FSG={d:['드라마 제목을 스스로 읽는 날까지, 한글부터예요','Así empiezas a leer los títulos de tus doramas'],v:['한국에 가면 이 글자가 버스마다 보여요','En Corea vas a ver estas letras por todas partes'],f:['한국 친구와 카페에 가면 메뉴에 있는 말이에요','Está en el menú de cualquier cafetería de Corea'],w:['공책에 처음 적을 한국어가 생겼어요','Ya tienes tu primera palabra para el cuaderno']};
 function fsNew(){return !!(S&&!isPaid()&&!lastEnded()&&!wasPaid()&&!fqGet()&&!(S.lessons||[]).some(function(x){return x.seconds>0;}));}
 function fsW(){return FSW[FS.w]||FSW.d;}
 function fsTop(){var n=FS.r==='y'?3:4,i=Math.min(n,FS.s+1);return '<div class="on1-t"><span class="fsd" role="img" aria-label="'+i+' / '+n+'">'+Array(n).join(' ').split(' ').map(function(_,k){return '<i'+(k<i?' class="on"':'')+'></i>';}).join('')+'</span>'+(FS.s>1&&(FS.s===3||FS.r==='y')?'':'<button class="lk" data-fs="skip">'+lc('건너뛰기','Saltar')+'</button>')+'</div>';}
