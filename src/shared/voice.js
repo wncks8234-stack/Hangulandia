@@ -1,11 +1,11 @@
 /* 앱 한국어 목소리 한 곳 (12/27): 모든 화면이 같은 녹음표를 씀.
    표는 src/data/quiz/voice-words.json · voice-sentences.json (빌드가 data-voice.js로 만듦). 녹음을 새로 바꾸면 V를 올림.
-   hlVo.f(글) → 'vs-0001' · 'ss-0001' · ''      hlVo.ids(글) → 이어서 재생할 녹음들 (없으면 빈 목록)
+   hlVo.f(글) → 'vs-0001' · 'ss-0002' · ''      hlVo.ids(글) → 이어서 재생할 녹음들 (없으면 빈 목록)
    hlVo.say(글, 다음) → 녹음이 있으면 재생하고 true      hlVo.play(번호, 다음) → 번호로 바로 재생
    hlVo.typed(글) → 학생이 직접 쓴 글: 통째로 → 낱말씩 → 글자씩 이어서      hlVo.stop() → 멈춤 */
 (function () {
   if (window.hlVo) return;
-  var W = window.HL_VOICE.words, S = window.HL_VOICE.sentences, PEND = window.HL_VOICE.pending, V = '9';
+  var W = window.HL_VOICE.words, S = window.HL_VOICE.sentences, PEND = window.HL_VOICE.pending, V = '10';
   var A = null, C = null, un = false, run = 0;
   var norm = function (t) { return String(t == null ? '' : t).replace(/\u2060/g, '').replace(/\s+/g, ' ').trim(); };
   /* 띄어쓰기와 문장 부호만 다른 글은 같은 녹음. 묻는 말(?)은 억양이 달라서 따로 */
@@ -47,7 +47,7 @@
   function go(L, end) { if (!L.length) { stop(); return false; } if (away()) return true; return L.length > 1 ? seq(L, end) : play(L[0], end); }
   function say(t, end) { return go(ids(t), end); }
   function typed(t, end) { return go(words(t, true), end); }
-  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; a.src = 'media/ss-0001.mp3?v=' + V; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
+  function wake() { var a0 = el(); if (un || a0.__woke) return; un = a0.__woke = true; try { var a = hush(); a.muted = true; a.src = 'media/ss-0002.mp3?v=' + V; var r = run, p = go0(a), off = function () { if (r === run) { a.pause(); a.muted = false; } }; if (p && p.then) p.then(off).catch(function () { if (r === run) { a.muted = false; un = a.__woke = false; } }); else off(); } catch (e) { un = false; } }
   ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, { capture: true, passive: true }); });
   /* 화면을 떠나거나 앱을 가리면 바로 멈춤 */
   window.addEventListener('pagehide', stop); document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
