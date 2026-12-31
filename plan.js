@@ -1,9 +1,9 @@
 /* AI 학습 플래너의 다섯 단계 (사장님 승인 2026-12-28 00:04, 쓰는 곳: Main)
-   이용 기간은 씨앗 30일 · 새싹 · 꽃잎 60일(2026-12-31 14:33 사장님). 배우기는 24일(새싹 · 꽃잎 50일) 정도로 잡고, 남는 날은 복습과 빠진 날에 쓴다. 그 사이 빈틈은 미션의 내용과 양으로 메운다.
+   이용 기간은 씨앗 30일 · 새싹 · 꽃잎 60일(2026-12-31 14:33 사장님). 챕터 하나에 이레(다 하는 날), 끝나기 나흘 전까지 마치게 잡는다. 빠듯하면 뒤 챕터부터 꼭 필요한 것만. 그 사이 빈틈은 미션의 내용과 양으로 메운다.
    단계  1 여유: 다 배우고도 나흘 넘게(남은 챕터마다 하루씩) 남음. 사이에 복습 날  2 제때  3 핵심: 꼭 필요한 연습만  4 강의 먼저: 연습은 아주 조금  5 강의 끝까지: 남은 강의가 올 수 있는 날보다 많음
    필요한 양은 챕터 도중에 늘지 않는다(단계 숫자는 커지기만 함). 새 챕터는 다시 처음부터 정한다. 단계는 하루에 한 번, 그날 처음 열 때만 바뀐다.
    저장: yoolmi-step-레벨 {챕터: 단계(3~5만)}
-   HLPlan.calc(o)      : { step, left, L, late, come, spare, D }
+   HLPlan.calc(o)      : { step, left, L, late, come, spare, D, room(이 챕터에 쓸 수 있는 날) }
    HLPlan.need(c, n)   : 물 주기에 필요한 양 { s, quiz(원래 양), words(원래), trek · rain · lab · biz · trip(횟수), rep · cap(글자 쓰기) }. 원래 양은 mission.js
    HLPlan.max(...)     : 하루에 권하는 가장 많은 양
    HLPlan.say(ai, ko, mode, day) : [제목, 아래 줄] */
@@ -14,12 +14,16 @@
   const step = (c, n) => +get(c)[n] || 0;
   function set(c, n, s) { if (s < 3 || s <= step(c, n)) return false; const o = get(c); o[n] = s; LS.setItem('yoolmi-step-' + c, JSON.stringify(o)); return true; }
 
+  /* 다 채운 챕터 하나에 정말 드는 날(가상 학생, 12/31). 남는 날은 이것으로 셈. 방법마다 다른 B는 하루 몫을 앞당겨 나누는 목표라 이보다 짧음 */
+  const FULL = 7, KEEP = 6; /* KEEP: 뒤 챕터마다 남겨 둘 날 */
   /* c 몇째 챕터 · c1 이 챕터에서 며칠째 온 날 · dl 남은 기간(오늘 포함, 모르면 null) · rate 요즘 오는 비율 · lec 레벨에 남은 강의 */
   function calc(o) {
     const B = { slow: 6.5, mix: 6, first: 5.7 }[o.st] || 6, rest = o.NW - o.n + 1; let D = B, come = 999, spare = 0;
-    if (o.dl != null) { come = Math.max(1, (o.dl - (o.dl > 14 ? 4 : o.dl > 7 ? 2 : 0)) * o.rate); D = Math.min(B, (come + o.c1 - 1) / rest); spare = come - (B * rest - o.c1 + 1); }
-    const left = Math.max(1, D < B - .5 ? Math.floor(D - o.c1 + 1.1) : Math.round(D - o.c1 + 1)); /* 빠듯하면 하루 여유를 두고 */
-    return { step: o.lec > come ? 5 : D < 4.3 ? 4 : D < 5.6 ? 3 : spare >= Math.max(4, rest) ? 1 : 2, left: left, L: Math.max(1, o.c1 - 1 + left), late: D < B - .5 || o.c1 > B, come: come, spare: spare, D: D };
+    if (o.dl != null) { come = Math.max(1, (o.dl - (o.dl > 14 ? 4 : o.dl > 7 ? 2 : 0)) * o.rate); D = Math.min(B, (come + o.c1 - 1) / rest); spare = come - (FULL * rest - o.c1 + 1); }
+    let left = Math.max(1, D < B - .5 ? Math.floor(D - o.c1 + 1.1) : Math.round(D - o.c1 + 1)), room = 99; /* 빠듯하면 하루 여유를 두고 */
+    /* room = 이 챕터에 쓸 수 있는 날. 마지막 챕터는 나흘을 남기고 끝내고, 가끔 오는 학생은 못 올 날까지 뺌 */
+    if (o.dl != null) { if (rest > 1) room = Math.max(left, Math.floor(come - KEEP * (rest - 1))); else { room = Math.max(1, o.rate > .9 ? o.dl - 4 : Math.floor(come * .8) - 1); left = Math.min(left, room); } }
+    return { step: o.lec > come - (rest - 1) /* 뒤 챕터로 넘어가는 날까지 */ ? 5 : D < 4.3 ? 4 : D < 5.6 ? 3 : spare >= Math.max(4, rest) ? 1 : 2, left: left, L: Math.max(1, o.c1 - 1 + left), late: D < B - .5 || o.c1 > FULL + 1, come: come, spare: spare, D: D, room: room };
   }
 
   const need = (c, n, ov) => { const s = ov == null ? step(c, n) : ov, i = s - 3, T = window.HLMis.t(c, n), cut = (x, a) => (s < 3 ? x : Math.min(x, a[i])); return { s: s,
@@ -29,7 +33,7 @@
     /* 글자 쓰기: rep = 글자마다 몇 번, cap = 묶음마다 몇 자까지 */ rep: s < 3 ? window.HLMis.R(c === 'LH' && n === 1 ? 'jaeum' : '') : 1, cap: s < 4 ? 99 : s === 4 ? 5 : 3 }; };
 
   /* 하루 최대. n = 가짓수(강의까지) */
-  const max = (c, s, lec) => (lec ? { n: 3, book: s === 5 ? 2 : 1, trek: 1, write: s >= 3 ? 5 : 4, vocab: 1, rain: 1, quiz: 2, sent: 1, biz: 1, trip: 1 } : { n: 3, trek: 2, write: 12, vocab: 2, rain: 2, quiz: c === 'GE' ? 4 : 3, sent: 1, biz: 1, trip: 1 });
+  const max = (c, s, lec) => (lec ? { n: 3, book: s === 5 ? 3 : 1, trek: 1, write: s >= 3 ? 5 : 4, vocab: 1, rain: 1, quiz: 2, sent: 1, biz: 1, trip: 1 } : { n: 3, trek: 2, write: 12, vocab: 2, rain: 2, quiz: c === 'GE' ? 4 : 3, sent: 1, biz: 1, trip: 1 });
 
   /* 말: 왜 오늘 이만큼인지. 늦었다 · 밀렸다는 말은 쓰지 않음. 별빛 해요 · 비눗방울 반말 · 반딧불 조용한 해요 · 먹물 하오체 */
   const SAY = {

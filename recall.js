@@ -4,8 +4,8 @@
    HLRecall.open(opt)        : 문제 화면. opt = { ko, onGo(할 일로 가기), onEnd() }
    HLRecall.pause(id, opt)   : 새 비법책을 펼치기 전에 부름. 멈춤을 띄웠으면 true (opt = { ko, cls, go(그대로 펼치기), again(책) })
    HLRecall.meet(c, n)       : 그 챕터의 다시 만나기 { need, left, can, wait(며칠 뒤), lock(강의가 남음) }. left가 0이면 물을 줄 수 있음
-                               챕터마다 한 번(12/27 12:54 율미), 다 배운 다음 날. 5문제 중 4개. 세 번 이어서 못 넘기면 헷갈린 것만 보고 통과(이용 기간이 열흘 안 남으면 한 번)
-                               강의를 사지 않은 레벨과 이용 기간이 열흘 안 남은 학생은 그날 바로, 전부터 배우던 챕터는 없음
+                               챕터마다 한 번(12/27 12:54 율미), 다 배운 다음 날. 5문제 중 4개. 세 번 이어서 못 넘기면 헷갈린 것만 보고 통과(이용 기간이 엿새 안 남으면 한 번. 12/31 기간이 짧아져 열흘 → 엿새)
+                               강의를 사지 않은 레벨과 이용 기간이 엿새 안 남은 학생은 그날 바로, 전부터 배우던 챕터는 없음
    배운 날: yoolmi-lrn {책: 날}, 떠올리기: yoolmi-rcl {d, n, ok, q(최근 문제)}, 틀린 문제: yoolmi-rcq {문제: 날}, 멈춤: yoolmi-pau {d, no, q}
    다시 만나기: yoolmi-mt { LH1: {p, d(통과한 날), t(해 본 날), f(이어서 못 넘긴 횟수), q(만난 문제), m(헷갈린 문제)}, old: [전부터 배우던 챕터] }
    문제는 비법책에서 나온 고르기 문제만(data-recall.js, 필요할 때 받음). 한 번 놓친 문제는 끝에 한 번 더 나온다. */
@@ -67,9 +67,9 @@
     const own = !Object.keys(E).length || !!E[c], end = E[c] ? Math.round((Date.parse(E[c] + 'T00:00:00Z')) / 86400000) - day : 99;
     const need = LS.getItem('yoolmi-qwater-' + c + '-w' + n) === '1' || W.__fin(c) || (M.old || []).indexOf(c + n) >= 0 ? 0 : 1;
     const left = need && !r.p ? 1 : 0, lock = !b.every((k) => LS.getItem('yoolmi-book-' + k) === '1');
-    let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own && end > 10 ? 1 : 0);
+    let at = lock ? 0 : Math.max(...b.map((k) => L[k] || 0)) + (own && end > 6 ? 1 : 0);
     if (r.t && r.t >= at) at = r.t + (end > 3 ? 1 : 0); /* 끝나기 사흘 안에는 그날 바로 다시 */
-    return { c: c, n: n, need: need, left: left, lock: lock, wait: Math.max(0, at - day), soon: end <= 3, can: left > 0 && !lock && at <= day, easy: (r.f || 0) >= (end <= 10 ? 1 : 3) && (r.m || []).length > 0 };
+    return { c: c, n: n, need: need, left: left, lock: lock, wait: Math.max(0, at - day), soon: end <= 3, can: left > 0 && !lock && at <= day, easy: (r.f || 0) >= (end <= 6 ? 1 : 3) && (r.m || []).length > 0 };
   }
   /* 오늘 홈에서 권할 것 하나: 다시 만나기가 있으면 그것, 없으면 어제 것 떠올리기 */
   function ready(c) {
