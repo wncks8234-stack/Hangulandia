@@ -391,3 +391,11 @@ body:has(.ax-st3) .main{overflow:clip}
 .chz-all .chz-r,.chz-all .chz-k{padding-left:0;margin-left:0}
 .chz-wa{margin:0;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:6px}.chz-wa .lk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.chz-wa svg{width:16px;height:16px}.chz-wa small{color:var(--mute)}.chz-wa .dt{font-style:normal}@media (max-width:760px){.chz-wa .dt{display:none}}
 @media (max-width:760px){.chz-r{padding-left:0}.chz-k{margin-left:0}.chz .ba .bab{font-size:15px}.chz-hd .chav{width:48px;height:48px}}
+
+/* 2026-12-31 이름 옆 새 로고 · 설치 전 확인 창 · 카드 뽑기 전 배경(한지 벽에 든 창살과 감나무 그림자) */
+.lgi{display:inline-block;width:1.35em;height:1.35em;border-radius:22%;vertical-align:-.3em;margin-right:8px}
+.apq{display:flex;justify-content:center;gap:28px;margin:14px 0 4px}.apq dt{font-size:12.5px;color:var(--mute)}.apq dd{white-space:nowrap;margin:2px 0 0;font-size:17px;font-weight:700;color:var(--ink)}.apg .tnm-b button.lk{background:none;border:0;cursor:pointer;min-height:44px}
+.main:has(#dc3){background:#FDEFD8 url(/_me/img/dc/wall-w.webp) center/cover no-repeat;min-height:100vh;box-sizing:border-box}
+.main:has(#dc3) .dcgate{color:#6B5D52}.main:has(#dc3) .dch small{color:#6B5D52}
+@media (max-width:760px){.main:has(#dc3){background-image:url(/_me/img/dc/wall-h.webp);background-position:center top;min-height:100svh}}
+@media (max-width:360px){.apq{gap:16px}.apq dd{font-size:15px}}

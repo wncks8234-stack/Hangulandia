@@ -55,9 +55,12 @@
     var gKo = (gls('yoolmi-lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'es')) === 'ko';
     /* 설치한 앱에서 구글로 나갔다가 탭으로 돌아온 경우(태블릿): 로그인은 뒤에서 마치고, 아이콘으로 돌아가라고 안내 */
     var gBack = gls('hl-auth-from-app') === '1', gOauth = /[?&]code=/.test(location.search) || !!gls('hl-auth-pending');
+    /* 2026-12-31 10:52 사장님: 설치 전에 용량 · 시간을 알리고 정말 할지 묻기. 학생 화면에서 이미 물었으면(ok=1) 다시 묻지 않음 */
+    var gYes = /[?&]ok=1/.test(location.search), gAsk = false;
     var gDeferred = null, gState = __have ? 'have' : gBack ? 'back' : 'start', gEl = null, gTimer = 0;
     var GK = {
       title: '한글란디아를 앱으로 설치해요', sub: '홈 화면에 토순이 아이콘이 생기고, 앱처럼 전체 화면으로 열려요. 무료예요.',
+      askT: '정말 앱을 설치할까요?', askA: '용량 약 120MB', askB: '와이파이로 1~4분', askS: '처음 열 때 한 번만 받아요', askY: '설치하기', askN: '나중에',
       install: '앱 설치하기', again: '다시 설치하기', waiting: '설치 준비 중…',
       ok: '설치됐어요!', okSub: '홈 화면의 토순이 아이콘으로 열어 주세요. 로그인은 앱 안에서 구글로 해요.',
       manualT: '설치 창이 안 뜨면 이렇게 해요', ifNot: '안 열리면 이렇게 해요', and1: '오른쪽 위 ⋮ 메뉴를 눌러요', and2: '‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러요', and3: '‘설치’를 누르면 끝!',
@@ -75,9 +78,10 @@
       oldIOS: '이 아이폰에서는 사파리에서만 설치할 수 있어요. 주소를 복사해 사파리에 붙여 넣어 주세요.',
       copy: '주소 복사', copied: '복사했어요! 브라우저 주소창에 붙여 넣어요.',
       pc: '휴대폰으로 설치해요', pcSub: '한글란디아는 휴대폰 앱이에요. 휴대폰 카메라로 coreanayoolmi.com/me 의 QR을 찍거나, 휴대폰에서 이 주소를 열어 주세요.',
-      back: '앱에서 이어서 해요', backSub: '이 창은 닫고, 홈 화면의 토순이 아이콘을 눌러 주세요.', backNo: '아이콘이 없어요', wifi: '처음 열 때 그림을 받아요. 와이파이에서 열면 빨라요.'
+      back: '앱에서 이어서 해요', backSub: '이 창은 닫고, 홈 화면의 토순이 아이콘을 눌러 주세요.', backNo: '아이콘이 없어요', wifi: '처음 열 때 그림과 소리 약 120MB를 받아요. 와이파이로 1~4분쯤 걸려요.'
     }, GE = {
       title: 'Instala Hangulandia como app', sub: 'Tendrás el ícono de Tosuni en tu pantalla de inicio y se abrirá a pantalla completa. Es gratis.',
+      askT: '¿Quieres instalar la app?', askA: 'Unos 120 MB', askB: '1 a 4 min con wifi', askS: 'Se descarga una sola vez, al abrirla', askY: 'Instalar', askN: 'Más tarde',
       install: 'Instalar app', again: 'Instalar otra vez', waiting: 'Preparando la instalación…',
       ok: '¡Listo, ya está instalada!', okSub: 'Ábrela con el ícono de Tosuni en tu pantalla de inicio. Inicia sesión con Google dentro de la app.',
       manualT: 'Si no aparece la ventana, hazlo así', ifNot: 'Si no se abre, hazlo así', and1: 'Toca el menú ⋮ arriba a la derecha', and2: 'Toca “Instalar app” o “Agregar a pantalla de inicio”', and3: 'Toca “Instalar”. ¡Listo!',
@@ -95,7 +99,7 @@
       oldIOS: 'En este iPhone solo se puede instalar desde Safari. Copia la dirección y pégala en Safari.',
       copy: 'Copiar dirección', copied: '¡Copiada! Pégala en la barra del navegador.',
       pc: 'Instálala en tu celular', pcSub: 'Hangulandia es una app para celular. Escanea el código QR de coreanayoolmi.com/me con la cámara o abre esta dirección en tu celular.',
-      back: 'Sigue en la app', backSub: 'Cierra esta ventana y toca el ícono de Tosuni en tu pantalla de inicio.', backNo: 'No tengo el ícono', wifi: 'La primera vez descarga las imágenes. Con wifi es más rápido.'
+      back: 'Sigue en la app', backSub: 'Cierra esta ventana y toca el ícono de Tosuni en tu pantalla de inicio.', backNo: 'No tengo el ícono', wifi: 'La primera vez descarga unos 120 MB de dibujos y sonidos: de 1 a 4 minutos con wifi.'
     };
     var G = gKo ? GK : GE;
     var gURL = 'https://coreanayoolmi.com/app' + (gAnd ? '?d=and' : gIOS ? '?d=ios' : '');
@@ -117,7 +121,8 @@
       '#hl-gate ol{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:10px}#hl-gate li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EFE6D8;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}' +
       '#hl-gate li .hg-n{flex:none;width:26px;height:26px;border-radius:50%;background:#FBE7A6;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}#hl-gate li small{display:block;font-size:12px;color:#8A7B70}#hl-gate .hg-gi{width:22px;height:22px;flex:none}' +
       '#hl-gate .hg-st{font-size:13px;font-weight:700;color:#6B5D52;margin:16px 0 4px}#hl-gate .hg-note{font-size:13px;line-height:1.55;background:#E3EFD9;border-radius:12px;padding:10px 12px;margin:8px 0}' +
-      '#hl-gate .hg-sm{font-size:13px;line-height:1.55;color:#6B5D52;margin:6px 0;text-align:center}#hl-gate .hg-ok{text-align:center;margin:8px 0 6px}#hl-gate .hg-gok{width:56px;height:56px}#hl-gate .hg-ok b{display:block;font-size:20px;margin-top:6px}' +
+      '#hl-gate .hg-sm{font-size:13px;line-height:1.55;color:#6B5D52;margin:6px 0;text-align:center;word-break:keep-all}#hl-gate .hg-ok{text-align:center;margin:8px 0 6px}#hl-gate .hg-gok{width:56px;height:56px}#hl-gate .hg-ok b{display:block;font-size:20px;margin-top:6px}' +
+      '#hl-gate .hg-aq{display:flex;justify-content:center;gap:22px;margin:6px 0;font-size:16px}' +
       '#hl-gate .hg-sp{flex:1}#hl-gate.ios .hg-w{padding-bottom:calc(56px + env(safe-area-inset-bottom))}#hl-gate .hg-skip{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#82601C;font-weight:700;min-height:44px;cursor:pointer}#hl-gate .hg-nc{margin:2px auto 6px;min-height:0;padding:13px 8px;text-align:center;text-decoration:underline;text-underline-offset:4px}' +
       '#hl-gate .hg-ar{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:18px solid #F4D36B;animation:hlb 1s ease-in-out infinite}' +
       '#hl-gate .hg-ar.top{bottom:auto;top:calc(4px + env(safe-area-inset-top));left:auto;right:18px;transform:none;border-top:0;border-bottom:18px solid #F4D36B}' +
@@ -135,6 +140,7 @@
       if (gAnd) {
         if (gKakao) return '<a class="hg-pill" href="' + kakaoOut + '">' + G.toChrome + '</a><p class="hg-sm">' + G.inSub + '</p><p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' + copyBtn();
         if (gInApp || (!gChromeA && !gSam)) return '<a class="hg-pill" href="' + intentChrome + '">' + G.toChrome + '</a><p class="hg-sm">' + (gInApp ? G.inSub : G.toChromeSub) + '</p>' + noChrome() + (gInApp ? '<p class="hg-st">' + G.ifNot + '</p><ol>' + li(1, DOTS, G.igA) + '</ol>' : '') + copyBtn();
+        if (gAsk && gDeferred) return '<p class="hg-aq"><b>' + G.askA + '</b><b>' + G.askB + '</b></p><p class="hg-sm">' + G.askS + '</p><button type="button" class="hg-pill" data-g="yes">' + G.askY + '</button><button type="button" class="hg-skip hg-nc" data-g="no">' + G.askN + '</button>';
         var top = gDeferred ? '<button type="button" class="hg-pill" data-g="go">' + (gState === 'again' ? G.again : G.install) + '</button>'
           : '<button type="button" class="hg-pill" disabled>' + G.waiting + '</button>';
         var man = gState === 'manual' || gState === 'again' ? '<p class="hg-st">' + G.manualT + '</p><ol>' + (gSam ? li(1, '', G.sam1) + li(2, PLUS, G.sam2) : li(1, DOTS, G.and1) + li(2, PLUS, G.and2) + li(3, '', G.and3)) + '</ol><p class="hg-sm">' + G.already + '</p>' + (gSam ? '<a class="hg-pill hg-pill2" href="' + intentChrome + '">' + G.toChrome + '</a>' + noChrome() : '') : '';
@@ -147,7 +153,7 @@
         if (gInApp) return '<p class="hg-note">' + G.inSub + '</p><ol>' + li(1, '', G.igT) + '</ol>' + copyBtn();
         if (gCriOS && gIOSv < 16.4 || (!gSafari && !gCriOS)) return '<p class="hg-note">' + G.oldIOS + '</p>' + copyBtn();
         var s1 = gCriOS ? G.ios1c : gIPad ? G.ios1p : G.ios1;
-        return '<ol>' + li(1, SHARE, s1, gCriOS ? '' : G.ios1n) + li(2, PLUS, G.ios2, G.ios2n) + li(3, '', G.ios3) + '</ol><p class="hg-note">' + G.iosNote + '</p>' +
+        return '<ol>' + li(1, SHARE, s1, gCriOS ? '' : G.ios1n) + li(2, PLUS, G.ios2, G.ios2n) + li(3, '', G.ios3) + '</ol><p class="hg-note">' + G.iosNote + '</p><p class="hg-sm">' + G.wifi + '</p>' +
           '<button type="button" class="hg-pill" data-g="iosdone">' + G.iosDone + '</button>' + (gCriOS || gIPad ? '<i class="hg-ar top"></i>' : '<i class="hg-ar"></i>');
       }
       /* 컴퓨터 */
@@ -165,7 +171,7 @@
       }
       var isPC = !gAnd && !gIOS;
       gEl.innerHTML = '<div class="hg-w"><div class="hg-tp"><button type="button" data-g="ko" class="' + (gKo ? 'on' : '') + '">한국어</button><button type="button" data-g="es" class="' + (gKo ? '' : 'on') + '">Español</button></div>' +
-        '<div class="hg-hd"><img src="icon-192.png" alt=""><h1>' + (isPC ? G.pc : gState === 'have' ? 'HANGULANDIA' : gState === 'back' ? G.back : G.title) + '</h1>' + (isPC || gState === 'have' ? '' : gState === 'back' ? '<p>' + G.backSub + '</p>' : '<p>' + G.sub + '</p>') + '</div>' + body() +
+        '<div class="hg-hd"><img src="icon-192.png" alt=""><h1>' + (isPC ? G.pc : gState === 'have' ? 'HANGULANDIA' : gState === 'back' ? G.back : gAsk && gDeferred ? G.askT : G.title) + '</h1>' + (isPC || gState === 'have' || (gAsk && gDeferred) ? '' : gState === 'back' ? '<p>' + G.backSub + '</p>' : '<p>' + G.sub + '</p>') + '</div>' + body() +
         '<div class="hg-sp"></div>' + (gState === 'back' ? '<button type="button" class="hg-skip" data-g="backno">' + G.backNo + '</button>' : '') + '</div>';
       gEl.setAttribute('aria-label', G.title);
     }
@@ -180,7 +186,9 @@
       if (k === 'copy') { e.preventDefault(); var done = function(){ var m = gEl && gEl.querySelector('[data-g="cmsg"]'); if (m) m.hidden = false; };
         try { navigator.clipboard.writeText(gURL).then(done, function(){ window.prompt(G.copy, gURL); }); } catch (x) { window.prompt(G.copy, gURL); } return; }
       if (k === 'iosdone') { e.preventDefault(); gState = 'iosok'; gls('hl-inst-hide', String(Date.now() + 30 * 86400000)); draw(); return; }
-      if (k === 'go') { e.preventDefault(); if (!gDeferred) return; var d = gDeferred; gDeferred = null;
+      if (k === 'no') { e.preventDefault(); gAsk = false; draw(); return; }
+      if (k === 'go' && !gYes && gDeferred) { e.preventDefault(); gAsk = true; draw(); return; }
+      if (k === 'go' || k === 'yes') { e.preventDefault(); if (!gDeferred) return; gYes = true; gAsk = false; var d = gDeferred; gDeferred = null;
         d.prompt(); d.userChoice.then(function(r){ if (r && r.outcome === 'accepted') { gState = 'ok'; gls('hl-inst-hide', String(Date.now() + 365 * 86400000)); } else { gState = 'again'; } draw(); }).catch(function(){ gState = 'manual'; draw(); });
         draw(); return; }
     }
