@@ -55,7 +55,6 @@ function lvSave(){try{var g=function(l){return LOC[l]||'US$'+PRICE[l];},n=['LH',
 var LV3=function(){return '<span class="l3">'+lvIcon('LH','')+lvIcon('SS','')+lvIcon('GE','')+'</span>';};
 /* 15:50 사장님 "글자가 너무 많아, AI 같지 않게": 설명 줄 없이 그림 · 숫자만. 환불 · 세금은 '결제 도움말' 안에 */
 /* 16:00 사장님: 강의 · 교재 · 앱은 실사로(책상 사진 rd-*.webp, 만드는 법 art/real-desk). 강의는 '4강 × 50분'처럼 */
-function lvShot(s){return img('rd-'+s,lc('노트북 속 율미 강의, 한국어 교재, 휴대폰 속 한글란디아 앱','Clase de Yoolmi en la laptop, libro de coreano y la app Hangulandia en el celular'),'lp-h');}
 /* 2026-12-31 11:08 사장님 "글이 너무 많은 느낌": 받는 것 세 가지는 그림(강의 = 재생 아이콘 11:10 사장님 · 그 레벨 교재 표지 · 앱 로고)과 짧은 말 하나씩. 길이 · 앱 범위는 '자세히 보기'에 있음 */
 function lvGets(s){var n=s==='ALL'?S.lessons.length:lessonsOf(s).length,it=function(g,a,c){return '<li><span class="lp-i'+(c||'')+'">'+g+'</span><b>'+a+'</b></li>';};
   return '<ul class="lp-l">'+it('<svg viewBox="0 0 66 66" aria-hidden="true" style="background:'+(LV[s]||LV.LH).c+'"><rect x="13" y="17" width="40" height="28" rx="6"/><path class="f" d="M29 25.500v11l9-5.500z"/><path d="M25 52h16"/></svg>',lc('강의 '+n+'개',n+' clases'),' v')+it(img('book-'+(s==='ALL'?'LH':s)+'-cover','',''),lc('교재 '+n+'권',n+' libros'))+it(img('app-ic','',''),lc('앱','App'),' a')+'</ul>';}
@@ -85,7 +84,7 @@ function lvBuy(s){if(LVOFF[s])return lvSoon(s);var hd=payHeld(s);if(hd&&!PAY.pol
 function lvHead(s){var sv=s==='ALL'&&lvSave(),lf=lvLeft(s);return '<div class="lp-w"><h2>'+lc(LVW[s][0],LVW[s][1])+'<small>'+(lf?lc(lf+'일 + '+PDAY[s]+'일',lf+' + '+PDAY[s]+' días'):lc(PDAY[s]+'일 동안',PDAY[s]+' días'))+'</small></h2><div class="lp-pr">'+(sv?'<s>'+esc(sv.sum)+'</s>':'')+'<b class="lp-p" data-amt="'+s+'">'+priceHtml(s,1)+'</b></div></div>';}
 function lvPanel(rec){var s=BP.sel||(LVOFF[rec]?'LH':rec)||'LH',ok=canBuy(s);/* 추천 레벨이 아직 닫혀 있으면 살 수 있는 씨앗부터 보임(12/31) */
   var tab=function(l){return '<button role="tab" data-act="bp" data-l="'+l+'" aria-selected="'+(l===s)+'">'+(l===rec&&!LVOFF[l]?'<em>'+lc('추천','Para ti')+'</em>':'')+(l==='ALL'?LV3():lvIcon(l,''))+'<span>'+(l==='ALL'?lc('한꺼번에','Los tres'):esc(lvName(l)))+'</span></button>';};
-  return '<section class="lp lp-'+s+(BP.mv?' mv':'')+'">'+lvShot(s)+
+  return '<section class="lp lp-'+s+(BP.mv?' mv':'')+'">'+
     '<div class="lp-t" role="tablist">'+LVS.map(tab).join('')+'</div><div class="lp-b">'+lvHead(s)+lvGets(s)+lvMore(s)+(s==='ALL'?'<p class="lp-n">'+lc('새싹과 꽃잎은 시험에 합격하면 열려요','Brote y Pétalo se abren al aprobar cada examen')+'</p>':'')+(ok||LVOFF[s]?lvBuy(s):lvLocked(s))+'</div></section>';}
 function lvLocked(l){var ge=l==='GE',td=tdone();
   return '<p class="lp-n">'+(ge?lc('새싹 시험에 합격하면 살 수 있어요','Se abre al aprobar el examen de Brote'):td?lc('테스트는 내일 다시 볼 수 있어요','Puedes repetir el test mañana'):lc('레벨 테스트에 합격하면 살 수 있어요','Se abre al aprobar el test de nivel'))+'</p>'+
