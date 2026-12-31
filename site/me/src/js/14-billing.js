@@ -6,7 +6,7 @@ function pgRows(){var D=PAYC.d;if(!D)return '<p class="sm">'+lc('결제 내역�
     var gv=p.kind==='gave_gift',gt=p.kind==='got_gift',days=payDays(p,D.buys),rf=p.status==='refunded',cx=p.status==='canceled';
     var name=(p.pack?lc('세 레벨 패키지','Los tres niveles'):esc(lvName(p.level)))+' '+lc(days+'일',days+' días')+(p.ext_days?' <span class="pgx">'+lc('+ 무료 '+p.ext_days+'일','+ '+p.ext_days+' gratis')+'</span>':'');
     var ttl=gv?lc('선물 · ','Regalo · ')+name+(p.to?' <span class="pgto">→ '+esc(p.to)+'</span>':''):gt?lc('선물 받음 · ','Regalo recibido · ')+name:name;
-    var sub=bmDate(p.at)+(p.card?' · '+esc(p.card):'');
+    var sub=bmDate(p.at)+(p.card?' · <span style="white-space:nowrap">'+esc(p.card)+'</span>':''); /* 2027-01-01 고양이: 'Visa / ···4242' 끊김(Galaxy S8+ · Fold 한국어) → 카드 이름과 번호는 한 덩어리 */
     var st=rf?lc('환불됨','Reembolsado'):cx?lc('끝남','Cerrado'):gv&&p.status==='waiting'?lc('받기 전','Sin abrir'):'';
     var can=!rf&&!cx&&!gt&&p.refund_until&&new Date(p.refund_until)>Date.now();
     var hm=hmIs(p),more='<div class="pgm">'+(gt?'<small class="sm">'+lc('선물로 받은 레벨이에요. 영수증과 환불은 선물한 사람에게 있어요.','Este nivel fue un regalo. El recibo y el reembolso los tiene quien te lo regaló.')+'</small>':hm?'<small class="sm">'+lc('영수증은 결제할 때 온 Hotmart 메일에 있어요','El recibo está en el correo de Hotmart')+'</small>':'<a class="lk" href="https://paddle.net" target="_blank" rel="noopener">'+lc('영수증 다시 받기','Pedir el recibo otra vez')+' (paddle.net) →</a>')+
