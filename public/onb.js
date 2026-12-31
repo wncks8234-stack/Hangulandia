@@ -351,7 +351,7 @@
     var st = get(), KO = ko(), early = st === 'seed' || st === 'home';
     var isW = /Quiz\.dc\.html#words/.test(href), isV = !isW && /Quiz\.dc\.html(\?|$|#(?!words))/.test(href), isC = /Cafe\.dc\.html/.test(href) && !/lab=1/.test(href);
     if (early && (isW || isV || isC)) return KO ? '첫 이야기부터 보고 가요' : 'Primero, tu primera historia';
-    if (isC && !cafeOpen()) return !labOpen() ? (KO ? '카페는 강의 1-3을 본 뒤에 열 수 있어요' : 'Podrás abrir el café después de la clase 1-3') : labMet() ? (KO ? '연구소에서 첫 주스를 만들면 카페가 열려요' : 'Haz tu primer jugo en el laboratorio y se abre el café') : (KO ? '마을에 먼저 들러 봐요. 카페를 열 준비가 됐어요' : 'Pasa primero por el pueblo: ya casi abres tu café');
+    if (isC && !cafeOpen()) return !labOpen() ? (KO ? '강의나 에피소드 1-3을 본 뒤에 열 수 있어요' : 'El café se abre después de la clase o el episodio 1-3') : labMet() ? (KO ? '연구소에서 첫 주스를 만들면 카페가 열려요' : 'Haz tu primer jugo en el laboratorio y se abre el café') : (KO ? '마을에 먼저 들러 봐요. 카페를 열 준비가 됐어요' : 'Pasa primero por el pueblo: ya casi abres tu café');
     return '';
   }
   D.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; var m = gate(a.getAttribute('href') || ''); if (!m) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); toast(m); } catch (x) {} }, true);
@@ -373,9 +373,6 @@
   function seen(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; return !!o[id]; } catch (e) { return true; } }
   function mark(id) { try { var o = JSON.parse(W.localStorage.getItem('yoolmi-onb-seen') || '{}') || {}; o[id] = Date.now(); W.localStorage.setItem('yoolmi-onb-seen', JSON.stringify(o)); } catch (e) {} }
   function grown(list) { if (get() !== 'done' || D.getElementById('hl-onb') || D.getElementById('hl-seed') || blocked() || Date.now() < COOL) return false; for (var i = 0; i < list.length; i++) { var it = list[i]; if (seen(it.id)) continue; var ok = false; try { ok = it.when(); } catch (e) {} if (!ok) continue; (function (t) { coach(typeof t.steps === 'function' ? t.steps() : t.steps, { noSkip: !t.skip, key: 'g-' + t.id, onEnd: function (sk) { mark(t.id); /* 12/28: 시작할 때 적어서, 말하는 도중 앱을 끄면 다시는 안 나오던 것 → 다 들은 뒤에 적음 */ if (t.end) t.end(sk); } }); })(it); return true; } return false; }
-  /* 12/31 17:46 사장님 '모순이 생기면 안 돼': 아직 만나지 않았거나 받지 않은 것은 안 보임. 여행 = 공항이 열린 뒤, 가게 = 첫 당근이 생긴 뒤 */
-  function hideNew() { try { var l = ls(), p = here(), h = D.documentElement.classList; if (!l) return; if (!D.getElementById('hl-new-css')) { var c = D.createElement('style'); c.id = 'hl-new-css'; c.textContent = '.n-trip [data-tour="trip"],.n-shop [data-tour="shop"]{display:none!important}'; (D.head || D.documentElement).appendChild(c); }
-    if (p === 'Main.dc.html') { h.toggle('n-trip', !(W.__hlTripOpen && W.__hlTripOpen()) || (W.__noLH && W.__noLH() && l.getItem('yoolmi-qwater-SS-w1') !== '1' && !l.getItem('yoolmi-trip')) /* 새싹부터 시작한 학생: 첫 물을 준 뒤 여행 이야기를 들음 */); if (+(l.getItem('yoolmi-coins') || 0) > 0 && !seen('shop')) mark('shop'); h.toggle('n-shop', !(seen('shop') || (JSON.parse(l.getItem('yoolmi-owned') || '[]') || []).length > 1 || l.getItem('yoolmi-hw-LH-w1') === '1')); } } catch (e) {} }
-  hideNew(); setInterval(hideNew, 600);
+  /* 12/31 23:41 사장님: 여행은 홈에 늘 보임. 열리기 전에는 자물쇠(Main의 tripTileLk). 숨기지 않음 */
   W.HLOnb = { finish: finish, next: next, touring: touring, pget: pget, pset: pset, grown: grown, seen: seen, mark: mark, levelGift: levelGift, blocked: blocked, gate: gate, toast: toast, labOpen: labOpen, labMet: labMet, cafeOpen: cafeOpen, tick: tick, coach: coach, get: get, set: set, lightSeed: lightSeed, walkIn: walkIn, intoCard: intoCard, src: src, ko: ko, ai: aiSk, aiIcon: aiIcon };
 })();
