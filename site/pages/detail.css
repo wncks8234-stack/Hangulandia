@@ -2080,3 +2080,5 @@ button.hero-cue{border:0;font-family:inherit;cursor:pointer}
 .apv-d{display:flex;gap:9px}.apv-d i{width:8px;height:8px;border-radius:50%;background:#DDD0BF;transition:background .3s}
 .apv[data-n="0"] i:nth-child(1),.apv[data-n="1"] i:nth-child(2),.apv[data-n="2"] i:nth-child(3),.apv[data-n="3"] i:nth-child(4),.apv[data-n="4"] i:nth-child(5){background:#4A3226}
 @media (prefers-reduced-motion:reduce){.apv-d{display:none}}/*:apv*/
+
+/*@es*/@media (max-width:420px){#h-book .cta4.cta-seed{padding:0 18px!important}#h-book .cta-seed b{font-size:min(23px,5.7vw)!important}}/* 12/31 좁은 폰에서 노란 버튼이 화면 밖으로 나가던 것 */
