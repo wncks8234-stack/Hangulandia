@@ -224,6 +224,7 @@ function boot(){
   var h=fromHash();
   if(h&&h.error){$root.innerHTML=vLogin(t('loginErr'));return;}
   if(h)save(h);
+  if(store()&&/^\/login\/?$/.test(location.pathname))history.replaceState(null,'','/me'+location.hash); /* 이미 로그인한 학생이 /login으로 오면 바로 학생 화면 */
   if(DEMO||store())load();
   else if(/[?&]go=google/.test(location.search)&&!INAPP)login();
   else $root.innerHTML=vLogin();
