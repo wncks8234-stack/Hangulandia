@@ -2,7 +2,9 @@
    어디서 멈추고, 왜 환불하는지 보려고: 본 화면 · 온보딩 단계 · 결제 창 · 환불 단추만. 이름 · 글 · IP는 안 남김, 90일 뒤 지움(서버 flow_log · web_flow).
    상세 페이지의 pages/frame/flow.js와 같은 번호(yl-v)를 써서 랜딩 → 가입이 이어짐. 관리자 기기(yl-noflow) · 추적 거부(GPC) · 보기용은 기록 안 함. 관리자 '흐름' 탭은 아래 vAdFlow */
 var FL={q:[],tm:0,last:'',t:/[?&]flowtest=1/.test(location.search),log:[]};
-FL.ok=!navigator.globalPrivacyControl&&(FL.t||(!DEMO&&!navigator.webdriver&&/(^|\.)coreanayoolmi\.com$/.test(location.hostname)));
+FL.ok=!navigator.globalPrivacyControl&&(FL.t||(!DEMO&&!navigator.webdriver&&!/bot|crawl|spider|slurp|preview|headless|lighthouse|externalhit|inspect/i.test(navigator.userAgent)&&/(^|\.)coreanayoolmi\.com$/.test(location.hostname)));
+/* 주소에 nocount=1 = 이 기기는 세지 않음(점검할 때와 우리 기기에 한 번), nocount=0 = 다시 셈 */
+(function(){var m=/[?&]nocount=([01])/.exec(location.search);if(m)try{m[1]==='1'?localStorage.setItem('yl-noflow','1'):localStorage.removeItem('yl-noflow');}catch(e){}})();
 function flV(){var V=null;try{V=JSON.parse(localStorage.getItem('yl-v')||'null');}catch(e){}
   if(V&&V.i&&Date.now()-V.t<2592e6)return V;var u=navigator.userAgent,h='';try{h=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
   V={i:Array.from(crypto.getRandomValues(new Uint8Array(10)),function(b){return b.toString(16).padStart(2,'0');}).join(''),t:Date.now(),s:/instagram/.test(h)||/Instagram/.test(u)?'ig':/facebook/.test(h)||/FBAN|FBAV/.test(u)?'fb':/youtu/.test(h)?'yt':/tiktok/.test(h)||/TikTok|musical_ly/.test(u)?'tt':/google/.test(h)&&!/accounts/.test(h)?'google':/naver/.test(h)?'naver':'direct'};
@@ -16,7 +18,7 @@ function flow(k,v,now){if(!FL.ok)return;if(S&&S.admin){try{localStorage.setItem(
 function flSend(){clearTimeout(FL.tm);FL.tm=0;if(!FL.q.length)return;
   var ev=FL.q.splice(0,20),V=flV(),a=store();if(FL.t){FL.log=FL.log.concat(ev.map(function(e){return e.k+':'+e.v;}));window.__ylfx=FL.log;return;}
   if(a&&a.exp-Date.now()<5000){token().then(function(at){flPost(V,ev,at);}).catch(function(){});return;}flPost(V,ev,a?a.at:KEY);}
-function flPost(V,ev,at){fetch(SB+'/rest/v1/rpc/flow_log',{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({p_vid:V.i,p_ev:ev,p_src:V.s,p_lang:lang,p_dev:innerWidth<861?'m':'d'})}).catch(function(){});}
+function flPost(V,ev,at){fetch(SB+'/rest/v1/rpc/flow_log',{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({p_vid:V.i,p_ev:ev,p_src:V.s,p_lang:lang,p_dev:innerWidth<861?'m':'d'})}).then(function(r){return r.json();}).then(function(x){if(x===false)try{localStorage.setItem('yl-noflow','1');}catch(e){}/* 관리자 · 시험 계정 기기 */}).catch(function(){});}
 document.addEventListener('visibilitychange',function(){if(document.hidden)flSend();});window.addEventListener('pagehide',flSend);
 /* 지금 보이는 화면을 적음(같은 화면이 이어지면 한 번만) */
 function flowSee(p){if(!FL.ok||!S)return;var k='me',v=p||'home',w='';if(document.getElementById('fs')){k='ob';v='fs'+(FS.s+1);}else if(v==='start'&&(w=wlStep())){k='ob';v='wl-'+w;}
@@ -58,7 +60,7 @@ function vAdFlow(){
   h+='<ol class="aff">'+N.map(function(x,i){var n=s[x[0]]||0,p=i?s[N[i-1][0]]||0:0,dn=p-n,k=det[x[0]],op=AF.op===x[0],rf=x[0]==='refund';
     var t='<span class="afn">'+x[1]+(x[0]==='join'&&!AF.src&&!AF.cc?'':'')+'</span><span class="afb"><i style="width:'+(n?Math.max(1.5,n/mx*100):0)+'%"></i></span><b class="afv">'+n+'<small>명</small></b><span class="afx">'+(i&&!rf&&dn>0?'−'+dn:rf&&n?'결제한 '+p+'명 중':'')+'</span>';
     return '<li class="'+(i===wi?'bad':'')+(rf?' rf':'')+'">'+(k?'<button data-af="op:'+x[0]+'" aria-expanded="'+op+'">'+t+'<i class="pgch" aria-hidden="true"></i></button>'+(op?'<div class="afd">'+k()+'</div>':''):'<div class="afr">'+t+'</div>')+'</li>';}).join('')+'</ol>'+
-    '<p class="sm">방문은 기기 수, 가입부터는 학생 수예요. 관리자 계정은 빠져 있어요.'+(d.since?' 기록 시작 '+ofWhen(d.since):'')+'</p>';
+    '<p class="sm">방문은 화면을 직접 움직인 기기 수, 가입부터는 학생 수예요. 관리자와 시험 계정, 로봇은 빠져 있어요.'+(d.since?' 기록 시작 '+ofWhen(d.since):'')+'</p>';
   var R=d.refunds||[],W=d.rfwhy||{},wn=function(k){var x=RFW.filter(function(y){return y[0]===k;})[0];return x?x[1]:k;};
   h+='<h2 class="adh">환불한 학생</h2><p class="sm">최근 90일 · 위에서 고른 것과 상관없이 모두 보여요</p>'+(R.length?'<ul class="afz">'+R.map(function(r){var dd=Math.floor(r.hours/24);
       return '<li><b>'+esc((LV[r.level]||{}).ko||r.level)+' · 결제 '+(r.hours<24?r.hours+'시간 뒤':dd+'일 뒤')+'</b><span>강의 조각 '+r.parts+'개, '+Math.round(r.secs/60)+'분 공부'+(r.last?' · 마지막 화면 '+esc(afNm(r.last)):'')+'</span><small>'+(r.why?esc(wn(r.why)):'까닭은 안 남겼어요')+(r.cc?' · '+esc(afCc(r.cc)):'')+' · '+ofWhen(r.at)+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요</p>')+
