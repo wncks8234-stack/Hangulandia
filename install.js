@@ -30,8 +30,11 @@
   var __u = navigator.userAgent || '', __touch = (navigator.maxTouchPoints || 0) > 1;
   var __mob = /Android|iPhone|iPad|iPod/i.test(__u) || (__touch && (navigator.platform === 'MacIntel' || (/Linux/i.test(navigator.platform || '') && !/CrOS/i.test(__u))));
   /* 2026-12-31 10:50 사장님: 설치 단추(주소 끝 ?d=and)를 눌렀는데 이미 깔린 앱이 켜지면 안 됨. 크롬이 링크를 앱으로 넘겨 버린 경우, 앱을 시작하지 않고 '이미 설치돼 있어요'만.
-     삼성 인터넷은 홈 화면 추가가 지금 주소(?d=and)를 그대로 저장할 수 있어서 뺌 */
-  var __have = standalone && __mob && /[?&]d=and/.test(location.search) && !/SamsungBrowser/i.test(__u);
+     삼성 인터넷은 홈 화면 추가가 지금 주소(?d=and)를 그대로 저장할 수 있어서, 학생 화면이 붙여 준 누른 시각(t)이 2분 안일 때만(2027-01-01 13:32 사장님: 삼성 인터넷에서 앱이 그냥 켜짐).
+     탭으로 열렸을 때는 t를 주소에서 지워서 홈 화면 아이콘에 저장되지 않게 */
+  var __t = +((/[?&]t=(\d{13})(?!\d)/.exec(location.search) || [])[1] || 0), __now = !!__t && Math.abs(Date.now() - __t) < 120000;
+  var __have = standalone && __mob && /[?&]d=and/.test(location.search) && (__now || !/SamsungBrowser/i.test(__u));
+  if (__t && !standalone) try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])t=\d+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(e){}
   if (standalone && __mob && !__have) return;
   if (!__have && !/[?&]gate=1/.test(location.search) && (navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
   /* ---------- 2026-12-23 율미 결정: QR·학생 공간 '앱 받기'로 오면 앱 화면 대신 설치 화면을 먼저 ----------
