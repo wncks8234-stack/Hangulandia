@@ -4,9 +4,12 @@ function appTell(btn){var pc=appDev==='pc',w=document.createElement('div');w.cla
   document.body.appendChild(w);w.querySelector('.pill').focus();
   var x=function(){w.remove();if(btn&&btn.isConnected)btn.focus();};w.addEventListener('click',function(e){if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#/app"]');if(!a||e.defaultPrevented||!isPaid()||appShut()||!a.closest('.htd,.hbr,.hgd,.ntb,.aim,.ax,.rai,.htodo,.hmis,.hmis2,.nxup')||!appUsed())return;
-  e.preventDefault();e.stopPropagation();if(appDev==='and'){var w=window.open(APP_GO,'_blank','noopener');return;}appTell(a);},true);
+  e.preventDefault();e.stopPropagation();if(appDev==='and'){var w=window.open(APP_GO+(inWin()?'?w=1':''),'_blank','noopener');return;}appTell(a);},true);
 /* 2026-12-31 10:50 사장님: '앱 받기'가 앱을 켜면 절대 안 됨. 안드로이드는 앱이 이미 깔려 있으면 앱 주소를 누를 때 앱이 켜지므로, 먼저 깔려 있는지 물어보고(크롬 공식 기능) 깔려 있으면 가지 않고 알려만 줘요.
    이어 주는 곳: me.webmanifest의 related_applications ↔ 앱 주소의 /.well-known/assetlinks.json */
+/* 2027-01-01 13:38 사장님: 학생 화면 아이콘과 한글란디아 앱은 완전히 별개. 학생 화면이 앱처럼 열린 창이면 앱 주소를 그 안에서 열지 않고 크롬으로 보냄(크롬이 없으면 w=1 → 앱 쪽이 시작하지 않고 안내) */
+function inWin(){try{return SA||(appDev==='and'&&!matchMedia('(display-mode: browser)').matches);}catch(e){return SA;}}
+function appOut(h){var q=h.slice(h.indexOf('?')),o=APP_GO.replace(/^https:\/\//,'');return 'intent://'+o+q+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(APP_GO+q+'&w=1')+';end';}
 function appIs(){var n=navigator;if(DEMO)return Promise.resolve(/[?&]inst=1/.test(location.search));if(appDev!=='and'||!n.getInstalledRelatedApps)return Promise.resolve(false);
   return Promise.race([n.getInstalledRelatedApps().then(function(a){return !!(a&&a.length);}),new Promise(function(ok){setTimeout(function(){ok(false);},1500);})]).catch(function(){return false;});}
 function appHave(btn){var w=document.createElement('div');w.className='tnm apg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
@@ -19,7 +22,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 function appAsk(btn,h,nw){var w=document.createElement('div');w.className='tnm apg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',lc('앱을 설치할까요?','¿Instalamos la app?'));
   w.innerHTML='<div class="tnm-c"><img class="apg-i" src="'+IMG+'app-ic.webp" alt="" style="border-radius:22%"><b class="tnm-t">'+lc('정말 앱을 설치할까요?','¿Quieres instalar la app?')+'</b><dl class="apq"><div><dt>'+lc('용량','Tamaño')+'</dt><dd>'+lc('약 120MB','Unos 120 MB')+'</dd></div><div><dt>'+lc('걸리는 시간','Tiempo')+'</dt><dd>'+lc('와이파이로 1~4분','1 a 4 min con wifi')+'</dd></div></dl><p class="tnm-s">'+lc('처음 열 때 한 번만 받아요','Se descarga una sola vez, al abrirla')+'</p><div class="tnm-b"><button class="lk" data-tnmx="1">'+lc('나중에','Más tarde')+'</button><button class="pill" data-apq="1">'+lc('설치하기','Instalar')+'</button></div></div>';
   document.body.appendChild(w);w.querySelector('.pill').focus();var x=function(){w.remove();if(btn&&btn.isConnected)btn.focus();};
-  w.addEventListener('click',function(e){if(e.target.closest('[data-apq]')){x();h+='&ok=1&t='+Date.now();if(btn&&btn.dataset.act==='rdapp'){h+='&ob=1';rdApp();}if(nw)window.open(h,'_blank','noopener');else location.href=h;}else if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
+  w.addEventListener('click',function(e){if(e.target.closest('[data-apq]')){x();var wi=appDev==='and'&&inWin();h+='&ok=1'+(wi?'':'&t='+Date.now());if(btn&&btn.dataset.act==='rdapp'){h+='&ob=1';rdApp();}if(wi)location.href=appOut(h);else if(nw)window.open(h,'_blank','noopener');else location.href=h;}else if(e.target===w||e.target.closest('[data-tnmx]'))x();});w.addEventListener('keydown',function(e){if(e.key==='Escape')x();});}
 function vApp(){if(appShut()||lastEnded())return vAppEnd();
   if(!isPaid())return shell('app','<div class="apfree">'+homeApp()+'<p class="lkp-b"><a class="pill" href="#/billing">'+lc('레벨 보기','Ver niveles')+'</a><a class="lk" href="#/lessons">'+lc('무료 강의 7분 먼저 보기','Ver primero 7 min gratis')+'</a></p></div>');
   var ko=lang==='ko',G=GUIDE[appTab][lang],fill=function(x){return x.replace(/\{(\w+)\}/g,function(_,k){return ICO[k]||'';});};
