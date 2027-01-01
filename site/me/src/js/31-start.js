@@ -104,7 +104,7 @@ document.addEventListener('submit',function(e){var f=e.target;
   if(f.hasAttribute('data-rsn')){e.preventDefault();RS.ko=f.ko.value;RS.es=f.es.value;rsNotice(true,RS.ko,RS.es);return;}
   if(f.hasAttribute('data-rsx')){e.preventDefault();RS.days=f.days.value;RS.lv=f.lv.value;RS.note=f.note.value.trim();RS.cnt=null;if(!RS.note){RS.msg='이유를 적어 주세요.';route();return;}RS.batch='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);rsExtend(0);return;}
   if(f.dataset&&f.dataset.ofxs){e.preventDefault();ofSave(f.dataset.ofxs,f);return;}
-  if(f.dataset&&f.dataset.hm){e.preventDefault();haSave(f);return;}
+  if(f.dataset&&f.dataset.haf){e.preventDefault();haSave(f);return;}
   if(f.dataset.chf){e.preventDefault();var q=f.q.value.trim();window.open(waLink(CH.sel?chQ(CH.sel):'',q),'_blank','noopener');return;}
   if(f.dataset.gf){e.preventDefault();giftBuy(f.to.value);return;}
   if(f.dataset.adq!==undefined){e.preventDefault();AD.q=f.q.value.trim();AD.sel=null;adLoad();return;}

@@ -28,7 +28,7 @@ function vAdHome(){
   if(!HA.list&&!HA.busy)haLoad();
   var e=HA.ed||{kind:'word'},KN={word:'오늘의 한마디',pick:'율미 추천',now:'한국은 지금'};
   var h='<p class="sm" style="margin:0 0 14px">여기에 쓴 글은 로그인한 <b>모든 학생의 홈</b>에 보여요. 스페인어는 꼭 쓰고, 한국어는 쓰면 한국어 화면에 나와요(없으면 스페인어). 한마디는 최근 글 1개, 추천 · 한국은 지금은 최근 3개까지 보여요. 고정하면 맨 앞에 와요.</p>';
-  h+='<h2 class="adh">'+(e.id?'글 고치기':'새 글 쓰기')+'</h2><form class="hafm" data-hm="1">'+(e.id?'<input type="hidden" name="id" value="'+e.id+'">':'')+
+  h+='<h2 class="adh">'+(e.id?'글 고치기':'새 글 쓰기')+'</h2><form class="hafm" data-haf="1">'+(e.id?'<input type="hidden" name="id" value="'+e.id+'">':'')+
     '<label>칸<select name="kind">'+['word','pick','now'].map(function(k){return '<option value="'+k+'"'+(e.kind===k?' selected':'')+'>'+KN[k]+'</option>';}).join('')+'</select></label>'+
     '<label>제목 (스페인어) *<input name="title_es" required maxlength="120" value="'+esc(e.title_es||'')+'"></label>'+
     '<label>내용 (스페인어)<textarea name="body_es" rows="3" maxlength="1200">'+esc(e.body_es||'')+'</textarea></label>'+
@@ -59,7 +59,7 @@ function haUpload(inp){var fl=inp.files&&inp.files[0];if(!fl)return;if(fl.size>5
 function haForm(f){var g=function(n){return f[n]?f[n].value:'';};return {id:g('id')||null,kind:g('kind'),title_es:g('title_es'),body_es:g('body_es'),title_ko:g('title_ko'),body_ko:g('body_ko'),link:g('link'),img:g('img'),starts_at:g('starts_at')?new Date(g('starts_at')).toISOString():null,ends_at:g('ends_at')?new Date(g('ends_at')).toISOString():null,pinned:f.pinned.checked,hidden:f.hidden.checked};}
 function haClick(el){var d=el.dataset;
   if(d.hae!==undefined){HA.ed=d.hae?JSON.parse(JSON.stringify((HA.list||[]).filter(function(p){return String(p.id)===d.hae;})[0]||null)):null;route();window.scrollTo(0,0);return true;}
-  if(d.hai!==undefined){var f=document.querySelector('form[data-hm]');if(f){HA.ed=haForm(f);HA.ed.img='';route();}return true;}
+  if(d.hai!==undefined){var f=document.querySelector('form[data-haf]');if(f){HA.ed=haForm(f);HA.ed.img='';route();}return true;}
   if(d.hah){var p=(HA.list||[]).filter(function(x){return String(x.id)===d.hah;})[0];if(!p)return true;var q=JSON.parse(JSON.stringify(p));q.hidden=!p.hidden;
     rpc('admin_home_save',{p:q}).then(function(){toast(q.hidden?'숨겼어요':'다시 보여요');HF.d=null;haLoad();}).catch(function(){toast(t('netErr'));});return true;}
   if(d.har){if(!confirm('이 글을 지울까요? 학생 홈에서 바로 사라져요.'))return true;
