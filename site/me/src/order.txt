@@ -16,6 +16,7 @@ css/14-class-textbook.css
 css/15-class-frame.css
 css/16-welcome.css
 css/17-free-start.css
+css/18-flow.css
 01-body.html
 js/01-core.js
 js/02-login-api.js
@@ -52,6 +53,7 @@ js/30-first-visit.js
 js/33-welcome.js
 js/34-free-start.js
 js/35-access-end.js
+js/36-flow.js
 js/31-start.js
 js/32-daily-card.js
 99-end.html

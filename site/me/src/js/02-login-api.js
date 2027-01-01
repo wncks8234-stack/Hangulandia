@@ -11,7 +11,7 @@ function fromHash(){
   return {at:p.access_token,rt:p.refresh_token,exp:Date.now()+(parseInt(p.expires_in,10)||3600)*1000};
 }
 function login(pick){
-  if(DEMO)return;
+  if(DEMO)return;flow('login','go',1);
   var back=location.origin+'/me';
   try{if(/^#\/lesson\//.test(location.hash))sessionStorage.setItem('yl-next',location.hash);}catch(e){} /* 앱에서 강의로 바로 왔는데 로그인이 먼저면, 로그인 뒤 그 강의로 */
   location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(back)+(pick?'&prompt=select_account':'');

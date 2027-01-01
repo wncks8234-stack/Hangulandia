@@ -8,7 +8,7 @@ function route(){setTimeout(function(){ylNotice(2);},0);
   /* 2026-12-25 율미: 처음 AI 고르기는 결제한 학생이 AI 학습 플래너에 처음 들어올 때만 (다른 화면은 막지 않아요) */
   var ov=onbView(parts[0]);
   $root.innerHTML=ov?ov:parts[0]==='ai'&&needOnboard()?shell('ai',vOnboard()):parts[0]==='lesson'?vRoom(parts[1]):(v||vHome)();
-  railShape();moSee();hbSee();if(parts[0]==='rain')rainOpen();else rainClose();
+  railShape();moSee();hbSee();flowSee(parts[0]);if(parts[0]==='rain')rainOpen();else rainClose();
   if(parts[0]==='ai'&&needOnboard())obEnter();setTimeout(ccUp,document.documentElement.classList.contains('crvt')?700:120);
   document.documentElement.lang=lang;
   document.title=(parts[0]==='lesson'&&byId(parts[1])?title(byId(parts[1]))+' · ':'')+'Coreana Yoolmi';
@@ -26,7 +26,7 @@ document.addEventListener('click',function(e){
   if(el.dataset.tr){TS={i:0,a:[],res:null,busy:false};if(location.hash==='#/test'){e.preventDefault();route();}return;}
   if(el.dataset.gl){var gi=document.getElementById('gto');if(gi)GF.to=gi.value;GF.lv=el.dataset.gl;route();var gf=document.querySelector('.gform');if(gf)gf.scrollIntoView({block:'center'});return;}
   if(el.dataset.ch){chPick(el.dataset.ch);return;}
-  if(el.dataset.adtab){AD.tab=el.dataset.adtab;AD.sel=null;OPS.res='';if(AD.tab==='ops')OPS.d=null;if(AD.tab==='pay'||AD.tab==='pl')AD.pay=null;route();scrollTo(0,0);return;}
+  if(el.dataset.adtab){AD.tab=el.dataset.adtab;if(AD.tab==='ff'){AF.d=null;AF.err=0;}AD.sel=null;OPS.res='';if(AD.tab==='ops')OPS.d=null;if(AD.tab==='pay'||AD.tab==='pl')AD.pay=null;route();scrollTo(0,0);return;}
   if(el.dataset.adin){INB=(INB||[]).filter(function(m){return String(m.id)!==el.dataset.adin;});toast('처리함으로 옮겼어요');route();return;}
   if(el.dataset.xa){exAnswer(+el.dataset.xa);return;}
   if(el.dataset.xn){EX.i=Math.max(0,Math.min(EX.d.total-1,EX.i+(+el.dataset.xn)));route();return;}

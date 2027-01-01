@@ -70,8 +70,8 @@ function vAdmin(){
     var x=(AD.list||[]).filter(function(y){return y.id===AD.sel;})[0];
     body='<button class="adbkb" data-ads="'+esc(AD.sel)+'">학생</button>'+(x?adDetail(x):'<p class="sm">불러오는 중…</p>');
   }else{
-    body='<h1 class="adh0">관리자 화면</h1><div class="adtab" role="tablist">'+[['ops','오늘'],['st','학생'],['tool','도구']].map(function(a){return '<button role="tab" data-adtab="'+a[0]+'" aria-selected="'+(T===a[0])+'">'+a[1]+'</button>';}).join('')+'</div>'+
-      (T==='st'?vAdSt():T==='tool'?vAdTool():vAdOps());
+    body='<h1 class="adh0">관리자 화면</h1><div class="adtab" role="tablist">'+[['ops','오늘'],['st','학생'],['ff','흐름'],['tool','도구']].map(function(a){return '<button role="tab" data-adtab="'+a[0]+'" aria-selected="'+(T===a[0])+'">'+a[1]+'</button>';}).join('')+'</div>'+
+      (T==='st'?vAdSt():T==='ff'?vAdFlow():T==='tool'?vAdTool():vAdOps());
   }
   return shell('admin','<div class="adw">'+body+'</div>');
 }

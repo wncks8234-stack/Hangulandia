@@ -30,4 +30,5 @@
 | 인쇄하기 · 단어장 | 27-wordbook-print | |
 | 질문하기 | 25-help-chat | 09-account-help, 12-help-free |
 | 앱 받기 | 13-app-page | |
+| 흐름 기록(어디서 멈추나 · 환불 까닭)과 관리자 '흐름' 탭. 보기 `&admin=1#/admin` → 흐름 | 36-flow, 상세 페이지 쪽은 `site/pages/frame/flow.js` | 18-flow |
 | 관리자 화면 | 15-admin, 16-admin-office, 28-notice | 07-admin |

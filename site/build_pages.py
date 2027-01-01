@@ -37,7 +37,7 @@ def used_faces(css, chars):
 def page(k, M):
     m = M[k]
     if k in ('es', 'ko'):
-        t = rd('frame/detail-top.html') + css(k) + rd(k + '.html') + rd(k + '.js') + rd('frame/detail-end.html')
+        t = rd('frame/detail-top.html') + css(k) + rd(k + '.html') + rd(k + '.js').replace('/*@flow*/', rd('frame/flow.js')) + rd('frame/detail-end.html')
     else: t = rd(k + '.html')
     # 화면 엔진은 onClick 같은 이름을 sc-camel-on-click으로 받음
     t = re.sub(r'(\s)on([A-Z][a-z]+)([A-Z][a-z]+)?=(?="\{\{)', lambda x: x[1] + 'sc-camel-on-' + x[2].lower() + ('-' + x[3].lower() if x[3] else '') + '=', t)
