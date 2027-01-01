@@ -2200,4 +2200,9 @@ html body .pg:not(#x#y#z#w),html body .pg *:not(#x#y#z#w){font-family:'Yoolmi Ha
 .n7-wd ul{display:block!important}.n7-wd li:first-child strong{font-size:clamp(62px,8vw,92px)!important}.n7-wd li s,.n7-wd li span{font-size:20px!important}.n7-wd li small{font-size:25px!important}
 /* 맨 끝 무료 체험: 번호 없이 제목부터(1/1 01:21) */
 #h-book#h-book h2#h-bk,#h-book#h-book h2#h-bk b{font-size:clamp(32px,3.8vw,46px)!important;font-weight:700!important;line-height:1.35!important}#h-book#h-book .bk-panel.bk-panel{margin-top:0!important}
+/* 첫 화면 언덕 → 아이보리: 선 없이 이어지게(1/1 08:49) */
+.hero-fade.hero-fade{height:clamp(170px,15vw,220px)!important;background:linear-gradient(180deg,#C8D8AB 0%,#CBDAB0 10%,#D3DFBD 24%,#DEE6CC 40%,#E9ECDB 57%,#F2F2E6 74%,#F9F7EE 89%,#FCF9F2 100%)!important}
+/* 태블릿 세로(스페인어): 'Ideal para ti si' 첫 글자가 화면 밖으로 나가던 것 */
+/*@es*/@media (min-width:641px) and (max-width:699px){.hero .hs-b.hs-b{scale:.77}}
+/*@es*/@media (min-width:700px) and (max-width:819px){.hero .hs-b.hs-b{scale:.84}}
 /* ===== :p9 ===== */
