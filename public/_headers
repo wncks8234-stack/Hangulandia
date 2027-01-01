@@ -53,7 +53,7 @@
 /_p/*
   Cache-Control: public, max-age=31536000, immutable
 
-/_me/yh-06277db400.woff
+/_me/yh-1ef1659ab3.woff
   Content-Type: font/woff
   Cache-Control: public, max-age=31536000, immutable
 
@@ -62,6 +62,10 @@
   Cache-Control: no-cache
 
 /me
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/login
   Cache-Control: no-cache
   X-Robots-Tag: noindex
 

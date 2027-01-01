@@ -1,4 +1,5 @@
 /ko            /DetailKoH.dc   200
+/login         /me             200
 /privacy       /Privacy.dc     200
 /terms         /Terms.dc       200
 /Home.dc.html  /                    302
