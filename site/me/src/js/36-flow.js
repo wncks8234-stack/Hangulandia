@@ -31,17 +31,31 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var b=e.target.closest&&e.target.closest('[data-rfr]');if(b){flow('rf',b.dataset.rfr,1);b.parentNode.innerHTML='<b role="status">'+lc('알려 주셔서 고마워요. 더 좋게 고칠게요.','Gracias por contarnos. Nos ayuda a mejorar.')+'</b>';}},true);
 
 /* ---------- 관리자: 흐름 탭 ---------- */
-var AF={d:null,busy:false,err:0,days:30,src:'',cc:'',op:'',at:0};
+var AF={d:null,busy:false,err:0,days:30,src:'',cc:'',op:'',at:0,dt:0,u:'day',t:null,tk:'',tb:''};
 var AFS={ig:'인스타',fb:'페이스북',yt:'유튜브',tt:'틱톡',google:'구글',naver:'네이버',wa:'왓츠앱',other:'다른 곳',direct:'바로'};
 var AFD=['첫 화면','인사 영상','01 오픈 기념','02 배우는 흐름','03 왜','04 가격','무료 체험','Q&A'];
 var AFP={home:'홈',lessons:'내 수업 고르기',lesson:'내 수업',books:'교재',app:'앱 안내',billing:'결제 관리',pick:'결제 화면',seed:'첫 조각 뒤 씨앗 안내',help:'질문하기',test:'레벨 테스트',ai:'AI 학습 플래너',print:'인쇄하기',words:'인쇄하기',exam:'시험',cert:'완료 종이',rain:'단어 비',more:'더 보기',start:'온보딩',fs1:'첫 질문 · 왜 배우나',fs2:'첫 질문 · 한글 읽나',fs3:'첫 낱말 읽기',fs4:'첫 강의 안내','wl-open':'결제 뒤 · 열렸어요','wl-ai':'결제 뒤 · AI 고르기','wl-icon':'결제 뒤 · 앱 설치'};
 function afNm(x){if(!x||x==='-')return '기록 전에 온 학생';var k=x.split(':');return k[0]==='pay'?(/^open/.test(k[1])?'결제 창':/^close/.test(k[1])?'결제 창을 닫음':/^fail/.test(k[1])?'카드가 안 됨':'결제 끝'):AFP[k[1]]||k[1];}
 function afCc(c){try{return new Intl.DisplayNames(['ko'],{type:'region'}).of(c);}catch(e){return c;}}
-function afLoad(){if(AF.busy)return;AF.busy=true;AF.err=0;var q=AF.days+AF.src+AF.cc;rpc('admin_flow',{p_days:AF.days,p_src:AF.src||null,p_cc:AF.cc||null}).then(function(d){AF.busy=false;if(q!==AF.days+AF.src+AF.cc){afLoad();return;}AF.d=d;if(AD.tab==='ff'&&/^#\/admin/.test(location.hash))route();}).catch(function(){AF.busy=false;AF.err=1;if(AD.tab==='ff'&&/^#\/admin/.test(location.hash))route();});}
+function afLoad(){if(AF.busy)return;AF.busy=true;AF.err=0;var q=AF.days+AF.src+AF.cc;rpc('admin_flow',{p_days:AF.days,p_src:AF.src||null,p_cc:AF.cc||null}).then(function(d){AF.busy=false;if(q!==AF.days+AF.src+AF.cc){afLoad();return;}AF.d=d;AF.dt=Date.now();if(AD.tab==='ff'&&/^#\/admin/.test(location.hash))route();}).catch(function(){AF.busy=false;AF.err=1;if(AD.tab==='ff'&&/^#\/admin/.test(location.hash))route();});}
+/* 시기별(1/1 14:07 사장님): 하루 14칸 · 한 주(월~일) 12칸 · 한 달 3칸. 서버 admin_flow_time, 한국 시간 */
+function afTime(){var q=AF.u+'|'+AF.src+'|'+AF.cc;if(AF.tb===q)return;AF.tb=q;
+  rpc('admin_flow_time',{p_unit:AF.u,p_src:AF.src||null,p_cc:AF.cc||null}).then(function(d){if(AF.tb!==q)return;AF.tb='';AF.t=d;AF.tk=q;afDraw();}).catch(function(){if(AF.tb!==q)return;AF.tb='';AF.t={err:1};AF.tk=q;afDraw();});}
+function afDraw(){if(AD.tab!=='ff'||!/^#\/admin/.test(location.hash))return;var y=scrollY;route();scrollTo(0,y);}
+/* 탭을 보고 있는 동안 1분마다 새 숫자로 */
+setInterval(function(){if(document.hidden||!S||!S.admin||AD.tab!=='ff'||!/^#\/admin/.test(location.hash)||!AF.d||AF.err||(document.activeElement&&document.activeElement.tagName==='SELECT'))return;AF.at=scrollY;afLoad();afTime();},60000);
+function afDay(k,u,i){var a=k.split('-').map(Number),t=new Date(Date.UTC(a[0],a[1]-1,a[2])),md=function(x){return (x.getUTCMonth()+1)+'/'+x.getUTCDate();};
+  if(u==='month')return a[1]+'월'+(i?'':' <small>이번 달</small>');if(u==='week')return md(t)+' ~ '+md(new Date(+t+6*864e5))+(i?'':' <small>이번 주</small>');
+  return md(t)+' <small>'+(i?'일월화수목금토'[t.getUTCDay()]:'오늘')+'</small>';}
+function vAfTime(){var q=AF.u+'|'+AF.src+'|'+AF.cc;if(AF.tk!==q)afTime();var t=AF.t,sn=t&&t.since?new Date(+new Date(t.since)+324e5).toISOString().slice(0,10):'',C=[['land','방문'],['cta','시작'],['join','가입'],['paid','결제'],['refund','환불']];
+  var h='<h2 class="adh">시기별</h2><div class="afs">'+[['day','하루'],['week','7일'],['month','한 달']].map(function(x){return '<button data-af="u:'+x[0]+'" aria-pressed="'+(AF.u===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
+  if(!t||(t.unit!==AF.u&&!t.err))return h+'<p class="sm">불러오는 중…</p>';if(t.err)return h+'<p class="err">불러오지 못했어요. <button class="lk" data-af="tre">다시 시도</button></p>';
+  return h+'<table class="aft"><thead><tr><th scope="col">'+({day:'날짜',week:'월 ~ 일',month:'달'})[AF.u]+'</th>'+C.map(function(c){return '<th scope="col">'+c[1]+'</th>';}).join('')+'</tr></thead><tbody>'+t.rows.map(function(r,i){return '<tr><th scope="row">'+afDay(r.d,AF.u,i)+'</th>'+C.map(function(c,j){var n=r[c[0]]||0;if(j<2&&!n&&(!sn||r.d<sn&&(!t.rows[i-1]||t.rows[i-1].d<=sn)))return '<td class="z">–</td>';return '<td'+(n?'':' class="z"')+'>'+n+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+
+    '<p class="sm">그 시기에 있었던 일을 사람 수로 세요. 한국 시간이에요. –는 방문 기록을 시작하기 전이에요.'+(AF.u==='month'?' 방문 기록은 90일 뒤 지워져서 석 달까지 보여요.':'')+'</p>';}
 function afList(o,nm,emp,keep){var a=Object.keys(o||{}).map(function(k){return [nm(k),o[k]];}),m={};a.forEach(function(x){m[x[0]]=(m[x[0]]||0)+x[1];});a=Object.keys(m).map(function(k){return [k,m[k]];});if(!keep)a.sort(function(x,y){return y[1]-x[1];});
   return a.length?'<ul class="afl">'+a.slice(0,8).map(function(x){return '<li><span>'+esc(x[0])+'</span><b>'+x[1]+'명</b></li>';}).join('')+'</ul>':'<p class="sm">'+(emp||'아직 없어요')+'</p>';}
 function vAdFlow(){
-  if(!AF.d&&!AF.busy&&!AF.err)afLoad();var d=AF.d;
+  if((!AF.d||Date.now()-AF.dt>60000)&&!AF.busy&&!AF.err)afLoad();var d=AF.d;
   if(AF.err)return '<p class="err">불러오지 못했어요. <button class="lk" data-af="re">다시 시도</button></p>';
   if(!d)return '<p class="sm">불러오는 중…</p>';
   var s=d.steps,N=[['land','랜딩페이지 방문',''],['cta','시작 버튼 누름',''],['join','가입',''],['play','첫 강의 재생',''],['part','강의 조각 하나 끝냄',''],['pick','결제 화면 봄',''],['open','결제 창 엶',''],['paid','결제',''],['refund','환불','']];
@@ -61,10 +75,11 @@ function vAdFlow(){
     var t='<span class="afn">'+x[1]+(x[0]==='join'&&!AF.src&&!AF.cc?'':'')+'</span><span class="afb"><i style="width:'+(n?Math.max(1.5,n/mx*100):0)+'%"></i></span><b class="afv">'+n+'<small>명</small></b><span class="afx">'+(i&&!rf&&dn>0?'−'+dn:rf&&n?'결제한 '+p+'명 중':'')+'</span>';
     return '<li class="'+(i===wi?'bad':'')+(rf?' rf':'')+'">'+(k?'<button data-af="op:'+x[0]+'" aria-expanded="'+op+'">'+t+'<i class="pgch" aria-hidden="true"></i></button>'+(op?'<div class="afd">'+k()+'</div>':''):'<div class="afr">'+t+'</div>')+'</li>';}).join('')+'</ol>'+
     '<p class="sm">방문은 화면을 직접 움직인 기기 수, 가입부터는 학생 수예요. 관리자와 시험 계정, 로봇은 빠져 있어요.'+(d.since?' 기록 시작 '+ofWhen(d.since):'')+'</p>';
+  h+=vAfTime();
   var R=d.refunds||[],W=d.rfwhy||{},wn=function(k){var x=RFW.filter(function(y){return y[0]===k;})[0];return x?x[1]:k;};
   h+='<h2 class="adh">환불한 학생</h2><p class="sm">최근 90일 · 위에서 고른 것과 상관없이 모두 보여요</p>'+(R.length?'<ul class="afz">'+R.map(function(r){var dd=Math.floor(r.hours/24);
       return '<li><b>'+esc((LV[r.level]||{}).ko||r.level)+' · 결제 '+(r.hours<24?r.hours+'시간 뒤':dd+'일 뒤')+'</b><span>강의 조각 '+r.parts+'개, '+Math.round(r.secs/60)+'분 공부'+(r.last?' · 마지막 화면 '+esc(afNm(r.last)):'')+'</span><small>'+(r.why?esc(wn(r.why)):'까닭은 안 남겼어요')+(r.cc?' · '+esc(afCc(r.cc)):'')+' · '+ofWhen(r.at)+'</small></li>';}).join('')+'</ul>':'<p class="sm">아직 없어요</p>')+
     (Object.keys(W).length?'<h4 class="afq">고른 까닭</h4>'+afList(W,wn):'')+(d.rfopen?'<p class="sm">환불 신청 단추를 누른 학생 '+d.rfopen+'명</p>':'');
   return h;}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-af]');if(!b)return;var a=b.dataset.af.split(':');if(a[0]==='re'){AF.err=0;route();return;}var y=scrollY;if(a[0]==='op'){AF.op=AF.op===a[1]?'':a[1];route();scrollTo(0,y);return;}AF[a[0]]=a[0]==='days'?+a[1]:a[1];AF.at=y;afLoad();route();scrollTo(0,y);});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-af]');if(!b)return;var a=b.dataset.af.split(':');if(a[0]==='re'){AF.err=0;route();return;}if(a[0]==='tre'){AF.tk='';var y0=scrollY;route();scrollTo(0,y0);return;}if(a[0]==='u'){AF.u=a[1];var y1=scrollY;route();scrollTo(0,y1);return;}var y=scrollY;if(a[0]==='op'){AF.op=AF.op===a[1]?'':a[1];route();scrollTo(0,y);return;}AF[a[0]]=a[0]==='days'?+a[1]:a[1];AF.at=y;afLoad();route();scrollTo(0,y);});
 document.addEventListener('change',function(e){if(e.target&&e.target.dataset&&e.target.dataset.afcc!==undefined){AF.cc=e.target.value;afLoad();}});
