@@ -410,3 +410,16 @@ body:has(.ax-st3) .main{overflow:clip}
 .endn{justify-content:flex-start}.endn b{line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.endn p{font-size:14px;line-height:1.5}.note.endn .aiw.ny{width:44px;height:44px}.endn>.endx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;flex:none;margin:0}.endx small{font-size:13px;color:var(--sub)}.endx .lk{min-height:40px}
 .pgp2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.pgx1{font-size:13px;opacity:.85}
 @media (max-width:760px){.main .endn>div{flex:1 1 0;min-width:0}.main .endn>.endx{flex:1 1 100%;margin-left:60px}.main .endn .endx .lk{margin-left:0}}
+/* 로그인 화면: 오늘의 카드와 같은 한지 벽(2027-01-01 09:09 사장님) */
+.login{box-sizing:border-box;min-height:100vh;min-height:100dvh;flex-direction:column;justify-content:space-between;gap:20px;padding:22px 24px;color:var(--ink,#3F3129);background:#FDEFD8 url(/_me/img/dc/wall-w.webp) center/cover no-repeat}
+.login .lgt{align-self:flex-end;display:flex;gap:2px}.login .lgt button{min-height:44px;padding:0 10px;border:0;background:none;font-size:14px;color:#5C4C40}.login .lgt .on{font-weight:700;color:#3F3129}
+.login .card{display:flex;flex-direction:column;align-items:center;margin:auto 0}.login .lgm{width:128px;margin:0 0 18px}
+.login h1{font-size:54px;line-height:1.2;margin:0 0 14px;word-break:keep-all}
+.login .lgs{font-size:16px;color:#5C4C40;margin:0 0 30px;word-break:keep-all;text-wrap:balance}
+.login .gbtn{box-sizing:border-box;width:320px;max-width:100%;min-height:56px;justify-content:center;gap:12px;border-color:#D9CBB8;font-size:16px;font-weight:700;color:#3F3129;text-decoration:none}.login .gbtn svg{width:22px;height:22px;flex:none}
+.login .sm{margin:0!important;font-size:13px}.login .sm,.login .sm a,.login .lgm2 button{color:#5C4C40}
+.login .lgm2{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:16px 0 0}.login .lgm2 button{min-height:44px;font-size:14px}
+.login .lgo{margin:-8px 0 4px;padding-left:22px;text-align:left;font-size:16px;line-height:2}
+@media(max-width:760px){.login{background-image:url(/_me/img/dc/wall-h.webp);padding:14px 20px 20px}.login .lgm{width:112px}.login h1{font-size:44px}}
+@media(max-height:560px){.login .lgm{width:76px;margin-bottom:8px}.login h1{font-size:34px;margin-bottom:6px}.login .lgs{margin-bottom:16px}}
+@media(max-width:350px){.login h1{font-size:37px}.login .lgm{width:96px}}
