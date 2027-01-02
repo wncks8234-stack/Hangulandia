@@ -44,7 +44,10 @@ var BOOTED=false,ELOG={n:0,seen:{}};
 function logErr(m){try{if(DEMO||!store())return;m=String(m||'').slice(0,400);if(!m||ELOG.seen[m]||ELOG.n>=15)return;ELOG.seen[m]=1;ELOG.n++;
   api('/rest/v1/rpc/log_client_error',{p_ver:'me-web',p_page:('me:'+(location.hash||'#/home').replace(/^#\/?/,'').split('/')[0]+' '+innerWidth+'x'+innerHeight).slice(0,60),p_msg:m+(navigator.onLine===false?' [offline]':'')}).catch(function(){});}catch(_){}}
 window.addEventListener('error',function(e){if(e&&e.message)logErr('js: '+e.message+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0));});
-window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&String(r.message)==='nologin')return;logErr('promise: '+(r&&r.message||r));});
+/* 2027-01-02: 약속(promise) 오류에는 자리가 없어서 1/1 'S is not defined'가 어디서 났는지 알 수 없었어요 → 'js:' 오류처럼 '@파일:줄'을 남김. 주소의 ? · # 뒤는 안 남김.
+   '@me:줄'이면 우리 코드, '@<anonymous>'면 화면 밖에서 넣은 코드(점검 도구 · 콘솔) */
+function errAt(r){var L=String(r&&r.stack||'').split('\n').map(function(x){return x.replace(/[?#][^:\s)]*/,'');}).filter(function(x){return /:\d+:\d+\)?$/.test(x);})[0],m=L&&/([^\/\s(@]*):(\d+):\d+\)?$/.exec(L);return m?' @'+(m[1]||'?')+':'+m[2]:'';}
+window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&String(r.message)==='nologin')return;logErr('promise: '+String(r&&r.message||r).slice(0,300)+errAt(r));});
 function logout(){bookClear();
   nbFlush();var a=store();clear();
   if(a&&!DEMO)fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+a.at}}).catch(function(){});
