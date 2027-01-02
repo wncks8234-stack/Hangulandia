@@ -18,7 +18,7 @@ day++; eq('다음 날', a.s('LH', 1), [1, 1, true, 0]); eq('다섯 문제', a.H(
 day++; a.mt('LH1', { f: 3, m: ['LH1qcnㄱ', 'LH1qcnㄴ'] }); const e = a.H().ready('LH'); eq('세 번 못 넘기면 헷갈린 것만', [e.easy, e.n], [true, 2]); a.mt('LH1', { p: 1, d: day, t: day }); eq('한 번 만나면 물', a.s('LH', 1).slice(0, 3), [1, 0, false]);
 day = T0; a = app({ 'yoolmi-book-cons': '1', 'yoolmi-book-story': '1' }); eq('전부터 배우던 챕터는 없음', a.s('LH', 1), [0, 0, false, 0]); eq('다음 챕터부터', a.s('LH', 2)[0], 1);
 const end = (d) => new Date((day + d) * 864e5).toISOString().slice(0, 10), full = (ends) => { a = app({ 'hl-ends': JSON.stringify(ends) }); a.read('cons', 'vow', 'make'); return a.s('LH', 1); };
-eq('강의를 안 산 레벨은 그날', full({ SS: end(90) }), [1, 1, true, 0]); eq('열흘 남으면 그날', full({ LH: end(10) }), [1, 1, true, 0]); eq('열하루 남으면 다음 날', full({ LH: end(11) }), [1, 1, false, 1]);
+eq('강의를 안 산 레벨은 그날', full({ SS: end(90) }), [1, 1, true, 0]); eq('닷새 남으면 그날', full({ LH: end(5) }), [1, 1, true, 0]); eq('열하루 남으면 다음 날', full({ LH: end(11) }), [1, 1, false, 1]);
 for (const [c, N] of [['LH', 4], ['SS', 8], ['GE', 8]]) for (let n = 1; n <= N; n++) {
   day = T0; a = app(); const B = c === 'LH' ? [['cons', 'vow', 'make'], ['dcons', 'cvow', 'make2'], ['bat', 'gyeop', 'brule'], ['sim4', 'sign4', 'word4']][n - 1] : ['a', 'b', 'c'].map((x) => c.toLowerCase() + n + x);
   a.read(...B); day++; const q1 = a.H().ready(c), ids = q1.q.map((q) => q.i); a.mt(c + n, { t: day, f: 1, q: ids }); day++; const q2 = a.H().ready(c); eq(c + n + ' 문제 다섯 개씩, 다시 할 때는 다른 문제', [q1.n, q2.n, q2.q.filter((q) => ids.includes(q.i)).length], [5, 5, 0]);
