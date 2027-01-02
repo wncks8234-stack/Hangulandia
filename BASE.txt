@@ -1,1 +1,1 @@
-기준: app-live {"version": "20270101.0448-c104ae6", "channel": "prod"} · site-live bdd3a0cb · 2027-01-02 아침
+기준: app-live {"version": "20270102.0651-781de3d", "channel": "prod"} · site-live 0d3fbb43(내용 bdd3a0cb와 같음) · 2027-01-02 저녁
