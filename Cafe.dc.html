@@ -2585,7 +2585,7 @@ const tos=sprite('media/cf-t_idle.webp',HOME.x,HOME.y,TCH);
   const tg=hl==='street'?clsb:area.querySelector(`[data-a=${hl}]`);if(tg)tg.classList.add('onb-hl');obIdleSay()}
  /* 12/22 사장님: 처음에는 클릭 하나하나 안내 (조명 + 손가락 + 1일차는 다른 곳 잠금) */
  const obQ=(sel,ctx)=>(ctx||root).querySelector(sel);
- function obPlan(){const st=obSt();if(typeof st!=='number')return null;if(root.querySelector('.gov.on,.load,.opc,.unl'))return null;
+ function obPlan(){const st=obSt();if(typeof st!=='number')return null;if(root.querySelector('.gov.on,.load,.opc,.unl,.tour'))return null;/* 소개 창(.tour)이 떠 있으면 다른 곳을 같이 비추지 않음 */
   const o=obGet(),cur=obMs(st).find(x=>!o.m[x[0]]);if(!cur||S.d1end)return null;const id=cur[0],L=st===1;
   {const cs=root.querySelector('.cst.on');if(cs){/* 12/23 점검: 카페 거리를 본 뒤 돌아가는 곳을 가리킴 */const bx=cs.querySelector('.x');return bx?{t:bx,say:['[‹]를 눌러 카페로 돌아가자','Vuelve con ‹.'],face:'point',lock:false,below:true,tip:1}:null}}
   const on=sheet.classList.contains('on'),qz=on&&sheet.classList.contains('qzs'),dk=on&&sheet.classList.contains('dk'),fr=on&&obQ('.fridge',sheet),sh=on&&obQ('.tabs',sheet)&&!dk,mv=root.querySelector('.mvl');
@@ -2675,16 +2675,16 @@ HO.grown([{id:'cafe-bear',when:()=>g,steps:[{c:'bar',p:'wow',k:'어머, 새 친�
   const close=()=>{if(e._c)return;e._c=1;e.classList.add('out');setTimeout(()=>{e.remove();setTimeout(()=>{try{unlockCheck()}catch(z){}},500)},350)};e.onclick=close;setTimeout(close,4200)}
  // ---------- 처음 안내 (owner 2026-12-20: 글은 짧게, 토순이 그림과 함께) ----------
  function tour(key,steps,done){if(LS.getItem(key)||window.__tourOn)return;if(navigator.webdriver&&!/[?&]tour/.test(location.search))return;/* 자동 검사에서는 안내를 띄우지 않음 */steps=steps.filter(t=>!t.sel||(()=>{const e=root.querySelector(t.sel);return e&&e.getBoundingClientRect().width>0})());if(!steps.length)return;
-  window.__tourOn=1;const o=document.createElement('div');o.className='tour';o.innerHTML='<div class="tsh"></div><div class="thole"></div><div class="tbx"><img alt=""><div class="ttx"><b></b><div class="es"></div><div class="tft"><span class="tdots"></span><button class="tsk">건너뛰기 · Saltar</button><button class="tnx"></button></div></div></div>';root.appendChild(o);
+  window.__tourOn=1;const o=document.createElement('div');o.className='tour';o.setAttribute('data-noi18n','');o.innerHTML='<div class="tsh"></div><div class="thole"></div><div class="tbx"><img alt=""><div class="ttx"><b></b><div class="es"></div><div class="tft"><span class="tdots"></span><button class="tsk">건너뛰기 · Saltar</button><button class="tnx"></button></div></div></div>';root.appendChild(o);
   let k=0;const H=o.querySelector('.thole'),B=o.querySelector('.tbx');
   const end=()=>{LS.setItem(key,'1');o.remove();window.__tourOn=0;window.removeEventListener('resize',show);done&&done()};
-  function show(){const t=steps[k],R=root.getBoundingClientRect();let r;const e=t.sel&&root.querySelector(t.sel);
-   if(e){const q=e.getBoundingClientRect();r={x:q.left-R.left-6,y:q.top-R.top-6,w:q.width+12,h:q.height+12}}else r={x:R.width/2,y:R.height*.42,w:0,h:0};
+  function show(){/* 1/2 사장님 "비추는 게 핀트가 안 맞아": 카페는 폰 크기에 맞춰 키워 그려서(scale) 잰 자리를 그 배율로 나눠야 함 */const t=steps[k],R0=root.getBoundingClientRect(),sc=root.offsetWidth?R0.width/root.offsetWidth:1,R={width:root.offsetWidth,height:root.offsetHeight},L=OBL();let r;const e=t.sel&&root.querySelector(t.sel);
+   if(e){const q=e.getBoundingClientRect();r={x:(q.left-R0.left)/sc-6,y:(q.top-R0.top)/sc-6,w:q.width/sc+12,h:q.height/sc+12}}else r={x:R.width/2,y:R.height*.42,w:0,h:0};
    Object.assign(H.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});
-   B.querySelector('img').src='media/'+(t.img||'cf-tos-barista.webp?v=2');B.querySelector('b').textContent=t.ko;B.querySelector('.es').textContent=t.es;
+   B.querySelector('img').src='media/'+(t.img||'cf-tos-barista.webp?v=2');B.querySelector('b').textContent=L?t.es:t.ko;B.querySelector('.es').textContent=L?t.ko:'';
    B.querySelector('.tdots').innerHTML=steps.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('');
-   B.querySelector('.tnx').innerHTML=k<steps.length-1?'다음<i>Siguiente</i>':'좋아요<i>¡Listo!</i>';B.querySelector('.tsk').style.visibility=k<steps.length-1?'':'hidden';
-   const bh=B.offsetHeight||120;let y=r.y+r.h/2<R.height/2?r.y+r.h+12:r.y-bh-12;if(!e)y=R.height/2-bh/2;B.style.top=Math.max(10,Math.min(R.height-bh-10,y))+'px'}
+   B.querySelector('.tnx').textContent=k<steps.length-1?(L?'Siguiente':'다음'):(L?'¡Listo!':'좋아요');B.querySelector('.tsk').textContent=L?'Saltar':'건너뛰기';B.querySelector('.tsk').style.visibility=k<steps.length-1?'':'hidden';
+   const bh=B.offsetHeight||120;let y=r.y+r.h/2<R.height/2?r.y+r.h+12:r.y-bh-12;if(!e)y=R.height/2-bh/2;y=Math.max(10,Math.min(R.height-bh-10,y));B.style.top=y+'px';/* 위아래 자리가 모자라면 비추는 곳 옆으로 비켜섬 */const bw=B.offsetWidth;let x=R.width/2-bw/2;if(e&&y<r.y+r.h&&y+bh>r.y&&x<r.x+r.w&&x+bw>r.x)x=r.x+r.w/2<R.width/2?Math.min(R.width-bw-10,r.x+r.w+12):Math.max(10,r.x-bw-12);B.style.left=x+'px';B.style.transform='none'}
   o.querySelector('.tnx').onclick=()=>{k++;if(k>=steps.length)end();else show()};o.querySelector('.tsk').onclick=end;window.addEventListener('resize',show);show();requestAnimationFrame(show)}
  function cafeTour(){{const _o=jget('yoolmi-cafe-onb',null);if(!_o||_o.st!=='done')return}/* 12/22 온보딩이 대신 안내 */if(document.querySelector('.load,.lload')){setTimeout(()=>{try{cafeTour()}catch(e){}},700);return}if(S.open||S.visiting||root.querySelector('.cst.on')||sheet.classList.contains('on'))return;
   tour('hl-cafe-tour1',[{ko:'네 카페에 온 걸 환영해!',es:'¡Te damos la bienvenida a tu café! Aquí aprendes coreano atendiendo a clientes.'},
