@@ -39,37 +39,37 @@
   const SAY = {
     ai_star: {
       core: [['이번 챕터는 꼭 필요한 것만 골랐어요', '중요한 것부터 하나씩 해 봐요.', 'Elegí solo lo esencial', 'Vamos primero con lo más importante.'], ['이번 챕터는 가볍게 준비했어요', '골라 둔 것만 하면 물을 줄 수 있어요.', 'Este capítulo es más ligero', 'Con lo que elegí ya podrás regar.']],
-      lec: [['이번에는 강의가 먼저예요', '연습은 조금만 넣었어요.', 'Esta vez, primero las clases', 'Puse solo un poco de práctica.'], ['강의를 먼저 챙겨 봐요', '연습은 짧게 해도 충분해요.', 'Demos prioridad a las clases', 'Con una práctica corta basta.']],
-      only: [['강의를 끝까지 보는 게 목표예요', '연습은 짧게 해도 충분해요.', 'La meta: ver todas las clases', 'Con practicar un poquito basta.'], ['오늘은 강의에 집중해요', '남은 강의를 다 만나 봐요.', 'Hoy, atención a las clases', 'Veamos todas las que quedan.']],
+      lec: [['이번에는 비법책이 먼저예요', '연습은 조금만 넣었어요.', 'Esta vez, primero los libros', 'Puse solo un poco de práctica.'], ['비법책을 먼저 챙겨 봐요', '연습은 짧게 해도 충분해요.', 'Demos prioridad a los libros', 'Con una práctica corta basta.']],
+      only: [['비법책을 끝까지 읽는 게 목표예요', '연습은 짧게 해도 충분해요.', 'La meta: leer todos los libros', 'Con practicar un poquito basta.'], ['오늘은 비법책에 집중해요', '남은 비법책을 다 만나 봐요.', 'Hoy, atención a los libros', 'Leamos todos los que quedan.']],
       normal: [['요즘 자주 만나서 좋아요!', '이번 챕터는 골고루 준비했어요.', '¡Qué bueno verte seguido!', 'Este capítulo trae un poco de todo.']],
-      review: [['오늘은 복습하는 날이에요', '새 강의 없이 가볍게 해요.', 'Hoy toca repasar', 'Sin clase nueva, con calma.'], ['배운 것을 단단히 다져 봐요', '새 강의는 다음에 만나요.', 'Afirmemos lo aprendido', 'La clase nueva viene después.']],
+      review: [['오늘은 복습하는 날이에요', '새 비법책 없이 가볍게 해요.', 'Hoy toca repasar', 'Sin libro nuevo, con calma.'], ['배운 것을 단단히 다져 봐요', '새 비법책은 다음에 만나요.', 'Afirmemos lo aprendido', 'El libro nuevo viene después.']],
       back: [['다시 만나서 반가워요!', '오늘은 이것 하나면 충분해요.', '¡Qué bueno verte de nuevo!', 'Hoy basta con una sola cosa.'], ['어서 와요, 기다렸어요!', '가볍게 하나만 해 봐요.', '¡Hola otra vez!', 'Empecemos con algo ligero.']],
       hard: [['퀴즈가 조금 어려웠죠?', '비법책을 먼저 보면 쉬워져요.', '¿Costó un poco el quiz?', 'Mira antes el libro y será más fácil.']]
     },
     ai_bubble: {
       core: [['퐁! 꼭 필요한 것만 골랐어', '중요한 것부터 톡톡 하자!', '¡Pop! Solo lo esencial', '¡Primero lo más importante!'], ['퐁! 이번 챕터는 가벼워', '골라 둔 것만 하면 물 줄 수 있어!', '¡Pop! Un capítulo ligerito', '¡Con esto ya podrás regar!']],
-      lec: [['퐁! 이번엔 강의가 먼저야', '연습은 조금만 넣었어.', '¡Pop! Primero las clases', 'Puse solo un poquito de práctica.'], ['퐁퐁! 강의부터 챙기자', '연습은 짧게 해도 돼!', '¡Pop pop! Vamos con las clases', '¡Con practicar poquito basta!']],
-      only: [['퐁! 강의를 끝까지 보자', '연습은 조금만 해도 돼!', '¡Pop! A ver todas las clases', '¡Con practicar poquito basta!'], ['퐁! 오늘은 강의에 집중!', '남은 강의를 다 만나 보자.', '¡Pop! Hoy, atención a las clases', 'Veamos todas las que quedan.']],
+      lec: [['퐁! 이번엔 비법책이 먼저야', '연습은 조금만 넣었어.', '¡Pop! Primero los libros', 'Puse solo un poquito de práctica.'], ['퐁퐁! 비법책부터 챙기자', '연습은 짧게 해도 돼!', '¡Pop pop! Vamos con los libros', '¡Con practicar poquito basta!']],
+      only: [['퐁! 비법책을 끝까지 읽자', '연습은 조금만 해도 돼!', '¡Pop! A leer todos los libros', '¡Con practicar poquito basta!'], ['퐁! 오늘은 비법책에 집중!', '남은 비법책을 다 만나 보자.', '¡Pop! Hoy, atención a los libros', 'Leamos todos los que quedan.']],
       normal: [['퐁퐁! 자주 와서 신나!', '이번 챕터는 골고루 담았어.', '¡Pop pop! ¡Vienes seguido!', 'Este capítulo trae de todo un poco.']],
-      review: [['퐁! 오늘은 복습 날이야', '새 강의 없이 가볍게 하자!', '¡Pop! Hoy toca repasar', '¡Sin clase nueva, tranqui!'], ['퐁! 배운 걸 꾹꾹 다지자', '새 강의는 다음에 만나.', '¡Pop! Afirmemos lo aprendido', 'La clase nueva viene después.']],
+      review: [['퐁! 오늘은 복습 날이야', '새 비법책 없이 가볍게 하자!', '¡Pop! Hoy toca repasar', '¡Sin libro nuevo, tranqui!'], ['퐁! 배운 걸 꾹꾹 다지자', '새 비법책은 다음에 만나.', '¡Pop! Afirmemos lo aprendido', 'El libro nuevo viene después.']],
       back: [['퐁! 다시 와 줬네!', '오늘은 이거 하나면 충분해.', '¡Pop! ¡Volviste!', 'Hoy basta con una sola cosa.'], ['퐁퐁! 기다렸어!', '가볍게 하나만 해 보자.', '¡Pop pop! ¡Te esperaba!', 'Empecemos con algo ligerito.']],
       hard: [['퐁! 퀴즈가 좀 어려웠지?', '비법책을 먼저 보면 쉬워져!', '¡Pop! ¿Costó el quiz?', '¡Mira antes el libro y será más fácil!']]
     },
     ai_firefly: {
       core: [['꼭 필요한 것에만 불을 켰어요', '하나씩 천천히 밝혀 봐요.', 'Iluminé solo lo esencial', 'Vamos poco a poco.'], ['이번 길은 조금 짧아요', '골라 둔 것만 밝히면 돼요.', 'Este camino es más corto', 'Basta con lo que iluminé.']],
-      lec: [['이번에는 강의 먼저 비출게요', '연습은 작은 빛 하나면 돼요.', 'Primero ilumino las clases', 'Para practicar basta una lucecita.'], ['강의를 따라 걸어 봐요', '연습은 조금만 해도 괜찮아요.', 'Sigamos la luz de las clases', 'Un poco de práctica es suficiente.']],
-      only: [['강의 끝까지 길을 밝힐게요', '연습은 짧게 해도 충분해요.', 'Ilumino hasta la última clase', 'Con una práctica breve basta.'], ['오늘은 강의만 바라봐요', '남은 강의를 모두 만나 봐요.', 'Hoy miremos las clases', 'Veamos todas las que quedan.']],
+      lec: [['이번에는 비법책 먼저 비출게요', '연습은 작은 빛 하나면 돼요.', 'Primero ilumino los libros', 'Para practicar basta una lucecita.'], ['비법책을 따라 걸어 봐요', '연습은 조금만 해도 괜찮아요.', 'Sigamos la luz de los libros', 'Un poco de práctica es suficiente.']],
+      only: [['비법책 끝까지 길을 밝힐게요', '연습은 짧게 해도 충분해요.', 'Ilumino hasta el último libro', 'Con una práctica breve basta.'], ['오늘은 비법책만 바라봐요', '남은 비법책을 모두 만나 봐요.', 'Hoy miremos los libros', 'Leamos todos los que quedan.']],
       normal: [['자주 와 줘서 길이 환해요', '이번 챕터는 골고루 비춰요.', 'Vienes seguido y todo brilla', 'Este capítulo trae un poco de todo.']],
-      review: [['오늘은 배운 것을 비추는 날', '새 강의 없이 조용히 걸어요.', 'Hoy iluminamos lo aprendido', 'Sin clase nueva, con calma.'], ['어제의 빛을 다시 모아요', '새 강의는 다음에 만나요.', 'Reunimos la luz de antes', 'La clase nueva viene después.']],
+      review: [['오늘은 배운 것을 비추는 날', '새 비법책 없이 조용히 걸어요.', 'Hoy iluminamos lo aprendido', 'Sin libro nuevo, con calma.'], ['어제의 빛을 다시 모아요', '새 비법책은 다음에 만나요.', 'Reunimos la luz de antes', 'El libro nuevo viene después.']],
       back: [['다시 와 줘서 고마워요', '오늘은 작은 빛 하나면 돼요.', 'Gracias por volver', 'Hoy basta con una lucecita.'], ['불을 켜 두고 기다렸어요', '하나만 천천히 해 봐요.', 'Dejé una luz encendida', 'Hagamos una sola cosa, sin prisa.']],
       hard: [['퀴즈가 조금 어두웠나요?', '비법책을 먼저 보면 밝아져요.', '¿El quiz estuvo oscuro?', 'Mira antes el libro y se aclara.']]
     },
     ai_ink: {
       core: [['꼭 필요한 것만 골라 적었소', '중한 것부터 익혀 보시오.', 'Anoté solo lo esencial', 'Empiece por lo más importante.'], ['이번 챕터는 간결하게 적었소', '적은 것만 하시면 물을 줄 수 있소.', 'Este capítulo es breve', 'Con lo anotado ya podrá regar.']],
-      lec: [['이번에는 강의가 먼저요', '연습은 조금만 적어 두었소.', 'Esta vez, primero las clases', 'Anoté solo un poco de práctica.'], ['강의를 먼저 챙겨 보시오', '연습은 짧아도 충분하오.', 'Dé prioridad a las clases', 'Con una práctica breve basta.']],
-      only: [['강의를 끝까지 보는 것이 뜻이오', '연습은 짧아도 충분하오.', 'La meta: ver todas las clases', 'Con una práctica breve basta.'], ['오늘은 강의에 마음을 모으시오', '남은 강의를 모두 만나 보시오.', 'Hoy, atención a las clases', 'Vea todas las que quedan.']],
+      lec: [['이번에는 비법책이 먼저요', '연습은 조금만 적어 두었소.', 'Esta vez, primero los libros', 'Anoté solo un poco de práctica.'], ['비법책을 먼저 챙겨 보시오', '연습은 짧아도 충분하오.', 'Dé prioridad a los libros', 'Con una práctica breve basta.']],
+      only: [['비법책을 끝까지 읽는 것이 뜻이오', '연습은 짧아도 충분하오.', 'La meta: leer todos los libros', 'Con una práctica breve basta.'], ['오늘은 비법책에 마음을 모으시오', '남은 비법책을 모두 만나 보시오.', 'Hoy, atención a los libros', 'Lea todos los que quedan.']],
       normal: [['자주 뵈니 참으로 기쁘오', '이번 챕터는 골고루 적었소.', 'Qué alegría verle seguido', 'Este capítulo trae un poco de todo.']],
-      review: [['오늘은 되새기는 날이오', '새 강의 없이 차분히 하시오.', 'Hoy toca repasar', 'Sin clase nueva, con calma.'], ['배운 것을 깊이 새겨 보시오', '새 강의는 다음에 만나시오.', 'Afirme lo aprendido', 'La clase nueva viene después.']],
+      review: [['오늘은 되새기는 날이오', '새 비법책 없이 차분히 하시오.', 'Hoy toca repasar', 'Sin libro nuevo, con calma.'], ['배운 것을 깊이 새겨 보시오', '새 비법책은 다음에 만나시오.', 'Afirme lo aprendido', 'El libro nuevo viene después.']],
       back: [['다시 와 주었구려', '오늘은 하나면 충분하오.', 'Qué gusto verle de nuevo', 'Hoy basta con una sola cosa.'], ['먹을 갈아 두고 기다렸소', '가볍게 하나만 해 보시오.', 'Le esperaba con la tinta lista', 'Empiece con algo ligero.']],
       hard: [['퀴즈가 조금 어려웠소?', '비법책을 먼저 보시면 쉬워지오.', '¿Le costó un poco el quiz?', 'Mire antes el libro y será más fácil.']]
     }
