@@ -31,9 +31,11 @@ const srv = http.createServer((q, r) => {
     p.on('response', (r) => { if (r.status() >= 400 && r.url().includes('/Hangulandia/') && !/favicon/.test(r.url())) errs.push('http ' + r.status() + ' ' + r.url()); });
     await p.goto(url, { waitUntil: 'commit' }); await p.waitForTimeout(waitMs);
     const shown = await p.evaluate(() => { const f = document.getElementById('hl-f'); return f ? f.getAttribute('src') || '' : location.pathname; });
+    const at = await p.evaluate(() => (window.HL && HL.at ? HL.at() : null)); /* 앱을 떠난 화면 이름(hl-core.js 5) */
+    if (/^screen/.test(label) && !(at && /^[a-z][A-Za-z0-9-]{0,31}$/.test(at[0]))) errs.push('HL.at: ' + JSON.stringify(at));
     await c.close();
     if (errs.length) fails.push(label + '\n   ' + errs.slice(0, 8).join('\n   '));
-    console.log((errs.length ? 'FAIL ' : 'ok   ') + label + (shown ? '  [' + shown + ']' : ''));
+    console.log((errs.length ? 'FAIL ' : 'ok   ') + label + (shown ? '  [' + shown + ']' : '') + (at ? '  at ' + at.join(' ') : ''));
   };
   await run('fresh install (shell + language screen)', 'http://localhost:8790/Hangulandia/', {}, 9000);
   for (const n of SCREENS) await run('screen ' + n + ' (es)', 'http://localhost:8790/Hangulandia/?next=' + n + '.dc.html', BASE, 9000);

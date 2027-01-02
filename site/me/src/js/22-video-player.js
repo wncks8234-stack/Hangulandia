@@ -15,16 +15,16 @@ function mountPlayer(L){
 /* 영상 표가 끝나거나 오래 끊겼을 때: 새 표를 받아 보던 곳부터 다시 */
 window.addEventListener('message',function(e){var f=document.querySelector('#player iframe'),d;if(!f||e.source!==f.contentWindow)return;try{d=JSON.parse(e.data);}catch(x){return;}if(!d||d.context!=='yoolmi-video'||d.event!=='reopen'||!curPlay)return;var L=S.lessons.filter(function(x){return x.id===curPlay.id;})[0];if(L){if(d.seconds>0)L.seconds=Math.floor(d.seconds);curPl=null;mountPlayer(L);}});
 function hookProgress(f,L){
-  curPlay={id:L.id};
+  curPlay={id:L.id};try{wxOpen(L,f);}catch(x){}
   function go(){
     if(!window.playerjs)return;
     var pl=new window.playerjs.Player(f),dur=L.duration||0;
     pl.on('ready',function(){if(!f.isConnected)return;curPl=pl;crPart();
       if(SEG&&SEG.id===L.id){try{pl.setCurrentTime(SEG.at);pl.play();}catch(e){}}else if(L.seconds&&!L.done)try{pl.setCurrentTime(L.seconds);}catch(e){}
       pl.getDuration&&pl.getDuration(function(d){dur=Math.floor(+d||0)||dur;});
-      pl.on('timeupdate',function(d){if(!f.isConnected)return;var s=Math.floor(d.seconds||0);try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);if(fsOn()){crTick(+d.seconds||0);crFullTick(L,+d.seconds||0);}raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
-      pl.on('play',function(){document.body.classList.add('vplay');raiVid('play',L);});
-      pl.on('pause',function(){if(!f.isConnected)return;document.body.classList.remove('vplay');raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);try{segStop(L,+s||0);}catch(x){}});});
+      pl.on('timeupdate',function(d){if(!f.isConnected)return;var s=Math.floor(d.seconds||0);try{wxTick(L,+d.seconds||0);}catch(x){}try{segTick(L,+d.seconds||0);}catch(x){}dur=Math.floor(d.duration||dur);dtiSet(s,dur);if(fsOn()){crTick(+d.seconds||0);crFullTick(L,+d.seconds||0);}raiVid('time',L,s,dur);if(Date.now()-saveT>15000)push(L,s,dur);});
+      pl.on('play',function(){document.body.classList.add('vplay');try{wxPlay(L);}catch(x){}raiVid('play',L);});
+      pl.on('pause',function(){if(!f.isConnected)return;document.body.classList.remove('vplay');try{wxPause(L);}catch(x){}raiVid('pause',L);pl.getCurrentTime(function(s){push(L,Math.floor(s),dur);try{segStop(L,+s||0);}catch(x){}});});
       pl.on('ended',function(){raiVid('ended',L);push(L,dur,dur);if(!SEG)try{showNext(L);}catch(x){}});
     });
   }

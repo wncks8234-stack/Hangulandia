@@ -52,6 +52,7 @@ python3 tools/build.py                 # test channel
 python3 tools/check.py
 npm i --no-save playwright@1.56.0 && npx playwright install chromium
 node tools/qa/smoke.js                 # every screen opens without errors
+node tools/qa/watch.js                 # 영상 · 앱에서 그만둔 순간 기록(36-watch.js · hl-core.js 5). 서버 쪽은 watch-log-test.sql(되돌리는 시험)
 sh tools/qa/cafe-all.sh                # cafe: layout, a full day of business, guests, decorating
 node tools/qa/preload.js               # level downloads: counts, offline, level up (also runs on every push)
 node tools/qa/preload-user.js          # REQUIRED in every app check and before every release (owner 2026-12-27): a student of each level

@@ -54,6 +54,7 @@ js/33-welcome.js
 js/34-free-start.js
 js/35-access-end.js
 js/36-flow.js
+js/36-watch.js
 js/31-start.js
 js/32-daily-card.js
 99-end.html
