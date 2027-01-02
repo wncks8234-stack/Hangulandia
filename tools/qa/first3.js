@@ -22,11 +22,11 @@ const SEED = ([lang, end, ai]) => { const Sv = (k, v) => localStorage.setItem(k,
     await F().evaluate(() => document.querySelector('[data-tsn] .tsn-h').click()); await p.waitForTimeout(1300); await shot(name + '-2card'); await F().evaluate(() => { const S = window.__hlMain; S.setState({ tdOn: false }); });
     await put(does); await F().evaluate(() => window.__hlMain.forceUpdate()); await p.waitForTimeout(400); await shot(name + '-3fill'); for (let i = 0; i < 24; i++) { await p.waitForTimeout(400); r = await see(); if (/충분|되었소|suficiente|ya está/.test(r.ndg) && r.ok) break; } await shot(name + '-4close'); say(name + ' 마무리', r.ok && /충분|되었소|suficiente|ya está/.test(r.ndg), r); return r; };
   await p.goto(ORG + 'version.json'); await p.evaluate(SEED, [lang, process.env.END || '2027-02-09', process.env.AI || 'ai_star']);
-  await day(0, 'D1', 'book1 trek1 quiz1', { on: ['yoolmi-book-cons', 'yoolmi-trek-1-1'], quiz: 1 });
-  await day(DAY, 'D2', 'book1 trek1 write3 quiz1', { on: ['yoolmi-book-vow', 'yoolmi-trek-1-2'], quiz: 1, write: [0, 3] });
-  await day(2 * DAY, 'D3', process.env.D3 || 'book1 trek1 sent1 biz1', { on: ['yoolmi-book-make', 'yoolmi-trek-1-3'], sent: 1, wm: ['lab', 'biz'] });
+  await day(0, 'D1', 'trek1 book1 quiz1', { on: ['yoolmi-book-cons', 'yoolmi-trek-1-1'], quiz: 1 });
+  await day(DAY, 'D2', 'trek1 book1 write3 quiz1', { on: ['yoolmi-book-vow', 'yoolmi-trek-1-2'], quiz: 1, write: [0, 3] });
+  await day(2 * DAY, 'D3', process.env.D3 || 'trek1 book1 sent1 biz1', { on: ['yoolmi-book-make', 'yoolmi-trek-1-3'], sent: 1, wm: ['lab', 'biz'] });
   await cold(3 * DAY); await p.waitForTimeout(2600); let r = await see(); await shot('D4'); say('D4 보통 날', !r.f3 && r.it && !r.trip, r);
-  /* 첫날 퀴즈를 안 하고 다음 날 온 학생: 이어서. 이틀째에 수첩을 아직 못 받은 학생 */ await p.goto(ORG + 'version.json'); await p.evaluate(() => localStorage.clear()); await p.evaluate(SEED, [lang, process.env.END || '2027-02-09', process.env.AI || 'ai_star']); await cold(0); await cold(DAY); await p.waitForTimeout(2600); r = await see(); say('첫날 아무것도 안 함 → 다음 날', r.it === 'book1 trek1 quiz1', r);
+  /* 첫날 퀴즈를 안 하고 다음 날 온 학생: 이어서. 이틀째에 수첩을 아직 못 받은 학생 */ await p.goto(ORG + 'version.json'); await p.evaluate(() => localStorage.clear()); await p.evaluate(SEED, [lang, process.env.END || '2027-02-09', process.env.AI || 'ai_star']); await cold(0); await cold(DAY); await p.waitForTimeout(2600); r = await see(); say('첫날 아무것도 안 함 → 다음 날', r.it === 'trek1 book1 quiz1', r);
   await put({ on: ['yoolmi-trek-1-1'], quiz: 1 }); await cold(4 * DAY); await p.waitForTimeout(2600); r = await see(); await shot('late'); say('사흘 쉬고 옴', /trek1/.test(r.it), r);
   await put({ on: ['yoolmi-trek-1-2', 'yoolmi-trek-1-3', 'yoolmi-hw-LH-w1', 'yoolmi-qwater-LH-w1', 'yoolmi-hw-LH-w2', 'yoolmi-qwater-LH-w2'] }); await cold(5 * DAY); r = await see(); say('챕터 3 → 여행 열림', r.trip, r);
   console.log('오류', errs.length, errs.slice(0, 5)); bad += errs.length + bad1; await c.close(); } await b.close(); srv.close(); process.exit(bad ? 1 : 0); })();
