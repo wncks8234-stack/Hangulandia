@@ -32,10 +32,12 @@ const srv = http.createServer((q, r) => {
     await p.goto(url, { waitUntil: 'commit' }); await p.waitForTimeout(waitMs);
     const shown = await p.evaluate(() => { const f = document.getElementById('hl-f'); return f ? f.getAttribute('src') || '' : location.pathname; });
     const at = await p.evaluate(() => (window.HL && HL.at ? HL.at() : null)); /* 앱을 떠난 화면 이름(hl-core.js 5) */
+    const own = await p.evaluate(() => { const w = document.getElementById('hl-f').contentWindow; return w.__hlAt ? w.__hlAt() : null; }); /* 시작 화면에 가려진 화면 자신의 이름. 설정(Nivel)은 이름 하나뿐이라 없음 */
+    if (/^screen (?!Nivel)/.test(label) && !(own && /^[a-z][A-Za-z0-9-]{0,31}$/.test(own[0]))) errs.push('__hlAt: ' + JSON.stringify(own));
     if (/^screen/.test(label) && !(at && /^[a-z][A-Za-z0-9-]{0,31}$/.test(at[0]))) errs.push('HL.at: ' + JSON.stringify(at));
     await c.close();
     if (errs.length) fails.push(label + '\n   ' + errs.slice(0, 8).join('\n   '));
-    console.log((errs.length ? 'FAIL ' : 'ok   ') + label + (shown ? '  [' + shown + ']' : '') + (at ? '  at ' + at.join(' ') : ''));
+    console.log((errs.length ? 'FAIL ' : 'ok   ') + label + (shown ? '  [' + shown + ']' : '') + (at ? '  at ' + at.join(' ') : '') + (own ? ' / ' + own.join(' ') : ''));
   };
   await run('fresh install (shell + language screen)', 'http://localhost:8790/Hangulandia/', {}, 9000);
   for (const n of SCREENS) await run('screen ' + n + ' (es)', 'http://localhost:8790/Hangulandia/?next=' + n + '.dc.html', BASE, 9000);
