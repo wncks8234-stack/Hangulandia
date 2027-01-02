@@ -23,5 +23,12 @@
   function wrote(s, i) { if (today(s, i)) return; const o = rec(s); o[i] = [Math.max((o[i] || [0])[0], got(s).indexOf(i) >= 0 && !o[i] ? 1 : 0) + 1, day()]; LS.setItem('yoolmi-wrn-' + s, JSON.stringify(o)); }
   /* 수첩을 받았는지: 에피소드 1-2에서 여우가 줌(전에 받은 학생 · 챕터 1을 마친 학생 · 새싹부터는 있음). 맵 진열장과 같은 규칙 */
   const note = () => (+(get('yoolmi-level', {}) || {}).level || 0) > 0 || ['yoolmi-trek-1-2', 'yoolmi-note-ob', 'yoolmi-hw-LH-w1'].some((k) => LS.getItem(k) === '1');
-  W.HLMis = { note, t, cur, add, biz, wn, today, wrote, R };
+  /* 2027-01-02: 끝까지 읽었는데 예전 규칙 때문에 체크되지 않은 비법책을 읽은 것으로. 읽던 쪽(yoolmi-bkpos-책)은 마지막 쪽에서는 안 적히므로 '마지막 바로 앞'이 남아 있으면 끝까지 간 것. 숫자는 책마다 쪽수(Mapa의 bookData) */
+  const PG = {"cons":17,"vow":13,"make":4,"dcons":10,"cvow":16,"make2":4,"bat":10,"gyeop":6,"brule":6,"sim4":7,"sign4":3,"word4":6,"ss1a":9,"ss1b":9,"ss1c":10,"ss2a":7,"ss2b":7,"ss2c":5,"ss3a":11,"ss3b":6,"ss3c":7,"ss4a":8,"ss4b":8,"ss4c":12,"ss5a":6,"ss5b":6,"ss5c":9,"ss6a":7,"ss6b":8,"ss6c":5,"ge1a":11,"ge1b":7,"ge1c":8,"ge2a":6,"ge2b":11,"ge2c":10,"ge3a":10,"ge3b":7,"ge3c":9,"ge4a":6,"ge4b":8,"ge4c":7,"ge5a":5,"ge5b":6,"ge5c":7,"ge6a":7,"ge6b":9,"ge6c":7,"ge7a":12,"ge7b":13,"ge7c":11,"ge8a":10,"ge8b":10,"ge8c":6,"ss7a":4,"ss7b":6,"ss7c":10,"ss8a":7,"ss8b":10,"ss8c":5};
+  function heal() { let n = 0; try { for (const k in PG) { const p = 'yoolmi-bkpos-' + k; if (PG[k] > 2 && I(p) >= PG[k] - 2) { if (LS.getItem('yoolmi-book-' + k) !== '1') { LS.setItem('yoolmi-book-' + k, '1'); n++; } LS.removeItem(p); } } } catch (e) {} return n; }
+  heal();
+  /* 다음에 읽을 비법책: 에피소드를 마쳐 받은 책 가운데 안 읽은 첫 권. L = 챕터마다 책 셋 [[a,b,c], ...], n = 이 챕터부터. own = 받고 아직 안 읽은 책, ep = 챕터 n에서 에피소드를 마치면 받을 책 수 */
+  const trk = (c, n, i) => LS.getItem('yoolmi-trek-' + { LH: '', SS: 's', GE: 'g' }[c] + n + '-' + (i + 1)) === '1';
+  function books(c, L, n) { const got = (LS.getItem('yoolmi-bkgot') || '').split(','), out = []; let ep = 0; for (let j = n; j <= L.length; j++) (L[j - 1] || []).forEach((b, i) => { if (LS.getItem('yoolmi-book-' + b) === '1') return; if (trk(c, j, i) || got.indexOf(b) >= 0) out.push(b); else if (j === n) ep++; }); return { own: out, ep: ep }; }
+  W.HLMis = { heal, books, note, t, cur, add, biz, wn, today, wrote, R };
 })();
