@@ -6,7 +6,7 @@
   'use strict';
   var W = window, LS, SS;
   try { LS = W.localStorage; SS = W.sessionStorage; } catch (e) { return; }
-  var HL = W.HL = { ver: '20270102.0152-85083c3', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
+  var HL = W.HL = { ver: '20270102.0159-931d587', channel: 'test', cfg: {"supabaseUrl": "https://ycjnjjcmnxwsgclllzch.supabase.co", "anonKey": "sb_publishable_e3pnBpIximPrgJNMuiTjOg_QTMkgUlM", "authEnabled": true} };
   /* store build: the app inside Google Play (TWA) or the App Store (Capacitor) hides class sales and outside-payment links */
   try { var st = new URLSearchParams(W.location.search).get('store'); if (st === 'android' || st === 'ios') LS.setItem('yoolmi-store', st); else if (st === 'web') LS.removeItem('yoolmi-store'); else if (/^android-app:\/\//.test(document.referrer || '')) LS.setItem('yoolmi-store', 'android'); else if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) LS.setItem('yoolmi-store', (W.Capacitor.getPlatform && W.Capacitor.getPlatform()) || 'ios'); } catch (e) {}
   try { HL.store = LS.getItem('yoolmi-store') || ''; } catch (e) { HL.store = ''; }
@@ -596,6 +596,54 @@
       else go();
     });
   }
+
+  /* ---------- 5) 앱을 떠난 화면 (2027-01-02 사장님: 어디서 멈추고 지루해하는지) ----------
+     앱이 가려지거나 닫힐 때 '지금 화면 이름 · 몇 번째 · 이번에 쓴 초'만 서버 watch_log로. 고른 답 · 쓴 글 · 이름 · IP는 안 남김.
+     홈페이지 흐름 기록과 같은 규칙: 실제 주소에서 로그인한 학생만, 추적 거부(GPC) · 관리자 · 시험 계정 기기(yl-noflow)는 안 남김. 90일 뒤 지움.
+     서버 스위치(app_config의 watch_log)가 켜진 때만 보냄. 10분 안에 돌아온 것은 서버가 합계에서 뺌(watch_daily) */
+  var ROOM = { Main: 'home', Mapa: 'map', Quiz: 'train', Carta: 'radio', Nivel: 'settings', Cafe: 'cafe' };
+  HL.at = function () {
+    try {
+      var D = document, sp = D.getElementById('hl-sp'), i, f = D.getElementById('hl-f'), w = f && f.contentWindow, d = f && f.contentDocument, n, k, x;
+      if (D.getElementById('hl-rain')) return ['rain'];
+      if (D.getElementById('hl-story')) return ['story'];
+      if (D.getElementById('hl-films')) return ['films'];
+      if (sp && !sp.classList.contains('out')) return ['start'];
+      n = w && ROOM[w.location.pathname.split('/').pop().split('.')[0]];
+      if (!n) return null;
+      if (n === 'home' && AUTH.enabled && LS.getItem('yoolmi-paid') !== '1') return ['closed'];   /* 이용권이 없거나 끝난 학생의 안내 화면 */
+      k = d.getElementById('hl-trek'); if (k) return ['trek-' + (k.getAttribute('data-at') || '')];
+      var OV = [['hl-rcl', 'recall'], ['hl-grow', 'grow'], ['hl-lap', 'replant'], ['hl-film', 'film'], ['hl-onb', 'guide-' + n], ['hl-tour', 'tour-' + n]];
+      for (i = 0; i < OV.length; i++) if (d.getElementById(OV[i][0])) return [OV[i][1]];
+      x = w.__hlAt && w.__hlAt();
+      return x && x[0] ? x : [n];
+    } catch (e) { return null; }
+  };
+  (function () {
+    try { var nc = /[?&]nocount=([01])/.exec(location.search); if (nc) { if (nc[1] === '1') LS.setItem('yl-noflow', '1'); else LS.removeItem('yl-noflow'); } } catch (e) {}
+    if (navigator.globalPrivacyControl || navigator.webdriver || !/(^|\.)coreanayoolmi\.com$/.test(location.hostname)) return;
+    var on = 0, vis = document.hidden ? 0 : Date.now();   /* on: 0 아직 안 물음 · 1 묻는 중 · 2 켜짐 · 3 꺼짐 */
+    function no() { return !sb || !user || !!LS.getItem('yl-noflow'); }
+    function ask() { if (on || no()) return; on = 1; HL.config('watch_log').then(function (v) { on = v === true ? 2 : v === null ? 0 : 3; }); }
+    function leave() {
+      var t = vis, now = Date.now(); vis = 0;
+      if (on !== 2 || !t || no() || now - t < 3000) return;
+      if (now - (W.__hlOut || 0) < 5000 || now - (W.__hlLeaving || 0) < 120000) return;   /* 강의를 보러 홈페이지로 · 구글 로그인하러 나감 */
+      var x = HL.at(); if (!x) return;
+      var e = { k: 'app', v: String(x[0]).replace(/[^A-Za-z0-9-]/g, '').slice(0, 32), w: Math.min(86400, Math.round((now - t) / 1000)) };
+      if (x[1] > 0) { e.s = x[1]; if (x[2] > 0) e.e = x[2]; }
+      var c = HL.cfg;
+      sb.auth.getSession().then(function (r) {
+        var s = r.data && r.data.session; if (!s) return;
+        return W.fetch(c.supabaseUrl + '/rest/v1/rpc/watch_log_add', { method: 'POST', keepalive: true, headers: { apikey: c.anonKey, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ev: [e] }) })
+          .then(function (q) { return q.ok ? q.json() : undefined; }).then(function (a) { if (a === false) LS.setItem('yl-noflow', '1'); else if (a === null) on = 3; });
+      }).catch(function () {});
+    }
+    setTimeout(ask, 9000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) leave(); else { vis = Date.now(); ask(); } });
+    W.addEventListener('pagehide', leave);
+    W.addEventListener('pageshow', function () { if (!document.hidden && !vis) vis = Date.now(); });
+  })();
 
   try { migrate(); } catch (e) {}
   try { prune(); } catch (e) {}

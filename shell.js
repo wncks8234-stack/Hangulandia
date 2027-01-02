@@ -711,6 +711,7 @@ noZoom(document);
       noZoom(d);
       d.addEventListener('click', function(ev){
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
+        try { if (/^https?:$/.test(a.protocol) && (a.origin !== location.origin || !/\.dc\.html$/.test(a.pathname))) W.__hlOut = Date.now(); } catch(e){} /* 1/2: 강의를 보러 홈페이지로 간 것은 '그만둔 것'이 아님(hl-core.js 5) */
         var t = (a.getAttribute('target') || '').toLowerCase(); if (t && t !== '_self') return;
         var u; try { u = new URL(a.href, fr.contentWindow.location.href); } catch(e){ return; }
         if (u.origin !== location.origin) { ev.preventDefault(); location.href = u.href; }

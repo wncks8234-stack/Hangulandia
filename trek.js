@@ -99,7 +99,7 @@
     let over = false, U = 1, H = 1, R = 0;
     /* 이야기는 맵 화면과 떼어 놓은 상자(shadow) 안에서 돎: 친구가 한 칸 움직일 때마다 맵 전체의 모양을 다시 계산해 버벅이던 것(맵 CSS의 :has 때문) */
     const host = D.createElement('div'), box = D.createElement('div'), root = host.attachShadow({ mode: 'open' });
-    host.id = 'hl-trek'; host.className = 'gdi-ov'; host.style.cssText = 'position:fixed;inset:0;z-index:400'; host.setAttribute('data-noassist', ''); host.setAttribute('data-nosfx', '');
+    host.id = 'hl-trek'; host.setAttribute('data-at', id); host.className = 'gdi-ov'; host.style.cssText = 'position:fixed;inset:0;z-index:400'; host.setAttribute('data-noassist', ''); host.setAttribute('data-nosfx', '');
     root.appendChild(box); box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.closest('[data-nosfx]')) sfx('tap'); });
     box.id = 'hl-trek'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('한글란디아 에피소드', 'Episodio en Hangulandia'));
     box.innerHTML = `<style>${CSS}</style><div class="st"><div class="bg${fx}"><div class="b"><img src="media/${top ? 'jr-p-top' : pre + 'b' + sky}.webp"${top ? ' style="filter:saturate(.45) sepia(.28) brightness(.94)"' : ''} alt=""></div><div class="r"><img src="media/${top ? 'jr-p-top' : pre + 'r' + sky}.webp" alt=""></div></div><div class="ng"></div>
